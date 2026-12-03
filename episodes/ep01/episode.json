@@ -1,0 +1,106 @@
+{
+  "number": 1,
+  "title": "I built an app for my baby",
+  "duration": 32.5,
+  "music": { "file": "music/lofi-bed.mp3", "volume": 0.09, "fadeIn": 0.6, "fadeOut": 1.5 },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "start": 0,
+      "voice": { "start": 0.3, "text": "I just shipped an app. Not for a client. For my baby." },
+      "captions": [
+        [0.3, 1.6, "I just shipped an app."],
+        [1.97, 2.91, "Not for a client."],
+        [3.25, 4.4, "For my baby."]
+      ],
+      "headline": "I built an app *for my* _baby_",
+      "command": "git commit -m \"new baby\"",
+      "termAt": 1.6,
+      "typeAt": 1.95
+    },
+    {
+      "id": "day",
+      "type": "day",
+      "start": 4.6,
+      "voice": { "start": 4.8, "text": "Day job, nine to six. Freelance in the gaps. Dad duty, all of it. Sleep? Still pending." },
+      "captions": [
+        [4.8, 6.3, "Day job, nine to six."],
+        [6.3, 7.92, "Freelance in the gaps."],
+        [8.3, 10.1, "Dad duty, all of it."],
+        [10.5, 11.1, "Sleep?"],
+        [11.34, 12.4, "Still pending."]
+      ],
+      "headline": "My day, _honestly_",
+      "lanes": [
+        { "name": "Day job", "sub": "9am – 6pm", "color": "var(--teal)", "blocks": [[9, 18]], "at": 0.3 },
+        { "name": "Freelance", "sub": "in between", "color": "var(--amber)", "blocks": [[7, 8.5], [12, 13], [19, 21.5]], "at": 1.8 },
+        { "name": "Dad duty", "sub": "all of it", "color": "var(--coral)", "blocks": [[0, 24]], "at": 3.7 }
+      ],
+      "sleep": { "name": "Sleep", "sub": "pending", "text": "…someday", "at": 5.9, "textAt": 6.75 }
+    },
+    {
+      "id": "app",
+      "type": "app",
+      "start": 12.6,
+      "voice": { "start": 12.8, "text": "So I built Tiny Toes. One tap, logged. Feeding at 2:58 a.m. Diaper at 3:10. Mom and Dad, synced. No more \"did you feed her yet?\"" },
+      "captions": [
+        [12.8, 14.65, "So I built Tiny Toes."],
+        [14.96, 16.3, "One tap, logged."],
+        [16.66, 18.45, "Feeding at 2:58 a.m."],
+        [18.7, 20.45, "Diaper at 3:10."],
+        [20.78, 22.2, "Mom and Dad, synced."],
+        [22.54, 25.05, "No more “did you feed her yet?”"]
+      ],
+      "headline": "So I built _Tiny Toes._",
+      "name": "Tiny Toes",
+      "sub": "one tap, logged",
+      "buttons": ["Feed", "Sleep", "Diaper", "Milk"],
+      "taps": [
+        { "button": 0, "label": "Feed", "time": "2:58 am", "at": 4.1 },
+        { "button": 2, "label": "Diaper", "time": "3:10 am", "at": 6.15 }
+      ],
+      "parents": [["Mom", "synced"], ["Dad", "synced"]],
+      "parentsAt": 8.2,
+      "bubble": { "text": "“Nagpadede ka na ba?”", "at": 9.95, "strikeAt": 11.4, "dimAt": 11.8 }
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "start": 25.3,
+      "voice": { "start": 25.5, "text": "This is Dev Dad Diary. Building it in public, every week. Follow the diary." },
+      "captions": [
+        [25.5, 27.25, "This is Dev Dad Diary."],
+        [27.65, 29.75, "Building it in public, every week."],
+        [30.05, 32.3, "Follow the diary."]
+      ],
+      "headline": "Follow the _diary_",
+      "sub": "@devdaddiaryph",
+      "small": "Building it in public, every week",
+      "subAt": 0.6,
+      "smallAt": 2.4
+    }
+  ],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["key", 2.0, 0.45],
+    ["key", 2.3, 0.45],
+    ["key", 2.6, 0.45],
+    ["key", 2.9, 0.45],
+    ["whoosh", 4.45, 0.3],
+    ["pop", 4.95, 0.4],
+    ["pop", 6.45, 0.4],
+    ["pop", 8.35, 0.4],
+    ["tick", 11.4, 0.5],
+    ["whoosh", 12.45, 0.3],
+    ["tick", 16.7, 0.55],
+    ["pop", 17.0, 0.35],
+    ["tick", 18.75, 0.55],
+    ["pop", 19.05, 0.35],
+    ["success", 20.85, 0.4],
+    ["pop", 22.6, 0.35],
+    ["tick", 24.0, 0.5],
+    ["whoosh", 25.15, 0.35],
+    ["ding", 30.1, 0.3]
+  ]
+}

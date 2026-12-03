@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Build one Dev Dad Diary episode: episode.json -> voice -> timings -> index.html -> render -> loudnorm -> preview.
+
+Usage: python3 build.py ep01 [--html-only]
+Outputs: episodes/ep01/out/ep01.mp4 (final, -14 LUFS) and ep01-preview.mp4 (crf 28, < 50 MB).
+Needs: node/npx, ffmpeg, ffprobe. Voice generation needs ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID
+(environment, or a gitignored .env in the repo root).
+
+episode.json timing has two modes, one per episode, never mixed:
+  explicit  every scene has "start", "voice": {"start", "text"} and captions as [start, end, "text"],
+            plus a top-level "duration". Used by ep01 (hand-timed to its takes).
+  derived   scenes have neither "start" nor "voice"; captions are "text" or {"say": spoken, "show": on-screen}.
+            The script is the captions' spoken text. Scene starts, caption times and duration come from the
+            ElevenLabs character timestamps of each take.
+Anchors work in both modes. A beat ("at" or any key ending in "At") is seconds from its scene start, or
+"c2" / "c2+0.35" = start of that scene's caption 2, plus seconds. An sfx time is absolute seconds, or
+"day" / "day-0.15" / "day.c0+0.15" = that scene's start, or its caption 0, plus seconds.
+"""
+import base64
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+TEMPLATE = ROOT / "template"
+HYPERFRAMES = "hyperframes@0.10.10"  # pinned so re-renders stay identical
+SCENE_TYPES = ["hook", "day", "app", "cta"]  # the template has exactly these four scenes, in this order
+REQUIRED = {
+    "hook": ["headline", "command", "termAt", "typeAt"],
+    "day": ["headline", "lanes", "sleep"],
+    "app": ["headline", "name", "sub", "buttons", "taps", "parents", "parentsAt", "bubble"],
+    "cta": ["headline", "sub", "small", "subAt", "smallAt"],
+}
+# Play length per SFX cue (seconds), as tuned in the ep01 template; tails past this are cut.
+SFX_DURATION = {"whoosh": 0.39, "key": 0.3, "pop": 0.32, "tick": 0.15, "success": 1.4, "ding": 1.6,
+                "page": 1.11, "scribble": 1.0, "scribble-short": 0.6}
+# Derived-mode pacing (seconds), taken from how ep01 was cut.
+VOICE_LEAD = 0.2  # scene start -> first word
+SCENE_GAP = 0.25  # end of a take -> next scene start
+TAIL = 1.5        # end of the last take -> end of the film
+BEAT = re.compile(r"c(\d+)([+-]\d+(?:\.\d+)?)?")
+CUE = re.compile(r"([a-z][a-z0-9]*)(?:\.c(\d+))?([+-]\d+(?:\.\d+)?)?")
+TARGET_LUFS, TRUE_PEAK, LRA = -14, -1.5, 11
+PREVIEW_CRF = 28
+PREVIEW_MAX_BYTES = 50 * 1024 * 1024  # Telegram bot upload limit
+ELEVENLABS_MODEL = "eleven_multilingual_v2"
+ALIGNMENT_KEYS = ("characters", "character_start_times_seconds", "character_end_times_seconds")
+
+
+def fail(message):
+    sys.exit(f"build.py: {message}")
+
+
+def run(cmd, **kwargs):
+    return subprocess.run([str(c) for c in cmd], check=True, **kwargs)
+
+
+def load_env():
+    """Read KEY=VALUE lines from .env without overriding the real environment (CI secrets win)."""
+    env_file = ROOT / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text().splitlines():
+        key, sep, value = line.strip().partition("=")
+        if sep and key and not key.startswith("#"):
+            os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+
+
+def spoken(caption):
+    return caption["say"] if isinstance(caption, dict) else caption
+
+
+def shown(caption):
+    return caption["show"] if isinstance(caption, dict) else caption
+
+
+def is_derived(ep):
+    return not any("start" in scene for scene in ep["scenes"])
+
+
+def script(scene):
+    return scene["voice"]["text"] if "voice" in scene else " ".join(spoken(c) for c in scene["captions"])
+
+
+def check_shape(ep):
+    """Structure checks that need no timings; runs before any voice is paid for."""
+    scenes = ep.get("scenes", [])
+    if [s.get("type") for s in scenes] != SCENE_TYPES:
+        fail(f"scenes must be exactly {SCENE_TYPES} in that order (template limit)")
+    if not isinstance(ep.get("number"), int) or not ep.get("title"):
+        fail("episode needs an integer 'number' and a 'title'")
+    if len({s.get("id") for s in scenes}) != len(scenes) or not all(re.fullmatch(r"[a-z][a-z0-9]*", s.get("id", "")) for s in scenes):
+        fail("scene ids must be unique and match [a-z][a-z0-9]* (they name voice files and sfx anchors)")
+    if len({"start" in s for s in scenes}) != 1:
+        fail("mixed timing: either every scene has 'start' (explicit) or none does (derived)")
+    derived = is_derived(ep)
+    if not derived and not isinstance(ep.get("duration"), (int, float)):
+        fail("explicit timing needs a top-level 'duration'")
+    for s in scenes:
+        missing = [key for key in REQUIRED[s["type"]] if key not in s]
+        if missing:
+            fail(f"scene {s['id']}: missing {missing}")
+        captions = s.get("captions") or fail(f"scene {s['id']}: needs at least one caption")
+        if derived:
+            if "voice" in s:
+                fail(f"scene {s['id']}: derived timing takes the script from captions; remove 'voice'")
+            if not all(isinstance(c, str) and c.strip() or isinstance(c, dict) and str(c.get("say", "")).strip() and "show" in c for c in captions):
+                fail(f"scene {s['id']}: derived captions must be text or {{'say', 'show'}}")
+        else:
+            if not all(isinstance(c, list) and len(c) == 3 for c in captions):
+                fail(f"scene {s['id']}: explicit captions must be [start, end, text]")
+            if not isinstance(s.get("voice", {}).get("start"), (int, float)) or not str(s["voice"].get("text", "")).strip():
+                fail(f"scene {s['id']}: explicit timing needs voice.start and voice.text")
+    for cue in ep.get("sfx", []):
+        if len(cue) != 3 or cue[0] not in SFX_DURATION or not (TEMPLATE / "assets/sfx" / f"{cue[0]}.wav").exists():
+            fail(f"bad sfx cue {cue}: expected [name, time, volume] with a known name")
+    if not (TEMPLATE / "assets" / ep["music"]["file"]).exists():
+        fail(f"music file not found: {ep['music']['file']}")
+
+
+def check_timing(ep):
+    """Range checks on the fully resolved episode."""
+    starts = [s["start"] for s in ep["scenes"]] + [ep["duration"]]
+    if starts != sorted(starts):
+        fail("scene starts must increase and stay below duration")
+    for s in ep["scenes"]:
+        for a, b, _text in s["captions"]:
+            if not 0 <= a < b <= ep["duration"]:
+                fail(f"scene {s['id']}: caption [{a}, {b}] is outside 0..{ep['duration']}")
+    for name, at, _volume in ep["sfx"]:
+        if not 0 <= at < ep["duration"]:
+            fail(f"sfx '{name}' at {at} is outside the episode")
+
+
+def derive_timings(ep, durations, alignments):
+    """Lay scenes end to end and time each caption from its take's character timestamps."""
+    scenes, cursor = [], 0.0
+    for scene in ep["scenes"]:
+        said = [spoken(c) for c in scene["captions"]]
+        alignment = alignments[scene["id"]] or fail(f"scene {scene['id']}: take has no timestamps; delete its mp3 to regenerate")
+        starts, ends = alignment["character_start_times_seconds"], alignment["character_end_times_seconds"]
+        if len(starts) != len(" ".join(said)):
+            fail(f"scene {scene['id']}: timestamps cover {len(starts)} characters, script has {len(' '.join(said))}")
+        voice_start = round(cursor + VOICE_LEAD, 2)
+        captions, offset = [], 0
+        for caption, text in zip(scene["captions"], said):
+            captions.append([round(voice_start + starts[offset], 2), round(voice_start + ends[offset + len(text) - 1], 2), shown(caption)])
+            offset += len(text) + 1  # the joining space
+        scenes.append({**scene, "start": round(cursor, 2), "voice": {"start": voice_start, "text": " ".join(said)}, "captions": captions})
+        cursor = voice_start + durations[scene["id"]] + SCENE_GAP
+    return {**ep, "scenes": scenes, "duration": math.ceil((cursor - SCENE_GAP + TAIL) * 10) / 10}
+
+
+def caption_start(scene, index, ref):
+    if int(index) >= len(scene["captions"]):
+        fail(f"anchor '{ref}': scene {scene['id']} has no caption {index}")
+    return scene["captions"][int(index)][0]
+
+
+def beat_time(ref, scene):
+    m = BEAT.fullmatch(ref) or fail(f"scene {scene['id']}: bad beat anchor '{ref}' (expected like 'c2' or 'c2+0.35')")
+    return round(caption_start(scene, m[1], ref) + float(m[2] or 0) - scene["start"], 2)
+
+
+def resolve_beats(node, scene):
+    if isinstance(node, dict):
+        return {k: beat_time(v, scene) if isinstance(v, str) and (k == "at" or k.endswith("At")) else resolve_beats(v, scene)
+                for k, v in node.items()}
+    if isinstance(node, list):
+        return [resolve_beats(v, scene) for v in node]
+    return node
+
+
+def cue_time(ref, scenes_by_id):
+    if not isinstance(ref, str):
+        return ref
+    m = CUE.fullmatch(ref) or fail(f"bad sfx anchor '{ref}' (expected like 'day', 'day-0.15' or 'day.c0+0.15')")
+    scene = scenes_by_id.get(m[1]) or fail(f"sfx anchor '{ref}': no scene '{m[1]}'")
+    base = caption_start(scene, m[2], ref) if m[2] else scene["start"]
+    return max(0.0, round(base + float(m[3] or 0), 2))  # a lead-in before 0:00 plays at 0:00
+
+
+def resolve_anchors(ep):
+    scenes = [resolve_beats(scene, scene) for scene in ep["scenes"]]
+    by_id = {scene["id"]: scene for scene in scenes}
+    return {**ep, "scenes": scenes, "sfx": [[name, cue_time(at, by_id), volume] for name, at, volume in ep["sfx"]]}
+
+
+def audio_tags(ep, voice_durations):
+    def tag(id_, src, start, duration, volume, track, extra=""):
+        return (f'      <audio id="{id_}" src="assets/{src}" data-start="{start:g}" data-duration="{duration:g}" '
+                f'data-volume="{volume:g}"{extra} data-track-index="{track}"></audio>')
+
+    music = ep["music"]
+    fades = f' data-fade-in="{music["fadeIn"]:g}" data-fade-out="{music["fadeOut"]:g}"'
+    tags = [tag("music", music["file"], 0, ep["duration"], music["volume"], 1, fades)]
+    for i, scene in enumerate(ep["scenes"]):
+        tags.append(tag(f"v{i + 1}", f"voice/{scene['id']}.mp3", scene["voice"]["start"], voice_durations[scene["id"]], 1, 5))
+    for i, (name, at, volume) in enumerate(ep["sfx"]):
+        tags.append(tag(f"a{i}", f"sfx/{name}.wav", at, SFX_DURATION[name], volume, 2 + i % 3))
+    return "\n".join(tags)
+
+
+def render_html(ep, voice_durations):
+    data = {k: ep[k] for k in ("number", "title", "duration", "scenes")}
+    # "</" must not appear raw inside <script>, or a caption could close the tag
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    html = (TEMPLATE / "index.html").read_text(encoding="utf-8")
+    for token, value in (("__DURATION__", f"{ep['duration']:g}"), ("__AUDIO__", audio_tags(ep, voice_durations)), ("__EPISODE__", payload)):
+        if html.count(token) != 1:
+            fail(f"template/index.html must contain {token} exactly once")
+        html = html.replace(token, value)
+    return html
+
+
+def synthesize(text):
+    """One ElevenLabs take. Returns (mp3 bytes, character alignment)."""
+    key, voice_id = os.environ.get("ELEVENLABS_API_KEY"), os.environ.get("ELEVENLABS_VOICE_ID")
+    if not key or not voice_id:
+        fail("voice needs generating but ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID are not set (fill in .env)")
+    request = urllib.request.Request(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128",
+        data=json.dumps({"text": text, "model_id": ELEVENLABS_MODEL}).encode(),
+        headers={"xi-api-key": key, "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            body = json.load(response)
+    except urllib.error.HTTPError as error:
+        # status + reason only: the URL holds the voice id and the body may echo request details
+        fail(f"ElevenLabs request failed: HTTP {error.code} {error.reason}")
+    except urllib.error.URLError as error:
+        fail(f"ElevenLabs request failed: {error.reason}")
+    alignment = body.get("alignment")
+    return base64.b64decode(body["audio_base64"]), alignment and {k: alignment[k] for k in ALIGNMENT_KEYS}
+
+
+def ensure_voice(ep, ep_dir, need_alignment):
+    """Generate a take per scene unless it exists with an unchanged script. Returns ({id: seconds}, {id: alignment or None})."""
+    voice_dir = ep_dir / "voice"
+    voice_dir.mkdir(exist_ok=True)
+    manifest_file = voice_dir / "voice.json"
+    manifest = json.loads(manifest_file.read_text()) if manifest_file.exists() else {}
+    durations, alignments = {}, {}
+    for scene in ep["scenes"]:
+        mp3, alignment_file = voice_dir / f"{scene['id']}.mp3", voice_dir / f"{scene['id']}.json"
+        digest = hashlib.sha256(script(scene).encode()).hexdigest()
+        if not mp3.exists() or manifest.get(scene["id"]) != digest or (need_alignment and not alignment_file.exists()):
+            print(f"voice: generating {scene['id']}")
+            audio, alignment = synthesize(script(scene))
+            mp3.write_bytes(audio)
+            alignment_file.write_text(json.dumps(alignment) + "\n")
+            manifest = {**manifest, scene["id"]: digest}
+            manifest_file.write_text(json.dumps(manifest, indent=2) + "\n")
+        probe = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3],
+                    capture_output=True, text=True)
+        durations[scene["id"]] = round(float(probe.stdout), 2)
+        alignments[scene["id"]] = json.loads(alignment_file.read_text()) if alignment_file.exists() else None
+    return durations, alignments
+
+
+def write_project(ep, ep_dir, voice_durations):
+    build_dir = ep_dir / "build"
+    shutil.rmtree(build_dir, ignore_errors=True)
+    shutil.copytree(TEMPLATE, build_dir, ignore=shutil.ignore_patterns("scripts"))
+    (build_dir / "index.html").write_text(render_html(ep, voice_durations), encoding="utf-8")
+    # the timings actually used, for checking a derived episode without reading the HTML
+    (build_dir / "episode.resolved.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (build_dir / "assets/voice").mkdir()
+    for scene in ep["scenes"]:
+        shutil.copy2(ep_dir / "voice" / f"{scene['id']}.mp3", build_dir / "assets/voice")
+    return build_dir
+
+
+def loudnorm(source, target):
+    """Two-pass EBU R128: measure, then apply a linear gain so the result lands on TARGET_LUFS."""
+    base = f"loudnorm=I={TARGET_LUFS}:TP={TRUE_PEAK}:LRA={LRA}"
+    measure = run(["ffmpeg", "-hide_banner", "-nostats", "-i", source, "-vn", "-af", f"{base}:print_format=json", "-f", "null", "-"],
+                  capture_output=True, text=True).stderr
+    m = json.loads(measure[measure.rindex("{"):measure.rindex("}") + 1])
+    applied = (f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+               f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", source, "-c:v", "copy", "-af", applied,
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", target])
+
+
+def resolve_episode(ep, durations, alignments):
+    timed = derive_timings(ep, durations, alignments) if is_derived(ep) else ep
+    resolved = resolve_anchors(timed)
+    check_timing(resolved)
+    return resolved
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 1 or not re.fullmatch(r"ep\d{2,}", args[0]):
+        fail("usage: python3 build.py epNN [--html-only]")
+    ep_id = args[0]
+    ep_dir = ROOT / "episodes" / ep_id
+    if not (ep_dir / "episode.json").exists():
+        fail(f"episodes/{ep_id}/episode.json not found")
+    load_env()
+    source = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
+    check_shape(source)
+    durations, alignments = ensure_voice(source, ep_dir, need_alignment=is_derived(source))
+    ep = resolve_episode(source, durations, alignments)
+    build_dir = write_project(ep, ep_dir, durations)
+    print(f"html: {build_dir / 'index.html'} ({ep['duration']:g}s)")
+    if "--html-only" in sys.argv:
+        return
+
+    out_dir = ep_dir / "out"
+    out_dir.mkdir(exist_ok=True)
+    raw, final, preview = out_dir / "raw.mp4", out_dir / f"{ep_id}.mp4", out_dir / f"{ep_id}-preview.mp4"
+    os.environ.setdefault("HYPERFRAMES_NO_TELEMETRY", "1")
+    run(["npx", "--yes", HYPERFRAMES, "render", build_dir, "--output", raw, "--strict", "--quiet"])
+    loudnorm(raw, final)
+    raw.unlink()
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", final, "-c:v", "libx264", "-crf", PREVIEW_CRF,
+         "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", preview])
+    if preview.stat().st_size >= PREVIEW_MAX_BYTES:
+        fail(f"preview is {preview.stat().st_size / 1e6:.1f} MB, over the 50 MB Telegram limit")
+    print(f"final: {final}\npreview: {preview} ({preview.stat().st_size / 1e6:.1f} MB)")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        fail(f"{Path(str(error.cmd[0])).name} exited with {error.returncode}\n{error.stderr or ''}")

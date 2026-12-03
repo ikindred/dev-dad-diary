@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Dev Dad Diary — "kinetic cards" template. Edit EPISODE in the script, not the CSS. */
+      @font-face { font-family: Inter; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: Inter; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: Inter; font-weight: 800; src: url(assets/fonts/inter-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); }
+      :root { --bg: #f7f6f2; --ink: #15191c; --teal: #0b6e75; --tint: #dcebe9; --muted: #7a8488; --line: #e4e2dc; --card: #ffffff; --amber: #e9a23b; --coral: #e2735a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background-color: var(--bg);
+        background-image: radial-gradient(#d9d6ce 2.5px, transparent 3px); background-size: 54px 54px; font-family: Inter, sans-serif; color: var(--ink); }
+      .scene { position: absolute; inset: 0; opacity: 0; }
+      .tag { position: absolute; left: 90px; font-family: "JetBrains Mono", monospace; font-size: 34px; color: var(--teal); letter-spacing: .06em; }
+      .h { position: absolute; left: 90px; right: 90px; font-weight: 800; font-size: 124px; line-height: 1.04; letter-spacing: -.035em; }
+      .h.sm { font-size: 104px; }
+      .h .w { display: inline-block; opacity: 0; }
+      .h .ac { color: var(--teal); }
+      .h .w.it { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--teal); font-size: 1.1em; }
+      /* component: terminal line that types itself */
+      .term { position: absolute; left: 90px; top: 1100px; padding: 30px 38px; border-radius: 26px; background: var(--ink); color: #e8ecef; font-family: "JetBrains Mono", monospace; font-size: 40px; box-shadow: 0 24px 60px rgba(21,25,28,.25); opacity: 0; display: flex; gap: 18px; }
+      .term .pr { color: #7fd49a; }
+      .term .ty { overflow: hidden; white-space: nowrap; width: 0; }
+      /* component: day timeline */
+      .day { position: absolute; left: 90px; right: 90px; top: 640px; }
+      .hours { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--muted); padding-left: 250px; }
+      .lane { display: flex; align-items: center; height: 150px; margin-top: 26px; opacity: 0; }
+      .lane .lb { width: 250px; font-weight: 800; font-size: 44px; }
+      .lane .lb small { display: block; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 24px; color: var(--muted); margin-top: 6px; }
+      .lane .tr { position: relative; flex: 1; height: 100%; border-radius: 22px; background: var(--card); box-shadow: 0 10px 28px rgba(21,25,28,.08); overflow: hidden; }
+      .lane .blk { position: absolute; top: 18px; bottom: 18px; border-radius: 14px; transform-origin: 0 50%; transform: scaleX(0); }
+      .lane.zz .tr { background: transparent; box-shadow: none; border: 5px dashed #cfccc4; }
+      .lane.zz .q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: "Instrument Serif", serif; font-style: italic; font-size: 76px; color: var(--coral); opacity: 0; }
+      /* component: phone mockup */
+      .phone { position: absolute; left: 270px; top: 560px; width: 540px; height: 940px; border-radius: 70px; background: var(--ink); padding: 18px; box-shadow: 0 50px 110px rgba(21,25,28,.3); opacity: 0; }
+      .screen { position: relative; width: 100%; height: 100%; border-radius: 54px; background: #fbfaf7; overflow: hidden; padding: 56px 34px 0; }
+      .app-h { font-weight: 800; font-size: 46px; letter-spacing: -.02em; }
+      .app-s { font-weight: 500; font-size: 26px; color: var(--muted); margin-top: 4px; }
+      .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
+      .qb { position: relative; height: 130px; border-radius: 28px; background: var(--tint); color: var(--teal); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 38px; }
+      .qb .press { position: absolute; inset: 0; border-radius: 28px; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .tap { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 6px solid var(--coral); opacity: 0; }
+      .logs { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; }
+      .log { display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; border-radius: 22px; background: #fff; box-shadow: 0 8px 22px rgba(21,25,28,.08); font-weight: 600; font-size: 30px; opacity: 0; }
+      .log span { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 24px; color: var(--muted); }
+      .who { position: absolute; top: 960px; width: 170px; padding: 20px 0; border-radius: 26px; background: var(--card); box-shadow: 0 16px 40px rgba(21,25,28,.14); text-align: center; font-weight: 800; font-size: 40px; opacity: 0; }
+      .who small { display: block; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 22px; color: var(--teal); margin-top: 6px; }
+      /* shared chrome */
+      #bar { position: absolute; left: 90px; right: 90px; bottom: 300px; display: flex; align-items: center; gap: 10px; }
+      #bar .seg { flex: 1; height: 12px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
+      #bar .seg b { position: absolute; inset: 0; background: var(--teal); transform-origin: 0 50%; transform: scaleX(0); display: block; }
+      #count { position: absolute; right: 90px; bottom: 244px; width: 200px; height: 36px; font-family: "JetBrains Mono", monospace; font-size: 30px; color: var(--muted); }
+      #brand { position: absolute; left: 90px; bottom: 244px; font-weight: 800; font-size: 30px; }
+      .cta-h { top: 700px; text-align: center; }
+      .cta-sub { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font-weight: 800; font-size: 62px; opacity: 0; }
+      .cta-small { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font-weight: 500; font-size: 40px; color: var(--muted); opacity: 0; }
+      /* captions + taglish bubble */
+      #cap { position: absolute; left: 90px; right: 90px; top: 1515px; height: 76px; display: grid; justify-items: center; }
+      #cap .c { grid-area: 1/1; align-self: center; padding: 12px 28px; border-radius: 18px; background: rgba(255,255,255,.92); box-shadow: 0 8px 22px rgba(21,25,28,.08); font-weight: 600; font-size: 40px; white-space: nowrap; opacity: 0; }
+      .bub { position: absolute; left: 50%; top: 1290px; transform: translateX(-50%); padding: 22px 34px; border-radius: 30px 30px 30px 8px; background: var(--ink); color: #fff; font-weight: 800; font-size: 44px; white-space: nowrap; opacity: 0; }
+      .bub .no { position: absolute; left: 24px; right: 24px; top: 50%; height: 7px; margin-top: -3px; border-radius: 4px; background: var(--coral); transform-origin: 0 50%; transform: scaleX(0); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.5" data-width="1080" data-height="1920">
+      <div class="scene" id="s1">
+        <div class="tag" style="top: 640px">EP 01</div>
+        <div class="h" style="top: 710px" id="s1h"></div>
+        <div class="term" id="term"><span class="pr">$</span><span class="ty" id="ty"></span></div>
+      </div>
+      <div class="scene" id="s2">
+        <div class="h sm" style="top: 280px" id="s2h"></div>
+        <div class="day" id="day"><div class="hours"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div></div>
+      </div>
+      <div class="scene" id="s3">
+        <div class="h sm" style="top: 230px; text-align: center" id="s3h"></div>
+        <div class="phone" id="phone"><div class="screen">
+          <div class="app-h">Tiny Toes</div><div class="app-s" id="appSub"></div>
+          <div class="btns" id="btns"></div><div class="logs" id="logs"></div>
+          <div class="tap" id="tap"></div>
+        </div></div>
+        <div class="who" id="who1" style="left: 60px"></div>
+        <div class="who" id="who2" style="right: 60px"></div>
+        <div class="bub" id="bub">“Nagpadede ka na ba?”<i class="no"></i></div>
+      </div>
+      <div class="scene" id="s4">
+        <div class="h cta-h" id="s4h"></div>
+        <div class="cta-sub" id="ctaSub"></div>
+        <div class="cta-small" id="ctaSmall"></div>
+      </div>
+      <div id="bar"></div>
+      <div id="brand">Dev Dad Diary</div>
+      <div id="count"></div>
+      <div id="cap"></div>
+
+      <audio id="music" src="assets/music/lofi-bed.mp3" data-start="0" data-duration="32.5" data-volume="0.09" data-fade-in="0.6" data-fade-out="1.5" data-track-index="1"></audio>
+      <audio id="v1" src="assets/voice/hook.mp3" data-start="0.3" data-duration="4.05" data-volume="1" data-track-index="5"></audio>
+      <audio id="v2" src="assets/voice/day.mp3" data-start="4.8" data-duration="7.55" data-volume="1" data-track-index="5"></audio>
+      <audio id="v3" src="assets/voice/app.mp3" data-start="12.8" data-duration="12.2" data-volume="1" data-track-index="5"></audio>
+      <audio id="v4" src="assets/voice/cta.mp3" data-start="25.5" data-duration="5.49" data-volume="1" data-track-index="5"></audio>
+      <audio id="a0" src="assets/sfx/whoosh.wav" data-start="0.05" data-duration="0.39" data-volume="0.3" data-track-index="2"></audio>
+      <audio id="a1" src="assets/sfx/key.wav" data-start="2.0" data-duration="0.3" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="a2" src="assets/sfx/key.wav" data-start="2.3" data-duration="0.3" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="a3" src="assets/sfx/key.wav" data-start="2.6" data-duration="0.3" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="a4" src="assets/sfx/key.wav" data-start="2.9" data-duration="0.3" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="a5" src="assets/sfx/whoosh.wav" data-start="4.45" data-duration="0.39" data-volume="0.3" data-track-index="4"></audio>
+      <audio id="a6" src="assets/sfx/pop.wav" data-start="4.95" data-duration="0.32" data-volume="0.4" data-track-index="2"></audio>
+      <audio id="a7" src="assets/sfx/pop.wav" data-start="6.45" data-duration="0.32" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="a8" src="assets/sfx/pop.wav" data-start="8.35" data-duration="0.32" data-volume="0.4" data-track-index="4"></audio>
+      <audio id="a9" src="assets/sfx/tick.wav" data-start="11.4" data-duration="0.15" data-volume="0.5" data-track-index="2"></audio>
+      <audio id="a10" src="assets/sfx/whoosh.wav" data-start="12.45" data-duration="0.39" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="a11" src="assets/sfx/tick.wav" data-start="16.7" data-duration="0.15" data-volume="0.55" data-track-index="4"></audio>
+      <audio id="a12" src="assets/sfx/pop.wav" data-start="17.0" data-duration="0.32" data-volume="0.35" data-track-index="2"></audio>
+      <audio id="a13" src="assets/sfx/tick.wav" data-start="18.75" data-duration="0.15" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="a14" src="assets/sfx/pop.wav" data-start="19.05" data-duration="0.32" data-volume="0.35" data-track-index="4"></audio>
+      <audio id="a15" src="assets/sfx/success.wav" data-start="20.85" data-duration="1.4" data-volume="0.4" data-track-index="2"></audio>
+      <audio id="a16" src="assets/sfx/pop.wav" data-start="22.6" data-duration="0.32" data-volume="0.35" data-track-index="3"></audio>
+      <audio id="a17" src="assets/sfx/tick.wav" data-start="24.0" data-duration="0.15" data-volume="0.5" data-track-index="4"></audio>
+      <audio id="a18" src="assets/sfx/whoosh.wav" data-start="25.15" data-duration="0.39" data-volume="0.35" data-track-index="2"></audio>
+      <audio id="a19" src="assets/sfx/ding.wav" data-start="30.1" data-duration="1.6" data-volume="0.3" data-track-index="3"></audio>
+    </div>
+    <script>
+      // ── EPISODE 01 — "I built an app for my baby" ──
+      // Headlines: *words* = teal, _words_ = serif italic accent. Day blocks are [startHour, endHour].
+      const EPISODE = {
+        hook: { headline: "I built an app *for my* _baby_", command: 'git commit -m "new baby"' },
+        day: {
+          headline: "My day, _honestly_",
+          lanes: [
+            { name: "Day job", sub: "9am – 6pm", color: "var(--teal)", blocks: [[9, 18]] },
+            { name: "Freelance", sub: "in between", color: "var(--amber)", blocks: [[7, 8.5], [12, 13], [19, 21.5]] },
+            { name: "Dad duty", sub: "all of it", color: "var(--coral)", blocks: [[0, 24]] },
+          ],
+          sleep: { name: "Sleep", sub: "pending", text: "…someday" },
+        },
+        app: {
+          headline: "So I built _Tiny Toes._", sub: "one tap, logged",
+          buttons: ["Feed", "Sleep", "Diaper", "Milk"],
+          taps: [[0, "Feed", "2:58 am"], [2, "Diaper", "3:10 am"]], // [button index, log label, time]
+          parents: [["Mom", "synced"], ["Dad", "synced"]],
+        },
+        cta: { headline: "Follow the _diary_", sub: "@devdaddiaryph", small: "Building it in public, every week" },
+      };
+      const T = { s1: 0, s2: 4.6, s3: 12.6, s4: 25.3, end: 32.5 };
+      // Captions timed to the voice takes (absolute seconds).
+      const CAPS = [
+        [0.3, 1.6, "I just shipped an app."], [1.97, 2.91, "Not for a client."], [3.25, 4.4, "For my baby."],
+        [4.8, 6.3, "Day job, nine to six."], [6.3, 7.92, "Freelance in the gaps."], [8.3, 10.1, "Dad duty, all of it."],
+        [10.5, 11.1, "Sleep?"], [11.34, 12.4, "Still pending."],
+        [12.8, 14.65, "So I built Tiny Toes."], [14.96, 16.3, "One tap, logged."], [16.66, 18.45, "Feeding at 2:58 a.m."],
+        [18.7, 20.45, "Diaper at 3:10."], [20.78, 22.2, "Mom and Dad, synced."], [22.54, 25.05, "No more “did you feed her yet?”"],
+        [25.5, 27.25, "This is Dev Dad Diary."], [27.65, 29.75, "Building it in public, every week."], [30.05, 32.3, "Follow the diary."],
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const el = (cls, html) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; return d; };
+      const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+      let hlMode = "";
+      const headline = (node, text) => {
+        node.innerHTML = text.split(" ").map((w) => {
+          if (w.startsWith("*")) hlMode = "ac"; if (w.startsWith("_")) hlMode = "it";
+          const cls = "w" + (hlMode ? " " + hlMode : ""), t = w.replace(/^[*_]|[*_]$/g, "");
+          if (w.length > 1 && (w.endsWith("*") || w.endsWith("_"))) hlMode = "";
+          return '<span class="' + cls + '">' + esc(t) + "</span>";
+        }).join(" ");
+        return node.querySelectorAll(".w");
+      };
+      const tl = gsap.timeline({ paused: true });
+      const words = (nodes, at, step = 0.12) => nodes.forEach((n, i) => tl.fromTo(n, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, at + i * step));
+      const show = (id, a, b) => { tl.to(id, { opacity: 1, duration: 0.3 }, a); if (b) tl.to(id, { opacity: 0, duration: 0.3 }, b - 0.3); };
+
+      // scene 1 — hook + terminal typing
+      show("#s1", T.s1, T.s2);
+      words(headline($("s1h"), EPISODE.hook.headline), 0.25);
+      $("ty").textContent = EPISODE.hook.command;
+      tl.fromTo("#term", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, 1.6);
+      tl.to("#ty", { width: EPISODE.hook.command.length * 24.1, duration: 1.2, ease: "steps(" + EPISODE.hook.command.length + ")" }, 1.95);
+
+      // scene 2 — day timeline
+      show("#s2", T.s2, T.s3);
+      words(headline($("s2h"), EPISODE.day.headline), T.s2 + 0.2, 0.15);
+      EPISODE.day.lanes.forEach((ln, i) => {
+        const lane = el("lane", '<div class="lb">' + esc(ln.name) + "<small>" + esc(ln.sub) + '</small></div><div class="tr"></div>');
+        $("day").appendChild(lane);
+        const at = T.s2 + [0.3, 1.8, 3.7][i];
+        tl.fromTo(lane, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, at);
+        ln.blocks.forEach(([a, b], j) => {
+          const blk = el("blk"); blk.style.left = (a / 24) * 100 + "%"; blk.style.width = ((b - a) / 24) * 100 + "%"; blk.style.background = ln.color;
+          lane.querySelector(".tr").appendChild(blk);
+          tl.to(blk, { scaleX: 1, duration: 0.5, ease: "power2.out" }, at + 0.15 + j * 0.15);
+        });
+      });
+      const zz = el("lane zz", '<div class="lb">' + esc(EPISODE.day.sleep.name) + "<small>" + esc(EPISODE.day.sleep.sub) + '</small></div><div class="tr"><div class="q">' + esc(EPISODE.day.sleep.text) + "</div></div>");
+      $("day").appendChild(zz);
+      tl.fromTo(zz, { opacity: 0 }, { opacity: 1, duration: 0.35 }, T.s2 + 5.9);
+      tl.fromTo(zz.querySelector(".q"), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, T.s2 + 6.75);
+
+      // scene 3 — phone mockup with taps
+      show("#s3", T.s3, T.s4);
+      words(headline($("s3h"), EPISODE.app.headline), T.s3 + 0.2, 0.15);
+      $("appSub").textContent = EPISODE.app.sub;
+      const btnEls = EPISODE.app.buttons.map((b) => { const q = el("qb", esc(b) + '<div class="press">' + esc(b) + "</div>"); $("btns").appendChild(q); return q; });
+      tl.fromTo("#phone", { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.2)" }, T.s3 + 1.0);
+      const tapPos = (i) => ({ left: (i % 2 ? 355 : 119) + "px", top: (267 + Math.floor(i / 2) * 148) + "px" });
+      EPISODE.app.taps.forEach(([bi, label, time], k) => {
+        const at = T.s3 + [4.1, 6.15][k], log = el("log", esc(label) + "<span>" + esc(time) + "</span>"); $("logs").appendChild(log);
+        tl.set("#tap", tapPos(bi), at - 0.05);
+        tl.fromTo("#tap", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.5, ease: "power2.out" }, at);
+        tl.to(btnEls[bi].querySelector(".press"), { opacity: 1, duration: 0.1 }, at + 0.05);
+        tl.to(btnEls[bi].querySelector(".press"), { opacity: 0, duration: 0.3 }, at + 0.45);
+        tl.fromTo(log, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, at + 0.35);
+      });
+      EPISODE.app.parents.forEach(([name, st], i) => {
+        const w = $("who" + (i + 1)); w.innerHTML = esc(name) + "<small>" + esc(st) + "</small>";
+        tl.fromTo(w, { opacity: 0, x: i ? 60 : -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, T.s3 + 8.2 + i * 0.25);
+      });
+
+      tl.fromTo("#bub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, T.s3 + 9.95);
+      tl.to("#bub .no", { scaleX: 1, duration: 0.35, ease: "power2.out" }, T.s3 + 11.4);
+      tl.to("#bub", { opacity: 0.45, duration: 0.3 }, T.s3 + 11.8);
+
+      // scene 4 — call to action
+      show("#s4", T.s4);
+      words(headline($("s4h"), EPISODE.cta.headline), T.s4 + 0.25, 0.15);
+      $("ctaSub").textContent = EPISODE.cta.sub; $("ctaSmall").textContent = EPISODE.cta.small;
+      tl.fromTo("#ctaSub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, T.s4 + 0.6);
+      tl.fromTo("#ctaSmall", { opacity: 0 }, { opacity: 1, duration: 0.4 }, T.s4 + 2.4);
+
+      // captions
+      CAPS.forEach(([a, b, t]) => {
+        const c = el("c", esc(t)); $("cap").appendChild(c);
+        tl.fromTo(c, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.15 }, a);
+        tl.to(c, { opacity: 0, duration: 0.12 }, b);
+      });
+
+      // progress bar + counter
+      const cuts = [T.s1, T.s2, T.s3, T.s4, T.end];
+      for (let i = 0; i < 4; i++) {
+        const sg = el("seg", "<b></b>"); $("bar").appendChild(sg);
+        tl.to(sg.firstChild, { scaleX: 1, duration: cuts[i + 1] - cuts[i], ease: "none" }, cuts[i]);
+        const c = document.createElement("span"); c.textContent = "0" + (i + 1) + "/04"; c.style.cssText = "position:absolute;right:0;bottom:0;opacity:0"; $("count").appendChild(c);
+        tl.set(c, { opacity: 1 }, cuts[i] + 0.001); if (i < 3) tl.set(c, { opacity: 0 }, cuts[i + 1]);
+      }
+      tl.set({}, {}, T.end);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

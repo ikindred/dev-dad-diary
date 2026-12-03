@@ -1,0 +1,125 @@
+"""Self-check for build.py. Run: python3 tests/test_build.py"""
+import copy
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import build  # noqa: E402
+
+EP01 = json.loads((ROOT / "episodes/ep01/episode.json").read_text(encoding="utf-8"))
+DURATIONS = {"hook": 4.05, "day": 7.55, "app": 12.2, "cta": 5.49}
+CHAR_SECONDS = 0.1  # synthetic takes: every character lasts this long
+
+
+def rejects(check, ep):
+    try:
+        check(ep)
+    except SystemExit:
+        return True
+    return False
+
+
+def derived_ep01():
+    """ep01 with its timings stripped, the way a new episode is written."""
+    ep = copy.deepcopy(EP01)
+    del ep["duration"]
+    for scene in ep["scenes"]:
+        del scene["start"], scene["voice"]
+        scene["captions"] = [text for _a, _b, text in scene["captions"]]
+    ep["scenes"][2]["captions"][2] = {"say": "Feeding at two fifty eight.", "show": "Feeding at 2:58 a.m."}
+    ep["scenes"][2]["taps"][0]["at"] = "c2+0.05"
+    ep["sfx"] = [["whoosh", "hook-0.15", 0.3], ["whoosh", "day-0.15", 0.3], ["tick", "app.c2+0.05", 0.5]]
+    return ep
+
+
+def synthetic_takes(ep):
+    alignments, durations = {}, {}
+    for scene in ep["scenes"]:
+        count = len(build.script(scene))
+        alignments[scene["id"]] = {
+            "characters": list(build.script(scene)),
+            "character_start_times_seconds": [i * CHAR_SECONDS for i in range(count)],
+            "character_end_times_seconds": [(i + 1) * CHAR_SECONDS for i in range(count)],
+        }
+        durations[scene["id"]] = round(count * CHAR_SECONDS, 2)
+    return durations, alignments
+
+
+def test_ep01_is_valid_and_unchanged_by_resolution():
+    build.check_shape(EP01)
+    assert build.resolve_episode(EP01, DURATIONS, {}) == EP01
+
+
+def test_rejects_wrong_scene_order_and_missing_field():
+    ep = copy.deepcopy(EP01)
+    ep["scenes"] = ep["scenes"][::-1]
+    assert rejects(build.check_shape, ep)
+    ep = copy.deepcopy(EP01)
+    del ep["scenes"][0]["termAt"]
+    assert rejects(build.check_shape, ep)
+
+
+def test_rejects_unknown_sfx_late_caption_and_mixed_timing():
+    assert rejects(build.check_shape, {**EP01, "sfx": [["explosion", 1, 0.5]]})
+    ep = copy.deepcopy(EP01)
+    ep["scenes"][3]["captions"][-1][1] = 99
+    assert rejects(build.check_timing, ep)
+    ep = copy.deepcopy(EP01)
+    del ep["scenes"][1]["start"]
+    assert rejects(build.check_shape, ep)
+
+
+def test_derived_timings_follow_the_takes():
+    source = derived_ep01()
+    build.check_shape(source)
+    durations, alignments = synthetic_takes(source)
+    ep = build.resolve_episode(source, durations, alignments)
+    hook, day, app, cta = ep["scenes"]
+    # "I just shipped an app." is 22 characters; the next caption starts after the joining space
+    assert (hook["start"], hook["voice"]["start"]) == (0, 0.2)
+    assert hook["captions"][0] == [0.2, 2.4, "I just shipped an app."]
+    assert hook["captions"][1][0] == 2.5
+    assert day["start"] == round(0.2 + durations["hook"] + build.SCENE_GAP, 2)
+    assert app["captions"][2][2] == "Feeding at 2:58 a.m."  # shown text, timed from the spoken text
+    assert app["taps"][0]["at"] == round(app["captions"][2][0] + 0.05 - app["start"], 2)
+    assert ep["sfx"] == [["whoosh", 0.0, 0.3], ["whoosh", round(day["start"] - 0.15, 2), 0.3],
+                         ["tick", round(app["captions"][2][0] + 0.05, 2), 0.5]]
+    assert cta["voice"]["start"] + durations["cta"] + build.TAIL <= ep["duration"] < cta["voice"]["start"] + durations["cta"] + build.TAIL + 0.1
+    build.render_html(ep, durations)
+
+
+def test_derived_rejects_script_that_does_not_match_the_take():
+    source = derived_ep01()
+    durations, alignments = synthetic_takes(source)
+    source["scenes"][0]["captions"][0] = "A different line."
+    assert rejects(lambda ep: build.resolve_episode(ep, durations, alignments), source)
+
+
+def test_rejects_anchor_to_missing_caption():
+    ep = copy.deepcopy(EP01)
+    ep["scenes"][0]["termAt"] = "c9"
+    assert rejects(build.resolve_anchors, ep)
+
+
+def test_html_has_no_placeholders_and_one_audio_tag_per_cue():
+    html = build.render_html(EP01, DURATIONS)
+    assert "__" not in re.sub(r"window\.__timelines", "", html)
+    assert html.count("<audio ") == 1 + len(EP01["scenes"]) + len(EP01["sfx"])
+    assert 'data-duration="32.5" data-width="1080"' in html
+
+
+def test_caption_cannot_close_the_script_tag():
+    ep = copy.deepcopy(EP01)
+    ep["scenes"][0]["captions"][0][2] = "</script><script>alert(1)</script>"
+    html = build.render_html(ep, DURATIONS)
+    assert html.count("</script>") == 2  # gsap include + the composition script
+
+
+if __name__ == "__main__":
+    for name, check in list(globals().items()):
+        if name.startswith("test_"):
+            check()
+            print("ok", name)

@@ -1,0 +1,6 @@
+.env
+episodes/*/build/
+episodes/*/out/
+node_modules/
+__pycache__/
+.DS_Store

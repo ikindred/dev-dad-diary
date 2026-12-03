@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "historyId": "a8a2c8f6-af79-45d5-839a-fdea2547b907",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "CLAUDE.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "assets/fonts/caveat-latin-500-normal.woff2": {
+      "hash": "edbfb1a768829d4e85127cd327e59faaec9701cb043e96430938f1f66acf009f",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/ed/edbfb1a768829d4e85127cd327e59faaec9701cb043e96430938f1f66acf009f"
+    },
+    "assets/fonts/caveat-latin-700-normal.woff2": {
+      "hash": "15f9638095ad5ec9816f93d66805ca1a87e71dc5a76b596bfce1c78d4704c405",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/15/15f9638095ad5ec9816f93d66805ca1a87e71dc5a76b596bfce1c78d4704c405"
+    },
+    "assets/fonts/instrument-serif-latin-400-italic.woff2": {
+      "hash": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/5a/5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+    },
+    "assets/fonts/inter-latin-500-normal.woff2": {
+      "hash": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/f3/f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f"
+    },
+    "assets/fonts/inter-latin-600-normal.woff2": {
+      "hash": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/f9/f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    "assets/fonts/inter-latin-800-normal.woff2": {
+      "hash": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/a7/a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    "assets/fonts/jetbrains-mono-latin-500-normal.woff2": {
+      "hash": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/cb/cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+    },
+    "assets/music/lofi-bed.mp3": {
+      "hash": "3bc0910e7e5558c97e54b71a1486c02389d01c8d391c7e636602fab067a93bc7",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/3b/3bc0910e7e5558c97e54b71a1486c02389d01c8d391c7e636602fab067a93bc7"
+    },
+    "assets/sfx/ding.wav": {
+      "hash": "1dd622461259ac214b2b65584d7ab0295455d6e155d994dd7445ef15507ebd43",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/1d/1dd622461259ac214b2b65584d7ab0295455d6e155d994dd7445ef15507ebd43"
+    },
+    "assets/sfx/key.wav": {
+      "hash": "4bae46e60dcd768063a6af5b0d25b7a3cee947f5c1d57154ca313fe1e479a4d1",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/4b/4bae46e60dcd768063a6af5b0d25b7a3cee947f5c1d57154ca313fe1e479a4d1"
+    },
+    "assets/sfx/page.wav": {
+      "hash": "d39dfa88b2b4dafac7a57a0da06dafbc18baf85e9d61013d1e61a2f324445d91",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/d3/d39dfa88b2b4dafac7a57a0da06dafbc18baf85e9d61013d1e61a2f324445d91"
+    },
+    "assets/sfx/pop.wav": {
+      "hash": "83f9e802b2f9057e11f0ad61727ad8eb13531d885b7b4eba20d0687f4d443b69",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/83/83f9e802b2f9057e11f0ad61727ad8eb13531d885b7b4eba20d0687f4d443b69"
+    },
+    "assets/sfx/scribble-short.wav": {
+      "hash": "6ef028dd19e7abe8a3885487d4f59def56b4aa976b78543537f58818eef29e5d",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/6e/6ef028dd19e7abe8a3885487d4f59def56b4aa976b78543537f58818eef29e5d"
+    },
+    "assets/sfx/scribble.wav": {
+      "hash": "88fa486eb156086b002b737187d57fbf1b6938728cef596259bc737758ea6e26",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/88/88fa486eb156086b002b737187d57fbf1b6938728cef596259bc737758ea6e26"
+    },
+    "assets/sfx/success.wav": {
+      "hash": "0eca7df0fd75dc74f961af12f3dfee3c020534928dbea343248f6b1ce3015b76",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/0e/0eca7df0fd75dc74f961af12f3dfee3c020534928dbea343248f6b1ce3015b76"
+    },
+    "assets/sfx/tick.wav": {
+      "hash": "4e5ab48cebc8396814b67e66af477e5456a666d5b89148899e1dce085c1587a8",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/4e/4e5ab48cebc8396814b67e66af477e5456a666d5b89148899e1dce085c1587a8"
+    },
+    "assets/sfx/whoosh.wav": {
+      "hash": "638e0f3f619fbcfd131b00bd0de94369c44e910a4dc354394ecbf2a27b45480a",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/63/638e0f3f619fbcfd131b00bd0de94369c44e910a4dc354394ecbf2a27b45480a"
+    },
+    "assets/voice/app.mp3": {
+      "hash": "39f05c222d6771a94a1c938a340a9bcf4c39de93381d0ccbac4e9dd28849ab0b",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/39/39f05c222d6771a94a1c938a340a9bcf4c39de93381d0ccbac4e9dd28849ab0b"
+    },
+    "assets/voice/cta.mp3": {
+      "hash": "73b7df66593ed34006f59cdeb7ccb25d81d8da6192b7a72155c43c458187fa62",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/73/73b7df66593ed34006f59cdeb7ccb25d81d8da6192b7a72155c43c458187fa62"
+    },
+    "assets/voice/day.mp3": {
+      "hash": "a8a537fa03a1814315eb614dfb350c5f3bde1dc1b7e8c6a132e649be3c5c54ff",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/a8/a8a537fa03a1814315eb614dfb350c5f3bde1dc1b7e8c6a132e649be3c5c54ff"
+    },
+    "assets/voice/hook.mp3": {
+      "hash": "65ea384ccecb9a7a17b3ac7ef58d2d918deb9c762fcf9d70c58ba55eafef07f0",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/65/65ea384ccecb9a7a17b3ac7ef58d2d918deb9c762fcf9d70c58ba55eafef07f0"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "ea6e803865917d9fe91ec5886ebbbec726f6b4fec87efa6c97726b1c80c27251",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/ea/ea6e803865917d9fe91ec5886ebbbec726f6b4fec87efa6c97726b1c80c27251"
+    },
+    "meta.json": {
+      "hash": "1a8871ea416f0c51aeb04dcb69a6b5d124a3c4ecac094296b0c150236fe2e070",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/1a/1a8871ea416f0c51aeb04dcb69a6b5d124a3c4ecac094296b0c150236fe2e070"
+    },
+    "package.json": {
+      "hash": "8ce00f848251a72dd2f765dd0cb9279c12847ae1e5bd48fbdf6b71dcffaaae96",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/8c/8ce00f848251a72dd2f765dd0cb9279c12847ae1e5bd48fbdf6b71dcffaaae96"
+    },
+    "scripts/gen_audio.py": {
+      "hash": "622396c39a46b12ef705e26a085fecf3703d89a76254365e2f3be9a9587d67ad",
+      "content": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/home/.cache/hyperframes/history/a8a2c8f6-af79-45d5-839a-fdea2547b907/blobs/62/622396c39a46b12ef705e26a085fecf3703d89a76254365e2f3be9a9587d67ad"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "68d2823f-7cad-406b-9135-bfea362740cb",
+      "completedAt": 1796315640938,
+      "output": "/private/tmp/claude-501/-Users-kindredinocencio-Documents-Personal-Projects-dev-dad-diary/b04954ed-4c37-420f-8645-6a12436ac29d/scratchpad/orig.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
