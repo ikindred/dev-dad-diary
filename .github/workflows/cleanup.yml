@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Self-check
-        run: python3 tests/test_publish.py
+        run: for t in tests/test_*.py; do python3 "$t" > /dev/null || { echo "FAILED $t"; exit 1; }; done
       - name: Delete expired bucket files
         run: python3 publish.py --cleanup
       - name: Commit deleted stamps

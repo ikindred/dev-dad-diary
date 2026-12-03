@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Self-check
-        run: python3 tests/test_poll.py
+        run: for t in tests/test_*.py; do python3 "$t" > /dev/null || { echo "FAILED $t"; exit 1; }; done
       - name: Poll Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

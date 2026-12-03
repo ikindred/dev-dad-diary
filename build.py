@@ -15,6 +15,8 @@ episode.json timing has two modes, one per episode, never mixed:
 Anchors work in both modes. A beat ("at" or any key ending in "At") is seconds from its scene start, or
 "c2" / "c2+0.35" = start of that scene's caption 2, plus seconds. An sfx time is absolute seconds, or
 "day" / "day-0.15" / "day.c0+0.15" = that scene's start, or its caption 0, plus seconds.
+Optional top-level keys that never reach the video: "caption" and "posts" (post text, see posts.py), and
+"locked": true, which marks a published episode: build.py and the build workflow both refuse to rebuild it.
 """
 import base64
 import hashlib
@@ -28,6 +30,8 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+import posts
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "template"
@@ -124,6 +128,17 @@ def check_shape(ep):
             fail(f"bad sfx cue {cue}: expected [name, time, volume] with a known name")
     if not (TEMPLATE / "assets" / ep["music"]["file"]).exists():
         fail(f"music file not found: {ep['music']['file']}")
+    errors, warnings = posts.validate(ep)
+    if errors:
+        fail("; ".join(errors))
+    for warning in warnings:
+        print(f"warning: {warning}")
+
+
+def check_unlocked(ep, ep_id):
+    """A published episode carries "locked": true: rebuilding it would re-render a video that is already out."""
+    if ep.get("locked"):
+        fail(f"{ep_id} is locked (already published). Set \"locked\": false in episode.json to rebuild it.")
 
 
 def check_timing(ep):
@@ -309,6 +324,7 @@ def main():
         fail(f"episodes/{ep_id}/episode.json not found")
     load_env()
     source = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
+    check_unlocked(source, ep_id)
     check_shape(source)
     durations, alignments = ensure_voice(source, ep_dir, need_alignment=is_derived(source))
     ep = resolve_episode(source, durations, alignments)

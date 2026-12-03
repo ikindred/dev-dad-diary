@@ -30,19 +30,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           INPUT: ${{ inputs.episode }}
-        run: |
-          if [ -n "$INPUT" ]; then
-            ids="$INPUT"
-          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-            ids=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'episodes/*/episode.json' | cut -d/ -f2)
-          else
-            # first push or force push: no usable "before", so look at the head commit only
-            ids=$(git show --name-only --diff-filter=AM --format= HEAD -- 'episodes/*/episode.json' | cut -d/ -f2)
-          fi
-          for id in $ids; do
-            [[ "$id" =~ ^ep[0-9]{2,}$ ]] || { echo "not an episode id: expected epNN"; exit 1; }
-          done
-          echo "episodes=$(printf '%s\n' $ids | jq -R . | jq -sc 'map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+        run: bash scripts/changed-episodes.sh # skips episodes marked "locked": true in episode.json
 
   build:
     needs: changed
@@ -69,7 +57,7 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       - name: Self-check
-        run: python3 tests/test_build.py
+        run: for t in tests/test_*.py; do python3 "$t" > /dev/null || { echo "FAILED $t"; exit 1; }; done
       - name: Install render browser
         run: npx --yes "$(python3 -c 'import build; print(build.HYPERFRAMES)')" browser ensure
       - name: Build
@@ -97,9 +85,11 @@ jobs:
           curl -sS --fail -o /dev/null \
             --form-string chat_id="$TELEGRAM_CHAT_ID" \
             --form-string supports_streaming=true \
-            --form-string caption="$EP preview. Reply \"approve $EP\" or \"reject $EP: note\"." \
+            --form-string caption="$EP preview. Review text and times below." \
             -F video=@"episodes/$EP/out/$EP-preview.mp4" \
             "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo"
+      - name: Send review text to Telegram
+        run: python3 preview.py "$EP" # exact post text per platform, recommended times, reply commands
       - name: Report failure to Telegram
         if: failure()
         env:

@@ -118,6 +118,27 @@ def test_caption_cannot_close_the_script_tag():
     assert html.count("</script>") == 2  # gsap include + the composition script
 
 
+def test_locked_episode_is_refused_and_unlocked_passes():
+    assert rejects(lambda ep: build.check_unlocked(ep, "ep01"), {**EP01, "locked": True})
+    build.check_unlocked({**EP01, "locked": False}, "ep01")
+    build.check_unlocked({k: v for k, v in EP01.items() if k != "locked"}, "ep01")
+
+
+def test_ep01_is_locked_and_still_valid():
+    assert EP01.get("locked") is True
+    build.check_shape(EP01)
+
+
+def test_locked_and_posts_never_reach_the_html():
+    ep = {**EP01, "locked": True, "posts": {"facebook": {"text": "SECRET-POST-TEXT"}}}
+    assert "SECRET-POST-TEXT" not in build.render_html(ep, DURATIONS)
+
+
+def test_posts_errors_stop_the_build_and_warnings_do_not():
+    assert rejects(build.check_shape, {**EP01, "posts": {"instagram": {"text": ""}}})
+    build.check_shape({**EP01, "posts": {"tiktok": {"text": "x" * 2300}}})  # a warning, not a failure
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

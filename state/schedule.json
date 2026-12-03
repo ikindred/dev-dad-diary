@@ -1,0 +1,22 @@
+{
+  "posts": [
+    {
+      "episode": "ep01",
+      "platform": "instagram",
+      "at": "2026-12-03T23:48:00Z",
+      "post": "6b11e0dad772953af2f801d4"
+    },
+    {
+      "episode": "ep01",
+      "platform": "facebook",
+      "at": "2026-12-04T00:15:00Z",
+      "post": "6b11e0dad821610a5dad5292"
+    },
+    {
+      "episode": "ep01",
+      "platform": "tiktok",
+      "at": "2026-12-04T09:22:00Z",
+      "post": "6b11e0dac42a27d9c33799a4"
+    }
+  ]
+}

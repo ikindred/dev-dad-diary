@@ -1,19 +1,29 @@
 #!/usr/bin/env python3
-"""Publish an approved episode, and clean up afterwards. Run by .github/workflows/publish.yml and cleanup.yml.
+"""Publish approved episodes, and clean up afterwards. Run by .github/workflows/publish.yml and cleanup.yml.
 
-Usage: python3 publish.py ep01 [--video path]   upload, queue on Facebook, Instagram and TikTok, report to Telegram
-       python3 publish.py --cleanup             delete bucket files published more than RETENTION_DAYS ago
+Usage: python3 publish.py ep02 [ep03 ...] [--when now|"YYYY-MM-DD HH:mm"] [--video-dir DIR]
+           upload, schedule on Facebook, Instagram and TikTok, report to Telegram
+       python3 publish.py --cleanup
+           delete bucket files whose last post went out RETENTION_DAYS ago
 
 Needs SUPABASE_URL, SUPABASE_SERVICE_KEY, BUFFER_API_KEY (scopes: posts:write, account:read, assets:write,
 assets:read), TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Optional: BUFFER_ORGANIZATION_ID (when the key sees several
 organizations), BUFFER_CHANNEL_IDS (comma separated, when an organization has several channels per network).
 
-Flow: the mp4 goes to the public Supabase bucket, Buffer downloads it from that URL as an asset, then one
-post per network is queued at the next free slot of that channel's schedule. Buffer keeps the asset for as long as
-a post uses it, so the bucket copy is only needed until Buffer has it. Post text is episode.json "caption", else "title".
+When to post:
+  no --when   the recommended slot per network from schedule.json: next free slot, weekends skipped, one post per
+              network per day, counting what state/schedule.json already holds. Several episodes are placed in turn.
+  --when now  share immediately (Buffer shareNow).
+  --when T    that time, Manila time (the schedule.json timezone), on all three networks.
+Explicit times and "now" ignore the rules: they are scheduled anyway and the confirmation says which rule they break.
 
-State is episodes/epNN/published.json, committed by the workflow. A network that already has a post is skipped, so
-an approve sent twice, or a rerun after a partial failure, never posts twice. YouTube stays manual.
+Flow: the mp4 goes to the public Supabase bucket, Buffer downloads it from that URL as an asset, then one post per
+network is created with its own text (posts.py). Buffer keeps the asset for as long as a post uses it, so the bucket
+copy is kept until RETENTION_DAYS after the last scheduled post, then cleanup deletes it.
+
+State is episodes/epNN/published.json (posts, delete_after) and state/schedule.json (booked slots), committed by the
+workflow. A network that already has a post is skipped, so an approve sent twice, or a rerun after a partial failure,
+never posts twice. YouTube stays manual.
 """
 import argparse
 import json
@@ -29,12 +39,14 @@ from pathlib import Path
 
 import build
 import poll
+import posts
+import schedule
 
 ROOT = Path(__file__).resolve().parent
 BUCKET = "ddd-videos"
-RETENTION_DAYS = 3
-DISPLAY_ZONE = timezone(timedelta(hours=8))  # Telegram messages show times in UTC+8; state files stay UTC
-SERVICES = ("facebook", "instagram", "tiktok")
+RETENTION_DAYS = 3  # counted from the last scheduled post, never from approval
+SERVICES = schedule.PLATFORMS
+NOW = "now"
 NOTIFICATION_ONLY = {("instagram", "profile"), ("facebook", "group")}  # Buffer rejects automatic publishing here
 POST_METADATA = {
     "facebook": "metadata: { facebook: { type: reel } }",
@@ -179,21 +191,29 @@ def wait_for_asset(org, asset_id):
     raise RuntimeError(f"buffer: asset {asset_id} still processing after {sum(ASSET_POLL_SECONDS)} s")
 
 
-def create_post(channel, text, asset_id):
-    """Queue one reel on the channel's next free slot. -> {"id", "dueAt"}."""
+def timing(when):
+    """GraphQL for when the post goes out: shareNow, or customScheduled at an exact UTC time."""
+    if when == NOW:
+        return "mode: shareNow"
+    return f"mode: customScheduled dueAt: {gql_string(schedule.iso(when))}"
+
+
+def create_post(channel, text, asset_id, when):
+    """Create one reel, now (when == "now") or at the given UTC datetime. -> {"id", "dueAt"}."""
     query = (
         f"mutation {{ createPost(input: {{ text: {gql_string(text)} channelId: {gql_string(channel['id'])} "
-        f"schedulingType: {scheduling_type(channel)} mode: addToQueue "
+        f"schedulingType: {scheduling_type(channel)} {timing(when)} "
         f"assets: [{{ video: {{ id: {gql_string(asset_id)} }} }}] {POST_METADATA[channel['service']]} }}) "
         "{ __typename ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }"
     )
     result = buffer_query(query)["createPost"]
     if not result.get("post"):
         raise RuntimeError(f"buffer {result['__typename']}: {result.get('message', 'no message')}")
-    return {"id": result["post"]["id"], "dueAt": result["post"]["dueAt"]}
+    due = result["post"].get("dueAt") or schedule.iso(now() if when == NOW else when)
+    return {"id": result["post"]["id"], "dueAt": due}
 
 
-# --- State and flow ---------------------------------------------------------------------------------------------
+# --- State ------------------------------------------------------------------------------------------------------
 
 def state_path(ep):
     return ROOT / "episodes" / ep / "published.json"
@@ -204,40 +224,65 @@ def load_state(ep):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"posts": {}}
 
 
-def save_state(ep, state):
+def deletion_time(state, days=RETENTION_DAYS):
+    """`days` after the last scheduled post; an upload that never got a post counts from the upload."""
+    dues = [schedule.as_utc(p["dueAt"]) for p in state.get("posts", {}).values()]
+    base = max(dues) if dues else schedule.as_utc(state["uploaded_at"])
+    return base + timedelta(days=days)
+
+
+def write_state(ep, state):
     state_path(ep).write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    return state
 
 
-def post_everywhere(ep, state, pending, chosen, text, asset_id):
-    """Queue the post on each pending network, saving state after each so a crash never repeats one."""
+def save_state(ep, state):
+    """Write the state of an upload or post, refreshing delete_after from the scheduled times."""
+    if state.get("storage_path"):
+        state = {**state, "delete_after": schedule.iso(deletion_time(state))}
+    return write_state(ep, state)
+
+
+# --- Flow -------------------------------------------------------------------------------------------------------
+
+def plan_times(ep, pending, when, rules, booked, moment):
+    """-> ({service: "now" | datetime}, notes). Recommended slots follow the rules; explicit times only get notes."""
+    others = [p for p in booked if p["episode"] != ep]
+    if when is None:
+        return {service: slot for _e, service, slot in schedule.recommend([ep], rules, others, moment, pending)}, []
+    target = NOW if when == NOW else schedule.parse_when(when, rules, moment)
+    stamp = moment if when == NOW else target
+    notes = [note for service in pending for note in schedule.rule_notes(service, stamp, rules, others, ep)]
+    return {service: target for service in pending}, notes
+
+
+def post_everywhere(ep, state, plan, chosen, episode, asset_id, booked):
+    """Create the post on each network in `plan`, saving state after each so a crash never repeats one."""
     failures = {}
-    for service in pending:
+    for service, when in plan.items():
         try:
-            post = create_post(chosen[service], text, asset_id)
+            post = create_post(chosen[service], posts.platform_text(episode, service), asset_id, when)
         except RuntimeError as err:
             failures[service] = str(err)
             continue
-        state = {**state, "posts": {**state["posts"], service: post}}
-        save_state(ep, state)
+        state = save_state(ep, {**state, "posts": {**state["posts"], service: post}})
+        booked = schedule.book(booked, ep, service, schedule.as_utc(post["dueAt"]), post["id"])
+        schedule.save_booked(booked)
     return state, failures
 
 
-def local_time(iso):
-    """'2026-12-03T23:48:00.000Z' -> 'Dec 4, 7:48 AM' in the channel owner's time (UTC+8, no daylight saving)."""
-    moment = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(DISPLAY_ZONE)
-    return f"{moment:%b} {moment.day}, {moment.hour % 12 or 12}:{moment:%M} {'AM' if moment.hour < 12 else 'PM'}"
-
-
-def summary(ep, state, failures):
-    queued = ", ".join(f"{s} {local_time(p['dueAt'])}" for s, p in state["posts"].items())
-    lines = [f"{ep} queued (UTC+8): {queued}."]
+def summary(ep, state, failures, rules, notes=()):
+    lines = [f"{ep} scheduled ({rules['name']} time):"]
+    lines += [f"{service}: {schedule.label(schedule.as_utc(p['dueAt']), rules)}" for service, p in state["posts"].items()]
+    if notes:
+        lines.append(f"Note: {'; '.join(notes)}.")
     lines += [f"Failed {service}: {reason}" for service, reason in failures.items()]
     lines.append("YouTube stays manual.")
     return "\n".join(lines)
 
 
-def publish(ep, video):
-    """-> exit code: 0 when every network has a post, 1 when some failed."""
+def publish(ep, video, when=None):
+    """-> exit code: 0 when every network has a post, 1 when some failed. `when`: None, "now" or "YYYY-MM-DD HH:mm"."""
     chat = os.environ["TELEGRAM_CHAT_ID"].strip()
     state = load_state(ep)
     pending = [service for service in SERVICES if service not in state["posts"]]
@@ -245,48 +290,63 @@ def publish(ep, video):
         poll.reply(chat, f"{ep} is already published.")
         return 0
     episode = json.loads((ROOT / "episodes" / ep / "episode.json").read_text(encoding="utf-8"))
+    errors, _warnings = posts.validate(episode)
+    if errors:
+        poll.reply(chat, f"{ep} not published: " + "; ".join(errors))
+        return 1
+    if not Path(video).exists():
+        poll.reply(chat, f"{ep} not published: no video at {video}. The build artifact may have expired; rebuild {ep}.")
+        return 1
+    try:
+        rules = schedule.load_rules()
+        booked = schedule.load_booked()
+        plan, notes = plan_times(ep, pending, when, rules, booked, now())
+    except schedule.ScheduleError as err:
+        poll.reply(chat, f"{ep} not published: {err}")
+        return 1
     object_path = f"{ep}/{ep}.mp4"
     url = upload_video(video, object_path)
-    state = {**state, "storage_path": object_path, "uploaded_at": now().isoformat(), "deleted_at": None}
-    save_state(ep, state)  # recorded before Buffer runs, so cleanup finds the file even if a later step fails
-    org = organization_id()
+    state = save_state(ep, {**state, "storage_path": object_path, "uploaded_at": now().isoformat(), "deleted_at": None})
+    org = organization_id()  # state is recorded before Buffer runs, so cleanup finds the file if a later step fails
     only = {i.strip() for i in os.environ.get("BUFFER_CHANNEL_IDS", "").split(",") if i.strip()}
     chosen, problems = pick_channels(fetch_channels(org), only)
-    postable = [service for service in pending if service in chosen]
-    failures = {service: problems[service] for service in pending if service in problems}
+    postable = {service: moment for service, moment in plan.items() if service in chosen}
+    failures = {service: problems[service] for service in plan if service in problems}
     if postable:
         asset_id = upload_asset(org, url, f"{ep}.mp4")
-        text = (episode.get("caption") or episode["title"]).strip()
-        state, post_failures = post_everywhere(ep, state, postable, chosen, text, asset_id)
+        state, post_failures = post_everywhere(ep, state, postable, chosen, episode, asset_id, booked)
         failures = {**failures, **post_failures}
-    poll.reply(chat, summary(ep, state, failures))
+    poll.reply(chat, summary(ep, state, failures, rules, notes))
     return 1 if failures else 0
 
 
 def cleanup(days=RETENTION_DAYS):
-    """Delete bucket files older than `days`. -> (episodes cleaned, {episode: error})."""
+    """Delete bucket files whose deletion time has passed. -> (episodes cleaned, {episode: error})."""
     cleaned, errors = [], {}
     for path in sorted(ROOT.glob("episodes/*/published.json")):
         ep = path.parent.name
         state = json.loads(path.read_text(encoding="utf-8"))
         if state.get("deleted_at") or not state.get("storage_path"):
             continue
-        if now() - datetime.fromisoformat(state["uploaded_at"]) < timedelta(days=days):
+        due = schedule.as_utc(state["delete_after"]) if state.get("delete_after") else deletion_time(state, days)
+        if now() < due:
             continue
         try:
             delete_video(state["storage_path"])
         except RuntimeError as err:
             errors[ep] = str(err)
             continue
-        save_state(ep, {**state, "deleted_at": now().isoformat()})
+        write_state(ep, {**state, "deleted_at": now().isoformat()})  # keeps delete_after as it was
         cleaned.append(ep)
     return cleaned, errors
 
 
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("episode", nargs="?", help="episode id, for example ep01")
-    parser.add_argument("--video", help="final mp4 (default episodes/epNN/out/epNN.mp4)")
+    parser.add_argument("episodes", nargs="*", help="episode ids, for example ep02 ep03")
+    parser.add_argument("--when", default="", help='"now" or "YYYY-MM-DD HH:mm" (Manila time); default: recommended slots')
+    parser.add_argument("--video", help="final mp4 for a single episode")
+    parser.add_argument("--video-dir", help="folder holding epNN/epNN.mp4 per episode (default episodes/epNN/out)")
     parser.add_argument("--cleanup", action="store_true", help="delete expired bucket files instead of publishing")
     args = parser.parse_args(argv)
     build.load_env()
@@ -296,10 +356,21 @@ def main(argv):
         for ep, reason in errors.items():
             print(f"{ep}: {reason}", file=sys.stderr)
         return 1 if errors else 0
-    if not args.episode or not EPISODE_ID.match(args.episode):
-        parser.error("expected an episode id like ep01, or --cleanup")
-    video = args.video or ROOT / "episodes" / args.episode / "out" / f"{args.episode}.mp4"
-    return publish(args.episode, video)
+    if not args.episodes or not all(EPISODE_ID.match(ep) for ep in args.episodes):
+        parser.error("expected episode ids like ep01, or --cleanup")
+    if len(args.episodes) > 1 and (args.when.strip() or args.video):
+        parser.error("--when and --video work with one episode; a batch uses the recommended slots")
+    when = args.when.strip() or None
+    codes = []
+    for ep in args.episodes:
+        if args.video:
+            video = args.video
+        elif args.video_dir:
+            video = Path(args.video_dir) / ep / f"{ep}.mp4"
+        else:
+            video = ROOT / "episodes" / ep / "out" / f"{ep}.mp4"
+        codes.append(publish(ep, video, when))
+    return 1 if any(codes) else 0
 
 
 if __name__ == "__main__":

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Poll Telegram for replies. Run by .github/workflows/poll.yml every 10 minutes.
 
-  approve epNN        dispatch publish.yml for epNN
-  reject epNN: note   open a GitHub issue carrying the note
-  anything else       append to ideas.md and push it
+  approve epNN                      dispatch publish.yml: recommended slot per network (schedule.json)
+  approve epNN now                  publish immediately
+  approve epNN YYYY-MM-DD HH:mm     that time (schedule.json timezone, Manila), all three networks
+  approve epNN epMM ...             batch at recommended slots, staggered one per network per day
+  reject epNN: note                 open a GitHub issue carrying the note
+  anything else                     append to ideas.md and push it
 
 Only messages from TELEGRAM_CHAT_ID are read. Needs TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID and, for approve and
-reject, an authenticated `gh` (GH_TOKEN in CI).
+reject, an authenticated `gh` (GH_TOKEN in CI). This script writes no state: slot state is written by publish.yml.
 
 State lives in Telegram: it keeps updates until a getUpdates call passes an offset past them. A run confirms
 only after handling, so a crash re-reads the messages. Handling is therefore at-least-once: publish.yml must
@@ -20,17 +23,21 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 import build
+import schedule
 
 ROOT = Path(__file__).resolve().parent
 IDEAS = ROOT / "ideas.md"
 MESSAGE_LIMIT = 4000  # Telegram caps a message at 4096 characters
-USAGE = 'Say "approve epNN" or "reject epNN: note". Anything else is saved to ideas.md.'
 COMMAND_WORD = re.compile(r"^/?(approve|reject)\b", re.I)
-COMMAND = re.compile(r"^/?(approve|reject)(?:@\w+)?\s+(ep\d{2,})(?:\s*:\s*(.*))?$", re.I | re.S)
-BOT = ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
+APPROVE = re.compile(r"^/?approve(?:@\w+)?\s+(.+)$", re.I | re.S)
+REJECT = re.compile(r"^/?reject(?:@\w+)?\s+(ep\d{2,})(?:\s*:\s*(.*))?$", re.I | re.S)
+EPISODE = re.compile(r"ep\d{2,}", re.I)
+WHEN_TOKEN = re.compile(r"\d{4}-\d{2}-\d{2}T\d{1,2}:\d{2}")  # "2026-12-10T18:30" as one word
+BOT =["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
 
 
 def api(method, **params):
@@ -48,12 +55,50 @@ def api(method, **params):
     return body["result"]
 
 
+def command_help(ep="epNN", other="epMM"):
+    return (
+        f"approve {ep}  (recommended slot per platform)\n"
+        f"approve {ep} now  (publish immediately)\n"
+        f"approve {ep} YYYY-MM-DD HH:mm  (that Manila time, all 3 platforms)\n"
+        f"approve {ep} {other} ...  (batch, recommended slots, staggered)\n"
+        f"reject {ep}: note"
+    )
+
+
+USAGE = f"Commands:\n{command_help()}\nAnything else is saved to ideas.md."
+
+
+def parse_approve(rest):
+    """'ep02 ep03' / 'ep02 now' / 'ep02 2026-12-10 18:30' -> ((episodes), when) or None when it is not a command."""
+    tokens = rest.split()
+    episodes = []
+    while tokens and EPISODE.fullmatch(tokens[0]):
+        episodes.append(tokens.pop(0).lower())
+    if not episodes:
+        return None
+    if not tokens:
+        return tuple(dict.fromkeys(episodes)), None
+    if len(tokens) == 1 and tokens[0].lower() == "now":
+        return tuple(dict.fromkeys(episodes)), "now"
+    if len(tokens) == 1 and WHEN_TOKEN.fullmatch(tokens[0]):
+        return tuple(dict.fromkeys(episodes)), tokens[0]
+    if len(tokens) == 2 and re.fullmatch(r"[\d:-]+", tokens[0]) and re.fullmatch(r"[\d:]+", tokens[1]):
+        return tuple(dict.fromkeys(episodes)), f"{tokens[0]} {tokens[1]}"
+    return None
+
+
 def classify(text):
-    """-> (kind, arg, note): ("approve", "ep01", note), ("reject", "ep01", note), ("usage", None, None) or ("idea", text, None)."""
+    """-> (kind, arg, note).
+    ("approve", (("ep01",), when), "") where when is None, "now" or "YYYY-MM-DD HH:mm";
+    ("reject", "ep01", note); ("usage", None, None) for a mistyped command; ("idea", text, None)."""
     text = text.strip()
-    match = COMMAND.match(text)
+    match = APPROVE.match(text)
     if match:
-        return match.group(1).lower(), match.group(2).lower(), (match.group(3) or "").strip()
+        parsed = parse_approve(match.group(1))
+        return ("approve", parsed, "") if parsed else ("usage", None, None)
+    match = REJECT.match(text)
+    if match:
+        return "reject", match.group(1).lower(), (match.group(2) or "").strip()
     if COMMAND_WORD.match(text):
         return "usage", None, None  # "approve ep01 thanks" is a typo, not an idea
     return "idea", text, None
@@ -72,10 +117,25 @@ def require_episode(ep):
         raise ValueError(f"No episode {ep}.")
 
 
-def approve(ep):
-    require_episode(ep)
-    run("publish dispatch", ["gh", "workflow", "run", "publish.yml", "-f", f"episode={ep}"])
-    return f"{ep} approved. Publishing."
+def now():
+    return datetime.now(timezone.utc).replace(microsecond=0)
+
+
+def approve(episodes, when):
+    """Check everything that can be checked now, so a mistake is answered in minutes, then dispatch publish.yml."""
+    for ep in episodes:
+        require_episode(ep)
+    if len(episodes) > 1 and when:
+        raise ValueError("A time or 'now' works with one episode. A batch always uses the recommended slots.")
+    rules = schedule.load_rules()
+    if when and when != "now":
+        timed = schedule.parse_when(when, rules, now())  # raises with a clear message for past or malformed times
+        where = f"for {schedule.label(timed, rules)} ({rules['name']})"
+    else:
+        where = "now" if when else "at the recommended slots"
+    command = ["gh", "workflow", "run", "publish.yml", "-f", f"episodes={' '.join(episodes)}"]
+    run("publish dispatch", command + (["-f", f"when={when}"] if when else []))
+    return f"{' '.join(episodes)} approved. Publishing {where}. I will confirm the times."
 
 
 def reject(ep, note):
@@ -97,7 +157,7 @@ def add_idea(text):
 def handle(text):
     kind, arg, note = classify(text)
     if kind == "approve":
-        return approve(arg)
+        return approve(*arg)
     if kind == "reject":
         return reject(arg, note)
     if kind == "idea":
@@ -105,12 +165,31 @@ def handle(text):
     return USAGE
 
 
+def split_message(text, limit=MESSAGE_LIMIT):
+    """Cut at line ends so each part fits Telegram's cap; a single longer line is cut hard."""
+    parts, current = [], ""
+    for line in text.split("\n"):
+        while len(line) > limit:
+            if current:
+                parts.append(current)
+                current = ""
+            parts.append(line[:limit])
+            line = line[limit:]
+        if current and len(current) + 1 + len(line) > limit:
+            parts.append(current)
+            current = line
+        else:
+            current = f"{current}\n{line}" if current else line
+    return [*parts, current] if current or not parts else parts
+
+
 def reply(chat, text):
     """A reply that cannot be sent must not stop the run: the work is done, and a retry would repeat it."""
-    try:
-        api("sendMessage", chat_id=chat, text=text[:MESSAGE_LIMIT], disable_web_page_preview="true")
-    except RuntimeError as err:
-        print(err, file=sys.stderr)
+    for part in split_message(text):
+        try:
+            api("sendMessage", chat_id=chat, text=part, disable_web_page_preview="true")
+        except RuntimeError as err:
+            print(err, file=sys.stderr)
 
 
 def main():
