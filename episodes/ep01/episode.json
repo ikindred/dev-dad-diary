@@ -1,5 +1,6 @@
 {
   "number": 1,
+  "locked": true,
   "title": "I built an app for my baby",
   "duration": 32.5,
   "music": { "file": "music/lofi-bed.mp3", "volume": 0.09, "fadeIn": 0.6, "fadeOut": 1.5 },
