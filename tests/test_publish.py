@@ -28,8 +28,9 @@ CHANNELS = [
 class World:
     """A temp repo plus scripted Supabase and Buffer. Every request is recorded in self.requests."""
 
-    def __init__(self, channels=CHANNELS, asset_replies=None, rejects=()):
+    def __init__(self, channels=CHANNELS, asset_replies=None, rejects=(), bucket_exists=True):
         self.requests, self.sent, self.channels, self.rejects = [], [], channels, set(rejects)
+        self.bucket_exists = bucket_exists
         self.asset_replies = list(asset_replies or [(200, {"id": "asset-1", "status": "ready"})])
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
@@ -48,7 +49,12 @@ class World:
 
     def http(self, method, url, headers, body=None, timeout=60):
         self.requests.append((method, url, body))
+        if url.endswith("/storage/v1/bucket"):
+            self.bucket_exists = True
+            return 200, b"{}"
         if "/storage/v1/object/" in url:
+            if not self.bucket_exists:
+                raise RuntimeError('POST proj.supabase.co: HTTP 400 {"error":"Bucket not found","code":"NoSuchBucket"}')
             return 200, b"{}"
         if url == publish.BUFFER_UPLOADS:
             status, asset = self.asset_replies[0]
@@ -127,6 +133,17 @@ def test_publish_uploads_then_queues_every_network_and_reports():
     assert json.loads(upload_call[2])["url"] == public
     assert set(state["posts"]) == {"facebook", "instagram", "tiktok"} and state["storage_path"] == "ep01/ep01.mp4"
     assert "ep01 queued" in sent[0] and "YouTube stays manual" in sent[0]
+
+
+def test_missing_bucket_is_created_public_then_the_upload_is_retried():
+    world = World(bucket_exists=False)
+    try:
+        assert publish.publish("ep01", world.video) == 0
+        calls = [(m, u.rsplit("/storage/v1/", 1)[1], b) for m, u, b in world.requests if "/storage/v1/" in u]
+    finally:
+        world.close()
+    assert [c[1] for c in calls] == ["object/ddd-videos/ep01/ep01.mp4", "bucket", "object/ddd-videos/ep01/ep01.mp4"]
+    assert json.loads(calls[1][2]) == {"id": "ddd-videos", "name": "ddd-videos", "public": True}
 
 
 def test_second_approve_posts_nothing():

@@ -75,11 +75,24 @@ def storage_headers(content_type):
     return {"Authorization": f"Bearer {key}", "apikey": key, "Content-Type": content_type}
 
 
+def create_bucket():
+    base = os.environ["SUPABASE_URL"].rstrip("/")
+    body = json.dumps({"id": BUCKET, "name": BUCKET, "public": True}).encode()
+    http("POST", f"{base}/storage/v1/bucket", storage_headers("application/json"), body)
+
+
 def upload_video(video, object_path):
-    """Upload (replacing any earlier copy) and return the public URL."""
+    """Upload (replacing any earlier copy) and return the public URL. Creates the public bucket on first use."""
     base = os.environ["SUPABASE_URL"].rstrip("/")
     headers = {**storage_headers("video/mp4"), "x-upsert": "true"}
-    http("POST", f"{base}/storage/v1/object/{BUCKET}/{object_path}", headers, Path(video).read_bytes(), timeout=300)
+    url, data = f"{base}/storage/v1/object/{BUCKET}/{object_path}", Path(video).read_bytes()
+    try:
+        http("POST", url, headers, data, timeout=300)
+    except RuntimeError as err:
+        if "NoSuchBucket" not in str(err):
+            raise
+        create_bucket()
+        http("POST", url, headers, data, timeout=300)
     return f"{base}/storage/v1/object/public/{BUCKET}/{object_path}"
 
 
