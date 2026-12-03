@@ -146,6 +146,13 @@ def test_missing_bucket_is_created_public_then_the_upload_is_retried():
     assert json.loads(calls[1][2]) == {"id": "ddd-videos", "name": "ddd-videos", "public": True}
 
 
+def test_due_times_are_shown_in_utc_plus_8():
+    assert publish.local_time("2026-12-03T23:48:00.000Z") == "Dec 4, 7:48 AM"
+    assert publish.local_time("2026-12-04T09:22:00.000Z") == "Dec 4, 5:22 PM"
+    assert publish.local_time("2026-12-04T04:00:00Z") == "Dec 4, 12:00 PM"
+    assert publish.local_time("2026-12-04T16:05:00Z") == "Dec 5, 12:05 AM"
+
+
 def test_second_approve_posts_nothing():
     world = World()
     try:

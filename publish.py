@@ -33,6 +33,7 @@ import poll
 ROOT = Path(__file__).resolve().parent
 BUCKET = "ddd-videos"
 RETENTION_DAYS = 3
+DISPLAY_ZONE = timezone(timedelta(hours=8))  # Telegram messages show times in UTC+8; state files stay UTC
 SERVICES = ("facebook", "instagram", "tiktok")
 NOTIFICATION_ONLY = {("instagram", "profile"), ("facebook", "group")}  # Buffer rejects automatic publishing here
 POST_METADATA = {
@@ -221,8 +222,15 @@ def post_everywhere(ep, state, pending, chosen, text, asset_id):
     return state, failures
 
 
+def local_time(iso):
+    """'2026-12-03T23:48:00.000Z' -> 'Dec 4, 7:48 AM' in the channel owner's time (UTC+8, no daylight saving)."""
+    moment = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(DISPLAY_ZONE)
+    return f"{moment:%b} {moment.day}, {moment.hour % 12 or 12}:{moment:%M} {'AM' if moment.hour < 12 else 'PM'}"
+
+
 def summary(ep, state, failures):
-    lines = [f"{ep} queued: " + ", ".join(f"{s} (due {p['dueAt']})" for s, p in state["posts"].items()) + "."]
+    queued = ", ".join(f"{s} {local_time(p['dueAt'])}" for s, p in state["posts"].items())
+    lines = [f"{ep} queued (UTC+8): {queued}."]
     lines += [f"Failed {service}: {reason}" for service, reason in failures.items()]
     lines.append("YouTube stays manual.")
     return "\n".join(lines)
