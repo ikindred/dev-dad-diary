@@ -51,6 +51,34 @@
       .log span { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 24px; color: var(--muted); }
       .who { position: absolute; top: 960px; width: 170px; padding: 20px 0; border-radius: 26px; background: var(--card); box-shadow: 0 16px 40px rgba(21,25,28,.14); text-align: center; font-weight: 800; font-size: 40px; opacity: 0; }
       .who small { display: block; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 22px; color: var(--teal); margin-top: 6px; }
+      /* component: list (numbered cards) */
+      .list { position: absolute; left: 90px; right: 90px; top: 600px; display: flex; flex-direction: column; gap: 22px; }
+      .li { display: flex; align-items: center; gap: 28px; padding: 30px 34px; border-radius: 28px; background: var(--card); box-shadow: 0 10px 28px rgba(21,25,28,.08); opacity: 0; }
+      .li .n { flex: none; width: 78px; height: 78px; border-radius: 22px; background: var(--tint); color: var(--teal); display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 40px; }
+      .li .tx { font-weight: 800; font-size: 44px; line-height: 1.1; letter-spacing: -.02em; }
+      .li .tx small { display: block; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 26px; letter-spacing: 0; color: var(--muted); margin-top: 8px; }
+      /* component: quote */
+      .qmark { position: absolute; left: 80px; top: 400px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 360px; line-height: .8; color: var(--teal); opacity: 0; }
+      .qt { position: absolute; left: 90px; right: 90px; top: 620px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 92px; line-height: 1.12; letter-spacing: -.01em; }
+      .qt .w { display: inline-block; opacity: 0; }
+      .qt .w.ac { color: var(--teal); }
+      .qby { position: absolute; left: 90px; right: 90px; top: 1300px; font-family: "JetBrains Mono", monospace; font-size: 36px; color: var(--teal); opacity: 0; }
+      /* component: compare (two cards) */
+      .cmp { position: absolute; left: 90px; right: 90px; top: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch; }
+      .col { padding: 40px 36px; border-radius: 32px; background: var(--card); box-shadow: 0 16px 40px rgba(21,25,28,.1); opacity: 0; }
+      .col.r { background: var(--teal); color: #fff; box-shadow: 0 24px 60px rgba(11,110,117,.3); }
+      .col .ct { font-weight: 800; font-size: 50px; letter-spacing: -.02em; }
+      .col.l .ct { color: var(--muted); }
+      .col .row { display: flex; gap: 16px; align-items: flex-start; margin-top: 24px; font-weight: 600; font-size: 34px; line-height: 1.2; opacity: 0; }
+      .col .row svg { flex: none; width: 38px; height: 38px; margin-top: 1px; }
+      .vs { position: absolute; left: 50%; top: -48px; width: 96px; height: 96px; margin-left: -48px; border-radius: 50%; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: 34px; opacity: 0; }
+      /* component: stat (big number) */
+      .stat { position: absolute; left: 90px; right: 90px; top: 620px; padding: 90px 40px 80px; border-radius: 48px; background: var(--card); box-shadow: 0 24px 60px rgba(21,25,28,.12); text-align: center; }
+      .sv { display: grid; justify-items: center; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: var(--teal); }
+      .sv span { grid-area: 1/1; white-space: nowrap; opacity: 0; }
+      .sv em { font-family: "Instrument Serif", serif; font-weight: 400; font-size: .5em; letter-spacing: 0; }
+      .sl { margin-top: 44px; font-weight: 600; font-size: 44px; opacity: 0; }
+      .sbar { display: block; width: 240px; height: 10px; margin: 40px auto 0; border-radius: 5px; background: var(--amber); transform-origin: 50% 50%; transform: scaleX(0); }
       /* shared chrome */
       #bar { position: absolute; left: 90px; right: 90px; bottom: 300px; display: flex; align-items: center; gap: 10px; }
       #bar .seg { flex: 1; height: 12px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
@@ -69,31 +97,6 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
-      <div class="scene" id="s1">
-        <div class="tag" style="top: 640px" id="epTag"></div>
-        <div class="h" style="top: 710px" id="s1h"></div>
-        <div class="term" id="term"><span class="pr">$</span><span class="ty" id="ty"></span></div>
-      </div>
-      <div class="scene" id="s2">
-        <div class="h sm" style="top: 280px" id="s2h"></div>
-        <div class="day" id="day"><div class="hours"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div></div>
-      </div>
-      <div class="scene" id="s3">
-        <div class="h sm" style="top: 230px; text-align: center" id="s3h"></div>
-        <div class="phone" id="phone"><div class="screen">
-          <div class="app-h" id="appName"></div><div class="app-s" id="appSub"></div>
-          <div class="btns" id="btns"></div><div class="logs" id="logs"></div>
-          <div class="tap" id="tap"></div>
-        </div></div>
-        <div class="who" id="who1" style="left: 60px"></div>
-        <div class="who" id="who2" style="right: 60px"></div>
-        <div class="bub" id="bub"><span id="bubText"></span><i class="no"></i></div>
-      </div>
-      <div class="scene" id="s4">
-        <div class="h cta-h" id="s4h"></div>
-        <div class="cta-sub" id="ctaSub"></div>
-        <div class="cta-small" id="ctaSmall"></div>
-      </div>
       <div id="bar"></div>
       <div id="brand">Dev Dad Diary</div>
       <div id="count"></div>
@@ -102,16 +105,17 @@
 __AUDIO__
     </div>
     <script>
+      // Scenes are drawn by BUILD[type] below, in the order they appear in episode.json (any mix of the 8 types).
       // Headlines: *words* = teal, _words_ = serif italic accent. Day blocks are [startHour, endHour].
       // Scene "start" and captions are absolute seconds; every "at" is seconds from its scene start.
       const E = __EPISODE__;
-      const [HOOK, DAY, APP, CTA] = E.scenes;
-      const T = { s1: HOOK.start, s2: DAY.start, s3: APP.start, s4: CTA.start, end: E.duration };
-      const CAPS = E.scenes.flatMap((sc) => sc.captions);
+      const SC = E.scenes, N = SC.length;
+      const CAPS = SC.flatMap((sc) => sc.captions);
 
       const $ = (id) => document.getElementById(id);
       const el = (cls, html) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; return d; };
       const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+      const pad2 = (n) => String(n).padStart(2, "0");
       let hlMode = "";
       const headline = (node, text) => {
         node.innerHTML = text.split(" ").map((w) => {
@@ -124,65 +128,160 @@ __AUDIO__
       };
       const tl = gsap.timeline({ paused: true });
       const words = (nodes, at, step = 0.12) => nodes.forEach((n, i) => tl.fromTo(n, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, at + i * step));
-      const show = (id, a, b) => { tl.to(id, { opacity: 1, duration: 0.3 }, a); if (b) tl.to(id, { opacity: 0, duration: 0.3 }, b - 0.3); };
+      const show = (node, a, b) => { tl.to(node, { opacity: 1, duration: 0.3 }, a); if (b) tl.to(node, { opacity: 0, duration: 0.3 }, b - 0.3); };
+      const rise = (node, at, dur = 0.4) => tl.fromTo(node, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: dur }, at);
+      const part = (box, cls) => box.querySelector("." + cls);
 
-      // scene 1 — hook + terminal typing
-      show("#s1", T.s1, T.s2);
-      $("epTag").textContent = "EP " + String(E.number).padStart(2, "0");
-      words(headline($("s1h"), HOOK.headline), 0.25);
-      $("ty").textContent = HOOK.command;
-      tl.fromTo("#term", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, HOOK.termAt);
-      tl.to("#ty", { width: HOOK.command.length * 24.1, duration: 1.2, ease: "steps(" + HOOK.command.length + ")" }, HOOK.typeAt);
+      const BUILD = {
+        // hook: headline + a terminal line that types itself
+        hook(sc, box, t) {
+          box.innerHTML = '<div class="tag" style="top: 640px"></div><div class="h" style="top: 710px"></div><div class="term"><span class="pr">$</span><span class="ty"></span></div>';
+          part(box, "tag").textContent = "EP " + pad2(E.number);
+          words(headline(part(box, "h"), sc.headline), t + 0.25);
+          part(box, "ty").textContent = sc.command;
+          tl.fromTo(part(box, "term"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, t + sc.termAt);
+          tl.to(part(box, "ty"), { width: sc.command.length * 24.1, duration: 1.2, ease: "steps(" + sc.command.length + ")" }, t + sc.typeAt);
+        },
 
-      // scene 2 — day timeline
-      show("#s2", T.s2, T.s3);
-      words(headline($("s2h"), DAY.headline), T.s2 + 0.2, 0.15);
-      DAY.lanes.forEach((ln, i) => {
-        const lane = el("lane", '<div class="lb">' + esc(ln.name) + "<small>" + esc(ln.sub) + '</small></div><div class="tr"></div>');
-        $("day").appendChild(lane);
-        const at = T.s2 + ln.at;
-        tl.fromTo(lane, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, at);
-        ln.blocks.forEach(([a, b], j) => {
-          const blk = el("blk"); blk.style.left = (a / 24) * 100 + "%"; blk.style.width = ((b - a) / 24) * 100 + "%"; blk.style.background = ln.color;
-          lane.querySelector(".tr").appendChild(blk);
-          tl.to(blk, { scaleX: 1, duration: 0.5, ease: "power2.out" }, at + 0.15 + j * 0.15);
-        });
+        // day: timeline lanes + the empty sleep lane
+        day(sc, box, t) {
+          box.innerHTML = '<div class="h sm" style="top: 280px"></div><div class="day"><div class="hours"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div></div>';
+          const day = part(box, "day");
+          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
+          sc.lanes.forEach((ln) => {
+            const lane = el("lane", '<div class="lb">' + esc(ln.name) + "<small>" + esc(ln.sub) + '</small></div><div class="tr"></div>');
+            day.appendChild(lane);
+            const at = t + ln.at;
+            tl.fromTo(lane, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, at);
+            ln.blocks.forEach(([a, b], j) => {
+              const blk = el("blk"); blk.style.left = (a / 24) * 100 + "%"; blk.style.width = ((b - a) / 24) * 100 + "%"; blk.style.background = ln.color;
+              lane.querySelector(".tr").appendChild(blk);
+              tl.to(blk, { scaleX: 1, duration: 0.5, ease: "power2.out" }, at + 0.15 + j * 0.15);
+            });
+          });
+          const zz = el("lane zz", '<div class="lb">' + esc(sc.sleep.name) + "<small>" + esc(sc.sleep.sub) + '</small></div><div class="tr"><div class="q">' + esc(sc.sleep.text) + "</div></div>");
+          day.appendChild(zz);
+          tl.fromTo(zz, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t + sc.sleep.at);
+          tl.fromTo(zz.querySelector(".q"), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, t + sc.sleep.textAt);
+        },
+
+        // app: phone mockup with taps, two parents, a struck-through bubble
+        app(sc, box, t) {
+          box.innerHTML = '<div class="h sm" style="top: 230px; text-align: center"></div>'
+            + '<div class="phone"><div class="screen"><div class="app-h"></div><div class="app-s"></div><div class="btns"></div><div class="logs"></div><div class="tap"></div></div></div>'
+            + '<div class="who" style="left: 60px"></div><div class="who" style="right: 60px"></div>'
+            + '<div class="bub"><span></span><i class="no"></i></div>';
+          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
+          part(box, "app-h").textContent = sc.name; part(box, "app-s").textContent = sc.sub; part(box, "bub").firstChild.textContent = sc.bubble.text;
+          const btns = part(box, "btns"), logs = part(box, "logs"), tap = part(box, "tap");
+          const btnEls = sc.buttons.map((b) => { const q = el("qb", esc(b) + '<div class="press">' + esc(b) + "</div>"); btns.appendChild(q); return q; });
+          tl.fromTo(part(box, "phone"), { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.2)" }, t + 1.0);
+          const tapPos = (i) => ({ left: (i % 2 ? 355 : 119) + "px", top: (267 + Math.floor(i / 2) * 148) + "px" });
+          sc.taps.forEach(({ button: bi, label, time, at: tapAt }) => {
+            const at = t + tapAt, log = el("log", esc(label) + "<span>" + esc(time) + "</span>"); logs.appendChild(log);
+            tl.set(tap, tapPos(bi), at - 0.05);
+            tl.fromTo(tap, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.5, ease: "power2.out" }, at);
+            tl.to(btnEls[bi].querySelector(".press"), { opacity: 1, duration: 0.1 }, at + 0.05);
+            tl.to(btnEls[bi].querySelector(".press"), { opacity: 0, duration: 0.3 }, at + 0.45);
+            tl.fromTo(log, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, at + 0.35);
+          });
+          box.querySelectorAll(".who").forEach((w, i) => {
+            const [name, st] = sc.parents[i];
+            w.innerHTML = esc(name) + "<small>" + esc(st) + "</small>";
+            tl.fromTo(w, { opacity: 0, x: i ? 60 : -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, t + sc.parentsAt + i * 0.25);
+          });
+          const bub = part(box, "bub");
+          tl.fromTo(bub, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, t + sc.bubble.at);
+          tl.to(bub.querySelector(".no"), { scaleX: 1, duration: 0.35, ease: "power2.out" }, t + sc.bubble.strikeAt);
+          tl.to(bub, { opacity: 0.45, duration: 0.3 }, t + sc.bubble.dimAt);
+        },
+
+        // cta: headline, handle, small print
+        cta(sc, box, t) {
+          box.innerHTML = '<div class="h cta-h"></div><div class="cta-sub"></div><div class="cta-small"></div>';
+          words(headline(part(box, "h"), sc.headline), t + 0.25, 0.15);
+          part(box, "cta-sub").textContent = sc.sub; part(box, "cta-small").textContent = sc.small;
+          tl.fromTo(part(box, "cta-sub"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, t + sc.subAt);
+          tl.fromTo(part(box, "cta-small"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, t + sc.smallAt);
+        },
+
+        // list: numbered cards that slide in one by one
+        list(sc, box, t) {
+          box.innerHTML = '<div class="h sm" style="top: 240px"></div><div class="list"></div>';
+          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
+          sc.items.forEach((item, i) => {
+            const li = el("li", '<div class="n">' + (i + 1) + '</div><div class="tx">' + esc(item.text) + (item.sub ? "<small>" + esc(item.sub) + "</small>" : "") + "</div>");
+            part(box, "list").appendChild(li);
+            tl.fromTo(li, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, t + item.at);
+            tl.fromTo(li.querySelector(".n"), { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, t + item.at + 0.1);
+          });
+        },
+
+        // quote: big serif pull-quote, revealed word by word, then who said it
+        quote(sc, box, t) {
+          box.innerHTML = '<div class="tag" style="top: 230px"></div><div class="qmark">“</div><div class="qt"></div><div class="qby"></div>';
+          if (sc.label) part(box, "tag").textContent = sc.label.toUpperCase();
+          part(box, "qby").textContent = "— " + sc.by;
+          tl.fromTo(part(box, "qmark"), { opacity: 0, scale: 0.6 }, { opacity: 0.3, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, t + sc.quoteAt - 0.1);
+          words(headline(part(box, "qt"), sc.quote), t + sc.quoteAt, 0.09);
+          rise(part(box, "qby"), t + sc.byAt);
+        },
+
+        // compare: two cards side by side (left muted with crosses, right teal with ticks) and a VS badge
+        compare(sc, box, t) {
+          const mark = (right) => right
+            ? '<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="#fff"/><path d="M11 19.5l6 6 11-12" fill="none" stroke="#0b6e75" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            : '<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="#fbe4de"/><path d="M13 13l12 12M25 13L13 25" fill="none" stroke="#e2735a" stroke-width="4" stroke-linecap="round"/></svg>';
+          box.innerHTML = '<div class="h sm" style="top: 240px"></div><div class="cmp"><div class="col l"></div><div class="col r"></div><div class="vs">VS</div></div>';
+          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
+          [["l", sc.left, false], ["r", sc.right, true]].forEach(([cls, side, right]) => {
+            const col = part(box, "col." + cls);
+            col.innerHTML = '<div class="ct">' + esc(side.title) + "</div>" + side.items.map((x) => '<div class="row">' + mark(right) + "<span>" + esc(x) + "</span></div>").join("");
+            tl.fromTo(col, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + side.at);
+            col.querySelectorAll(".row").forEach((row, j) => tl.fromTo(row, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, t + side.at + 0.4 + j * 0.25));
+          });
+          tl.fromTo(part(box, "vs"), { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, t + (sc.vsAt ?? sc.right.at));
+        },
+
+        // stat: one big number (a number counts up from 0, text pops in) over a label
+        stat(sc, box, t) {
+          box.innerHTML = '<div class="h sm" style="top: 240px"></div><div class="stat"><div class="sv"></div><div class="sl"></div><i class="sbar"></i></div>';
+          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
+          const sv = part(box, "sv"), val = sc.value, pre = sc.prefix || "", suf = sc.suffix || "";
+          const chars = pre.length * 0.5 + String(val).length + suf.length * 0.5;
+          sv.style.fontSize = Math.min(300, Math.floor(880 / (chars * 0.64))) + "px";
+          const make = (txt) => {
+            const span = document.createElement("span");
+            span.innerHTML = (pre ? "<em>" + esc(pre) + "</em>" : "") + esc(txt) + (suf ? "<em>" + esc(suf) + "</em>" : "");
+            sv.appendChild(span); return span;
+          };
+          const at = t + sc.valueAt;
+          if (typeof val === "number") {
+            // counting without callbacks: STEPS stacked copies, each switched on in turn, so seeking in any direction is exact
+            const STEPS = 24, SPAN = 1.4, decimals = (String(val).split(".")[1] || "").length;
+            let prev = null;
+            for (let k = 0; k <= STEPS; k++) {
+              const span = make((val * (1 - Math.pow(1 - k / STEPS, 3))).toFixed(decimals)), when = at + (SPAN * k) / (STEPS + 1);
+              tl.set(span, { opacity: 1 }, when);
+              if (prev) tl.set(prev, { opacity: 0 }, when);
+              prev = span;
+            }
+          } else {
+            tl.fromTo(make(String(val)), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, at);
+          }
+          part(box, "sl").textContent = sc.label;
+          rise(part(box, "sl"), t + sc.labelAt);
+          tl.to(part(box, "sbar"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, t + sc.labelAt + 0.1);
+        },
+      };
+
+      // scenes: one container per scene, under the shared chrome (bar, brand, count, captions)
+      SC.forEach((sc, i) => {
+        const box = el("scene"); box.id = "s" + (i + 1);
+        $("root").insertBefore(box, $("bar"));
+        BUILD[sc.type](sc, box, sc.start);
+        show(box, sc.start, i + 1 < N ? SC[i + 1].start : 0);
       });
-      const zz = el("lane zz", '<div class="lb">' + esc(DAY.sleep.name) + "<small>" + esc(DAY.sleep.sub) + '</small></div><div class="tr"><div class="q">' + esc(DAY.sleep.text) + "</div></div>");
-      $("day").appendChild(zz);
-      tl.fromTo(zz, { opacity: 0 }, { opacity: 1, duration: 0.35 }, T.s2 + DAY.sleep.at);
-      tl.fromTo(zz.querySelector(".q"), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, T.s2 + DAY.sleep.textAt);
-
-      // scene 3 — phone mockup with taps
-      show("#s3", T.s3, T.s4);
-      words(headline($("s3h"), APP.headline), T.s3 + 0.2, 0.15);
-      $("appName").textContent = APP.name; $("appSub").textContent = APP.sub; $("bubText").textContent = APP.bubble.text;
-      const btnEls = APP.buttons.map((b) => { const q = el("qb", esc(b) + '<div class="press">' + esc(b) + "</div>"); $("btns").appendChild(q); return q; });
-      tl.fromTo("#phone", { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.2)" }, T.s3 + 1.0);
-      const tapPos = (i) => ({ left: (i % 2 ? 355 : 119) + "px", top: (267 + Math.floor(i / 2) * 148) + "px" });
-      APP.taps.forEach(({ button: bi, label, time, at: tapAt }) => {
-        const at = T.s3 + tapAt, log = el("log", esc(label) + "<span>" + esc(time) + "</span>"); $("logs").appendChild(log);
-        tl.set("#tap", tapPos(bi), at - 0.05);
-        tl.fromTo("#tap", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.5, ease: "power2.out" }, at);
-        tl.to(btnEls[bi].querySelector(".press"), { opacity: 1, duration: 0.1 }, at + 0.05);
-        tl.to(btnEls[bi].querySelector(".press"), { opacity: 0, duration: 0.3 }, at + 0.45);
-        tl.fromTo(log, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, at + 0.35);
-      });
-      APP.parents.forEach(([name, st], i) => {
-        const w = $("who" + (i + 1)); w.innerHTML = esc(name) + "<small>" + esc(st) + "</small>";
-        tl.fromTo(w, { opacity: 0, x: i ? 60 : -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, T.s3 + APP.parentsAt + i * 0.25);
-      });
-
-      tl.fromTo("#bub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, T.s3 + APP.bubble.at);
-      tl.to("#bub .no", { scaleX: 1, duration: 0.35, ease: "power2.out" }, T.s3 + APP.bubble.strikeAt);
-      tl.to("#bub", { opacity: 0.45, duration: 0.3 }, T.s3 + APP.bubble.dimAt);
-
-      // scene 4 — call to action
-      show("#s4", T.s4);
-      words(headline($("s4h"), CTA.headline), T.s4 + 0.25, 0.15);
-      $("ctaSub").textContent = CTA.sub; $("ctaSmall").textContent = CTA.small;
-      tl.fromTo("#ctaSub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, T.s4 + CTA.subAt);
-      tl.fromTo("#ctaSmall", { opacity: 0 }, { opacity: 1, duration: 0.4 }, T.s4 + CTA.smallAt);
 
       // captions
       CAPS.forEach(([a, b, t]) => {
@@ -191,15 +290,15 @@ __AUDIO__
         tl.to(c, { opacity: 0, duration: 0.12 }, b);
       });
 
-      // progress bar + counter
-      const cuts = [T.s1, T.s2, T.s3, T.s4, T.end];
-      for (let i = 0; i < 4; i++) {
+      // progress bar + counter: one segment per scene
+      const cuts = [...SC.map((sc) => sc.start), E.duration];
+      for (let i = 0; i < N; i++) {
         const sg = el("seg", "<b></b>"); $("bar").appendChild(sg);
         tl.to(sg.firstChild, { scaleX: 1, duration: cuts[i + 1] - cuts[i], ease: "none" }, cuts[i]);
-        const c = document.createElement("span"); c.textContent = "0" + (i + 1) + "/04"; c.style.cssText = "position:absolute;right:0;bottom:0;opacity:0"; $("count").appendChild(c);
-        tl.set(c, { opacity: 1 }, cuts[i] + 0.001); if (i < 3) tl.set(c, { opacity: 0 }, cuts[i + 1]);
+        const c = document.createElement("span"); c.textContent = pad2(i + 1) + "/" + pad2(N); c.style.cssText = "position:absolute;right:0;bottom:0;opacity:0"; $("count").appendChild(c);
+        tl.set(c, { opacity: 1 }, cuts[i] + 0.001); if (i < N - 1) tl.set(c, { opacity: 0 }, cuts[i + 1]);
       }
-      tl.set({}, {}, T.end);
+      tl.set({}, {}, E.duration);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);

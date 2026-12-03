@@ -4,3 +4,4 @@ episodes/*/out/
 node_modules/
 __pycache__/
 .DS_Store
+episodes/_*/voice/

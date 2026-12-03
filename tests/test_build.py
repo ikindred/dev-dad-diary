@@ -53,10 +53,11 @@ def test_ep01_is_valid_and_unchanged_by_resolution():
     assert build.resolve_episode(EP01, DURATIONS, {}) == EP01
 
 
-def test_rejects_wrong_scene_order_and_missing_field():
+def test_scene_order_is_free_but_explicit_starts_must_increase_and_missing_field_fails():
     ep = copy.deepcopy(EP01)
     ep["scenes"] = ep["scenes"][::-1]
-    assert rejects(build.check_shape, ep)
+    build.check_shape(ep)  # any order is a valid shape...
+    assert rejects(build.check_timing, ep)  # ...but explicit starts must still increase
     ep = copy.deepcopy(EP01)
     del ep["scenes"][0]["termAt"]
     assert rejects(build.check_shape, ep)
@@ -70,6 +71,39 @@ def test_rejects_unknown_sfx_late_caption_and_mixed_timing():
     ep = copy.deepcopy(EP01)
     del ep["scenes"][1]["start"]
     assert rejects(build.check_shape, ep)
+
+
+def test_demo_episode_with_all_new_scene_types_passes_shape_and_resolves_anchors():
+    demo = json.loads((ROOT / "episodes/_demo/episode.json").read_text(encoding="utf-8"))
+    build.check_shape(demo)
+    durations, alignments = synthetic_takes(demo)
+    resolved = build.resolve_episode(demo, durations, alignments)
+    by_id = {s["id"]: s for s in resolved["scenes"]}
+    # list items follow captions 1..5 of the scene: beats are seconds from the scene start, strictly increasing
+    beats = [item["at"] for item in by_id["list"]["items"]]
+    assert beats == sorted(beats) and all(isinstance(b, float) for b in beats)
+    caption_starts = [c[0] - by_id["list"]["start"] for c in by_id["list"]["captions"]]
+    assert beats == [round(t, 2) for t in caption_starts[1:]]
+    assert by_id["compare"]["vsAt"] == by_id["compare"]["right"]["at"]
+    assert by_id["time"]["labelAt"] > by_id["time"]["valueAt"]  # "c1+0.8" resolved
+    html = build.render_html(resolved, durations)
+    for type_ in ("list", "quote", "compare", "stat"):
+        assert f'"type": "{type_}"' in html
+
+
+def test_scene_order_and_count_are_free_but_bad_types_and_late_anchors_fail_before_voice():
+    demo = json.loads((ROOT / "episodes/_demo/episode.json").read_text(encoding="utf-8"))
+    shuffled = copy.deepcopy(demo)
+    shuffled["scenes"].reverse()
+    build.check_shape(shuffled)
+    assert rejects(build.check_shape, {**demo, "scenes": []})
+    assert rejects(build.check_shape, {**demo, "scenes": [{**demo["scenes"][0], "id": f"s{i}"} for i in range(11)]})
+    bad = copy.deepcopy(demo)
+    bad["scenes"][0]["type"] = "carousel"
+    assert rejects(build.check_shape, bad)
+    late = copy.deepcopy(demo)
+    late["scenes"][3]["labelAt"] = "c9"  # the stat scene has 3 captions
+    assert rejects(build.check_shape, late)
 
 
 def test_derived_timings_follow_the_takes():

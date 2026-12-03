@@ -1,0 +1,64 @@
+{
+  "number": 99,
+  "title": "Demo: every scene type",
+  "music": {"file": "music/lofi-bed.mp3", "volume": 0.09, "fadeIn": 0.6, "fadeOut": 1.5},
+  "scenes": [
+    {
+      "id": "list", "type": "list",
+      "headline": "What I *log* every night",
+      "captions": ["Every night I log five things.", "Feedings.", "Diapers.", "Naps.", "Who is on shift.", "And the 3 a.m. wins."],
+      "items": [
+        {"text": "Feedings", "sub": "2:58 a.m., again", "at": "c1"},
+        {"text": "Diaper changes", "sub": "yes, even the big ones", "at": "c2"},
+        {"text": "Naps (hers, not mine)", "at": "c3"},
+        {"text": "Who is on shift", "sub": "Mom and Dad, synced up, always", "at": "c4"},
+        {"text": "Tiny wins at 3 a.m.", "sub": "she smiled and I almost cried", "at": "c5"}
+      ]
+    },
+    {
+      "id": "quote", "type": "quote",
+      "label": "Feedback",
+      "quote": "You built an app at 3 a.m. while she slept on your chest? That is the *most dad thing* ever, and I love it.",
+      "captions": ["You built an app at 3 a.m.", "while she slept on your chest?", "That is the most dad thing ever,", "and I love it.", "Mom, after reading the changelog."],
+      "quoteAt": "c0", "by": "Mom, after the changelog", "byAt": "c4"
+    },
+    {
+      "id": "compare", "type": "compare",
+      "headline": "Guessing vs *logging*",
+      "captions": ["Before, it was all guesswork.", "Notes, chats, and a lot of guessing.", "Now it is one tap.", "Synced for both of us."],
+      "left": {"title": "Before", "at": "c1", "items": ["Scribbled notes on the fridge", "Group chat archaeology", "Did you feed her yet?", "Mystery diaper counts"]},
+      "right": {"title": "Tiny Toes", "at": "c2", "items": ["One tap, logged", "Synced for both of us", "Zero guessing", "Real sleep. Some."]},
+      "vsAt": "c2"
+    },
+    {
+      "id": "stat", "type": "stat",
+      "headline": "Night shifts, *tracked*",
+      "value": 99.5, "suffix": "%",
+      "label": "of 3 a.m. feedings logged one-handed",
+      "captions": ["Last month,", "nearly every night feeding", "got logged one-handed."],
+      "valueAt": "c1", "labelAt": "c2"
+    },
+    {
+      "id": "time", "type": "stat",
+      "headline": "The feeding that *started* it",
+      "value": "2:58", "suffix": "a.m.",
+      "label": "and a dad with a laptop",
+      "captions": ["It all started", "at two fifty eight in the morning."],
+      "valueAt": "c1", "labelAt": "c1+0.8"
+    },
+    {
+      "id": "cta", "type": "cta",
+      "headline": "Follow the _diary_", "sub": "@devdaddiaryph", "small": "Building it in public, every week",
+      "captions": ["This is Dev Dad Diary.", "Building it in public, every week.", "Follow the diary."],
+      "subAt": "c1", "smallAt": "c2"
+    }
+  ],
+  "sfx": [
+    ["whoosh", "list-0.15", 0.3], ["tick", "list.c1", 0.4], ["tick", "list.c2", 0.4], ["tick", "list.c3", 0.4], ["tick", "list.c4", 0.4], ["pop", "list.c5", 0.4],
+    ["whoosh", "quote-0.15", 0.3], ["page", "quote.c4", 0.35],
+    ["whoosh", "compare-0.15", 0.3], ["pop", "compare.c2", 0.4],
+    ["whoosh", "stat-0.15", 0.3], ["ding", "stat.c2", 0.35],
+    ["whoosh", "time-0.15", 0.3], ["success", "time.c1+0.8", 0.35],
+    ["whoosh", "cta-0.15", 0.3]
+  ]
+}

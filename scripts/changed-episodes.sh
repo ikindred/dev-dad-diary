@@ -4,6 +4,8 @@
 # Env:  BEFORE  the pushed-from commit (push events), INPUT  an episode id (manual runs), GITHUB_OUTPUT  output file.
 # Out:  episodes=["ep02","ep03"] on GITHUB_OUTPUT.
 #
+# An episode folder starting with "_" (episodes/_demo) is a local scratch episode: never built here, so nothing is
+# voiced, rendered or sent to Telegram, and publish.py only accepts epNN.
 # An episode whose episode.json says "locked": true is never built: it is already published, so editing its script
 # text or post text must not re-render, re-voice or re-send it. Unlock it first to rebuild on purpose.
 set -euo pipefail
@@ -22,6 +24,10 @@ fi
 
 keep=""
 for id in $ids; do
+  if [[ "$id" =~ ^_[a-z][a-z0-9]*$ ]]; then
+    echo "skipping $id: local scratch episode (names starting with _ are never built, sent or published)"
+    continue
+  fi
   [[ "$id" =~ ^ep[0-9]{2,}$ ]] || { echo "not an episode id: expected epNN"; exit 1; }
   file="episodes/$id/episode.json"
   if [ -f "$file" ] && [ "$(jq -r '.locked // false' "$file")" = "true" ]; then

@@ -1,0 +1,111 @@
+"""Self-check for scenes.py: the shape and validation of every scene type. Run: python3 tests/test_scenes.py"""
+import copy
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import scenes  # noqa: E402
+
+DEMO = json.loads((ROOT / "episodes/_demo/episode.json").read_text(encoding="utf-8"))
+BY_ID = {s["id"]: s for s in DEMO["scenes"]}
+
+
+def errors(scene, **changes):
+    scene = {**copy.deepcopy(scene), **changes}
+    return scenes.validate(scene)
+
+
+def mentions(found, *needles):
+    return any(all(n in e for n in needles) for e in found)
+
+
+def test_every_scene_of_the_demo_episode_is_valid_and_all_four_new_types_are_covered():
+    assert {s["type"] for s in DEMO["scenes"]} >= {"list", "quote", "compare", "stat"}
+    for scene in DEMO["scenes"]:
+        assert scenes.validate(scene) == [], scene["id"]
+
+
+def test_missing_required_keys_are_named():
+    for type_ in ("list", "quote", "compare", "stat"):
+        bare = {"id": "x", "type": type_, "captions": ["a"]}
+        found = scenes.validate(bare)
+        assert len(found) == 1 and "missing" in found[0] and "scene x" in found[0], (type_, found)
+    assert mentions(scenes.validate({"id": "x", "type": "quote", "captions": ["a"], "quote": "q"}), "quoteAt")
+
+
+def test_list_rules():
+    scene = BY_ID["list"]
+    assert mentions(errors(scene, items=scene["items"][:1]), "items", "2 to 5")
+    assert mentions(errors(scene, items=scene["items"] * 2), "items", "2 to 5")
+    assert mentions(errors(scene, items=["plain text"] * 2), "items[0]", "object")
+    long_text = [{**scene["items"][0], "text": "x" * 31}, scene["items"][1]]
+    assert mentions(errors(scene, items=long_text), "items[0].text", "31 characters", "limit is 30")
+    no_at = [{"text": "a"}, scene["items"][1]]
+    assert mentions(errors(scene, items=no_at), "items[0].at", "missing")
+    assert mentions(errors(scene, headline="  "), "headline", "non-empty")
+
+
+def test_quote_rules():
+    scene = BY_ID["quote"]
+    assert mentions(errors(scene, quote="x" * 111), "quote", "111 characters", "limit is 110")
+    assert mentions(errors(scene, by=""), "by", "non-empty")
+    assert mentions(errors(scene, label="x" * 25), "label", "limit is 24")
+    without = {k: v for k, v in scene.items() if k != "label"}
+    assert scenes.validate(without) == []
+
+
+def test_compare_rules():
+    scene = BY_ID["compare"]
+    assert mentions(errors(scene, left="Before"), "left", "object")
+    assert mentions(errors(scene, left={**scene["left"], "title": "x" * 15}), "left.title", "limit is 14")
+    assert mentions(errors(scene, right={**scene["right"], "items": []}), "right.items", "1 to 4")
+    assert mentions(errors(scene, right={**scene["right"], "items": ["a"] * 5}), "right.items", "1 to 4")
+    assert mentions(errors(scene, left={**scene["left"], "items": ["x" * 31]}), "left.items[0]", "limit is 30")
+    assert mentions(errors(scene, left={k: v for k, v in scene["left"].items() if k != "at"}), "left.at", "missing")
+    without_vs = {k: v for k, v in scene.items() if k != "vsAt"}
+    assert scenes.validate(without_vs) == []  # vsAt is optional
+
+
+def test_stat_rules():
+    scene = BY_ID["stat"]
+    assert mentions(errors(scene, value=-1), "value", "number")
+    assert mentions(errors(scene, value=True), "value", "number")
+    assert mentions(errors(scene, value="123456789"), "value", "limit is 8")
+    assert mentions(errors(scene, label=""), "label", "non-empty")
+    assert mentions(errors(scene, suffix="too long"), "suffix", "limit is 4")
+    assert errors(scene, value="2:58") == [] and errors(scene, value=7) == []
+
+
+def test_beats_are_checked_for_every_type_against_the_caption_count():
+    scene = BY_ID["list"]
+    bad_index = copy.deepcopy(scene["items"])
+    bad_index[0]["at"] = "c9"
+    assert mentions(errors(scene, items=bad_index), "items[0].at", "'c9'", "caption 9", "c0..c5")
+    bad_format = copy.deepcopy(scene["items"])
+    bad_format[0]["at"] = "second 3"
+    assert mentions(errors(scene, items=bad_format), "items[0].at", "not a beat")
+    negative = copy.deepcopy(scene["items"])
+    negative[0]["at"] = -1
+    assert mentions(errors(scene, items=negative), "cannot be before")
+    assert errors(BY_ID["stat"], valueAt="c2+0.5") == [] and errors(BY_ID["stat"], valueAt=1.5) == []
+    assert mentions(errors(BY_ID["quote"], byAt="c7"), "byAt", "c0..c4")
+    # the original types get the same check
+    assert mentions(errors(BY_ID["cta"], subAt="c8"), "subAt", "caption 8")
+
+
+def test_every_scene_example_in_the_readme_is_valid():
+    import re
+    blocks = re.findall(r"```json\n(.*?)\n```", (ROOT / "README.md").read_text(encoding="utf-8"), re.S)
+    examples = [json.loads(b) for b in blocks if b.lstrip().startswith('{"id"')]
+    assert {e["type"] for e in examples} == set(scenes.SCENE_TYPES)
+    for example in examples:
+        assert scenes.validate(example) == [], example["id"]
+
+
+if __name__ == "__main__":
+    for name, check in list(globals().items()):
+        if name.startswith("test_"):
+            check()
+            print("ok", name)

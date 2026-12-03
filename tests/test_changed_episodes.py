@@ -86,6 +86,17 @@ def test_first_push_without_a_usable_before_looks_at_the_head_commit():
         assert selected(repo, before="0" * 40)[0] == ["ep02"]
 
 
+def test_underscore_scratch_episodes_are_never_built_on_push_or_by_hand():
+    with tempfile.TemporaryDirectory() as tmp:
+        repo, base = make_repo(tmp)
+        write_episode(repo, "_demo", caption="demo")
+        write_episode(repo, "ep03")
+        commit(repo, "demo and ep03")
+        episodes, log = selected(repo, before=base)
+        assert episodes == ["ep03"] and "skipping _demo: local scratch" in log
+        assert selected(repo, episode="_demo")[0] == []
+
+
 def test_bad_episode_id_fails_the_job():
     with tempfile.TemporaryDirectory() as tmp:
         repo, _ = make_repo(tmp)

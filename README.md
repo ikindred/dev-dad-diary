@@ -61,8 +61,10 @@ staggers correctly. Times in state files are UTC; messages show the `timezone` a
 
 ## `episodes/epNN/episode.json`
 
-An episode is exactly four scenes, in this order: `hook`, `day`, `app`, `cta`. `build.py` checks the shape before
-paying for any voice.
+An episode is 1 to 10 scenes, in any order, each one of eight types (`hook`, `day`, `app`, `cta`, `list`, `quote`,
+`compare`, `stat`). A typical film opens with a `hook` and closes with a `cta`. `build.py` checks every scene's shape
+before paying for any voice, and the error names the scene and the field, for example
+`scene list (list): items[0].text is 31 characters, the limit is 30 (it would overflow the frame)`.
 
 Top level:
 
@@ -71,7 +73,7 @@ Top level:
 | `number` | yes | Integer episode number. |
 | `title` | yes | Used as the post text when there is no `caption` or `posts` block, and as the default YouTube title. |
 | `music` | yes | `{"file": "music/lofi-bed.mp3", "volume": 0.09, "fadeIn": 0.6, "fadeOut": 1.5}`; file is under `template/assets/`. |
-| `scenes` | yes | The four scenes below. |
+| `scenes` | yes | 1 to 10 scenes of the types below. |
 | `sfx` | yes | `[[name, time, volume], ...]`. Names: `whoosh key pop tick success ding page scribble scribble-short`. `time` is absolute seconds or an anchor (below). Use `[]` for none. |
 | `duration` | explicit timing only | Film length in seconds. |
 | `caption` | no | One post text for every platform. Falls back to `title`. |
@@ -85,22 +87,154 @@ fields of its type. Timing is **explicit or derived**, one per episode, never mi
   `[start, end, "text"]`, and the episode has `duration`. `voice.text` is what ElevenLabs speaks.
 - **Derived** (new episodes): scenes have no `start` and no `voice`; captions are `"text"` or
   `{"say": "spoken", "show": "on screen"}`. The spoken captions, joined, are the script. Scene starts, caption times
-  and `duration` come from the ElevenLabs character timestamps of each take.
-
-Scene types:
-
-| Type | Fields |
-| --- | --- |
-| `hook` | `headline`, `command` (the typed git line), `termAt`, `typeAt` |
-| `day` | `headline`, `lanes` (`[{name, sub, color, blocks: [[startHour, endHour]], at}]`), `sleep` (`{name, sub, text, at, textAt}`) |
-| `app` | `headline`, `name`, `sub`, `buttons` (list of labels), `taps` (`[{button, label, time, at}]`), `parents` (`[[name, status]]`), `parentsAt`, `bubble` (`{text, at, strikeAt, dimAt}`) |
-| `cta` | `headline`, `sub` (the handle), `small`, `subAt`, `smallAt` |
+  and `duration` come from the ElevenLabs character timestamps of each take. Keep each caption to about 40 characters:
+  the caption pill is one line.
 
 Headline markup: `*words*` renders teal, `_words_` renders as a serif italic accent.
 
-**Anchors.** A beat (`at`, or any key ending in `At`) is seconds from its scene start, or `"c2"` / `"c2+0.35"` =
-start of that scene's caption 2 plus seconds. An `sfx` time is absolute seconds, or `"day"` / `"day-0.15"` /
-`"day.c0+0.15"` = that scene's start, or its caption 0, plus seconds.
+**Beats and anchors.** A beat is any key named `at` or ending in `At`. It is seconds from the scene start
+(`1.5`), or a caption anchor: `"c2"` / `"c2+0.35"` = start of that scene's caption 2, plus seconds. In a derived
+episode, anchor beats to captions so the animation follows the real voice take; an anchor past the last caption is an
+error. An `sfx` time is absolute seconds, or `"list"` / `"list-0.15"` / `"list.c1+0.1"` = that scene's start, or its
+caption 1, plus seconds.
+
+### Scene types
+
+All eight fit 1080x1920 with the same fonts, colors and caption pills. Text limits keep a line from overflowing.
+
+#### `hook`: headline plus a typed terminal line
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Big headline. |
+| `command` | The line typed into the terminal. |
+| `termAt`, `typeAt` | Beats: terminal appears, typing starts. |
+
+```json
+{"id": "hook", "type": "hook", "headline": "I built an app *for my* _baby_", "command": "git commit -m \"new baby\"",
+ "captions": ["I just shipped an app.", "Not for a client. For my baby."], "termAt": "c0+1.3", "typeAt": "c1"}
+```
+
+#### `day`: timeline lanes and an empty sleep lane
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Headline. |
+| `lanes` | `[{"name", "sub", "color", "blocks": [[startHour, endHour], ...], "at"}]`: one row each, blocks drawn on a 24 h track. |
+| `sleep` | `{"name", "sub", "text", "at", "textAt"}`: the dashed lane that stays empty. |
+
+```json
+{"id": "day", "type": "day", "headline": "My day, _honestly_",
+ "captions": ["Day job, nine to six.", "Freelance in the gaps.", "Dad duty, all of it.", "Sleep? Still pending."],
+ "lanes": [{"name": "Day job", "sub": "9am – 6pm", "color": "var(--teal)", "blocks": [[9, 18]], "at": "c0"},
+           {"name": "Freelance", "sub": "in between", "color": "var(--amber)", "blocks": [[7, 8.5], [19, 21.5]], "at": "c1"},
+           {"name": "Dad duty", "sub": "all of it", "color": "var(--coral)", "blocks": [[0, 24]], "at": "c2"}],
+ "sleep": {"name": "Sleep", "sub": "pending", "text": "…someday", "at": "c3", "textAt": "c3+0.8"}}
+```
+
+#### `app`: phone mockup with taps, two parents and a struck-through bubble
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Headline. |
+| `name`, `sub` | App name and tagline on the phone. |
+| `buttons` | Button labels (a 2-column grid). |
+| `taps` | `[{"button": index, "label", "time", "at"}]`: a tap on a button adds a log row. |
+| `parents` | `[[name, status], [name, status]]`, with beat `parentsAt`. |
+| `bubble` | `{"text", "at", "strikeAt", "dimAt"}`: speech bubble that gets struck out then dimmed. |
+
+```json
+{"id": "app", "type": "app", "headline": "So I built _Tiny Toes._", "name": "Tiny Toes", "sub": "one tap, logged",
+ "captions": ["So I built Tiny Toes.", "One tap, logged.", "Feeding at 2:58 a.m.", "Mom and Dad, synced.", "No more \"did you feed her yet?\""],
+ "buttons": ["Feed", "Sleep", "Diaper", "Milk"],
+ "taps": [{"button": 0, "label": "Feed", "time": "2:58 am", "at": "c2"}],
+ "parents": [["Mom", "synced"], ["Dad", "synced"]], "parentsAt": "c3",
+ "bubble": {"text": "“Nagpadede ka na ba?”", "at": "c4", "strikeAt": "c4+1.2", "dimAt": "c4+1.6"}}
+```
+
+#### `cta`: call to action
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Headline. |
+| `sub` | The handle, large. |
+| `small` | Small print under it. |
+| `subAt`, `smallAt` | Beats. |
+
+```json
+{"id": "cta", "type": "cta", "headline": "Follow the _diary_", "sub": "@devdaddiaryph", "small": "Building it in public, every week",
+ "captions": ["This is Dev Dad Diary.", "Building it in public, every week.", "Follow the diary."], "subAt": "c1", "smallAt": "c2"}
+```
+
+#### `list`: numbered cards that slide in one by one
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Headline. |
+| `items` | 2 to 5 objects: `{"text": up to 30 chars, "sub": optional, up to 40 chars, "at": beat}`. Numbered 1..n in order. |
+
+```json
+{"id": "list", "type": "list", "headline": "What I *log* every night",
+ "captions": ["Every night I log three things.", "Feedings.", "Diapers.", "Who is on shift."],
+ "items": [{"text": "Feedings", "sub": "2:58 a.m., again", "at": "c1"},
+           {"text": "Diaper changes", "at": "c2"},
+           {"text": "Who is on shift", "sub": "Mom and Dad, synced", "at": "c3"}]}
+```
+
+#### `quote`: big serif pull-quote, revealed word by word
+
+| Field | Meaning |
+| --- | --- |
+| `quote` | The quote, up to 110 characters. `*words*` render teal. (Do not use `_` here: it is headline markup.) |
+| `by` | Who said it, up to 40 characters, shown as `— by`. |
+| `quoteAt`, `byAt` | Beats: the quote starts revealing, the attribution appears. |
+| `label` | Optional small caps tag above the quote, up to 24 characters. |
+
+```json
+{"id": "quote", "type": "quote", "label": "Feedback",
+ "quote": "You built an app at 3 a.m. while she slept on your chest? That is the *most dad thing* ever.",
+ "captions": ["You built an app at 3 a.m.", "while she slept on your chest?", "That is the most dad thing ever.", "Mom, after the changelog."],
+ "quoteAt": "c0", "by": "Mom, after the changelog", "byAt": "c3"}
+```
+
+#### `compare`: two cards side by side with a VS badge
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Headline. |
+| `left`, `right` | `{"title": up to 14 chars, "items": 1 to 4 strings of up to 30 chars, "at": beat}`. Left is muted with crosses (the "before"), right is teal with ticks. The items of a card reveal one after another once the card appears. |
+| `vsAt` | Optional beat for the VS badge. Default: when the right card appears. |
+
+```json
+{"id": "compare", "type": "compare", "headline": "Guessing vs *logging*",
+ "captions": ["Before, it was guesswork.", "Notes and group chats.", "Now it is one tap."],
+ "left": {"title": "Before", "at": "c1", "items": ["Notes on the fridge", "Did you feed her yet?"]},
+ "right": {"title": "Tiny Toes", "at": "c2", "items": ["One tap, logged", "Synced for both of us"]}}
+```
+
+#### `stat`: one big number over a label
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Headline. |
+| `value` | A number counts up from 0 to it (decimals kept, `99.5` counts to `99.5`), or short text such as `"2:58"` pops in. Up to 8 characters. |
+| `prefix`, `suffix` | Optional, up to 4 characters each, drawn smaller in serif italic (`"%"`, `"a.m."`, `"$"`). |
+| `label` | What the number is, up to 40 characters. |
+| `valueAt`, `labelAt` | Beats: the number starts, the label appears. |
+
+```json
+{"id": "stat", "type": "stat", "headline": "Night shifts, *tracked*", "value": 99.5, "suffix": "%",
+ "label": "of 3 a.m. feedings logged one-handed", "captions": ["Last month,", "nearly every night feeding", "got logged one-handed."],
+ "valueAt": "c1", "labelAt": "c2"}
+```
+
+#### The demo episode
+
+`episodes/_demo/episode.json` uses every new type, with text near the limits, as a layout test. Episode folders whose
+name starts with `_` are local scratch: the build workflow skips them (nothing is voiced, rendered or sent to Telegram)
+and `publish.py` only accepts `epNN`. Render it locally with `python3 build.py _demo` (needs the ElevenLabs keys in
+`.env` for the voice; the takes in `episodes/_demo/voice/` are not committed). To look at frames without a full render:
+`npx hyperframes@0.10.10 snapshot episodes/_demo/build --at 3,9.5,19.5,26`.
 
 ### `posts` (optional)
 

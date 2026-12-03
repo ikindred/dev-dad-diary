@@ -6,6 +6,10 @@ Outputs: episodes/ep01/out/ep01.mp4 (final, -14 LUFS) and ep01-preview.mp4 (crf 
 Needs: node/npx, ffmpeg, ffprobe. Voice generation needs ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID
 (environment, or a gitignored .env in the repo root).
 
+Scenes: 1 to 10, any order, of the types in scenes.py (hook day app cta list quote compare stat); scenes.py holds each
+type's fields and validation, template/index.html draws them. epNN is a published episode; _name (episodes/_demo) is a
+local scratch episode that the build workflow never touches.
+
 episode.json timing has two modes, one per episode, never mixed:
   explicit  every scene has "start", "voice": {"start", "text"} and captions as [start, end, "text"],
             plus a top-level "duration". Used by ep01 (hand-timed to its takes).
@@ -32,17 +36,12 @@ import urllib.request
 from pathlib import Path
 
 import posts
+import scenes as scene_types
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "template"
 HYPERFRAMES = "hyperframes@0.10.10"  # pinned so re-renders stay identical
-SCENE_TYPES = ["hook", "day", "app", "cta"]  # the template has exactly these four scenes, in this order
-REQUIRED = {
-    "hook": ["headline", "command", "termAt", "typeAt"],
-    "day": ["headline", "lanes", "sleep"],
-    "app": ["headline", "name", "sub", "buttons", "taps", "parents", "parentsAt", "bubble"],
-    "cta": ["headline", "sub", "small", "subAt", "smallAt"],
-}
+EPISODE_ID = r"ep\d{2,}|_[a-z][a-z0-9]*"  # epNN is published; _name (e.g. _demo) is a local-only scratch episode
 # Play length per SFX cue (seconds), as tuned in the ep01 template; tails past this are cut.
 SFX_DURATION = {"whoosh": 0.39, "key": 0.3, "pop": 0.32, "tick": 0.15, "success": 1.4, "ding": 1.6,
                 "page": 1.11, "scribble": 1.0, "scribble-short": 0.6}
@@ -50,7 +49,7 @@ SFX_DURATION = {"whoosh": 0.39, "key": 0.3, "pop": 0.32, "tick": 0.15, "success"
 VOICE_LEAD = 0.2  # scene start -> first word
 SCENE_GAP = 0.25  # end of a take -> next scene start
 TAIL = 1.5        # end of the last take -> end of the film
-BEAT = re.compile(r"c(\d+)([+-]\d+(?:\.\d+)?)?")
+BEAT = scene_types.BEAT
 CUE = re.compile(r"([a-z][a-z0-9]*)(?:\.c(\d+))?([+-]\d+(?:\.\d+)?)?")
 TARGET_LUFS, TRUE_PEAK, LRA = -14, -1.5, 11
 PREVIEW_CRF = 28
@@ -97,8 +96,13 @@ def script(scene):
 def check_shape(ep):
     """Structure checks that need no timings; runs before any voice is paid for."""
     scenes = ep.get("scenes", [])
-    if [s.get("type") for s in scenes] != SCENE_TYPES:
-        fail(f"scenes must be exactly {SCENE_TYPES} in that order (template limit)")
+    if not isinstance(scenes, list) or not 1 <= len(scenes) <= scene_types.MAX_SCENES:
+        fail(f"'scenes' must be a list of 1 to {scene_types.MAX_SCENES} scenes")
+    for s in scenes:
+        if not isinstance(s, dict):
+            fail(f"each scene must be an object, got {s!r}")
+        if s.get("type") not in scene_types.SCENE_TYPES:
+            fail(f"scene {s.get('id', '?')}: type must be one of {scene_types.SCENE_TYPES}, got {s.get('type')!r}")
     if not isinstance(ep.get("number"), int) or not ep.get("title"):
         fail("episode needs an integer 'number' and a 'title'")
     if len({s.get("id") for s in scenes}) != len(scenes) or not all(re.fullmatch(r"[a-z][a-z0-9]*", s.get("id", "")) for s in scenes):
@@ -109,9 +113,6 @@ def check_shape(ep):
     if not derived and not isinstance(ep.get("duration"), (int, float)):
         fail("explicit timing needs a top-level 'duration'")
     for s in scenes:
-        missing = [key for key in REQUIRED[s["type"]] if key not in s]
-        if missing:
-            fail(f"scene {s['id']}: missing {missing}")
         captions = s.get("captions") or fail(f"scene {s['id']}: needs at least one caption")
         if derived:
             if "voice" in s:
@@ -123,6 +124,9 @@ def check_shape(ep):
                 fail(f"scene {s['id']}: explicit captions must be [start, end, text]")
             if not isinstance(s.get("voice", {}).get("start"), (int, float)) or not str(s["voice"].get("text", "")).strip():
                 fail(f"scene {s['id']}: explicit timing needs voice.start and voice.text")
+        errors = scene_types.validate(s)
+        if errors:
+            fail("\n  ".join(errors))
     for cue in ep.get("sfx", []):
         if len(cue) != 3 or cue[0] not in SFX_DURATION or not (TEMPLATE / "assets/sfx" / f"{cue[0]}.wav").exists():
             fail(f"bad sfx cue {cue}: expected [name, time, volume] with a known name")
@@ -316,8 +320,8 @@ def resolve_episode(ep, durations, alignments):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if len(args) != 1 or not re.fullmatch(r"ep\d{2,}", args[0]):
-        fail("usage: python3 build.py epNN [--html-only]")
+    if len(args) != 1 or not re.fullmatch(EPISODE_ID, args[0]):
+        fail("usage: python3 build.py epNN|_name [--html-only]  (_name = local scratch episode, never built in CI)")
     ep_id = args[0]
     ep_dir = ROOT / "episodes" / ep_id
     if not (ep_dir / "episode.json").exists():
