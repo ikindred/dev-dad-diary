@@ -1,0 +1,36 @@
+name: cleanup
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write # commits the deleted_at stamp in published.json
+
+concurrency:
+  group: cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Self-check
+        run: python3 tests/test_publish.py
+      - name: Delete expired bucket files
+        run: python3 publish.py --cleanup
+      - name: Commit deleted stamps
+        if: ${{ !cancelled() }}
+        run: |
+          git add -A episodes # only published.json changes here; build and out are gitignored
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: bucket files deleted"
+          git pull --rebase
+          git push

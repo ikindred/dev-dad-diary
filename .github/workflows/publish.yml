@@ -1,0 +1,59 @@
+name: publish
+
+on:
+  workflow_dispatch: # started by poll.yml when you reply "approve epNN"
+    inputs:
+      episode:
+        description: Episode id, for example ep01
+        required: true
+
+permissions:
+  contents: write # commits episodes/epNN/published.json
+  actions: read # downloads the build artifact
+
+concurrency:
+  group: publish-${{ inputs.episode }}
+  cancel-in-progress: false # a second approve waits, then finds the episode already published
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EP: ${{ inputs.episode }}
+      GH_TOKEN: ${{ github.token }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }} # optional repository variable
+      BUFFER_CHANNEL_IDS: ${{ vars.BUFFER_CHANNEL_IDS }} # optional repository variable
+    steps:
+      - name: Check episode id
+        run: '[[ "$EP" =~ ^ep[0-9]{2,}$ ]] || { echo "not an episode id: expected epNN"; exit 1; }'
+      - uses: actions/checkout@v7
+      - name: Self-check
+        run: python3 tests/test_publish.py
+      - name: Download final video
+        run: gh run download --name "$EP" --dir "$RUNNER_TEMP/video"
+      - name: Publish
+        run: python3 publish.py "$EP" --video "$RUNNER_TEMP/video/$EP.mp4"
+      - name: Commit publish state
+        if: ${{ !cancelled() }}
+        run: |
+          git add "episodes/$EP/published.json" 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: publish state for $EP"
+          git pull --rebase
+          git push
+      - name: Report failure to Telegram
+        if: failure()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -sS --fail -o /dev/null \
+            --form-string chat_id="$TELEGRAM_CHAT_ID" \
+            --form-string text="$EP publish failed: $RUN_URL" \
+            "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage"
