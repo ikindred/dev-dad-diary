@@ -78,6 +78,7 @@ Top level:
 | `duration` | explicit timing only | Film length in seconds. |
 | `caption` | no | One post text for every platform. Falls back to `title`. |
 | `posts` | no | Per-platform post text, see below. |
+| `thumbnail` | no | `{"headline", "command", "cards", "note"}`, all optional: headline (same `*teal*` / `_italic_` markup; defaults to the first scene headline, then the title), a terminal line, up to 3 `[label, value]` cards, a ✓ note. Rendered to `out/epNN-thumbnail.jpg` and burned into frame 0 of the mp4, so TikTok and Instagram (which default the cover to frame 0) show it. Upload the jpg to YouTube Studio for the Short. |
 | `locked` | no | `true` marks a published episode: `build.py` and the build workflow refuse to rebuild it. Set it to `false` to rebuild on purpose. |
 
 Every scene has `id` (unique, lowercase, `[a-z][a-z0-9]*`, names the voice file), `type`, `captions`, plus the

@@ -77,7 +77,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.episode }}
-          path: episodes/${{ matrix.episode }}/out/*.mp4
+          path: |
+            episodes/${{ matrix.episode }}/out/*.mp4
+            episodes/${{ matrix.episode }}/out/*-thumbnail.jpg
           if-no-files-found: error
           retention-days: 30
       - name: Send preview to Telegram
@@ -88,6 +90,13 @@ jobs:
             --form-string caption="$EP preview. Review text and times below." \
             -F video=@"episodes/$EP/out/$EP-preview.mp4" \
             "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo"
+      - name: Send thumbnail to Telegram
+        run: |
+          curl -sS --fail -o /dev/null \
+            --form-string chat_id="$TELEGRAM_CHAT_ID" \
+            --form-string caption="$EP thumbnail: already frame 0 (TikTok/IG cover). Upload to YouTube Studio for the Short." \
+            -F document=@"episodes/$EP/out/$EP-thumbnail.jpg" \
+            "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendDocument"
       - name: Send review text to Telegram
         run: python3 preview.py "$EP" # exact post text per platform, recommended times, reply commands
       - name: Report failure to Telegram

@@ -2,7 +2,9 @@
 """Build one Dev Dad Diary episode: episode.json -> voice -> timings -> index.html -> render -> loudnorm -> preview.
 
 Usage: python3 build.py ep01 [--html-only]
-Outputs: episodes/ep01/out/ep01.mp4 (final, -14 LUFS) and ep01-preview.mp4 (crf 28, < 50 MB).
+Outputs: episodes/ep01/out/ep01.mp4 (final, -14 LUFS), ep01-preview.mp4 (crf 28, < 50 MB) and ep01-thumbnail.jpg.
+The thumbnail (template/thumbnail.html, filled from the optional "thumbnail" key) is also burned into frame 0 of the mp4:
+Buffer can't attach a cover image, and TikTok and Instagram default the cover to the first frame. YouTube takes the jpg.
 Needs: node/npx, ffmpeg, ffprobe. Voice generation needs ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID
 (environment, or a gitignored .env in the repo root).
 
@@ -19,6 +21,8 @@ episode.json timing has two modes, one per episode, never mixed:
 Anchors work in both modes. A beat ("at" or any key ending in "At") is seconds from its scene start, or
 "c2" / "c2+0.35" = start of that scene's caption 2, plus seconds. An sfx time is absolute seconds, or
 "day" / "day-0.15" / "day.c0+0.15" = that scene's start, or its caption 0, plus seconds.
+Optional "thumbnail": {"headline", "command", "cards": [[label, value], ...] (max 3), "note"}; every field is optional,
+the headline defaults to the first scene headline (or the title). It only draws frame 0 and the jpg.
 Optional top-level keys that never reach the video: "caption" and "posts" (post text, see posts.py), and
 "locked": true, which marks a published episode: build.py and the build workflow both refuse to rebuild it.
 """
@@ -56,6 +60,8 @@ PREVIEW_CRF = 28
 PREVIEW_MAX_BYTES = 50 * 1024 * 1024  # Telegram bot upload limit
 ELEVENLABS_MODEL = "eleven_multilingual_v2"
 ALIGNMENT_KEYS = ("characters", "character_start_times_seconds", "character_end_times_seconds")
+THUMB_KEYS = {"headline", "command", "cards", "note"}
+THUMB_MAX_CARDS = 3
 
 
 def fail(message):
@@ -132,11 +138,47 @@ def check_shape(ep):
             fail(f"bad sfx cue {cue}: expected [name, time, volume] with a known name")
     if not (TEMPLATE / "assets" / ep["music"]["file"]).exists():
         fail(f"music file not found: {ep['music']['file']}")
+    errors = check_thumbnail(ep.get("thumbnail"))
+    if errors:
+        fail("; ".join(errors))
     errors, warnings = posts.validate(ep)
     if errors:
         fail("; ".join(errors))
     for warning in warnings:
         print(f"warning: {warning}")
+
+
+def check_thumbnail(thumb):
+    """-> errors for the optional "thumbnail" object."""
+    if thumb is None:
+        return []
+    if not isinstance(thumb, dict):
+        return ["thumbnail must be an object"]
+    errors = [f"thumbnail.{k}: unknown key (use {', '.join(sorted(THUMB_KEYS))})" for k in thumb if k not in THUMB_KEYS]
+    for key in ("headline", "command", "note"):
+        if key in thumb and not (isinstance(thumb[key], str) and thumb[key].strip()):
+            errors.append(f"thumbnail.{key} must be non-empty text")
+    cards = thumb.get("cards", [])
+    if not (isinstance(cards, list) and len(cards) <= THUMB_MAX_CARDS
+            and all(isinstance(c, list) and len(c) == 2 and all(isinstance(x, str) and x.strip() for x in c) for c in cards)):
+        errors.append(f"thumbnail.cards must be up to {THUMB_MAX_CARDS} [label, value] text pairs")
+    return errors
+
+
+def thumbnail_spec(ep):
+    """The data template/thumbnail.html draws; the headline falls back to the first scene headline, then the title."""
+    thumb = ep.get("thumbnail") or {}
+    fallback = next((s["headline"] for s in ep["scenes"] if isinstance(s.get("headline"), str)), ep["title"])
+    return {"number": ep["number"], "headline": thumb.get("headline", fallback),
+            **{k: thumb[k] for k in ("command", "cards", "note") if k in thumb}}
+
+
+def render_thumbnail_html(ep):
+    payload = json.dumps(thumbnail_spec(ep), ensure_ascii=False).replace("</", "<\\/")
+    html = (TEMPLATE / "thumbnail.html").read_text(encoding="utf-8")
+    if html.count("__THUMBNAIL__") != 1:
+        fail("template/thumbnail.html must contain __THUMBNAIL__ exactly once")
+    return html.replace("__THUMBNAIL__", payload)
 
 
 def check_unlocked(ep, ep_id):
@@ -289,7 +331,7 @@ def ensure_voice(ep, ep_dir, need_alignment):
 def write_project(ep, ep_dir, voice_durations):
     build_dir = ep_dir / "build"
     shutil.rmtree(build_dir, ignore_errors=True)
-    shutil.copytree(TEMPLATE, build_dir, ignore=shutil.ignore_patterns("scripts"))
+    shutil.copytree(TEMPLATE, build_dir, ignore=shutil.ignore_patterns("scripts", "thumbnail.html"))
     (build_dir / "index.html").write_text(render_html(ep, voice_durations), encoding="utf-8")
     # the timings actually used, for checking a derived episode without reading the HTML
     (build_dir / "episode.resolved.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -297,6 +339,34 @@ def write_project(ep, ep_dir, voice_durations):
     for scene in ep["scenes"]:
         shutil.copy2(ep_dir / "voice" / f"{scene['id']}.mp3", build_dir / "assets/voice")
     return build_dir
+
+
+def write_thumbnail_project(ep, ep_dir):
+    """A one-page project next to build/ that reuses the template fonts."""
+    thumb_dir = ep_dir / "build" / "thumbnail"
+    shutil.rmtree(thumb_dir, ignore_errors=True)
+    shutil.copytree(TEMPLATE, thumb_dir, ignore=shutil.ignore_patterns("scripts", "music", "sfx", "index.html", "thumbnail.html"))
+    (thumb_dir / "index.html").write_text(render_thumbnail_html(ep), encoding="utf-8")
+    return thumb_dir
+
+
+def render_thumbnail(thumb_dir, jpg):
+    """Screenshot the page with the Chrome hyperframes renders with (a hyperframes render of a still stalls)."""
+    chrome = run(["npx", "--yes", HYPERFRAMES, "browser", "path"], capture_output=True, text=True).stdout.strip().splitlines()[-1]
+    png = thumb_dir / "thumbnail.png"
+    run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+         "--window-size=1080,1920", "--allow-file-access-from-files", "--virtual-time-budget=5000",
+         f"--screenshot={png}", (thumb_dir / "index.html").resolve().as_uri()], capture_output=True)
+    if not png.exists():
+        fail("thumbnail screenshot was not written")
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", png, "-q:v", "2", jpg])
+
+
+def burn_cover(source, jpg, target):
+    """Replace frame 0 with the thumbnail (no frame added, so audio sync and duration are unchanged)."""
+    graph = "[1:v][0:v]scale2ref[t][v];[v][t]overlay=enable='eq(n,0)':format=auto,format=yuv420p"
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", source, "-i", jpg, "-filter_complex", graph,
+         "-c:v", "libx264", "-crf", 18, "-preset", "medium", "-c:a", "copy", target])
 
 
 def loudnorm(source, target):
@@ -333,21 +403,27 @@ def main():
     durations, alignments = ensure_voice(source, ep_dir, need_alignment=is_derived(source))
     ep = resolve_episode(source, durations, alignments)
     build_dir = write_project(ep, ep_dir, durations)
-    print(f"html: {build_dir / 'index.html'} ({ep['duration']:g}s)")
+    thumb_dir = write_thumbnail_project(ep, ep_dir)
+    print(f"html: {build_dir / 'index.html'} ({ep['duration']:g}s), thumbnail: {thumb_dir / 'index.html'}")
     if "--html-only" in sys.argv:
         return
 
     out_dir = ep_dir / "out"
     out_dir.mkdir(exist_ok=True)
-    raw, final, preview = out_dir / "raw.mp4", out_dir / f"{ep_id}.mp4", out_dir / f"{ep_id}-preview.mp4"
+    raw, covered = out_dir / "raw.mp4", out_dir / "covered.mp4"
+    final, preview, thumb = out_dir / f"{ep_id}.mp4", out_dir / f"{ep_id}-preview.mp4", out_dir / f"{ep_id}-thumbnail.jpg"
     os.environ.setdefault("HYPERFRAMES_NO_TELEMETRY", "1")
     run(["npx", "--yes", HYPERFRAMES, "render", build_dir, "--output", raw, "--strict", "--quiet"])
-    loudnorm(raw, final)
+    render_thumbnail(thumb_dir, thumb)
+    burn_cover(raw, thumb, covered)
+    loudnorm(covered, final)
     raw.unlink()
+    covered.unlink()
     run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", final, "-c:v", "libx264", "-crf", PREVIEW_CRF,
          "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", preview])
     if preview.stat().st_size >= PREVIEW_MAX_BYTES:
         fail(f"preview is {preview.stat().st_size / 1e6:.1f} MB, over the 50 MB Telegram limit")
+    print(f"thumbnail: {thumb}")
     print(f"final: {final}\npreview: {preview} ({preview.stat().st_size / 1e6:.1f} MB)")
 
 
