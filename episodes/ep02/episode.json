@@ -1,0 +1,383 @@
+{
+  "number": 2,
+  "title": "Breast milk has an expiry timer, so I coded it",
+  "thumbnail": {
+    "headline": "Breast milk has an *expiry* _timer_",
+    "command": "bottle.expiresAt()",
+    "cards": [
+      [
+        "Fresh",
+        "4h out"
+      ],
+      [
+        "Ref",
+        "4 days"
+      ],
+      [
+        "Leftover",
+        "2h"
+      ]
+    ],
+    "note": "We don't throw milk"
+  },
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "headline": "Breast milk has an *expiry* _timer_",
+      "command": "bottle.expiresAt()",
+      "captions": [
+        "Breast milk has an expiry timer.",
+        "Walang nagsasabi sa'yo niyan.",
+        {
+          "say": "Three a.m., hawak ko 'yung bottle.",
+          "show": "3 a.m., hawak ko 'yung bottle."
+        },
+        "When was this pumped?",
+        "Na-warm na ba?",
+        "Expired na ba?"
+      ],
+      "termAt": "c1",
+      "typeAt": "c2"
+    },
+    {
+      "id": "rules",
+      "type": "list",
+      "headline": "The *CDC* _rulebook_",
+      "captions": [
+        "So hindi ako nanghula.",
+        "I read the rulebook.",
+        "The CDC,",
+        "and the Academy of",
+        "Breastfeeding Medicine.",
+        {
+          "say": "Fresh milk: four hours sa labas,",
+          "show": "Fresh milk: 4 hours sa labas,"
+        },
+        {
+          "say": "four days sa ref, up to one year frozen.",
+          "show": "4 days sa ref, up to 1 year frozen."
+        },
+        {
+          "say": "Thawed: one day sa ref. Never refreeze.",
+          "show": "Thawed: 1 day sa ref. Never refreeze."
+        },
+        {
+          "say": "Leftover from a feeding? Two hours lang,",
+          "show": "Leftover from a feeding? 2 hours lang,"
+        },
+        "then it's expired."
+      ],
+      "items": [
+        {
+          "text": "Fresh: 4h out, 4 days ref",
+          "sub": "freezer: 6 mo best, 12 mo okay",
+          "at": "c5"
+        },
+        {
+          "text": "Thawed: 24h in the ref",
+          "sub": "never refreeze",
+          "at": "c7"
+        },
+        {
+          "text": "Leftover: 2 hours",
+          "sub": "after she finishes the bottle",
+          "at": "c8"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "stat",
+      "headline": "Plot *twist*",
+      "value": 25,
+      "suffix": "°C",
+      "label": "max \"room temp\" in the rules",
+      "captions": [
+        "Plot twist:",
+        "'yung room temp sa rules,",
+        {
+          "say": "twenty-five degrees Celsius lang.",
+          "show": "25°C lang."
+        },
+        "Eh 'yung Manila afternoon?",
+        "Lagpas na lagpas diyan."
+      ],
+      "valueAt": "c1+0.3",
+      "labelAt": "c2+0.4"
+    },
+    {
+      "id": "app",
+      "type": "app",
+      "headline": "Every bottle, a _timeline_",
+      "name": "Tiny Toes",
+      "sub": "milk timeline",
+      "captions": [
+        "So in Tiny Toes,",
+        "the stricter rule wins.",
+        "Mainit ang kwarto? Ref agad.",
+        "Every bottle gets a timeline:",
+        "pumped, fridge, warmed, leftover.",
+        "Each step recalculates the time left.",
+        {
+          "say": "No more, \"expired na ba?\"",
+          "show": "No more “expired na ba?”"
+        }
+      ],
+      "buttons": [
+        "Pumped",
+        "Fridge",
+        "Warmed",
+        "Leftover"
+      ],
+      "taps": [
+        {
+          "button": 0,
+          "label": "Pumped",
+          "time": "2:10 pm",
+          "at": "c4"
+        },
+        {
+          "button": 2,
+          "label": "Warmed",
+          "time": "2:58 am",
+          "at": "c4+0.9"
+        }
+      ],
+      "parents": [
+        [
+          "Mom",
+          "synced"
+        ],
+        [
+          "Dad",
+          "synced"
+        ]
+      ],
+      "parentsAt": "c5",
+      "bubble": {
+        "text": "“Expired na ba?”",
+        "at": "c6",
+        "strikeAt": "c6+1.0",
+        "dimAt": "c6+1.4"
+      }
+    },
+    {
+      "id": "bath",
+      "type": "compare",
+      "headline": "We don't throw _milk_",
+      "captions": [
+        "Pag ubos na ang oras,",
+        "the app labels it expired.",
+        "Pero sa bahay namin,",
+        "walang sinasayang na gatas.",
+        "Expired milk goes to bath time.",
+        "Milk bath for baby,",
+        "basta hindi maasim ang amoy."
+      ],
+      "left": {
+        "title": "Expired",
+        "at": "c1",
+        "items": [
+          "Not for feeding"
+        ]
+      },
+      "right": {
+        "title": "Milk bath",
+        "at": "c4",
+        "items": [
+          "Bath time for her",
+          "Parent hack, not a guideline",
+          "Smells sour? Not for bath."
+        ]
+      },
+      "vsAt": "c4"
+    },
+    {
+      "id": "lesson",
+      "type": "quote",
+      "label": "Dev lesson",
+      "quote": "Don't edit the past. *Append* to it.",
+      "by": "Every bottle's timeline",
+      "captions": [
+        "Dev lesson:",
+        "don't edit the past.",
+        "Append to it."
+      ],
+      "quoteAt": "c1",
+      "byAt": "c2+0.6"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "headline": "Next: _sleep_",
+      "sub": "@devdaddiaryph",
+      "small": "Full-term babies only. Preemie? Ask your pedia.",
+      "captions": [
+        "These rules are for",
+        "healthy full-term babies.",
+        "Preemie si baby? Ask your pedia.",
+        "Next up, sleep tracking.",
+        "Follow the diary."
+      ],
+      "smallAt": "c1",
+      "subAt": "c4"
+    }
+  ],
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "key",
+      "hook.c2",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c2+0.3",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c2+0.6",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c2+0.9",
+      0.45
+    ],
+    [
+      "whoosh",
+      "rules-0.15",
+      0.3
+    ],
+    [
+      "tick",
+      "rules.c5",
+      0.45
+    ],
+    [
+      "tick",
+      "rules.c7",
+      0.45
+    ],
+    [
+      "tick",
+      "rules.c8",
+      0.45
+    ],
+    [
+      "whoosh",
+      "twist-0.15",
+      0.3
+    ],
+    [
+      "ding",
+      "twist.c2",
+      0.35
+    ],
+    [
+      "pop",
+      "twist.c4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "app-0.15",
+      0.3
+    ],
+    [
+      "tick",
+      "app.c4",
+      0.5
+    ],
+    [
+      "success",
+      "app.c5",
+      0.4
+    ],
+    [
+      "pop",
+      "app.c6+1.0",
+      0.35
+    ],
+    [
+      "whoosh",
+      "bath-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "bath.c4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "lesson-0.15",
+      0.3
+    ],
+    [
+      "page",
+      "lesson.c2",
+      0.35
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.35
+    ],
+    [
+      "ding",
+      "cta.c4",
+      0.3
+    ],
+    [
+      "tick",
+      "app.c4+0.9",
+      0.5
+    ]
+  ],
+  "caption": "Breast milk has an expiry timer, so I coded it into Tiny Toes. Rules from the CDC, cross-checked with ABM Protocol #8. And in our house, expired milk goes to bath time. Healthy full-term babies only. Preemie? Ask your pedia.",
+  "posts": {
+    "facebook": {
+      "text": "Breast milk has an expiry timer. Walang nagsasabi sa'yo niyan.\n\nSo I read the rulebook and coded it into Tiny Toes:\n• Fresh: 4 hours out, 4 days in the ref, 6–12 months frozen\n• Thawed: 24 hours in the ref, never refreeze\n• Leftover: 2 hours after she finishes\n\nPlot twist: \"room temp\" in the rules means 25°C. Manila afternoons? Lagpas. So the stricter rule wins: hot room, ref agad.\n\nAnd we don't throw milk. Expired milk goes to bath time (parent hack, not a guideline, and only if it doesn't smell sour).\n\nSources: CDC Breast Milk Storage and Preparation · Academy of Breastfeeding Medicine Protocol #8 (2017). For healthy full-term babies. Preemie? Ask your pedia."
+    },
+    "instagram": {
+      "text": "Breast milk has an expiry timer, so I coded it. 🍼⏱️\n\nFresh: 4h out · 4 days ref · 6–12 mo frozen\nThawed: 24h ref · never refreeze\nLeftover: 2h\n\nManila heat beats the 25°C \"room temp\" in the rules, so in Tiny Toes the stricter rule wins. Expired? Milk bath, if it still smells okay. We don't throw milk.\n\nSources: CDC + ABM Protocol #8. Full-term babies only, preemie? Ask your pedia.",
+      "hashtags": [
+        "#devdad",
+        "#breastmilk",
+        "#pumpingmom",
+        "#newdad",
+        "#babyapp",
+        "#buildinpublic",
+        "#pinoydad"
+      ]
+    },
+    "tiktok": {
+      "text": "Breast milk has an expiry timer 🍼 CDC rules, Manila heat, and why we don't throw milk. Sources: CDC + ABM Protocol #8. Preemie? Ask your pedia.",
+      "hashtags": [
+        "#devdad",
+        "#breastmilk",
+        "#pumping",
+        "#newdad",
+        "#buildinpublic",
+        "#pinoydad"
+      ]
+    },
+    "youtube": {
+      "title": "Breast milk has an expiry timer, so I coded it #shorts",
+      "description": "EP 02 of Dev Dad Diary. I coded breast milk storage rules into Tiny Toes, my baby diary app.\n\nFresh milk: up to 4 hours at room temp, 4 days in the fridge, about 6 months frozen (12 acceptable). Thawed: 24 hours in the fridge, never refreeze. Leftover from a feeding: 2 hours.\n\nThe rules define room temp as 25°C or cooler (CDC) / up to 29°C (ABM). Manila is hotter, so the app follows the stricter rule. Expired milk goes to a milk bath, a common parent hack, not a guideline.\n\nSources:\nCDC, Breast Milk Storage and Preparation: https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html\nAcademy of Breastfeeding Medicine, Clinical Protocol #8 (2017): https://pubmed.ncbi.nlm.nih.gov/29624432/\n\nFor healthy full-term babies. Preemie or sick baby? Ask your pediatrician."
+    }
+  }
+}
