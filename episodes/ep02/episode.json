@@ -3,8 +3,8 @@
   "title": "Breast milk has an expiry timer, so I coded it",
   "voiceModel": "eleven_v4",
   "voiceSettings": {
-    "stability": 0.36,
-    "similarity": 0.84
+    "stability": 0.5,
+    "similarity": 0.82
   },
   "thumbnail": {
     "headline": "Breast milk has an *expiry* _timer_",
@@ -38,19 +38,19 @@
       "headline": "Breast milk has an *expiry* _timer_",
       "command": "bottle.expiresAt()",
       "captions": [
+        "Breast milk has an expiry timer.",
         {
-          "say": "[excited, quick pace] Breast milk has an expiry timer.",
-          "show": "Breast milk has an expiry timer."
-        },
-        {
-          "say": "[laughs] Walang nagsasabi sa'yo niyan.",
+          "say": "[sighs] Walang nagsasabi sa'yo niyan.",
           "show": "Walang nagsasabi sa'yo niyan."
         },
         {
           "say": "Three a.m., hawak ko 'yung bottle.",
           "show": "3 a.m., hawak ko 'yung bottle."
         },
-        "When was this pumped?",
+        {
+          "say": "[thoughtful] When was this pumped?",
+          "show": "When was this pumped?"
+        },
         "Na-warm na ba?",
         "Expired na ba?"
       ],
@@ -62,10 +62,7 @@
       "type": "list",
       "headline": "The *CDC* _rulebook_",
       "captions": [
-        {
-          "say": "[confident, quick pace] So hindi ako nanghula.",
-          "show": "So hindi ako nanghula."
-        },
+        "So hindi ako nanghula.",
         "I read the rulebook.",
         "The CDC,",
         "and the Academy of",
@@ -114,17 +111,14 @@
       "suffix": "°C",
       "label": "max \"room temp\" in the rules",
       "captions": [
-        {
-          "say": "[excited, quick pace] Plot twist:",
-          "show": "Plot twist:"
-        },
+        "Plot twist:",
         "'yung room temp sa rules,",
         {
           "say": "twenty-five degrees Celsius lang.",
           "show": "25°C lang."
         },
         {
-          "say": "[laughs] Eh 'yung Manila afternoon?",
+          "say": "[chuckles] Eh 'yung Manila afternoon?",
           "show": "Eh 'yung Manila afternoon?"
         },
         "Lagpas na lagpas diyan."
@@ -139,14 +133,11 @@
       "name": "Tiny Toes",
       "sub": "milk timeline",
       "captions": [
-        {
-          "say": "[proud, quick pace] So in Tiny Toes,",
-          "show": "So in Tiny Toes,"
-        },
+        "So in Tiny Toes,",
         "the stricter rule wins.",
         "Mainit ang kwarto? Ref agad.",
         "Every bottle gets a timeline:",
-        "pumped, fridge, warmed, leftover.",
+        "pumped, fridge, thawed, warmed, leftover.",
         "Each step recalculates the time left.",
         {
           "say": "No more, \"expired na ba?\"",
@@ -196,15 +187,9 @@
       "type": "compare",
       "headline": "We don't throw _milk_",
       "captions": [
-        {
-          "say": "[upbeat, quick pace] Pag ubos na ang oras,",
-          "show": "Pag ubos na ang oras,"
-        },
+        "Pag ubos na ang oras,",
         "the app labels it expired.",
-        {
-          "say": "[warmly] Pero sa bahay namin,",
-          "show": "Pero sa bahay namin,"
-        },
+        "Pero sa bahay namin,",
         "walang sinasayang na gatas.",
         "Expired milk goes to bath time.",
         "Milk bath for baby,",
@@ -236,7 +221,7 @@
       "by": "Every bottle's timeline",
       "captions": [
         {
-          "say": "[playful] Dev lesson:",
+          "say": "[clears throat] Dev lesson:",
           "show": "Dev lesson:"
         },
         "don't edit the past.",
@@ -252,16 +237,10 @@
       "sub": "@devdaddiaryph",
       "small": "Full-term babies only. Preemie? Ask your pedia.",
       "captions": [
-        {
-          "say": "[upbeat, quick pace] These rules are for",
-          "show": "These rules are for"
-        },
+        "These rules are for",
         "healthy full-term babies.",
         "Preemie si baby? Ask your pedia.",
-        {
-          "say": "[excited] Next up, sleep tracking.",
-          "show": "Next up, sleep tracking."
-        },
+        "Next up, sleep tracking.",
         "Follow the diary."
       ],
       "smallAt": "c1",
