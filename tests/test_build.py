@@ -249,6 +249,14 @@ def test_timings_work_whether_or_not_the_alignment_includes_tags():
         assert a < b
 
 
+def test_v4_takes_stability_and_similarity_and_natural_language_tags():
+    ep = {**tagged_ep(), "voiceModel": "eleven_v4", "voiceSettings": {"stability": 0.36, "similarity": 0.84}}
+    ep["scenes"][0]["captions"][0] = {"say": "[Quick, light, playful pace] I just shipped an app.", "show": "I just shipped an app."}
+    build.check_shape(ep)
+    assert build.untagged(ep["scenes"][0]["captions"][0]["say"]) == "I just shipped an app."
+    assert rejects(build.check_shape, {**ep, "voiceSettings": {"speed": 1.1}})
+
+
 def test_model_changes_the_digest():
     scene = EP01["scenes"][0]
     assert build.take_digest(scene, None, "eleven_v3") != build.take_digest(scene, None)

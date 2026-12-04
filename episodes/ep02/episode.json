@@ -1,9 +1,10 @@
 {
   "number": 2,
   "title": "Breast milk has an expiry timer, so I coded it",
-  "voiceModel": "eleven_v3",
+  "voiceModel": "eleven_v4",
   "voiceSettings": {
-    "stability": 0.5
+    "stability": 0.36,
+    "similarity": 0.84
   },
   "thumbnail": {
     "headline": "Breast milk has an *expiry* _timer_",
@@ -38,7 +39,7 @@
       "command": "bottle.expiresAt()",
       "captions": [
         {
-          "say": "[excited] Breast milk has an expiry timer.",
+          "say": "[excited, quick pace] Breast milk has an expiry timer.",
           "show": "Breast milk has an expiry timer."
         },
         {
@@ -62,7 +63,7 @@
       "headline": "The *CDC* _rulebook_",
       "captions": [
         {
-          "say": "[confident] So hindi ako nanghula.",
+          "say": "[confident, quick pace] So hindi ako nanghula.",
           "show": "So hindi ako nanghula."
         },
         "I read the rulebook.",
@@ -114,7 +115,7 @@
       "label": "max \"room temp\" in the rules",
       "captions": [
         {
-          "say": "[excited] Plot twist:",
+          "say": "[excited, quick pace] Plot twist:",
           "show": "Plot twist:"
         },
         "'yung room temp sa rules,",
@@ -139,7 +140,7 @@
       "sub": "milk timeline",
       "captions": [
         {
-          "say": "[proud] So in Tiny Toes,",
+          "say": "[proud, quick pace] So in Tiny Toes,",
           "show": "So in Tiny Toes,"
         },
         "the stricter rule wins.",
@@ -195,7 +196,10 @@
       "type": "compare",
       "headline": "We don't throw _milk_",
       "captions": [
-        "Pag ubos na ang oras,",
+        {
+          "say": "[upbeat, quick pace] Pag ubos na ang oras,",
+          "show": "Pag ubos na ang oras,"
+        },
         "the app labels it expired.",
         {
           "say": "[warmly] Pero sa bahay namin,",
@@ -248,7 +252,10 @@
       "sub": "@devdaddiaryph",
       "small": "Full-term babies only. Preemie? Ask your pedia.",
       "captions": [
-        "These rules are for",
+        {
+          "say": "[upbeat, quick pace] These rules are for",
+          "show": "These rules are for"
+        },
         "healthy full-term babies.",
         "Preemie si baby? Ask your pedia.",
         {

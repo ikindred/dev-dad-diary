@@ -59,10 +59,11 @@ TARGET_LUFS, TRUE_PEAK, LRA = -14, -1.5, 11
 PREVIEW_CRF = 28
 PREVIEW_MAX_BYTES = 50 * 1024 * 1024  # Telegram bot upload limit
 ELEVENLABS_MODEL = "eleven_multilingual_v2"  # default; an episode may pick another with "voiceModel"
-VOICE_MODELS = {"eleven_multilingual_v2", "eleven_v3"}
-TAG_MODELS = {"eleven_v3"}  # models that read [audio tags] as directions instead of saying them
+VOICE_MODELS = {"eleven_multilingual_v2", "eleven_v3", "eleven_v4"}
+TAG_MODELS = {"eleven_v3", "eleven_v4"}  # models that read [audio tags] as directions instead of saying them
 V3_STABILITY = {0.0, 0.5, 1.0}  # eleven_v3 presets: creative, natural, robust
-AUDIO_TAG = re.compile(r"\[[a-z][a-z \-']*\]\s*")
+AUDIO_TAG = re.compile(r"\[[A-Za-z][A-Za-z ,\-']*\]\s*")  # [excited], [Quick, light, playful pace]
+V4_SETTINGS = {"stability", "similarity"}  # eleven_v4 uses these two; pace and emotion come from audio tags
 ALIGNMENT_KEYS = ("characters", "character_start_times_seconds", "character_end_times_seconds")
 THUMB_KEYS = {"headline", "command", "cards", "note"}
 THUMB_MAX_CARDS = 3
@@ -130,6 +131,9 @@ def check_voice_settings(settings, model=ELEVENLABS_MODEL):
         _api, low, high = VOICE_SETTINGS[key]
         if not (isinstance(value, (int, float)) and not isinstance(value, bool) and low <= value <= high):
             errors.append(f"voiceSettings.{key} must be a number from {low:g} to {high:g}")
+    if model == "eleven_v4" and isinstance(settings, dict):
+        errors += [f"voiceSettings.{k}: not supported by eleven_v4 (use stability and similarity, and audio tags for pace)"
+                   for k in settings if k in VOICE_SETTINGS and k not in V4_SETTINGS]
     if model == "eleven_v3" and isinstance(settings, dict):
         errors += [f"voiceSettings.{k}: not supported by eleven_v3 (use stability, and audio tags for delivery)"
                    for k in settings if k in VOICE_SETTINGS and k != "stability"]
@@ -150,7 +154,7 @@ def check_voice_model(ep):
             if not AUDIO_TAG.search(said):
                 continue
             if model not in TAG_MODELS:
-                errors.append(f"scene {scene['id']}: audio tag in {said!r} needs \"voiceModel\": \"eleven_v3\" (other models read it aloud)")
+                errors.append(f"scene {scene['id']}: audio tag in {said!r} needs \"voiceModel\": \"eleven_v3\" or \"eleven_v4\" (other models read it aloud)")
             elif not isinstance(caption, dict) or "[" in caption["show"]:
                 errors.append(f"scene {scene['id']}: a caption with an audio tag must be {{\"say\": \"[tag] ...\", \"show\": \"... without the tag\"}}")
             elif not untagged(said).strip():
