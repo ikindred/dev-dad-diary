@@ -173,6 +173,26 @@ def test_posts_errors_stop_the_build_and_warnings_do_not():
     build.check_shape({**EP01, "posts": {"tiktok": {"text": "x" * 2300}}})  # a warning, not a failure
 
 
+
+def test_thumbnail_defaults_to_the_first_headline_and_keeps_given_fields():
+    bare = {k: v for k, v in EP01.items() if k != "thumbnail"}
+    assert build.thumbnail_spec(bare) == {"number": 1, "headline": EP01["scenes"][0]["headline"]}
+    spec = build.thumbnail_spec(EP01)
+    assert spec["headline"] == EP01["thumbnail"]["headline"] and len(spec["cards"]) == 2 and spec["note"]
+
+
+def test_bad_thumbnail_stops_the_build():
+    for thumb in ("text", {"headline": ""}, {"color": "red"}, {"cards": [["a", "b"]] * 4}, {"cards": [["only label"]]}):
+        assert rejects(build.check_shape, {**EP01, "thumbnail": thumb}), thumb
+
+
+def test_thumbnail_html_is_filled_and_cannot_close_its_script():
+    ep = {**EP01, "thumbnail": {"headline": "x </script><b>", "note": "a & b"}}
+    html = build.render_thumbnail_html(ep)
+    assert "__THUMBNAIL__" not in html
+    assert html.count("</script>") == 1
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):
