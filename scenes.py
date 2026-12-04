@@ -153,6 +153,34 @@ def check_cta(scene, c):
         c.error("headline", f"is {len(visible)} characters, the limit is {LIMITS['cta.headline']} (it wraps into the handle)")
 
 
+CLIP_FILE = re.compile(r"[\w.-]+\.(mp4|webm|mov)")
+CLIP_PLACES = ("card", "full")
+MAX_CLIPS = 3
+
+
+def check_clips(scene, c):
+    """Optional on every type: video clips (OpenMotion exports, HyperFrames renders) from episodes/epNN/clips/."""
+    clips = scene.get("clips")
+    if clips is None:
+        return
+    if not isinstance(clips, list) or not 1 <= len(clips) <= MAX_CLIPS:
+        return c.error("clips", f"must be a list of 1 to {MAX_CLIPS} clips")
+    for i, clip in enumerate(clips):
+        where = f"clips[{i}]"
+        if not isinstance(clip, dict):
+            c.error(where, "must be an object like {\"file\": \"thermo.mp4\", \"at\": \"c1\"}")
+            continue
+        unknown = set(clip) - {"file", "at", "endAt", "place", "from"}
+        if unknown:
+            c.error(where, f"has unknown keys {sorted(unknown)} (allowed: file, at, endAt, place, from)")
+        if not isinstance(clip.get("file"), str) or not CLIP_FILE.fullmatch(clip["file"]):
+            c.error(f"{where}.file", "must be a file name like \"thermo.mp4\" (mp4, webm or mov) in the episode's clips/ folder")
+        if clip.get("place", "card") not in CLIP_PLACES:
+            c.error(f"{where}.place", f"must be one of {list(CLIP_PLACES)}")
+        if "from" in clip and not (is_number(clip["from"]) and clip["from"] >= 0):
+            c.error(f"{where}.from", "must be seconds into the clip, 0 or more")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat}
 
 
@@ -166,5 +194,6 @@ def validate(scene):
         c.error("headline", "must be non-empty text")
     if scene["type"] in CHECKS:
         CHECKS[scene["type"]](scene, c)
+    check_clips(scene, c)
     check_every_beat({k: v for k, v in scene.items() if k != "captions"}, c)
     return c.errors

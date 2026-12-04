@@ -24,6 +24,8 @@ Anchors work in both modes. A beat ("at" or any key ending in "At") is seconds f
 "day" / "day-0.15" / "day.c0+0.15" = that scene's start, or its caption 0, plus seconds.
 Optional "thumbnail": {"headline", "command", "cards": [[label, value], ...] (max 3), "note"}; every field is optional,
 the headline defaults to the first scene headline (or the title). It only draws frame 0 and the jpg.
+Optional "clips" on any scene: muted video layers from episodes/epNN/clips (OpenMotion exports, HyperFrames renders),
+see scenes.py and README.md; place_clips() turns their beats into film times.
 Optional top-level keys that never reach the video: "caption" and "posts" (post text, see posts.py), and
 "locked": true, which marks a published episode: build.py and the build workflow both refuse to rebuild it.
 """
@@ -68,6 +70,8 @@ V4_SETTINGS = {"stability", "similarity"}  # eleven_v4 uses these two; pace and 
 ALIGNMENT_KEYS = ("characters", "character_start_times_seconds", "character_end_times_seconds")
 THUMB_KEYS = {"headline", "command", "cards", "note"}
 THUMB_MAX_CARDS = 3
+CLIP_MAX_BYTES = 25_000_000  # clips live in git; OpenMotion / HyperFrames exports of a few seconds fit easily
+CLIP_MIN_SECONDS = 0.3
 
 
 def fail(message):
@@ -417,12 +421,56 @@ def audio_tags(ep, voice_durations):
     return "\n".join(tags)
 
 
+def check_clip_files(ep, ep_dir):
+    """Every clip a scene names must exist in episodes/epNN/clips/ and stay small enough to live in git."""
+    errors = []
+    for scene in ep["scenes"]:
+        for clip in scene.get("clips", []):
+            path = ep_dir / "clips" / clip["file"]
+            if not path.is_file():
+                errors.append(f"scene {scene['id']}: clip file not found: episodes/{ep_dir.name}/clips/{clip['file']}")
+            elif path.stat().st_size > CLIP_MAX_BYTES:
+                errors.append(f"scene {scene['id']}: clip {clip['file']} is {path.stat().st_size / 1e6:.1f} MB, "
+                              f"the limit is {CLIP_MAX_BYTES // 1_000_000} MB (re-export it shorter or at a lower bitrate)")
+    if errors:
+        fail("\n  ".join(errors))
+
+
+def place_clips(ep, ep_dir, length_of=None):
+    """Absolute film times for every scene clip: from its 'at' to its 'endAt' (default: the scene's end),
+    cut short when the file runs out. Beats are already seconds from the scene start here."""
+    length_of = length_of or (lambda name: duration_of(ep_dir / "clips" / name))
+    starts = [s["start"] for s in ep["scenes"]] + [ep["duration"]]
+    placed = []
+    for i, scene in enumerate(ep["scenes"]):
+        scene_end = starts[i + 1]
+        for clip in scene.get("clips", []):
+            start = round(scene["start"] + clip.get("at", 0), 2)
+            end = scene_end if "endAt" not in clip else min(scene_end, round(scene["start"] + clip["endAt"], 2))
+            offset = clip.get("from", 0)
+            end = min(end, round(start + length_of(clip["file"]) - offset, 2))
+            if end - start < CLIP_MIN_SECONDS:
+                fail(f"scene {scene['id']}: clip {clip['file']} would show for {max(end - start, 0):.2f}s "
+                     f"(check its at/endAt/from and the file length)")
+            placed.append({"file": clip["file"], "start": start, "duration": round(end - start, 2),
+                           "from": offset, "place": clip.get("place", "card")})
+    return {**ep, "clips": placed}
+
+
+def clip_tags(ep):
+    """Muted <video> layers the HyperFrames runtime plays and seeks; GSAP in index.html only fades them in and out."""
+    return "\n".join(
+        f'      <video id="k{i}" class="clip vclip {c["place"]}" src="assets/clips/{c["file"]}" data-start="{c["start"]:g}" '
+        f'data-duration="{c["duration"]:g}" data-media-start="{c["from"]:g}" data-track-index="6" muted playsinline></video>'
+        for i, c in enumerate(ep.get("clips", [])))
+
+
 def render_html(ep, voice_durations):
     data = {k: ep[k] for k in ("number", "title", "duration", "scenes")}
     # "</" must not appear raw inside <script>, or a caption could close the tag
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = (TEMPLATE / "index.html").read_text(encoding="utf-8")
-    for token, value in (("__DURATION__", f"{ep['duration']:g}"), ("__AUDIO__", audio_tags(ep, voice_durations)), ("__EPISODE__", payload)):
+    for token, value in (("__DURATION__", f"{ep['duration']:g}"), ("__AUDIO__", "\n".join(filter(None, (audio_tags(ep, voice_durations), clip_tags(ep))))), ("__EPISODE__", payload)):
         if html.count(token) != 1:
             fail(f"template/index.html must contain {token} exactly once")
         html = html.replace(token, value)
@@ -576,6 +624,10 @@ def write_project(ep, ep_dir, voice_durations, voice_dir=None):
     (build_dir / "assets/voice").mkdir()
     for scene in ep["scenes"]:
         shutil.copy2((voice_dir or ep_dir / "voice") / f"{scene['id']}.mp3", build_dir / "assets/voice")
+    if ep.get("clips"):
+        (build_dir / "assets/clips").mkdir()
+        for name in {c["file"] for c in ep["clips"]}:
+            shutil.copy2(ep_dir / "clips" / name, build_dir / "assets/clips")
     return build_dir
 
 
@@ -664,13 +716,14 @@ def main():
     source = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
     check_unlocked(source, ep_id)
     check_shape(source)
-    dry = "--dry" in sys.argv
+    check_clip_files(source, ep_dir)
+    dry ="--dry" in sys.argv
     voice_dir = ep_dir / "out" / "dry-voice" if dry else None  # out/ is gitignored: a dry run never touches voice/
     if dry:
         shutil.rmtree(voice_dir, ignore_errors=True)
     durations, alignments = ensure_voice(source, ep_dir, need_alignment=is_derived(source), voice_dir=voice_dir,
                                          synth=silent_take if dry else None)
-    ep = resolve_episode(source, durations, alignments)
+    ep = place_clips(resolve_episode(source, durations, alignments), ep_dir)
     for warning in episode_warnings(source, ep):
         print(f"warning: {warning}")
     build_dir = write_project(ep, ep_dir, durations, voice_dir)

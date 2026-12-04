@@ -309,6 +309,29 @@ def test_layout_guards():
     assert build.scene_types.validate(EP01["scenes"][3]) == []
 
 
+def test_clips_are_placed_in_film_time_and_cut_to_the_file():
+    ep = build.resolve_anchors(copy.deepcopy(EP01))
+    ep["scenes"][1]["clips"] = [{"file": "a.mp4", "at": 1.0}, {"file": "b.webm", "at": 0.5, "endAt": 2.0, "place": "full", "from": 1}]
+    ep["scenes"][2]["clips"] = [{"file": "a.mp4"}]
+    lengths = {"a.mp4": 3.0, "b.webm": 10.0}
+    placed = build.place_clips(ep, ROOT, length_of=lengths.get)["clips"]
+    day, app = ep["scenes"][1]["start"], ep["scenes"][2]["start"]
+    assert placed[0] == {"file": "a.mp4", "start": round(day + 1, 2), "duration": 3.0, "from": 0, "place": "card"}
+    assert placed[1] == {"file": "b.webm", "start": round(day + 0.5, 2), "duration": 1.5, "from": 1, "place": "full"}
+    assert placed[2]["start"] == app and placed[2]["duration"] == 3.0
+    html = build.render_html({**ep, "clips": placed}, DURATIONS)
+    assert html.count("<video ") == 3 and 'class="clip vclip full"' in html and 'data-media-start="1"' in html
+    ep["scenes"][1]["clips"] = [{"file": "a.mp4", "at": 1.0, "from": 2.9}]
+    assert rejects(lambda e: build.place_clips(e, ROOT, length_of=lengths.get), ep)
+
+
+def test_missing_clip_file_stops_the_build_before_voice():
+    ep = copy.deepcopy(EP01)
+    ep["scenes"][0]["clips"] = [{"file": "nope.mp4"}]
+    assert rejects(lambda e: build.check_clip_files(e, ROOT / "episodes/ep01"), ep)
+    assert not rejects(lambda e: build.check_clip_files(e, ROOT / "episodes/ep01"), EP01)
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

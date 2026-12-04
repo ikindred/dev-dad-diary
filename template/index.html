@@ -88,6 +88,11 @@
       .cta-h { top: 700px; text-align: center; }
       .cta-sub { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font-weight: 800; font-size: 62px; opacity: 0; }
       .cta-small { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font-weight: 500; font-size: 40px; color: var(--muted); opacity: 0; }
+      /* video clips (episodes/epNN/clips: OpenMotion exports, HyperFrames renders): over the scene, under the chrome */
+      video.vclip { position: absolute; z-index: 1; object-fit: cover; opacity: 0; }
+      video.vclip.card { left: 90px; top: 560px; width: 900px; height: 900px; border-radius: 48px; background: var(--card); box-shadow: 0 30px 80px rgba(21,25,28,.18); }
+      video.vclip.full { left: 0; top: 0; width: 1080px; height: 1920px; }
+      #bar, #brand, #count, #cap { z-index: 2; }
       /* captions + taglish bubble */
       #cap { position: absolute; left: 90px; right: 90px; top: 1515px; height: 76px; display: grid; justify-items: center; }
       #cap .c { grid-area: 1/1; align-self: center; padding: 12px 28px; border-radius: 18px; background: rgba(255,255,255,.92); box-shadow: 0 8px 22px rgba(21,25,28,.08); font-weight: 600; font-size: 40px; white-space: nowrap; opacity: 0; }
@@ -281,6 +286,13 @@ __AUDIO__
         $("root").insertBefore(box, $("bar"));
         BUILD[sc.type](sc, box, sc.start);
         show(box, sc.start, i + 1 < N ? SC[i + 1].start : 0);
+      });
+
+      // video clips: the runtime plays and seeks the <video>; the timeline only fades it in (a card also scales up) and out
+      document.querySelectorAll("video.vclip").forEach((v) => {
+        const a = +v.dataset.start, b = a + +v.dataset.duration, card = v.classList.contains("card");
+        tl.fromTo(v, { opacity: 0, scale: card ? 0.92 : 1 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, a);
+        tl.to(v, { opacity: 0, duration: 0.25 }, Math.max(a + 0.35, b - 0.25));
       });
 
       // captions

@@ -104,6 +104,17 @@ def test_every_scene_example_in_the_readme_is_valid():
         assert scenes.validate(example) == [], example["id"]
 
 
+def test_clip_rules_apply_to_every_type():
+    stat = BY_ID["stat"]
+    assert errors(stat, clips=[{"file": "thermo.mp4", "at": "c1", "endAt": "c2", "place": "full", "from": 0.5}]) == []
+    assert errors(stat, clips=[{"file": "a.webm"}]) == []
+    text = " | ".join(errors(stat, clips=[{"file": "thermo.gif", "place": "side", "from": -1, "size": 2, "at": "c9"}]))
+    for part in ("clips[0].file", "clips[0].place", "clips[0].from", "unknown keys ['size']", "clips[0].at"):
+        assert part in text, part
+    assert any("1 to 3 clips" in e for e in errors(stat, clips=[{"file": "a.mp4"}] * 4))
+    assert any("1 to 3 clips" in e for e in errors(stat, clips={"file": "a.mp4"}))
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

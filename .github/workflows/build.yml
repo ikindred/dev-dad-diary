@@ -3,7 +3,7 @@ name: build
 on:
   push:
     branches: [main]
-    paths: ["episodes/*/episode.json", "!episodes/_*/episode.json"]
+    paths: ["episodes/*/episode.json", "episodes/*/clips/**", "!episodes/_*/**"]
   workflow_dispatch:
     inputs:
       episode:

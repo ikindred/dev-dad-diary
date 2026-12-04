@@ -2,6 +2,7 @@
 # Decide which episodes the build workflow renders. Run by .github/workflows/build.yml (job "changed").
 #
 # Env:  BEFORE  the pushed-from commit (push events), INPUT  an episode id (manual runs), GITHUB_OUTPUT  output file.
+# An episode is built when its episode.json or a file in its clips/ folder was added or changed.
 # Out:  episodes=["ep02","ep03"] on GITHUB_OUTPUT.
 #
 # An episode folder starting with "_" (episodes/_demo) is a local scratch episode: never built here, so nothing is
@@ -16,10 +17,10 @@ INPUT="${INPUT:-}"
 if [ -n "$INPUT" ]; then
   ids="$INPUT"
 elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-  ids=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'episodes/*/episode.json' | cut -d/ -f2)
+  ids=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'episodes/*/episode.json' 'episodes/*/clips/*' | cut -d/ -f2 | sort -u)
 else
   # first push or force push: no usable "before", so look at the head commit only
-  ids=$(git show --name-only --diff-filter=AM --format= HEAD -- 'episodes/*/episode.json' | cut -d/ -f2)
+  ids=$(git show --name-only --diff-filter=AM --format= HEAD -- 'episodes/*/episode.json' 'episodes/*/clips/*' | cut -d/ -f2 | sort -u)
 fi
 
 keep=""

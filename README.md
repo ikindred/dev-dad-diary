@@ -107,6 +107,32 @@ episode, anchor beats to captions so the animation follows the real voice take; 
 error. An `sfx` time is absolute seconds, or `"list"` / `"list-0.15"` / `"list.c1+0.1"` = that scene's start, or its
 caption 1, plus seconds.
 
+### Clips: OpenMotion and HyperFrames footage
+
+Any scene can carry up to 3 video clips from `episodes/epNN/clips/` (mp4, webm or mov, 25 MB each at most). They
+play muted over the scene and under the progress bar, brand and captions; sound stays with `sfx` and the music bed.
+
+```json
+"clips": [{"file": "thermo.mp4", "at": "c1", "endAt": "c3", "place": "card", "from": 0}]
+```
+
+| Field | Meaning |
+| --- | --- |
+| `file` | File name in the episode's `clips/` folder. |
+| `at`, `endAt` | Beats. Defaults: the scene start and the scene end. A clip that runs out first ends early. |
+| `place` | `"card"` (default): a 900x900 rounded card in the content area, so leave that area of the scene light. `"full"`: covers the whole frame. |
+| `from` | Seconds into the file to start from (default 0). |
+
+Where clips come from:
+
+- **OpenMotion** (macOS arm64 or Windows 11 only, so it never runs in CI): make the shot in the local Studio, export
+  MP4 at 1080x1080 for `card` or 1080x1920 for `full`, keep it a few seconds, and commit it to `episodes/epNN/clips/`.
+- **HyperFrames** (the engine this repo already renders with): build a catalog block or a small composition in its own
+  folder, render it with `npx hyperframes@0.10.10 render <folder> --output episodes/epNN/clips/name.mp4`, and commit
+  the mp4.
+
+Pushing a new or changed file in `clips/` rebuilds that episode, the same as editing `episode.json`.
+
 ### Scene types
 
 All eight fit 1080x1920 with the same fonts, colors and caption pills. Text limits keep a line from overflowing.
