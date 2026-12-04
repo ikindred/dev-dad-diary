@@ -1,6 +1,7 @@
 {
   "number": 2,
   "title": "Breast milk has an expiry timer, so I coded it",
+  "voiceFile": "my-take.mp3",
   "thumbnail": {
     "headline": "Breast milk has an *expiry* _timer_",
     "command": "bottle.expiresAt()",
@@ -133,11 +134,7 @@
         "Mainit ang kwarto? Ref agad.",
         "Every bottle gets a timeline:",
         "pumped, fridge, thawed, warmed, leftover.",
-        "Each step recalculates the time left.",
-        {
-          "say": "No more, \"expired na ba?\"",
-          "show": "No more “expired na ba?”"
-        }
+        "Each step recalculates the time left."
       ],
       "buttons": [
         "Pumped",
@@ -172,9 +169,9 @@
       "parentsAt": "c5",
       "bubble": {
         "text": "“Expired na ba?”",
-        "at": "c6",
-        "strikeAt": "c6+1.0",
-        "dimAt": "c6+1.4"
+        "at": "c5",
+        "strikeAt": "c5+1.0",
+        "dimAt": "c5+1.4"
       }
     },
     {
@@ -319,11 +316,6 @@
       0.4
     ],
     [
-      "pop",
-      "app.c6+1.0",
-      0.35
-    ],
-    [
       "whoosh",
       "bath-0.15",
       0.3
@@ -357,15 +349,20 @@
       "tick",
       "app.c4+0.9",
       0.5
+    ],
+    [
+      "pop",
+      "app.c5+1.0",
+      0.35
     ]
   ],
-  "caption": "Breast milk has an expiry timer, so I coded it into Tiny Toes. Rules from the CDC, cross-checked with ABM Protocol #8. And in our house, expired milk goes to bath time. Healthy full-term babies only. Preemie? Ask your pedia.",
+  "caption": "Breast milk has an expiry timer, so I coded it into Tiny Toes. 🍼 Sources: CDC Breast Milk Storage guidelines + Academy of Breastfeeding Medicine Protocol #8. For healthy full-term babies. Preemie? Ask your pedia.",
   "posts": {
     "facebook": {
-      "text": "Breast milk has an expiry timer. Walang nagsasabi sa'yo niyan.\n\nSo I read the rulebook and coded it into Tiny Toes:\n• Fresh: 4 hours out, 4 days in the ref, 6–12 months frozen\n• Thawed: 24 hours in the ref, never refreeze\n• Leftover: 2 hours after she finishes\n\nPlot twist: \"room temp\" in the rules means 25°C. Manila afternoons? Lagpas. So the stricter rule wins: hot room, ref agad.\n\nAnd we don't throw milk. Expired milk goes to bath time (parent hack, not a guideline, and only if it doesn't smell sour).\n\nSources: CDC Breast Milk Storage and Preparation · Academy of Breastfeeding Medicine Protocol #8 (2017). For healthy full-term babies. Preemie? Ask your pedia."
+      "text": "Breast milk has an expiry timer, so I coded it into Tiny Toes. 🍼⏱️\n\nSources: CDC Breast Milk Storage guidelines + Academy of Breastfeeding Medicine Protocol #8. For healthy full-term babies. Preemie? Ask your pedia.\n\nEP 02 of Dev Dad Diary. Follow the diary."
     },
     "instagram": {
-      "text": "Breast milk has an expiry timer, so I coded it. 🍼⏱️\n\nFresh: 4h out · 4 days ref · 6–12 mo frozen\nThawed: 24h ref · never refreeze\nLeftover: 2h\n\nManila heat beats the 25°C \"room temp\" in the rules, so in Tiny Toes the stricter rule wins. Expired? Milk bath, if it still smells okay. We don't throw milk.\n\nSources: CDC + ABM Protocol #8. Full-term babies only, preemie? Ask your pedia.",
+      "text": "Breast milk has an expiry timer, so I coded it. 🍼⏱️\n\nSources: CDC + ABM Protocol #8. Full-term babies only. Preemie? Ask your pedia.",
       "hashtags": [
         "#devdad",
         "#breastmilk",
@@ -377,7 +374,7 @@
       ]
     },
     "tiktok": {
-      "text": "Breast milk has an expiry timer 🍼 CDC rules, Manila heat, and why we don't throw milk. Sources: CDC + ABM Protocol #8. Preemie? Ask your pedia.",
+      "text": "Breast milk has an expiry timer 🍼 so I coded it. Sources: CDC + ABM Protocol #8. Preemie? Ask your pedia.",
       "hashtags": [
         "#devdad",
         "#breastmilk",
@@ -389,7 +386,7 @@
     },
     "youtube": {
       "title": "Breast milk has an expiry timer, so I coded it #shorts",
-      "description": "EP 02 of Dev Dad Diary. I coded breast milk storage rules into Tiny Toes, my baby diary app.\n\nFresh milk: up to 4 hours at room temp, 4 days in the fridge, about 6 months frozen (12 acceptable). Thawed: 24 hours in the fridge, never refreeze. Leftover from a feeding: 2 hours.\n\nThe rules define room temp as 25°C or cooler (CDC) / up to 29°C (ABM). Manila is hotter, so the app follows the stricter rule. Expired milk goes to a milk bath, a common parent hack, not a guideline.\n\nSources:\nCDC, Breast Milk Storage and Preparation: https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html\nAcademy of Breastfeeding Medicine, Clinical Protocol #8 (2017): https://pubmed.ncbi.nlm.nih.gov/29624432/\n\nFor healthy full-term babies. Preemie or sick baby? Ask your pediatrician."
+      "description": "EP 02 of Dev Dad Diary: breast milk has an expiry timer, so I coded it into Tiny Toes, my baby diary app.\n\nSources:\nCDC, Breast Milk Storage and Preparation: https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html\nAcademy of Breastfeeding Medicine, Clinical Protocol #8 (2017): https://pubmed.ncbi.nlm.nih.gov/29624432/\n\nFor healthy full-term babies. Preemie or sick baby? Ask your pediatrician."
     }
   }
 }
