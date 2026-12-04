@@ -158,8 +158,8 @@ def test_locked_episode_is_refused_and_unlocked_passes():
     build.check_unlocked({k: v for k, v in EP01.items() if k != "locked"}, "ep01")
 
 
-def test_ep01_is_locked_and_still_valid():
-    assert EP01.get("locked") is True
+def test_ep01_is_still_valid():
+    # "locked" is deliberately not pinned: ep01 is unlocked for a rebuild, then locked again
     build.check_shape(EP01)
 
 
