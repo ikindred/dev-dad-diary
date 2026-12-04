@@ -1,7 +1,6 @@
 {
   "number": 2,
   "title": "Breast milk has an expiry timer, so I coded it",
-  "voiceFile": "my-take.mp3",
   "thumbnail": {
     "headline": "Breast milk has an *expiry* _timer_",
     "command": "bottle.expiresAt()",
