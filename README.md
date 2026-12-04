@@ -25,6 +25,10 @@ episodes/epNN/episode.json  --push-->  build workflow  -->  Telegram: video + re
   actually talk). Pick one per episode and say which in the brief. For Taglish, write the spoken text the way it
   should be said, and use `{"say": ..., "show": ...}` captions when the on-screen spelling should differ from the
   spoken one. Voice model: ElevenLabs `eleven_multilingual_v2`.
+- **Audio tags.** Minimal and natural, the way ElevenLabs uses them: about 3 to 5 per film, at most one per scene,
+  a different one each time, and only plain reactions such as `[sighs]`, `[thoughtful]`, `[chuckles]`, `[laughs]`,
+  `[clears throat]`. No stacked directions like `[excited, quick pace]`. The build warns (never fails) when an episode
+  breaks this, and the warning shows in the Telegram review.
 - **What chat adds.** A chat session (Claude) only adds or edits files under `episodes/` and `briefs/`. It does not
   touch code, workflows, `schedule.json` or `state/`. Only the workflows write `state/` and `published.json`.
 
@@ -79,8 +83,10 @@ Top level:
 | `caption` | no | One post text for every platform. Falls back to `title`. |
 | `posts` | no | Per-platform post text, see below. |
 | `thumbnail` | no | `{"headline", "command", "cards", "note"}`, all optional: headline (same `*teal*` / `_italic_` markup; defaults to the first scene headline, then the title), a terminal line, up to 3 `[label, value]` cards, a ✓ note. Rendered to `out/epNN-thumbnail.jpg` and burned into frame 0 of the mp4, so TikTok and Instagram (which default the cover to frame 0) show it. Upload the jpg to YouTube Studio for the Short. |
+| `voiceTakes` | no | `"single"` (channel default): the whole script is voiced in **one** ElevenLabs request and cut into scenes halfway through the pauses, so tone and pace carry across scenes. `"scene"`: one request per scene (the old behavior). |
+| `voiceFile` | no | Your own recording, e.g. `"my-take.mp3"` next to `episode.json`. It replaces ElevenLabs voicing: the build aligns it to the script with ElevenLabs forced alignment, then cuts it per scene. Tags in the script are skipped when aligning. |
 | `voiceModel` | no | `"eleven_multilingual_v2"` (default), `"eleven_v3"` or `"eleven_v4"`. Only `eleven_v3` and `eleven_v4` read **audio tags** such as `[excited]`, `[laughs]`, `[warmly]` or `[Quick, light, playful pace]` as delivery directions; other models would say them aloud, so the build refuses tags without it. A tagged caption must be `{"say": "[excited] text", "show": "text"}`. |
-| `voiceSettings` | no | Delivery for every take. With `eleven_multilingual_v2`: any of `{"speed": 0.7–1.2, "stability": 0–1, "similarity": 0–1, "style": 0–1}` (lower stability and higher style sound livelier, speed above 1 talks faster). With `eleven_v4`: `{"stability": 0–1, "similarity": 0–1}`; set pace and emotion with audio tags. With `eleven_v3`: only `{"stability": 0, 0.5 or 1}` (creative, natural, robust). Left out, the voice's saved defaults are used. Changing the model or settings re-voices the episode. |
+| `voiceSettings` | no | Delivery for every take. With `eleven_multilingual_v2`: any of `{"speed": 0.7–1.2, "stability": 0–1, "similarity": 0–1, "style": 0–1}` (lower stability and higher style sound livelier, speed above 1 talks faster). With `eleven_v4`: `{"stability": 0–1, "similarity": 0–1}`; set pace and emotion with audio tags. With `eleven_v3`: only `{"stability": 0, 0.5 or 1}` (creative, natural, robust). Left out, the channel defaults apply. Changing the model or settings re-voices the episode. |
 | `locked` | no | `true` marks a published episode: `build.py` and the build workflow refuse to rebuild it. Set it to `false` to rebuild on purpose. |
 
 Every scene has `id` (unique, lowercase, `[a-z][a-z0-9]*`, names the voice file), `type`, `captions`, plus the
@@ -256,6 +262,22 @@ and `publish.py` only accepts `epNN`. Render it locally with `python3 build.py _
 - A platform block with empty `text` fails the build with a clear error. A warning (not a failure) is shown when the
   TikTok text is over 2200 characters or Instagram has more than 30 hashtags.
 
+### Channel voice defaults: `voice.json`
+
+```json
+{"model": "eleven_v4", "settings": {"stability": 0.5, "similarity": 0.82}, "takes": "single"}
+```
+
+Every derived episode uses these unless it sets `voiceModel`, `voiceSettings` or `voiceTakes`. An episode that picks
+another model does not inherit these settings (they are tuned for this model). Explicit-timing episodes (ep01) keep the
+original per-scene `eleven_multilingual_v2` takes. Editing this file re-voices an episode only when it is next built.
+
+### Layout guards and warnings
+
+`build.py` refuses layouts known to break the frame: more than 2 `taps` in an `app` scene (a third row hides under the
+speech bubble) and a `cta` headline over 16 visible characters (it wraps into the handle). It warns, without failing,
+on audio tag overuse and on films over 60 seconds.
+
 ## `briefs/`
 
 `briefs/epNN.md` is the writing brief for an episode: **angle**, **language** (English or Taglish), **key lines**,
@@ -265,6 +287,7 @@ does not belong in `episode.json`. Briefs are never read by the automation.
 ## Running things
 
 ```bash
+python3 build.py ep02 --dry          # free: silent stand-in voice, html, and a contact sheet of frames to check layout
 python3 build.py ep02 --html-only    # check an episode and write its html, no render
 python3 build.py ep02                # full render: needs node, ffmpeg and a filled .env
 for t in tests/test_*.py; do python3 "$t" > /dev/null || echo "FAILED $t"; done

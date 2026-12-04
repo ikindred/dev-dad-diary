@@ -28,6 +28,7 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
     "quote.quote": 110, "quote.by": 40, "quote.label": 24,
     "compare.items": (1, 4), "compare.title": 14, "compare.text": 30,
+    "app.taps": 2, "cta.headline": 16,
     "stat.value": 8, "stat.label": 40, "stat.affix": 4,
 }
 
@@ -141,7 +142,18 @@ def check_stat(scene, c):
         c.text(scene, key, "", LIMITS["stat.affix"], required=False)
 
 
-CHECKS = {"list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat}
+def check_app(scene, c):
+    if isinstance(scene["taps"], list) and len(scene["taps"]) > LIMITS["app.taps"]:
+        c.error("taps", f"has {len(scene['taps'])} taps, the limit is {LIMITS['app.taps']} (a third log row sits under the speech bubble)")
+
+
+def check_cta(scene, c):
+    visible = re.sub(r"[*_]", "", scene["headline"]) if isinstance(scene["headline"], str) else ""
+    if len(visible) > LIMITS["cta.headline"]:
+        c.error("headline", f"is {len(visible)} characters, the limit is {LIMITS['cta.headline']} (it wraps into the handle)")
+
+
+CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat}
 
 
 def validate(scene):

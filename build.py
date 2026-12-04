@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build one Dev Dad Diary episode: episode.json -> voice -> timings -> index.html -> render -> loudnorm -> preview.
 
-Usage: python3 build.py ep01 [--html-only]
+Usage: python3 build.py ep01 [--html-only | --dry]
+  --dry  silent stand-in voice (no ElevenLabs credits, never touches voice/), html, and a contact sheet of frames
 Outputs: episodes/ep01/out/ep01.mp4 (final, -14 LUFS), ep01-preview.mp4 (crf 28, < 50 MB) and ep01-thumbnail.jpg.
 The thumbnail (template/thumbnail.html, filled from the optional "thumbnail" key) is also burned into frame 0 of the mp4:
 Buffer can't attach a cover image, and TikTok and Instagram default the cover to the first frame. YouTube takes the jpg.
@@ -96,8 +97,35 @@ def untagged(text):
     return AUDIO_TAG.sub("", text)
 
 
+VOICE_DEFAULTS_FILE = ROOT / "voice.json"  # channel voice defaults for derived episodes
+LEGACY_VOICE = {"model": ELEVENLABS_MODEL, "settings": None, "takes": "scene"}  # explicit episodes (ep01) keep this
+TAKE_MODES = {"single", "scene"}
+SINGLE_TAKE_MAX_CHARS = 5000  # one ElevenLabs request; longer scripts use "voiceTakes": "scene"
+SINGLE_LEAD, SINGLE_GAP = 0.15, 0.0  # a single take already carries its own pauses between scenes
+
+
+def voice_defaults():
+    if not VOICE_DEFAULTS_FILE.exists():
+        return LEGACY_VOICE
+    return {**LEGACY_VOICE, **json.loads(VOICE_DEFAULTS_FILE.read_text(encoding="utf-8"))}
+
+
+def voice_config(ep):
+    """Model, settings, take mode and optional own recording: the episode's keys over voice.json (derived episodes)."""
+    base = voice_defaults() if is_derived(ep) else LEGACY_VOICE
+    model = ep.get("voiceModel", base["model"])
+    inherited = base.get("settings") if model == base["model"] else None  # defaults are tuned for their own model
+    return {"model": model, "settings": ep.get("voiceSettings", inherited),
+            "takes": ep.get("voiceTakes", base.get("takes", "scene")), "file": ep.get("voiceFile")}
+
+
 def voice_model(ep):
-    return ep.get("voiceModel", ELEVENLABS_MODEL)
+    return voice_config(ep)["model"]
+
+
+def single_take(ep):
+    cfg = voice_config(ep)
+    return is_derived(ep) and (cfg["file"] is not None or cfg["takes"] == "single")
 
 
 def shown(caption):
@@ -219,7 +247,14 @@ def check_shape(ep):
             fail(f"bad sfx cue {cue}: expected [name, time, volume] with a known name")
     if not (TEMPLATE / "assets" / ep["music"]["file"]).exists():
         fail(f"music file not found: {ep['music']['file']}")
-    errors = check_voice_model(ep) or check_voice_settings(ep.get("voiceSettings"), voice_model(ep))
+    cfg = voice_config(ep)
+    errors = check_voice_model(ep) or check_voice_settings(cfg["settings"], cfg["model"])
+    if cfg["takes"] not in TAKE_MODES:
+        errors.append(f"voiceTakes must be one of {sorted(TAKE_MODES)}, got {cfg['takes']!r}")
+    if cfg["file"] is not None and not (derived and isinstance(cfg["file"], str) and re.fullmatch(r"[\w.-]+\.(mp3|wav|m4a)", cfg["file"])):
+        errors.append("voiceFile must be a file name like \"my-take.mp3\" next to episode.json, in a derived episode")
+    if single_take(ep) and len(" ".join(script(s) for s in scenes)) > SINGLE_TAKE_MAX_CHARS:
+        errors.append(f"the script is over {SINGLE_TAKE_MAX_CHARS} characters for one take; set \"voiceTakes\": \"scene\"")
     if errors:
         fail("; ".join(errors))
     errors = check_thumbnail(ep.get("thumbnail"))
@@ -230,6 +265,32 @@ def check_shape(ep):
         fail("; ".join(errors))
     for warning in warnings:
         print(f"warning: {warning}")
+
+
+TAGS_PER_EPISODE = 5
+LONG_FILM = 60  # seconds; Shorts allow more, but most viewers drop off before this
+
+
+def episode_warnings(ep, resolved=None):
+    """Advice that never blocks: audio tag use (3-5 per film, at most one per scene, varied) and film length."""
+    warnings, tags, last = [], 0, None
+    for scene in ep.get("scenes", []):
+        found = [m.group(0).strip() for c in scene.get("captions", []) if not isinstance(c, list)
+                 for m in AUDIO_TAG.finditer(spoken(c))]
+        tags += len(found)
+        if len(found) > 1:
+            warnings.append(f"scene {scene.get('id')} has {len(found)} audio tags; keep it to one per scene")
+        for tag in found:
+            if "," in tag:
+                warnings.append(f"scene {scene.get('id')}: {tag} stacks directions; use one natural reaction like [chuckles]")
+            if tag == last:
+                warnings.append(f"scene {scene.get('id')}: {tag} repeats the previous tag; vary them")
+            last = tag
+    if tags > TAGS_PER_EPISODE:
+        warnings.append(f"{tags} audio tags; keep it to {TAGS_PER_EPISODE} or fewer so the voice stays natural")
+    if resolved and resolved.get("duration", 0) > LONG_FILM:
+        warnings.append(f"film is {resolved['duration']:g}s, over {LONG_FILM}s; most viewers drop off before that")
+    return warnings
 
 
 def check_thumbnail(thumb):
@@ -285,7 +346,7 @@ def check_timing(ep):
             fail(f"sfx '{name}' at {at} is outside the episode")
 
 
-def derive_timings(ep, durations, alignments):
+def derive_timings(ep, durations, alignments, lead=VOICE_LEAD, gap=SCENE_GAP):
     """Lay scenes end to end and time each caption from its take's character timestamps."""
     scenes, cursor = [], 0.0
     for scene in ep["scenes"]:
@@ -296,14 +357,14 @@ def derive_timings(ep, durations, alignments):
             said = [untagged(t) for t in said]  # the model timed the words only, not the [audio tags]
         if len(starts) != len(" ".join(said)):
             fail(f"scene {scene['id']}: timestamps cover {len(starts)} characters, script has {len(' '.join(said))}")
-        voice_start = round(cursor + VOICE_LEAD, 2)
+        voice_start = round(cursor + lead, 2)
         captions, offset = [], 0
         for caption, text in zip(scene["captions"], said):
             captions.append([round(voice_start + starts[offset], 2), round(voice_start + ends[offset + len(text) - 1], 2), shown(caption)])
             offset += len(text) + 1  # the joining space
         scenes.append({**scene, "start": round(cursor, 2), "voice": {"start": voice_start, "text": " ".join(said)}, "captions": captions})
-        cursor = voice_start + durations[scene["id"]] + SCENE_GAP
-    return {**ep, "scenes": scenes, "duration": math.ceil((cursor - SCENE_GAP + TAIL) * 10) / 10}
+        cursor = voice_start + durations[scene["id"]] + gap
+    return {**ep, "scenes": scenes, "duration": math.ceil((cursor - gap + TAIL) * 10) / 10}
 
 
 def caption_start(scene, index, ref):
@@ -391,31 +452,121 @@ def synthesize(text, settings=None, model=ELEVENLABS_MODEL):
     return base64.b64decode(body["audio_base64"]), alignment and {k: alignment[k] for k in ALIGNMENT_KEYS}
 
 
-def ensure_voice(ep, ep_dir, need_alignment):
-    """Generate a take per scene unless it exists with an unchanged script. Returns ({id: seconds}, {id: alignment or None})."""
-    voice_dir = ep_dir / "voice"
-    voice_dir.mkdir(exist_ok=True)
+def duration_of(path):
+    probe = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True)
+    return round(float(probe.stdout), 2)
+
+
+def ensure_voice(ep, ep_dir, need_alignment, voice_dir=None, synth=None):
+    """Make sure every scene has a take. Returns ({id: seconds}, {id: alignment or None}).
+    Single-take mode voices the whole script in one request (or uses "voiceFile") and cuts it per scene;
+    scene mode voices each scene on its own. A take is redone only when its text, model or settings change."""
+    voice_dir = voice_dir or ep_dir / "voice"
+    voice_dir.mkdir(parents=True, exist_ok=True)
+    synth = synth or synthesize
+    cfg = voice_config(ep)
+    if single_take(ep):
+        return ensure_single_take(ep, ep_dir, voice_dir, cfg, synth)
     manifest_file = voice_dir / "voice.json"
     manifest = json.loads(manifest_file.read_text()) if manifest_file.exists() else {}
     durations, alignments = {}, {}
     for scene in ep["scenes"]:
         mp3, alignment_file = voice_dir / f"{scene['id']}.mp3", voice_dir / f"{scene['id']}.json"
-        digest = take_digest(scene, ep.get("voiceSettings"), voice_model(ep))
+        digest = take_digest(scene, cfg["settings"], cfg["model"])
         if not mp3.exists() or manifest.get(scene["id"]) != digest or (need_alignment and not alignment_file.exists()):
             print(f"voice: generating {scene['id']}")
-            audio, alignment = synthesize(script(scene), ep.get("voiceSettings"), voice_model(ep))
+            audio, alignment = synth(script(scene), cfg["settings"], cfg["model"])
             mp3.write_bytes(audio)
             alignment_file.write_text(json.dumps(alignment) + "\n")
             manifest = {**manifest, scene["id"]: digest}
             manifest_file.write_text(json.dumps(manifest, indent=2) + "\n")
-        probe = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3],
-                    capture_output=True, text=True)
-        durations[scene["id"]] = round(float(probe.stdout), 2)
+        durations[scene["id"]] = duration_of(mp3)
         alignments[scene["id"]] = json.loads(alignment_file.read_text()) if alignment_file.exists() else None
     return durations, alignments
 
 
-def write_project(ep, ep_dir, voice_durations):
+def ensure_single_take(ep, ep_dir, voice_dir, cfg, synth):
+    scripts = [script(scene) for scene in ep["scenes"]]
+    full = " ".join(scripts)
+    own = ep_dir / cfg["file"] if cfg["file"] else None
+    if own is not None and not own.exists():
+        fail(f"voiceFile {cfg['file']} not found next to episode.json")
+    key = own.read_bytes() if own else json.dumps([cfg["model"], cfg["settings"]], sort_keys=True).encode()
+    digest = hashlib.sha256(b"single\n" + full.encode() + b"\n" + key).hexdigest()
+    manifest_file, take_json = voice_dir / "voice.json", voice_dir / "take.json"
+    manifest = json.loads(manifest_file.read_text()) if manifest_file.exists() else {}
+    clips = [voice_dir / f"{scene['id']}.mp3" for scene in ep["scenes"]]
+    if manifest.get("_take") != digest or not take_json.exists() or not all(c.exists() and c.with_suffix(".json").exists() for c in clips):
+        if own:
+            print(f"voice: aligning {cfg['file']}")
+            audio_path, alignment = own, force_align(own, untagged_text(full))
+        else:
+            print("voice: generating one take for the whole script")
+            audio, alignment = synth(full, cfg["settings"], cfg["model"])
+            audio_path = voice_dir / "take.mp3"
+            audio_path.write_bytes(audio)
+        take_json.write_text(json.dumps(alignment) + "\n")
+        split_take(audio_path, alignment, scripts, [scene["id"] for scene in ep["scenes"]], voice_dir)
+        manifest_file.write_text(json.dumps({"_take": digest}, indent=2) + "\n")
+    durations = {scene["id"]: duration_of(clip) for scene, clip in zip(ep["scenes"], clips)}
+    alignments = {scene["id"]: json.loads(clip.with_suffix(".json").read_text()) for scene, clip in zip(ep["scenes"], clips)}
+    return durations, alignments
+
+
+def untagged_text(text):
+    return untagged(text).strip()
+
+
+def split_take(audio_path, alignment, scripts, ids, voice_dir):
+    """Cut one take into a clip per scene, halfway through the pause between scenes, with each clip's alignment."""
+    starts, ends = alignment["character_start_times_seconds"], alignment["character_end_times_seconds"]
+    chars = alignment.get("characters") or [""] * len(starts)
+    if len(starts) != len(" ".join(scripts)):
+        bare = [untagged(s) for s in scripts]
+        if len(starts) != len(" ".join(bare)):
+            fail(f"the take's timestamps cover {len(starts)} characters, the script has {len(' '.join(scripts))}")
+        scripts = bare
+    ranges, at = [], 0
+    for text in scripts:
+        ranges.append((at, at + len(text)))
+        at += len(text) + 1
+    total = duration_of(audio_path)
+    cuts = [0.0] + [round((ends[ranges[i - 1][1] - 1] + starts[ranges[i][0]]) / 2, 3) for i in range(1, len(ranges))] + [total]
+    for i, (scene_id, (a, b)) in enumerate(zip(ids, ranges)):
+        clip = voice_dir / f"{scene_id}.mp3"
+        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", cuts[i], "-to", cuts[i + 1], "-i", audio_path,
+             "-c:a", "libmp3lame", "-q:a", "2", clip])
+        shift = cuts[i]
+        clip.with_suffix(".json").write_text(json.dumps({
+            "characters": chars[a:b],
+            "character_start_times_seconds": [round(max(0.0, t - shift), 3) for t in starts[a:b]],
+            "character_end_times_seconds": [round(max(0.0, t - shift), 3) for t in ends[a:b]],
+        }) + "\n")
+
+
+def force_align(audio_path, text):
+    """ElevenLabs forced alignment of an own recording against its script -> the alignment shape synthesize returns."""
+    key = os.environ.get("ELEVENLABS_API_KEY") or fail("aligning voiceFile needs ELEVENLABS_API_KEY (fill in .env)")
+    boundary = "ddd" + hashlib.sha256(os.urandom(16)).hexdigest()[:24]
+    body = b"".join([
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"text\"\r\n\r\n".encode(), text.encode(), b"\r\n",
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{Path(audio_path).name}\"\r\n"
+        f"Content-Type: application/octet-stream\r\n\r\n".encode(), Path(audio_path).read_bytes(), b"\r\n",
+        f"--{boundary}--\r\n".encode()])
+    request = urllib.request.Request("https://api.elevenlabs.io/v1/forced-alignment", data=body,
+                                     headers={"xi-api-key": key, "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(request, timeout=300) as response:
+            chars = json.load(response)["characters"]
+    except urllib.error.HTTPError as error:
+        fail(f"ElevenLabs alignment failed: HTTP {error.code} {error.reason}")
+    except urllib.error.URLError as error:
+        fail(f"ElevenLabs alignment failed: {error.reason}")
+    return {"characters": [c["text"] for c in chars], "character_start_times_seconds": [c["start"] for c in chars],
+            "character_end_times_seconds": [c["end"] for c in chars]}
+
+
+def write_project(ep, ep_dir, voice_durations, voice_dir=None):
     build_dir = ep_dir / "build"
     shutil.rmtree(build_dir, ignore_errors=True)
     shutil.copytree(TEMPLATE, build_dir, ignore=shutil.ignore_patterns("scripts", "thumbnail.html"))
@@ -424,7 +575,7 @@ def write_project(ep, ep_dir, voice_durations):
     (build_dir / "episode.resolved.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (build_dir / "assets/voice").mkdir()
     for scene in ep["scenes"]:
-        shutil.copy2(ep_dir / "voice" / f"{scene['id']}.mp3", build_dir / "assets/voice")
+        shutil.copy2((voice_dir or ep_dir / "voice") / f"{scene['id']}.mp3", build_dir / "assets/voice")
     return build_dir
 
 
@@ -469,16 +620,42 @@ def loudnorm(source, target):
 
 
 def resolve_episode(ep, durations, alignments):
-    timed = derive_timings(ep, durations, alignments) if is_derived(ep) else ep
+    pacing = (SINGLE_LEAD, SINGLE_GAP) if single_take(ep) else (VOICE_LEAD, SCENE_GAP)
+    timed = derive_timings(ep, durations, alignments, *pacing) if is_derived(ep) else ep
     resolved = resolve_anchors(timed)
     check_timing(resolved)
     return resolved
 
 
+DRY_CHAR_SECONDS = 0.065  # roughly how fast the cloned voice talks
+
+
+def silent_take(text, _settings=None, _model=None):
+    """A free stand-in for synthesize(): silence as long as the text would take, with even character timings."""
+    spoken_text = untagged_text(text) if AUDIO_TAG.search(text) else text
+    seconds = len(spoken_text) * DRY_CHAR_SECONDS + 0.3
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+                          "-t", f"{seconds:.2f}", "-q:a", "9", "-f", "mp3", "-"], check=True, capture_output=True).stdout
+    n = len(spoken_text)
+    return out, {"characters": list(spoken_text), "character_start_times_seconds": [i * DRY_CHAR_SECONDS for i in range(n)],
+                 "character_end_times_seconds": [(i + 1) * DRY_CHAR_SECONDS for i in range(n)]}
+
+
+def dry_snapshot(ep, build_dir):
+    """Frames at the middle and end of every scene, for checking layout without paying for voice or a render."""
+    starts = [s["start"] for s in ep["scenes"]] + [ep["duration"]]
+    times = sorted({round(t, 2) for a, b in zip(starts, starts[1:]) for t in ((a + b) / 2, b - 0.3)})
+    os.environ.setdefault("HYPERFRAMES_NO_TELEMETRY", "1")
+    result = run(["npx", "--yes", HYPERFRAMES, "snapshot", build_dir, "--at", ",".join(f"{t:g}" for t in times)],
+                 capture_output=True, text=True)
+    sheet = next((line.strip() for line in result.stdout.splitlines() if "contact-sheet" in line), "(see .hyperframes/artifacts)")
+    print(f"dry run, silent voice, {ep['duration']:g}s: frames at {', '.join(f'{t:g}' for t in times)}\ncontact sheet: {sheet}")
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 1 or not re.fullmatch(EPISODE_ID, args[0]):
-        fail("usage: python3 build.py epNN|_name [--html-only]  (_name = local scratch episode, never built in CI)")
+        fail("usage: python3 build.py epNN|_name [--html-only|--dry]  (_name = local scratch episode, never built in CI)")
     ep_id = args[0]
     ep_dir = ROOT / "episodes" / ep_id
     if not (ep_dir / "episode.json").exists():
@@ -487,11 +664,20 @@ def main():
     source = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
     check_unlocked(source, ep_id)
     check_shape(source)
-    durations, alignments = ensure_voice(source, ep_dir, need_alignment=is_derived(source))
+    dry = "--dry" in sys.argv
+    voice_dir = ep_dir / "out" / "dry-voice" if dry else None  # out/ is gitignored: a dry run never touches voice/
+    if dry:
+        shutil.rmtree(voice_dir, ignore_errors=True)
+    durations, alignments = ensure_voice(source, ep_dir, need_alignment=is_derived(source), voice_dir=voice_dir,
+                                         synth=silent_take if dry else None)
     ep = resolve_episode(source, durations, alignments)
-    build_dir = write_project(ep, ep_dir, durations)
+    for warning in episode_warnings(source, ep):
+        print(f"warning: {warning}")
+    build_dir = write_project(ep, ep_dir, durations, voice_dir)
     thumb_dir = write_thumbnail_project(ep, ep_dir)
     print(f"html: {build_dir / 'index.html'} ({ep['duration']:g}s), thumbnail: {thumb_dir / 'index.html'}")
+    if dry:
+        return dry_snapshot(ep, build_dir)
     if "--html-only" in sys.argv:
         return
 

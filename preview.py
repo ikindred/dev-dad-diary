@@ -45,6 +45,9 @@ def review_text(ep, episode, moment, rules_path=None, booked_path=None):
     title, description = posts.youtube(episode)
     lines += ["YouTube (manual):", f"Title: {title}", f"Description: {description or '(none)'}", ""]
     _errors, warnings = posts.validate(episode)
+    resolved_file = ROOT / "episodes" / ep / "build" / "episode.resolved.json"
+    resolved = json.loads(resolved_file.read_text(encoding="utf-8")) if resolved_file.exists() else None
+    warnings = warnings + build.episode_warnings(episode, resolved)
     lines += [f"Warning: {warning}" for warning in warnings] + ([""] if warnings else [])
     lines += ["Reply:", poll.command_help(ep)]
     return "\n".join(lines)

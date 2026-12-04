@@ -32,6 +32,7 @@ def derived_ep01():
     ep["scenes"][2]["captions"][2] = {"say": "Feeding at two fifty eight.", "show": "Feeding at 2:58 a.m."}
     ep["scenes"][2]["taps"][0]["at"] = "c2+0.05"
     ep["sfx"] = [["whoosh", "hook-0.15", 0.3], ["whoosh", "day-0.15", 0.3], ["tick", "app.c2+0.05", 0.5]]
+    ep["voiceTakes"] = "scene"  # these tests pin the per-scene pacing; single takes are tested below
     return ep
 
 
@@ -218,7 +219,7 @@ def tagged_ep():
 
 def test_audio_tags_need_v3_and_a_clean_show_text():
     build.check_shape(tagged_ep())
-    v2 = tagged_ep(); del v2["voiceModel"]
+    v2 = {**tagged_ep(), "voiceModel": "eleven_multilingual_v2"}
     assert rejects(build.check_shape, v2)
     plain = tagged_ep(); plain["scenes"][0]["captions"][0] = "[excited] I just shipped an app."
     assert rejects(build.check_shape, plain)
@@ -260,6 +261,52 @@ def test_v4_takes_stability_and_similarity_and_natural_language_tags():
 def test_model_changes_the_digest():
     scene = EP01["scenes"][0]
     assert build.take_digest(scene, None, "eleven_v3") != build.take_digest(scene, None)
+
+
+def test_channel_defaults_apply_to_derived_episodes_only():
+    defaults = build.voice_defaults()
+    assert build.voice_config(derived_ep01())["model"] == defaults["model"]
+    assert build.voice_config(EP01) == {**build.LEGACY_VOICE, "file": None}
+    assert build.single_take({**derived_ep01(), "voiceTakes": "single"}) and not build.single_take(EP01)
+    assert rejects(build.check_shape, {**derived_ep01(), "voiceTakes": "both"})
+    assert rejects(build.check_shape, {**derived_ep01(), "voiceFile": "../etc/passwd"})
+    assert rejects(build.check_shape, {**EP01, "voiceFile": "take.mp3"})
+
+
+def test_single_take_is_cut_per_scene_and_timed(tmp=None):
+    import tempfile
+    ep = {**derived_ep01(), "voiceTakes": "single"}
+    ep["scenes"][1]["captions"][0] = {"say": "[sighs] Day job, nine to six.", "show": "Day job, nine to six."}
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        durations, alignments = build.ensure_voice(ep, d, True, voice_dir=d / "voice", synth=build.silent_take)
+        assert set(durations) == {"hook", "day", "app", "cta"}
+        assert abs(sum(durations.values()) - build.duration_of(d / "voice/take.mp3")) < 0.3
+        assert alignments["day"]["characters"][:3] == list("Day")  # the tag is not spoken, so not timed
+        resolved = build.resolve_episode(ep, durations, alignments)
+        assert resolved["scenes"][1]["captions"][0][2] == "Day job, nine to six."
+        assert resolved["scenes"][1]["start"] == round(resolved["scenes"][0]["voice"]["start"] + durations["hook"], 2)
+        again = build.ensure_voice(ep, d, True, voice_dir=d / "voice", synth=lambda *a: (_ for _ in ()).throw(AssertionError("re-voiced")))
+        assert again[0] == durations
+
+
+def test_warnings_for_tags_and_length():
+    ep = derived_ep01()
+    assert build.episode_warnings(ep, {"duration": 30}) == []
+    caps = ep["scenes"][0]["captions"]
+    caps[0] = {"say": "[excited, quick pace] I just shipped an app.", "show": "I just shipped an app."}
+    caps[1] = {"say": "[laughs] Not for a client.", "show": "Not for a client."}
+    text = " | ".join(build.episode_warnings(ep, {"duration": 75}))
+    assert "one per scene" in text and "stacks" in text and "75s" in text
+
+
+def test_layout_guards():
+    app = copy.deepcopy(EP01["scenes"][2])
+    app["taps"] = app["taps"] * 2
+    assert any("taps" in e for e in build.scene_types.validate(app))
+    cta = {**EP01["scenes"][3], "headline": "Next: _sleep tracking_"}
+    assert any("headline" in e for e in build.scene_types.validate(cta))
+    assert build.scene_types.validate(EP01["scenes"][3]) == []
 
 
 if __name__ == "__main__":
