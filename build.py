@@ -58,7 +58,11 @@ CUE = re.compile(r"([a-z][a-z0-9]*)(?:\.c(\d+))?([+-]\d+(?:\.\d+)?)?")
 TARGET_LUFS, TRUE_PEAK, LRA = -14, -1.5, 11
 PREVIEW_CRF = 28
 PREVIEW_MAX_BYTES = 50 * 1024 * 1024  # Telegram bot upload limit
-ELEVENLABS_MODEL = "eleven_multilingual_v2"
+ELEVENLABS_MODEL = "eleven_multilingual_v2"  # default; an episode may pick another with "voiceModel"
+VOICE_MODELS = {"eleven_multilingual_v2", "eleven_v3"}
+TAG_MODELS = {"eleven_v3"}  # models that read [audio tags] as directions instead of saying them
+V3_STABILITY = {0.0, 0.5, 1.0}  # eleven_v3 presets: creative, natural, robust
+AUDIO_TAG = re.compile(r"\[[a-z][a-z \-']*\]\s*")
 ALIGNMENT_KEYS = ("characters", "character_start_times_seconds", "character_end_times_seconds")
 THUMB_KEYS = {"headline", "command", "cards", "note"}
 THUMB_MAX_CARDS = 3
@@ -87,6 +91,14 @@ def spoken(caption):
     return caption["say"] if isinstance(caption, dict) else caption
 
 
+def untagged(text):
+    return AUDIO_TAG.sub("", text)
+
+
+def voice_model(ep):
+    return ep.get("voiceModel", ELEVENLABS_MODEL)
+
+
 def shown(caption):
     return caption["show"] if isinstance(caption, dict) else caption
 
@@ -97,6 +109,71 @@ def is_derived(ep):
 
 def script(scene):
     return scene["voice"]["text"] if "voice" in scene else " ".join(spoken(c) for c in scene["captions"])
+
+
+# Optional top-level "voiceSettings": our key -> (ElevenLabs voice_settings key, min, max).
+VOICE_SETTINGS = {"speed": ("speed", 0.7, 1.2), "stability": ("stability", 0.0, 1.0),
+                  "similarity": ("similarity_boost", 0.0, 1.0), "style": ("style", 0.0, 1.0)}
+
+
+def check_voice_settings(settings, model=ELEVENLABS_MODEL):
+    """-> errors for the optional "voiceSettings" object (eleven_v3 takes only a stability preset)."""
+    if settings is None:
+        return []
+    if not isinstance(settings, dict) or not settings:
+        return ["voiceSettings must be a non-empty object like {\"speed\": 1.1, \"stability\": 0.35}"]
+    errors = []
+    for key, value in settings.items():
+        if key not in VOICE_SETTINGS:
+            errors.append(f"voiceSettings.{key}: unknown key (use {', '.join(VOICE_SETTINGS)})")
+            continue
+        _api, low, high = VOICE_SETTINGS[key]
+        if not (isinstance(value, (int, float)) and not isinstance(value, bool) and low <= value <= high):
+            errors.append(f"voiceSettings.{key} must be a number from {low:g} to {high:g}")
+    if model == "eleven_v3" and isinstance(settings, dict):
+        errors += [f"voiceSettings.{k}: not supported by eleven_v3 (use stability, and audio tags for delivery)"
+                   for k in settings if k in VOICE_SETTINGS and k != "stability"]
+        if settings.get("stability", 0.5) not in V3_STABILITY:
+            errors.append("voiceSettings.stability for eleven_v3 must be 0 (creative), 0.5 (natural) or 1 (robust)")
+    return errors
+
+
+def check_voice_model(ep):
+    """-> errors for "voiceModel" and for [audio tags] in the script."""
+    model = voice_model(ep)
+    if model not in VOICE_MODELS:
+        return [f"voiceModel must be one of {sorted(VOICE_MODELS)}, got {model!r}"]
+    errors = []
+    for scene in ep["scenes"]:
+        for caption in scene["captions"] if is_derived(ep) else []:
+            said = spoken(caption)
+            if not AUDIO_TAG.search(said):
+                continue
+            if model not in TAG_MODELS:
+                errors.append(f"scene {scene['id']}: audio tag in {said!r} needs \"voiceModel\": \"eleven_v3\" (other models read it aloud)")
+            elif not isinstance(caption, dict) or "[" in caption["show"]:
+                errors.append(f"scene {scene['id']}: a caption with an audio tag must be {{\"say\": \"[tag] ...\", \"show\": \"... without the tag\"}}")
+            elif not untagged(said).strip():
+                errors.append(f"scene {scene['id']}: caption {said!r} is only tags; it needs words")
+    return errors
+
+
+def api_voice_settings(settings):
+    """ElevenLabs voice_settings for a take, or None to use the voice's saved defaults."""
+    if not settings:
+        return None
+    return {**{VOICE_SETTINGS[k][0]: v for k, v in settings.items()}, "use_speaker_boost": True}
+
+
+def take_digest(scene, settings, model=ELEVENLABS_MODEL):
+    """Changes when the spoken text, the voice settings or the model change, so the take is re-voiced. With the
+    defaults it is the hash of the text alone, so takes voiced before these options existed stay valid."""
+    text = script(scene)
+    if settings:
+        text += "\n" + json.dumps(settings, sort_keys=True)
+    if model != ELEVENLABS_MODEL:
+        text += "\nmodel=" + model
+    return hashlib.sha256(text.encode()).hexdigest()
 
 
 def check_shape(ep):
@@ -138,6 +215,9 @@ def check_shape(ep):
             fail(f"bad sfx cue {cue}: expected [name, time, volume] with a known name")
     if not (TEMPLATE / "assets" / ep["music"]["file"]).exists():
         fail(f"music file not found: {ep['music']['file']}")
+    errors = check_voice_model(ep) or check_voice_settings(ep.get("voiceSettings"), voice_model(ep))
+    if errors:
+        fail("; ".join(errors))
     errors = check_thumbnail(ep.get("thumbnail"))
     if errors:
         fail("; ".join(errors))
@@ -208,6 +288,8 @@ def derive_timings(ep, durations, alignments):
         said = [spoken(c) for c in scene["captions"]]
         alignment = alignments[scene["id"]] or fail(f"scene {scene['id']}: take has no timestamps; delete its mp3 to regenerate")
         starts, ends = alignment["character_start_times_seconds"], alignment["character_end_times_seconds"]
+        if len(starts) != len(" ".join(said)) and len(starts) == len(" ".join(untagged(t) for t in said)):
+            said = [untagged(t) for t in said]  # the model timed the words only, not the [audio tags]
         if len(starts) != len(" ".join(said)):
             fail(f"scene {scene['id']}: timestamps cover {len(starts)} characters, script has {len(' '.join(said))}")
         voice_start = round(cursor + VOICE_LEAD, 2)
@@ -282,14 +364,15 @@ def render_html(ep, voice_durations):
     return html
 
 
-def synthesize(text):
+def synthesize(text, settings=None, model=ELEVENLABS_MODEL):
     """One ElevenLabs take. Returns (mp3 bytes, character alignment)."""
     key, voice_id = os.environ.get("ELEVENLABS_API_KEY"), os.environ.get("ELEVENLABS_VOICE_ID")
     if not key or not voice_id:
         fail("voice needs generating but ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID are not set (fill in .env)")
     request = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128",
-        data=json.dumps({"text": text, "model_id": ELEVENLABS_MODEL}).encode(),
+        data=json.dumps({"text": text, "model_id": model,
+                         **({"voice_settings": api_voice_settings(settings)} if settings else {})}).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json"},
     )
     try:
@@ -313,10 +396,10 @@ def ensure_voice(ep, ep_dir, need_alignment):
     durations, alignments = {}, {}
     for scene in ep["scenes"]:
         mp3, alignment_file = voice_dir / f"{scene['id']}.mp3", voice_dir / f"{scene['id']}.json"
-        digest = hashlib.sha256(script(scene).encode()).hexdigest()
+        digest = take_digest(scene, ep.get("voiceSettings"), voice_model(ep))
         if not mp3.exists() or manifest.get(scene["id"]) != digest or (need_alignment and not alignment_file.exists()):
             print(f"voice: generating {scene['id']}")
-            audio, alignment = synthesize(script(scene))
+            audio, alignment = synthesize(script(scene), ep.get("voiceSettings"), voice_model(ep))
             mp3.write_bytes(audio)
             alignment_file.write_text(json.dumps(alignment) + "\n")
             manifest = {**manifest, scene["id"]: digest}

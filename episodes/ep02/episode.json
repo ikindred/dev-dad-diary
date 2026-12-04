@@ -1,6 +1,10 @@
 {
   "number": 2,
   "title": "Breast milk has an expiry timer, so I coded it",
+  "voiceModel": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5
+  },
   "thumbnail": {
     "headline": "Breast milk has an *expiry* _timer_",
     "command": "bottle.expiresAt()",
@@ -33,8 +37,14 @@
       "headline": "Breast milk has an *expiry* _timer_",
       "command": "bottle.expiresAt()",
       "captions": [
-        "Breast milk has an expiry timer.",
-        "Walang nagsasabi sa'yo niyan.",
+        {
+          "say": "[excited] Breast milk has an expiry timer.",
+          "show": "Breast milk has an expiry timer."
+        },
+        {
+          "say": "[laughs] Walang nagsasabi sa'yo niyan.",
+          "show": "Walang nagsasabi sa'yo niyan."
+        },
         {
           "say": "Three a.m., hawak ko 'yung bottle.",
           "show": "3 a.m., hawak ko 'yung bottle."
@@ -51,7 +61,10 @@
       "type": "list",
       "headline": "The *CDC* _rulebook_",
       "captions": [
-        "So hindi ako nanghula.",
+        {
+          "say": "[confident] So hindi ako nanghula.",
+          "show": "So hindi ako nanghula."
+        },
         "I read the rulebook.",
         "The CDC,",
         "and the Academy of",
@@ -100,13 +113,19 @@
       "suffix": "°C",
       "label": "max \"room temp\" in the rules",
       "captions": [
-        "Plot twist:",
+        {
+          "say": "[excited] Plot twist:",
+          "show": "Plot twist:"
+        },
         "'yung room temp sa rules,",
         {
           "say": "twenty-five degrees Celsius lang.",
           "show": "25°C lang."
         },
-        "Eh 'yung Manila afternoon?",
+        {
+          "say": "[laughs] Eh 'yung Manila afternoon?",
+          "show": "Eh 'yung Manila afternoon?"
+        },
         "Lagpas na lagpas diyan."
       ],
       "valueAt": "c1+0.3",
@@ -119,7 +138,10 @@
       "name": "Tiny Toes",
       "sub": "milk timeline",
       "captions": [
-        "So in Tiny Toes,",
+        {
+          "say": "[proud] So in Tiny Toes,",
+          "show": "So in Tiny Toes,"
+        },
         "the stricter rule wins.",
         "Mainit ang kwarto? Ref agad.",
         "Every bottle gets a timeline:",
@@ -175,7 +197,10 @@
       "captions": [
         "Pag ubos na ang oras,",
         "the app labels it expired.",
-        "Pero sa bahay namin,",
+        {
+          "say": "[warmly] Pero sa bahay namin,",
+          "show": "Pero sa bahay namin,"
+        },
         "walang sinasayang na gatas.",
         "Expired milk goes to bath time.",
         "Milk bath for baby,",
@@ -206,7 +231,10 @@
       "quote": "Don't edit the past. *Append* to it.",
       "by": "Every bottle's timeline",
       "captions": [
-        "Dev lesson:",
+        {
+          "say": "[playful] Dev lesson:",
+          "show": "Dev lesson:"
+        },
         "don't edit the past.",
         "Append to it."
       ],
@@ -223,7 +251,10 @@
         "These rules are for",
         "healthy full-term babies.",
         "Preemie si baby? Ask your pedia.",
-        "Next up, sleep tracking.",
+        {
+          "say": "[excited] Next up, sleep tracking.",
+          "show": "Next up, sleep tracking."
+        },
         "Follow the diary."
       ],
       "smallAt": "c1",

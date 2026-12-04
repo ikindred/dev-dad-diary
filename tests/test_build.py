@@ -193,6 +193,67 @@ def test_thumbnail_html_is_filled_and_cannot_close_its_script():
     assert html.count("</script>") == 1
 
 
+def test_voice_settings_are_checked_and_mapped():
+    build.check_shape({**EP01, "voiceSettings": {"speed": 1.1, "stability": 0.35, "similarity": 0.8, "style": 0.4}})
+    for bad in ({}, {"speed": 1.5}, {"tone": 1}, {"style": True}, "fast"):
+        assert rejects(build.check_shape, {**EP01, "voiceSettings": bad}), bad
+    assert build.api_voice_settings(None) is None
+    assert build.api_voice_settings({"similarity": 0.8, "speed": 1.1}) == {"similarity_boost": 0.8, "speed": 1.1, "use_speaker_boost": True}
+
+
+def test_voice_settings_change_the_take_digest_and_old_takes_stay_valid():
+    scene = EP01["scenes"][0]
+    import hashlib
+    assert build.take_digest(scene, None) == hashlib.sha256(build.script(scene).encode()).hexdigest()
+    assert build.take_digest(scene, {"speed": 1.1}) != build.take_digest(scene, None)
+    assert build.take_digest(scene, {"speed": 1.1}) != build.take_digest(scene, {"speed": 1.15})
+
+
+def tagged_ep():
+    ep = derived_ep01()
+    ep["voiceModel"] = "eleven_v3"
+    ep["scenes"][0]["captions"][0] = {"say": "[excited] I just shipped an app.", "show": "I just shipped an app."}
+    return ep
+
+
+def test_audio_tags_need_v3_and_a_clean_show_text():
+    build.check_shape(tagged_ep())
+    v2 = tagged_ep(); del v2["voiceModel"]
+    assert rejects(build.check_shape, v2)
+    plain = tagged_ep(); plain["scenes"][0]["captions"][0] = "[excited] I just shipped an app."
+    assert rejects(build.check_shape, plain)
+    only = tagged_ep(); only["scenes"][0]["captions"][0] = {"say": "[excited]", "show": "x"}
+    assert rejects(build.check_shape, only)
+    assert rejects(build.check_shape, {**tagged_ep(), "voiceModel": "eleven_v9"})
+
+
+def test_v3_takes_only_a_stability_preset():
+    build.check_shape({**tagged_ep(), "voiceSettings": {"stability": 0.5}})
+    for bad in ({"stability": 0.35}, {"speed": 1.1}, {"style": 0.4}):
+        assert rejects(build.check_shape, {**tagged_ep(), "voiceSettings": bad}), bad
+
+
+def test_timings_work_whether_or_not_the_alignment_includes_tags():
+    for keep_tags in (True, False):
+        ep = tagged_ep()
+        alignments, durations = {}, {}
+        for scene in ep["scenes"]:
+            text = build.script(scene) if keep_tags else build.untagged(build.script(scene))
+            alignments[scene["id"]] = {"characters": list(text),
+                                       "character_start_times_seconds": [i * CHAR_SECONDS for i in range(len(text))],
+                                       "character_end_times_seconds": [(i + 1) * CHAR_SECONDS for i in range(len(text))]}
+            durations[scene["id"]] = len(text) * CHAR_SECONDS
+        out = build.derive_timings(ep, durations, alignments)
+        assert out["scenes"][0]["captions"][0][2] == "I just shipped an app."
+        a, b, _ = out["scenes"][0]["captions"][1]
+        assert a < b
+
+
+def test_model_changes_the_digest():
+    scene = EP01["scenes"][0]
+    assert build.take_digest(scene, None, "eleven_v3") != build.take_digest(scene, None)
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):
