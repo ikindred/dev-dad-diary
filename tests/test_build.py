@@ -274,7 +274,11 @@ def test_channel_defaults_apply_to_derived_episodes_only():
 
 
 def test_single_take_is_cut_per_scene_and_timed(tmp=None):
+    import shutil
     import tempfile
+    if not shutil.which("ffmpeg"):  # the poll job has no ffmpeg; the build job installs it and runs this
+        print("skip (no ffmpeg)")
+        return
     ep = {**derived_ep01(), "voiceTakes": "single"}
     ep["scenes"][1]["captions"][0] = {"say": "[sighs] Day job, nine to six.", "show": "Day job, nine to six."}
     with tempfile.TemporaryDirectory() as d:
