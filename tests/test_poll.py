@@ -299,6 +299,25 @@ def test_api_error_never_contains_the_bot_token():
         urllib.request.urlopen = real
 
 
+def test_an_approve_repeated_in_one_poll_dispatches_once():
+    sent, dispatched = [], []
+    msgs = [{"update_id": i, "message": {"chat": {"id": 7}, "text": t}} for i, t in enumerate(["Approve ep01 now", "approve ep01 now"])]
+    saved = (poll.api, poll.reply, poll.run, poll.build.load_env, os.environ.get("TELEGRAM_CHAT_ID"))
+    poll.api = lambda method, **kw: msgs if "allowed_updates" in kw else []
+    poll.reply = lambda chat, text: sent.append(text)
+    poll.run = lambda label, cmd: dispatched.append(cmd)
+    poll.build.load_env = lambda: None
+    os.environ["TELEGRAM_CHAT_ID"] = "7"
+    try:
+        poll.main()
+    finally:
+        poll.api, poll.reply, poll.run, poll.build.load_env = saved[:4]
+        if saved[4] is None: os.environ.pop("TELEGRAM_CHAT_ID")
+        else: os.environ["TELEGRAM_CHAT_ID"] = saved[4]
+    assert len(dispatched) == 1, dispatched
+    assert "ignoring the repeat" in sent[1]
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

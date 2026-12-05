@@ -196,13 +196,20 @@ def main():
     build.load_env()
     chat = os.environ["TELEGRAM_CHAT_ID"].strip()
     updates = api("getUpdates", timeout=0, allowed_updates=json.dumps(["message"]))
+    approved = set()  # "approve ep02 now" sent twice before one poll: dispatch once, answer the repeat
     for update in updates:
         message = update.get("message") or {}
         text = message.get("text")
         if str(message.get("chat", {}).get("id")) != chat or not text:
             continue
+        kind, arg, _ = classify(text)
+        if kind == "approve" and set(arg[0]) <= approved:
+            reply(chat, f"{' '.join(arg[0])} already approved a moment ago; ignoring the repeat.")
+            continue
         try:
             answer = handle(text)
+            if kind == "approve" and answer.endswith("I will confirm the times."):
+                approved.update(arg[0])
         except Exception as err:  # one bad message must not block the rest; the user sees the reason
             answer = f"Failed: {err}"
         reply(chat, answer)

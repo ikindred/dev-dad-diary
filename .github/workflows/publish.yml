@@ -45,7 +45,11 @@ jobs:
             [[ "$ep" =~ ^ep[0-9]{2,}$ ]] || { echo "not an episode id: expected epNN"; exit 1; }
           done
           [[ "$WHEN" =~ ^(now|[0-9]{4}-[0-9]{2}-[0-9]{2}[\ T][0-9]{1,2}:[0-9]{2})?$ ]] || { echo "bad 'when': expected now or YYYY-MM-DD HH:mm"; exit 1; }
+      # Latest main, not the commit the run was dispatched at: a run queued behind another publish must see the
+      # published.json that run committed, or a repeated approve publishes twice (it did on 2026-12-05).
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - name: Self-check
         run: for t in tests/test_*.py; do python3 "$t" > /dev/null || { echo "FAILED $t"; exit 1; }; done
       - name: Download final videos
