@@ -1,13 +1,13 @@
 {
   "number": 101,
-  "title": "AI Dad Hack #1: My toddler is the hero of tonight's story",
+  "title": "AI Dad Hack #1: My daughter is the hero of tonight's story",
   "series": "adh",
   "seriesNumber": 1,
   "thumbnail": {
-    "headline": "My toddler is the _hero_ of tonight's story",
+    "headline": "My daughter is the _hero_ of tonight's story",
     "note": "Works in Claude or ChatGPT"
   },
-  "caption": "My toddler wanted one more bedtime story. I was out of stories, so I asked Claude for one where she's the hero.\n\nThe prompt: write a 2-minute bedtime story. Hero: your kid + their favorite toy. Today: what happened. Lesson: one thing. Tone: gentle, ends sleepy.\n\nWorks in Claude or ChatGPT.\n\n#devdaddiaryph",
+  "caption": "Bedtime again, and I was out of stories. So I asked Claude for one where my daughter is the hero.\n\nThe prompt: write a 2-minute bedtime story. Hero: your kid + their favorite toy. Today: what happened. Lesson: one thing. Tone: gentle, ends sleepy.\n\nWorks in Claude or ChatGPT.\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
     "volume": 0.09,
@@ -20,7 +20,7 @@
       "type": "title",
       "tag": "AI DAD HACK #1",
       "lines": [
-        "My toddler",
+        "My daughter",
         "is the _hero_",
         "of tonight's",
         "story."
@@ -116,7 +116,7 @@
       "promptAt": 0.6,
       "prompt": [
         "Write a 2-min bedtime story.",
-        "Hero: Mika (3) + her toy Dino.",
+        "Hero: Kyra + her toy Dino.",
         "Today: she refused to brush",
         "her teeth.",
         "Lesson: brushing = superpower.",
@@ -169,7 +169,7 @@
       "transition": "fade",
       "chapter": "CHAPTER 1",
       "title": [
-        "Mika & the Dino",
+        "Kyra & the Dino",
         "Who Lost His Roar"
       ],
       "art": "dino",
@@ -177,7 +177,7 @@
         "Every night, Dino roared his biggest ROAR…",
         "until one day, his teeth felt _sticky_.",
         "\"Only a brave hero can help,\" said the moon.",
-        "So Mika grabbed her toothbrush. ✨"
+        "So Kyra grabbed her toothbrush. ✨"
       ],
       "captions": [
         {
@@ -194,8 +194,8 @@
           "show": "\"Only a brave hero can help,\" said the moon."
         },
         {
-          "say": "So Mika grabbed her toothbrush.",
-          "show": "*So Mika grabbed her toothbrush.*"
+          "say": "So Kyra grabbed her toothbrush.",
+          "show": "*So Kyra grabbed her toothbrush.*"
         }
       ],
       "clips": [
