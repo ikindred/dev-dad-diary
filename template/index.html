@@ -217,6 +217,7 @@
       .tl-tag { position: absolute; left: 90px; top: 520px; font-family: "JetBrains Mono", monospace; font-size: 34px; color: var(--teal); letter-spacing: .1em; opacity: 0; }
       .tl { position: absolute; left: 90px; right: 90px; top: 590px; font-weight: 800; font-size: 112px; line-height: 1.05; }
       .tl div { opacity: 0; }
+      .ptop .tl-tag { top: 640px; } .ptop .tl { top: 710px; } .ptop .oc { top: 640px; }
       .num, .clk { display: grid; justify-items: center; }
       .num span, .clk span { grid-area: 1/1; opacity: 0; white-space: nowrap; }
       .cnt { position: absolute; left: 140px; top: 430px; width: 800px; height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #fff; border: 3px solid var(--ink); border-radius: 36px; box-shadow: 10px 12px 0 var(--ink); }
@@ -326,6 +327,16 @@ __AUDIO__
         + '<g class="dsp"><path d="M196 70 l10 -6 M198 82 l14 0 M196 94 l10 6" stroke="#e9a23b" stroke-width="5" stroke-linecap="round"/></g></svg>';
       const MOON = '<svg class="po-art" viewBox="0 0 200 200"><g class="mn"><path d="M128 30 C80 34 50 74 56 120 C62 162 106 186 148 170 C112 168 86 138 88 100 C90 66 106 42 128 30 Z" fill="#e9a23b" stroke="#15191c" stroke-width="5" stroke-linejoin="round"/></g>'
         + [["z", 140, 90, 34], ["z", 160, 62, 44], ["Z", 182, 30, 54]].map(([z, x, y, f]) => '<text class="mz" x="' + x + '" y="' + y + '" font-family="Shantell Sans" font-weight="800" font-size="' + f + '" fill="#0b6e75">' + z + "</text>").join("") + "</svg>";
+      // sticky note that draws itself, then a teal check (storybook "art": "note": notes, lists, standups)
+      const NOTE = '<svg class="note" width="330" height="250" viewBox="0 0 165 125"><g fill="none" stroke="#15191c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'
+        + '<path class="n1" pathLength="100" d="M38 10 L128 10 L128 86 L104 110 L38 110 Z" fill="#f7d37a"/><path class="n2" pathLength="100" d="M128 86 L104 86 L104 110"/>'
+        + '<path class="n3" pathLength="100" d="M54 40 L108 40 M54 58 L100 58 M54 76 L86 76" stroke-width="3"/>'
+        + '<path class="n4" pathLength="100" d="M92 70 L104 84 L140 34" stroke="#0b6e75" stroke-width="7"/></g></svg>';
+      // coffee mug with rising steam (payoff "art": "coffee": mornings, work, getting through the day)
+      const COFFEE = '<svg class="po-art" viewBox="0 0 200 200"><g class="cm"><path d="M160 112 C188 112 188 156 156 156" fill="none" stroke="#15191c" stroke-width="5"/>'
+        + '<path d="M40 96 L164 96 L156 180 C155 188 150 192 142 192 L62 192 C54 192 49 188 48 180 Z" fill="#e9a23b" stroke="#15191c" stroke-width="5" stroke-linejoin="round"/>'
+        + '<path d="M78 136 C74 128 62 132 66 142 L78 152 L90 142 C94 132 82 128 78 136 Z" fill="#e2735a"/></g>'
+        + [72, 102, 132].map((x) => '<path class="cs" d="M' + x + ' 82 C' + (x - 10) + ' 68 ' + (x + 10) + ' 58 ' + x + ' 42" fill="none" stroke="#0b6e75" stroke-width="5" stroke-linecap="round"/>').join("") + "</svg>";
       const part = (box, cls) => box.querySelector("." + cls);
 
       // Motion: every scene has one (episode.json "motion", or picked by build.py so no two scenes repeat).
@@ -656,7 +667,7 @@ __AUDIO__
       // storybook: a page with a chapter tag, a title, an optional doodle that draws itself, and lines that come in
       BUILD.storybook = (sc, box, t) => {
         const L = sc.end - t;
-        box.innerHTML = '<div class="sb"><div class="ch"></div><div class="ti"></div>' + (sc.art === "dino" ? DINO : "") + '<div class="ls"></div></div>';
+        box.innerHTML = '<div class="sb"><div class="ch"></div><div class="ti"></div>' + (sc.art === "dino" ? DINO : sc.art === "note" ? NOTE : "") + '<div class="ls"></div></div>';
         part(box, "ch").textContent = sc.chapter || ""; part(box, "ti").innerHTML = sc.title.map((x) => mk(x)).join("<br>");
         tl.fromTo(part(box, "sb"), { opacity: 0, y: 80, rotation: 3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: "power3.out" }, t + 0.05);
         if (sc.art === "dino") {
@@ -669,6 +680,11 @@ __AUDIO__
           for (let a = t + L * 0.5; a < sc.end - 0.6; a += 0.6) tl.fromTo(part(box, "dsp"), { opacity: 0.2 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 1, ...NO }, a);
           for (let a = t + 1.8, k = 0; a < sc.end - 1; a += 1, k++) tl.fromTo(dino, { y: k % 2 ? 5 : -5 }, { y: k % 2 ? -5 : 5, duration: 1, ease: "sine.inOut", ...NO }, a);
         }
+        if (sc.art === "note") {
+          ["n1", "n2", "n3", "n4"].forEach((c, i) => tl.fromTo(part(box, c), { strokeDasharray: 100, strokeDashoffset: 100 }, { strokeDasharray: 100, strokeDashoffset: 0, duration: i === 3 ? 0.5 : 0.8, ease: "power3.out" }, t + 0.4 + i * 0.45));
+          tl.fromTo(part(box, "n1"), { fillOpacity: 0 }, { fillOpacity: 1, duration: 0.4, ...NO }, t + 1.0);
+          for (let a = t + 2.4, k = 0; a < sc.end - 1; a += 1.2, k++) tl.fromTo(part(box, "note"), { y: k % 2 ? 5 : -5, rotation: k % 2 ? 2 : -2 }, { y: k % 2 ? -5 : 5, rotation: k % 2 ? -2 : 2, duration: 1.2, ease: "sine.inOut", ...NO }, a);
+        }
         sc.lines.forEach((line, i) => {
           const pp = document.createElement("p"); pp.innerHTML = mk(line); part(box, "ls").appendChild(pp);
           tl.fromTo(pp, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t + L * 0.26 + i * L * 0.16);
@@ -678,7 +694,7 @@ __AUDIO__
       // payoff: a small label, one huge number that counts up with its unit, a note; "art": "moon" adds the sleepy moon
       BUILD.payoff = (sc, box, t) => {
         const L = sc.end - t, dec = (String(sc.value).split(".")[1] || "").length;
-        box.innerHTML = (sc.art === "moon" ? MOON : "") + '<div class="po"><div class="lb"></div><div class="big"><div class="num"></div>' + (sc.unit ? "<small></small>" : "") + '</div><div class="nt"></div></div>';
+        box.innerHTML = (sc.art === "moon" ? MOON : sc.art === "coffee" ? COFFEE : "") + '<div class="po"><div class="lb"></div><div class="big"><div class="num"></div>' + (sc.unit ? "<small></small>" : "") + '</div><div class="nt"></div></div>';
         part(box, "lb").textContent = sc.label; if (sc.unit) part(box, "big").querySelector("small").textContent = sc.unit;
         countUp(part(box, "num"), (e) => (sc.value * e).toFixed(dec), t, t + Math.min(0.8, L * 0.2), Math.min(1.2, L * 0.3));
         if (sc.note) { const nt = part(box, "nt"); nt.textContent = sc.note; tl.fromTo(nt, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.9)" }, t + L * 0.55); }
@@ -690,6 +706,15 @@ __AUDIO__
             tl.fromTo(z, { opacity: 0 }, { opacity: 0, duration: 0.01 }, t);
             for (let a = t + 0.5 + i * 0.37; a < sc.end - 0.3; a += 1.1)
               tl.fromTo(z, { opacity: 0, y: 0 }, { opacity: 1, y: -7, duration: 0.55, ease: "sine.out", ...NO }, a).fromTo(z, { opacity: 1, y: -7 }, { opacity: 0, y: -14, duration: 0.55, ease: "sine.in", ...NO }, a + 0.55);
+          });
+        }
+        if (sc.art === "coffee") {
+          tl.fromTo(part(box, "po-art"), { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.9)" }, t + 0.1);
+          for (let a = t + 0.8, k = 0; a < sc.end; a += 1.8, k++) tl.fromTo(part(box, "cm"), { rotation: k % 2 ? 3 : -3, svgOrigin: "100 190" }, { rotation: k % 2 ? -3 : 3, svgOrigin: "100 190", duration: 1.8, ease: "sine.inOut", ...NO }, a);
+          box.querySelectorAll(".cs").forEach((s, i) => {
+            tl.fromTo(s, { opacity: 0 }, { opacity: 0, duration: 0.01 }, t);
+            for (let a = t + 0.6 + i * 0.4; a < sc.end - 0.3; a += 1.2)
+              tl.fromTo(s, { opacity: 0, y: 0 }, { opacity: 1, y: -8, duration: 0.6, ease: "sine.out", ...NO }, a).fromTo(s, { opacity: 1, y: -8 }, { opacity: 0, y: -16, duration: 0.6, ease: "sine.in", ...NO }, a + 0.6);
           });
         }
       };
@@ -836,6 +861,8 @@ __AUDIO__
         sc.end = i + 1 < N ? SC[i + 1].start : E.duration;
         BUILD[sc.type](sc, inner, sc.start);
         PROPS(sc, inner, sc.start);
+        // a clock or moon prop at the top pushes a doodle title or outro down so it never covers the tag or the cards
+        if ((sc.props || []).some((p) => (p.kind === "clock" || p.kind === "sleep") && p.place !== "center")) inner.classList.add("ptop");
         boxes.push(box);
         const a = sc.start, b = i + 1 < N ? SC[i + 1].start : E.duration;
         // the scene never sits still: the content drifts and swells a touch, the decoration drifts the other way

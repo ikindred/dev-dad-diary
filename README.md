@@ -372,7 +372,7 @@ All eleven fit 1080x1920 with the same fonts, colors and caption pills. Text lim
 | `title` | 1 or 2 lines, up to 22 characters each. |
 | `lines` | 1 to 5 lines, up to 62 characters each; `_word_` is bold coral. |
 | `chapter` | Optional small tag, up to 20 characters. |
-| `art` | Optional doodle that draws itself: `"dino"`. |
+| `art` | Optional doodle that draws itself: `"dino"`, or `"note"` (a sticky note with a teal check, for notes, lists and standups). |
 
 ```json
 {"id": "story", "type": "storybook", "hold": 7.8, "chapter": "CHAPTER 1", "title": ["Mika & the Dino", "Who Lost His Roar"],
@@ -388,7 +388,7 @@ All eleven fit 1080x1920 with the same fonts, colors and caption pills. Text lim
 | `value` | The number it counts up to (up to 4 characters). |
 | `unit` | Optional, up to 6 characters, after the number. |
 | `note` | Optional line that pops in below, up to 28 characters. |
-| `art` | Optional picture above: `"moon"` (the sleepy moon, for sleep topics). |
+| `art` | Optional picture above: `"moon"` (the sleepy moon, for sleep topics) or `"coffee"` (a mug with rising steam, for mornings and work). |
 
 ```json
 {"id": "payoff", "type": "payoff", "hold": 4, "label": "TULOG IN", "value": 6, "unit": "min",
@@ -460,6 +460,8 @@ teased. Props by topic so far:
 | Sleep, naps, bedtime, sleep tracking | `sleep` (rocking moon, z's, stars) | EP 02 ending |
 | Timers, expiry, "3 a.m." moments | `clock` | EP 02 hook |
 | Rules, studies, guidelines | `source` | EP 02 rulebook |
+
+In the doodle look, a `clock` or `sleep` prop placed at the top pushes a `title` scene's lines or an `outro`'s cards down to make room; keep such an outro to one card so the cards clear the logo.
 
 A topic with no fitting prop gets a new prop kind (a code change to `scenes.py` and the template), added to this table.
 

@@ -1,13 +1,17 @@
 {
   "number": 101,
-  "title": "AI Dad Hack #1: My daughter is the hero of tonight's story",
+  "title": "AI Dad Hack #1: Newborn dad, standup in 5, brain 404",
   "series": "adh",
   "seriesNumber": 1,
   "thumbnail": {
-    "headline": "My daughter is the _hero_ of tonight's story",
+    "headline": "Standup in *five*. Brain: _404_.",
     "note": "Works in Claude or ChatGPT"
   },
-  "caption": "Bedtime again, and I was out of stories. So I asked Claude for one where my daughter is the hero.\n\nThe prompt: write a 2-minute bedtime story. Hero: your kid + their favorite toy. Today: what happened. Lesson: one thing. Tone: gentle, ends sleepy.\n\nWorks in Claude or ChatGPT.\n\n#devdaddiaryph",
+  "caption": "Kyra is one month old. Four night feeds. Standup in five minutes, and I couldn't remember yesterday.\n\nSo I screenshotted my board, dumped my messy notes into Claude, and asked: \"Turn this into a 3-line standup: Yesterday / Today / Blockers. Plain words my PM will get. Each line under 15 words.\"\n\nDevs: paste your git log instead of a screenshot.\n\nWorks in Claude or ChatGPT.\n\n#devdaddiaryph",
+  "next": {
+    "topic": "bedtime story",
+    "prop": "sleep"
+  },
   "music": {
     "file": "music/lofi-bed.mp3",
     "volume": 0.09,
@@ -18,49 +22,44 @@
     {
       "id": "hook",
       "type": "title",
-      "tag": "AI DAD HACK #1",
+      "hold": 3.6,
+      "tag": "8:55 AM · NEWBORN DAD",
       "lines": [
-        "My daughter",
-        "is the _hero_",
-        "of tonight's",
-        "story."
+        "Standup in",
+        "*five* minutes.",
+        "Brain:",
+        "_404._"
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "8:55 am",
+          "at": 0.2,
+          "place": "top"
+        }
       ],
       "captions": [
         {
-          "say": "[sighs] Bedtime na naman.",
-          "show": "Bedtime na naman."
+          "say": "[yawns] Eight fifty-five.",
+          "show": "8:55 AM."
         },
         {
-          "say": "At ubos na ang mga kwento ko.",
-          "show": "*Ubos na ang mga kwento ko.*"
+          "say": "Standup in five minutes.",
+          "show": "Standup in *five minutes.*"
         },
         {
-          "say": "So tonight, I asked A.I. to write one.",
-          "show": "So tonight, I asked AI to write one."
-        },
-        {
-          "say": "And my daughter is the hero.",
-          "show": "*And my daughter is the hero.*"
+          "say": "And my brain? Four oh four.",
+          "show": "And my brain? *404.*"
         }
       ],
       "clips": [
         {
-          "file": "clawd-wave.webm",
+          "file": "clawd-sleepy.webm",
           "at": 0.2,
           "place": "char-r",
           "x": 560,
           "y": 1120,
-          "w": 440,
-          "endAt": "c2"
-        },
-        {
-          "file": "clawd-wave.webm",
-          "at": "c2",
-          "place": "char-r",
-          "x": 560,
-          "y": 1120,
-          "w": 440,
-          "from": 2.6
+          "w": 440
         }
       ]
     },
@@ -68,23 +67,23 @@
       "id": "count",
       "type": "counter",
       "transition": "fade",
-      "label": "BEDTIME STORIES TOLD",
-      "value": 347,
+      "label": "NIGHT FEEDS LAST NIGHT",
+      "value": 4,
       "clock": {
-        "from": "8:47 PM",
-        "minutes": 45
+        "from": "8:55 AM",
+        "minutes": 2
       },
-      "bubble": "Same dino. Again?",
-      "meter": "DAD'S IMAGINATION",
+      "bubble": "Ano ginawa ko kahapon?",
+      "meter": "BRAIN BATTERY",
       "captions": [
+        "One month old si Kyra.",
         {
-          "say": "Three hundred forty-seven bedtime stories na.",
-          "show": "347 bedtime stories na."
+          "say": "Four night feeds kagabi.",
+          "show": "*Four night feeds* kagabi."
         },
-        "Same dinosaur. Same ending.",
         {
-          "say": "Pati ako, inaantok na sa sarili kong kwento.",
-          "show": "*Pati ako, inaantok na sa sarili kong kwento.*"
+          "say": "Ano nga ba ginawa ko kahapon?",
+          "show": "Ano nga ba ginawa ko *kahapon?*"
         }
       ],
       "clips": [
@@ -94,17 +93,7 @@
           "place": "char-r",
           "x": 700,
           "y": 1395,
-          "w": 300,
-          "endAt": "c2"
-        },
-        {
-          "file": "clawd-droop.webm",
-          "at": "c2",
-          "place": "char-r",
-          "x": 700,
-          "y": 1395,
-          "w": 300,
-          "from": 3.2
+          "w": 300
         }
       ]
     },
@@ -115,33 +104,29 @@
       "app": "Claude",
       "promptAt": 0.6,
       "prompt": [
-        "Write a 2-min bedtime story.",
-        "Hero: Kyra + her toy Dino.",
-        "Today: she refused to brush",
-        "her teeth.",
-        "Lesson: brushing = superpower.",
-        "Tone: gentle, Taglish,",
-        "ends sleepy. 🌙"
+        "📎 jira-board.png",
+        "Standup in 5. Zero sleep.",
+        "My ramble: login bug fixed?",
+        "reviewed 2 PRs… webhook today",
+        "→ 3-line standup:",
+        "Yesterday / Today / Blockers",
+        "Plain words. Short lines."
       ],
       "captions": [
         {
           "say": "So I opened Claude.",
           "show": "So I opened *Claude.*"
         },
+        "Screenshot ng Jira board ko,",
         {
-          "say": "Sabi ko: write a two-minute bedtime story.",
-          "show": "Write a 2-minute bedtime story."
+          "say": "tapos nag-ramble ako.",
+          "show": "tapos *nag-ramble ako.*"
         },
-        "The hero: my daughter, and her toy dino.",
         {
-          "say": "Today's drama: ayaw niyang mag-toothbrush.",
-          "show": "Today's drama: *ayaw niyang mag-toothbrush.*"
+          "say": "Turn this into a three-line standup.",
+          "show": "Turn this into a 3-line standup."
         },
-        "The lesson: brushing is a superpower.",
-        {
-          "say": "At dapat, nakakaantok ang ending.",
-          "show": "*At dapat, nakakaantok ang ending.*"
-        }
+        "Yesterday, today, blockers."
       ],
       "clips": [
         {
@@ -154,12 +139,13 @@
           "endAt": "c3"
         },
         {
-          "file": "clawd-wave.webm",
+          "file": "clawd-think.webm",
           "at": "c3",
           "place": "char-l",
           "x": 90,
           "y": 1235,
-          "w": 420
+          "w": 420,
+          "from": 2.6
         }
       ]
     },
@@ -167,35 +153,36 @@
       "id": "story",
       "type": "storybook",
       "transition": "fade",
-      "chapter": "CHAPTER 1",
+      "chapter": "STANDUP NOTES",
       "title": [
-        "Kyra & the Dino",
-        "Who Lost His Roar"
+        "Yesterday, Today,",
+        "Blockers"
       ],
-      "art": "dino",
       "lines": [
-        "Every night, Dino roared his biggest ROAR…",
-        "until one day, his teeth felt _sticky_.",
-        "\"Only a brave hero can help,\" said the moon.",
-        "So Kyra grabbed her toothbrush. ✨"
+        "Yesterday: fixed the login timeout, reviewed 2 PRs",
+        "Today: finish the payment webhook",
+        "Blockers: none. _Sleep_ isn't a ticket."
       ],
       "captions": [
         {
-          "say": "Ilang seconds lang, may bagong kwento na.",
-          "show": "Ilang seconds lang, *may bagong kwento na.*"
-        },
-        "Every night, Dino roared his biggest roar.",
-        {
-          "say": "Until one day, his teeth felt sticky.",
-          "show": "Until one day, his teeth felt *sticky.*"
+          "say": "[chuckles] Ten seconds later:",
+          "show": "Ten seconds later:"
         },
         {
-          "say": "Only a brave hero can help, said the moon.",
-          "show": "\"Only a brave hero can help,\" said the moon."
+          "say": "Yesterday, fixed the login timeout and reviewed two P-Rs.",
+          "show": "Yesterday: login fix, 2 PRs reviewed."
         },
         {
-          "say": "So Kyra grabbed her toothbrush.",
-          "show": "*So Kyra grabbed her toothbrush.*"
+          "say": "Today, finish the payment webhook.",
+          "show": "Today: the payment webhook."
+        },
+        {
+          "say": "Blockers? None.",
+          "show": "Blockers? *None.*"
+        },
+        {
+          "say": "Kulang sa tulog, pero hindi 'yan ticket.",
+          "show": "Kulang sa tulog, *pero hindi 'yan ticket.*"
         }
       ],
       "clips": [
@@ -206,49 +193,50 @@
           "x": 600,
           "y": 1290,
           "w": 440,
-          "endAt": "c2"
+          "endAt": "c3"
         },
         {
           "file": "clawd-read.webm",
-          "at": "c2",
+          "at": "c3",
           "place": "char-r",
           "x": 600,
           "y": 1290,
           "w": 440,
-          "from": 0.6
+          "from": 3
         }
-      ]
+      ],
+      "art": "note"
     },
     {
       "id": "payoff",
       "type": "payoff",
-      "hold": 5.0,
+      "hold": 4.5,
       "transition": "fade",
-      "label": "ASLEEP IN",
-      "value": 6,
-      "unit": "min",
-      "note": "before page two",
-      "art": "moon",
+      "label": "STANDUP PREP",
+      "value": 45,
+      "unit": "sec",
+      "note": "nobody noticed ✓",
       "captions": [
         {
-          "say": "Six minutes later, she was asleep.",
-          "show": "Six minutes later, *she was asleep.*"
+          "say": "Standup prep in forty-five seconds.",
+          "show": "Standup prep in *45 seconds.*"
         },
         {
-          "say": "[chuckles] Hindi ko pa nga tapos ang second page.",
-          "show": "Hindi ko pa nga tapos ang second page."
+          "say": "Walang nakahalata.",
+          "show": "*Walang nakahalata.*"
         }
       ],
       "clips": [
         {
-          "file": "clawd-sleepy.webm",
+          "file": "clawd-cheer.webm",
           "at": 0.2,
           "place": "char-c",
           "x": 350,
           "y": 1380,
           "w": 360
         }
-      ]
+      ],
+      "art": "coffee"
     },
     {
       "id": "cta",
@@ -256,12 +244,14 @@
       "transition": "fade",
       "cards": [
         {
-          "tag": "SAVE THIS",
-          "text": "Prompt is in the description 📌"
-        },
-        {
           "tag": "YOUR TURN",
-          "text": "Comment your kid's favorite toy. Next story's theirs."
+          "text": "Ilang oras tulog mo kagabi? Comment below."
+        }
+      ],
+      "props": [
+        {
+          "kind": "sleep",
+          "at": "c3"
         }
       ],
       "captions": [
@@ -271,10 +261,13 @@
           "show": "Works in *Claude or ChatGPT.*"
         },
         {
-          "say": "Comment your kid's favorite toy below.",
-          "show": "*Comment your kid's favorite toy.*"
+          "say": "Ilang oras tulog mo kagabi? Comment below.",
+          "show": "*Ilang oras tulog mo kagabi?*"
         },
-        "Sa kanila ang next story.",
+        {
+          "say": "Next, a bedtime story where Kyra's the hero.",
+          "show": "Next: a bedtime story for Kyra."
+        },
         {
           "say": "And follow the diary.",
           "show": "*Follow the diary.*"
@@ -282,31 +275,21 @@
       ],
       "clips": [
         {
-          "file": "clawd-cheer.webm",
+          "file": "clawd-wave.webm",
           "at": 0.2,
           "place": "char-r",
           "x": 720,
           "y": 1160,
           "w": 300,
-          "endAt": "c2"
+          "endAt": "c3"
         },
         {
-          "file": "clawd-wave.webm",
-          "at": "c2",
+          "file": "clawd-sleepy.webm",
+          "at": "c3",
           "place": "char-r",
           "x": 720,
           "y": 1160,
-          "w": 300,
-          "endAt": "c4"
-        },
-        {
-          "file": "clawd-cheer.webm",
-          "at": "c4",
-          "place": "char-r",
-          "x": 720,
-          "y": 1160,
-          "w": 300,
-          "from": 2.6
+          "w": 300
         }
       ]
     }

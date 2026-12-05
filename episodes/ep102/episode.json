@@ -1,0 +1,322 @@
+{
+  "number": 102,
+  "title": "AI Dad Hack #2: My daughter is the hero of tonight's story",
+  "series": "adh",
+  "seriesNumber": 2,
+  "thumbnail": {
+    "headline": "My daughter is the _hero_ of tonight's story",
+    "note": "Works in Claude or ChatGPT"
+  },
+  "caption": "Bedtime again, and I was out of stories. So I asked Claude for one where my daughter is the hero.\n\nThe prompt: write a 2-minute bedtime story. Hero: your kid + their favorite toy. Today: what happened. Lesson: one thing. Tone: gentle, ends sleepy.\n\nWorks in Claude or ChatGPT.\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title",
+      "tag": "AI DAD HACK #2",
+      "lines": [
+        "My daughter",
+        "is the _hero_",
+        "of tonight's",
+        "story."
+      ],
+      "captions": [
+        {
+          "say": "[sighs] Bedtime na naman.",
+          "show": "Bedtime na naman."
+        },
+        {
+          "say": "At ubos na ang mga kwento ko.",
+          "show": "*Ubos na ang mga kwento ko.*"
+        },
+        {
+          "say": "So tonight, I asked A.I. to write one.",
+          "show": "So tonight, I asked AI to write one."
+        },
+        {
+          "say": "And my daughter is the hero.",
+          "show": "*And my daughter is the hero.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-wave.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 560,
+          "y": 1120,
+          "w": 440,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 560,
+          "y": 1120,
+          "w": 440,
+          "from": 2.6
+        }
+      ],
+      "props": [
+        {
+          "kind": "sleep",
+          "at": 0.2,
+          "place": "top"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "type": "counter",
+      "transition": "fade",
+      "label": "BEDTIME STORIES TOLD",
+      "value": 347,
+      "clock": {
+        "from": "8:47 PM",
+        "minutes": 45
+      },
+      "bubble": "Same dino. Again?",
+      "meter": "DAD'S IMAGINATION",
+      "captions": [
+        {
+          "say": "Three hundred forty-seven bedtime stories na.",
+          "show": "347 bedtime stories na."
+        },
+        "Same dinosaur. Same ending.",
+        {
+          "say": "Pati ako, inaantok na sa sarili kong kwento.",
+          "show": "*Pati ako, inaantok na sa sarili kong kwento.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 700,
+          "y": 1395,
+          "w": 300,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 700,
+          "y": 1395,
+          "w": 300,
+          "from": 3.2
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "type": "chat",
+      "transition": "fade",
+      "app": "Claude",
+      "promptAt": 0.6,
+      "prompt": [
+        "Write a 2-min bedtime story.",
+        "Hero: Kyra + her toy Dino.",
+        "Today: she refused to brush",
+        "her teeth.",
+        "Lesson: brushing = superpower.",
+        "Tone: gentle, Taglish,",
+        "ends sleepy. 🌙"
+      ],
+      "captions": [
+        {
+          "say": "So I opened Claude.",
+          "show": "So I opened *Claude.*"
+        },
+        {
+          "say": "Sabi ko: write a two-minute bedtime story.",
+          "show": "Write a 2-minute bedtime story."
+        },
+        "The hero: my daughter, and her toy dino.",
+        {
+          "say": "Today's drama: ayaw niyang mag-toothbrush.",
+          "show": "Today's drama: *ayaw niyang mag-toothbrush.*"
+        },
+        "The lesson: brushing is a superpower.",
+        {
+          "say": "At dapat, nakakaantok ang ending.",
+          "show": "*At dapat, nakakaantok ang ending.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-l",
+          "x": 90,
+          "y": 1235,
+          "w": 420,
+          "endAt": "c3"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c3",
+          "place": "char-l",
+          "x": 90,
+          "y": 1235,
+          "w": 420
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "type": "storybook",
+      "transition": "fade",
+      "chapter": "CHAPTER 1",
+      "title": [
+        "Kyra & the Dino",
+        "Who Lost His Roar"
+      ],
+      "art": "dino",
+      "lines": [
+        "Every night, Dino roared his biggest ROAR…",
+        "until one day, his teeth felt _sticky_.",
+        "\"Only a brave hero can help,\" said the moon.",
+        "So Kyra grabbed her toothbrush. ✨"
+      ],
+      "captions": [
+        {
+          "say": "Ilang seconds lang, may bagong kwento na.",
+          "show": "Ilang seconds lang, *may bagong kwento na.*"
+        },
+        "Every night, Dino roared his biggest roar.",
+        {
+          "say": "Until one day, his teeth felt sticky.",
+          "show": "Until one day, his teeth felt *sticky.*"
+        },
+        {
+          "say": "Only a brave hero can help, said the moon.",
+          "show": "\"Only a brave hero can help,\" said the moon."
+        },
+        {
+          "say": "So Kyra grabbed her toothbrush.",
+          "show": "*So Kyra grabbed her toothbrush.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 600,
+          "y": 1290,
+          "w": 440,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 600,
+          "y": 1290,
+          "w": 440,
+          "from": 0
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "type": "payoff",
+      "hold": 5.0,
+      "transition": "fade",
+      "label": "ASLEEP IN",
+      "value": 6,
+      "unit": "min",
+      "note": "before page two",
+      "art": "moon",
+      "captions": [
+        {
+          "say": "Six minutes later, she was asleep.",
+          "show": "Six minutes later, *she was asleep.*"
+        },
+        {
+          "say": "[chuckles] Hindi ko pa nga tapos ang second page.",
+          "show": "Hindi ko pa nga tapos ang second page."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-c",
+          "x": 350,
+          "y": 1380,
+          "w": 360
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment your kid's favorite toy. Next story's theirs."
+        }
+      ],
+      "captions": [
+        "The prompt is in the description.",
+        {
+          "say": "It works in Claude, or ChatGPT.",
+          "show": "Works in *Claude or ChatGPT.*"
+        },
+        {
+          "say": "Comment your kid's favorite toy below.",
+          "show": "*Comment your kid's favorite toy.*"
+        },
+        "Sa kanila ang next story.",
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300,
+          "endAt": "c4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c4",
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300,
+          "from": 2.6
+        }
+      ]
+    }
+  ],
+  "sfx": []
+}

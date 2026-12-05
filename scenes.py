@@ -291,8 +291,8 @@ def check_counter(scene, c):
             c.error("clock", "must be like {\"from\": \"8:47 PM\", \"minutes\": 45}")
 
 
-STORY_ART = ("dino",)
-PAYOFF_ART = ("moon",)
+STORY_ART = ("dino", "note")
+PAYOFF_ART = ("moon", "coffee")
 
 
 def check_storybook(scene, c):
