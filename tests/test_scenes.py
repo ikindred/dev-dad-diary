@@ -143,6 +143,48 @@ def test_props_and_hook_output():
     assert any("outputAt" in e for e in scenes.validate({k: v for k, v in hook.items() if k != "outputAt"}))
 
 
+
+
+CHAT = {"id": "prompt", "type": "chat", "headline": "So I asked the _AI_", "captions": ["a", "b", "c"],
+        "prompt": ["Write a 2-min bedtime story.", "", "Hero: Mika + her toy Dino."], "promptAt": "c0",
+        "reply": ["Mika & the Dino"], "replyAt": "c2"}
+
+
+def test_chat_scene_is_valid_and_its_limits_hold():
+    assert scenes.validate(copy.deepcopy(CHAT)) == []
+    assert mentions(errors(CHAT, prompt=["x" * 35]), "prompt[0]", "limit is 34")
+    assert mentions(errors(CHAT, prompt=["a"] * 8), "prompt", "1 to 7")
+    assert mentions(errors(CHAT, reply=[""]), "reply[0]", "non-empty")
+    assert mentions(errors(CHAT, app="x" * 21), "app")
+    no_reply = {k: v for k, v in CHAT.items() if k != "reply"}
+    assert mentions(scenes.validate(no_reply), "replyAt", "no reply")
+    missing_at = {k: v for k, v in CHAT.items() if k != "replyAt"}
+    assert mentions(scenes.validate(missing_at), "replyAt", "missing")
+    assert mentions(errors(CHAT, replyAt="c9"), "replyAt", "caption 9")
+
+
+def test_character_clip_places_are_accepted():
+    for place in ("char-l", "char-c", "char-r"):
+        assert errors(CHAT, clips=[{"file": "clawd-think.webm", "at": 0.2, "place": place}]) == []
+    assert mentions(errors(CHAT, clips=[{"file": "clawd-think.webm", "place": "char-x"}]), "place")
+
+
+def test_sample_scene_types_are_valid_in_the_adh_episode_and_keep_their_limits():
+    adh = json.loads((ROOT / "episodes/_adh01/episode.json").read_text(encoding="utf-8"))
+    by = {s["type"]: s for s in adh["scenes"]}
+    assert set(by) == {"title", "counter", "chat", "storybook", "payoff", "outro"}
+    for scene in adh["scenes"]:
+        assert scenes.validate(scene) == [], scene["id"]
+    assert mentions(errors(by["title"], lines=["x" * 17]), "lines[0]", "limit is 16")
+    assert mentions(errors(by["counter"], clock={"from": "late", "minutes": 5}), "clock")
+    assert mentions(errors(by["storybook"], art="cat"), "art")
+    assert mentions(errors(by["payoff"], value="six"), "value")
+    assert mentions(errors(by["outro"], cards=[]), "cards", "1 to 2")
+    clip = by["chat"]["clips"][0]
+    assert mentions(errors(by["chat"], clips=[{**clip, "x": 2000}]), "x")
+    assert mentions(errors(by["chat"], clips=[{**clip, "place": "card"}]), "x")
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

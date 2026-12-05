@@ -65,8 +65,9 @@ staggers correctly. Times in state files are UTC; messages show the `timezone` a
 
 ## `episodes/epNN/episode.json`
 
-An episode is 1 to 16 scenes, in any order, each one of eleven types (`hook`, `day`, `app`, `cta`, `list`, `quote`,
-`compare`, `stat`, `code`, `steps`, `chart`). Length follows the narration: a 25-second script makes a 25-second film,
+An episode is 1 to 16 scenes, in any order, each one of seventeen types (`hook`, `day`, `app`, `cta`, `list`, `quote`,
+`compare`, `stat`, `code`, `steps`, `chart`, `chat`, `title`, `counter`, `storybook`, `payoff`, `outro`). The last six
+are the scenes of the approved AI Dad Hack #1 look; they pace their own animation across the scene and need no beats. Length follows the narration: a 25-second script makes a 25-second film,
 a 2-minute script a 2-minute one, and the music bed loops to cover it. A typical film opens with a `hook` and closes with a `cta`. `build.py` checks every scene's shape
 before paying for any voice, and the error names the scene and the field, for example
 `scene list (list): items[0].text is 31 characters, the limit is 30 (it would overflow the frame)`.
@@ -89,6 +90,9 @@ Top level:
 | `voiceFile` | no | Your own recording, e.g. `"my-take.mp3"` next to `episode.json`. It replaces ElevenLabs voicing: the build aligns it to the script with ElevenLabs forced alignment, then cuts it per scene. Tags in the script are skipped when aligning. |
 | `voiceModel` | no | `"eleven_multilingual_v2"` (default), `"eleven_v3"` or `"eleven_v4"`. Only `eleven_v3` and `eleven_v4` read **audio tags** such as `[excited]`, `[laughs]`, `[warmly]` or `[Quick, light, playful pace]` as delivery directions; other models would say them aloud, so the build refuses tags without it. A tagged caption must be `{"say": "[excited] text", "show": "text"}`. |
 | `voiceSettings` | no | Delivery for every take. With `eleven_multilingual_v2`: any of `{"speed": 0.7–1.2, "stability": 0–1, "similarity": 0–1, "style": 0–1}` (lower stability and higher style sound livelier, speed above 1 talks faster). With `eleven_v4`: `{"stability": 0–1, "similarity": 0–1}`; set pace and emotion with audio tags. With `eleven_v3`: only `{"stability": 0, 0.5 or 1}` (creative, natural, robust). Left out, the channel defaults apply. Changing the model or settings re-voices the episode. |
+| `series` | no | `"tt"` = Tiny Toes (default), in the original **kinetic** look. `"adh"` = AI Dad Hacks, in the **doodle** look: Shantell Sans, ink-outlined cards, the laptop-and-heart logo top left, an `AI DAD HACKS #NN` pill top right, two-line ink captions, Clawd. |
+| `theme` | no | Overrides the look of the series: `"kinetic"` or `"doodle"`. Normally left out. |
+| `seriesNumber` | no | The number on the series pill (episodes are numbered per series). Defaults to `number`. |
 | `locked` | no | `true` marks a published episode: `build.py` and the build workflow refuse to rebuild it. Set it to `false` to rebuild on purpose. |
 
 Every scene has `id` (unique, lowercase, `[a-z][a-z0-9]*`, names the voice file), `type`, `captions`, plus the
@@ -101,7 +105,13 @@ fields of its type. Timing is **explicit or derived**, one per episode, never mi
   and `duration` come from the ElevenLabs character timestamps of each take. Keep each caption to about 40 characters:
   the caption pill is one line.
 
-Headline markup: `*words*` renders teal, `_words_` renders as a serif italic accent.
+Every scene of a derived episode may also set `"hold"`: the scene stays up at least that many seconds, even when its
+narration is shorter (its last caption stays with it).
+
+In the doodle theme captions wrap to two lines in ink boxes, and `*words*` in a caption's `show` text turn amber:
+`{"say": "Tulog in six minutes. Toothbrush tomorrow, sana.", "show": "Tulog in six minutes. *Toothbrush tomorrow, sana.*"}`.
+
+Headline markup: `*words*` renders teal, `_words_` renders as an accent (coral Shantell in the doodle theme, serif italic in kinetic).
 
 **Beats and anchors.** A beat is any key named `at` or ending in `At`. It is seconds from the scene start
 (`1.5`), or a caption anchor: `"c2"` / `"c2+0.35"` = start of that scene's caption 2, plus seconds. In a derived
@@ -122,7 +132,8 @@ play muted over the scene and under the progress bar, brand and captions; sound 
 | --- | --- |
 | `file` | File name in the episode's `clips/` folder. |
 | `at`, `endAt` | Beats. Defaults: the scene start and the scene end. A clip that runs out first ends early. |
-| `place` | `"card"` (default): a 900x900 rounded card in the content area, so leave that area of the scene light. `"full"`: covers the whole frame. |
+| `place` | `"card"` (default): a 900x900 rounded card in the content area, so leave that area of the scene light. `"full"`: covers the whole frame. `"char-l"`, `"char-c"`, `"char-r"`: a transparent character (a Clawd act) standing just above the captions, left, centre or right. |
+| `x`, `y`, `w` | Character clips only: exact top-left corner and width in frame pixels (1080x1920), instead of the three standard spots. |
 | `from` | Seconds into the file to start from (default 0). |
 
 Where clips come from:
@@ -312,6 +323,109 @@ All eleven fit 1080x1920 with the same fonts, colors and caption pills. Text lim
  "captions": ["Monday, four hours.", "Wednesday, three.", "Saturday? Six. A miracle."],
  "bars": [{"label": "Mon", "value": 4, "at": "c0"}, {"label": "Wed", "value": 3, "at": "c1"}, {"label": "Sat", "value": 6, "at": "c2"}],
  "highlight": 2}
+```
+
+### AI Dad Hacks rules (`"series": "adh"`)
+
+- The narration names **Claude**: Claude alone, or Claude and ChatGPT when the hack works in both. `build.py`
+  refuses an AI Dad Hacks episode whose captions never say "Claude".
+- Clawd, the hand-painted Claude Code character, appears in every scene as a character clip from the act library in
+  `clawd/acts/` (no background; see [`clawd/README.md`](clawd/README.md)).
+  Tiny Toes episodes don't use Clawd.
+- ChatGPT is named in words only (narration, captions, a `chat` window title). We don't draw, copy or animate the
+  ChatGPT logo or any other brand mark, and nothing may suggest a sponsorship.
+- Health topics end on "check with your pedia".
+
+#### `title`: a small tag and big lines that rise in
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 5 lines, up to 16 characters each; `*teal*` and `_coral_` markup. |
+| `tag` | Optional small label above, up to 24 characters (default: the series label and number). |
+
+```json
+{"id": "hook", "type": "title", "hold": 3.6, "tag": "AI DAD HACK #1",
+ "lines": ["My toddler", "is the _hero_", "of tonight's", "story."],
+ "captions": ["Bedtime story na naman."]}
+```
+
+#### `counter`: a number that counts up, a shout and a draining meter
+
+| Field | Meaning |
+| --- | --- |
+| `label` | Small label over the number, up to 26 characters. |
+| `value` | The number it counts up to. |
+| `clock` | Optional running clock under it: `{"from": "8:47 PM", "minutes": 45}`. |
+| `bubble` | Optional shout that pops in under the card, up to 22 characters. |
+| `meter` | Optional label of a bar that drains (up to 24 characters). |
+
+```json
+{"id": "count", "type": "counter", "hold": 4.8, "label": "BEDTIME STORIES TOLD", "value": 347,
+ "clock": {"from": "8:47 PM", "minutes": 45}, "bubble": "Isa pa, Papa!", "meter": "DAD'S IMAGINATION",
+ "captions": ["Story number three hundred something."]}
+```
+
+#### `storybook`: a story page whose lines come in one by one
+
+| Field | Meaning |
+| --- | --- |
+| `title` | 1 or 2 lines, up to 22 characters each. |
+| `lines` | 1 to 5 lines, up to 62 characters each; `_word_` is bold coral. |
+| `chapter` | Optional small tag, up to 20 characters. |
+| `art` | Optional doodle that draws itself: `"dino"`. |
+
+```json
+{"id": "story", "type": "storybook", "hold": 7.8, "chapter": "CHAPTER 1", "title": ["Mika & the Dino", "Who Lost His Roar"],
+ "art": "dino", "lines": ["Every night, Dino roared his biggest ROAR…", "until one day, his teeth felt _sticky_."],
+ "captions": ["Two minutes later, a story where she is the hero."]}
+```
+
+#### `payoff`: one huge number with its unit
+
+| Field | Meaning |
+| --- | --- |
+| `label` | Small label above, up to 22 characters. |
+| `value` | The number it counts up to (up to 4 characters). |
+| `unit` | Optional, up to 6 characters, after the number. |
+| `note` | Optional line that pops in below, up to 28 characters. |
+| `art` | Optional picture above: `"moon"` (the sleepy moon, for sleep topics). |
+
+```json
+{"id": "payoff", "type": "payoff", "hold": 4, "label": "TULOG IN", "value": 6, "unit": "min",
+ "note": "+ toothbrush tomorrow ✓", "art": "moon", "captions": ["Tulog in six minutes."]}
+```
+
+#### `outro`: call-to-action cards, then the logo draws itself
+
+| Field | Meaning |
+| --- | --- |
+| `cards` | 1 or 2 of `{"tag", "text"}`: tag up to 16 characters, text up to 56. The first card is teal, the second white. |
+| `handle` | Optional, under the logo (default `@devdaddiaryph`). |
+
+```json
+{"id": "cta", "type": "outro", "hold": 4.6,
+ "cards": [{"tag": "SAVE THIS", "text": "Prompt is in the description 📌"}, {"tag": "YOUR TURN", "text": "Comment your kid's favorite toy."}],
+ "captions": ["Save the prompt."]}
+```
+
+#### `chat`: an AI chat window, typed prompt, then the reply
+
+The core scene of AI Dad Hacks. The window header is generic (no AI brand logos); name the tool in the narration if you like.
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional. Without it the window sits higher and taller, as in the AI Dad Hack #1 sample. |
+| `app` | Optional window title, up to 20 characters (default `my-ai-chat`). |
+| `prompt` | 1 to 7 lines, up to 34 characters each, typed in one after another (an empty string is a blank line). |
+| `promptAt` | When typing starts. Typing is squeezed so the prompt finishes before `replyAt`. |
+| `reply` | Optional 1 to 5 lines, up to 34 characters each, that come in one by one after Send is pressed. |
+| `replyAt` | When the reply starts (needed with `reply`). |
+
+```json
+{"id": "prompt", "type": "chat", "headline": "So I asked the _AI_",
+ "captions": ["So I gave it her favorite toy,", "what happened today,", "and one lesson.", "Two minutes later:"],
+ "prompt": ["Write a 2-min bedtime story.", "Hero: Mika + her toy Dino.", "Today: she refused to brush.", "Lesson: brushing = superpower."],
+ "promptAt": "c0", "reply": ["Mika & the Dino", "Who Lost His Roar ✨"], "replyAt": "c3"}
 ```
 
 ### Props: visuals for the quiet stretches

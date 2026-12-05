@@ -24,6 +24,9 @@ Anchors work in both modes. A beat ("at" or any key ending in "At") is seconds f
 "day" / "day-0.15" / "day.c0+0.15" = that scene's start, or its caption 0, plus seconds.
 Optional "thumbnail": {"headline", "command", "cards": [[label, value], ...] (max 3), "note"}; every field is optional,
 the headline defaults to the first scene headline (or the title). It only draws frame 0 and the jpg.
+Optional "series" ("tt" Tiny Toes, the default, in the kinetic look, or "adh" AI Dad Hacks, in the doodle look), "theme" to override the look,
+and "seriesNumber" (the number on the series pill; defaults to "number").
+Optional "hold" on a scene of a derived episode: the scene stays up at least that many seconds.
 Optional "clips" on any scene: muted video layers from episodes/epNN/clips (OpenMotion exports, HyperFrames renders),
 see scenes.py and README.md; place_clips() turns their beats into film times.
 Optional top-level keys that never reach the video: "caption" and "posts" (post text, see posts.py), and
@@ -69,6 +72,18 @@ AUDIO_TAG = re.compile(r"\[[A-Za-z][A-Za-z ,\-']*\]\s*")  # [excited], [Quick, l
 V4_SETTINGS = {"stability", "similarity"}  # eleven_v4 uses these two; pace and emotion come from audio tags
 ALIGNMENT_KEYS = ("characters", "character_start_times_seconds", "character_end_times_seconds")
 THUMB_KEYS = {"headline", "command", "cards", "note"}
+# Look of the whole film. "kinetic" is the original Tiny Toes look; "doodle" is the AI Dad Hacks look (Shantell Sans,
+# ink-outlined cards, logo header, series pill, Clawd).
+THEMES = ("doodle", "kinetic")
+SERIES_THEME = {"tt": "kinetic", "adh": "doodle"}  # each series has its own look; "theme" in episode.json overrides it
+
+
+def theme_of(ep):
+    return ep.get("theme") or SERIES_THEME.get(ep.get("series", "tt"), "kinetic")
+# Series pill (doodle theme, top right): label and pill colour. Episode ids stay global (epNN); the pill shows
+# "seriesNumber" if set, else "number".
+SERIES = {"tt": {"label": "TINY TOES", "color": "#0b6e75"}, "adh": {"label": "AI DAD HACKS", "color": "#15191c"}}
+DEFAULT_SERIES = "tt"
 THUMB_MAX_CARDS = 3
 CLIP_MAX_BYTES = 25_000_000  # clips live in git; OpenMotion / HyperFrames exports of a few seconds fit easily
 CLIP_MIN_SECONDS = 0.3
@@ -224,6 +239,14 @@ def check_shape(ep):
             fail(f"scene {s.get('id', '?')}: type must be one of {scene_types.SCENE_TYPES}, got {s.get('type')!r}")
     if not isinstance(ep.get("number"), int) or not ep.get("title"):
         fail("episode needs an integer 'number' and a 'title'")
+    errors = check_look(ep)
+    for s in scenes:
+        if "hold" in s and not (isinstance(s["hold"], (int, float)) and not isinstance(s["hold"], bool) and 0 < s["hold"] <= 30):
+            errors.append(f"scene {s.get('id', '?')}: hold must be seconds, above 0 and at most 30")
+        elif "hold" in s and "start" in s:
+            errors.append(f"scene {s.get('id', '?')}: hold only works with derived timing (no 'start')")
+    if errors:
+        fail("; ".join(errors))
     if len({s.get("id") for s in scenes}) != len(scenes) or not all(re.fullmatch(r"[a-z][a-z0-9]*", s.get("id", "")) for s in scenes):
         fail("scene ids must be unique and match [a-z][a-z0-9]* (they name voice files and sfx anchors)")
     if len({"start" in s for s in scenes}) != 1:
@@ -293,12 +316,16 @@ def _beats(node):
             yield from _beats(value)
 
 
+# These types spread their own animation across the scene's length (typing, lines, counters), so they have no beats.
+SELF_PACED = {"chat", "title", "counter", "storybook", "payoff", "outro"}
+
+
 def dead_air(resolved):
     """Stretches over DEAD_AIR seconds where the voice keeps talking but nothing new comes on screen."""
     out = []
     scenes = (resolved or {}).get("scenes") or []
     for i, sc in enumerate(scenes):
-        if "start" not in sc or not sc.get("captions"):
+        if "start" not in sc or not sc.get("captions") or sc["type"] in SELF_PACED:
             continue
         end = scenes[i + 1]["start"] if i + 1 < len(scenes) else resolved["duration"]
         talk_end = max(b for _, b, _ in sc["captions"]) - sc["start"]
@@ -353,11 +380,49 @@ def check_thumbnail(thumb):
     return errors
 
 
+def check_look(ep):
+    """-> errors for the optional top-level "theme", "series" and "seriesNumber"."""
+    errors = []
+    if theme_of(ep) not in THEMES:
+        errors.append(f"theme must be one of {list(THEMES)}, got {ep.get('theme')!r}")
+    if ep.get("series", DEFAULT_SERIES) not in SERIES:
+        errors.append(f"series must be one of {list(SERIES)} ({', '.join(v['label'] for v in SERIES.values())}), got {ep.get('series')!r}")
+    if ep.get("series") == "adh" and not any("claude" in caption_text(s).lower() for s in ep.get("scenes", [])):
+        errors.append("an AI Dad Hacks episode must name Claude in its narration (Claude alone, or Claude and ChatGPT)")
+    sn = ep.get("seriesNumber")
+    if sn is not None and not (isinstance(sn, int) and not isinstance(sn, bool) and sn >= 1):
+        errors.append("seriesNumber must be a whole number, 1 or more")
+    return errors
+
+
+def caption_text(scene):
+    """Everything said or shown in a scene's captions, in either timing mode."""
+    out = []
+    for c in scene.get("captions") or []:
+        if isinstance(c, str):
+            out.append(c)
+        elif isinstance(c, dict):
+            out += [str(c.get("say", "")), str(c.get("show", ""))]
+        elif isinstance(c, list) and c:
+            out.append(str(c[-1]))
+    voice = scene.get("voice")
+    if isinstance(voice, dict):
+        out.append(str(voice.get("text", "")))
+    return " ".join(out)
+
+
+def look(ep):
+    """What the template needs to draw the theme and the series pill."""
+    series = ep.get("series", DEFAULT_SERIES)
+    return {"theme": theme_of(ep), "series": series, "seriesLabel": SERIES[series]["label"],
+            "seriesColor": SERIES[series]["color"], "seriesNumber": ep.get("seriesNumber", ep["number"])}
+
+
 def thumbnail_spec(ep):
     """The data template/thumbnail.html draws; the headline falls back to the first scene headline, then the title."""
     thumb = ep.get("thumbnail") or {}
     fallback = next((s["headline"] for s in ep["scenes"] if isinstance(s.get("headline"), str)), ep["title"])
-    return {"number": ep["number"], "headline": thumb.get("headline", fallback),
+    return {"number": ep["number"], "headline": thumb.get("headline", fallback), **look(ep),
             **{k: thumb[k] for k in ("command", "cards", "note") if k in thumb}}
 
 
@@ -406,7 +471,10 @@ def derive_timings(ep, durations, alignments, lead=VOICE_LEAD, gap=SCENE_GAP):
             captions.append([round(voice_start + starts[offset], 2), round(voice_start + ends[offset + len(text) - 1], 2), shown(caption)])
             offset += len(text) + 1  # the joining space
         scenes.append({**scene, "start": round(cursor, 2), "voice": {"start": voice_start, "text": " ".join(said)}, "captions": captions})
-        cursor = voice_start + durations[scene["id"]] + gap
+        after_voice, held = voice_start + durations[scene["id"]] + gap, cursor + (scene.get("hold") or 0)
+        if held > after_voice:  # "hold": the scene stays up at least this long; its last caption stays with it
+            captions[-1][1] = round(held - gap, 2)
+        cursor = max(after_voice, held)
     return {**ep, "scenes": scenes, "duration": math.ceil((cursor - gap + TAIL) * 10) / 10}
 
 
@@ -464,10 +532,10 @@ def audio_tags(ep, voice_durations):
 MOTION_FIT = {
     "hook": ["mask", "type", "slide", "flip"], "day": ["slide", "rise", "mask"], "app": ["drop", "pop", "rise"],
     "cta": ["pop", "blur", "mask"], "list": ["slide", "flip", "rise", "pop"], "quote": ["blur", "mask", "rise"],
-    "compare": ["flip", "slide", "pop"], "stat": ["pop", "drop", "mask"], "code": ["type", "mask", "slide"],
+    "compare": ["flip", "slide", "pop"], "stat": ["pop", "drop", "mask"], "code": ["type", "mask", "slide"], "chat": ["rise", "pop", "type"],
     "steps": ["drop", "slide", "rise"], "chart": ["rise", "pop", "flip"],
 }
-TRANSITION_FIT = {"cta": ["sweep", "zoom-out"], "quote": ["fade", "rise"], "code": ["sweep", "push-up"]}
+TRANSITION_FIT = {"cta": ["sweep", "zoom-out"], "quote": ["fade", "rise"], "code": ["sweep", "push-up"], "chat": ["push-up", "rise"]}
 
 
 def _pick(preferred, pool, used, shift, avoid=None):
@@ -484,6 +552,8 @@ def assign_looks(ep):
     """Every scene gets a motion, a transition and a bg: its own if episode.json names one, otherwise one that fits its
     type and that no other scene in this episode uses yet. Rotated by episode number so consecutive episodes differ."""
     shift = int(ep.get("number", 0) or 0)
+    if theme_of(ep) == "doodle":  # the doodle look is plain dotted paper unless a scene names a bg
+        ep = {**ep, "scenes": [{"bg": "plain", **s} for s in ep["scenes"]]}
     used = {k: {s[k] for s in ep["scenes"] if k in s} for k in ("motion", "transition", "bg")}
     prev, scenes = {}, []
     for i, scene in enumerate(ep["scenes"]):
@@ -539,14 +609,23 @@ def check_continuity(ep, ep_dir):
         fail("\n  ".join(errors))
 
 
+ACTS_DIR = ROOT / "clawd" / "acts"  # shared Clawd act library (clawd/make_acts.sh), used by AI Dad Hacks episodes
+
+
+def clip_path(ep_dir, name):
+    """A clip lives in the episode's clips/ folder, or (Clawd acts) in the shared clawd/acts/ library."""
+    own = ep_dir / "clips" / name
+    return own if own.is_file() or not (ACTS_DIR / name).is_file() else ACTS_DIR / name
+
+
 def check_clip_files(ep, ep_dir):
-    """Every clip a scene names must exist in episodes/epNN/clips/ and stay small enough to live in git."""
+    """Every clip a scene names must exist in episodes/epNN/clips/ (or clawd/acts/) and stay small enough to live in git."""
     errors = []
     for scene in ep["scenes"]:
         for clip in scene.get("clips", []):
-            path = ep_dir / "clips" / clip["file"]
+            path = clip_path(ep_dir, clip["file"])
             if not path.is_file():
-                errors.append(f"scene {scene['id']}: clip file not found: episodes/{ep_dir.name}/clips/{clip['file']}")
+                errors.append(f"scene {scene['id']}: clip file not found: episodes/{ep_dir.name}/clips/{clip['file']} (or clawd/acts/)")
             elif path.stat().st_size > CLIP_MAX_BYTES:
                 errors.append(f"scene {scene['id']}: clip {clip['file']} is {path.stat().st_size / 1e6:.1f} MB, "
                               f"the limit is {CLIP_MAX_BYTES // 1_000_000} MB (re-export it shorter or at a lower bitrate)")
@@ -557,7 +636,7 @@ def check_clip_files(ep, ep_dir):
 def place_clips(ep, ep_dir, length_of=None):
     """Absolute film times for every scene clip: from its 'at' to its 'endAt' (default: the scene's end),
     cut short when the file runs out. Beats are already seconds from the scene start here."""
-    length_of = length_of or (lambda name: duration_of(ep_dir / "clips" / name))
+    length_of = length_of or (lambda name: duration_of(clip_path(ep_dir, name)))
     starts = [s["start"] for s in ep["scenes"]] + [ep["duration"]]
     placed = []
     for i, scene in enumerate(ep["scenes"]):
@@ -570,21 +649,33 @@ def place_clips(ep, ep_dir, length_of=None):
             if end - start < CLIP_MIN_SECONDS:
                 fail(f"scene {scene['id']}: clip {clip['file']} would show for {max(end - start, 0):.2f}s "
                      f"(check its at/endAt/from and the file length)")
+            wanted = scene_end if "endAt" not in clip else min(scene_end, round(scene["start"] + clip["endAt"], 2))
+            if clip.get("place", "card").startswith("char-") and wanted - end > 0.5:
+                print(f"warning: scene {scene['id']}: {clip['file']} runs out {wanted - end:.1f}s before the scene ends; "
+                      f"split the scene or use a longer act")
             placed.append({"file": clip["file"], "start": start, "duration": round(end - start, 2),
-                           "from": offset, "place": clip.get("place", "card")})
+                           "from": offset, "place": clip.get("place", "card"), **{k: clip[k] for k in ("x", "y", "w") if k in clip}})
     return {**ep, "clips": placed}
+
+
+def clip_style(clip):
+    """Character overlays may be placed exactly: x, y = top-left corner in frame pixels, w = width (720:498 clips)."""
+    parts = [f"{css}:{clip[key]:g}px" for key, css in (("x", "left"), ("y", "top"), ("w", "width")) if key in clip]
+    if "w" in clip:
+        parts.append(f"height:{clip['w'] * 498 / 720:.0f}px")
+    return f' style="{";".join(parts)}"' if parts else ""
 
 
 def clip_tags(ep):
     """Muted <video> layers the HyperFrames runtime plays and seeks; GSAP in index.html only fades them in and out."""
     return "\n".join(
-        f'      <video id="k{i}" class="clip vclip {c["place"]}" src="assets/clips/{c["file"]}" data-start="{c["start"]:g}" '
+        f'      <video id="k{i}" class="clip vclip {c["place"]}"{clip_style(c)} src="assets/clips/{c["file"]}" data-start="{c["start"]:g}" '
         f'data-duration="{c["duration"]:g}" data-media-start="{c["from"]:g}" data-track-index="6" muted playsinline></video>'
         for i, c in enumerate(ep.get("clips", [])))
 
 
 def render_html(ep, voice_durations):
-    data = {k: ep[k] for k in ("number", "title", "duration", "scenes")}
+    data = {**{k: ep[k] for k in ("number", "title", "duration", "scenes")}, **look(ep)}
     # "</" must not appear raw inside <script>, or a caption could close the tag
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = (TEMPLATE / "index.html").read_text(encoding="utf-8")
@@ -748,7 +839,7 @@ def write_project(ep, ep_dir, voice_durations, voice_dir=None):
     if ep.get("clips"):
         (build_dir / "assets/clips").mkdir()
         for name in {c["file"] for c in ep["clips"]}:
-            shutil.copy2(ep_dir / "clips" / name, build_dir / "assets/clips")
+            shutil.copy2(clip_path(ep_dir, name), build_dir / "assets/clips")
     return build_dir
 
 

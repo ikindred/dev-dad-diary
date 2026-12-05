@@ -1,0 +1,199 @@
+{
+  "number": 90,
+  "title": "AI Dad Hack #1: My toddler is the hero of tonight's story",
+  "series": "adh",
+  "seriesNumber": 1,
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title",
+      "hold": 3.6,
+      "tag": "AI DAD HACK #1",
+      "lines": [
+        "My toddler",
+        "is the _hero_",
+        "of tonight's",
+        "story."
+      ],
+      "captions": [
+        {
+          "say": "Bedtime story na naman. Ubos na ang kwento ko.",
+          "show": "Bedtime story na naman. *Ubos na ang kwento ko.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-wave.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 560,
+          "y": 1120,
+          "w": 440
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "type": "counter",
+      "hold": 4.8,
+      "transition": "fade",
+      "label": "BEDTIME STORIES TOLD",
+      "value": 347,
+      "clock": {
+        "from": "8:47 PM",
+        "minutes": 45
+      },
+      "bubble": "\"Isa pa, Papa!\"",
+      "meter": "DAD'S IMAGINATION",
+      "captions": [
+        {
+          "say": "Story number three hundred something. Isa pa, Papa!",
+          "show": "Story number three hundred something… *\"Isa pa, Papa!\"*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 700,
+          "y": 1395,
+          "w": 300
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "type": "chat",
+      "hold": 7.2,
+      "transition": "fade",
+      "app": "Claude",
+      "promptAt": 0.6,
+      "prompt": [
+        "Write a 2-min bedtime story.",
+        "Hero: Mika (3) + her toy Dino.",
+        "Today: she refused to brush",
+        "her teeth.",
+        "Lesson: brushing = superpower.",
+        "Tone: gentle, Taglish,",
+        "ends sleepy. 🌙"
+      ],
+      "captions": [
+        {
+          "say": "So I asked Claude. Her favorite toy, today's drama, and one lesson.",
+          "show": "So I asked *Claude*: her toy, today's drama, one lesson."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-l",
+          "x": 90,
+          "y": 1235,
+          "w": 420
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "type": "storybook",
+      "hold": 7.8,
+      "transition": "fade",
+      "chapter": "CHAPTER 1",
+      "title": [
+        "Mika & the Dino",
+        "Who Lost His Roar"
+      ],
+      "art": "dino",
+      "lines": [
+        "Every night, Dino roared his biggest ROAR…",
+        "until one day, his teeth felt _sticky_.",
+        "\"Only a brave hero can help,\" said the moon.",
+        "So Mika grabbed her toothbrush. ✨"
+      ],
+      "captions": [
+        {
+          "say": "Two minutes later, a story where she's the hero.",
+          "show": "Two minutes later, *a story where she's the hero.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 600,
+          "y": 1290,
+          "w": 440
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "type": "payoff",
+      "hold": 4.0,
+      "transition": "fade",
+      "label": "TULOG IN",
+      "value": 6,
+      "unit": "min",
+      "note": "+ toothbrush tomorrow ✓",
+      "art": "moon",
+      "captions": [
+        {
+          "say": "Tulog in six minutes. Toothbrush tomorrow, sana.",
+          "show": "Tulog in six minutes. *Toothbrush tomorrow, sana.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-c",
+          "x": 350,
+          "y": 1380,
+          "w": 360
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "hold": 4.6,
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment your kid's favorite toy. Next story's theirs."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Works in Claude or ChatGPT. Save the prompt.",
+          "show": "Works in Claude or ChatGPT. *Save the prompt.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300
+        }
+      ]
+    }
+  ],
+  "sfx": []
+}

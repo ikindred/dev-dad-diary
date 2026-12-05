@@ -1,0 +1,45 @@
+diff --git a/render.mjs b/render.mjs
+index e675a87..b5e6a8a 100644
+--- a/render.mjs
++++ b/render.mjs
+@@ -70,7 +70,7 @@ async function openPage(tag = '') {
+   const page = await browser.newPage();
+   page.on('console', m => { if (['error', 'warn'].includes(m.type())) console.log(`[page${tag}]`, m.text()); });
+   page.on('pageerror', e => console.log(`[page error${tag}]`, e.message));
+-  await page.goto(pathToFileURL(resolve('studio.html')).href + '?render', { waitUntil: 'networkidle0' });
++  await page.goto(pathToFileURL(resolve('studio.html')).href + '?render' + (args.alpha ? '&alpha' : ''), { waitUntil: 'networkidle0' });
+   await page.waitForFunction('window.ready === true', { timeout: 60000 });
+   if (args.loop) {
+     const ok = await page.evaluate(name => { if (!LOOPS[name]) return false; window.LOOP = LOOPS[name]; return true; }, args.loop);
+diff --git a/src/core.js b/src/core.js
+index f6d43a2..9e5a30e 100644
+--- a/src/core.js
++++ b/src/core.js
+@@ -126,6 +126,7 @@ function irisShape(pts, col = PAL.ink, far = 4000) {
+ }
+ function iris(cx, cy, r, col = PAL.ink) { if (r < 4) paint(rectPts(-60, -60, W + 120, H + 120), { wash: col, ink: null }); else irisShape(ellPts(cx, cy, r, r, 40), col); }
+ 
++const ALPHA = location.search.includes('alpha');   // transparent background: no paper, no grain (for overlays)
+ let T = 0, paperG = null, grainC = null, letG = null, glowTex = null, outC = null, outX = null;
+ let LETTERS = [];
+ 
+@@ -286,16 +287,17 @@ function draw() {
+   LETTERS = []; CAM = LAST_CAM = null;
+   push(); translate(-W / 2, -H / 2);
+   BOILN = Math.floor(T * BOIL); CLAWD_N = 0; boilSeed('frame'); noiseSeed(77);
+-  image(paperG, 0, 0);
++  if (ALPHA) clear(); else image(paperG, 0, 0);
+   drawWorld(T);
+   pop();
+ }
+ function composite(t) {
+   const c = outX;
+   c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
++  if (ALPHA) c.clearRect(0, 0, W, H);
+   c.drawImage(drawingContext.canvas, 0, 0, W, H);
+   drawLetters(c);
+-  c.globalCompositeOperation = 'multiply'; c.drawImage(grainC, 0, 0);
++  if (!ALPHA) { c.globalCompositeOperation = 'multiply'; c.drawImage(grainC, 0, 0); }
+   c.globalCompositeOperation = 'source-over';
+ }
+ window.renderAt = async (t, type = 'image/png', q = .92) => { T = t; await redraw(); composite(t); return outC.toDataURL(type, q); };

@@ -10,7 +10,7 @@ Beats: a key named "at" or ending in "At" is seconds from the scene start (a num
 import re
 
 BEAT = re.compile(r"c(\d+)([+-]\d+(?:\.\d+)?)?")
-SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", "code", "steps", "chart"]
+SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", "code", "steps", "chart", "chat", "title", "counter", "storybook", "payoff", "outro"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -48,6 +48,12 @@ REQUIRED = {
     "code": ["headline", "lines", "linesAt"],
     "steps": ["headline", "steps"],
     "chart": ["headline", "bars"],
+    "chat": ["prompt", "promptAt"],
+    "title": ["lines"],
+    "counter": ["label", "value"],
+    "storybook": ["title", "lines"],
+    "payoff": ["label", "value"],
+    "outro": ["cards"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -58,6 +64,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "code.lines": (2, 9), "code.line": 38, "code.file": 24, "code.highlights": (1, 3),
     "steps.steps": (2, 5), "steps.text": 26, "steps.sub": 36,
     "chart.bars": (2, 5), "chart.label": 10, "chart.affix": 4,
+    "chat.prompt": (1, 7), "chat.line": 34, "chat.reply": (1, 5), "chat.replyLine": 34, "chat.app": 20,
+    "title.lines": (1, 5), "title.line": 16, "title.tag": 24,
+    "counter.label": 26, "counter.bubble": 22, "counter.meter": 24,
+    "storybook.chapter": 20, "storybook.title": (1, 2), "storybook.titleLine": 22, "storybook.lines": (1, 5), "storybook.line": 62,
+    "payoff.label": 22, "payoff.unit": 6, "payoff.note": 28,
+    "outro.cards": (1, 2), "outro.tag": 16, "outro.text": 56, "outro.handle": 24,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -228,6 +240,93 @@ def check_chart(scene, c):
         c.error("highlight", f"must be a bar index 0..{max(len(bars) - 1, 0)}")
 
 
+def check_chat(scene, c):
+    """An AI chat window: the prompt types itself line by line, a Send button pops, then the reply lines come in."""
+    for i, line in enumerate(c.entries(scene, "prompt", "", LIMITS["chat.prompt"])):
+        if not isinstance(line, str):
+            c.error(f"prompt[{i}]", "must be text (an empty string is a blank line)")
+        elif len(line) > LIMITS["chat.line"]:
+            c.error(f"prompt[{i}]", f"is {len(line)} characters, the limit is {LIMITS['chat.line']} (it would run off the window)")
+    c.text(scene, "app", "", LIMITS["chat.app"], required=False)
+    if "reply" in scene:
+        for i, line in enumerate(c.entries(scene, "reply", "", LIMITS["chat.reply"])):
+            if not is_text(line):
+                c.error(f"reply[{i}]", "must be non-empty text")
+            elif len(line) > LIMITS["chat.replyLine"]:
+                c.error(f"reply[{i}]", f"is {len(line)} characters, the limit is {LIMITS['chat.replyLine']}")
+        c.has_beat(scene, "replyAt", "")
+    elif "replyAt" in scene:
+        c.error("replyAt", "is set but there is no reply")
+
+
+def _texts(c, scene, key, limits, line_limit, blank=False):
+    for i, line in enumerate(c.entries(scene, key, "", limits)):
+        visible = re.sub(r"[*_]", "", line) if isinstance(line, str) else None
+        if visible is None or not (blank or visible.strip()):
+            c.error(f"{key}[{i}]", "must be non-empty text")
+        elif len(visible) > line_limit:
+            c.error(f"{key}[{i}]", f"is {len(visible)} characters, the limit is {line_limit}")
+
+
+def check_title(scene, c):
+    """Big opening title: 1 to 5 short lines that rise in one after another, under a small tag."""
+    _texts(c, scene, "lines", LIMITS["title.lines"], LIMITS["title.line"])
+    c.text(scene, "tag", "", LIMITS["title.tag"], required=False)
+
+
+CLOCK = re.compile(r"(\d{1,2}):(\d{2}) ?([AaPp][Mm])?")
+
+
+def check_counter(scene, c):
+    """A card whose number counts up, with an optional running clock, a shout below it and a meter that drains."""
+    c.text(scene, "label", "", LIMITS["counter.label"])
+    if not (is_number(scene["value"]) and scene["value"] >= 0 and len(str(scene["value"])) <= 6):
+        c.error("value", "must be a number, 0 or more, up to 6 characters")
+    c.text(scene, "bubble", "", LIMITS["counter.bubble"], required=False)
+    c.text(scene, "meter", "", LIMITS["counter.meter"], required=False)
+    if "clock" in scene:
+        clock = scene["clock"]
+        if not (isinstance(clock, dict) and isinstance(clock.get("from"), str) and CLOCK.fullmatch(clock["from"])
+                and is_number(clock.get("minutes")) and 0 < clock["minutes"] <= 600):
+            c.error("clock", "must be like {\"from\": \"8:47 PM\", \"minutes\": 45}")
+
+
+STORY_ART = ("dino",)
+PAYOFF_ART = ("moon",)
+
+
+def check_storybook(scene, c):
+    """A storybook page: chapter tag, title, an optional doodle that draws itself, and lines that come in one by one."""
+    c.text(scene, "chapter", "", LIMITS["storybook.chapter"], required=False)
+    _texts(c, scene, "title", LIMITS["storybook.title"], LIMITS["storybook.titleLine"])
+    _texts(c, scene, "lines", LIMITS["storybook.lines"], LIMITS["storybook.line"])
+    if "art" in scene and scene["art"] not in STORY_ART:
+        c.error("art", f"must be one of {list(STORY_ART)}")
+
+
+def check_payoff(scene, c):
+    """The result: a small label, one huge number that counts up with its unit, and a note."""
+    c.text(scene, "label", "", LIMITS["payoff.label"])
+    if not (is_number(scene["value"]) and scene["value"] >= 0 and len(str(scene["value"])) <= 4):
+        c.error("value", "must be a number, 0 or more, up to 4 characters")
+    c.text(scene, "unit", "", LIMITS["payoff.unit"], required=False)
+    c.text(scene, "note", "", LIMITS["payoff.note"], required=False)
+    if "art" in scene and scene["art"] not in PAYOFF_ART:
+        c.error("art", f"must be one of {list(PAYOFF_ART)}")
+
+
+def check_outro(scene, c):
+    """Ending: one or two call-to-action cards, then the logo sketches itself in over the handle."""
+    for i, card in enumerate(c.entries(scene, "cards", "", LIMITS["outro.cards"])):
+        where = f"cards[{i}]."
+        if not isinstance(card, dict):
+            c.error(f"cards[{i}]", "must be an object like {\"tag\": \"SAVE THIS\", \"text\": \"...\"}")
+            continue
+        c.text(card, "tag", where, LIMITS["outro.tag"])
+        c.text(card, "text", where, LIMITS["outro.text"])
+    c.text(scene, "handle", "", LIMITS["outro.handle"], required=False)
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -268,7 +367,7 @@ def check_looks(scene, c):
 
 
 CLIP_FILE = re.compile(r"[\w.-]+\.(mp4|webm|mov)")
-CLIP_PLACES = ("card", "full")
+CLIP_PLACES = ("card", "full", "char-l", "char-c", "char-r")  # char-*: transparent character overlays (Clawd acts)
 MAX_CLIPS = 3
 
 
@@ -284,9 +383,12 @@ def check_clips(scene, c):
         if not isinstance(clip, dict):
             c.error(where, "must be an object like {\"file\": \"thermo.mp4\", \"at\": \"c1\"}")
             continue
-        unknown = set(clip) - {"file", "at", "endAt", "place", "from"}
+        unknown = set(clip) - {"file", "at", "endAt", "place", "from", "x", "y", "w"}
         if unknown:
-            c.error(where, f"has unknown keys {sorted(unknown)} (allowed: file, at, endAt, place, from)")
+            c.error(where, f"has unknown keys {sorted(unknown)} (allowed: file, at, endAt, place, from, x, y, w)")
+        for key, top in (("x", 1080), ("y", 1920), ("w", 1080)):
+            if key in clip and not (str(clip.get("place", "")).startswith("char-") and is_number(clip[key]) and 0 <= clip[key] <= top):
+                c.error(f"{where}.{key}", f"must be 0..{top} pixels, on a char-l / char-c / char-r clip")
         if not isinstance(clip.get("file"), str) or not CLIP_FILE.fullmatch(clip["file"]):
             c.error(f"{where}.file", "must be a file name like \"thermo.mp4\" (mp4, webm or mov) in the episode's clips/ folder")
         if clip.get("place", "card") not in CLIP_PLACES:
@@ -296,7 +398,8 @@ def check_clips(scene, c):
 
 
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
-          "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook}
+          "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
+          "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro}
 
 
 def validate(scene):

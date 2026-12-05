@@ -177,7 +177,7 @@ def test_posts_errors_stop_the_build_and_warnings_do_not():
 
 def test_thumbnail_defaults_to_the_first_headline_and_keeps_given_fields():
     bare = {k: v for k, v in EP01.items() if k != "thumbnail"}
-    assert build.thumbnail_spec(bare) == {"number": 1, "headline": EP01["scenes"][0]["headline"]}
+    assert build.thumbnail_spec(bare) == {"number": 1, "headline": EP01["scenes"][0]["headline"], **build.look(bare)}
     spec = build.thumbnail_spec(EP01)
     assert spec["headline"] == EP01["thumbnail"]["headline"] and len(spec["cards"]) == 2 and spec["note"]
 
@@ -378,6 +378,78 @@ def test_teaser_prop_must_close_this_episode_and_open_the_next():
         nxt["scenes"][0]["props"] = [{"kind": "sleep", "at": "c0"}]
         assert not rejects(lambda e: build.check_continuity(e, root / "ep02"), nxt)
         assert rejects(lambda e: build.check_continuity(e, root / "ep01"), {**prev, "next": {"topic": "x", "prop": "rocket"}})
+
+
+
+
+def test_tiny_toes_is_kinetic_and_ai_dad_hacks_is_doodle_and_both_reach_the_html():
+    bare = {k: v for k, v in EP01.items() if k not in ("theme", "series", "seriesNumber")}
+    assert build.look(bare) == {"theme": "kinetic", "series": "tt", "seriesLabel": "TINY TOES", "seriesColor": "#0b6e75", "seriesNumber": 1}
+    adh = build.look({**bare, "series": "adh", "seriesNumber": 3})
+    assert adh["seriesLabel"] == "AI DAD HACKS" and adh["seriesNumber"] == 3 and adh["seriesColor"] == "#15191c" and adh["theme"] == "doodle"
+    assert build.look({**bare, "theme": "doodle"})["theme"] == "doodle"   # an episode may still override its series look
+    html = build.render_html({**EP01, "series": "adh", "seriesNumber": 3}, DURATIONS)
+    assert '"seriesLabel": "AI DAD HACKS"' in html and '"seriesNumber": 3' in html
+
+
+def test_published_episodes_stay_on_the_kinetic_theme():
+    for ep_id in ("ep01", "ep02"):
+        ep = json.loads((ROOT / "episodes" / ep_id / "episode.json").read_text(encoding="utf-8"))
+        assert build.look(ep)["theme"] == "kinetic", ep_id
+
+
+def test_bad_theme_or_series_stops_the_build():
+    for bad in ({"theme": "neon"}, {"series": "vlog"}, {"seriesNumber": 0}, {"seriesNumber": "2"}, {"seriesNumber": True}):
+        assert rejects(build.check_shape, {**EP01, **bad}), bad
+
+
+def test_thumbnail_carries_the_series_pill():
+    spec = build.thumbnail_spec({**EP01, "theme": "doodle", "series": "adh", "seriesNumber": 1})
+    assert spec["theme"] == "doodle" and spec["seriesLabel"] == "AI DAD HACKS" and spec["seriesNumber"] == 1
+
+
+def test_ai_dad_hacks_must_name_claude():
+    adh = json.loads((ROOT / "episodes/_adh01/episode.json").read_text(encoding="utf-8"))
+    assert build.check_look(adh) == []
+    quiet = copy.deepcopy(adh)
+    for sc in quiet["scenes"]:
+        sc["captions"] = [c.replace("Claude", "the AI") if isinstance(c, str) else {k: v.replace("Claude", "the AI") for k, v in c.items()}
+                          for c in sc["captions"]]
+    assert any("Claude" in e for e in build.check_look(quiet))
+    assert build.check_look({**quiet, "series": "tt"}) == []   # Tiny Toes has no such rule
+
+
+def test_clawd_acts_resolve_from_the_shared_library():
+    import tempfile
+    saved = build.ACTS_DIR
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        ep_dir = tmp_path / "_x"
+        (ep_dir / "clips").mkdir(parents=True)
+        acts = tmp_path / "acts"; acts.mkdir(); (acts / "clawd-wave.webm").write_bytes(b"x")
+        build.ACTS_DIR = acts
+        try:
+            assert build.clip_path(ep_dir, "clawd-wave.webm") == acts / "clawd-wave.webm"
+            (ep_dir / "clips" / "clawd-wave.webm").write_bytes(b"x")   # an episode's own file wins
+            assert build.clip_path(ep_dir, "clawd-wave.webm") == ep_dir / "clips" / "clawd-wave.webm"
+            assert build.clip_path(ep_dir, "other.mp4") == ep_dir / "clips" / "other.mp4"
+        finally:
+            build.ACTS_DIR = saved
+
+
+def test_hold_keeps_a_scene_up_and_its_last_caption_with_it():
+    ep = {"scenes": [{"id": "a", "captions": ["hi"], "hold": 5}, {"id": "b", "captions": ["yo"]}]}
+    align = {"characters": list("hi"), "character_start_times_seconds": [0.0, 0.2], "character_end_times_seconds": [0.2, 0.4]}
+    out = build.derive_timings(ep, {"a": 1.0, "b": 1.0}, {"a": align, "b": align})
+    assert out["scenes"][1]["start"] == 5 and out["scenes"][0]["captions"][0][1] == 5 - build.SCENE_GAP
+    assert rejects(build.check_shape, {**EP01, "scenes": [{**EP01["scenes"][0], "hold": 3}] + EP01["scenes"][1:]})   # explicit timing
+
+
+def test_character_clips_can_be_placed_exactly_and_doodle_paper_is_plain():
+    assert build.clip_style({"x": 600, "y": 1290, "w": 440}) == ' style="left:600px;top:1290px;width:440px;height:304px"'
+    assert build.clip_style({}) == ""
+    adh = json.loads((ROOT / "episodes/_adh01/episode.json").read_text(encoding="utf-8"))
+    assert {s["bg"] for s in build.assign_looks(adh)["scenes"]} == {"plain"}
 
 
 if __name__ == "__main__":

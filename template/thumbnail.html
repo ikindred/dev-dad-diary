@@ -9,6 +9,8 @@
       @font-face { font-family: Inter; font-weight: 800; src: url(assets/fonts/inter-latin-800-normal.woff2) format("woff2"); }
       @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); }
       @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Shantell Sans"; font-weight: 500; src: url(assets/fonts/shantell-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Shantell Sans"; font-weight: 800; src: url(assets/fonts/shantell-sans-latin-800-normal.woff2) format("woff2"); }
       :root { --bg: #f7f6f2; --ink: #15191c; --teal: #0b6e75; --muted: #7a8488; --amber: #e9a23b; --coral: #e2735a; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
@@ -29,6 +31,17 @@
       .note { font-family: "JetBrains Mono", monospace; font-size: 34px; color: var(--teal); }
       #brand { position: absolute; left: 90px; bottom: 150px; font-weight: 800; font-size: 40px; }
       #brand small { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 32px; color: var(--muted); margin-left: 16px; }
+      /* doodle theme (default; "kinetic" keeps the look above) */
+      #pill { display: none; }
+      #root.doodle { font-family: "Shantell Sans", cursive; background-image: radial-gradient(#d9d6ce 2.4px, transparent 3px); background-size: 42px 42px; }
+      .doodle .h { letter-spacing: -.01em; }
+      .doodle .h .it { font-family: "Shantell Sans", cursive; font-style: normal; font-weight: 800; color: var(--coral); font-size: 1em; }
+      .doodle #pill { display: block; position: absolute; right: 70px; top: 120px; padding: 16px 32px; border-radius: 44px; color: var(--bg); font-family: "JetBrains Mono", monospace; font-size: 36px; letter-spacing: .08em; }
+      .doodle #pill b { color: var(--amber); font-weight: 500; }
+      .doodle .card { border: 3px solid var(--ink); box-shadow: 10px 12px 0 var(--ink); }
+      .doodle .term { box-shadow: 12px 14px 0 rgba(21,25,28,.9); }
+      .doodle #brand { display: flex; align-items: center; gap: 18px; }
+      .doodle #brand b { color: var(--teal); font-weight: 800; }
     </style>
   </head>
   <body>
@@ -36,6 +49,7 @@
       <div id="top"><div class="tag" id="tag"></div><div class="h" id="h"></div></div>
       <div id="bottom"></div>
       <div id="brand">Dev Dad Diary<small>@devdaddiaryph</small></div>
+      <div id="pill"></div>
     </div>
     <script>
       const T = __THUMBNAIL__;
@@ -49,7 +63,16 @@
         if (w.length > 1 && (w.endsWith("*") || w.endsWith("_"))) mode = "";
         return out;
       }).join(" ");
-      $("tag").textContent = "EP " + String(T.number).padStart(2, "0") + " · DEV DAD DIARY";
+      const pad2 = (n) => String(n).padStart(2, "0");
+      if (T.theme !== "kinetic") {
+        $("root").classList.add("doodle");
+        $("pill").innerHTML = esc(T.seriesLabel) + " <b>#" + pad2(T.seriesNumber) + "</b>";
+        $("pill").style.background = T.seriesColor;
+        $("brand").innerHTML = '<svg width="64" height="64" viewBox="0 0 120 120"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26 28 L94 27 C98 27 100 29 100 33 L99 78 L21 79 L20 33 C20 29 22 28 26 28 Z" stroke="#15191c" stroke-width="7"/><path d="M8 81 L112 80 L104 93 L16 94 Z" stroke="#15191c" stroke-width="7"/><path d="M60 48 C54 38 40 42 45 54 L60 67 L75 54 C80 42 66 38 60 48 Z" fill="#e2735a" stroke="#e2735a" stroke-width="3"/></g></svg><span>Dev<b>Dad</b>Diary<small>@devdaddiaryph</small></span>';
+        $("tag").textContent = T.seriesLabel + " #" + T.seriesNumber;
+      } else {
+        $("tag").textContent = "EP " + pad2(T.number) + " · DEV DAD DIARY";
+      }
       const DOTS = ["var(--teal)", "var(--coral)", "var(--amber)"];
       const parts = [];
       if (T.command) parts.push('<div class="term"><b>$</b>&nbsp;' + esc(T.command) + "</div>");
