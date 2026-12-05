@@ -11,6 +11,7 @@
       @font-face { font-family: Inter; font-weight: 800; src: url(assets/fonts/inter-latin-800-normal.woff2) format("woff2"); }
       @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); }
       @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Shantell Sans"; font-weight: 800; src: url(assets/fonts/shantell-sans-latin-800-normal.woff2) format("woff2"); }
       :root { --bg: #f7f6f2; --ink: #15191c; --teal: #0b6e75; --tint: #dcebe9; --muted: #7a8488; --line: #e4e2dc; --card: #ffffff; --amber: #e9a23b; --coral: #e2735a; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
@@ -138,7 +139,13 @@
       #bar .seg { flex: 1; height: 12px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
       #bar .seg b { position: absolute; inset: 0; background: var(--teal); transform-origin: 0 50%; transform: scaleX(0); display: block; }
       #count { position: absolute; right: 90px; bottom: 244px; width: 200px; height: 36px; font-family: "JetBrains Mono", monospace; font-size: 30px; color: var(--muted); }
-      #brand { position: absolute; left: 90px; bottom: 244px; font-weight: 800; font-size: 30px; }
+      /* branding: doodled laptop + DevDadDiary wordmark (brand kit, Dec 2026) */
+      #brand { position: absolute; left: 90px; bottom: 236px; display: flex; align-items: center; gap: 12px; font-family: "Shantell Sans", Inter, sans-serif; font-weight: 800; font-size: 34px; }
+      #brand .mark { width: 52px; height: 52px; }
+      .wm .d { color: var(--teal); }
+      .cta-logo { position: absolute; left: 0; right: 0; top: 1150px; display: flex; justify-content: center; }
+      .cta-logo .mark { width: 300px; height: 300px; }
+      .cta-logo .m-s, .cta-logo .m-b { stroke-dasharray: 100; stroke-dashoffset: 100; }
       .cta-h { top: 700px; text-align: center; }
       .cta-sub { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font-weight: 800; font-size: 62px; opacity: 0; }
       .cta-small { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font-weight: 500; font-size: 40px; color: var(--muted); opacity: 0; }
@@ -157,7 +164,7 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
       <div id="bar"></div>
-      <div id="brand">Dev Dad Diary</div>
+      <div id="brand"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><defs><filter id="brandRough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs><g filter="url(#brandRough)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="m-s" pathLength="100" d="M26 28 L94 27 C98 27 100 29 100 33 L99 78 L21 79 L20 33 C20 29 22 28 26 28 Z" stroke="#15191c" stroke-width="6.5"/><path class="m-b" pathLength="100" d="M8 81 L112 80 L104 93 L16 94 Z" stroke="#15191c" stroke-width="6.5"/><path class="m-h" d="M60 48 C54 38 40 42 45 54 L60 67 L75 54 C80 42 66 38 60 48 Z" fill="#e2735a" stroke="#e2735a" stroke-width="3"/></g></svg><span class="wm">Dev<span class="d">Dad</span>Diary</span></div>
       <div id="count"></div>
       <div id="cap"></div>
 
@@ -297,7 +304,12 @@ __AUDIO__
 
         // cta: headline, handle, small print
         cta(sc, box, t) {
-          box.innerHTML = '<div class="h cta-h"></div><div class="cta-sub"></div><div class="cta-small"></div>';
+          box.innerHTML = '<div class="cta-logo"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><defs><filter id="ctaRough' + Math.round(t * 1000) + '"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs><g filter="url(#ctaRough' + Math.round(t * 1000) + ')" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="m-s" pathLength="100" d="M26 28 L94 27 C98 27 100 29 100 33 L99 78 L21 79 L20 33 C20 29 22 28 26 28 Z" stroke="#15191c" stroke-width="5.5"/><path class="m-b" pathLength="100" d="M8 81 L112 80 L104 93 L16 94 Z" stroke="#15191c" stroke-width="5.5"/><path class="m-h" d="M60 48 C54 38 40 42 45 54 L60 67 L75 54 C80 42 66 38 60 48 Z" fill="#e2735a" stroke="#e2735a" stroke-width="3"/></g></svg></div>' +
+            '<div class="h cta-h"></div><div class="cta-sub"></div><div class="cta-small"></div>';
+          // brand sign-off: the laptop sketches itself in, then the heart pops onto the screen
+          tl.to(box.querySelector('.cta-logo .m-s'), { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, t + 0.05);
+          tl.to(box.querySelector('.cta-logo .m-b'), { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, t + 0.45);
+          tl.fromTo(box.querySelector('.cta-logo .m-h'), { scale: 0, transformOrigin: '50% 60%' }, { scale: 1, transformOrigin: '50% 60%', duration: 0.45, ease: 'back.out(2.2)', immediateRender: true }, t + 0.85);
           words(headline(part(box, "h"), sc.headline), t + 0.1);
           part(box, "cta-sub").textContent = sc.sub; part(box, "cta-small").textContent = sc.small;
           enter(part(box, "cta-sub"), t + sc.subAt);

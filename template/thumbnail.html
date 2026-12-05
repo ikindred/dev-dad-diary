@@ -9,6 +9,7 @@
       @font-face { font-family: Inter; font-weight: 800; src: url(assets/fonts/inter-latin-800-normal.woff2) format("woff2"); }
       @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); }
       @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Shantell Sans"; font-weight: 800; src: url(assets/fonts/shantell-sans-latin-800-normal.woff2) format("woff2"); }
       :root { --bg: #f7f6f2; --ink: #15191c; --teal: #0b6e75; --muted: #7a8488; --amber: #e9a23b; --coral: #e2735a; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
@@ -27,7 +28,9 @@
       .card span { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 34px; color: var(--muted); white-space: nowrap; }
       .card i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; margin-right: 22px; vertical-align: middle; }
       .note { font-family: "JetBrains Mono", monospace; font-size: 34px; color: var(--teal); }
-      #brand { position: absolute; left: 90px; bottom: 150px; font-weight: 800; font-size: 40px; }
+      #brand { position: absolute; left: 90px; bottom: 150px; display: flex; align-items: center; gap: 14px; font-family: "Shantell Sans", Inter, sans-serif; font-weight: 800; font-size: 44px; }
+      #brand .mark { width: 64px; height: 64px; }
+      #brand .d { color: var(--teal); }
       #brand small { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 32px; color: var(--muted); margin-left: 16px; }
     </style>
   </head>
@@ -35,7 +38,7 @@
     <div id="root">
       <div id="top"><div class="tag" id="tag"></div><div class="h" id="h"></div></div>
       <div id="bottom"></div>
-      <div id="brand">Dev Dad Diary<small>@devdaddiaryph</small></div>
+      <div id="brand"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><defs><filter id="thumbRough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs><g filter="url(#thumbRough)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="m-s" pathLength="100" d="M26 28 L94 27 C98 27 100 29 100 33 L99 78 L21 79 L20 33 C20 29 22 28 26 28 Z" stroke="#15191c" stroke-width="6.5"/><path class="m-b" pathLength="100" d="M8 81 L112 80 L104 93 L16 94 Z" stroke="#15191c" stroke-width="6.5"/><path class="m-h" d="M60 48 C54 38 40 42 45 54 L60 67 L75 54 C80 42 66 38 60 48 Z" fill="#e2735a" stroke="#e2735a" stroke-width="3"/></g></svg><span>Dev<span class="d">Dad</span>Diary</span><small>@devdaddiaryph</small></div>
     </div>
     <script>
       const T = __THUMBNAIL__;
