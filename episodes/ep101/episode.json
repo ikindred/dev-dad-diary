@@ -50,7 +50,17 @@
           "place": "char-r",
           "x": 560,
           "y": 1120,
-          "w": 440
+          "w": 440,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 560,
+          "y": 1120,
+          "w": 440,
+          "from": 2.6
         }
       ]
     },
@@ -260,10 +270,14 @@
           "say": "It works in Claude, or ChatGPT.",
           "show": "Works in *Claude or ChatGPT.*"
         },
-        "Comment your kid's favorite toy.",
         {
-          "say": "Sa kanila ang next story. Follow the diary.",
-          "show": "*Sa kanila ang next story.*"
+          "say": "Comment your kid's favorite toy below.",
+          "show": "*Comment your kid's favorite toy.*"
+        },
+        "Sa kanila ang next story.",
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
         }
       ],
       "clips": [
@@ -277,13 +291,22 @@
           "endAt": "c2"
         },
         {
-          "file": "clawd-cheer.webm",
+          "file": "clawd-wave.webm",
           "at": "c2",
           "place": "char-r",
           "x": 720,
           "y": 1160,
           "w": 300,
-          "from": 0.8
+          "endAt": "c4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c4",
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300,
+          "from": 2.6
         }
       ]
     }
