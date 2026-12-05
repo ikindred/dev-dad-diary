@@ -16,7 +16,17 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background-color: var(--bg);
         background-image: radial-gradient(#d9d6ce 2.5px, transparent 3px); background-size: 54px 54px; font-family: Inter, sans-serif; color: var(--ink); }
-      .scene { position: absolute; inset: 0; opacity: 0; }
+      /* every scene is its own sheet of dotted paper, so transitions can cover, push and turn it */
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; background-color: var(--bg);
+        background-image: radial-gradient(#d9d6ce 2.5px, transparent 3px); background-size: 54px 54px; }
+      .scene > .inner { position: absolute; inset: 0; }
+      .sweep { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--teal); transform: translateY(1920px); }
+      .deco { position: absolute; inset: -60px; pointer-events: none; }
+      .deco .ring { position: absolute; border-radius: 50%; border: 4px solid rgba(11,110,117,.09); }
+      .deco .blob { position: absolute; border-radius: 50%; }
+      .deco.grid { background-image: linear-gradient(rgba(11,110,117,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(11,110,117,.07) 2px, transparent 2px); background-size: 108px 108px; background-position: 27px 27px; }
+      .deco .tape { position: absolute; width: 300px; height: 64px; opacity: .55; background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 14px, transparent 14px 28px); }
+      .deco svg { position: absolute; }
       .tag { position: absolute; left: 90px; font-family: "JetBrains Mono", monospace; font-size: 34px; color: var(--teal); letter-spacing: .06em; }
       .h { position: absolute; left: 90px; right: 90px; font-weight: 800; font-size: 124px; line-height: 1.04; letter-spacing: -.035em; }
       .h.sm { font-size: 104px; }
@@ -24,7 +34,24 @@
       .h .ac { color: var(--teal); }
       .h .w.it { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--teal); font-size: 1.1em; }
       /* component: terminal line that types itself */
-      .term { position: absolute; left: 90px; top: 1100px; padding: 30px 38px; border-radius: 26px; background: var(--ink); color: #e8ecef; font-family: "JetBrains Mono", monospace; font-size: 40px; box-shadow: 0 24px 60px rgba(21,25,28,.25); opacity: 0; display: flex; gap: 18px; }
+      .term { position: absolute; left: 90px; top: 1100px; padding: 30px 38px; border-radius: 26px; background: var(--ink); color: #e8ecef; font-family: "JetBrains Mono", monospace; font-size: 40px; box-shadow: 0 24px 60px rgba(21,25,28,.25); opacity: 0; }
+      .term .l1 { display: flex; gap: 18px; }
+      .term .out { display: grid; margin-top: 16px; color: #f1c27d; opacity: 0; }
+      .term .out span { grid-area: 1/1; white-space: pre; opacity: 0; }
+      /* props: extra visuals on any scene (clock, source cards) */
+      .prop-clock { position: absolute; left: 50%; width: 300px; margin-left: -150px; text-align: center; opacity: 0; }
+      .prop-clock .face { width: 300px; height: 300px; border-radius: 50%; background: var(--card); box-shadow: 0 24px 60px rgba(21,25,28,.14); }
+      .prop-clock svg { width: 300px; height: 300px; }
+      .prop-clock .lab { margin-top: 22px; font-family: "JetBrains Mono", monospace; font-size: 34px; color: var(--teal); }
+      .prop-sleep { position: absolute; left: 50%; width: 420px; margin-left: -210px; height: 340px; opacity: 0; }
+      .prop-sleep svg { position: absolute; left: 0; top: 0; width: 420px; height: 300px; overflow: visible; }
+      .prop-sleep .lab { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 34px; color: var(--teal); }
+      .prop-src { position: absolute; left: 90px; right: 90px; display: flex; gap: 30px; align-items: center; padding: 30px 36px; border-radius: 28px; background: var(--card); box-shadow: 0 16px 40px rgba(21,25,28,.1); opacity: 0; }
+      .prop-src .ic { flex: none; width: 84px; height: 100px; }
+      .prop-src .tg { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .12em; color: var(--teal); }
+      .prop-src .nm { position: relative; display: inline-block; margin-top: 6px; font-weight: 800; font-size: 44px; letter-spacing: -.02em; line-height: 1.1; }
+      .prop-src .nm i { position: absolute; left: -6px; right: -6px; bottom: 2px; height: 18px; border-radius: 4px; background: rgba(233,162,59,.45); transform-origin: 0 50%; transform: scaleX(0); z-index: -1; }
+      .prop-src .dt { margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--muted); }
       .term .pr { color: #7fd49a; }
       .term .ty { overflow: hidden; white-space: nowrap; width: 0; }
       /* component: day timeline */
@@ -79,6 +106,33 @@
       .sv em { font-family: "Instrument Serif", serif; font-weight: 400; font-size: .5em; letter-spacing: 0; }
       .sl { margin-top: 44px; font-weight: 600; font-size: 44px; opacity: 0; }
       .sbar { display: block; width: 240px; height: 10px; margin: 40px auto 0; border-radius: 5px; background: var(--amber); transform-origin: 50% 50%; transform: scaleX(0); }
+      /* component: code editor */
+      .ed { position: absolute; left: 90px; right: 90px; top: 560px; border-radius: 32px; background: #1d2226; box-shadow: 0 30px 80px rgba(21,25,28,.3); overflow: hidden; }
+      .ed .eb { height: 72px; display: flex; align-items: center; gap: 14px; padding: 0 30px; background: #262c31; }
+      .ed .eb i { width: 20px; height: 20px; border-radius: 50%; display: block; }
+      .ed .eb span { margin-left: 18px; font-family: "JetBrains Mono", monospace; font-size: 26px; color: #9aa5ab; }
+      .ed .code { padding: 34px 36px 42px; font-family: "JetBrains Mono", monospace; font-size: 34px; line-height: 1.55; color: #e8ecef; }
+      .ln { position: relative; display: flex; white-space: pre; }
+      .ln .no { position: relative; flex: none; width: 52px; color: #5d686e; }
+      .ln .tx { position: relative; overflow: hidden; white-space: pre; width: 0; }
+      .ln .hl { position: absolute; left: -36px; right: -36px; top: 0; bottom: 0; background: rgba(11,110,117,.45); border-left: 8px solid #7fd49a; transform-origin: 0 50%; transform: scaleX(0); }
+      .tk-c { color: #7a8a90; font-style: italic; } .tk-s { color: #f1c27d; } .tk-k { color: #ff9b85; } .tk-n { color: #8fd3c9; } .tk-p { color: #7fd4d0; }
+      /* component: steps (a rail that draws itself between numbered dots) */
+      .steps { position: absolute; left: 110px; right: 90px; top: 580px; }
+      .st { position: relative; display: flex; gap: 36px; align-items: flex-start; min-height: 172px; }
+      .st .dot { position: relative; z-index: 1; flex: none; width: 88px; height: 88px; border-radius: 50%; background: var(--card); border: 6px solid var(--teal); color: var(--teal); display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: 36px; }
+      .st .dot b { position: absolute; inset: -6px; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 500; opacity: 0; }
+      .st .rail { position: absolute; left: 41px; top: 88px; width: 6px; height: calc(100% - 88px); border-radius: 3px; background: var(--teal); transform-origin: 50% 0; transform: scaleY(0); }
+      .st .tx { padding-top: 14px; font-weight: 800; font-size: 48px; line-height: 1.1; letter-spacing: -.02em; }
+      .st .tx small { display: block; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 27px; letter-spacing: 0; color: var(--muted); margin-top: 10px; }
+      /* component: bar chart */
+      .chart { position: absolute; left: 90px; right: 90px; top: 560px; height: 780px; border-radius: 44px; background: var(--card); box-shadow: 0 24px 60px rgba(21,25,28,.12); padding: 50px 50px 40px; display: flex; align-items: flex-end; gap: 30px; }
+      .bc { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+      .bc .bv { font-weight: 800; font-size: 50px; letter-spacing: -.03em; margin-bottom: 14px; opacity: 0; white-space: nowrap; }
+      .bc .bv em { font-family: "Instrument Serif", serif; font-weight: 400; font-size: .6em; letter-spacing: 0; }
+      .bc .bb { width: 100%; border-radius: 20px 20px 8px 8px; background: var(--tint); transform-origin: 50% 100%; transform: scaleY(0); }
+      .bc.hi .bb { background: var(--teal); } .bc.hi .bv { color: var(--teal); }
+      .bc .bl { margin-top: 18px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--muted); white-space: nowrap; }
       /* shared chrome */
       #bar { position: absolute; left: 90px; right: 90px; bottom: 300px; display: flex; align-items: center; gap: 10px; }
       #bar .seg { flex: 1; height: 12px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
@@ -110,7 +164,8 @@
 __AUDIO__
     </div>
     <script>
-      // Scenes are drawn by BUILD[type] below, in the order they appear in episode.json (any mix of the 8 types).
+      // Scenes are drawn by BUILD[type] below, in the order they appear in episode.json (any mix of the 11 types).
+      // Each scene also has a motion (MOTION), a transition into it (TRANS) and a background decoration (DECO).
       // Headlines: *words* = teal, _words_ = serif italic accent. Day blocks are [startHour, endHour].
       // Scene "start" and captions are absolute seconds; every "at" is seconds from its scene start.
       const E = __EPISODE__;
@@ -132,32 +187,71 @@ __AUDIO__
         return node.querySelectorAll(".w");
       };
       const tl = gsap.timeline({ paused: true });
-      const words = (nodes, at, step = 0.12) => nodes.forEach((n, i) => tl.fromTo(n, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, at + i * step));
-      const show = (node, a, b) => { tl.to(node, { opacity: 1, duration: 0.3 }, a); if (b) tl.to(node, { opacity: 0, duration: 0.3 }, b - 0.3); };
-      const rise = (node, at, dur = 0.4) => tl.fromTo(node, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: dur }, at);
       const part = (box, cls) => box.querySelector("." + cls);
+
+      // Motion: every scene has one (episode.json "motion", or picked by build.py so no two scenes repeat).
+      // w = a headline word coming in, e = a card / main element coming in (i = its index, for alternating sides).
+      // All tweens are plain from/to states, so the timeline seeks exactly in any direction.
+      const MOTION = {
+        rise: { step: 0.07, w: [{ opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }],
+                e: () => [{ opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }] },
+        pop:  { step: 0.06, w: [{ opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(2.4)" }],
+                e: () => [{ opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.8)" }] },
+        slide: { step: 0.05, w: [{ opacity: 0, x: 110 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }],
+                e: (i) => [{ opacity: 0, x: i % 2 ? 220 : -220 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }] },
+        mask: { step: 0.06, w: [{ opacity: 1, y: 70, clipPath: "inset(0% 0% 100% 0%)" }, { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "expo.out" }],
+                e: (i, node) => [{ opacity: 1, clipPath: "inset(0px -60px " + (node.offsetHeight + 60) + "px -60px)" },
+                                 { opacity: 1, clipPath: "inset(-60px -60px -60px -60px)", duration: 0.55, ease: "expo.inOut" }] },
+        blur: { step: 0.08, w: [{ opacity: 0, filter: "blur(16px)", scale: 1.12 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.55, ease: "sine.out" }],
+                e: () => [{ opacity: 0, filter: "blur(20px)", scale: 1.05 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "sine.out" }] },
+        flip: { step: 0.06, w: [{ opacity: 0, rotationX: -95, transformOrigin: "50% 0%", transformPerspective: 700 }, { opacity: 1, rotationX: 0, duration: 0.45, ease: "back.out(1.5)" }],
+                e: () => [{ opacity: 0, rotationX: -80, transformOrigin: "50% 0%", transformPerspective: 1600 }, { opacity: 1, rotationX: 0, duration: 0.5, ease: "power3.out" }] },
+        type: { step: 0.05, w: [{ opacity: 0 }, { opacity: 1, duration: 0.01 }],
+                e: () => [{ opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.3, ease: "steps(3)" }] },
+        drop: { step: 0.06, w: [{ opacity: 0, y: -90 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(2.6)" }],
+                e: (i) => [{ opacity: 0, y: -260, rotation: i % 2 ? 4 : -4 }, { opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: "bounce.out" }] },
+      };
+      let mo = MOTION.rise;  // the motion of the scene being built
+      const words = (nodes, at, step) => nodes.forEach((n, i) => tl.fromTo(n, { ...mo.w[0] }, { ...mo.w[1] }, at + i * (step ?? mo.step)));
+      const enter = (node, at, i = 0) => { const [a, b] = mo.e(i, node); tl.fromTo(node, { ...a }, { ...b }, at); };
+      const rise = (node, at, dur = 0.4) => tl.fromTo(node, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: dur }, at);
 
       const BUILD = {
         // hook: headline + a terminal line that types itself
         hook(sc, box, t) {
-          box.innerHTML = '<div class="tag" style="top: 640px"></div><div class="h" style="top: 710px"></div><div class="term"><span class="pr">$</span><span class="ty"></span></div>';
+          box.innerHTML = '<div class="tag" style="top: 640px"></div><div class="h" style="top: 710px"></div><div class="term"><div class="l1"><span class="pr">$</span><span class="ty"></span></div><div class="out"></div></div>';
           part(box, "tag").textContent = "EP " + pad2(E.number);
-          words(headline(part(box, "h"), sc.headline), t + 0.25);
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
           part(box, "ty").textContent = sc.command;
-          tl.fromTo(part(box, "term"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, t + sc.termAt);
+          enter(part(box, "term"), t + sc.termAt);
           tl.to(part(box, "ty"), { width: sc.command.length * 24.1, duration: 1.2, ease: "steps(" + sc.command.length + ")" }, t + sc.typeAt);
+          // optional output line; a time in it (1:59:59 or 4:00) counts down second by second until the scene ends
+          if (sc.output) {
+            const out = part(box, "out"), at = t + sc.outputAt, m = sc.output.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+            tl.fromTo(out, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25 }, at);
+            const ticks = m ? Math.min(90, Math.floor(sc.end - at)) : 0;
+            let secs = m ? (m[3] !== undefined ? (+m[1] * 3600 + +m[2] * 60 + +m[3]) : (+m[1] * 60 + +m[2])) : 0, prev = null;
+            const fmt = (v) => m[3] !== undefined ? Math.floor(v / 3600) + ":" + pad2(Math.floor(v / 60) % 60) + ":" + pad2(v % 60) : Math.floor(v / 60) + ":" + pad2(v % 60);
+            for (let k = 0; k <= ticks; k++) {
+              const span = document.createElement("span");
+              span.textContent = "→ " + (m ? sc.output.replace(m[0], fmt(Math.max(0, secs - k))) : sc.output);
+              out.appendChild(span);
+              tl.set(span, { opacity: 1 }, at + k); if (prev) tl.set(prev, { opacity: 0 }, at + k); prev = span;
+              if (!m) break;
+            }
+          }
         },
 
         // day: timeline lanes + the empty sleep lane
         day(sc, box, t) {
           box.innerHTML = '<div class="h sm" style="top: 280px"></div><div class="day"><div class="hours"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div></div>';
           const day = part(box, "day");
-          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
-          sc.lanes.forEach((ln) => {
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
+          sc.lanes.forEach((ln, li) => {
             const lane = el("lane", '<div class="lb">' + esc(ln.name) + "<small>" + esc(ln.sub) + '</small></div><div class="tr"></div>');
             day.appendChild(lane);
             const at = t + ln.at;
-            tl.fromTo(lane, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, at);
+            enter(lane, at, li);
             ln.blocks.forEach(([a, b], j) => {
               const blk = el("blk"); blk.style.left = (a / 24) * 100 + "%"; blk.style.width = ((b - a) / 24) * 100 + "%"; blk.style.background = ln.color;
               lane.querySelector(".tr").appendChild(blk);
@@ -176,11 +270,11 @@ __AUDIO__
             + '<div class="phone"><div class="screen"><div class="app-h"></div><div class="app-s"></div><div class="btns"></div><div class="logs"></div><div class="tap"></div></div></div>'
             + '<div class="who" style="left: 60px"></div><div class="who" style="right: 60px"></div>'
             + '<div class="bub"><span></span><i class="no"></i></div>';
-          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
           part(box, "app-h").textContent = sc.name; part(box, "app-s").textContent = sc.sub; part(box, "bub").firstChild.textContent = sc.bubble.text;
           const btns = part(box, "btns"), logs = part(box, "logs"), tap = part(box, "tap");
           const btnEls = sc.buttons.map((b) => { const q = el("qb", esc(b) + '<div class="press">' + esc(b) + "</div>"); btns.appendChild(q); return q; });
-          tl.fromTo(part(box, "phone"), { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.2)" }, t + 1.0);
+          enter(part(box, "phone"), t + 1.0);
           const tapPos = (i) => ({ left: (i % 2 ? 355 : 119) + "px", top: (267 + Math.floor(i / 2) * 148) + "px" });
           sc.taps.forEach(({ button: bi, label, time, at: tapAt }) => {
             const at = t + tapAt, log = el("log", esc(label) + "<span>" + esc(time) + "</span>"); logs.appendChild(log);
@@ -204,20 +298,20 @@ __AUDIO__
         // cta: headline, handle, small print
         cta(sc, box, t) {
           box.innerHTML = '<div class="h cta-h"></div><div class="cta-sub"></div><div class="cta-small"></div>';
-          words(headline(part(box, "h"), sc.headline), t + 0.25, 0.15);
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
           part(box, "cta-sub").textContent = sc.sub; part(box, "cta-small").textContent = sc.small;
-          tl.fromTo(part(box, "cta-sub"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, t + sc.subAt);
+          enter(part(box, "cta-sub"), t + sc.subAt);
           tl.fromTo(part(box, "cta-small"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, t + sc.smallAt);
         },
 
         // list: numbered cards that slide in one by one
         list(sc, box, t) {
           box.innerHTML = '<div class="h sm" style="top: 240px"></div><div class="list"></div>';
-          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
           sc.items.forEach((item, i) => {
             const li = el("li", '<div class="n">' + (i + 1) + '</div><div class="tx">' + esc(item.text) + (item.sub ? "<small>" + esc(item.sub) + "</small>" : "") + "</div>");
             part(box, "list").appendChild(li);
-            tl.fromTo(li, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, t + item.at);
+            enter(li, t + item.at, i);
             tl.fromTo(li.querySelector(".n"), { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, t + item.at + 0.1);
           });
         },
@@ -229,7 +323,7 @@ __AUDIO__
           part(box, "qby").textContent = "— " + sc.by;
           tl.fromTo(part(box, "qmark"), { opacity: 0, scale: 0.6 }, { opacity: 0.3, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, t + sc.quoteAt - 0.1);
           words(headline(part(box, "qt"), sc.quote), t + sc.quoteAt, 0.09);
-          rise(part(box, "qby"), t + sc.byAt);
+          enter(part(box, "qby"), t + sc.byAt);
         },
 
         // compare: two cards side by side (left muted with crosses, right teal with ticks) and a VS badge
@@ -238,11 +332,11 @@ __AUDIO__
             ? '<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="#fff"/><path d="M11 19.5l6 6 11-12" fill="none" stroke="#0b6e75" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
             : '<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="#fbe4de"/><path d="M13 13l12 12M25 13L13 25" fill="none" stroke="#e2735a" stroke-width="4" stroke-linecap="round"/></svg>';
           box.innerHTML = '<div class="h sm" style="top: 240px"></div><div class="cmp"><div class="col l"></div><div class="col r"></div><div class="vs">VS</div></div>';
-          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
           [["l", sc.left, false], ["r", sc.right, true]].forEach(([cls, side, right]) => {
             const col = part(box, "col." + cls);
             col.innerHTML = '<div class="ct">' + esc(side.title) + "</div>" + side.items.map((x) => '<div class="row">' + mark(right) + "<span>" + esc(x) + "</span></div>").join("");
-            tl.fromTo(col, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + side.at);
+            enter(col, t + side.at, right ? 1 : 0);
             col.querySelectorAll(".row").forEach((row, j) => tl.fromTo(row, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, t + side.at + 0.4 + j * 0.25));
           });
           tl.fromTo(part(box, "vs"), { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, t + (sc.vsAt ?? sc.right.at));
@@ -251,7 +345,8 @@ __AUDIO__
         // stat: one big number (a number counts up from 0, text pops in) over a label
         stat(sc, box, t) {
           box.innerHTML = '<div class="h sm" style="top: 240px"></div><div class="stat"><div class="sv"></div><div class="sl"></div><i class="sbar"></i></div>';
-          words(headline(part(box, "h"), sc.headline), t + 0.2, 0.15);
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
+          enter(part(box, "stat"), t + Math.max(0.05, Math.min(0.35, sc.valueAt - 0.4)));
           const sv = part(box, "sv"), val = sc.value, pre = sc.prefix || "", suf = sc.suffix || "";
           const chars = pre.length * 0.5 + String(val).length + suf.length * 0.5;
           sv.style.fontSize = Math.min(300, Math.floor(880 / (chars * 0.64))) + "px";
@@ -278,14 +373,204 @@ __AUDIO__
           rise(part(box, "sl"), t + sc.labelAt);
           tl.to(part(box, "sbar"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, t + sc.labelAt + 0.1);
         },
+
+        // code: an editor window; lines type in one after another, then chosen lines light up
+        code(sc, box, t) {
+          box.innerHTML = '<div class="h sm" style="top: 240px"></div><div class="ed"><div class="eb"><i style="background:#e2735a"></i><i style="background:#e9a23b"></i><i style="background:#7fd49a"></i><span></span></div><div class="code"></div></div>';
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
+          part(box, "eb").querySelector("span").textContent = sc.file || "";
+          enter(part(box, "ed"), t + Math.max(0.05, Math.min(0.4, sc.linesAt - 0.45)));
+          const rows = sc.lines.map((line, i) => {
+            const row = el("ln", '<i class="hl"></i><span class="no">' + (i + 1) + '</span><span class="tx">' + paint(line) + "</span>");
+            part(box, "code").appendChild(row); return row;
+          });
+          // typing speed: natural, but squeezed so the last line is done a second before the scene ends
+          const want = sc.lines.map((l) => (l.length ? Math.min(0.9, 0.035 * l.length + 0.15) + 0.1 : 0.12));
+          const room = Math.max(0.6, sc.end - t - sc.linesAt - 1), squeeze = Math.min(1, room / want.reduce((x, y) => x + y, 0));
+          let at = t + sc.linesAt;
+          const done = rows.map((row, i) => {
+            const n = sc.lines[i].length, tx = row.querySelector(".tx"), dur = want[i] * squeeze;
+            if (!n) tl.set(tx, { width: "auto" }, at);
+            else tl.fromTo(tx, { width: "0ch" }, { width: n + "ch", duration: Math.max(0.05, dur - 0.1 * squeeze), ease: "steps(" + n + ")" }, at);
+            at += dur; return at;
+          });
+          // a highlight never lands on a half-typed line
+          (sc.highlights || []).forEach((h) => tl.to(rows[h.line].querySelector(".hl"), { scaleX: 1, duration: 0.45, ease: "power3.out" }, Math.max(t + h.at, done[h.line])));
+        },
+
+        // steps: numbered dots joined by a rail that draws itself; a finished step fills in
+        steps(sc, box, t) {
+          box.innerHTML = '<div class="h sm" style="top: 240px"></div><div class="steps"></div>';
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
+          const rows = sc.steps.map((st, i) => {
+            const row = el("st", '<div class="dot">' + (i + 1) + "<b>" + (i + 1) + "</b></div>" + (i + 1 < sc.steps.length ? '<i class="rail"></i>' : "")
+              + '<div class="tx">' + esc(st.text) + (st.sub ? "<small>" + esc(st.sub) + "</small>" : "") + "</div>");
+            part(box, "steps").appendChild(row); return row;
+          });
+          rows.forEach((row, i) => {
+            const at = t + sc.steps[i].at;
+            enter(row, at, i);
+            if (i > 0) {
+              tl.to(rows[i - 1].querySelector(".rail"), { scaleY: 1, duration: 0.4, ease: "power2.inOut" }, at - 0.3);
+              tl.to(rows[i - 1].querySelector(".dot b"), { opacity: 1, duration: 0.25 }, at - 0.3);
+            }
+          });
+        },
+
+        // chart: bars grow to their values; the highlighted one is teal
+        chart(sc, box, t) {
+          box.innerHTML = '<div class="h sm" style="top: 240px"></div><div class="chart"></div>';
+          words(headline(part(box, "h"), sc.headline), t + 0.1);
+          const max = Math.max(...sc.bars.map((b) => b.value)), pre = sc.prefix || "", suf = sc.suffix || "";
+          const first = Math.min(...sc.bars.map((b) => b.at));
+          enter(part(box, "chart"), t + Math.max(0.05, Math.min(0.4, first - 0.45)));
+          sc.bars.forEach((b, i) => {
+            const col = el("bc" + (sc.highlight === i ? " hi" : ""), '<div class="bv">' + (pre ? "<em>" + esc(pre) + "</em>" : "") + esc(String(b.value))
+              + (suf ? "<em>" + esc(suf) + "</em>" : "") + '</div><div class="bb"></div><div class="bl">' + esc(b.label) + "</div>");
+            col.querySelector(".bb").style.height = Math.max(10, Math.round(520 * b.value / max)) + "px";
+            part(box, "chart").appendChild(col);
+            const at = t + b.at, bounce = mo === MOTION.pop || mo === MOTION.drop;
+            tl.to(col.querySelector(".bb"), { scaleY: 1, duration: 0.7, ease: bounce ? "back.out(1.6)" : "power3.out" }, at);
+            tl.fromTo(col.querySelector(".bv"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, at + 0.45);
+          });
+        },
       };
 
-      // scenes: one container per scene, under the shared chrome (bar, brand, count, captions)
+      // props ("props" on any scene): visuals for stretches where the voice runs over a still screen
+      const PROPS = (sc, box, t) => {
+        let srcIndex = 0;
+        (sc.props || []).forEach((pr, i) => {
+          const at = t + pr.at, out = pr.endAt != null ? t + pr.endAt : null;
+          let node;
+          if (pr.kind === "clock") {
+            node = el("prop-clock", '<div class="face"><svg viewBox="0 0 200 200">'
+              + Array.from({ length: 12 }, (_, k) => '<line x1="100" y1="' + (k % 3 ? 18 : 14) + '" x2="100" y2="' + (k % 3 ? 28 : 34) + '" stroke="' + (k % 3 ? "#cfccc4" : "#15191c") + '" stroke-width="' + (k % 3 ? 4 : 6) + '" stroke-linecap="round" transform="rotate(' + k * 30 + ' 100 100)"/>').join("")
+              + '<line class="hh" x1="100" y1="100" x2="100" y2="58" stroke="#15191c" stroke-width="9" stroke-linecap="round"/>'
+              + '<line class="mh" x1="100" y1="108" x2="100" y2="34" stroke="#0b6e75" stroke-width="6" stroke-linecap="round"/>'
+              + '<circle cx="100" cy="100" r="8" fill="#e2735a"/></svg></div>' + (pr.label ? '<div class="lab">' + esc(pr.label) + "</div>" : ""));
+            node.style.top = (pr.place === "center" ? 640 : 250) + "px";
+            box.appendChild(node);
+            tl.fromTo(node, { opacity: 0, scale: 0.6, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, at);
+            // the hands race: a minute-hand turn every 1.5 s while the clock is up (starts at 3:00)
+            const span = (out ?? sc.end) - at, turns = Math.max(1, Math.round(span / 1.5));
+            tl.fromTo(node.querySelector(".mh"), { rotation: 0, svgOrigin: "100 100" }, { rotation: 360 * turns, svgOrigin: "100 100", duration: span, ease: "none" }, at);
+            tl.fromTo(node.querySelector(".hh"), { rotation: 90, svgOrigin: "100 100" }, { rotation: 90 + 30 * turns, svgOrigin: "100 100", duration: span, ease: "none" }, at);
+          } else if (pr.kind === "sleep") {
+            // a crescent moon with a closed eye, z's drifting up, stars twinkling
+            node = el("prop-sleep", '<svg viewBox="0 0 420 300">'
+              + '<g class="moon"><path d="M170 40a110 110 0 1 0 110 150a90 90 0 1 1 -110 -150z" fill="#e9a23b"/>'
+              + '<path d="M128 168q16 14 32 0" fill="none" stroke="#15191c" stroke-width="6" stroke-linecap="round"/>'
+              + '<circle cx="118" cy="190" r="9" fill="#e2735a" opacity=".45"/></g>'
+              + [[330, 60, 14], [372, 140, 9], [60, 70, 10], [40, 230, 7]].map(([x, y, r], k) => '<path class="star" d="M' + x + " " + (y - r) + "L" + (x + r * 0.3) + " " + (y - r * 0.3) + "L" + (x + r) + " " + y + "L" + (x + r * 0.3) + " " + (y + r * 0.3) + "L" + x + " " + (y + r) + "L" + (x - r * 0.3) + " " + (y + r * 0.3) + "L" + (x - r) + " " + y + "L" + (x - r * 0.3) + " " + (y - r * 0.3) + 'z" fill="#0b6e75"/>').join("")
+              + ["z", "z", "Z"].map((z, k) => '<text class="zz" x="' + (250 + k * 34) + '" y="' + (120 - k * 30) + '" font-family="Inter, sans-serif" font-weight="800" font-size="' + (34 + k * 12) + '" fill="#0b6e75">' + z + "</text>").join("")
+              + "</svg>" + (pr.label ? '<div class="lab">' + esc(pr.label) + "</div>" : ""));
+            node.style.top = (pr.place === "center" ? 600 : 230) + "px";
+            box.appendChild(node);
+            tl.fromTo(node, { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, at);
+            const span = (out ?? sc.end) - at, rocks = Math.max(1, Math.floor(span / 1.6));
+            for (let k = 0; k < rocks; k++)  // the moon rocks like a cradle
+              tl.fromTo(node.querySelector(".moon"), { rotation: k % 2 ? 6 : -6, svgOrigin: "170 150" }, { rotation: k % 2 ? -6 : 6, svgOrigin: "170 150", duration: 1.6, ease: "sine.inOut", ...NO }, at + k * 1.6);
+            node.querySelectorAll(".zz").forEach((z, k) => {
+              for (let a2 = at + 0.4 + k * 0.5; a2 < at + span - 0.4; a2 += 1.8)
+                tl.fromTo(z, { opacity: 0, x: 0, y: 20 }, { opacity: 1, x: 14, y: -26, duration: 0.9, ease: "sine.out", ...NO }, a2)
+                  .fromTo(z, { opacity: 1, x: 14, y: -26 }, { opacity: 0, x: 22, y: -50, duration: 0.6, ease: "sine.in", ...NO }, a2 + 0.9);
+            });
+            node.querySelectorAll(".star").forEach((st, k) => {
+              for (let a2 = at + 0.3 + k * 0.35; a2 < at + span - 0.4; a2 += 1.4)
+                tl.fromTo(st, { opacity: 0.25, scale: 0.7, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 1, ...NO }, a2);
+            });
+          } else {
+            node = el("prop-src", '<svg class="ic" viewBox="0 0 84 100"><path d="M6 4h50l22 22v70H6z" fill="#dcebe9" stroke="#0b6e75" stroke-width="5" stroke-linejoin="round"/><path d="M56 4v22h22" fill="none" stroke="#0b6e75" stroke-width="5" stroke-linejoin="round"/><path d="M20 48h44M20 62h44M20 76h28" stroke="#0b6e75" stroke-width="5" stroke-linecap="round"/></svg>'
+              + '<div><div class="tg">SOURCE</div><div class="nm">' + esc(pr.name) + '<i></i></div>' + (pr.detail ? '<div class="dt">' + esc(pr.detail) + "</div>" : "") + "</div>");
+            node.style.top = (620 + srcIndex++ * 230) + "px";
+            box.appendChild(node);
+            enter(node, at, srcIndex);
+            tl.fromTo(node.querySelector(".nm i"), { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, at + 0.45);
+          }
+          if (out != null) tl.fromTo(node, { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.3, ease: "power2.in", ...NO }, out - 0.3);
+        });
+      };
+
+      // code colouring: comments, strings, keywords, numbers, object keys (escaped piece by piece)
+      const TOKEN = /(\/\/.*$|^\s*#.*$)|('[^']*'|"[^"]*"|`[^`]*`)|\b(const|let|var|function|return|if|else|for|while|await|async|new|import|from|export|class|def|true|false|null|None|True|False)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-z_]\w*)(?=\s*:)/g;
+      const paint = (line) => {
+        let out = "", last = 0;
+        line.replace(TOKEN, (m, c, str, k, num, prop, off) => {
+          out += esc(line.slice(last, off));
+          const cls = c ? "c" : str ? "s" : k ? "k" : num ? "n" : "p";
+          out += '<span class="tk-' + cls + '">' + esc(m) + "</span>"; last = off + m.length; return m;
+        });
+        return out + esc(line.slice(last));
+      };
+
+      // background decoration per scene ("bg"): faint, behind the content, drifting the other way
+      const DECO = {
+        plain: () => "",
+        rings: () => '<i class="ring" style="width:820px;height:820px;left:520px;top:-180px"></i><i class="ring" style="width:520px;height:520px;left:-200px;top:1180px"></i><i class="ring" style="width:260px;height:260px;left:760px;top:1290px"></i>',
+        grid: () => "",
+        blobs: () => '<i class="blob" style="width:760px;height:760px;left:560px;top:-160px;background:radial-gradient(circle, rgba(220,235,233,.9) 0, rgba(220,235,233,0) 68%)"></i><i class="blob" style="width:640px;height:640px;left:-240px;top:1120px;background:radial-gradient(circle, rgba(233,162,59,.16) 0, rgba(233,162,59,0) 68%)"></i>',
+        tape: () => '<i class="tape" style="left:-10px;top:110px;transform:rotate(-24deg);background-color:rgba(233,162,59,.55)"></i><i class="tape" style="left:820px;top:120px;transform:rotate(22deg);background-color:rgba(11,110,117,.35)"></i>',
+        doodles: () => [["M0 20h40M20 0v40", 880, 190, "#0b6e75"], ["M0 20c12-22 24 22 36 0s24 22 36 0", 120, 450, "#e9a23b"], ["M20 2a18 18 0 1 0 .1 0", 930, 1230, "#e2735a"],
+          ["M0 20h40M20 0v40", 160, 1420, "#e9a23b"], ["M2 30l14-26 14 26z", 70, 170, "#0b6e75"], ["M0 20c12-22 24 22 36 0s24 22 36 0", 840, 1460, "#0b6e75"]]
+          .map(([d, x, y, c]) => '<svg width="90" height="50" viewBox="-4 -4 80 48" style="left:' + x + "px;top:" + y + 'px;opacity:.4"><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>').join(""),
+      };
+
+      // transitions ("transition"): how scene i replaces scene i-1 around the cut. D seconds, centred on the cut.
+      // Renderer rule: every property a tween sets must be in BOTH its from and to states. A value only in the from
+      // state (say opacity: 1) previews fine but is dropped by the HyperFrames renderer, and the scene comes out blank.
+      const D = 0.45, NO = { immediateRender: false };
+      const TRANS = {
+        fade(prev, cur, a) { tl.fromTo(cur, { opacity: 0 }, { opacity: 1, duration: D, ease: "sine.inOut", ...NO }, a); },
+        "push-up"(prev, cur, a) {
+          tl.fromTo(cur, { opacity: 1, y: 1920 }, { opacity: 1, y: 0, duration: D, ease: "power3.inOut", ...NO }, a);
+          tl.fromTo(prev, { y: 0 }, { y: -1920, duration: D, ease: "power3.inOut", ...NO }, a);
+        },
+        "push-down"(prev, cur, a) {
+          tl.fromTo(cur, { opacity: 1, y: -1920 }, { opacity: 1, y: 0, duration: D, ease: "power3.inOut", ...NO }, a);
+          tl.fromTo(prev, { y: 0 }, { y: 1920, duration: D, ease: "power3.inOut", ...NO }, a);
+        },
+        zoom(prev, cur, a) {
+          tl.fromTo(prev, { scale: 1, opacity: 1 }, { scale: 1.3, opacity: 0, duration: D * 0.6, ease: "power2.in", ...NO }, a);
+          tl.fromTo(cur, { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: D * 0.8, ease: "power3.out", ...NO }, a + D * 0.2);
+        },
+        "zoom-out"(prev, cur, a) {
+          tl.fromTo(prev, { scale: 1, opacity: 1 }, { scale: 0.88, opacity: 0, duration: D * 0.7, ease: "power2.in", ...NO }, a);
+          tl.fromTo(cur, { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: D * 0.8, ease: "power3.out", ...NO }, a + D * 0.2);
+        },
+        rise(prev, cur, a) {
+          tl.fromTo(prev, { y: 0, opacity: 1 }, { y: -120, opacity: 0, duration: D * 0.6, ease: "power2.in", ...NO }, a);
+          tl.fromTo(cur, { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: D * 0.9, ease: "power3.out", ...NO }, a + D * 0.15);
+        },
+        sweep(prev, cur, a) {
+          // a teal panel rises over the old page, the new page is underneath when it leaves
+          const panel = el("sweep"); $("root").insertBefore(panel, $("bar"));
+          tl.fromTo(panel, { y: 1920 }, { y: 0, duration: D * 0.55, ease: "power3.in", ...NO }, a - D * 0.2);
+          tl.set(cur, { opacity: 1 }, a + D * 0.35);
+          tl.fromTo(panel, { y: 0 }, { y: -1920, duration: D * 0.65, ease: "power3.out", ...NO }, a + D * 0.35);
+        },
+      };
+
+      // scenes: one sheet per scene, under the shared chrome (bar, brand, count, captions)
+      const boxes = [];
       SC.forEach((sc, i) => {
         const box = el("scene"); box.id = "s" + (i + 1);
+        const bg = sc.bg || "plain", deco = el("deco " + bg, DECO[bg]()), inner = el("inner");
+        box.append(deco, inner);
         $("root").insertBefore(box, $("bar"));
-        BUILD[sc.type](sc, box, sc.start);
-        show(box, sc.start, i + 1 < N ? SC[i + 1].start : 0);
+        mo = MOTION[sc.motion] || MOTION.rise;
+        sc.end = i + 1 < N ? SC[i + 1].start : E.duration;
+        BUILD[sc.type](sc, inner, sc.start);
+        PROPS(sc, inner, sc.start);
+        boxes.push(box);
+        const a = sc.start, b = i + 1 < N ? SC[i + 1].start : E.duration;
+        // the scene never sits still: the content drifts and swells a touch, the decoration drifts the other way
+        const dir = i % 2 ? 1 : -1;
+        tl.fromTo(inner, { x: 0, y: 0, scale: 1 }, { x: dir * 10, y: -18, scale: 1.03, duration: b - a, ease: "sine.inOut", ...NO }, a);
+        tl.fromTo(deco, { x: 0, y: 0 }, { x: -dir * 40, y: 30, duration: b - a, ease: "none", ...NO }, a);
+        if (i === 0) { tl.fromTo(box, { opacity: 0 }, { opacity: 1, duration: 0.3, ...NO }, 0); return; }
+        const prev = boxes[i - 1], at = Math.max(SC[i - 1].start + 0.1, a - D / 2);
+        (TRANS[sc.transition] || TRANS.fade)(prev, box, at);
+        tl.set(prev, { opacity: 0 }, at + D * 1.2);
       });
 
       // video clips: the runtime plays and seeks the <video>; the timeline only fades it in (a card also scales up) and out

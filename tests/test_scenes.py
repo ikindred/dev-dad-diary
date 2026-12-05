@@ -115,6 +115,34 @@ def test_clip_rules_apply_to_every_type():
     assert any("1 to 3 clips" in e for e in errors(stat, clips={"file": "a.mp4"}))
 
 
+def test_new_types_and_look_names():
+    code = {"id": "dev", "type": "code", "headline": "x", "captions": ["a", "b"], "lines": ["const a = 1;", ""], "linesAt": 0}
+    assert scenes.validate(code) == []
+    bad = scenes.validate({**code, "lines": ["x" * 39], "highlights": [{"line": 5, "at": "c1"}], "motion": "wobble", "bg": "neon"})
+    text = " | ".join(bad)
+    for part in ("lines", "highlights[0]", "motion", "bg"):
+        assert part in text, part
+    steps = {"id": "s", "type": "steps", "headline": "x", "captions": ["a"], "steps": [{"text": "A", "at": "c0"}, {"text": "B", "sub": "b", "at": 1}]}
+    assert scenes.validate(steps) == []
+    assert any("26" in e for e in scenes.validate({**steps, "steps": [{"text": "x" * 27, "at": 0}, {"text": "B", "at": 1}]}))
+    chart = {"id": "c", "type": "chart", "headline": "x", "captions": ["a"], "bars": [{"label": "Mon", "value": 4, "at": 0}, {"label": "Tue", "value": 0, "at": "c0"}], "highlight": 0}
+    assert scenes.validate(chart) == []
+    assert any("highlight" in e for e in scenes.validate({**chart, "highlight": 2}))
+    assert any("above 0" in e for e in scenes.validate({**chart, "bars": [{"label": "a", "value": 0, "at": 0}, {"label": "b", "value": 0, "at": 0}]}))
+    assert scenes.validate({**chart, "transition": "sweep", "motion": "drop", "bg": "tape"}) == []
+
+
+def test_props_and_hook_output():
+    hook = {"id": "hook", "type": "hook", "headline": "x", "command": "a()", "captions": ["a", "b", "c"], "termAt": 0, "typeAt": "c1",
+            "output": "expires in 1:59:59", "outputAt": "c2", "props": [{"kind": "clock", "label": "3:00 am", "at": "c1"}]}
+    assert scenes.validate(hook) == []
+    text = " | ".join(scenes.validate({**hook, "output": "x" * 29, "props": [{"kind": "rocket", "at": 0}, {"kind": "clock", "at": "c1", "place": "left"},
+                                                                          {"kind": "source", "at": "c9"}]}))
+    for part in ("output", "props[0]", "props[1].place", "props[2].name", "props[2].at"):
+        assert part in text, part
+    assert any("outputAt" in e for e in scenes.validate({k: v for k, v in hook.items() if k != "outputAt"}))
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

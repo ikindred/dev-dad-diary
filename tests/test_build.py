@@ -98,7 +98,7 @@ def test_scene_order_and_count_are_free_but_bad_types_and_late_anchors_fail_befo
     shuffled["scenes"].reverse()
     build.check_shape(shuffled)
     assert rejects(build.check_shape, {**demo, "scenes": []})
-    assert rejects(build.check_shape, {**demo, "scenes": [{**demo["scenes"][0], "id": f"s{i}"} for i in range(11)]})
+    assert rejects(build.check_shape, {**demo, "scenes": [{**demo["scenes"][0], "id": f"s{i}"} for i in range(build.scene_types.MAX_SCENES + 1)]})
     bad = copy.deepcopy(demo)
     bad["scenes"][0]["type"] = "carousel"
     assert rejects(build.check_shape, bad)
@@ -297,7 +297,8 @@ def test_warnings_for_tags_and_length():
     caps[0] = {"say": "[excited, quick pace] I just shipped an app.", "show": "I just shipped an app."}
     caps[1] = {"say": "[laughs] Not for a client.", "show": "Not for a client."}
     text = " | ".join(build.episode_warnings(ep, {"duration": 75}))
-    assert "one per scene" in text and "stacks" in text and "75s" in text
+    assert "one per scene" in text and "stacks" in text and "75s" not in text  # a long film under 3 minutes is fine
+    assert "190s" in " | ".join(build.episode_warnings(ep, {"duration": 190}))
 
 
 def test_layout_guards():
@@ -330,6 +331,49 @@ def test_missing_clip_file_stops_the_build_before_voice():
     ep["scenes"][0]["clips"] = [{"file": "nope.mp4"}]
     assert rejects(lambda e: build.check_clip_files(e, ROOT / "episodes/ep01"), ep)
     assert not rejects(lambda e: build.check_clip_files(e, ROOT / "episodes/ep01"), EP01)
+
+
+def test_looks_fit_the_type_never_repeat_and_shift_per_episode():
+    ep = derived_ep01()
+    looks = build.assign_looks(ep)["scenes"]
+    for key in ("motion", "transition", "bg"):
+        names = [s[key] for s in looks]
+        assert len(set(names)) == len(names), (key, names)
+    assert looks[0]["motion"] in build.MOTION_FIT["hook"]
+    named = copy.deepcopy(ep)
+    named["scenes"][0]["motion"] = "blur"
+    again = build.assign_looks(named)["scenes"]
+    assert again[0]["motion"] == "blur" and "blur" not in [s["motion"] for s in again[1:]]
+    other = build.assign_looks({**ep, "number": ep["number"] + 1})["scenes"]
+    assert [s["motion"] for s in other] != [s["motion"] for s in looks]
+    many = {**ep, "scenes": [{**ep["scenes"][1], "id": f"s{i}"} for i in range(16)]}
+    m = [s["motion"] for s in build.assign_looks(many)["scenes"]]
+    assert all(a != b for a, b in zip(m, m[1:])) and len(set(m[:8])) == 8
+
+
+def test_dead_air_is_flagged_with_scene_and_timing():
+    resolved = {"duration": 30, "scenes": [
+        {"id": "a", "type": "list", "start": 0, "captions": [[0.2, 4, "x"], [4, 12, "y"]], "items": [{"at": 1.0}, {"at": 9.0}]},
+        {"id": "b", "type": "list", "start": 13, "captions": [[13.2, 16, "x"], [16, 19, "y"]], "items": [{"at": 1.0}, {"at": 3.0}]}]}
+    out = build.dead_air(resolved)
+    assert len(out) == 1 and out[0].startswith("scene a: 8.0s")
+
+
+def test_teaser_prop_must_close_this_episode_and_open_the_next():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        prev = copy.deepcopy(EP01)
+        prev["next"] = {"topic": "sleep tracking", "prop": "sleep"}
+        assert rejects(lambda e: build.check_continuity(e, root / "ep01"), prev)  # ending lacks the moon
+        prev["scenes"][-1]["props"] = [{"kind": "sleep", "at": "c0"}]
+        assert not rejects(lambda e: build.check_continuity(e, root / "ep01"), prev)
+        (root / "ep01").mkdir(); (root / "ep01" / "episode.json").write_text(json.dumps(prev))
+        nxt = copy.deepcopy(EP01)
+        assert rejects(lambda e: build.check_continuity(e, root / "ep02"), nxt)  # opening drops the teased prop
+        nxt["scenes"][0]["props"] = [{"kind": "sleep", "at": "c0"}]
+        assert not rejects(lambda e: build.check_continuity(e, root / "ep02"), nxt)
+        assert rejects(lambda e: build.check_continuity(e, root / "ep01"), {**prev, "next": {"topic": "x", "prop": "rocket"}})
 
 
 if __name__ == "__main__":

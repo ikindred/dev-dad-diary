@@ -50,7 +50,16 @@
         "Expired na ba?"
       ],
       "termAt": "c1",
-      "typeAt": "c2"
+      "typeAt": "c1+0.3",
+      "output": "expires in 1:59:59",
+      "outputAt": "c4",
+      "props": [
+        {
+          "kind": "clock",
+          "label": "3:00 am",
+          "at": "c2"
+        }
+      ]
     },
     {
       "id": "rules",
@@ -83,8 +92,13 @@
       "items": [
         {
           "text": "Fresh: 4h out, 4 days ref",
-          "sub": "freezer: 6 mo best, 12 mo okay",
+          "sub": "room temp up to 25°C",
           "at": "c5"
+        },
+        {
+          "text": "Frozen: 6 to 12 months",
+          "sub": "6 mo best, 12 mo okay",
+          "at": "c6"
         },
         {
           "text": "Thawed: 24h in the ref",
@@ -95,6 +109,22 @@
           "text": "Leftover: 2 hours",
           "sub": "after she finishes the bottle",
           "at": "c8"
+        }
+      ],
+      "props": [
+        {
+          "kind": "source",
+          "name": "CDC",
+          "detail": "Breast Milk Storage and Preparation",
+          "at": "c2",
+          "endAt": "c5"
+        },
+        {
+          "kind": "source",
+          "name": "ABM Protocol #8 (2017)",
+          "detail": "Academy of Breastfeeding Medicine",
+          "at": "c3",
+          "endAt": "c5"
         }
       ]
     },
@@ -119,7 +149,15 @@
         "Lagpas na lagpas diyan."
       ],
       "valueAt": "c1+0.3",
-      "labelAt": "c2+0.4"
+      "labelAt": "c2+0.4",
+      "clips": [
+        {
+          "file": "thermo.mp4",
+          "at": "c3",
+          "place": "card",
+          "from": 0.6
+        }
+      ]
     },
     {
       "id": "app",
@@ -143,16 +181,16 @@
       ],
       "taps": [
         {
-          "button": 0,
-          "label": "Pumped",
-          "time": "2:10 pm",
-          "at": "c4"
+          "button": 1,
+          "label": "Fridge",
+          "time": "2:12 pm",
+          "at": "c2"
         },
         {
           "button": 2,
           "label": "Warmed",
           "time": "2:58 am",
-          "at": "c4+0.9"
+          "at": "c4"
         }
       ],
       "parents": [
@@ -175,7 +213,7 @@
     },
     {
       "id": "bath",
-      "type": "compare",
+      "type": "steps",
       "headline": "We don't throw _milk_",
       "captions": [
         "Pag ubos na ang oras,",
@@ -186,23 +224,28 @@
         "Milk bath for baby,",
         "basta hindi maasim ang amoy."
       ],
-      "left": {
-        "title": "Expired",
-        "at": "c1",
-        "items": [
-          "Not for feeding"
-        ]
-      },
-      "right": {
-        "title": "Milk bath",
-        "at": "c4",
-        "items": [
-          "Bath time for her",
-          "Parent hack, not a guideline",
-          "Smells sour? Not for bath."
-        ]
-      },
-      "vsAt": "c4"
+      "steps": [
+        {
+          "text": "Timer hits zero",
+          "sub": "labelled expired, kept in the log",
+          "at": "c1"
+        },
+        {
+          "text": "Not for feeding",
+          "sub": "but we don't throw it",
+          "at": "c3"
+        },
+        {
+          "text": "Milk bath for her",
+          "sub": "parent hack, not a guideline",
+          "at": "c5"
+        },
+        {
+          "text": "Smells sour? Skip it.",
+          "sub": "not for bath either",
+          "at": "c6"
+        }
+      ]
     },
     {
       "id": "lesson",
@@ -235,7 +278,13 @@
         "Follow the diary."
       ],
       "smallAt": "c1",
-      "subAt": "c4"
+      "subAt": "c4",
+      "props": [
+        {
+          "kind": "sleep",
+          "at": "c3"
+        }
+      ]
     }
   ],
   "sfx": [
@@ -356,6 +405,10 @@
     ]
   ],
   "caption": "Breast milk has an expiry timer, so I coded it into Tiny Toes.\n\nSources: CDC + Academy of Breastfeeding Medicine Protocol #8. Full-term babies only. Preemie? Ask your pedia.\n\n#devdaddiaryph",
+  "next": {
+    "topic": "sleep tracking",
+    "prop": "sleep"
+  },
   "posts": {
     "facebook": {
       "text": "Breast milk has an expiry timer, so I coded it into Tiny Toes.\n\nSources: CDC + Academy of Breastfeeding Medicine Protocol #8. Full-term babies only. Preemie? Ask your pedia.\n\n#devdaddiaryph"

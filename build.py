@@ -272,7 +272,44 @@ def check_shape(ep):
 
 
 TAGS_PER_EPISODE = 5
-LONG_FILM = 60  # seconds; Shorts allow more, but most viewers drop off before this
+LONG_FILM = 180  # seconds: the YouTube Shorts limit; longer still renders but posts as a regular video
+
+
+DEAD_AIR = 5.0  # seconds of narration over a screen where nothing new appears
+
+
+def _beats(node):
+    """Every resolved beat (seconds from the scene start) in a scene, captions aside."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key == "captions":
+                continue
+            if (key == "at" or key.endswith("At")) and isinstance(value, (int, float)):
+                yield value
+            else:
+                yield from _beats(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _beats(value)
+
+
+def dead_air(resolved):
+    """Stretches over DEAD_AIR seconds where the voice keeps talking but nothing new comes on screen."""
+    out = []
+    scenes = (resolved or {}).get("scenes") or []
+    for i, sc in enumerate(scenes):
+        if "start" not in sc or not sc.get("captions"):
+            continue
+        end = scenes[i + 1]["start"] if i + 1 < len(scenes) else resolved["duration"]
+        talk_end = max(b for _, b, _ in sc["captions"]) - sc["start"]
+        implicit = {"app": [1.0], "hook": [sc.get("typeAt", 0) + 1.2] if isinstance(sc.get("typeAt"), (int, float)) else []}
+        marks = sorted({0.3, *implicit.get(sc["type"], []), *(b for b in _beats(sc) if b >= 0)})
+        marks = [m for m in marks if m < end - sc["start"]] + [talk_end]
+        for a, b in zip(marks, marks[1:]):
+            if b - a > DEAD_AIR:
+                out.append(f"scene {sc['id']}: {b - a:.1f}s of voice ({a:.1f}s to {b:.1f}s into the scene) with nothing new "
+                           f"on screen; add a prop, an item or split the scene")
+    return out
 
 
 def episode_warnings(ep, resolved=None):
@@ -292,8 +329,10 @@ def episode_warnings(ep, resolved=None):
             last = tag
     if tags > TAGS_PER_EPISODE:
         warnings.append(f"{tags} audio tags; keep it to {TAGS_PER_EPISODE} or fewer so the voice stays natural")
+    for warning in dead_air(resolved):
+        warnings.append(warning)
     if resolved and resolved.get("duration", 0) > LONG_FILM:
-        warnings.append(f"film is {resolved['duration']:g}s, over {LONG_FILM}s; most viewers drop off before that")
+        warnings.append(f"film is {resolved['duration']:g}s, over {LONG_FILM}s: YouTube posts it as a regular video, not a Short")
     return warnings
 
 
@@ -419,6 +458,85 @@ def audio_tags(ep, voice_durations):
     for i, (name, at, volume) in enumerate(ep["sfx"]):
         tags.append(tag(f"a{i}", f"sfx/{name}.wav", at, SFX_DURATION[name], volume, 2 + i % 3))
     return "\n".join(tags)
+
+
+# Which motions suit which scene type, best first. assign_looks walks these before falling back to any unused one.
+MOTION_FIT = {
+    "hook": ["mask", "type", "slide", "flip"], "day": ["slide", "rise", "mask"], "app": ["drop", "pop", "rise"],
+    "cta": ["pop", "blur", "mask"], "list": ["slide", "flip", "rise", "pop"], "quote": ["blur", "mask", "rise"],
+    "compare": ["flip", "slide", "pop"], "stat": ["pop", "drop", "mask"], "code": ["type", "mask", "slide"],
+    "steps": ["drop", "slide", "rise"], "chart": ["rise", "pop", "flip"],
+}
+TRANSITION_FIT = {"cta": ["sweep", "zoom-out"], "quote": ["fade", "rise"], "code": ["sweep", "push-up"]}
+
+
+def _pick(preferred, pool, used, shift, avoid=None):
+    """First entry of preferred (rotated by shift) not used yet, else the first unused of pool (rotated),
+    else, once everything is used, the rotated pool entry that differs from avoid (the previous scene's)."""
+    rot = lambda xs: xs[shift % len(xs):] + xs[:shift % len(xs)] if xs else xs
+    for name in rot(list(preferred)) + rot(list(pool)):
+        if name not in used:
+            return name
+    return next(n for n in rot(list(pool)) if n != avoid) if len(pool) > 1 else pool[0]
+
+
+def assign_looks(ep):
+    """Every scene gets a motion, a transition and a bg: its own if episode.json names one, otherwise one that fits its
+    type and that no other scene in this episode uses yet. Rotated by episode number so consecutive episodes differ."""
+    shift = int(ep.get("number", 0) or 0)
+    used = {k: {s[k] for s in ep["scenes"] if k in s} for k in ("motion", "transition", "bg")}
+    prev, scenes = {}, []
+    for i, scene in enumerate(ep["scenes"]):
+        scene = dict(scene)
+        fits = {"motion": MOTION_FIT.get(scene["type"], []), "transition": TRANSITION_FIT.get(scene["type"], []), "bg": []}
+        pools = {"motion": list(scene_types.MOTIONS), "transition": [t for t in scene_types.TRANSITIONS if t != "fade"] + ["fade"],
+                 "bg": list(scene_types.BGS)}
+        for key in ("motion", "transition", "bg"):
+            if key not in scene:
+                if used[key] >= set(pools[key]):  # pool spent: start a fresh round, still never the same as the scene before
+                    used[key] = set()
+                scene[key] = _pick(fits[key], pools[key], used[key], shift + i, prev.get(key))
+                used[key].add(scene[key])
+            prev[key] = scene[key]
+        scenes.append(scene)
+    return {**ep, "scenes": scenes}
+
+
+def loop_music(src, dst, length, crossfade=2.0):
+    """Write src to dst repeated (with a crossfade at each seam) until it covers length seconds."""
+    track = duration_of(src)
+    copies = max(2, math.ceil((length - crossfade) / (track - crossfade)) + 1)
+    inputs = sum((["-i", str(src)] for _ in range(copies)), [])
+    chain, last = [], "[0:a]"
+    for k in range(1, copies):
+        out = f"[x{k}]"
+        chain.append(f"{last}[{k}:a]acrossfade=d={crossfade}:c1=tri:c2=tri{out}")
+        last = out
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(chain),
+                    "-map", last, "-t", f"{length + 0.5:.2f}", "-c:a", "libmp3lame", "-q:a", "3", str(dst)], check=True)
+
+
+def check_continuity(ep, ep_dir):
+    """Teasers stay visual: an episode that sets "next" shows that prop in its last scene, and the episode after it
+    brings the same prop back in its first scene (EP 02 ends on the sleep moon, so EP 03 opens with it)."""
+    errors = []
+    prop_kinds = lambda scene: {p.get("kind") for p in scene.get("props", []) if isinstance(p, dict)}
+    nxt = ep.get("next")
+    if nxt is not None:
+        if not (isinstance(nxt, dict) and isinstance(nxt.get("topic"), str) and nxt.get("prop") in scene_types.PROP_KINDS):
+            errors.append(f"'next' must be like {{\"topic\": \"sleep tracking\", \"prop\": \"sleep\"}} with prop one of {list(scene_types.PROP_KINDS)}")
+        elif nxt["prop"] not in prop_kinds(ep["scenes"][-1]):
+            errors.append(f"the ending teases '{nxt['topic']}' but the last scene ({ep['scenes'][-1]['id']}) has no "
+                          f"{nxt['prop']} prop; add {{\"kind\": \"{nxt['prop']}\", \"at\": \"cN\"}} on the line that names it")
+    m = re.fullmatch(r"ep(\d+)", ep_dir.name)
+    prev_file = ep_dir.parent / f"ep{int(m[1]) - 1:02d}" / "episode.json" if m and int(m[1]) > 1 else None
+    if prev_file and prev_file.exists():
+        teased = (json.loads(prev_file.read_text(encoding="utf-8")).get("next") or {})
+        if teased.get("prop") and teased["prop"] not in prop_kinds(ep["scenes"][0]):
+            errors.append(f"{prev_file.parent.name} ended teasing '{teased.get('topic')}' with the {teased['prop']} prop; "
+                          f"open this episode's first scene ({ep['scenes'][0]['id']}) with the same prop so the payoff matches the teaser")
+    if errors:
+        fail("\n  ".join(errors))
 
 
 def check_clip_files(ep, ep_dir):
@@ -618,6 +736,9 @@ def write_project(ep, ep_dir, voice_durations, voice_dir=None):
     build_dir = ep_dir / "build"
     shutil.rmtree(build_dir, ignore_errors=True)
     shutil.copytree(TEMPLATE, build_dir, ignore=shutil.ignore_patterns("scripts", "thumbnail.html"))
+    music = TEMPLATE / "assets" / ep["music"]["file"]
+    if duration_of(music) < ep["duration"]:  # a long film: loop the bed instead of letting it stop halfway
+        loop_music(music, build_dir / "assets" / ep["music"]["file"], ep["duration"])
     (build_dir / "index.html").write_text(render_html(ep, voice_durations), encoding="utf-8")
     # the timings actually used, for checking a derived episode without reading the HTML
     (build_dir / "episode.resolved.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -717,13 +838,14 @@ def main():
     check_unlocked(source, ep_id)
     check_shape(source)
     check_clip_files(source, ep_dir)
+    check_continuity(source, ep_dir)
     dry ="--dry" in sys.argv
     voice_dir = ep_dir / "out" / "dry-voice" if dry else None  # out/ is gitignored: a dry run never touches voice/
     if dry:
         shutil.rmtree(voice_dir, ignore_errors=True)
     durations, alignments = ensure_voice(source, ep_dir, need_alignment=is_derived(source), voice_dir=voice_dir,
                                          synth=silent_take if dry else None)
-    ep = place_clips(resolve_episode(source, durations, alignments), ep_dir)
+    ep = assign_looks(place_clips(resolve_episode(source, durations, alignments), ep_dir))
     for warning in episode_warnings(source, ep):
         print(f"warning: {warning}")
     build_dir = write_project(ep, ep_dir, durations, voice_dir)

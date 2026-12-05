@@ -65,8 +65,9 @@ staggers correctly. Times in state files are UTC; messages show the `timezone` a
 
 ## `episodes/epNN/episode.json`
 
-An episode is 1 to 10 scenes, in any order, each one of eight types (`hook`, `day`, `app`, `cta`, `list`, `quote`,
-`compare`, `stat`). A typical film opens with a `hook` and closes with a `cta`. `build.py` checks every scene's shape
+An episode is 1 to 16 scenes, in any order, each one of eleven types (`hook`, `day`, `app`, `cta`, `list`, `quote`,
+`compare`, `stat`, `code`, `steps`, `chart`). Length follows the narration: a 25-second script makes a 25-second film,
+a 2-minute script a 2-minute one, and the music bed loops to cover it. A typical film opens with a `hook` and closes with a `cta`. `build.py` checks every scene's shape
 before paying for any voice, and the error names the scene and the field, for example
 `scene list (list): items[0].text is 31 characters, the limit is 30 (it would overflow the frame)`.
 
@@ -77,10 +78,11 @@ Top level:
 | `number` | yes | Integer episode number. |
 | `title` | yes | Used as the post text when there is no `caption` or `posts` block, and as the default YouTube title. |
 | `music` | yes | `{"file": "music/lofi-bed.mp3", "volume": 0.09, "fadeIn": 0.6, "fadeOut": 1.5}`; file is under `template/assets/`. |
-| `scenes` | yes | 1 to 10 scenes of the types below. |
+| `scenes` | yes | 1 to 16 scenes of the types below. |
 | `sfx` | yes | `[[name, time, volume], ...]`. Names: `whoosh key pop tick success ding page scribble scribble-short`. `time` is absolute seconds or an anchor (below). Use `[]` for none. |
 | `duration` | explicit timing only | Film length in seconds. |
 | `caption` | no | One post text for every platform. Falls back to `title`. |
+| `next` | no | What the ending teases: `{"topic": "sleep tracking", "prop": "sleep"}`. The last scene must show that prop, and the next episode's first scene must bring it back (see Visual continuity). |
 | `posts` | no | Per-platform post text, see below. |
 | `thumbnail` | no | `{"headline", "command", "cards", "note"}`, all optional: headline (same `*teal*` / `_italic_` markup; defaults to the first scene headline, then the title), a terminal line, up to 3 `[label, value]` cards, a ✓ note. Rendered to `out/epNN-thumbnail.jpg` and burned into frame 0 of the mp4, so TikTok and Instagram (which default the cover to frame 0) show it. Upload the jpg to YouTube Studio for the Short. |
 | `voiceTakes` | no | `"single"` (channel default): the whole script is voiced in **one** ElevenLabs request and cut into scenes halfway through the pauses, so tone and pace carry across scenes. `"scene"`: one request per scene (the old behavior). |
@@ -135,7 +137,7 @@ Pushing a new or changed file in `clips/` rebuilds that episode, the same as edi
 
 ### Scene types
 
-All eight fit 1080x1920 with the same fonts, colors and caption pills. Text limits keep a line from overflowing.
+All eleven fit 1080x1920 with the same fonts, colors and caption pills. Text limits keep a line from overflowing.
 
 #### `hook`: headline plus a typed terminal line
 
@@ -144,6 +146,7 @@ All eight fit 1080x1920 with the same fonts, colors and caption pills. Text limi
 | `headline` | Big headline. |
 | `command` | The line typed into the terminal. |
 | `termAt`, `typeAt` | Beats: terminal appears, typing starts. |
+| `output`, `outputAt` | Optional second terminal line (28 characters) and when it prints. A time in it, like `expires in 1:59:59`, counts down second by second until the scene ends. |
 
 ```json
 {"id": "hook", "type": "hook", "headline": "I built an app *for my* _baby_", "command": "git commit -m \"new baby\"",
@@ -263,6 +266,108 @@ All eight fit 1080x1920 with the same fonts, colors and caption pills. Text limi
  "valueAt": "c1", "labelAt": "c2"}
 ```
 
+#### `code`: an editor window that types itself
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Headline. |
+| `file` | Optional file name in the title bar (24 characters). |
+| `lines` | 2 to 9 lines of code, 38 characters each; `""` is a blank line. Comments, strings, keywords, numbers and object keys are coloured. |
+| `linesAt` | Beat: the first line starts typing; the rest follow one after another. |
+| `highlights` | Optional, up to 3: `[{"line": 0, "at": "c2"}]` lights up a line (0 = first). |
+
+```json
+{"id": "dev", "type": "code", "headline": "Rules as *config*", "file": "milk-rules.ts",
+ "captions": ["Dev lesson:", "the rules live in config,", "and history is append-only."],
+ "lines": ["const MILK_RULES = {", "  fresh: { room: '4h', fridge: '4d' },", "  thawed: { fridge: '24h' },", "};", "",
+           "events.push({ status: 'expired' });"],
+ "linesAt": "c0+0.3", "highlights": [{"line": 1, "at": "c1"}, {"line": 5, "at": "c2"}]}
+```
+
+#### `steps`: numbered dots joined by a rail that draws itself
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Headline. |
+| `steps` | 2 to 5 of `{"text", "sub", "at"}`: `text` up to 26 characters, optional `sub` up to 36. When a step arrives, the rail draws down to it and the step before fills in. |
+
+```json
+{"id": "flow", "type": "steps", "headline": "Every bottle, a _timeline_",
+ "captions": ["Pumped,", "into the fridge,", "warmed,", "then the clock runs."],
+ "steps": [{"text": "Pumped", "sub": "2:10 pm", "at": "c0"}, {"text": "Fridge", "sub": "4 days left", "at": "c1"},
+           {"text": "Warmed", "sub": "2 hours left", "at": "c2"}, {"text": "Expired", "sub": "goes to bath time", "at": "c3"}]}
+```
+
+#### `chart`: bars that grow to their values
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Headline. |
+| `bars` | 2 to 5 of `{"label", "value", "at"}`: `label` up to 10 characters, `value` a number (heights are relative to the largest). |
+| `prefix`, `suffix` | Optional, up to 4 characters each, around every value. |
+| `highlight` | Optional bar index drawn in teal. |
+
+```json
+{"id": "sleep", "type": "chart", "headline": "Sleep, _week one_", "suffix": "h",
+ "captions": ["Monday, four hours.", "Wednesday, three.", "Saturday? Six. A miracle."],
+ "bars": [{"label": "Mon", "value": 4, "at": "c0"}, {"label": "Wed", "value": 3, "at": "c1"}, {"label": "Sat", "value": 6, "at": "c2"}],
+ "highlight": 2}
+```
+
+### Props: visuals for the quiet stretches
+
+Any scene can add up to 4 `props` for moments where the voice keeps talking over a still screen. `build.py` warns
+when that happens: any stretch over 5 seconds of narration with nothing new on screen is named with its scene and
+timing, so fill it with a prop, another item, or split the scene.
+
+| Kind | Fields | What it shows |
+| --- | --- | --- |
+| `clock` | `at`, optional `endAt`, `label` (12 characters), `place` (`top` default, or `center`) | An analog clock whose hands race (time passing). `top` sits above a hook or cta headline. |
+| `sleep` | `at`, optional `endAt`, `label` (12 characters), `place` (`top` default, or `center`) | A sleepy crescent moon rocking like a cradle, z's floating up, stars twinkling. For naps, bedtime, sleep tracking. |
+| `source` | `at`, optional `endAt`, `name` (30 characters), `detail` (44) | A document card with a highlighter swipe across the name. Several stack; give them an `endAt` before the scene's own cards arrive. |
+
+```json
+{"id": "rules", "type": "list", "headline": "The *CDC* _rulebook_",
+ "captions": ["I read the rulebook.", "The CDC,", "and the Academy of Breastfeeding Medicine.", "Fresh milk: 4 hours out,", "4 days in the ref."],
+ "props": [{"kind": "source", "name": "CDC", "detail": "Breast Milk Storage and Preparation", "at": "c1", "endAt": "c3"},
+           {"kind": "source", "name": "ABM Protocol #8 (2017)", "detail": "Academy of Breastfeeding Medicine", "at": "c2", "endAt": "c3"}],
+ "items": [{"text": "Fresh: 4h out", "at": "c3"}, {"text": "Ref: 4 days", "at": "c4"}]}
+```
+
+### Visual continuity
+
+When an ending names the next episode ("Next up, sleep tracking"), it shows a visual for that topic, and the next
+episode opens on the same visual, so the teaser and the payoff match. Set `next` in episode.json and `build.py`
+enforces both halves: it refuses an ending without the prop, and an opening that drops a prop the previous episode
+teased. Props by topic so far:
+
+| Topic | Prop | First used |
+| --- | --- | --- |
+| Sleep, naps, bedtime, sleep tracking | `sleep` (rocking moon, z's, stars) | EP 02 ending |
+| Timers, expiry, "3 a.m." moments | `clock` | EP 02 hook |
+| Rules, studies, guidelines | `source` | EP 02 rulebook |
+
+A topic with no fitting prop gets a new prop kind (a code change to `scenes.py` and the template), added to this table.
+
+### Motion, transitions and backgrounds
+
+Every scene, whatever its type, has three looks. Name them in the scene when one fits the moment; leave them out and
+`build.py` picks one that suits the type and that no other scene in the episode uses yet (only when a pool runs out
+does a look come back, and never twice in a row). The picks also shift with the episode number, so back-to-back
+episodes differ. `episodes/epNN/build/episode.resolved.json` shows what every scene got.
+
+| Field | Choices |
+| --- | --- |
+| `motion` | How the headline and main elements come in: `rise` (float up, calm), `pop` (spring from small, numbers), `slide` (sweep from the side, lists), `mask` (wipe up from behind a line, editorial), `blur` (come into focus, reflective), `flip` (flip down on a hinge, reveals), `type` (typed, techy), `drop` (drop in and settle, lively). |
+| `transition` | How this scene replaces the one before: `fade`, `push-up`, `push-down`, `zoom`, `zoom-out`, `rise`, `sweep` (a teal panel sweeps across). The first scene just fades in. |
+| `bg` | Decoration on the dotted paper: `plain`, `rings`, `doodles`, `grid` (graph paper), `blobs`, `tape` (washi tape). |
+
+While the narration runs, every scene keeps moving: the content drifts and swells slightly and the decoration drifts
+the other way, so a long scene never freezes.
+
+For example, a stat scene that should spring in, zoom over the scene before and sit on soft blobs gets
+`"motion": "pop", "transition": "zoom", "bg": "blobs"` next to its other fields.
+
 #### The demo episode
 
 `episodes/_demo/episode.json` uses every new type, with text near the limits, as a layout test. Episode folders whose
@@ -302,7 +407,7 @@ original per-scene `eleven_multilingual_v2` takes. Editing this file re-voices a
 
 `build.py` refuses layouts known to break the frame: more than 2 `taps` in an `app` scene (a third row hides under the
 speech bubble) and a `cta` headline over 16 visible characters (it wraps into the handle). It warns, without failing,
-on audio tag overuse and on films over 60 seconds.
+on audio tag overuse and on films over 3 minutes (YouTube posts those as regular videos, not Shorts).
 
 ## `briefs/`
 

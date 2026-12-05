@@ -10,8 +10,30 @@ Beats: a key named "at" or ending in "At" is seconds from the scene start (a num
 import re
 
 BEAT = re.compile(r"c(\d+)([+-]\d+(?:\.\d+)?)?")
-SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat"]
-MAX_SCENES = 10  # the progress bar has one segment per scene
+SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", "code", "steps", "chart"]
+MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
+
+# Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
+# (until a pool runs out), and the order shifts with the episode number so back-to-back episodes differ.
+MOTIONS = {  # how the scene's headline and main elements come in
+    "rise": "words and cards float up (calm, the classic look)",
+    "pop": "words and cards spring in from small (playful, good for numbers)",
+    "slide": "words and cards sweep in from the side (momentum, lists)",
+    "mask": "words wipe up from behind a line, cards unfold from the top (clean, editorial)",
+    "blur": "words and cards come into focus (soft, reflective)",
+    "flip": "words and cards flip down on a hinge (snappy, reveals)",
+    "type": "words appear like typing, cards step in (techy, code)",
+    "drop": "words and cards drop in and settle (lively, app moments)",
+}
+TRANSITIONS = {  # how this scene replaces the one before it (the first scene just fades in)
+    "fade": "crossfade", "push-up": "the new page pushes the old one up", "push-down": "the new page pushes the old one down",
+    "zoom": "the old page zooms past, the new one settles in", "zoom-out": "the old page shrinks away, the new one lands from close up",
+    "rise": "the old page lifts off, the new one rises in", "sweep": "a teal panel sweeps up across the cut",
+}
+BGS = {  # light decoration on the dotted paper, drifting slowly
+    "plain": "just the dots", "rings": "big faint rings", "doodles": "small hand-drawn marks",
+    "grid": "graph-paper lines", "blobs": "soft tinted circles", "tape": "washi-tape strips in the corners",
+}
 
 # Keys every scene of a type must have. The four original types are only checked for presence.
 REQUIRED = {
@@ -23,6 +45,9 @@ REQUIRED = {
     "quote": ["quote", "by", "quoteAt", "byAt"],
     "compare": ["headline", "left", "right"],
     "stat": ["headline", "value", "label", "valueAt", "labelAt"],
+    "code": ["headline", "lines", "linesAt"],
+    "steps": ["headline", "steps"],
+    "chart": ["headline", "bars"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -30,6 +55,10 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "compare.items": (1, 4), "compare.title": 14, "compare.text": 30,
     "app.taps": 2, "cta.headline": 16,
     "stat.value": 8, "stat.label": 40, "stat.affix": 4,
+    "code.lines": (2, 9), "code.line": 38, "code.file": 24, "code.highlights": (1, 3),
+    "steps.steps": (2, 5), "steps.text": 26, "steps.sub": 36,
+    "chart.bars": (2, 5), "chart.label": 10, "chart.affix": 4,
+    "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
 
@@ -153,6 +182,91 @@ def check_cta(scene, c):
         c.error("headline", f"is {len(visible)} characters, the limit is {LIMITS['cta.headline']} (it wraps into the handle)")
 
 
+def check_code(scene, c):
+    lines = c.entries(scene, "lines", "", LIMITS["code.lines"])
+    for i, line in enumerate(lines):
+        if not isinstance(line, str):
+            c.error(f"lines[{i}]", "must be text (an empty string is a blank line)")
+        elif len(line) > LIMITS["code.line"]:
+            c.error(f"lines[{i}]", f"is {len(line)} characters, the limit is {LIMITS['code.line']} (it would run off the editor)")
+    c.text(scene, "file", "", LIMITS["code.file"], required=False)
+    if "highlights" in scene:
+        for i, h in enumerate(c.entries(scene, "highlights", "", LIMITS["code.highlights"])):
+            if not isinstance(h, dict) or not isinstance(h.get("line"), int) or not 0 <= h["line"] < len(lines):
+                c.error(f"highlights[{i}]", f"must be like {{\"line\": 0, \"at\": \"c2\"}} with line 0..{max(len(lines) - 1, 0)}")
+            else:
+                c.has_beat(h, "at", f"highlights[{i}].")
+
+
+def check_steps(scene, c):
+    for i, step in enumerate(c.entries(scene, "steps", "", LIMITS["steps.steps"])):
+        where = f"steps[{i}]."
+        if not isinstance(step, dict):
+            c.error(f"steps[{i}]", "must be an object like {\"text\": \"...\", \"at\": \"c0\"}")
+            continue
+        c.text(step, "text", where, LIMITS["steps.text"])
+        c.text(step, "sub", where, LIMITS["steps.sub"], required=False)
+        c.has_beat(step, "at", where)
+
+
+def check_chart(scene, c):
+    bars = c.entries(scene, "bars", "", LIMITS["chart.bars"])
+    for i, bar in enumerate(bars):
+        where = f"bars[{i}]."
+        if not isinstance(bar, dict):
+            c.error(f"bars[{i}]", "must be an object like {\"label\": \"Mon\", \"value\": 4, \"at\": \"c1\"}")
+            continue
+        c.text(bar, "label", where, LIMITS["chart.label"])
+        if not (is_number(bar.get("value")) and bar["value"] >= 0):
+            c.error(f"{where}value", "must be a number, 0 or more")
+        c.has_beat(bar, "at", where)
+    if bars and all(isinstance(b, dict) and is_number(b.get("value")) for b in bars) and max(b["value"] for b in bars) <= 0:
+        c.error("bars", "need at least one value above 0")
+    for key in ("prefix", "suffix"):
+        c.text(scene, key, "", LIMITS["chart.affix"], required=False)
+    if "highlight" in scene and not (isinstance(scene["highlight"], int) and 0 <= scene["highlight"] < len(bars)):
+        c.error("highlight", f"must be a bar index 0..{max(len(bars) - 1, 0)}")
+
+
+TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
+PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
+              "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
+              "sleep": "a sleepy crescent moon that rocks, with z's floating up and twinkling stars; optional label"}
+PROP_PLACES = ("top", "center")
+
+
+def check_hook(scene, c):
+    if "output" in scene:
+        c.text(scene, "output", "", LIMITS["hook.output"])
+        c.has_beat(scene, "outputAt", "")
+
+
+def check_props(scene, c):
+    """Optional on every type: extra visuals for stretches where the voice talks over a still screen."""
+    if "props" not in scene:
+        return
+    for i, prop in enumerate(c.entries(scene, "props", "", LIMITS["props"])):
+        where = f"props[{i}]."
+        if not isinstance(prop, dict) or prop.get("kind") not in PROP_KINDS:
+            c.error(f"props[{i}]", f"must be an object with \"kind\" one of {list(PROP_KINDS)}")
+            continue
+        c.has_beat(prop, "at", where)
+        if prop["kind"] in ("clock", "sleep"):
+            c.text(prop, "label", where, LIMITS["prop.label"], required=False)
+            if prop.get("place", "top") not in PROP_PLACES:
+                c.error(f"{where}place", f"must be one of {list(PROP_PLACES)}")
+        else:
+            c.text(prop, "name", where, LIMITS["source.name"])
+            c.text(prop, "detail", where, LIMITS["source.detail"], required=False)
+
+
+def check_looks(scene, c):
+    """Optional motion / transition / bg names (see MOTIONS, TRANSITIONS, BGS)."""
+    for key, pool in (("motion", MOTIONS), ("transition", TRANSITIONS), ("bg", BGS)):
+        if key in scene and scene[key] not in pool:
+            c.error(key, f"must be one of {list(pool)}")
+
+
 CLIP_FILE = re.compile(r"[\w.-]+\.(mp4|webm|mov)")
 CLIP_PLACES = ("card", "full")
 MAX_CLIPS = 3
@@ -181,7 +295,8 @@ def check_clips(scene, c):
             c.error(f"{where}.from", "must be seconds into the clip, 0 or more")
 
 
-CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat}
+CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
+          "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook}
 
 
 def validate(scene):
@@ -195,5 +310,7 @@ def validate(scene):
     if scene["type"] in CHECKS:
         CHECKS[scene["type"]](scene, c)
     check_clips(scene, c)
+    check_looks(scene, c)
+    check_props(scene, c)
     check_every_beat({k: v for k, v in scene.items() if k != "captions"}, c)
     return c.errors
