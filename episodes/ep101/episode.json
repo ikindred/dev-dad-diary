@@ -5,9 +5,9 @@
   "seriesNumber": 1,
   "thumbnail": {
     "headline": "Standup in *five*. Brain: _404_.",
-    "note": "Works in Claude or ChatGPT"
+    "note": "Claude + Jira + GitHub"
   },
-  "caption": "Kyra is one month old. Four night feeds. Standup in five minutes, and I couldn't remember yesterday.\n\nSo I screenshotted my board, dumped my messy notes into Claude, and asked: \"Turn this into a 3-line standup: Yesterday / Today / Blockers. Plain words my PM will get. Each line under 15 words.\"\n\nDevs: paste your git log instead of a screenshot.\n\nWorks in Claude or ChatGPT.\n\n#devdaddiaryph",
+  "caption": "Kyra is one month old. Four night feeds. Standup in five minutes, and I couldn't remember yesterday.\n\nSo I asked Claude, connected to my Jira and GitHub: \"Check my Jira tickets and my commits from yesterday. Write my 3-line standup: Yesterday / Today / Blockers. Plain words my PM will get. Each line under 15 words.\"\n\nNo connectors? Attach a screenshot of your board and type a quick brain dump instead.\n\n#devdaddiaryph",
   "next": {
     "topic": "bedtime story",
     "prop": "sleep"
@@ -102,31 +102,33 @@
       "type": "chat",
       "transition": "fade",
       "app": "Claude",
-      "promptAt": 0.6,
+      "promptAt": "c1",
       "prompt": [
-        "📎 jira-board.png",
-        "Standup in 5. Zero sleep.",
-        "My ramble: login bug fixed?",
-        "reviewed 2 PRs… webhook today",
-        "→ 3-line standup:",
-        "Yesterday / Today / Blockers",
-        "Plain words. Short lines."
+        "🔌 Jira ✓ · GitHub ✓",
+        "",
+        "Check my Jira tickets and",
+        "my commits from yesterday.",
+        "Write my 3-line standup:",
+        "Yesterday / Today / Blockers."
       ],
       "captions": [
         {
           "say": "So I opened Claude.",
           "show": "So I opened *Claude.*"
         },
-        "Screenshot ng Jira board ko,",
         {
-          "say": "tapos nag-ramble ako.",
-          "show": "tapos *nag-ramble ako.*"
+          "say": "Naka-connect siya sa Jira at GitHub ko.",
+          "show": "Connected sa *Jira at GitHub* ko."
         },
         {
-          "say": "Turn this into a three-line standup.",
-          "show": "Turn this into a 3-line standup."
+          "say": "Isang tanong lang: write my standup.",
+          "show": "Isang tanong lang: *write my standup.*"
         },
-        "Yesterday, today, blockers."
+        "Binasa niya 'yung tickets ko,",
+        {
+          "say": "at 'yung commits ko kahapon.",
+          "show": "at *'yung commits ko kahapon.*"
+        }
       ],
       "clips": [
         {
@@ -147,7 +149,13 @@
           "w": 420,
           "from": 2.6
         }
-      ]
+      ],
+      "reply": [
+        "↳ Reading 3 Jira tickets…",
+        "↳ Checking yesterday's commits…",
+        "✓ Standup ready."
+      ],
+      "replyAt": "c3"
     },
     {
       "id": "story",
@@ -257,8 +265,8 @@
       "captions": [
         "The prompt is in the description.",
         {
-          "say": "It works in Claude, or ChatGPT.",
-          "show": "Works in *Claude or ChatGPT.*"
+          "say": "Claude, connected to Jira and GitHub.",
+          "show": "*Claude* + Jira + GitHub."
         },
         {
           "say": "Ilang oras tulog mo kagabi? Comment below.",
