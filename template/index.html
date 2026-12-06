@@ -382,6 +382,12 @@
       .doodle #cap .c { background: none; padding: 0; white-space: normal; text-align: center; font-size: 52px; line-height: 1.25; align-self: end; }
       .doodle #cap .c span { background: var(--ink); color: var(--bg); padding: 6px 18px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
       .doodle #cap b.ac, .doodle #cap b.it { color: var(--amber); }
+      /* top safe zone (doodle): TikTok, Reels and Shorts cover the top ~290 px with tabs, search and the status bar.
+         The logo and pill sit at y≈290, and every scene (and its clips) is drawn into #safe, a 0.908 scale of the
+         1080x1920 design that moves design y 250 down to 370 and keeps the bottom where it was (design 1560 -> 1560). */
+      .doodle #hdr { top: 290px; }
+      .doodle #pill { top: 296px; }
+      #safe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(50px, 143px) scale(0.908); }
     </style>
   </head>
   <body>
@@ -1230,13 +1236,20 @@ __AUDIO__
         },
       };
 
-      // scenes: one sheet per scene, under the shared chrome (bar, brand, count, captions)
+      // scenes: one sheet per scene, under the shared chrome (bar, brand, count, captions). In the doodle look they go
+      // into #safe (see the safe-zone CSS) together with the clips, so nothing important sits under the platforms' UI.
+      let STAGE = $("root");
+      if (DOODLE) {
+        STAGE = el(""); STAGE.id = "safe"; $("root").insertBefore(STAGE, $("bar"));
+        document.querySelectorAll("video.vclip").forEach((v) => STAGE.appendChild(v));
+      } else STAGE = { appendChild: (n) => $("root").insertBefore(n, $("bar")) };
       const boxes = [];
       SC.forEach((sc, i) => {
         const box = el("scene"); box.id = "s" + (i + 1);
         const bg = sc.bg || "plain", deco = el("deco " + bg, DECO[bg]()), inner = el("inner");
         box.append(deco, inner);
-        $("root").insertBefore(box, $("bar"));
+        STAGE.appendChild(box);
+        if (DOODLE) box.style.background = "none"; // the dotted paper comes from #root; a scaled copy would show its edge
         mo = MOTION[sc.motion] || MOTION.rise;
         sc.end = i + 1 < N ? SC[i + 1].start : E.duration;
         BUILD[sc.type](sc, inner, sc.start);

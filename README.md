@@ -673,6 +673,13 @@ timing, so fill it with a prop, another item, or split the scene.
  "items": [{"text": "Fresh: 4h out", "at": "c3"}, {"text": "Ref: 4 days", "at": "c4"}]}
 ```
 
+### Safe zone (doodle look)
+
+TikTok, Instagram Reels and YouTube Shorts draw their tabs, search and the status bar over the top ~290 px. In the
+doodle look the logo and series pill sit at y≈290, and every scene and clip is drawn into `#safe`, a 0.908 scale of
+the 1080x1920 design (design y 250 lands on 370, the bottom stays at 1560). Captions are unchanged. Scene types
+still design on the full frame.
+
 ### Visual continuity
 
 When an ending names the next episode ("Next up, sleep tracking"), it shows a visual for that topic, and the next
