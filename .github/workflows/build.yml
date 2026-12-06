@@ -100,6 +100,8 @@ jobs:
             "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendDocument"
       - name: Send review text to Telegram
         run: python3 preview.py "$EP" # exact post text per platform, recommended times, reply commands
+      - name: Queue auto-post
+        run: python3 autopost.py queue "$EP" # only "autoPublish": true episodes; 30-minute hold window, then poll.py posts
       - name: Report failure to Telegram
         if: failure()
         env:

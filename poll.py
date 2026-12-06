@@ -6,6 +6,8 @@
   approve epNN YYYY-MM-DD HH:mm     that time (schedule.json timezone, Manila), all three networks
   approve epNN epMM ...             batch at recommended slots, staggered one per network per day
   reject epNN: note                 open a GitHub issue carrying the note
+  hold epNN                         stop a queued auto-post (autopost.py), it then waits for approve
+  pause / resume                    stop / restart every auto-post
   anything else                     append to ideas.md and push it
 
 Only messages from TELEGRAM_CHAT_ID are read. Needs TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID and, for approve and
@@ -26,13 +28,16 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import autopost
 import build
 import schedule
 
 ROOT = Path(__file__).resolve().parent
 IDEAS = ROOT / "ideas.md"
 MESSAGE_LIMIT = 4000  # Telegram caps a message at 4096 characters
-COMMAND_WORD = re.compile(r"^/?(approve|reject)\b", re.I)
+COMMAND_WORD = re.compile(r"^/?(approve|reject|hold)\b", re.I)
+HOLD = re.compile(r"^/?hold(?:@\w+)?\s+(ep\d{2,})\s*$", re.I)
+TOGGLE = re.compile(r"^/?(pause|resume)(?:@\w+)?\s*$", re.I)
 APPROVE = re.compile(r"^/?approve(?:@\w+)?\s+(.+)$", re.I | re.S)
 REJECT = re.compile(r"^/?reject(?:@\w+)?\s+(ep\d{2,})(?:\s*:\s*(.*))?$", re.I | re.S)
 EPISODE = re.compile(r"ep\d{2,}", re.I)
@@ -61,7 +66,9 @@ def command_help(ep="epNN", other="epMM"):
         f"approve {ep} now  (publish immediately)\n"
         f"approve {ep} YYYY-MM-DD HH:mm  (that Manila time, all 3 platforms)\n"
         f"approve {ep} {other} ...  (batch, recommended slots, staggered)\n"
-        f"reject {ep}: note"
+        f"reject {ep}: note\n"
+        f"hold {ep}  (stop its auto-post)\n"
+        f"pause / resume  (all auto-posts)"
     )
 
 
@@ -99,6 +106,12 @@ def classify(text):
     match = REJECT.match(text)
     if match:
         return "reject", match.group(1).lower(), (match.group(2) or "").strip()
+    match = HOLD.match(text)
+    if match:
+        return "hold", match.group(1).lower(), None
+    match = TOGGLE.match(text)
+    if match:
+        return match.group(1).lower(), None, None
     if COMMAND_WORD.match(text):
         return "usage", None, None  # "approve ep01 thanks" is a typo, not an idea
     return "idea", text, None
@@ -154,8 +167,50 @@ def add_idea(text):
     return "Saved to ideas.md."
 
 
+def autopost_change(change, message):
+    run("git pull", ["git", "pull", "--rebase"])
+    state = autopost.load()
+    answer = change(state)
+    autopost.save(state)
+    autopost.commit(message)
+    return answer
+
+
+def hold(ep):
+    def change(state):
+        autopost.hold(state, ep)
+        return f"{ep} held. It won't auto-post; send 'approve {ep}' when you want it out."
+    return autopost_change(change, f"chore: hold {ep}")
+
+
+def toggle(kind):
+    def change(state):
+        state["paused"] = kind == "pause"
+        return "Auto-posting paused. Nothing goes out until 'resume'." if kind == "pause" else "Auto-posting resumed."
+    return autopost_change(change, f"chore: {kind} auto-posting")
+
+
+def post_due(chat):
+    """Publish every queued auto-post whose hold window has passed (one dispatch per episode, 'now')."""
+    state = autopost.load()
+    for ep in autopost.due(state, now()):
+        try:
+            run("publish dispatch", ["gh", "workflow", "run", "publish.yml", "-f", f"episodes={ep}", "-f", "when=now"])
+        except RuntimeError as err:
+            reply(chat, f"{ep} auto-post failed to start: {err}")
+            continue
+        autopost.mark_posted(state, ep, now())
+        autopost.save(state)
+        autopost.commit(f"chore: auto-post {ep}")
+        reply(chat, f"{ep} hold window passed: publishing now. I will confirm the times.")
+
+
 def handle(text):
     kind, arg, note = classify(text)
+    if kind == "hold":
+        return hold(arg)
+    if kind in ("pause", "resume"):
+        return toggle(kind)
     if kind == "approve":
         return approve(*arg)
     if kind == "reject":
@@ -215,6 +270,7 @@ def main():
         reply(chat, answer)
     if updates:
         api("getUpdates", offset=updates[-1]["update_id"] + 1, limit=1, timeout=0)
+    post_due(chat)  # after the messages, so a 'hold' or 'pause' sent in this window wins
     print(f"polled {len(updates)} update(s)")
 
 

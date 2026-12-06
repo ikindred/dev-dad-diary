@@ -1,0 +1,54 @@
+# AI Dad Hacks automation (scheduled runs)
+
+Two scheduled Claude runs a day make one AI Dad Hacks episode each and push it. GitHub builds it (voice, render),
+the Telegram bot sends the preview, and the episode auto-posts to Facebook, Instagram and TikTok 30 minutes later
+unless Kindred replies `hold epNN` (one episode) or `pause` (everything, until `resume`). YouTube stays manual.
+
+| Run (Manila) | Posts around | Topic mood |
+| --- | --- | --- |
+| 5:37 AM | ~7:15 AM | morning: plan the day, mornings, errands, work-from-home |
+| 6:43 PM | ~8:30 PM | evening: wind-down, night shift, prep for tomorrow, memories |
+
+Every day, weekends included. A run that can't make an episode that really works pushes nothing and says why.
+
+## Steps for one run (follow in order, stop at any failed gate)
+
+1. **Read the rules first:** `CLAUDE.md`, README sections "AI Dad Hacks must really work", "Fresh components",
+   "AI Dad Hacks rules", and `state/topics.md` (every topic already used, with its lane and tools).
+2. **Pick a topic.** It must be new (not in `state/topics.md`, not a near-duplicate), in the lane after the last
+   one used (rotation below), and fit the run's mood. A real problem of parents of a newborn/baby (Kindred's
+   daughter Kyra is one month old in December 2026; adjust as she grows), solved with Claude, Claude plus a
+   connector or another app, or another tool. It must work for an ordinary parent on a **free plan**, from a phone,
+   with no coding. Never medical topics (fever, dosing, symptoms, rashes, sleep training safety, feeding amounts),
+   never money advice beyond simple budgeting, never anything that needs a real person's private data.
+   Lanes, in rotation: meals & grocery · sleep & night shifts · money & budget · home logistics · parent
+   teamwork · milestones & memories · work-from-home parent · learning on the go.
+3. **Research it in official docs** (support.claude.com, claude.com, docs.claude.com, code.claude.com; the other
+   tool's own help center; help.openai.com for any ChatGPT claim). Confirm every step a viewer would do: where the
+   button is on mobile, which plan, limits, languages (Claude dictation has no Tagalog: on-screen dictated words are
+   English). Say "Works in Claude or ChatGPT" only if both are confirmed. If a step can't be confirmed, change the
+   hack or pick another topic.
+4. **Write the episode** as `episodes/epNNN/episode.json` (next free number from ep103) plus `briefs/epNNN.md`:
+   `"series": "adh"`, next `"seriesNumber"`, `"autoPublish": true`, Taglish narration (~60/40, numbers in English
+   words, 1–3 natural audio tags), 45–60 s, narration at most ~1,100 characters (ElevenLabs credits). End with a
+   specific comment question, then "And follow the diary." No next-episode tease. Caption: one or two short lines,
+   then the prompt. Kyra is a girl (she/her); the mom is drawn as a woman (`"look": "woman"` where a type has it).
+   Prices are labeled estimates. Food: food-safety words where cooking or leftovers appear.
+5. **Build fresh components.** Every scene type except `outro` must be one no other AI Dad Hacks episode uses
+   (`build.py` enforces it): add 4–5 new types to `scenes.py` (SCENE_TYPES, REQUIRED, LIMITS, check, CHECKS), draw
+   them in `template/index.html` (CSS + `BUILD.<type>`), add each to `SELF_PACED` in `build.py`, document each in
+   README with a valid `{"id": ...}` example and the owners table. Give every scene a Clawd act (`clawd/acts/`),
+   chain two acts when a scene runs over ~8 s. Keep content above y≈1230 where Clawd stands.
+6. **Separate review.** A fresh agent that didn't write the episode re-checks every claim against the sources
+   (and food safety or prices where relevant). Apply its fixes. Fill `"verified"` (checked, worksIn, sources,
+   claims, review with `"by": "subagent"`). A review that can't confirm the hack = no push.
+7. **Checks:** every `tests/test_*.py` passes; `python3 build.py epNNN --dry` passes with no warnings left;
+   `python3 scripts/frames.py epNNN` and look at every frame (nothing overlapping, cut off, empty or unreadable;
+   emoji render; captions readable). Fix and re-check.
+8. **Ship:** add a line to `state/topics.md`, commit everything (author Claude, with the session trailer), and push
+   to `main`. The push starts the build; nothing else is needed.
+9. **Report** (final message of the run): episode id, title, the hack in one line, where it works, and the review
+   verdict. If the run stopped at a gate, say which and why.
+
+If GitHub `main` moved, pull with rebase first. Never edit published episodes (`"locked": true`), never touch
+`state/schedule.json` or `published.json`, never change secrets or workflows from a scheduled run.

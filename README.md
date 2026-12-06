@@ -43,11 +43,19 @@ Reply to the bot in the configured chat. Anything that is not a command is saved
 | `approve epNN YYYY-MM-DD HH:mm` | Posts at that **Manila time** on all three platforms. Past times are refused with a reply. |
 | `approve epNN epMM ...` | Batch: each episode takes the next free slots, so they stagger one per platform per day. Send a batch as one message. A time or `now` is not allowed with a batch. |
 | `reject epNN: note` | Opens a GitHub issue titled `Rejected: epNN` carrying the note. |
+| `hold epNN` | Stops a queued auto-post (see below); the episode then waits for `approve`. |
+| `pause` / `resume` | Stops / restarts every auto-post. |
 
 The review message that arrives with each build shows the exact text per platform, the recommended times it would
 use, the YouTube title and description, any warnings, and these formats. The confirmation after publishing lists
 platform and local time per post. An explicit time or `now` is always honored: if it breaks a rule (a second post
 on the same day, a weekend) the confirmation adds a one-line note, for example `Note: 2nd Instagram post on Fri Dec 4.`
+
+### Auto-post (scheduled AI Dad Hacks)
+
+An episode with `"autoPublish": true` (the scheduled runs set it, see `AUTOMATION.md`) is queued after its build:
+the bot says when it goes out, and 30 minutes later `poll.py` publishes it with `now` unless you replied
+`hold epNN` or `pause`. State is `state/autopost.json`. Episodes without the flag still wait for `approve`.
 
 ## Schedule
 
@@ -55,7 +63,7 @@ on the same day, a weekend) the confirmation adds a one-line note, for example `
 
 ```json
 {"timezone": "Asia/Manila", "slots": {"facebook": "08:00", "instagram": "12:00", "tiktok": "20:00"},
- "max_per_platform_per_day": 1, "skip_weekends": true}
+ "max_per_platform_per_day": 2, "skip_weekends": false}
 ```
 
 These rules only drive **recommended** times: the next free slot per platform, later than now, not on a skipped
