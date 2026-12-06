@@ -28,26 +28,31 @@ Every day, weekends included. A run that can't make an episode that really works
    button is on mobile, which plan, limits, languages (Claude dictation has no Tagalog: on-screen dictated words are
    English). Say "Works in Claude or ChatGPT" only if both are confirmed. If a step can't be confirmed, change the
    hack or pick another topic.
-4. **Write the episode** as `episodes/epNNN/episode.json` (next free number from ep103) plus `briefs/epNNN.md`:
+4. **Pick a hook style that differs from the last two episodes** (read their first scene and the "Hook" line in
+   their briefs). Don't default to "I'm exhausted / here's my problem": ep101–ep103 all opened that way. Rotate:
+   result first (show the payoff, then how) · a bold number or claim · a question to the viewer · "watch this" (the
+   prompt going in, cold open) · a myth or "you're doing it wrong" · a sweet or funny baby moment · a POV line. A
+   tired-parent opener is fine now and then, never twice in a row. Write the style as `**Hook:**` in the brief.
+5. **Write the episode** as `episodes/epNNN/episode.json` (next free number from ep103) plus `briefs/epNNN.md`:
    `"series": "adh"`, next `"seriesNumber"`, `"autoPublish": true`, Taglish narration (~60/40, numbers in English
    words, 1–3 natural audio tags), 45–60 s, narration at most ~1,100 characters (ElevenLabs credits). End with a
    specific comment question, then "And follow the diary." No next-episode tease. Caption: one or two short lines,
    then the prompt. Kyra is a girl (she/her); the mom is drawn as a woman (`"look": "woman"` where a type has it).
    Prices are labeled estimates. Food: food-safety words where cooking or leftovers appear.
-5. **Build fresh components.** Every scene type except `outro` must be one no other AI Dad Hacks episode uses
+6. **Build fresh components.** Every scene type except `outro` must be one no other AI Dad Hacks episode uses
    (`build.py` enforces it): add 4–5 new types to `scenes.py` (SCENE_TYPES, REQUIRED, LIMITS, check, CHECKS), draw
    them in `template/index.html` (CSS + `BUILD.<type>`), add each to `SELF_PACED` in `build.py`, document each in
    README with a valid `{"id": ...}` example and the owners table. Give every scene a Clawd act (`clawd/acts/`),
    chain two acts when a scene runs over ~8 s. Keep content above y≈1230 where Clawd stands.
-6. **Separate review.** A fresh agent that didn't write the episode re-checks every claim against the sources
+7. **Separate review.** A fresh agent that didn't write the episode re-checks every claim against the sources
    (and food safety or prices where relevant). Apply its fixes. Fill `"verified"` (checked, worksIn, sources,
    claims, review with `"by": "subagent"`). A review that can't confirm the hack = no push.
-7. **Checks:** every `tests/test_*.py` passes; `python3 build.py epNNN --dry` passes with no warnings left;
+8. **Checks:** every `tests/test_*.py` passes; `python3 build.py epNNN --dry` passes with no warnings left;
    `python3 scripts/frames.py epNNN` and look at every frame (nothing overlapping, cut off, empty or unreadable;
    emoji render; captions readable). Fix and re-check.
-8. **Ship:** add a line to `state/topics.md`, commit everything (author Claude, with the session trailer), and push
+9. **Ship:** add a line to `state/topics.md`, commit everything (author Claude, with the session trailer), and push
    to `main`. The push starts the build; nothing else is needed.
-9. **Report** (final message of the run): episode id, title, the hack in one line, where it works, and the review
+10. **Report** (final message of the run): episode id, title, the hack in one line, where it works, and the review
    verdict. If the run stopped at a gate, say which and why.
 
 If GitHub `main` moved, pull with rebase first. Never edit published episodes (`"locked": true`), never touch
