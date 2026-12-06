@@ -62,6 +62,12 @@ def test_review_lists_every_reply_command_for_this_episode():
         assert line in text, line
 
 
+def test_auto_posted_episodes_skip_the_reply_commands():
+    text = text_for({"autoPublish": True}, booked=[])
+    assert "Reply:" not in text and "approve ep02" not in text
+    assert "YouTube (manual):" in text
+
+
 def test_warnings_are_shown_but_do_not_stop_the_review():
     text = text_for({"posts": {"tiktok": {"text": "x" * 2300}}}, booked=[])
     assert "Warning: tiktok text is 2300 characters, over the 2200 limit" in text
