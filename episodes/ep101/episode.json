@@ -21,35 +21,43 @@
   "scenes": [
     {
       "id": "hook",
-      "type": "title",
-      "hold": 3.6,
-      "tag": "8:55 AM · NEWBORN DAD",
-      "lines": [
-        "Standup in",
-        "*five* minutes.",
-        "Brain:",
-        "_404._"
-      ],
-      "props": [
+      "type": "lockscreen",
+      "time": "8:55",
+      "date": "MONDAY",
+      "notes": [
         {
-          "kind": "clock",
-          "label": "8:55 am",
-          "at": 0.2,
-          "place": "top"
+          "app": "CALENDAR",
+          "text": "Daily standup in *5 min*",
+          "at": "c1"
+        },
+        {
+          "app": "TEAM CHAT",
+          "text": "PM: ready for standup?",
+          "at": "c2"
+        },
+        {
+          "app": "BRAIN",
+          "text": "404: yesterday not found",
+          "alert": true,
+          "at": "c3"
         }
       ],
       "captions": [
         {
-          "say": "[yawns] Eight fifty-five.",
-          "show": "8:55 AM."
+          "say": "[yawns] Eight fifty-five. Monday.",
+          "show": "8:55. Monday."
         },
         {
           "say": "Standup in five minutes.",
           "show": "Standup in *five minutes.*"
         },
         {
-          "say": "And my brain? Four oh four.",
-          "show": "And my brain? *404.*"
+          "say": "PM ko: ready ka na?",
+          "show": "PM ko: *ready ka na?*"
+        },
+        {
+          "say": "Ang utak ko? Four oh four.",
+          "show": "Utak ko? *404.*"
         }
       ],
       "clips": [
@@ -57,33 +65,48 @@
           "file": "clawd-sleepy.webm",
           "at": 0.2,
           "place": "char-r",
-          "x": 560,
-          "y": 1120,
-          "w": 440
+          "x": 770,
+          "y": 1240,
+          "w": 280
         }
       ]
     },
     {
-      "id": "count",
-      "type": "counter",
+      "id": "night",
+      "type": "nightlog",
       "transition": "fade",
-      "label": "NIGHT FEEDS LAST NIGHT",
-      "value": 4,
-      "clock": {
-        "from": "8:55 AM",
-        "minutes": 2
-      },
-      "bubble": "Ano ginawa ko kahapon?",
-      "meter": "BRAIN BATTERY",
+      "label": "NIGHT FEEDS",
+      "from": "12 AM",
+      "to": "6 AM",
+      "marks": [
+        {
+          "time": "12:40",
+          "at": "c1"
+        },
+        {
+          "time": "2:10",
+          "at": "c1+0.9"
+        },
+        {
+          "time": "3:50",
+          "at": "c1+1.8"
+        },
+        {
+          "time": "5:20",
+          "at": "c1+2.7"
+        }
+      ],
+      "stamp": "MEMORY: WIPED",
+      "stampAt": "c2+1.2",
       "captions": [
         "One month old si Kyra.",
         {
-          "say": "Four night feeds kagabi.",
-          "show": "*Four night feeds* kagabi."
+          "say": "Twelve forty. Two ten. Three fifty. Five twenty.",
+          "show": "12:40. 2:10. 3:50. 5:20."
         },
         {
-          "say": "Ano nga ba ginawa ko kahapon?",
-          "show": "Ano nga ba ginawa ko *kahapon?*"
+          "say": "Four night feeds. Memory ko? Wiped.",
+          "show": "Four feeds. *Memory ko? Wiped.*"
         }
       ],
       "clips": [
@@ -91,26 +114,46 @@
           "file": "clawd-droop.webm",
           "at": 0.2,
           "place": "char-r",
-          "x": 700,
-          "y": 1395,
+          "x": 720,
+          "y": 1250,
           "w": 300
         }
       ]
     },
     {
-      "id": "prompt",
-      "type": "chat",
+      "id": "ask",
+      "type": "toolrun",
       "transition": "fade",
       "app": "Claude",
-      "promptAt": "c1",
-      "prompt": [
-        "🔌 Jira ✓ · GitHub ✓",
-        "",
-        "Check my Jira tickets and",
-        "my commits from yesterday.",
-        "Write my 3-line standup:",
+      "ask": [
+        "Check my Jira and yesterday's",
+        "commits. Write my standup:",
         "Yesterday / Today / Blockers."
       ],
+      "askAt": "c2",
+      "tools": [
+        {
+          "tool": "JIRA",
+          "text": "3 tickets read",
+          "chips": [
+            "DEV-112 ✓",
+            "DEV-118 ✓",
+            "DEV-121 →"
+          ],
+          "at": "c3"
+        },
+        {
+          "tool": "GITHUB",
+          "text": "5 commits yesterday",
+          "chips": [
+            "fix: login",
+            "review #42",
+            "wip: webhook"
+          ],
+          "at": "c3+1.5"
+        }
+      ],
+      "done": "✓ standup.md ready",
       "captions": [
         {
           "say": "So I opened Claude.",
@@ -136,8 +179,8 @@
           "at": 0.2,
           "place": "char-l",
           "x": 90,
-          "y": 1235,
-          "w": 420,
+          "y": 1250,
+          "w": 380,
           "endAt": "c3"
         },
         {
@@ -145,36 +188,41 @@
           "at": "c3",
           "place": "char-l",
           "x": 90,
-          "y": 1235,
-          "w": 420,
+          "y": 1250,
+          "w": 380,
           "from": 2.6
         }
       ],
-      "reply": [
-        "↳ Reading 3 Jira tickets…",
-        "↳ Checking yesterday's commits…",
-        "✓ Standup ready."
-      ],
-      "replyAt": "c3"
+      "doneAt": "c4+0.6"
     },
     {
-      "id": "story",
-      "type": "storybook",
+      "id": "notes",
+      "type": "stickies",
       "transition": "fade",
-      "chapter": "STANDUP NOTES",
-      "title": [
-        "Yesterday, Today,",
-        "Blockers"
+      "title": "STANDUP NOTES",
+      "notes": [
+        {
+          "head": "YESTERDAY",
+          "text": "Fixed the login timeout. Reviewed 2 PRs.",
+          "at": "c1"
+        },
+        {
+          "head": "TODAY",
+          "text": "Finish the payment webhook.",
+          "at": "c2"
+        },
+        {
+          "head": "BLOCKERS",
+          "text": "None.",
+          "at": "c3"
+        }
       ],
-      "lines": [
-        "Yesterday: fixed the login timeout, reviewed 2 PRs",
-        "Today: finish the payment webhook",
-        "Blockers: none. _Sleep_ isn't a ticket."
-      ],
+      "stamp": "NOT A TICKET",
+      "stampAt": "c4+0.8",
       "captions": [
         {
-          "say": "[chuckles] Ten seconds later:",
-          "show": "Ten seconds later:"
+          "say": "[chuckles] Ten seconds later, tapos na.",
+          "show": "Ten seconds later, *tapos na.*"
         },
         {
           "say": "Yesterday, fixed the login timeout and reviewed two P-Rs.",
@@ -198,36 +246,40 @@
           "file": "clawd-read.webm",
           "at": 0.2,
           "place": "char-r",
-          "x": 600,
-          "y": 1290,
-          "w": 440,
+          "x": 720,
+          "y": 1330,
+          "w": 300,
           "endAt": "c3"
         },
         {
           "file": "clawd-read.webm",
           "at": "c3",
           "place": "char-r",
-          "x": 600,
-          "y": 1290,
-          "w": 440,
-          "from": 3
+          "x": 720,
+          "y": 1330,
+          "w": 300,
+          "from": 0
         }
-      ],
-      "art": "note"
+      ]
     },
     {
-      "id": "payoff",
-      "type": "payoff",
-      "hold": 4.5,
+      "id": "call",
+      "type": "call",
       "transition": "fade",
-      "label": "STANDUP PREP",
-      "value": 45,
-      "unit": "sec",
+      "hold": 4.5,
+      "label": "Daily standup",
+      "seconds": 45,
+      "people": [
+        "PM",
+        "JO",
+        "ANA"
+      ],
       "note": "nobody noticed ✓",
+      "noteAt": "c1",
       "captions": [
         {
-          "say": "Standup prep in forty-five seconds.",
-          "show": "Standup prep in *45 seconds.*"
+          "say": "Nine a.m. Forty-five seconds. Done.",
+          "show": "9 AM. *45 seconds.* Done."
         },
         {
           "say": "Walang nakahalata.",
@@ -238,13 +290,12 @@
         {
           "file": "clawd-cheer.webm",
           "at": 0.2,
-          "place": "char-c",
-          "x": 350,
-          "y": 1380,
-          "w": 360
+          "place": "char-r",
+          "x": 780,
+          "y": 1400,
+          "w": 260
         }
-      ],
-      "art": "coffee"
+      ]
     },
     {
       "id": "cta",

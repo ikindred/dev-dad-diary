@@ -317,7 +317,7 @@ def _beats(node):
 
 
 # These types spread their own animation across the scene's length (typing, lines, counters), so they have no beats.
-SELF_PACED = {"chat", "title", "counter", "storybook", "payoff", "outro"}
+SELF_PACED = {"chat", "title", "counter", "storybook", "payoff", "outro", "lockscreen", "nightlog", "toolrun", "stickies", "call"}
 
 
 def dead_air(resolved):
@@ -607,6 +607,31 @@ def check_continuity(ep, ep_dir):
                           f"open this episode's first scene ({ep['scenes'][0]['id']}) with the same prop so the payoff matches the teaser")
     if errors:
         fail("\n  ".join(errors))
+
+
+# AI Dad Hacks episodes each get their own components: a scene type one episode uses is off limits to every other.
+# The outro (brand lockup), props (continuity) and Clawd clips are shared on purpose.
+SHARED_TYPES = {"outro"}
+
+
+def check_fresh(ep, ep_dir):
+    """An AI Dad Hacks episode may not reuse a scene type that another AI Dad Hacks episode already uses."""
+    if ep.get("series") != "adh":
+        return
+    mine = {s.get("type") for s in ep.get("scenes", [])} - SHARED_TYPES
+    errors = []
+    for other in sorted(ep_dir.parent.glob("ep*/episode.json")):
+        if other.parent.name == ep_dir.name or not re.fullmatch(r"ep\d+", other.parent.name):
+            continue
+        data = json.loads(other.read_text(encoding="utf-8"))
+        if data.get("series") != "adh":
+            continue
+        clash = sorted(mine & {s.get("type") for s in data.get("scenes", [])})
+        if clash:
+            errors.append(f"{other.parent.name} already uses {clash}; give this episode its own scene types "
+                          f"(new components in scenes.py and template/index.html, see README 'Fresh components')")
+    if errors:
+        fail("AI Dad Hacks episodes each get fresh components:\n  " + "\n  ".join(errors))
 
 
 ACTS_DIR = ROOT / "clawd" / "acts"  # shared Clawd act library (clawd/make_acts.sh), used by AI Dad Hacks episodes
@@ -930,6 +955,7 @@ def main():
     check_shape(source)
     check_clip_files(source, ep_dir)
     check_continuity(source, ep_dir)
+    check_fresh(source, ep_dir)
     dry ="--dry" in sys.argv
     voice_dir = ep_dir / "out" / "dry-voice" if dry else None  # out/ is gitignored: a dry run never touches voice/
     if dry:

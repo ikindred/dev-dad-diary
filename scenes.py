@@ -10,7 +10,8 @@ Beats: a key named "at" or ending in "At" is seconds from the scene start (a num
 import re
 
 BEAT = re.compile(r"c(\d+)([+-]\d+(?:\.\d+)?)?")
-SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", "code", "steps", "chart", "chat", "title", "counter", "storybook", "payoff", "outro"]
+SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", "code", "steps", "chart", "chat", "title", "counter", "storybook", "payoff", "outro",
+               "lockscreen", "nightlog", "toolrun", "stickies", "call"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -54,6 +55,11 @@ REQUIRED = {
     "storybook": ["title", "lines"],
     "payoff": ["label", "value"],
     "outro": ["cards"],
+    "lockscreen": ["time", "notes"],
+    "nightlog": ["label", "from", "to", "marks"],
+    "toolrun": ["ask", "tools"],
+    "stickies": ["notes"],
+    "call": ["label", "seconds", "people"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -70,6 +76,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "storybook.chapter": 20, "storybook.title": (1, 2), "storybook.titleLine": 22, "storybook.lines": (1, 5), "storybook.line": 62,
     "payoff.label": 22, "payoff.unit": 6, "payoff.note": 28,
     "outro.cards": (1, 2), "outro.tag": 16, "outro.text": 56, "outro.handle": 24,
+    "lockscreen.time": 5, "lockscreen.date": 20, "lockscreen.notes": (1, 4), "lockscreen.app": 14, "lockscreen.text": 30,
+    "nightlog.label": 22, "nightlog.end": 6, "nightlog.marks": (1, 6), "nightlog.stamp": 20,
+    "toolrun.app": 20, "toolrun.ask": (1, 3), "toolrun.askLine": 30, "toolrun.tools": (1, 3), "toolrun.tool": 12,
+    "toolrun.text": 28, "toolrun.chips": (0, 3), "toolrun.chip": 12, "toolrun.done": 28,
+    "stickies.title": 24, "stickies.notes": (1, 3), "stickies.head": 12, "stickies.text": 48, "stickies.stamp": 16,
+    "call.label": 22, "call.people": (1, 3), "call.person": 4, "call.note": 28,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -327,6 +339,76 @@ def check_outro(scene, c):
     c.text(scene, "handle", "", LIMITS["outro.handle"], required=False)
 
 
+# ---------- AI Dad Hack #1 set (ep101): lockscreen, nightlog, toolrun, stickies, call ----------
+HOUR = re.compile(r"(\d{1,2}) ?([AaPp][Mm])")
+MARK_TIME = re.compile(r"(\d{1,2}):(\d{2})")
+
+
+def check_lockscreen(scene, c):
+    """A phone lock screen: the time, a date line, then notifications that drop in one by one ("alert" ones in coral)."""
+    c.text(scene, "time", "", LIMITS["lockscreen.time"])
+    c.text(scene, "date", "", LIMITS["lockscreen.date"], required=False)
+    for i, note in enumerate(c.entries(scene, "notes", "", LIMITS["lockscreen.notes"])):
+        if not isinstance(note, dict):
+            c.error(f"notes[{i}]", "must be an object like {\"app\": \"CALENDAR\", \"text\": \"Standup in 5 min\"}")
+            continue
+        c.text(note, "app", f"notes[{i}].", LIMITS["lockscreen.app"])
+        c.text(note, "text", f"notes[{i}].", LIMITS["lockscreen.text"])
+
+
+def check_nightlog(scene, c):
+    """A night sky card: a timeline from "from" to "to" (moon to sun), bottles that drop at each mark, a count, a stamp."""
+    c.text(scene, "label", "", LIMITS["nightlog.label"])
+    for key in ("from", "to"):
+        c.text(scene, key, "", LIMITS["nightlog.end"])
+        if isinstance(scene.get(key), str) and not HOUR.fullmatch(scene[key]):
+            c.error(key, "must be an hour like \"12 AM\" or \"6 AM\"")
+    for i, mark in enumerate(c.entries(scene, "marks", "", LIMITS["nightlog.marks"])):
+        if not (isinstance(mark, dict) and isinstance(mark.get("time"), str) and MARK_TIME.fullmatch(mark["time"])):
+            c.error(f"marks[{i}]", "must be like {\"time\": \"2:10\", \"at\": \"c1\"}")
+    c.text(scene, "stamp", "", LIMITS["nightlog.stamp"], required=False)
+
+
+def check_toolrun(scene, c):
+    """An agent at work: the ask types into a bubble, then tool cards run (dots, then a check) and a done line lands."""
+    c.text(scene, "app", "", LIMITS["toolrun.app"], required=False)
+    _texts(c, scene, "ask", LIMITS["toolrun.ask"], LIMITS["toolrun.askLine"])
+    for i, tool in enumerate(c.entries(scene, "tools", "", LIMITS["toolrun.tools"])):
+        if not isinstance(tool, dict):
+            c.error(f"tools[{i}]", "must be an object like {\"tool\": \"JIRA\", \"text\": \"3 tickets\", \"chips\": [...]}")
+            continue
+        c.text(tool, "tool", f"tools[{i}].", LIMITS["toolrun.tool"])
+        c.text(tool, "text", f"tools[{i}].", LIMITS["toolrun.text"])
+        if "chips" in tool:
+            for k, chip in enumerate(c.entries(tool, "chips", f"tools[{i}].", LIMITS["toolrun.chips"])):
+                if not is_text(chip) or len(chip) > LIMITS["toolrun.chip"]:
+                    c.error(f"tools[{i}].chips[{k}]", f"must be text up to {LIMITS['toolrun.chip']} characters")
+    c.text(scene, "done", "", LIMITS["toolrun.done"], required=False)
+
+
+def check_stickies(scene, c):
+    """Sticky notes slapped onto the page one by one (amber, mint, peach), with an optional rubber stamp at the end."""
+    c.text(scene, "title", "", LIMITS["stickies.title"], required=False)
+    for i, note in enumerate(c.entries(scene, "notes", "", LIMITS["stickies.notes"])):
+        if not isinstance(note, dict):
+            c.error(f"notes[{i}]", "must be an object like {\"head\": \"YESTERDAY\", \"text\": \"...\"}")
+            continue
+        c.text(note, "head", f"notes[{i}].", LIMITS["stickies.head"])
+        c.text(note, "text", f"notes[{i}].", LIMITS["stickies.text"])
+    c.text(scene, "stamp", "", LIMITS["stickies.stamp"], required=False)
+
+
+def check_call(scene, c):
+    """A video call: REC timer counting up to "seconds", teammate tiles plus a tired-dad tile, reactions, a note."""
+    c.text(scene, "label", "", LIMITS["call.label"])
+    if not (is_number(scene["seconds"]) and 1 <= scene["seconds"] <= 3599):
+        c.error("seconds", "must be a number of seconds from 1 to 3599")
+    for i, person in enumerate(c.entries(scene, "people", "", LIMITS["call.people"])):
+        if not is_text(person) or len(person) > LIMITS["call.person"]:
+            c.error(f"people[{i}]", f"must be initials or a short name, up to {LIMITS['call.person']} characters")
+    c.text(scene, "note", "", LIMITS["call.note"], required=False)
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -399,7 +481,9 @@ def check_clips(scene, c):
 
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
-          "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro}
+          "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
+          "lockscreen": check_lockscreen, "nightlog": check_nightlog, "toolrun": check_toolrun, "stickies": check_stickies,
+          "call": check_call}
 
 
 def validate(scene):

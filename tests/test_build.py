@@ -452,6 +452,23 @@ def test_character_clips_can_be_placed_exactly_and_doodle_paper_is_plain():
     assert {s["bg"] for s in build.assign_looks(adh)["scenes"]} == {"plain"}
 
 
+def test_ai_dad_hacks_episodes_never_share_scene_types():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        def write(name, types, series="adh"):
+            (root / name).mkdir()
+            (root / name / "episode.json").write_text(json.dumps({"series": series, "scenes": [{"type": x} for x in types]}))
+            return json.loads((root / name / "episode.json").read_text())
+        write("ep101", ["lockscreen", "call", "outro"])
+        write("ep02", ["counter"], series="tt")
+        mine = write("ep102", ["title", "counter", "outro"])
+        build.check_fresh(mine, root / "ep102")  # outro is shared, a Tiny Toes episode does not count
+        clash = write("ep103", ["call", "outro"])
+        assert rejects(lambda e: build.check_fresh(e, root / "ep103"), clash)
+        build.check_fresh({"series": "tt", "scenes": [{"type": "call"}]}, root / "ep103")  # only AI Dad Hacks
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

@@ -428,6 +428,94 @@ The core scene of AI Dad Hacks. The window header is generic (no AI brand logos)
  "promptAt": "c0", "reply": ["Mika & the Dino", "Who Lost His Roar ✨"], "replyAt": "c3"}
 ```
 
+### Fresh components (AI Dad Hacks)
+
+Every AI Dad Hacks episode gets its **own** scene types and illustrations, so no two episodes look alike.
+`build.py` refuses an `"adh"` episode that uses a scene type another `"adh"` episode already uses. Only the `outro`
+(the brand lockup), props (visual continuity) and Clawd clips are shared. Tiny Toes episodes are not affected.
+
+A new AI Dad Hacks episode therefore comes with new components: a check in `scenes.py` (add it to `SCENE_TYPES`,
+`REQUIRED`, `LIMITS`, `CHECKS`), its drawing in `template/index.html` (CSS plus a `BUILD.<type>`), a section and a
+`{"id": ...}` example here, and the type added to `SELF_PACED` in `build.py` if it paces itself. Who owns what so far:
+
+| Episode | Scene types |
+| --- | --- |
+| ep101 (#1, standup) | `lockscreen`, `nightlog`, `toolrun`, `stickies`, `call` |
+| ep102 (#2, bedtime story) | `title`, `counter`, `chat`, `storybook`, `payoff` |
+
+Every item below takes an optional `at` beat; without one the items spread across the scene.
+
+#### `lockscreen`: a phone lock screen, notifications drop in and it buzzes
+
+| Field | Meaning |
+| --- | --- |
+| `time` | Big clock, up to 5 characters (`"8:55"`). |
+| `date` | Optional line under it, up to 20 characters. |
+| `notes` | 1 to 4 of `{"app": up to 14, "text": up to 30, "alert": true for coral, "at"}`. |
+
+```json
+{"id": "hook", "type": "lockscreen", "time": "8:55", "date": "MONDAY",
+ "notes": [{"app": "CALENDAR", "text": "Standup in 5 min"}, {"app": "BRAIN", "text": "404: yesterday not found", "alert": true}],
+ "captions": ["Eight fifty-five.", "Standup in five minutes."]}
+```
+
+#### `nightlog`: a night-sky card, bottles drop on a moon-to-sun timeline, a count, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `label` | Small label top left, up to 22 characters. |
+| `from`, `to` | Ends of the timeline, hours like `"12 AM"` and `"6 AM"`. |
+| `marks` | 1 to 6 of `{"time": "2:10", "at"}`: a bottle drops at that spot and the count goes up. |
+| `stamp`, `stampAt` | Optional rubber stamp (up to 20 characters) that slams in under the card. |
+
+```json
+{"id": "night", "type": "nightlog", "label": "NIGHT FEEDS", "from": "12 AM", "to": "6 AM",
+ "marks": [{"time": "12:40"}, {"time": "3:50"}], "stamp": "MEMORY: WIPED", "captions": ["Two feeds last night."]}
+```
+
+#### `toolrun`: an agent at work, the ask types in, tool cards run and check off
+
+| Field | Meaning |
+| --- | --- |
+| `app` | Window title, up to 20 characters (default `Claude`). |
+| `ask`, `askAt` | 1 to 3 lines, up to 30 characters each, typed into a chat bubble. |
+| `tools` | 1 to 3 of `{"tool": up to 12, "text": up to 28, "chips": up to 3 texts of 12, "at"}`: dots bounce, a check pops, the chips come in. |
+| `done`, `doneAt` | Optional closing line, up to 28 characters. |
+
+```json
+{"id": "ask", "type": "toolrun", "ask": ["Write my standup."],
+ "tools": [{"tool": "JIRA", "text": "3 tickets read", "chips": ["DEV-112 ✓"]}], "done": "✓ standup ready",
+ "captions": ["So I asked Claude."]}
+```
+
+#### `stickies`: sticky notes slap onto the page, then an optional stamp
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional small label top left, up to 24 characters. |
+| `notes` | 1 to 3 of `{"head": up to 12, "text": up to 48, "at"}`, in amber, mint and peach. |
+| `stamp`, `stampAt` | Optional rubber stamp, up to 16 characters. |
+
+```json
+{"id": "notes", "type": "stickies", "title": "STANDUP NOTES",
+ "notes": [{"head": "YESTERDAY", "text": "Fixed the login timeout"}, {"head": "TODAY", "text": "Payment webhook"}],
+ "stamp": "NOT A TICKET", "captions": ["Ten seconds later."]}
+```
+
+#### `call`: a video call with a REC timer, teammate tiles, a tired-dad tile and reactions
+
+| Field | Meaning |
+| --- | --- |
+| `label` | Call name in the top bar, up to 22 characters. |
+| `seconds` | The REC timer counts up to this (1 to 3599). |
+| `people` | 1 to 3 teammates, initials or short names up to 4 characters; a `YOU` tile is added. |
+| `note`, `noteAt` | Optional pill under the call (up to 28 characters); the thumbs-up reactions come with it. |
+
+```json
+{"id": "call", "type": "call", "label": "Daily standup", "seconds": 45, "people": ["PM", "JO", "ANA"],
+ "note": "nobody noticed ✓", "captions": ["Forty-five seconds. Done."]}
+```
+
 ### Props: visuals for the quiet stretches
 
 Any scene can add up to 4 `props` for moments where the voice keeps talking over a still screen. `build.py` warns
