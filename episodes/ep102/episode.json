@@ -318,5 +318,28 @@
       ]
     }
   ],
-  "sfx": []
+  "sfx": [],
+  "verified": {
+    "checked": "2026-12-06",
+    "worksIn": "Claude (any plan) or ChatGPT, plain chat, no setup",
+    "sources": [
+      {
+        "title": "Claude help: What are some things I can use Claude for? (drafting stories and other writing)",
+        "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+      },
+      {
+        "title": "OpenAI Academy: ChatGPT foundations resource guide (\"Make your kids a custom bedtime story\")",
+        "url": "https://academy.openai.com/public/resources/chatgpt-foundations-webinar-resource-guide"
+      }
+    ],
+    "claims": [
+      "Claude writes a personalized bedtime story from the child's name, a toy, what happened today and a lesson",
+      "ChatGPT can do the same (the video says \"Works in Claude or ChatGPT\")"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-06",
+      "result": "Both claims TRUE against the sources. The story's length depends on reading speed, so don't promise an exact 2 minutes on screen."
+    }
+  }
 }

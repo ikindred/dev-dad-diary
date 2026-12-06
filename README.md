@@ -325,6 +325,36 @@ All eleven fit 1080x1920 with the same fonts, colors and caption pills. Text lim
  "highlight": 2}
 ```
 
+### AI Dad Hacks must really work
+
+Every hack in the series has to work for a viewer who copies it, today, exactly as the video shows. Before an episode
+is written (by a person or by the scheduled run):
+
+1. **Research it in the official docs** (claude.com, code.claude.com, support.claude.com, docs.claude.com, the
+   vendor's own docs for any connector, help.openai.com or openai.com for a ChatGPT claim). Blogs can point the way but
+   never settle a claim. Prefer a hack that needs no setup; when it needs one (a connector, Claude Code, a plan),
+   the video and the caption say so.
+2. **Write down every claim** the video makes about what the AI can do, and only claim what the docs support. Say
+   where it works (Claude app, Claude Code, which connector, which plan or product edition) and give the exact setup
+   in the caption.
+3. **Have it reviewed separately**: a fresh agent (or Kindred) that did not write the episode re-checks every claim
+   against the sources and applies or lists fixes. Record the result.
+
+`build.py` refuses an `"adh"` episode without this, before any voice is paid for:
+
+```json
+"verified": {
+  "checked": "2026-12-06",
+  "worksIn": "Claude Code (in the project folder) + Atlassian MCP server, Jira Cloud",
+  "sources": [{"title": "Atlassian: Getting started with the Rovo MCP Server", "url": "https://support.atlassian.com/..."}],
+  "claims": ["Claude Code reads your Jira Cloud tickets once the Atlassian MCP server is added"],
+  "review": {"by": "subagent", "on": "2026-12-06", "result": "All claims true; fix applied: say Jira Cloud"}
+}
+```
+
+`review.by` is `"subagent"` or `"kindred"`; a result that starts with "pending" fails the build. Recheck the sources when
+an episode is rebuilt more than a month after `checked`: products change.
+
 ### AI Dad Hacks rules (`"series": "adh"`)
 
 - The narration names **Claude**: Claude alone, or Claude and ChatGPT when the hack works in both. `build.py`

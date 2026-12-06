@@ -469,6 +469,17 @@ def test_ai_dad_hacks_episodes_never_share_scene_types():
         build.check_fresh({"series": "tt", "scenes": [{"type": "call"}]}, root / "ep103")  # only AI Dad Hacks
 
 
+def test_ai_dad_hacks_episodes_must_be_verified_and_reviewed():
+    good = {"checked": "2026-12-06", "worksIn": "Claude", "sources": [{"title": "Doc", "url": "https://claude.com/x"}],
+            "claims": ["Claude writes a story"], "review": {"by": "subagent", "on": "2026-12-06", "result": "All true"}}
+    assert build.check_verified({"series": "adh", "verified": good}) == []
+    assert build.check_verified({"series": "tt"}) == []
+    assert build.check_verified({"series": "adh"})
+    for bad in ({"sources": []}, {"sources": [{"title": "x", "url": "http://x"}]}, {"claims": []},
+                {"review": {**good["review"], "result": "pending"}}, {"review": {**good["review"], "by": "me"}}, {"checked": "today"}):
+        assert build.check_verified({"series": "adh", "verified": {**good, **bad}}), bad
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

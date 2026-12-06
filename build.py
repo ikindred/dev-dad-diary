@@ -239,7 +239,7 @@ def check_shape(ep):
             fail(f"scene {s.get('id', '?')}: type must be one of {scene_types.SCENE_TYPES}, got {s.get('type')!r}")
     if not isinstance(ep.get("number"), int) or not ep.get("title"):
         fail("episode needs an integer 'number' and a 'title'")
-    errors = check_look(ep)
+    errors = check_look(ep) + check_verified(ep)
     for s in scenes:
         if "hold" in s and not (isinstance(s["hold"], (int, float)) and not isinstance(s["hold"], bool) and 0 < s["hold"] <= 30):
             errors.append(f"scene {s.get('id', '?')}: hold must be seconds, above 0 and at most 30")
@@ -607,6 +607,41 @@ def check_continuity(ep, ep_dir):
                           f"open this episode's first scene ({ep['scenes'][0]['id']}) with the same prop so the payoff matches the teaser")
     if errors:
         fail("\n  ".join(errors))
+
+
+# AI Dad Hacks must really work. Every "adh" episode carries the research that proves it, checked before any voice is paid for.
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def check_verified(ep):
+    """-> errors for an AI Dad Hacks episode's "verified" block: when it was checked, where it works, the docs it rests on,
+    every claim the video makes, and the separate review that re-checked those claims against the docs."""
+    if ep.get("series") != "adh":
+        return []
+    v = ep.get("verified")
+    if not isinstance(v, dict):
+        return ['an AI Dad Hacks episode needs "verified": {"checked", "worksIn", "sources", "claims", "review"} '
+                "(the hack must really work: research it in the official docs, then have it reviewed; see README "
+                "'AI Dad Hacks must really work')"]
+    errors = []
+    if not (isinstance(v.get("checked"), str) and ISO_DATE.fullmatch(v["checked"])):
+        errors.append('verified.checked must be the date the hack was checked, like "2026-12-06"')
+    if not (isinstance(v.get("worksIn"), str) and v["worksIn"].strip()):
+        errors.append('verified.worksIn must name where the hack works, e.g. "Claude Code + Atlassian MCP"')
+    sources = v.get("sources")
+    if not (isinstance(sources, list) and sources and all(isinstance(s, dict) and isinstance(s.get("title"), str)
+            and s["title"].strip() and isinstance(s.get("url"), str) and s["url"].startswith("https://") for s in sources)):
+        errors.append('verified.sources must list at least one {"title", "url": "https://..."} official doc the hack rests on')
+    claims = v.get("claims")
+    if not (isinstance(claims, list) and claims and all(isinstance(c, str) and c.strip() for c in claims)):
+        errors.append("verified.claims must list every claim the video makes about what the AI can do")
+    review = v.get("review")
+    if not (isinstance(review, dict) and review.get("by") in ("kindred", "subagent") and isinstance(review.get("on"), str)
+            and ISO_DATE.fullmatch(review["on"]) and isinstance(review.get("result"), str) and review["result"].strip()
+            and not review["result"].lower().startswith("pending")):
+        errors.append('verified.review must be {"by": "subagent" or "kindred", "on": "YYYY-MM-DD", "result": "..."}: '
+                      "a separate check of every claim against the sources, done (not pending) before the episode is pushed")
+    return errors
 
 
 # AI Dad Hacks episodes each get their own components: a scene type one episode uses is off limits to every other.

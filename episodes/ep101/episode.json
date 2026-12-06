@@ -5,9 +5,9 @@
   "seriesNumber": 1,
   "thumbnail": {
     "headline": "Standup in *five*. Brain: _404_.",
-    "note": "Claude + Jira + GitHub"
+    "note": "Claude Code + Jira"
   },
-  "caption": "Kyra is one month old. Four night feeds. Standup in five minutes, and I couldn't remember yesterday.\n\nSo I asked Claude, connected to my Jira and GitHub: \"Check my Jira tickets and my commits from yesterday. Write my 3-line standup: Yesterday / Today / Blockers. Plain words my PM will get. Each line under 15 words.\"\n\nNo connectors? Attach a screenshot of your board and type a quick brain dump instead.\n\n#devdaddiaryph",
+  "caption": "Kyra is one month old. Four night feeds. Standup in five minutes, and I couldn't remember yesterday.\n\nSo I asked Claude Code, in my project folder with Jira Cloud connected: \"Check my Jira tickets and my git commits since yesterday. Write my 3-line standup: Yesterday / Today / Blockers. Plain words my PM will get. Each line under 15 words.\"\n\nSetup (once): claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp, then type /mcp in Claude Code to sign in.\n\nNo Claude Code? In the Claude app, connect Atlassian for the Jira part, and paste your git log or a quick brain dump for the rest.\n\n#devdaddiaryph",
   "next": {
     "topic": "bedtime story",
     "prop": "sleep"
@@ -124,11 +124,11 @@
       "id": "ask",
       "type": "toolrun",
       "transition": "fade",
-      "app": "Claude",
+      "app": "Claude Code",
       "ask": [
-        "Check my Jira and yesterday's",
-        "commits. Write my standup:",
-        "Yesterday / Today / Blockers."
+        "Check my Jira and my git",
+        "commits since yesterday.",
+        "Write my standup."
       ],
       "askAt": "c2",
       "tools": [
@@ -143,8 +143,8 @@
           "at": "c3"
         },
         {
-          "tool": "GITHUB",
-          "text": "5 commits yesterday",
+          "tool": "GIT LOG",
+          "text": "5 commits since yesterday",
           "chips": [
             "fix: login",
             "review #42",
@@ -153,15 +153,15 @@
           "at": "c3+1.5"
         }
       ],
-      "done": "✓ standup.md ready",
+      "done": "✓ standup ready",
       "captions": [
         {
-          "say": "So I opened Claude.",
-          "show": "So I opened *Claude.*"
+          "say": "So I opened Claude Code.",
+          "show": "So I opened *Claude Code.*"
         },
         {
-          "say": "Naka-connect siya sa Jira at GitHub ko.",
-          "show": "Connected sa *Jira at GitHub* ko."
+          "say": "Naka-connect siya sa Jira, at nasa repo ko siya.",
+          "show": "Connected sa *Jira,* nasa *repo* ko."
         },
         {
           "say": "Isang tanong lang: write my standup.",
@@ -169,8 +169,8 @@
         },
         "Binasa niya 'yung tickets ko,",
         {
-          "say": "at 'yung commits ko kahapon.",
-          "show": "at *'yung commits ko kahapon.*"
+          "say": "at 'yung git log ko kahapon.",
+          "show": "at *'yung git log ko kahapon.*"
         }
       ],
       "clips": [
@@ -316,8 +316,8 @@
       "captions": [
         "The prompt is in the description.",
         {
-          "say": "Claude, connected to Jira and GitHub.",
-          "show": "*Claude* + Jira + GitHub."
+          "say": "Claude Code, connected to Jira.",
+          "show": "*Claude Code* + Jira."
         },
         {
           "say": "Ilang oras tulog mo kagabi? Comment below.",
@@ -353,5 +353,34 @@
       ]
     }
   ],
-  "sfx": []
+  "sfx": [],
+  "verified": {
+    "checked": "2026-12-06",
+    "worksIn": "Claude Code (in the project folder) + Atlassian MCP server, Jira Cloud",
+    "sources": [
+      {
+        "title": "Atlassian: Getting started with the Atlassian Rovo MCP Server (Claude Code command, v2 URL, /mcp sign-in)",
+        "url": "https://support.atlassian.com/rovo/docs/getting-started-with-the-atlassian-remote-mcp-server/"
+      },
+      {
+        "title": "Claude Code overview: reads your codebase, runs commands, works directly with git, MCP for Jira",
+        "url": "https://code.claude.com/docs/en/overview"
+      },
+      {
+        "title": "Claude help: GitHub integration does not retrieve commit history (why the chat app is not used)",
+        "url": "https://support.claude.com/en/articles/10167454-using-the-github-integration"
+      }
+    ],
+    "claims": [
+      "Claude Code reads your Jira Cloud tickets once the Atlassian MCP server is added (claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp, sign in with /mcp)",
+      "Claude Code, run in the project folder, can read your git commits since yesterday (it runs git log)",
+      "Claude writes a 3-line standup (Yesterday / Today / Blockers) from those two sources",
+      "Not claimed: the claude.ai GitHub integration reading commits (it only adds repo files as context)"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-06",
+      "result": "All claims TRUE against the sources. Fix applied: say Jira Cloud (the Atlassian MCP server is Cloud only). Use the v2 URL; v1 URLs are being retired. Claude Code may ask to approve git log, which is normal."
+    }
+  }
 }
