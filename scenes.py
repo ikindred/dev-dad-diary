@@ -12,7 +12,8 @@ import re
 BEAT = re.compile(r"c(\d+)([+-]\d+(?:\.\d+)?)?")
 SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", "code", "steps", "chart", "chat", "title", "counter", "storybook", "payoff", "outro",
                "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote",
-               "fridge", "battery", "photochat", "mealboard", "receipt"]
+               "fridge", "battery", "photochat", "mealboard", "receipt",
+               "budgetbar"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -67,6 +68,7 @@ REQUIRED = {
     "photochat": ["photo", "prompt"],
     "mealboard": ["meals"],
     "receipt": ["items"],
+    "budgetbar": ["cap", "parts"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -95,6 +97,7 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "photochat.app": 20, "photochat.photo": 18, "photochat.extras": (0, 4), "photochat.extra": 14, "photochat.prompt": (1, 4), "photochat.line": 32,
     "mealboard.title": 24, "mealboard.meals": (1, 4), "mealboard.time": 10, "mealboard.icon": 4, "mealboard.name": 24, "mealboard.note": 18, "mealboard.ribbon": 24,
     "receipt.title": 20, "receipt.items": (1, 6), "receipt.name": 16, "receipt.note": 26,
+    "budgetbar.label": 24, "budgetbar.parts": (1, 4), "budgetbar.name": 14, "budgetbar.note": 28,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -495,6 +498,25 @@ def check_receipt(scene, c):
     c.text(scene, "note", "", LIMITS["receipt.note"], required=False)
 
 
+# ---------- AI Dad Hack #3 (ep103, baby budget): budgetbar ----------
+def check_budgetbar(scene, c):
+    """A weekly budget bar: the spend counts up, colored parts fill the bar one by one, then what is left pops in."""
+    c.text(scene, "label", "", LIMITS["budgetbar.label"], required=False)
+    cap = scene.get("cap")
+    if not (is_number(cap) and cap > 0):
+        c.error("cap", "must be the budget, a number above 0")
+    total = 0
+    for i, item in enumerate(c.entries(scene, "parts", "", LIMITS["budgetbar.parts"])):
+        if not (isinstance(item, dict) and is_text(item.get("name")) and len(item["name"]) <= LIMITS["budgetbar.name"]
+                and is_number(item.get("amount")) and item["amount"] >= 0):
+            c.error(f"parts[{i}]", f"must be like {{\"name\": up to {LIMITS['budgetbar.name']} characters, \"amount\": 899}}")
+            continue
+        total += item["amount"]
+    if is_number(cap) and cap > 0 and total > cap:
+        c.error("parts", f"add up to {total}, more than the cap {cap} (the bar would overflow)")
+    c.text(scene, "note", "", LIMITS["budgetbar.note"], required=False)
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -571,7 +593,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "lockscreen": check_lockscreen, "nightlog": check_nightlog, "toolrun": check_toolrun, "stickies": check_stickies,
           "call": check_call, "voicenote": check_voicenote,
           "fridge": check_fridge, "battery": check_battery, "photochat": check_photochat, "mealboard": check_mealboard,
-          "receipt": check_receipt}
+          "receipt": check_receipt, "budgetbar": check_budgetbar}
 
 
 def validate(scene):

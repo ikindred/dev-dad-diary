@@ -495,8 +495,9 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | Episode | Scene types |
 | --- | --- |
 | ep101 (#1, whole-day meals) | `fridge`, `battery`, `photochat`, `mealboard`, `receipt` |
-| unused, free for a new episode | `toolrun`, `lockscreen`, `nightlog`, `voicenote`, `stickies`, `call` |
+| unused, free for a new episode | `toolrun`, `nightlog`, `call` |
 | ep102 (#2, bedtime story) | `title`, `counter`, `chat`, `storybook`, `payoff` |
+| ep103 (#3, baby budget) | `lockscreen`, `voicenote`, `budgetbar`, `stickies` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -651,6 +652,22 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "list", "type": "receipt", "items": [{"name": "Pandesal", "price": 60}, {"name": "Kamatis", "price": 40}],
  "note": "estimate, check palengke", "captions": ["Plus a palengke list."]}
+```
+
+#### `budgetbar`: a weekly budget bar fills by category, then what's left pops in
+
+| Field | Meaning |
+| --- | --- |
+| `label` | Optional small label top left, up to 24 characters (default `THIS WEEK`). |
+| `cap` | The budget (a number above 0); shown as `/ ₱3,000` next to the spend. |
+| `parts` | 1 to 4 of `{"name": up to 14, "amount": a number, "at"}`: each fills its share of the bar and adds a row; they may not add up past `cap`. The spend counts up as they land. |
+| `leftAt` | Optional beat: the `LEFT: ₱...` pill (cap minus the parts) pops in. |
+| `note` | Optional small line under the pill, up to 28 characters (label prices as estimates here). |
+
+```json
+{"id": "tally", "type": "budgetbar", "label": "BABY BUDGET · WEEK", "cap": 3000,
+ "parts": [{"name": "Diapers", "amount": 899}, {"name": "Wipes", "amount": 378}],
+ "note": "our receipts, rough est.", "captions": ["Ten seconds later, may breakdown na."]}
 ```
 
 ### Props: visuals for the quiet stretches

@@ -1,0 +1,324 @@
+{
+  "number": 103,
+  "title": "AI Dad Hack #3: I said our baby spending out loud, and Claude did the math",
+  "series": "adh",
+  "seriesNumber": 3,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Our _baby budget_, sorted before coffee",
+    "note": "Claude app · free plan · mic icon"
+  },
+  "caption": "6:40 a.m., three diapers left, and no idea what's left of the baby budget. I said everything we bought out loud, and Claude did the math. Claude app, free plan, mic icon.\n\nPrompt:\n\"Here's what we spent on the baby this week: [item + price, item + price]. Running low on: [item]. Our baby budget is [amount] a week. Total it by category, tell me what's left and what I can buy today. Show your math.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "lockscreen",
+      "time": "6:40",
+      "date": "MONDAY",
+      "notes": [
+        {
+          "app": "REMINDER",
+          "text": "Diapers: 3 left",
+          "at": "c1"
+        },
+        {
+          "app": "MISIS",
+          "text": "Grocery ka mamaya?",
+          "at": "c2"
+        },
+        {
+          "app": "BABY BUDGET",
+          "text": "Remaining: ???",
+          "alert": true,
+          "at": "c2+1.2"
+        }
+      ],
+      "captions": [
+        {
+          "say": "[sighs] Six-forty a.m. Monday.",
+          "show": "6:40 a.m. Monday."
+        },
+        {
+          "say": "Three diapers na lang.",
+          "show": "*Three diapers na lang.*"
+        },
+        {
+          "say": "Grocery mamaya. Pero magkano pa ba ang natitira sa baby budget?",
+          "show": "Magkano pa ang natitira sa *baby budget?*"
+        },
+        "Wala akong idea."
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 770,
+          "y": 1150,
+          "w": 280,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 770,
+          "y": 1150,
+          "w": 280
+        }
+      ]
+    },
+    {
+      "id": "dump",
+      "type": "voicenote",
+      "transition": "fade",
+      "app": "Claude",
+      "seconds": 22,
+      "lines": [
+        "Diapers 899, wipes 378,",
+        "milk bags 350, laundry soap 245.",
+        "Budget 3,000 a week. Diapers low.",
+        "Total, what's left, buy today?"
+      ],
+      "recAt": "c0+0.8",
+      "stopAt": "c3+1.2",
+      "reply": "✓ Here's your baby budget",
+      "replyAt": "c3+1.8",
+      "captions": [
+        {
+          "say": "So I opened Claude, and tapped the mic.",
+          "show": "So I opened *Claude*, tapped the mic."
+        },
+        "Sinabi ko lang lahat ng binili namin this week.",
+        {
+          "say": "In English, kasi walang Tagalog ang dictation.",
+          "show": "In *English*: walang Tagalog ang dictation."
+        },
+        "Then: total it, what's left, and what to buy today."
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-l",
+          "x": 90,
+          "y": 1235,
+          "w": 300,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-l",
+          "x": 90,
+          "y": 1235,
+          "w": 300
+        }
+      ]
+    },
+    {
+      "id": "tally",
+      "type": "budgetbar",
+      "transition": "fade",
+      "label": "BABY BUDGET · WEEK",
+      "cap": 3000,
+      "parts": [
+        {
+          "name": "Diapers",
+          "amount": 899,
+          "at": "c1"
+        },
+        {
+          "name": "Wipes",
+          "amount": 378,
+          "at": "c1+0.7"
+        },
+        {
+          "name": "Milk bags",
+          "amount": 350,
+          "at": "c1+1.4"
+        },
+        {
+          "name": "Laundry soap",
+          "amount": 245,
+          "at": "c1+2.1"
+        }
+      ],
+      "leftAt": "c3",
+      "note": "our receipts, rough est.",
+      "captions": [
+        "Ilang seconds lang, may breakdown na.",
+        "Diapers, wipes, milk bags, sabon.",
+        {
+          "say": "One thousand eight hundred seventy-two na ang nagastos.",
+          "show": "₱1,872 na ang nagastos."
+        },
+        {
+          "say": "So, one thousand one hundred twenty-eight pa ang natitira.",
+          "show": "*₱1,128 pa ang natitira.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 770,
+          "y": 1250,
+          "w": 250,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c3",
+          "place": "char-r",
+          "x": 770,
+          "y": 1250,
+          "w": 250
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "stickies",
+      "transition": "fade",
+      "notes": [
+        {
+          "head": "BUY",
+          "text": "Diapers lang, 1 pack (~₱899)",
+          "at": "c1"
+        },
+        {
+          "head": "AFTER",
+          "text": "₱229 left for the week",
+          "at": "c2"
+        },
+        {
+          "head": "WAIT",
+          "text": "Everything else can wait.",
+          "at": "c3"
+        }
+      ],
+      "stamp": "CHECK THE MATH",
+      "stampAt": "c4",
+      "captions": [
+        "So ang plano for today:",
+        "Diapers lang, isang pack.",
+        {
+          "say": "Two hundred twenty-nine pesos left for the week.",
+          "show": "*₱229 left* for the week."
+        },
+        {
+          "say": "[chuckles] The rest can wait.",
+          "show": "The rest can wait."
+        },
+        {
+          "say": "Pero check the math. Claude can make mistakes.",
+          "show": "*Check the math.* Claude can make mistakes."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1380,
+          "w": 220,
+          "endAt": "c3"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c3",
+          "place": "char-r",
+          "x": 800,
+          "y": 1380,
+          "w": 220
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment your baby's priciest weekly buy."
+        }
+      ],
+      "captions": [
+        "The prompt is in the description.",
+        {
+          "say": "Free plan. Claude app. Mic icon lang.",
+          "show": "Free plan. Claude app. *Mic icon.*"
+        },
+        {
+          "say": "Comment: ano ang pinakamahal sa baby budget n'yo?",
+          "show": "*Comment your baby's priciest weekly buy.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-07",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: tap the mic icon in the chat input (dictation, English; pick the language the first time)",
+    "sources": [
+      {
+        "title": "Claude help: Use dictation on Claude Mobile",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Dictation works in the Claude iOS and Android apps on every plan, Free included",
+      "You start it with the microphone icon on the right side of the chat input",
+      "Dictation has no Tagalog, so the dictated prompt is in English",
+      "The dictated words become a text prompt and Claude replies in text",
+      "Claude can make mistakes, so check the math",
+      "No paid plan, connector or sponsorship involved"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-07",
+      "result": "All 6 claims TRUE against the sources; arithmetic correct (1,872 / 1,128 / 229). Fixes applied: 'walang Tagalog' instead of 'wala pang' (no promised feature); keep the rough-estimate label on screen; first-time language pick noted in worksIn and the brief."
+    }
+  }
+}
