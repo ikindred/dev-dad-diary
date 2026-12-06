@@ -239,7 +239,7 @@ def check_shape(ep):
             fail(f"scene {s.get('id', '?')}: type must be one of {scene_types.SCENE_TYPES}, got {s.get('type')!r}")
     if not isinstance(ep.get("number"), int) or not ep.get("title"):
         fail("episode needs an integer 'number' and a 'title'")
-    errors = check_look(ep) + check_verified(ep)
+    errors = check_look(ep) + check_verified(ep) + check_adh_caption(ep)
     for s in scenes:
         if "hold" in s and not (isinstance(s["hold"], (int, float)) and not isinstance(s["hold"], bool) and 0 < s["hold"] <= 30):
             errors.append(f"scene {s.get('id', '?')}: hold must be seconds, above 0 and at most 30")
@@ -586,13 +586,23 @@ def loop_music(src, dst, length, crossfade=2.0):
                     "-map", last, "-t", f"{length + 0.5:.2f}", "-c:a", "libmp3lame", "-q:a", "3", str(dst)], check=True)
 
 
+NEXT_TEASE = re.compile(r"\bnext (episode|week|time|up)\b|\babangan\b", re.I)
+
+
 def check_continuity(ep, ep_dir):
     """Teasers stay visual: an episode that sets "next" shows that prop in its last scene, and the episode after it
     brings the same prop back in its first scene (EP 02 ends on the sleep moon, so EP 03 opens with it)."""
     errors = []
     prop_kinds = lambda scene: {p.get("kind") for p in scene.get("props", []) if isinstance(p, dict)}
     nxt = ep.get("next")
-    if nxt is not None:
+    if ep.get("series") == "adh":
+        # AI Dad Hacks episodes stand alone: the ending never names the next episode (Kindred's call on ep101)
+        if nxt is not None:
+            errors.append("an AI Dad Hacks episode never teases the next episode; remove 'next' and its prop from the ending")
+        last = " ".join(c if isinstance(c, str) else str(c.get("say", "")) for c in ep["scenes"][-1].get("captions", []))
+        if NEXT_TEASE.search(last):
+            errors.append(f"the last scene ({ep['scenes'][-1]['id']}) names the next episode; AI Dad Hacks endings don't tease")
+    elif nxt is not None:
         if not (isinstance(nxt, dict) and isinstance(nxt.get("topic"), str) and nxt.get("prop") in scene_types.PROP_KINDS):
             errors.append(f"'next' must be like {{\"topic\": \"sleep tracking\", \"prop\": \"sleep\"}} with prop one of {list(scene_types.PROP_KINDS)}")
         elif nxt["prop"] not in prop_kinds(ep["scenes"][-1]):
@@ -642,6 +652,29 @@ def check_verified(ep):
         errors.append('verified.review must be {"by": "subagent" or "kindred", "on": "YYYY-MM-DD", "result": "..."}: '
                       "a separate check of every claim against the sources, done (not pending) before the episode is pushed")
     return errors
+
+
+# AI Dad Hacks captions are short: a little story, then "Prompt:" and the exact prompt in quotes (Kindred's call on ep101).
+ADH_CAPTION_STORY_MAX = 280
+ADH_PROMPT_BLOCK = re.compile(r'\n\nPrompt:\n"[^"\n]+"')
+
+
+def check_adh_caption(ep):
+    """-> errors for an AI Dad Hacks caption: a short story part, then a Prompt: block with the quoted prompt."""
+    if ep.get("series") != "adh":
+        return []
+    caption = ep.get("caption")
+    if not isinstance(caption, str):
+        return ['an AI Dad Hacks episode needs a "caption": a short story, then "Prompt:" and the prompt in quotes '
+                "(see README 'AI Dad Hacks rules')"]
+    block = ADH_PROMPT_BLOCK.search(caption)
+    if not block:
+        return ['the caption needs a blank line, then "Prompt:" on its own line, then the exact prompt in double quotes '
+                "on the next line"]
+    if block.start() > ADH_CAPTION_STORY_MAX:
+        return [f"the caption's story part (before Prompt:) is {block.start()} characters; keep it to "
+                f"{ADH_CAPTION_STORY_MAX} and move setup or safety detail on screen or to a pinned comment"]
+    return []
 
 
 # AI Dad Hacks episodes each get their own components: a scene type one episode uses is off limits to every other.

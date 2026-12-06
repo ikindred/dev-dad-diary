@@ -480,6 +480,45 @@ def test_ai_dad_hacks_episodes_must_be_verified_and_reviewed():
         assert build.check_verified({"series": "adh", "verified": {**good, **bad}}), bad
 
 
+def test_ai_dad_hacks_captions_are_a_short_story_then_the_prompt():
+    good = 'Zero sleep, so Claude planned our meals. Works in Claude or ChatGPT.\n\nPrompt:\n"Plan our meals."\n\n#devdaddiaryph'
+    assert build.check_adh_caption({"series": "adh", "caption": good}) == []
+    assert build.check_adh_caption({"series": "tt"}) == []
+    assert build.check_adh_caption({"series": "adh"})
+    assert build.check_adh_caption({"series": "adh", "caption": good.replace("Prompt:", "The prompt:")})
+    assert build.check_adh_caption({"series": "adh", "caption": good.replace('"Plan our meals."', "Plan our meals.")})
+    assert build.check_adh_caption({"series": "adh", "caption": "x" * 281 + good[good.index("\n\nPrompt:"):]})
+    for ep_id in ("ep101", "ep102"):
+        ep = json.loads((ROOT / f"episodes/{ep_id}/episode.json").read_text(encoding="utf-8"))
+        assert build.check_adh_caption(ep) == [], ep_id
+
+
+def test_ai_dad_hacks_endings_never_tease_the_next_episode():
+    ending = {"id": "cta", "type": "outro", "captions": ["Comment your hack.", "Follow the diary."], "props": [{"kind": "sleep"}]}
+    ep = {"series": "adh", "scenes": [ending]}
+    build.check_continuity(ep, ROOT / "episodes/ep999")
+    assert rejects(lambda e: build.check_continuity(e, ROOT / "episodes/ep999"), {**ep, "next": {"topic": "sleep", "prop": "sleep"}})
+    teasing = {**ending, "captions": [{"say": "Next episode, bedtime.", "show": "Next: bedtime"}, "Follow the diary."]}
+    assert rejects(lambda e: build.check_continuity(e, ROOT / "episodes/ep999"), {"series": "adh", "scenes": [teasing]})
+    build.check_continuity({"series": "tt", "scenes": [teasing]}, ROOT / "episodes/ep999")  # Tiny Toes may tease
+
+
+# Scoped rules that restyle the same component on purpose (theme overrides under .doodle are skipped too).
+SAME_COMPONENT = {".lane .tr", ".lane.zz .tr", ".ptop .tl-tag", ".chatw.tall .chat"}
+
+
+def test_no_component_borrows_a_hidden_top_level_class():
+    # ep101's "3h sleep" labels used .bt-c .sl, and the global .sl starts at opacity 0, so they never showed
+    css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", (ROOT / "template/index.html").read_text(encoding="utf-8"), re.S))
+    rules = re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", css, flags=re.S))
+    hidden = {s.strip()[1:] for sel, body in rules if re.search(r"opacity:\s*0\s*(;|$)", body)
+              for s in sel.split(",") if re.fullmatch(r"\.[\w-]+", s.strip())}
+    borrowed = [s.strip() for sel, body in rules if "opacity" not in body for s in sel.split(",")
+                if (m := re.search(r"\s\.([\w-]+)$", s.strip())) and m[1] in hidden
+                and not s.strip().startswith(".doodle ") and s.strip() not in SAME_COMPONENT]
+    assert not borrowed, f"{borrowed} reuse a top-level class that starts hidden; give the component its own class name"
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

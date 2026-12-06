@@ -7,7 +7,7 @@
     "headline": "My daughter is the _hero_ of tonight's story",
     "note": "Works in Claude or ChatGPT"
   },
-  "caption": "Bedtime again, and I was out of stories. So I asked Claude for one where my daughter is the hero.\n\nThe prompt: write a 2-minute bedtime story. Hero: your kid + their favorite toy. Today: what happened. Lesson: one thing. Tone: gentle, ends sleepy.\n\nWorks in Claude or ChatGPT.\n\n#devdaddiaryph",
+  "caption": "Bedtime again, and I was out of stories. So I asked Claude for one where my daughter is the hero. Works in Claude or ChatGPT.\n\nPrompt:\n\"Write a 2-minute bedtime story. Hero: your kid + their favorite toy. Today: what happened. Lesson: one thing. Tone: gentle, ends sleepy.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
     "volume": 0.09,

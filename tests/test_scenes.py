@@ -185,6 +185,14 @@ def test_sample_scene_types_are_valid_in_the_adh_episode_and_keep_their_limits()
     assert mentions(errors(by["chat"], clips=[{**clip, "place": "card"}]), "x")
 
 
+def test_battery_people_must_say_how_they_are_drawn():
+    scene = {"id": "tired", "type": "battery", "captions": ["a"],
+             "people": [{"name": "DAD", "look": "man"}, {"name": "MOM", "look": "woman"}]}
+    assert scenes.validate(scene) == []
+    assert mentions(errors(scene, people=[{"name": "MOM"}]), "people[0].look", "required")
+    assert mentions(errors(scene, people=[{"name": "MOM", "look": "mom"}]), "people[0].look")
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

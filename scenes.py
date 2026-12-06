@@ -454,14 +454,15 @@ def check_battery(scene, c):
     """One or two tired-parent cards whose batteries drain, then a big line underneath."""
     for i, p in enumerate(c.entries(scene, "people", "", LIMITS["battery.people"])):
         if not isinstance(p, dict):
-            c.error(f"people[{i}]", "must be an object like {\"name\": \"DAD\", \"sleep\": \"3h sleep\", \"level\": 8}")
+            c.error(f"people[{i}]", "must be an object like {\"name\": \"DAD\", \"look\": \"man\", \"sleep\": \"3h sleep\", \"level\": 8}")
             continue
         c.text(p, "name", f"people[{i}].", LIMITS["battery.name"])
         c.text(p, "sleep", f"people[{i}].", LIMITS["battery.sleep"], required=False)
         if "level" in p and not (is_number(p["level"]) and 0 <= p["level"] <= 100):
             c.error(f"people[{i}].level", "must be a battery percentage from 0 to 100")
-        if "look" in p and p["look"] not in ("man", "woman"):
-            c.error(f"people[{i}].look", 'must be "man" (default) or "woman"')
+        # required, no default: ep101 drew mom as a man while "look" defaulted to "man"
+        if p.get("look") not in ("man", "woman"):
+            c.error(f"people[{i}].look", 'is required: "man" or "woman", so each person is drawn as who they are')
     c.text(scene, "line", "", LIMITS["battery.line"], required=False)
 
 

@@ -83,7 +83,7 @@ Top level:
 | `sfx` | yes | `[[name, time, volume], ...]`. Names: `whoosh key pop tick success ding page scribble scribble-short`. `time` is absolute seconds or an anchor (below). Use `[]` for none. |
 | `duration` | explicit timing only | Film length in seconds. |
 | `caption` | no | One post text for every platform. Falls back to `title`. |
-| `next` | no | What the ending teases: `{"topic": "sleep tracking", "prop": "sleep"}`. The last scene must show that prop, and the next episode's first scene must bring it back (see Visual continuity). |
+| `next` | no | Tiny Toes only. What the ending teases: `{"topic": "sleep tracking", "prop": "sleep"}`. The last scene must show that prop, and the next episode's first scene must bring it back (see Visual continuity). AI Dad Hacks episodes never tease the next one. |
 | `posts` | no | Per-platform post text, see below. |
 | `thumbnail` | no | `{"headline", "command", "cards", "note"}`, all optional: headline (same `*teal*` / `_italic_` markup; defaults to the first scene headline, then the title), a terminal line, up to 3 `[label, value]` cards, a ✓ note. Rendered to `out/epNN-thumbnail.jpg` and burned into frame 0 of the mp4, so TikTok and Instagram (which default the cover to frame 0) show it. Upload the jpg to YouTube Studio for the Short. |
 | `voiceTakes` | no | `"single"` (channel default): the whole script is voiced in **one** ElevenLabs request and cut into scenes halfway through the pauses, so tone and pace carry across scenes. `"scene"`: one request per scene (the old behavior). |
@@ -365,6 +365,19 @@ an episode is rebuilt more than a month after `checked`: products change.
 - ChatGPT is named in words only (narration, captions, a `chat` window title). We don't draw, copy or animate the
   ChatGPT logo or any other brand mark, and nothing may suggest a sponsorship.
 - Health topics end on "check with your pedia".
+- The `caption` is short: one or two sentences of story and where it works, then a `Prompt:` line with the exact
+  prompt in quotes on the next line, then the hashtag. Setup and safety detail stays on screen (or in a pinned
+  comment), not in the caption. `build.py` refuses an `"adh"` caption without the `Prompt:` block or with a story
+  part over 280 characters.
+
+  ```
+  Zero sleep, half-empty ref, newborn at home. I snapped the fridge, added the rest by voice, and Claude planned our whole day of meals. Works in Claude or ChatGPT.
+
+  Prompt:
+  "Plan our meals for the whole day: breakfast, lunch, merienda, dinner. ..."
+
+  #devdaddiaryph
+  ```
 
 #### `title`: a small tag and big lines that rise in
 
@@ -466,7 +479,10 @@ Every AI Dad Hacks episode gets its **own** scene types and illustrations, so no
 
 A new AI Dad Hacks episode therefore comes with new components: a check in `scenes.py` (add it to `SCENE_TYPES`,
 `REQUIRED`, `LIMITS`, `CHECKS`), its drawing in `template/index.html` (CSS plus a `BUILD.<type>`), a section and a
-`{"id": ...}` example here, and the type added to `SELF_PACED` in `build.py` if it paces itself. Who owns what so far:
+`{"id": ...}` example here, and the type added to `SELF_PACED` in `build.py` if it paces itself. Give the new CSS
+classes the component's own prefix (`.bt-c .slp`, not `.bt-c .sl`): many top-level classes start at `opacity: 0` and
+wait for their own animation, so borrowing one hides the text for good (ep101's "3h sleep" labels never showed).
+`tests/test_build.py` fails on a scoped rule that reuses a hidden top-level class. Who owns what so far:
 
 | Episode | Scene types |
 | --- | --- |
@@ -580,11 +596,11 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 | Field | Meaning |
 | --- | --- |
-| `people` | 1 or 2 of `{"name": up to 8, "sleep": up to 10, "level": 0-100 (default 8), "look": "man" (default) or "woman", "at"}`. |
+| `people` | 1 or 2 of `{"name": up to 8, "look": "man" or "woman" (required, no default), "sleep": up to 10, "level": 0-100 (default 8), "at"}`. |
 | `line`, `lineAt` | Optional big line underneath, up to 30 characters (`_coral_` markup). |
 
 ```json
-{"id": "tired", "type": "battery", "people": [{"name": "DAD", "sleep": "3h sleep"}, {"name": "MOM", "sleep": "2h sleep"}],
+{"id": "tired", "type": "battery", "people": [{"name": "DAD", "look": "man", "sleep": "3h sleep"}, {"name": "MOM", "look": "woman", "sleep": "2h sleep"}],
  "line": "Energy to cook: _0%_", "captions": ["Ako, three hours na tulog."]}
 ```
 
@@ -654,7 +670,8 @@ timing, so fill it with a prop, another item, or split the scene.
 When an ending names the next episode ("Next up, sleep tracking"), it shows a visual for that topic, and the next
 episode opens on the same visual, so the teaser and the payoff match. Set `next` in episode.json and `build.py`
 enforces both halves: it refuses an ending without the prop, and an opening that drops a prop the previous episode
-teased. Props by topic so far:
+teased. This is for Tiny Toes. AI Dad Hacks episodes stand alone: `build.py` refuses an `"adh"` episode with `next`,
+or whose last scene says "next episode", "next week", "next time", "next up" or "abangan". Props by topic so far:
 
 | Topic | Prop | First used |
 | --- | --- | --- |
