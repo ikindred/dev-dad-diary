@@ -2,8 +2,9 @@
   "paused": false,
   "episodes": {
     "ep103": {
-      "status": "queued",
-      "due": "2026-12-06T23:24:23Z"
+      "status": "posted",
+      "due": "2026-12-06T23:24:23Z",
+      "posted": "2026-12-06T23:27:06Z"
     }
   }
 }
