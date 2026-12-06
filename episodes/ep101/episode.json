@@ -7,7 +7,7 @@
     "headline": "Claude planned our *whole day* of _meals_",
     "note": "Fridge photo + voice · Claude or ChatGPT"
   },
-  "caption": "Kyra is one month old. Zero sleep, zero energy to cook, and a half-empty ref at 6 a.m.\n\nHow: in the Claude app tap + → Camera or Photos and snap your fridge (on web: + → Add files or photos). Add what's not in the photo by voice (tap the mic) or by typing, then send:\n\"Plan our meals for the whole day: breakfast, lunch, merienda, dinner. Use what's in the photo plus rice, garlic and sardines. 15 minutes max each, one-hand friendly, cook once for two meals. List what I still need to buy, under ₱500, with estimated prices.\"\n\nWorks in the Claude or ChatGPT app, free plan included (ChatGPT Free allows 3 uploads a day). Prices are AI estimates, not live prices, so check your palengke. Claude's dictation works in English and 11 other languages (not Tagalog yet), so say the extra items in English. Cooking once for dinner? Chill the leftovers after lunch and reheat until steaming hot.\n\n#devdaddiaryph",
+  "caption": "Kyra is one month old. Zero sleep, zero energy to cook, and a half-empty ref at 6 a.m.\n\nHow: in the Claude app tap + → Camera or Photos and snap your fridge (on web: + → Add files or photos). Add what's not in the photo by voice (tap the mic) or by typing, then send:\n\"Plan our meals for the whole day: breakfast, lunch, merienda, dinner. Use what's in the photo plus rice, garlic and thawed chicken. Protein in every meal. 15 minutes max each, one-hand friendly, cook once for two meals. List what I still need to buy, under ₱500, with estimated prices.\"\n\nWorks in the Claude or ChatGPT app, free plan included (ChatGPT Free allows 3 uploads a day). Prices are AI estimates, not live prices, so check your palengke. Claude's dictation works in English and 11 other languages (not Tagalog yet), so say the extra items in English. Food safety: thaw chicken in the ref overnight (or microwave-defrost and cook right away), never on the counter. Cook until no pink. Put leftovers in the ref within 1 hour (mainit dito) and reheat until steaming hot. Adjust for allergies or any diet your doctor gave you.\n\n#devdaddiaryph",
   "next": {
     "topic": "bedtime story",
     "prop": "sleep"
@@ -125,13 +125,13 @@
       "extras": [
         "rice",
         "garlic",
-        "sardines"
+        "thawed chicken"
       ],
       "extrasAt": "c1",
       "prompt": [
         "Plan our meals for the day.",
-        "15 min max each, one hand,",
-        "cook once for two meals.",
+        "Protein every meal. 15 min max,",
+        "one hand, cook once for two.",
         "Shopping list under ₱500."
       ],
       "promptAt": "c2",
@@ -141,12 +141,12 @@
           "show": "Photo ng ref, send kay *Claude.*"
         },
         {
-          "say": "Then by voice, I added what's not in the photo: rice, garlic, sardines.",
-          "show": "By voice: *+ rice, garlic, sardines.*"
+          "say": "Then by voice, I added what's not in the photo: rice, garlic, thawed chicken.",
+          "show": "By voice: *+ rice, garlic, thawed chicken.*"
         },
         {
-          "say": "Plan our meals for the whole day.",
-          "show": "*Plan our meals for the whole day.*"
+          "say": "Plan our meals for the whole day, with protein every meal.",
+          "show": "*Plan our meals, protein every meal.*"
         },
         {
           "say": "Fifteen minutes max, one hand, under five hundred pesos.",
@@ -183,29 +183,29 @@
         {
           "time": "BREAKFAST",
           "icon": "🍳",
-          "name": "Sinangag + scrambled egg",
-          "note": "10 min",
+          "name": "Tofu-egg scramble + rice",
+          "note": "10 min · protein",
           "at": "c1"
         },
         {
           "time": "LUNCH",
-          "icon": "🥬",
-          "name": "Tofu-cabbage stir-fry",
+          "icon": "🍗",
+          "name": "Chicken ginisang repolyo",
           "note": "15 min · cook 2x",
           "at": "c2"
         },
         {
           "time": "MERIENDA",
-          "icon": "🥖",
-          "name": "Sardines pandesal",
-          "note": "5 min · one hand",
+          "icon": "🥚",
+          "name": "Boiled eggs + saging",
+          "note": "one hand",
           "at": "c3"
         },
         {
           "time": "DINNER",
           "icon": "🍲",
-          "name": "Stir-fry, reheated",
-          "note": "chill, reheat hot",
+          "name": "Ginisang repolyo, again",
+          "note": "reheat steaming",
           "at": "c4"
         }
       ],
@@ -217,19 +217,19 @@
           "show": "Wala pang 1 minute, *may plano na.*"
         },
         {
-          "say": "Breakfast: sinangag and scrambled egg.",
-          "show": "Breakfast: sinangag + scrambled egg."
+          "say": "Breakfast: tofu and egg scramble, with garlic rice.",
+          "show": "Breakfast: tofu-egg scramble + garlic rice."
         },
         {
-          "say": "Lunch: tofu and cabbage stir-fry, double batch.",
-          "show": "Lunch: tofu-cabbage stir-fry, *double batch.*"
+          "say": "Lunch: chicken ginisang repolyo, double batch.",
+          "show": "Lunch: chicken ginisang repolyo, *double batch.*"
         },
         {
-          "say": "Merienda: sardines pandesal, one hand lang.",
-          "show": "Merienda: sardines pandesal, *one hand.*"
+          "say": "Merienda: boiled eggs and saging, one hand lang.",
+          "show": "Merienda: boiled eggs + saging, *one hand.*"
         },
         {
-          "say": "Dinner? Same stir-fry. Cook once, eat twice.",
+          "say": "Dinner? Same ulam. Cook once, eat twice.",
           "show": "Dinner? *Cook once, eat twice.*"
         }
       ],
@@ -241,16 +241,25 @@
           "x": 780,
           "y": 1330,
           "w": 260,
-          "endAt": "c3"
+          "endAt": "c2"
         },
         {
           "file": "clawd-read.webm",
-          "at": "c3",
+          "at": "c2",
           "place": "char-r",
           "x": 780,
           "y": 1330,
           "w": 260,
-          "from": 0
+          "from": 0,
+          "endAt": "c4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c4",
+          "place": "char-r",
+          "x": 780,
+          "y": 1330,
+          "w": 260
         }
       ]
     },
@@ -261,8 +270,12 @@
       "title": "PALENGKE LIST",
       "items": [
         {
-          "name": "Pandesal x10",
-          "price": 60
+          "name": "Itlog x12",
+          "price": 100
+        },
+        {
+          "name": "Saging",
+          "price": 40
         },
         {
           "name": "Kamatis",
@@ -271,10 +284,6 @@
         {
           "name": "Sibuyas",
           "price": 30
-        },
-        {
-          "name": "Tokwa",
-          "price": 45
         }
       ],
       "note": "estimate, check palengke",
@@ -285,8 +294,8 @@
           "show": "Plus a *palengke list.*"
         },
         {
-          "say": "Around one seventy-five. Estimate lang, check your palengke.",
-          "show": "~₱175. *Estimate lang,* check your palengke."
+          "say": "Around two hundred ten. Estimate lang, check your palengke.",
+          "show": "~₱210. *Estimate lang,* check your palengke."
         }
       ],
       "clips": [
@@ -384,20 +393,28 @@
       {
         "title": "OpenAI help: Uploading files to ChatGPT (Free: 3 uploads per day)",
         "url": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt"
+      },
+      {
+        "title": "USDA FSIS: The Big Thaw, safe defrosting methods",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods"
+      },
+      {
+        "title": "FoodSafety.gov: Leftovers (refrigerate fast, reheat to 165°F / 74°C)",
+        "url": "https://www.foodsafety.gov/blog/leftovers-gift-keeps-giving"
       }
     ],
     "claims": [
       "In the Claude app you can attach a photo of your fridge to a chat and Claude reads what's in it",
       "You can add items that aren't in the photo by dictation (mic, English) or by typing, in the same message",
-      "Claude plans a whole day of meals (breakfast, lunch, merienda, dinner) within time and effort limits you give, and a shopping list",
+      "Claude plans a whole day of meals (breakfast, lunch, merienda, dinner) within the limits you give (protein every meal, 15 minutes, one hand, cook once) plus a shopping list",
       "Prices on the list are Claude's estimates, not live palengke prices (said on screen and in the caption)",
       "The same works in the ChatGPT app (photo upload and dictation on the free plan)",
-      "No nutrition, breastfeeding or health claims are made"
+      "No health, nutrition-science or breastfeeding claims beyond naming the protein in each meal (eggs, tofu, chicken)"
     ],
     "review": {
       "by": "subagent",
       "on": "2026-12-06",
-      "result": "All claims TRUE against the sources. Fixes applied: mobile path is + → Camera or Photos (web: Add files or photos); prices called AI estimates, not live; ChatGPT Free limit of 3 uploads a day in the caption; dictation English plus 11 other languages, no Tagalog; no health or nutrition claims; dinner card says chill and reheat hot, with the leftovers tip in the caption."
+      "result": "Meal update re-reviewed: protein every meal is accurate (egg, tofu, chicken). Fixes applied: chicken is thawed beforehand (frozen won't fit 15 minutes); caption gives USDA thawing, cook-until-no-pink, leftovers in the ref within 1 hour in hot weather and reheat until steaming; kamatis and sibuyas are now used (ginisang repolyo); ₱ estimates plausible and labeled estimates. Earlier review of the app setup still stands."
     }
   }
 }
