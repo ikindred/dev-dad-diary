@@ -11,7 +11,8 @@ import re
 
 BEAT = re.compile(r"c(\d+)([+-]\d+(?:\.\d+)?)?")
 SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", "code", "steps", "chart", "chat", "title", "counter", "storybook", "payoff", "outro",
-               "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote"]
+               "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote",
+               "fridge", "battery", "photochat", "mealboard", "receipt"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -61,6 +62,11 @@ REQUIRED = {
     "stickies": ["notes"],
     "call": ["label", "seconds", "people"],
     "voicenote": ["lines", "seconds"],
+    "fridge": ["items"],
+    "battery": ["people"],
+    "photochat": ["photo", "prompt"],
+    "mealboard": ["meals"],
+    "receipt": ["items"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -84,6 +90,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "stickies.title": 24, "stickies.notes": (1, 3), "stickies.head": 12, "stickies.text": 48, "stickies.stamp": 16,
     "call.label": 22, "call.people": (1, 3), "call.person": 4, "call.note": 28,
     "voicenote.app": 20, "voicenote.lines": (1, 4), "voicenote.line": 34, "voicenote.reply": 28,
+    "fridge.tag": 20, "fridge.items": (1, 6), "fridge.icon": 4, "fridge.name": 12, "fridge.bubble": 28,
+    "battery.people": (1, 2), "battery.name": 8, "battery.sleep": 10, "battery.line": 30,
+    "photochat.app": 20, "photochat.photo": 18, "photochat.extras": (0, 4), "photochat.extra": 14, "photochat.prompt": (1, 4), "photochat.line": 32,
+    "mealboard.title": 24, "mealboard.meals": (1, 4), "mealboard.time": 10, "mealboard.icon": 4, "mealboard.name": 24, "mealboard.note": 18, "mealboard.ribbon": 24,
+    "receipt.title": 20, "receipt.items": (1, 6), "receipt.name": 16, "receipt.note": 26,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -420,6 +431,67 @@ def check_voicenote(scene, c):
     c.text(scene, "reply", "", LIMITS["voicenote.reply"], required=False)
 
 
+# ---------- AI Dad Hack #1 v3 set (ep101, meals): fridge, battery, photochat, mealboard, receipt ----------
+def _icon_items(c, scene, key, limits, name_key, name_limit, icon_limit, extra=()):
+    for i, item in enumerate(c.entries(scene, key, "", limits)):
+        if not isinstance(item, dict):
+            c.error(f"{key}[{i}]", f"must be an object like {{\"icon\": \"🥚\", \"{name_key}\": \"...\"}}")
+            continue
+        c.text(item, name_key, f"{key}[{i}].", name_limit)
+        c.text(item, "icon", f"{key}[{i}].", icon_limit, required=False)
+        for k, lim in extra:
+            c.text(item, k, f"{key}[{i}].", lim, required=False)
+
+
+def check_fridge(scene, c):
+    """A doodle fridge whose door swings open on a few lonely items, then a speech bubble."""
+    c.text(scene, "tag", "", LIMITS["fridge.tag"], required=False)
+    _icon_items(c, scene, "items", LIMITS["fridge.items"], "name", LIMITS["fridge.name"], LIMITS["fridge.icon"])
+    c.text(scene, "bubble", "", LIMITS["fridge.bubble"], required=False)
+
+
+def check_battery(scene, c):
+    """One or two tired-parent cards whose batteries drain, then a big line underneath."""
+    for i, p in enumerate(c.entries(scene, "people", "", LIMITS["battery.people"])):
+        if not isinstance(p, dict):
+            c.error(f"people[{i}]", "must be an object like {\"name\": \"DAD\", \"sleep\": \"3h sleep\", \"level\": 8}")
+            continue
+        c.text(p, "name", f"people[{i}].", LIMITS["battery.name"])
+        c.text(p, "sleep", f"people[{i}].", LIMITS["battery.sleep"], required=False)
+        if "level" in p and not (is_number(p["level"]) and 0 <= p["level"] <= 100):
+            c.error(f"people[{i}].level", "must be a battery percentage from 0 to 100")
+    c.text(scene, "line", "", LIMITS["battery.line"], required=False)
+
+
+def check_photochat(scene, c):
+    """A chat window: a photo drops in, extra items arrive as voice chips, the prompt types, the send arrow pops."""
+    c.text(scene, "app", "", LIMITS["photochat.app"], required=False)
+    c.text(scene, "photo", "", LIMITS["photochat.photo"])
+    if "extras" in scene:
+        for i, x in enumerate(c.entries(scene, "extras", "", LIMITS["photochat.extras"])):
+            if not is_text(x) or len(x) > LIMITS["photochat.extra"]:
+                c.error(f"extras[{i}]", f"must be text up to {LIMITS['photochat.extra']} characters")
+    _texts(c, scene, "prompt", LIMITS["photochat.prompt"], LIMITS["photochat.line"])
+
+
+def check_mealboard(scene, c):
+    """Meal cards (breakfast to dinner) flip onto a 2x2 board; an optional ribbon ties two of them together."""
+    c.text(scene, "title", "", LIMITS["mealboard.title"], required=False)
+    _icon_items(c, scene, "meals", LIMITS["mealboard.meals"], "name", LIMITS["mealboard.name"], LIMITS["mealboard.icon"],
+                extra=(("time", LIMITS["mealboard.time"]), ("note", LIMITS["mealboard.note"])))
+    c.text(scene, "ribbon", "", LIMITS["mealboard.ribbon"], required=False)
+
+
+def check_receipt(scene, c):
+    """A shopping receipt prints line by line, the total adds up, and an estimate stamp lands."""
+    c.text(scene, "title", "", LIMITS["receipt.title"], required=False)
+    for i, item in enumerate(c.entries(scene, "items", "", LIMITS["receipt.items"])):
+        if not (isinstance(item, dict) and is_text(item.get("name")) and len(item["name"]) <= LIMITS["receipt.name"]
+                and is_number(item.get("price")) and item["price"] >= 0):
+            c.error(f"items[{i}]", f"must be like {{\"name\": up to {LIMITS['receipt.name']} characters, \"price\": 60}}")
+    c.text(scene, "note", "", LIMITS["receipt.note"], required=False)
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -494,7 +566,9 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
           "lockscreen": check_lockscreen, "nightlog": check_nightlog, "toolrun": check_toolrun, "stickies": check_stickies,
-          "call": check_call, "voicenote": check_voicenote}
+          "call": check_call, "voicenote": check_voicenote,
+          "fridge": check_fridge, "battery": check_battery, "photochat": check_photochat, "mealboard": check_mealboard,
+          "receipt": check_receipt}
 
 
 def validate(scene):

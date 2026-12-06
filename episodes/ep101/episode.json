@@ -1,13 +1,13 @@
 {
   "number": 101,
-  "title": "AI Dad Hack #1: Newborn dad, standup in 5, brain 404",
+  "title": "AI Dad Hack #1: Claude planned our whole day of meals",
   "series": "adh",
   "seriesNumber": 1,
   "thumbnail": {
-    "headline": "Standup in *five*. Brain: _404_.",
-    "note": "Works in Claude or ChatGPT"
+    "headline": "Claude planned our *whole day* of _meals_",
+    "note": "Fridge photo + voice · Claude or ChatGPT"
   },
-  "caption": "Kyra is one month old. Four night feeds. Standup in five minutes, and I couldn't remember yesterday.\n\nHow: open the Claude app, tap the mic, ramble about yesterday (one hand is enough), then tap send. End with: \"Turn this into a 3-line standup: Yesterday / Today / Blockers. Plain words my PM will get. Each line under 15 words.\"\n\nWorks in the Claude or ChatGPT app, free plan included. Claude's dictation supports English and 11 other languages (Tagalog isn't one yet), so ramble in English.\n\nBonus (paid Claude plan + Jira Cloud): in Claude Code run claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp, then /mcp to sign in. Claude can pull your tickets and git log itself.\n\n#devdaddiaryph",
+  "caption": "Kyra is one month old. Zero sleep, zero energy to cook, and a half-empty ref at 6 a.m.\n\nHow: in the Claude app tap + → Camera or Photos and snap your fridge (on web: + → Add files or photos). Add what's not in the photo by voice (tap the mic) or by typing, then send:\n\"Plan our meals for the whole day: breakfast, lunch, merienda, dinner. Use what's in the photo plus rice, garlic and sardines. 15 minutes max each, one-hand friendly, cook once for two meals. List what I still need to buy, under ₱500, with estimated prices.\"\n\nWorks in the Claude or ChatGPT app, free plan included (ChatGPT Free allows 3 uploads a day). Prices are AI estimates, not live prices, so check your palengke. Claude's dictation works in English and 11 other languages (not Tagalog yet), so say the extra items in English. Cooking once for dinner? Chill the leftovers after lunch and reheat until steaming hot.\n\n#devdaddiaryph",
   "next": {
     "topic": "bedtime story",
     "prop": "sleep"
@@ -20,44 +20,41 @@
   },
   "scenes": [
     {
-      "id": "hook",
-      "type": "lockscreen",
-      "time": "8:55",
-      "date": "MONDAY",
-      "notes": [
+      "id": "fridge",
+      "type": "fridge",
+      "tag": "6:02 AM",
+      "openAt": "c0+0.6",
+      "items": [
         {
-          "app": "CALENDAR",
-          "text": "Daily standup in *5 min*",
+          "icon": "🥚",
+          "name": "3 eggs",
           "at": "c1"
         },
         {
-          "app": "TEAM CHAT",
-          "text": "PM: ready for standup?",
-          "at": "c2"
+          "icon": "🥬",
+          "name": "½ cabbage",
+          "at": "c1+0.7"
         },
         {
-          "app": "BRAIN",
-          "text": "404: yesterday not found",
-          "alert": true,
-          "at": "c3"
+          "icon": "🧈",
+          "name": "1 tofu",
+          "at": "c1+1.4"
         }
       ],
+      "bubble": "Ano'ng kakainin namin?",
+      "bubbleAt": "c2",
       "captions": [
         {
-          "say": "[yawns] Eight fifty-five. Monday.",
-          "show": "8:55. Monday."
+          "say": "[yawns] Six a.m. Bukas ref.",
+          "show": "6 AM. Bukas ref."
         },
         {
-          "say": "Standup in five minutes.",
-          "show": "Standup in *five minutes.*"
+          "say": "Tatlong itlog. Kalahating repolyo. Isang tofu.",
+          "show": "3 itlog. ½ repolyo. 1 tofu."
         },
         {
-          "say": "PM ko: ready ka na?",
-          "show": "PM ko: *ready ka na?*"
-        },
-        {
-          "say": "Ang utak ko? Four oh four.",
-          "show": "Utak ko? *404.*"
+          "say": "Ano'ng kakainin namin buong araw?",
+          "show": "Ano'ng kakainin namin *buong araw?*"
         }
       ],
       "clips": [
@@ -65,48 +62,41 @@
           "file": "clawd-sleepy.webm",
           "at": 0.2,
           "place": "char-r",
-          "x": 770,
+          "x": 790,
           "y": 1240,
-          "w": 280
+          "w": 260
         }
       ]
     },
     {
-      "id": "night",
-      "type": "nightlog",
+      "id": "tired",
+      "type": "battery",
       "transition": "fade",
-      "label": "NIGHT FEEDS",
-      "from": "12 AM",
-      "to": "6 AM",
-      "marks": [
+      "people": [
         {
-          "time": "12:40",
+          "name": "DAD",
+          "sleep": "3h sleep",
+          "level": 10,
           "at": "c1"
         },
         {
-          "time": "2:10",
+          "name": "MOM",
+          "sleep": "2h sleep",
+          "level": 5,
           "at": "c1+0.9"
-        },
-        {
-          "time": "3:50",
-          "at": "c1+1.8"
-        },
-        {
-          "time": "5:20",
-          "at": "c1+2.7"
         }
       ],
-      "stamp": "MEMORY: WIPED",
-      "stampAt": "c2+1.2",
+      "line": "Energy to cook: _0%_",
+      "lineAt": "c2",
       "captions": [
         "One month old si Kyra.",
         {
-          "say": "Twelve forty. Two ten. Three fifty. Five twenty.",
-          "show": "12:40. 2:10. 3:50. 5:20."
+          "say": "Ako, three hours na tulog. Si misis, two.",
+          "show": "Ako: 3 hours tulog. Si misis: 2."
         },
         {
-          "say": "Four night feeds. Memory ko? Wiped.",
-          "show": "Four feeds. *Memory ko? Wiped.*"
+          "say": "Energy to cook? Zero.",
+          "show": "Energy to cook? *Zero.*"
         }
       ],
       "clips": [
@@ -122,36 +112,45 @@
     },
     {
       "id": "ask",
-      "type": "voicenote",
+      "type": "photochat",
       "transition": "fade",
       "app": "Claude",
-      "lines": [
-        "uhh yesterday… the login bug,",
-        "fixed I think? reviewed 2 PRs.",
-        "today: the payment webhook.",
-        "Turn this into a 3-line standup."
+      "photo": "fridge.jpg",
+      "photoIcons": [
+        "🥚",
+        "🥬",
+        "🧈"
       ],
-      "seconds": 24,
-      "recAt": "c1",
-      "stopAt": "c3+1.4",
-      "reply": "✓ Here's your standup",
-      "replyAt": "c3+2.2",
+      "photoAt": "c0+0.6",
+      "extras": [
+        "rice",
+        "garlic",
+        "sardines"
+      ],
+      "extrasAt": "c1",
+      "prompt": [
+        "Plan our meals for the day.",
+        "15 min max each, one hand,",
+        "cook once for two meals.",
+        "Shopping list under ₱500."
+      ],
+      "promptAt": "c2",
       "captions": [
         {
-          "say": "So I opened Claude. One hand lang, karga ko si Kyra.",
-          "show": "So I opened *Claude.* One hand, karga si Kyra."
+          "say": "So I took a photo of the ref, and sent it to Claude.",
+          "show": "Photo ng ref, send kay *Claude.*"
         },
         {
-          "say": "Tapped the mic, and just rambled.",
-          "show": "Tap the mic. *Just ramble.*"
+          "say": "Then by voice, I added what's not in the photo: rice, garlic, sardines.",
+          "show": "By voice: *+ rice, garlic, sardines.*"
         },
         {
-          "say": "Login bug, fixed yata. Two P-Rs. Webhook today.",
-          "show": "Login bug, fixed yata. 2 PRs. Webhook today."
+          "say": "Plan our meals for the whole day.",
+          "show": "*Plan our meals for the whole day.*"
         },
         {
-          "say": "Then: turn this into a three-line standup.",
-          "show": "Then: *turn this into a 3-line standup.*"
+          "say": "Fifteen minutes max, one hand, under five hundred pesos.",
+          "show": "15 min max. One hand. Under ₱500."
         }
       ],
       "clips": [
@@ -161,7 +160,7 @@
           "place": "char-l",
           "x": 90,
           "y": 1250,
-          "w": 380,
+          "w": 360,
           "endAt": "c2"
         },
         {
@@ -170,55 +169,68 @@
           "place": "char-l",
           "x": 90,
           "y": 1250,
-          "w": 380,
+          "w": 360,
           "from": 0
         }
       ]
     },
     {
-      "id": "notes",
-      "type": "stickies",
+      "id": "plan",
+      "type": "mealboard",
       "transition": "fade",
-      "title": "STANDUP NOTES",
-      "notes": [
+      "title": "TODAY'S MEALS",
+      "meals": [
         {
-          "head": "YESTERDAY",
-          "text": "Fixed the login timeout. Reviewed 2 PRs.",
+          "time": "BREAKFAST",
+          "icon": "🍳",
+          "name": "Sinangag + scrambled egg",
+          "note": "10 min",
           "at": "c1"
         },
         {
-          "head": "TODAY",
-          "text": "Finish the payment webhook.",
+          "time": "LUNCH",
+          "icon": "🥬",
+          "name": "Tofu-cabbage stir-fry",
+          "note": "15 min · cook 2x",
           "at": "c2"
         },
         {
-          "head": "BLOCKERS",
-          "text": "None.",
+          "time": "MERIENDA",
+          "icon": "🥖",
+          "name": "Sardines pandesal",
+          "note": "5 min · one hand",
           "at": "c3"
+        },
+        {
+          "time": "DINNER",
+          "icon": "🍲",
+          "name": "Stir-fry, reheated",
+          "note": "chill, reheat hot",
+          "at": "c4"
         }
       ],
-      "stamp": "NOT A TICKET",
-      "stampAt": "c4+0.8",
+      "ribbon": "Cook once, eat twice",
+      "ribbonAt": "c4+1.0",
       "captions": [
         {
-          "say": "[chuckles] Ten seconds later, tapos na.",
-          "show": "Ten seconds later, *tapos na.*"
+          "say": "[chuckles] Wala pang one minute, may plano na.",
+          "show": "Wala pang 1 minute, *may plano na.*"
         },
         {
-          "say": "Yesterday, fixed the login timeout and reviewed two P-Rs.",
-          "show": "Yesterday: login fix, 2 PRs reviewed."
+          "say": "Breakfast: sinangag and scrambled egg.",
+          "show": "Breakfast: sinangag + scrambled egg."
         },
         {
-          "say": "Today, finish the payment webhook.",
-          "show": "Today: the payment webhook."
+          "say": "Lunch: tofu and cabbage stir-fry, double batch.",
+          "show": "Lunch: tofu-cabbage stir-fry, *double batch.*"
         },
         {
-          "say": "Blockers? None.",
-          "show": "Blockers? *None.*"
+          "say": "Merienda: sardines pandesal, one hand lang.",
+          "show": "Merienda: sardines pandesal, *one hand.*"
         },
         {
-          "say": "Kulang sa tulog, pero hindi 'yan ticket.",
-          "show": "Kulang sa tulog, *pero hindi 'yan ticket.*"
+          "say": "Dinner? Same stir-fry. Cook once, eat twice.",
+          "show": "Dinner? *Cook once, eat twice.*"
         }
       ],
       "clips": [
@@ -226,44 +238,55 @@
           "file": "clawd-read.webm",
           "at": 0.2,
           "place": "char-r",
-          "x": 720,
+          "x": 780,
           "y": 1330,
-          "w": 300,
+          "w": 260,
           "endAt": "c3"
         },
         {
           "file": "clawd-read.webm",
           "at": "c3",
           "place": "char-r",
-          "x": 720,
+          "x": 780,
           "y": 1330,
-          "w": 300,
+          "w": 260,
           "from": 0
         }
       ]
     },
     {
-      "id": "call",
-      "type": "call",
+      "id": "list",
+      "type": "receipt",
       "transition": "fade",
-      "hold": 4.5,
-      "label": "Daily standup",
-      "seconds": 45,
-      "people": [
-        "PM",
-        "JO",
-        "ANA"
-      ],
-      "note": "nobody noticed ✓",
-      "noteAt": "c1",
-      "captions": [
+      "title": "PALENGKE LIST",
+      "items": [
         {
-          "say": "Nine a.m. Forty-five seconds. Done.",
-          "show": "9 AM. *45 seconds.* Done."
+          "name": "Pandesal x10",
+          "price": 60
         },
         {
-          "say": "Walang nakahalata.",
-          "show": "*Walang nakahalata.*"
+          "name": "Kamatis",
+          "price": 40
+        },
+        {
+          "name": "Sibuyas",
+          "price": 30
+        },
+        {
+          "name": "Tokwa",
+          "price": 45
+        }
+      ],
+      "note": "estimate, check palengke",
+      "stampAt": "c1+1.2",
+      "captions": [
+        {
+          "say": "Plus a palengke list.",
+          "show": "Plus a *palengke list.*"
+        },
+        {
+          "say": "Around one seventy-five. Estimate lang, check your palengke.",
+          "show": "~₱175. *Estimate lang,* check your palengke."
         }
       ],
       "clips": [
@@ -271,9 +294,9 @@
           "file": "clawd-cheer.webm",
           "at": 0.2,
           "place": "char-r",
-          "x": 780,
+          "x": 820,
           "y": 1400,
-          "w": 260
+          "w": 230
         }
       ]
     },
@@ -284,7 +307,7 @@
       "cards": [
         {
           "tag": "YOUR TURN",
-          "text": "Ilang oras tulog mo kagabi? Comment below."
+          "text": "Ano'ng ulam niyo today? Comment below."
         }
       ],
       "props": [
@@ -300,8 +323,8 @@
           "show": "Works in *Claude or ChatGPT.*"
         },
         {
-          "say": "Ilang oras tulog mo kagabi? Comment below.",
-          "show": "*Ilang oras tulog mo kagabi?*"
+          "say": "Ano'ng ulam niyo today? Comment below.",
+          "show": "*Ano'ng ulam niyo today?*"
         },
         {
           "say": "Next, a bedtime story where Kyra's the hero.",
@@ -336,40 +359,45 @@
   "sfx": [],
   "verified": {
     "checked": "2026-12-06",
-    "worksIn": "Claude mobile app dictation (all plans) or ChatGPT app dictation; bonus in the caption: Claude Code + Atlassian MCP (Jira Cloud)",
+    "worksIn": "Claude app (iOS/Android/web) or ChatGPT app: photo upload + dictation or typing, free plan included",
     "sources": [
       {
-        "title": "Claude help: Use dictation on Claude Mobile (mic icon, all plans, supported languages)",
+        "title": "Claude help: Upload files to Claude (mobile: + → Camera / Photos / Files; web: + → Add files or photos)",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Claude help: Use dictation on Claude Mobile (mic icon, all plans, languages)",
         "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
       },
       {
-        "title": "OpenAI help: Voice dictation FAQ (mic icon turns a recording into editable text)",
+        "title": "OpenAI help: ChatGPT image inputs FAQ (Free and paid plans)",
+        "url": "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq"
+      },
+      {
+        "title": "OpenAI help: Voice dictation FAQ",
         "url": "https://help.openai.com/en/articles/12168547-voice-dictation-faq"
       },
       {
-        "title": "Atlassian: Getting started with the Atlassian Rovo MCP Server (Claude Code command, v2 URL)",
-        "url": "https://support.atlassian.com/rovo/docs/getting-started-with-the-atlassian-remote-mcp-server/"
+        "title": "OpenAI help: ChatGPT Free tier FAQ (image and file uploads)",
+        "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
       },
       {
-        "title": "Claude Code overview: runs commands, works directly with git, MCP",
-        "url": "https://code.claude.com/docs/en/overview"
-      },
-      {
-        "title": "OpenAI release notes: Live Dictation rolling out to all ChatGPT plans",
-        "url": "https://help.openai.com/fa-ir/articles/6825453-chatgpt-release-notes"
+        "title": "OpenAI help: Uploading files to ChatGPT (Free: 3 uploads per day)",
+        "url": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt"
       }
     ],
     "claims": [
-      "In the Claude mobile app you tap the mic in the chat box, speak, then tap send; your words go in as a text prompt (dictation, every plan including Free)",
-      "Claude turns a spoken ramble into a 3-line standup (Yesterday / Today / Blockers)",
-      "The same works in the ChatGPT app with its dictation mic",
-      "Claude dictation does not list Tagalog, so the dictated ramble on screen and the caption advice are in English",
-      "Caption bonus (paid Claude plan + Jira Cloud): Claude Code with the Atlassian MCP server, signed in with /mcp, can read your Jira tickets and run git log"
+      "In the Claude app you can attach a photo of your fridge to a chat and Claude reads what's in it",
+      "You can add items that aren't in the photo by dictation (mic, English) or by typing, in the same message",
+      "Claude plans a whole day of meals (breakfast, lunch, merienda, dinner) within time and effort limits you give, and a shopping list",
+      "Prices on the list are Claude's estimates, not live palengke prices (said on screen and in the caption)",
+      "The same works in the ChatGPT app (photo upload and dictation on the free plan)",
+      "No nutrition, breastfeeding or health claims are made"
     ],
     "review": {
       "by": "subagent",
       "on": "2026-12-06",
-      "result": "All claims TRUE against the sources. Fixes applied: send control drawn as an arrow (Claude's dictation doesn't auto-send), no transcript editing shown, caption says English plus 11 other languages (no Tagalog), the Claude Code bonus is marked paid plan + Jira Cloud with the /mcp sign-in step. ChatGPT Live Dictation is still rolling out to every plan."
+      "result": "All claims TRUE against the sources. Fixes applied: mobile path is + → Camera or Photos (web: Add files or photos); prices called AI estimates, not live; ChatGPT Free limit of 3 uploads a day in the caption; dictation English plus 11 other languages, no Tagalog; no health or nutrition claims; dinner card says chill and reheat hot, with the leftovers tip in the caption."
     }
   }
 }

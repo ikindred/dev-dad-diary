@@ -326,6 +326,55 @@
       .vn .tm { flex: none; width: 120px; display: grid; justify-items: end; font-family: "JetBrains Mono", monospace; font-size: 36px; color: var(--teal); }
       .vn .tm span { grid-area: 1/1; opacity: 0; }
       .vn .snd { position: absolute; right: 40px; bottom: 50px; width: 150px; height: 150px; border-radius: 50%; border: 3px solid var(--ink); background: var(--ink); color: #fff; font-size: 80px; font-weight: 800; display: flex; align-items: center; justify-content: center; opacity: 0; }
+      /* ---------- AI Dad Hack #1 meals set: fridge, battery, photochat, mealboard, receipt ---------- */
+      .fr-tag { position: absolute; left: 90px; top: 262px; font-family: "JetBrains Mono", monospace; font-size: 34px; color: var(--teal); letter-spacing: .08em; opacity: 0; }
+      .fr { position: absolute; left: 230px; top: 330px; width: 620px; height: 860px; border: 5px solid var(--ink); border-radius: 40px; background: #eef6f6; box-shadow: 12px 14px 0 var(--ink); opacity: 0; }
+      .fr .sh { position: absolute; left: 30px; right: 30px; height: 6px; border-radius: 3px; background: #c9dcdc; }
+      .fr .it { position: absolute; width: 170px; text-align: center; opacity: 0; }
+      .fr .it b { display: block; font-size: 96px; line-height: 1.1; font-weight: 400; }
+      .fr .it span { display: block; font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--muted); }
+      .fr .dr { position: absolute; inset: -5px; border: 5px solid var(--ink); border-radius: 40px; background: #fff; transform-origin: 0 50%; }
+      .fr .dr i { position: absolute; right: 40px; top: 300px; width: 18px; height: 160px; border-radius: 9px; background: var(--ink); }
+      .fr-bub { position: absolute; left: 90px; top: 1240px; max-width: 640px; padding: 24px 34px; border: 3px solid var(--ink); border-radius: 30px 30px 30px 8px; background: #fff; font-size: 50px; font-weight: 800; line-height: 1.15; opacity: 0; }
+      .bt-row { position: absolute; left: 80px; right: 80px; top: 330px; display: flex; gap: 40px; }
+      .bt-c { flex: 1; height: 620px; border: 3px solid var(--ink); border-radius: 36px; background: #fff; box-shadow: 10px 12px 0 var(--ink); display: flex; flex-direction: column; align-items: center; padding-top: 40px; opacity: 0; }
+      .bt-c .nm { font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: .1em; color: var(--muted); margin-top: 6px; }
+      .bt-c .bat { position: relative; width: 260px; height: 110px; border: 6px solid var(--ink); border-radius: 22px; margin-top: 30px; padding: 8px; }
+      .bt-c .bat:after { content: ""; position: absolute; right: -24px; top: 30px; width: 14px; height: 38px; border-radius: 0 8px 8px 0; background: var(--ink); }
+      .bt-c .bat i { display: block; height: 100%; border-radius: 12px; background: var(--teal); transform-origin: 0 50%; }
+      .bt-c .sl { font-size: 44px; font-weight: 800; margin-top: 26px; }
+      .bt-line { position: absolute; left: 0; right: 0; top: 1030px; text-align: center; font-size: 70px; font-weight: 800; opacity: 0; }
+      .bt-line b { color: var(--coral); font-weight: 800; }
+      .pc { position: absolute; left: 80px; right: 80px; top: 300px; height: 900px; border: 3px solid var(--ink); border-radius: 36px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .pc .hd { height: 84px; display: flex; align-items: center; gap: 14px; padding: 0 34px; border-bottom: 3px solid var(--ink); }
+      .pc .hd i { width: 22px; height: 22px; border-radius: 50%; display: block; }
+      .pc .hd span { margin-left: 16px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--muted); }
+      .pc .ph { position: absolute; right: 44px; top: 120px; width: 300px; padding: 16px 16px 20px; background: #fff; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 6px 8px 0 var(--ink); text-align: center; font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--muted); opacity: 0; }
+      .pc .ph div { height: 220px; border-radius: 6px; background: #eef6f6; border: 2px solid var(--ink); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 54px; }
+      .pc .vx { position: absolute; left: 44px; top: 150px; width: 420px; display: flex; flex-direction: column; gap: 16px; }
+      .pc .vx .mc { display: flex; align-items: center; gap: 14px; font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--teal); opacity: 0; }
+      .pc .vx .mc i { width: 56px; height: 56px; border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+      .pc .vx b { align-self: flex-start; padding: 10px 20px; border: 3px solid var(--ink); border-radius: 18px; background: #fbe2da; font-size: 36px; font-weight: 800; opacity: 0; }
+      .pc .pr { position: absolute; left: 44px; right: 44px; top: 540px; padding: 24px 30px; border-radius: 30px 30px 8px 30px; background: var(--teal); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 33px; line-height: 1.45; opacity: 0; }
+      .pc .pr .pl { overflow: hidden; white-space: pre; width: 0; }
+      .pc .snd { position: absolute; right: 44px; bottom: 30px; width: 120px; height: 120px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 64px; font-weight: 800; display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .mb-ti { position: absolute; left: 90px; top: 262px; font-family: "JetBrains Mono", monospace; font-size: 32px; color: var(--teal); letter-spacing: .08em; opacity: 0; }
+      .mb { position: absolute; left: 70px; right: 70px; top: 320px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .mb .ml { position: relative; height: 400px; padding: 30px 30px 26px; border: 3px solid var(--ink); border-radius: 30px; background: #fff; box-shadow: 8px 10px 0 var(--ink); display: flex; flex-direction: column; opacity: 0; }
+      .mb .ml .tm { font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .08em; color: var(--teal); }
+      .mb .ml .pl { width: 130px; height: 130px; margin: 18px 0 14px; border-radius: 50%; border: 4px solid var(--ink); background: #fffdf6; display: flex; align-items: center; justify-content: center; font-size: 70px; }
+      .mb .ml .nm { font-size: 40px; font-weight: 800; line-height: 1.1; }
+      .mb .ml .nt { margin-top: auto; align-self: flex-start; padding: 6px 14px; border-radius: 14px; background: #eef6f6; font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--teal); }
+      .mb-rb { position: absolute; left: 140px; right: 140px; top: 1140px; padding: 18px 30px; text-align: center; background: var(--coral); color: #fff; border: 3px solid var(--ink); font-size: 44px; font-weight: 800; transform: rotate(-3deg); opacity: 0; }
+      .rc { position: absolute; left: 250px; width: 580px; top: 300px; overflow: hidden; }
+      .rc .pp { position: relative; padding: 50px 46px 70px; background: #fff; border: 3px solid var(--ink); border-bottom: none; font-family: "JetBrains Mono", monospace; color: var(--ink); }
+      .rc .pp:after { content: ""; position: absolute; left: -3px; right: -3px; bottom: -18px; height: 36px; background: linear-gradient(-45deg, transparent 16px, #fff 0) 0 0 / 36px 36px repeat-x, linear-gradient(45deg, transparent 16px, #fff 0) 0 0 / 36px 36px repeat-x; }
+      .rc .t1 { text-align: center; font-size: 34px; letter-spacing: .1em; }
+      .rc .t2 { text-align: center; font-size: 22px; color: var(--muted); margin: 6px 0 26px; }
+      .rc .ln { display: flex; font-size: 32px; padding: 10px 0; opacity: 0; }
+      .rc .ln span { flex: 1; } .rc .ln.tot { border-top: 3px dashed var(--ink); margin-top: 16px; padding-top: 20px; font-size: 40px; font-weight: 500; }
+      .rc .nt { font-size: 22px; color: var(--muted); text-align: center; margin-top: 18px; opacity: 0; }
+      .rc-stamp { position: absolute; left: 600px; top: 900px; padding: 12px 26px; border: 6px solid var(--coral); border-radius: 16px; color: var(--coral); background: rgba(255,255,255,.75); font-size: 56px; font-weight: 800; opacity: 0; }
       /* doodle header and captions, as in the sample: two-line ink boxes, *emphasis* in amber */
       .doodle #hdr { left: 60px; top: 70px; gap: 18px; font-size: 40px; }
       .doodle #pill { right: 60px; top: 78px; font-size: 28px; padding: 14px 26px; }
@@ -971,6 +1020,97 @@ __AUDIO__
         tl.fromTo(snd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, stop + 0.1);
         tl.fromTo(snd, { scale: 1, y: 0 }, { scale: 0.92, y: 8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, stop + 0.6);
         if (sc.reply) { const rp = part(box, "rp"); rp.textContent = sc.reply; tl.fromTo(rp, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, sc.replyAt != null ? t + sc.replyAt : stop + 1); }
+      };
+
+      // ---------- AI Dad Hack #1 meals set (ep101): fridge, battery, photochat, mealboard, receipt ----------
+      // fridge: a doodle fridge, the door swings open on a few lonely items, then a speech bubble pops
+      BUILD.fridge = (sc, box, t) => {
+        const L = sc.end - t, SLOTS = [[80, 80], [250, 80], [420, 80], [80, 360], [250, 360], [420, 360]];
+        box.innerHTML = (sc.tag ? '<div class="fr-tag"></div>' : "") + '<div class="fr"><i class="sh" style="top:290px"></i><i class="sh" style="top:570px"></i><div class="dr"><i></i></div></div>' + (sc.bubble ? '<div class="fr-bub"></div>' : "");
+        if (sc.tag) { part(box, "fr-tag").textContent = sc.tag; tl.fromTo(part(box, "fr-tag"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.1); }
+        const fr = part(box, "fr"), dr = part(box, "dr");
+        sc.items.forEach((it, i) => {
+          const d = el("it", "<b>" + esc(it.icon || "•") + "</b><span>" + esc(it.name) + "</span>"); d.style.left = SLOTS[i][0] + "px"; d.style.top = SLOTS[i][1] + "px"; fr.insertBefore(d, dr);
+          tl.fromTo(d, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, (it.at != null ? t + it.at : t + 1.2 + i * 0.35));
+        });
+        tl.fromTo(fr, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.05);
+        tl.fromTo(dr, { scaleX: 1, skewY: 0 }, { scaleX: 0.06, skewY: -6, duration: 0.6, ease: "power3.inOut" }, t + (sc.openAt ?? 0.7));
+        for (let a = t + 1.6, k = 0; a < sc.end - 0.6; a += 1.4, k++) tl.fromTo(fr, { rotation: k % 2 ? 0.6 : -0.6 }, { rotation: k % 2 ? -0.6 : 0.6, duration: 1.4, ease: "sine.inOut", ...NO }, a);
+        if (sc.bubble) { const b = part(box, "fr-bub"); b.innerHTML = mk(sc.bubble); tl.fromTo(b, { opacity: 0, scale: 0.4, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, transformOrigin: "0% 100%", duration: 0.4, ease: "back.out(2)" }, t + (sc.bubbleAt ?? L * 0.65)); }
+      };
+
+      // battery: tired-parent cards whose batteries drain to a sliver, then a big line underneath
+      BUILD.battery = (sc, box, t) => {
+        const L = sc.end - t;
+        box.innerHTML = '<div class="bt-row"></div>' + (sc.line ? '<div class="bt-line"></div>' : "");
+        sc.people.forEach((p, i) => {
+          const c = el("bt-c", FACE(true) + '<div class="nm">' + esc(p.name) + '</div><div class="bat"><i></i></div>' + (p.sleep ? '<div class="sl">' + esc(p.sleep) + "</div>" : ""));
+          part(box, "bt-row").appendChild(c);
+          tl.fromTo(c, { opacity: 0, y: 80, rotation: i ? 3 : -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, t + 0.1 + i * 0.2);
+          const bar = c.querySelector(".bat i"), at = p.at != null ? t + p.at : t + 0.8 + i * 0.4, lvl = Math.max(0.04, (p.level ?? 8) / 100);
+          tl.fromTo(bar, { scaleX: 1, backgroundColor: "#0b6e75" }, { scaleX: lvl, backgroundColor: "#e2735a", duration: 1.6, ease: "power2.in" }, at);
+          for (let a = at + 1.7; a < sc.end - 0.4; a += 0.8) tl.fromTo(bar, { opacity: 1 }, { opacity: 0.25, duration: 0.4, yoyo: true, repeat: 1, ...NO }, a);
+        });
+        if (sc.line) { const ln = part(box, "bt-line"); ln.innerHTML = mk(sc.line).replace(/class="ac"|class="it"/g, ""); tl.fromTo(ln, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + (sc.lineAt ?? L * 0.65)); }
+      };
+
+      // photochat: a chat window; the photo drops in, extra items arrive as voice chips, the prompt types, the send arrow pops
+      BUILD.photochat = (sc, box, t) => {
+        const L = sc.end - t;
+        const micSvg = '<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><rect x="22" y="6" width="20" height="32" rx="10" fill="#fff"/><path d="M12 30 a20 20 0 0 0 40 0 M32 50 L32 60"/></svg>';
+        box.innerHTML = '<div class="pc"><div class="hd"><i style="background:#e2735a"></i><i style="background:#e9a23b"></i><i style="background:#0b6e75"></i><span></span></div>'
+          + '<div class="ph"><div>' + (sc.photoIcons || ["🥚", "🥬", "🧈"]).map(esc).join("") + "</div>" + esc(sc.photo) + "</div>"
+          + '<div class="vx">' + ((sc.extras || []).length ? '<div class="mc"><i>' + micSvg + "</i>voice</div>" : "") + (sc.extras || []).map((x) => "<b>+ " + esc(x) + "</b>").join("") + "</div>"
+          + '<div class="pr"></div><div class="snd">↑</div></div>';
+        part(box, "hd").querySelector("span").textContent = sc.app || "Claude";
+        tl.fromTo(part(box, "pc"), { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t + 0.05);
+        tl.fromTo(part(box, "ph"), { opacity: 0, y: -200, rotation: 12 }, { opacity: 1, y: 0, rotation: 4, duration: 0.6, ease: "back.out(1.5)" }, t + (sc.photoAt ?? 0.5));
+        const xAt = t + (sc.extrasAt ?? L * 0.3);
+        tl.fromTo(box.querySelector(".vx .mc"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3 }, xAt - 0.2);
+        box.querySelectorAll(".vx b").forEach((chip, i) => tl.fromTo(chip, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, xAt + 0.3 + i * 0.45));
+        const pr = part(box, "pr"), pAt = t + (sc.promptAt ?? L * 0.55);
+        tl.fromTo(pr, { opacity: 0, scale: 0.8, transformOrigin: "100% 100%" }, { opacity: 1, scale: 1, transformOrigin: "100% 100%", duration: 0.3, ease: "back.out(2)" }, pAt - 0.15);
+        let at = pAt;
+        sc.prompt.forEach((line) => {
+          const d = el("pl"); d.textContent = line; pr.appendChild(d);
+          const n = Math.max(1, line.length), dur = Math.min(0.9, 0.03 * n + 0.1);
+          tl.fromTo(d, { width: "0ch" }, { width: n + "ch", duration: dur, ease: "steps(" + n + ")" }, at); at += dur;
+        });
+        const snd = part(box, "snd");
+        tl.fromTo(snd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, at + 0.15);
+        tl.fromTo(snd, { scale: 1, y: 0 }, { scale: 0.9, y: 8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, Math.min(sc.end - 0.4, at + 0.8));
+      };
+
+      // mealboard: meal cards flip onto a 2x2 board, plates spin in; an optional coral ribbon ties two meals together
+      BUILD.mealboard = (sc, box, t) => {
+        const L = sc.end - t;
+        box.innerHTML = (sc.title ? '<div class="mb-ti"></div>' : "") + '<div class="mb"></div>' + (sc.ribbon ? '<div class="mb-rb"></div>' : "");
+        if (sc.title) { part(box, "mb-ti").textContent = sc.title; tl.fromTo(part(box, "mb-ti"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.1); }
+        sc.meals.forEach((m, i) => {
+          const c = el("ml", '<div class="tm">' + esc(m.time || "") + '</div><div class="pl">' + esc(m.icon || "🍽") + '</div><div class="nm">' + mk(m.name) + "</div>" + (m.note ? '<div class="nt">' + esc(m.note) + "</div>" : ""));
+          part(box, "mb").appendChild(c);
+          const at = m.at != null ? t + m.at : spread(sc, t, i, sc.meals.length, 0.6, 0.7);
+          tl.fromTo(c, { opacity: 0, rotationX: -90, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, transformPerspective: 1200, transformOrigin: "50% 0%", duration: 0.5, ease: "back.out(1.6)" }, at);
+          tl.fromTo(c.querySelector(".pl"), { rotation: -180, scale: 0.3 }, { rotation: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, at + 0.15);
+        });
+        if (sc.ribbon) { const rb = part(box, "mb-rb"); rb.textContent = sc.ribbon; slam(rb, t + (sc.ribbonAt ?? L * 0.82), -3); }
+      };
+
+      // receipt: a palengke receipt prints line by line (the paper grows), the total adds up, an estimate stamp lands
+      BUILD.receipt = (sc, box, t) => {
+        const L = sc.end - t, total = sc.items.reduce((s, x) => s + x.price, 0), peso = (n) => "₱" + Math.round(n);
+        box.innerHTML = '<div class="rc"><div class="pp"><div class="t1"></div><div class="t2">' + "--- palengke run ---</div></div></div>" + (sc.stamp !== false ? '<div class="rc-stamp">EST.</div>' : "");
+        part(box, "t1").textContent = sc.title || "SHOPPING LIST";
+        const pp = part(box, "pp"), rc = part(box, "rc");
+        sc.items.forEach((x) => { const d = el("ln", "<span>" + esc(x.name) + "</span>" + peso(x.price)); pp.appendChild(d); });
+        const tot = el("ln tot", "<span>TOTAL</span><em style=\"font-style:normal\" class=\"num\"></em>"); pp.appendChild(tot);
+        if (sc.note) { const nt = el("nt"); nt.textContent = sc.note; pp.appendChild(nt); }
+        tl.fromTo(rc, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: Math.max(1.2, L * 0.55), ease: "steps(" + (sc.items.length + 4) + ")" }, t + 0.2);
+        const lines = pp.querySelectorAll(".ln");
+        lines.forEach((d, i) => tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.1 }, (sc.items[i] && sc.items[i].at != null) ? t + sc.items[i].at : t + 0.3 + (i * Math.max(1.1, L * 0.55)) / lines.length));
+        const num = tot.querySelector(".num"); countUp(num, (e) => peso(total * e), t, t + 0.3 + Math.max(1.1, L * 0.55) * 0.8, 0.8, 20);
+        if (sc.note) tl.fromTo(pp.querySelector(".nt"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.4 + Math.max(1.1, L * 0.55));
+        if (sc.stamp !== false) slam(part(box, "rc-stamp"), t + (sc.stampAt ?? L * 0.75), -10);
       };
 
       // props ("props" on any scene): visuals for stretches where the voice runs over a still screen

@@ -317,7 +317,7 @@ def _beats(node):
 
 
 # These types spread their own animation across the scene's length (typing, lines, counters), so they have no beats.
-SELF_PACED = {"chat", "title", "counter", "storybook", "payoff", "outro", "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote"}
+SELF_PACED = {"chat", "title", "counter", "storybook", "payoff", "outro", "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote", "fridge", "battery", "photochat", "mealboard", "receipt"}
 
 
 def dead_air(resolved):

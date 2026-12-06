@@ -470,8 +470,8 @@ A new AI Dad Hacks episode therefore comes with new components: a check in `scen
 
 | Episode | Scene types |
 | --- | --- |
-| ep101 (#1, standup) | `lockscreen`, `nightlog`, `voicenote`, `stickies`, `call` |
-| unused, free for a new episode | `toolrun` |
+| ep101 (#1, whole-day meals) | `fridge`, `battery`, `photochat`, `mealboard`, `receipt` |
+| unused, free for a new episode | `toolrun`, `lockscreen`, `nightlog`, `voicenote`, `stickies`, `call` |
 | ep102 (#2, bedtime story) | `title`, `counter`, `chat`, `storybook`, `payoff` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -560,6 +560,73 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "voice", "type": "voicenote", "lines": ["uhh yesterday… the login bug,", "Turn this into a 3-line standup."],
  "seconds": 24, "reply": "✓ Here's your standup", "captions": ["Tap the mic. Just ramble."]}
+```
+
+#### `fridge`: a doodle fridge opens on a few lonely items
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional small label top left, up to 20 characters. |
+| `items` | 1 to 6 of `{"icon": an emoji, "name": up to 12, "at"}` on the shelves. |
+| `openAt` | Optional beat: the door swings open (default 0.7 s). |
+| `bubble`, `bubbleAt` | Optional speech bubble under the fridge, up to 28 characters. |
+
+```json
+{"id": "fridge", "type": "fridge", "tag": "6:00 AM", "items": [{"icon": "🥚", "name": "3 eggs"}],
+ "bubble": "Ano'ng kakainin natin?", "captions": ["Six a.m. Bukas ref."]}
+```
+
+#### `battery`: tired-parent cards whose batteries drain
+
+| Field | Meaning |
+| --- | --- |
+| `people` | 1 or 2 of `{"name": up to 8, "sleep": up to 10, "level": 0-100 (default 8), "at"}`. |
+| `line`, `lineAt` | Optional big line underneath, up to 30 characters (`_coral_` markup). |
+
+```json
+{"id": "tired", "type": "battery", "people": [{"name": "DAD", "sleep": "3h sleep"}, {"name": "MOM", "sleep": "2h sleep"}],
+ "line": "Energy to cook: _0%_", "captions": ["Ako, three hours na tulog."]}
+```
+
+#### `photochat`: a photo, extra items by voice, then the typed prompt
+
+| Field | Meaning |
+| --- | --- |
+| `app` | Window title, up to 20 characters (default `Claude`). |
+| `photo`, `photoAt` | Caption under the dropped-in photo, up to 18 characters; `photoIcons` sets the emoji drawn in it. |
+| `extras`, `extrasAt` | 0 to 4 items added by voice, up to 14 characters each, shown as chips. |
+| `prompt`, `promptAt` | 1 to 4 lines, up to 32 characters, typed into a bubble; the send arrow follows. |
+
+```json
+{"id": "ask", "type": "photochat", "photo": "fridge.jpg", "extras": ["rice", "garlic"],
+ "prompt": ["Plan our meals for the day."], "captions": ["Photo ng ref, send kay Claude."]}
+```
+
+#### `mealboard`: meal cards flip onto a 2x2 board
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional small label top left, up to 24 characters. |
+| `meals` | 1 to 4 of `{"time": up to 10, "icon": an emoji, "name": up to 24, "note": up to 18, "at"}`. |
+| `ribbon`, `ribbonAt` | Optional coral ribbon that slams across the board, up to 24 characters. |
+
+```json
+{"id": "plan", "type": "mealboard", "meals": [{"time": "BREAKFAST", "icon": "🍳", "name": "Sinangag + egg", "note": "10 min"}],
+ "ribbon": "Cook once, eat twice", "captions": ["Wala pang one minute, may plano na."]}
+```
+
+#### `receipt`: a shopping receipt prints and adds up
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional header, up to 20 characters (default `SHOPPING LIST`). |
+| `items` | 1 to 6 of `{"name": up to 16, "price": a number, "at"}`; the total adds itself up. |
+| `note` | Optional small line under the total, up to 26 characters. |
+| `stamp`, `stampAt` | An `EST.` stamp slams in; `"stamp": false` turns it off. |
+
+```json
+{"id": "list", "type": "receipt", "items": [{"name": "Pandesal", "price": 60}, {"name": "Kamatis", "price": 40}],
+ "note": "estimate, check palengke", "captions": ["Plus a palengke list."]}
 ```
 
 ### Props: visuals for the quiet stretches
