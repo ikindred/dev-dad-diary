@@ -11,7 +11,7 @@ import re
 
 BEAT = re.compile(r"c(\d+)([+-]\d+(?:\.\d+)?)?")
 SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", "code", "steps", "chart", "chat", "title", "counter", "storybook", "payoff", "outro",
-               "lockscreen", "nightlog", "toolrun", "stickies", "call"]
+               "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -60,6 +60,7 @@ REQUIRED = {
     "toolrun": ["ask", "tools"],
     "stickies": ["notes"],
     "call": ["label", "seconds", "people"],
+    "voicenote": ["lines", "seconds"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -82,6 +83,7 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "toolrun.text": 28, "toolrun.chips": (0, 3), "toolrun.chip": 12, "toolrun.done": 28,
     "stickies.title": 24, "stickies.notes": (1, 3), "stickies.head": 12, "stickies.text": 48, "stickies.stamp": 16,
     "call.label": 22, "call.people": (1, 3), "call.person": 4, "call.note": 28,
+    "voicenote.app": 20, "voicenote.lines": (1, 4), "voicenote.line": 34, "voicenote.reply": 28,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -409,6 +411,15 @@ def check_call(scene, c):
     c.text(scene, "note", "", LIMITS["call.note"], required=False)
 
 
+def check_voicenote(scene, c):
+    """Dictation in a chat app: the mic pulses, a waveform and a timer run, the spoken words appear, Send, a reply."""
+    c.text(scene, "app", "", LIMITS["voicenote.app"], required=False)
+    _texts(c, scene, "lines", LIMITS["voicenote.lines"], LIMITS["voicenote.line"])
+    if not (is_number(scene["seconds"]) and 1 <= scene["seconds"] <= 599):
+        c.error("seconds", "must be the recording length in seconds, 1 to 599")
+    c.text(scene, "reply", "", LIMITS["voicenote.reply"], required=False)
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -483,7 +494,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
           "lockscreen": check_lockscreen, "nightlog": check_nightlog, "toolrun": check_toolrun, "stickies": check_stickies,
-          "call": check_call}
+          "call": check_call, "voicenote": check_voicenote}
 
 
 def validate(scene):

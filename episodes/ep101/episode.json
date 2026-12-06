@@ -5,9 +5,9 @@
   "seriesNumber": 1,
   "thumbnail": {
     "headline": "Standup in *five*. Brain: _404_.",
-    "note": "Claude Code + Jira"
+    "note": "Works in Claude or ChatGPT"
   },
-  "caption": "Kyra is one month old. Four night feeds. Standup in five minutes, and I couldn't remember yesterday.\n\nSo I asked Claude Code, in my project folder with Jira Cloud connected: \"Check my Jira tickets and my git commits since yesterday. Write my 3-line standup: Yesterday / Today / Blockers. Plain words my PM will get. Each line under 15 words.\"\n\nSetup (once): claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp, then type /mcp in Claude Code to sign in.\n\nNo Claude Code? In the Claude app, connect Atlassian for the Jira part, and paste your git log or a quick brain dump for the rest.\n\n#devdaddiaryph",
+  "caption": "Kyra is one month old. Four night feeds. Standup in five minutes, and I couldn't remember yesterday.\n\nHow: open the Claude app, tap the mic, ramble about yesterday (one hand is enough), then tap send. End with: \"Turn this into a 3-line standup: Yesterday / Today / Blockers. Plain words my PM will get. Each line under 15 words.\"\n\nWorks in the Claude or ChatGPT app, free plan included. Claude's dictation supports English and 11 other languages (Tagalog isn't one yet), so ramble in English.\n\nBonus (paid Claude plan + Jira Cloud): in Claude Code run claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp, then /mcp to sign in. Claude can pull your tickets and git log itself.\n\n#devdaddiaryph",
   "next": {
     "topic": "bedtime story",
     "prop": "sleep"
@@ -122,55 +122,36 @@
     },
     {
       "id": "ask",
-      "type": "toolrun",
+      "type": "voicenote",
       "transition": "fade",
-      "app": "Claude Code",
-      "ask": [
-        "Check my Jira and my git",
-        "commits since yesterday.",
-        "Write my standup."
+      "app": "Claude",
+      "lines": [
+        "uhh yesterday… the login bug,",
+        "fixed I think? reviewed 2 PRs.",
+        "today: the payment webhook.",
+        "Turn this into a 3-line standup."
       ],
-      "askAt": "c2",
-      "tools": [
-        {
-          "tool": "JIRA",
-          "text": "3 tickets read",
-          "chips": [
-            "DEV-112 ✓",
-            "DEV-118 ✓",
-            "DEV-121 →"
-          ],
-          "at": "c3"
-        },
-        {
-          "tool": "GIT LOG",
-          "text": "5 commits since yesterday",
-          "chips": [
-            "fix: login",
-            "review #42",
-            "wip: webhook"
-          ],
-          "at": "c3+1.5"
-        }
-      ],
-      "done": "✓ standup ready",
+      "seconds": 24,
+      "recAt": "c1",
+      "stopAt": "c3+1.4",
+      "reply": "✓ Here's your standup",
+      "replyAt": "c3+2.2",
       "captions": [
         {
-          "say": "So I opened Claude Code.",
-          "show": "So I opened *Claude Code.*"
+          "say": "So I opened Claude. One hand lang, karga ko si Kyra.",
+          "show": "So I opened *Claude.* One hand, karga si Kyra."
         },
         {
-          "say": "Naka-connect siya sa Jira, at nasa repo ko siya.",
-          "show": "Connected sa *Jira,* nasa *repo* ko."
+          "say": "Tapped the mic, and just rambled.",
+          "show": "Tap the mic. *Just ramble.*"
         },
         {
-          "say": "Isang tanong lang: write my standup.",
-          "show": "Isang tanong lang: *write my standup.*"
+          "say": "Login bug, fixed yata. Two P-Rs. Webhook today.",
+          "show": "Login bug, fixed yata. 2 PRs. Webhook today."
         },
-        "Binasa niya 'yung tickets ko,",
         {
-          "say": "at 'yung git log ko kahapon.",
-          "show": "at *'yung git log ko kahapon.*"
+          "say": "Then: turn this into a three-line standup.",
+          "show": "Then: *turn this into a 3-line standup.*"
         }
       ],
       "clips": [
@@ -181,19 +162,18 @@
           "x": 90,
           "y": 1250,
           "w": 380,
-          "endAt": "c3"
+          "endAt": "c2"
         },
         {
           "file": "clawd-think.webm",
-          "at": "c3",
+          "at": "c2",
           "place": "char-l",
           "x": 90,
           "y": 1250,
           "w": 380,
-          "from": 2.6
+          "from": 0
         }
-      ],
-      "doneAt": "c4+0.6"
+      ]
     },
     {
       "id": "notes",
@@ -316,8 +296,8 @@
       "captions": [
         "The prompt is in the description.",
         {
-          "say": "Claude Code, connected to Jira.",
-          "show": "*Claude Code* + Jira."
+          "say": "It works in Claude, or ChatGPT.",
+          "show": "Works in *Claude or ChatGPT.*"
         },
         {
           "say": "Ilang oras tulog mo kagabi? Comment below.",
@@ -356,31 +336,40 @@
   "sfx": [],
   "verified": {
     "checked": "2026-12-06",
-    "worksIn": "Claude Code (in the project folder) + Atlassian MCP server, Jira Cloud",
+    "worksIn": "Claude mobile app dictation (all plans) or ChatGPT app dictation; bonus in the caption: Claude Code + Atlassian MCP (Jira Cloud)",
     "sources": [
       {
-        "title": "Atlassian: Getting started with the Atlassian Rovo MCP Server (Claude Code command, v2 URL, /mcp sign-in)",
+        "title": "Claude help: Use dictation on Claude Mobile (mic icon, all plans, supported languages)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "OpenAI help: Voice dictation FAQ (mic icon turns a recording into editable text)",
+        "url": "https://help.openai.com/en/articles/12168547-voice-dictation-faq"
+      },
+      {
+        "title": "Atlassian: Getting started with the Atlassian Rovo MCP Server (Claude Code command, v2 URL)",
         "url": "https://support.atlassian.com/rovo/docs/getting-started-with-the-atlassian-remote-mcp-server/"
       },
       {
-        "title": "Claude Code overview: reads your codebase, runs commands, works directly with git, MCP for Jira",
+        "title": "Claude Code overview: runs commands, works directly with git, MCP",
         "url": "https://code.claude.com/docs/en/overview"
       },
       {
-        "title": "Claude help: GitHub integration does not retrieve commit history (why the chat app is not used)",
-        "url": "https://support.claude.com/en/articles/10167454-using-the-github-integration"
+        "title": "OpenAI release notes: Live Dictation rolling out to all ChatGPT plans",
+        "url": "https://help.openai.com/fa-ir/articles/6825453-chatgpt-release-notes"
       }
     ],
     "claims": [
-      "Claude Code reads your Jira Cloud tickets once the Atlassian MCP server is added (claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp, sign in with /mcp)",
-      "Claude Code, run in the project folder, can read your git commits since yesterday (it runs git log)",
-      "Claude writes a 3-line standup (Yesterday / Today / Blockers) from those two sources",
-      "Not claimed: the claude.ai GitHub integration reading commits (it only adds repo files as context)"
+      "In the Claude mobile app you tap the mic in the chat box, speak, then tap send; your words go in as a text prompt (dictation, every plan including Free)",
+      "Claude turns a spoken ramble into a 3-line standup (Yesterday / Today / Blockers)",
+      "The same works in the ChatGPT app with its dictation mic",
+      "Claude dictation does not list Tagalog, so the dictated ramble on screen and the caption advice are in English",
+      "Caption bonus (paid Claude plan + Jira Cloud): Claude Code with the Atlassian MCP server, signed in with /mcp, can read your Jira tickets and run git log"
     ],
     "review": {
       "by": "subagent",
       "on": "2026-12-06",
-      "result": "All claims TRUE against the sources. Fix applied: say Jira Cloud (the Atlassian MCP server is Cloud only). Use the v2 URL; v1 URLs are being retired. Claude Code may ask to approve git log, which is normal."
+      "result": "All claims TRUE against the sources. Fixes applied: send control drawn as an arrow (Claude's dictation doesn't auto-send), no transcript editing shown, caption says English plus 11 other languages (no Tagalog), the Claude Code bonus is marked paid plan + Jira Cloud with the /mcp sign-in step. ChatGPT Live Dictation is still rolling out to every plan."
     }
   }
 }

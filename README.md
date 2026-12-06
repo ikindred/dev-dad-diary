@@ -470,7 +470,8 @@ A new AI Dad Hacks episode therefore comes with new components: a check in `scen
 
 | Episode | Scene types |
 | --- | --- |
-| ep101 (#1, standup) | `lockscreen`, `nightlog`, `toolrun`, `stickies`, `call` |
+| ep101 (#1, standup) | `lockscreen`, `nightlog`, `voicenote`, `stickies`, `call` |
+| unused, free for a new episode | `toolrun` |
 | ep102 (#2, bedtime story) | `title`, `counter`, `chat`, `storybook`, `payoff` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -544,6 +545,21 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "call", "type": "call", "label": "Daily standup", "seconds": 45, "people": ["PM", "JO", "ANA"],
  "note": "nobody noticed ✓", "captions": ["Forty-five seconds. Done."]}
+```
+
+#### `voicenote`: dictation in a chat app, then the send arrow and a reply
+
+| Field | Meaning |
+| --- | --- |
+| `app` | Window title, up to 20 characters (default `Claude`). |
+| `lines` | 1 to 4 lines (up to 34 characters) of what was said; they appear while the mic records. |
+| `seconds` | The recording timer counts up to this (1 to 599). |
+| `recAt`, `stopAt` | Optional beats: recording starts, recording stops and the send arrow pops. |
+| `reply`, `replyAt` | Optional reply that lands after Send, up to 28 characters. |
+
+```json
+{"id": "voice", "type": "voicenote", "lines": ["uhh yesterday… the login bug,", "Turn this into a 3-line standup."],
+ "seconds": 24, "reply": "✓ Here's your standup", "captions": ["Tap the mic. Just ramble."]}
 ```
 
 ### Props: visuals for the quiet stretches
