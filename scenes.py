@@ -460,6 +460,8 @@ def check_battery(scene, c):
         c.text(p, "sleep", f"people[{i}].", LIMITS["battery.sleep"], required=False)
         if "level" in p and not (is_number(p["level"]) and 0 <= p["level"] <= 100):
             c.error(f"people[{i}].level", "must be a battery percentage from 0 to 100")
+        if "look" in p and p["look"] not in ("man", "woman"):
+            c.error(f"people[{i}].look", 'must be "man" (default) or "woman"')
     c.text(scene, "line", "", LIMITS["battery.line"], required=False)
 
 

@@ -342,7 +342,7 @@
       .bt-c .bat { position: relative; width: 260px; height: 110px; border: 6px solid var(--ink); border-radius: 22px; margin-top: 30px; padding: 8px; }
       .bt-c .bat:after { content: ""; position: absolute; right: -24px; top: 30px; width: 14px; height: 38px; border-radius: 0 8px 8px 0; background: var(--ink); }
       .bt-c .bat i { display: block; height: 100%; border-radius: 12px; background: var(--teal); transform-origin: 0 50%; }
-      .bt-c .sl { font-size: 44px; font-weight: 800; margin-top: 26px; }
+      .bt-c .slp { font-size: 44px; font-weight: 800; margin-top: 26px; }
       .bt-line { position: absolute; left: 0; right: 0; top: 1030px; text-align: center; font-size: 70px; font-weight: 800; opacity: 0; }
       .bt-line b { color: var(--coral); font-weight: 800; }
       .pc { position: absolute; left: 80px; right: 80px; top: 300px; height: 900px; border: 3px solid var(--ink); border-radius: 36px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
@@ -965,10 +965,13 @@ __AUDIO__
       };
 
       // call: a video call; REC timer counts up to "seconds", teammate tiles + a tired-dad tile that "speaks", thumbs-up reactions, a note
-      const FACE = (me) => '<svg width="230" height="230" viewBox="0 0 200 200"><g stroke="#15191c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
-        + '<path d="M28 202 C38 148 162 148 172 202" fill="' + (me ? "#0b6e75" : "#fffdf6") + '"/><circle cx="100" cy="94" r="50" fill="#fffdf6"/>'
-        + (me ? '<path d="M62 74 Q72 40 100 44 Q130 40 138 74" fill="none"/><path d="M96 46 l-6 -16 M106 46 l6 -15" fill="none"/>'
-            + '<path d="M76 92 q9 6 18 0 M106 92 q9 6 18 0" fill="none"/><path d="M75 104 q10 6 20 0 M105 104 q10 6 20 0" fill="none" stroke="#e2735a" stroke-width="3"/><path d="M90 122 L110 122" fill="none"/>'
+      // FACE(me, woman): a doodle person; me = tired (closed eyes, eye bags), woman = long hair, a bun and a coral top
+      const FACE = (me, woman) => '<svg width="230" height="230" viewBox="0 0 200 200"><g stroke="#15191c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
+        + (woman ? '<path d="M46 104 C38 52 68 34 100 36 C132 34 162 52 154 104 L158 150 C138 140 62 140 42 150 Z" fill="#4a332a"/><circle cx="100" cy="30" r="17" fill="#4a332a"/>' : "")
+        + '<path d="M28 202 C38 148 162 148 172 202" fill="' + (woman ? "#e2735a" : me ? "#0b6e75" : "#fffdf6") + '"/><circle cx="100" cy="94" r="50" fill="#fffdf6"/>'
+        + (woman ? '<path d="M52 92 C54 58 76 46 100 46 C124 46 146 58 148 92 C134 72 118 64 100 64 C82 64 66 72 52 92 Z" fill="#4a332a"/>'
+          : me ? '<path d="M62 74 Q72 40 100 44 Q130 40 138 74" fill="none"/><path d="M96 46 l-6 -16 M106 46 l6 -15" fill="none"/>' : "")
+        + (me ? '<path d="M76 92 q9 6 18 0 M106 92 q9 6 18 0" fill="none"/><path d="M75 104 q10 6 20 0 M105 104 q10 6 20 0" fill="none" stroke="#e2735a" stroke-width="3"/><path d="M90 122 L110 122" fill="none"/>'
           : '<circle cx="84" cy="90" r="6" fill="#15191c" stroke="none"/><circle cx="116" cy="90" r="6" fill="#15191c" stroke="none"/><path d="M84 112 q16 16 32 0" fill="none"/>')
         + "</g></svg>";
       BUILD.call = (sc, box, t) => {
@@ -1044,7 +1047,7 @@ __AUDIO__
         const L = sc.end - t;
         box.innerHTML = '<div class="bt-row"></div>' + (sc.line ? '<div class="bt-line"></div>' : "");
         sc.people.forEach((p, i) => {
-          const c = el("bt-c", FACE(true) + '<div class="nm">' + esc(p.name) + '</div><div class="bat"><i></i></div>' + (p.sleep ? '<div class="sl">' + esc(p.sleep) + "</div>" : ""));
+          const c = el("bt-c", FACE(true, p.look === "woman") + '<div class="nm">' + esc(p.name) + '</div><div class="bat"><i></i></div>' + (p.sleep ? '<div class="slp">' + esc(p.sleep) + "</div>" : ""));
           part(box, "bt-row").appendChild(c);
           tl.fromTo(c, { opacity: 0, y: 80, rotation: i ? 3 : -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, t + 0.1 + i * 0.2);
           const bar = c.querySelector(".bat i"), at = p.at != null ? t + p.at : t + 0.8 + i * 0.4, lvl = Math.max(0.04, (p.level ?? 8) / 100);

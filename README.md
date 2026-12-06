@@ -580,7 +580,7 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 | Field | Meaning |
 | --- | --- |
-| `people` | 1 or 2 of `{"name": up to 8, "sleep": up to 10, "level": 0-100 (default 8), "at"}`. |
+| `people` | 1 or 2 of `{"name": up to 8, "sleep": up to 10, "level": 0-100 (default 8), "look": "man" (default) or "woman", "at"}`. |
 | `line`, `lineAt` | Optional big line underneath, up to 30 characters (`_coral_` markup). |
 
 ```json
