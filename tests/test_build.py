@@ -384,7 +384,8 @@ def test_teaser_prop_must_close_this_episode_and_open_the_next():
 
 def test_tiny_toes_is_kinetic_and_ai_dad_hacks_is_doodle_and_both_reach_the_html():
     bare = {k: v for k, v in EP01.items() if k not in ("theme", "series", "seriesNumber")}
-    assert build.look(bare) == {"theme": "kinetic", "series": "tt", "seriesLabel": "TINY TOES", "seriesColor": "#0b6e75", "seriesNumber": 1}
+    assert build.look(bare) == {"theme": "kinetic", "series": "tt", "seriesLabel": "TINY TOES", "seriesColor": "#0b6e75",
+                                "seriesNumColor": "#e9a23b", "seriesFooter": "", "seriesNumber": 1}
     adh = build.look({**bare, "series": "adh", "seriesNumber": 3})
     assert adh["seriesLabel"] == "AI DAD HACKS" and adh["seriesNumber"] == 3 and adh["seriesColor"] == "#15191c" and adh["theme"] == "doodle"
     assert build.look({**bare, "theme": "doodle"})["theme"] == "doodle"   # an episode may still override its series look
@@ -524,3 +525,63 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             check()
             print("ok", name)
+
+
+# Dad Lessons ("dl"): researched baby explainers in the doodle look, coral pill, a research/pedia footer on every frame.
+DL_VERIFIED = {"checked": "2026-12-07",
+               "sources": [{"title": "AAP: Why Babies Spit Up", "url": "https://www.healthychildren.org/English/x.aspx"},
+                           {"title": "MedlinePlus: Reflux in infants", "url": "https://medlineplus.gov/refluxininfants.html"}],
+               "claims": ["Spit-up is stomach contents flowing back up without force"],
+               "review": {"by": "subagent", "on": "2026-12-07", "result": "All claims match the sources"},
+               "pediaReview": "none (light-delivery disclaimer rule applies)"}
+DL_CAPTION = "Dad research 'to, hindi medical advice. Para sigurado, si pedia ni baby ang tanungin.\n\nSources:\n- https://www.healthychildren.org/x"
+
+
+def dl_ep():
+    scene = {"id": "cta", "type": "outro", "captions": ["Dad research lang 'to, hindi kapalit ng pedia.", "Follow the diary."]}
+    return {"series": "dl", "seriesNumber": 1, "verified": copy.deepcopy(DL_VERIFIED), "caption": DL_CAPTION, "scenes": [scene]}
+
+
+def test_dad_lessons_is_doodle_with_a_coral_pill_and_a_footer():
+    bare = {k: v for k, v in EP01.items() if k not in ("theme", "series", "seriesNumber")}
+    dl = build.look({**bare, "series": "dl", "seriesNumber": 1})
+    assert dl["theme"] == "doodle" and dl["seriesLabel"] == "DAD LESSON" and dl["seriesColor"] == "#e2735a"
+    assert dl["seriesNumColor"] == "#15191c" and "pedia" in dl["seriesFooter"]
+    assert build.look({**bare, "series": "adh"})["seriesFooter"] == ""   # only Dad Lessons carries the footer
+    html = build.render_html({**EP01, "series": "dl", "seriesNumber": 1}, DURATIONS)
+    assert '"seriesLabel": "DAD LESSON"' in html and "seriesFooter" in html
+    tpl = (ROOT / "template/index.html").read_text(encoding="utf-8")
+    assert 'id="foot"' in tpl and "E.seriesFooter" in tpl
+
+
+def test_dad_lessons_rest_on_health_sources_and_a_finished_review():
+    assert build.check_verified(dl_ep()) == []
+    assert build.check_verified({"series": "dl"})
+    ep = dl_ep(); ep["verified"]["review"]["result"] = "pending"
+    assert build.check_verified(ep)
+    ep = dl_ep(); ep["verified"]["sources"].append({"title": "Reddit thread", "url": "https://www.reddit.com/r/NewParents/x"})
+    assert any("health" in e for e in build.check_verified(ep))
+    ep = dl_ep(); ep["verified"]["sources"] = [{"title": "Brand blog", "url": "https://enfamil.com/articles/x"}]
+    assert build.check_verified(ep)
+    assert build.health_source("https://www.niddk.nih.gov/x") and not build.health_source("https://nih.gov.evil.com/x")
+
+
+def test_dad_lessons_send_parents_to_their_pedia():
+    assert build.check_dl(dl_ep()) == []
+    assert build.check_dl({"series": "adh"}) == []
+    ep = dl_ep(); ep["scenes"][0]["captions"] = ["Dad research lang 'to.", "Follow the diary."]
+    assert build.check_dl(ep)                                          # narration never mentions the pedia
+    assert build.check_dl({**dl_ep(), "caption": "Dad research 'to. Tanungin ang pedia."})   # no source links
+    assert build.check_dl({**dl_ep(), "caption": None})
+    ep = dl_ep(); del ep["verified"]["pediaReview"]
+    assert build.check_dl(ep)
+
+
+def test_dad_lessons_stand_alone_and_get_fresh_components(tmp_path):
+    ending = {"id": "cta", "type": "outro", "captions": ["Comment mo.", "Follow the diary."]}
+    assert rejects(lambda e: build.check_continuity(e, ROOT / "episodes/ep999"),
+                   {"series": "dl", "scenes": [ending], "next": {"topic": "sleep", "prop": "sleep"}})
+    (tmp_path / "ep101").mkdir()
+    (tmp_path / "ep101" / "episode.json").write_text(json.dumps({"series": "adh", "scenes": [{"type": "call"}]}))
+    assert rejects(lambda e: build.check_fresh(e, tmp_path / "ep201"), {"series": "dl", "scenes": [{"type": "call"}]})
+    build.check_fresh({"series": "dl", "scenes": [{"type": "outro"}]}, tmp_path / "ep201")

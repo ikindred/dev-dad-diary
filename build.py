@@ -24,7 +24,7 @@ Anchors work in both modes. A beat ("at" or any key ending in "At") is seconds f
 "day" / "day-0.15" / "day.c0+0.15" = that scene's start, or its caption 0, plus seconds.
 Optional "thumbnail": {"headline", "command", "cards": [[label, value], ...] (max 3), "note"}; every field is optional,
 the headline defaults to the first scene headline (or the title). It only draws frame 0 and the jpg.
-Optional "series" ("tt" Tiny Toes, the default, in the kinetic look, or "adh" AI Dad Hacks, in the doodle look), "theme" to override the look,
+Optional "series" ("tt" Tiny Toes, the default, in the kinetic look; "adh" AI Dad Hacks or "dl" Dad Lessons, both in the doodle look), "theme" to override the look,
 and "seriesNumber" (the number on the series pill; defaults to "number").
 Optional "hold" on a scene of a derived episode: the scene stays up at least that many seconds.
 Optional "clips" on any scene: muted video layers from episodes/epNN/clips (OpenMotion exports, HyperFrames renders),
@@ -75,14 +75,21 @@ THUMB_KEYS = {"headline", "command", "cards", "note"}
 # Look of the whole film. "kinetic" is the original Tiny Toes look; "doodle" is the AI Dad Hacks look (Shantell Sans,
 # ink-outlined cards, logo header, series pill, Clawd).
 THEMES = ("doodle", "kinetic")
-SERIES_THEME = {"tt": "kinetic", "adh": "doodle"}  # each series has its own look; "theme" in episode.json overrides it
+SERIES_THEME = {"tt": "kinetic", "adh": "doodle", "dl": "doodle"}  # each series has its own look; "theme" in episode.json overrides it
 
 
 def theme_of(ep):
     return ep.get("theme") or SERIES_THEME.get(ep.get("series", "tt"), "kinetic")
 # Series pill (doodle theme, top right): label and pill colour. Episode ids stay global (epNN); the pill shows
 # "seriesNumber" if set, else "number".
-SERIES = {"tt": {"label": "TINY TOES", "color": "#0b6e75"}, "adh": {"label": "AI DAD HACKS", "color": "#15191c"}}
+# Each series has its own pill color; "numColor" is the episode number on the pill, "footer" a line on every frame.
+SERIES = {"tt": {"label": "TINY TOES", "color": "#0b6e75", "numColor": "#e9a23b"},
+          "adh": {"label": "AI DAD HACKS", "color": "#15191c", "numColor": "#e9a23b"},
+          "dl": {"label": "DAD LESSON", "color": "#e2735a", "numColor": "#15191c",
+                 "footer": "Batay sa research · Hindi kapalit ng payo ng pedia"}}
+RESEARCHED = {"adh", "dl"}  # series whose claims must be sourced and separately reviewed (check_verified)
+FRESH = {"adh", "dl"}       # series whose episodes each get their own scene types (check_fresh)
+STANDALONE = {"adh", "dl"}  # series whose endings never tease the next episode (check_continuity)
 DEFAULT_SERIES = "tt"
 THUMB_MAX_CARDS = 3
 CLIP_MAX_BYTES = 25_000_000  # clips live in git; OpenMotion / HyperFrames exports of a few seconds fit easily
@@ -239,7 +246,7 @@ def check_shape(ep):
             fail(f"scene {s.get('id', '?')}: type must be one of {scene_types.SCENE_TYPES}, got {s.get('type')!r}")
     if not isinstance(ep.get("number"), int) or not ep.get("title"):
         fail("episode needs an integer 'number' and a 'title'")
-    errors = check_look(ep) + check_verified(ep) + check_adh_caption(ep)
+    errors = check_look(ep) + check_verified(ep) + check_adh_caption(ep) + check_dl(ep)
     for s in scenes:
         if "hold" in s and not (isinstance(s["hold"], (int, float)) and not isinstance(s["hold"], bool) and 0 < s["hold"] <= 30):
             errors.append(f"scene {s.get('id', '?')}: hold must be seconds, above 0 and at most 30")
@@ -415,7 +422,8 @@ def look(ep):
     """What the template needs to draw the theme and the series pill."""
     series = ep.get("series", DEFAULT_SERIES)
     return {"theme": theme_of(ep), "series": series, "seriesLabel": SERIES[series]["label"],
-            "seriesColor": SERIES[series]["color"], "seriesNumber": ep.get("seriesNumber", ep["number"])}
+            "seriesColor": SERIES[series]["color"], "seriesNumColor": SERIES[series]["numColor"],
+            "seriesFooter": SERIES[series].get("footer", ""), "seriesNumber": ep.get("seriesNumber", ep["number"])}
 
 
 def thumbnail_spec(ep):
@@ -595,13 +603,13 @@ def check_continuity(ep, ep_dir):
     errors = []
     prop_kinds = lambda scene: {p.get("kind") for p in scene.get("props", []) if isinstance(p, dict)}
     nxt = ep.get("next")
-    if ep.get("series") == "adh":
-        # AI Dad Hacks episodes stand alone: the ending never names the next episode (Kindred's call on ep101)
+    if ep.get("series") in STANDALONE:
+        # AI Dad Hacks and Dad Lessons episodes stand alone: the ending never names the next episode (Kindred's call on ep101)
         if nxt is not None:
-            errors.append("an AI Dad Hacks episode never teases the next episode; remove 'next' and its prop from the ending")
+            errors.append("an AI Dad Hacks or Dad Lessons episode never teases the next episode; remove 'next' and its prop from the ending")
         last = " ".join(c if isinstance(c, str) else str(c.get("say", "")) for c in ep["scenes"][-1].get("captions", []))
         if NEXT_TEASE.search(last):
-            errors.append(f"the last scene ({ep['scenes'][-1]['id']}) names the next episode; AI Dad Hacks endings don't tease")
+            errors.append(f"the last scene ({ep['scenes'][-1]['id']}) names the next episode; AI Dad Hacks and Dad Lessons endings don't tease")
     elif nxt is not None:
         if not (isinstance(nxt, dict) and isinstance(nxt.get("topic"), str) and nxt.get("prop") in scene_types.PROP_KINDS):
             errors.append(f"'next' must be like {{\"topic\": \"sleep tracking\", \"prop\": \"sleep\"}} with prop one of {list(scene_types.PROP_KINDS)}")
@@ -626,8 +634,9 @@ ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 def check_verified(ep):
     """-> errors for an AI Dad Hacks episode's "verified" block: when it was checked, where it works, the docs it rests on,
     every claim the video makes, and the separate review that re-checked those claims against the docs."""
-    if ep.get("series") != "adh":
+    if ep.get("series") not in RESEARCHED:
         return []
+    dl = ep.get("series") == "dl"
     v = ep.get("verified")
     if not isinstance(v, dict):
         return ['an AI Dad Hacks episode needs "verified": {"checked", "worksIn", "sources", "claims", "review"} '
@@ -636,12 +645,17 @@ def check_verified(ep):
     errors = []
     if not (isinstance(v.get("checked"), str) and ISO_DATE.fullmatch(v["checked"])):
         errors.append('verified.checked must be the date the hack was checked, like "2026-12-06"')
-    if not (isinstance(v.get("worksIn"), str) and v["worksIn"].strip()):
+    if not dl and not (isinstance(v.get("worksIn"), str) and v["worksIn"].strip()):
         errors.append('verified.worksIn must name where the hack works, e.g. "Claude Code + Atlassian MCP"')
     sources = v.get("sources")
     if not (isinstance(sources, list) and sources and all(isinstance(s, dict) and isinstance(s.get("title"), str)
             and s["title"].strip() and isinstance(s.get("url"), str) and s["url"].startswith("https://") for s in sources)):
         errors.append('verified.sources must list at least one {"title", "url": "https://..."} official doc the hack rests on')
+    elif dl:
+        off = [s["url"] for s in sources if not health_source(s["url"])]
+        if off:
+            errors.append(f"Dad Lessons claims rest on official health bodies or hospital pages only ({', '.join(HEALTH_HOSTS)}); "
+                          f"not: {off}")
     claims = v.get("claims")
     if not (isinstance(claims, list) and claims and all(isinstance(c, str) and c.strip() for c in claims)):
         errors.append("verified.claims must list every claim the video makes about what the AI can do")
@@ -651,6 +665,40 @@ def check_verified(ep):
             and not review["result"].lower().startswith("pending")):
         errors.append('verified.review must be {"by": "subagent" or "kindred", "on": "YYYY-MM-DD", "result": "..."}: '
                       "a separate check of every claim against the sources, done (not pending) before the episode is pushed")
+    return errors
+
+
+# Dad Lessons claims rest on official health bodies (primary) and children's hospitals (cross-checks), never blogs or forums.
+HEALTH_HOSTS = ("healthychildren.org", "aap.org", "nih.gov", "medlineplus.gov", "cdc.gov", "who.int", "nhs.uk", "doh.gov.ph",
+                "pps.org.ph", "seattlechildrens.org", "mayoclinic.org", "clevelandclinic.org", "childrenshospital.org",
+                "chop.edu", "rch.org.au", "aboutkidshealth.ca", "nidirect.gov.uk", "healthdirect.gov.au")
+
+
+def health_source(url):
+    host = re.sub(r"^https://([^/]+).*$", r"\1", url).lower()
+    return any(host == h or host.endswith("." + h) for h in HEALTH_HOSTS)
+
+
+DL_PEDIA = re.compile(r"\bpedia\b", re.I)
+
+
+def check_dl(ep):
+    """-> errors for a Dad Lessons episode: the narration and the caption both send parents to their pedia, the caption
+    links the sources, and no pedia review is claimed that didn't happen (light-delivery disclaimer rule)."""
+    if ep.get("series") != "dl":
+        return []
+    errors = []
+    said = " ".join(caption_text(s) for s in ep.get("scenes", []))
+    if not DL_PEDIA.search(said):
+        errors.append('a Dad Lessons episode must say in its narration that the pedia is the best one to ask '
+                      '(e.g. "Dad research lang \'to, hindi kapalit ng pedia")')
+    caption = ep.get("caption")
+    if not isinstance(caption, str) or not DL_PEDIA.search(caption) or "https://" not in caption:
+        errors.append('a Dad Lessons "caption" must link its sources (https://...) and tell parents to ask their pedia')
+    v = ep.get("verified") if isinstance(ep.get("verified"), dict) else {}
+    pr = v.get("pediaReview")
+    if not isinstance(pr, str) or not pr.strip():
+        errors.append('verified.pediaReview must say who reviewed it as a pedia, or "none (light-delivery disclaimer rule applies)"')
     return errors
 
 
@@ -684,7 +732,7 @@ SHARED_TYPES = {"outro"}
 
 def check_fresh(ep, ep_dir):
     """An AI Dad Hacks episode may not reuse a scene type that another AI Dad Hacks episode already uses."""
-    if ep.get("series") != "adh":
+    if ep.get("series") not in FRESH:
         return
     mine = {s.get("type") for s in ep.get("scenes", [])} - SHARED_TYPES
     errors = []
@@ -692,14 +740,14 @@ def check_fresh(ep, ep_dir):
         if other.parent.name == ep_dir.name or not re.fullmatch(r"ep\d+", other.parent.name):
             continue
         data = json.loads(other.read_text(encoding="utf-8"))
-        if data.get("series") != "adh":
+        if data.get("series") not in FRESH:
             continue
         clash = sorted(mine & {s.get("type") for s in data.get("scenes", [])})
         if clash:
             errors.append(f"{other.parent.name} already uses {clash}; give this episode its own scene types "
                           f"(new components in scenes.py and template/index.html, see README 'Fresh components')")
     if errors:
-        fail("AI Dad Hacks episodes each get fresh components:\n  " + "\n  ".join(errors))
+        fail("AI Dad Hacks and Dad Lessons episodes each get fresh components:\n  " + "\n  ".join(errors))
 
 
 ACTS_DIR = ROOT / "clawd" / "acts"  # shared Clawd act library (clawd/make_acts.sh), used by AI Dad Hacks episodes

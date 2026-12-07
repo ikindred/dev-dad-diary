@@ -479,6 +479,30 @@ The core scene of AI Dad Hacks. The window header is generic (no AI brand logos)
  "promptAt": "c0", "reply": ["Mika & the Dino", "Who Lost His Roar ✨"], "replyAt": "c3"}
 ```
 
+### Dad Lessons rules (`"series": "dl"`)
+
+Researched baby explainers: one baby thing per episode (lungad vs suka, hiccups, poop colors...), told by a dad who
+looked it up, never by a doctor. Folders `ep201` onward; title `Dad Lesson #N: <hook>`; pill `DAD LESSON #NN`.
+
+- **Look:** the doodle look (same dotted paper, cards, fonts, captions, safe zone), a **coral** pill (`#e2735a`) with
+  the number in ink, **no Clawd**, and a footer on every frame: "Batay sa research · Hindi kapalit ng payo ng pedia".
+- **Sources:** every claim rests on official health bodies (AAP HealthyChildren.org, NIH: NIDDK and MedlinePlus, CDC,
+  WHO, NHS, DOH, PPS) with children's hospital pages (Seattle Children's, Mayo Clinic, Cleveland Clinic) as
+  cross-checks. Reddit and parenting forums pick the topic (what parents keep asking); they never back a claim, and
+  neither do blogs or brands. `build.py` refuses a `verified.sources` URL outside `HEALTH_HOSTS`. When two sources
+  differ, the episode says the more cautious one.
+- **Review:** the same `"verified"` block as AI Dad Hacks, minus `worksIn`, plus `"pediaReview"`: who reviewed it as a
+  pedia, or `"none (light-delivery disclaimer rule applies)"`. Never imply a medical review that didn't happen.
+- **Light delivery:** reassuring, not defensive. The narration says it once ("Dad research lang 'to, hindi kapalit ng
+  pedia") and `build.py` checks the narration mentions the pedia. Red flags stay direct ("pedia agad"). The sources
+  scene shows "Hindi hula. Research 'to." with a numbered references card; the ending card says "Para sigurado, si
+  pedia pa rin ang best na kausap."
+- **Caption:** one or two warm lines that send parents to their pedia, then the source links (https). `build.py`
+  checks both.
+- **Never:** medicines or doses, fever numbers, treatments, diagnosing, fear-bait hooks, next-episode teases.
+- Fresh components apply as for AI Dad Hacks: a scene type used by any AI Dad Hacks or Dad Lessons episode is off
+  limits to the others (`outro` is shared).
+
 ### Fresh components (AI Dad Hacks)
 
 Every AI Dad Hacks episode gets its **own** scene types and illustrations, so no two episodes look alike.

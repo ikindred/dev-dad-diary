@@ -57,3 +57,24 @@ Every day, weekends included. A run that can't make an episode that really works
 
 If GitHub `main` moved, pull with rebase first. Never edit published episodes (`"locked": true`), never touch
 `state/schedule.json` or `published.json`, never change secrets or workflows from a scheduled run.
+
+# Dad Lessons automation (scheduled run)
+
+One scheduled Claude run a day at **1:57 PM Manila** makes one Dad Lessons episode (`"series": "dl"`, folders
+`ep201` onward) and pushes it; same build, Telegram preview and 30-minute hold as above (posts around 3 PM).
+
+1. Read `CLAUDE.md`, README "Dad Lessons rules", and `state/dl-topics.md`.
+2. **Pick a topic parents actually ask about** (babies 0–24 months): search Reddit (r/beyondthebump, r/NewParents,
+   r/daddit, r/ScienceBasedParenting, Philippine parenting threads) and other public forums. Never log in. New topics
+   only; skip medicines, doses, fever numbers, treatments, diagnosing. If ep201 doesn't exist yet, it is "Lungad is not
+   suka" (spit-up vs vomit).
+3. **Research every claim** in official health sources (README list); record a claims table in `briefs/epNNN.md` and
+   `"verified"` in episode.json.
+4. **Write the episode:** hook (vary it) → dad moment with Kyra (she/her) → lesson (side-by-side when there's a
+   confusable term) → red flags with source chips → "Hindi hula. Research 'to." references card → "Para sigurado, si
+   pedia pa rin ang best na kausap" + comment ask + "Follow the diary." Taglish ~60/40, numbers in English words,
+   45–55 s, `"autoPublish": true`.
+5. **Fresh components**, separate-agent review, tests, `--dry` with no warnings, `scripts/frames.py` and a look at
+   every frame — exactly as steps 6–8 above (no Clawd).
+6. Add a line to `state/dl-topics.md`, commit and push to `main`. Report the episode, the parent question it answers
+   (and where it was asked), the main sources and the review verdict, or the gate that stopped the run.

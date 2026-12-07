@@ -404,6 +404,9 @@
          1080x1920 design that moves design y 250 down to 370 and keeps the bottom where it was (design 1560 -> 1560). */
       .doodle #hdr { top: 290px; }
       .doodle #pill { top: 296px; }
+      /* series footer (Dad Lessons): one quiet line on every frame, under the captions */
+      #foot { display: none; }
+      .doodle #foot.on { display: block; position: absolute; z-index: 3; left: 80px; right: 80px; bottom: 96px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .03em; color: #3d4549; }
       #safe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(50px, 143px) scale(0.908); }
     </style>
   </head>
@@ -415,6 +418,7 @@
       <div id="cap"></div>
       <div id="hdr"><svg width="78" height="78" viewBox="0 0 120 120"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="lg1" pathLength="100" d="M26 28 L94 27 C98 27 100 29 100 33 L99 78 L21 79 L20 33 C20 29 22 28 26 28 Z" stroke="#15191c" stroke-width="7"/><path class="lg2" pathLength="100" d="M8 81 L112 80 L104 93 L16 94 Z" stroke="#15191c" stroke-width="7"/><path class="lg3" d="M60 48 C54 38 40 42 45 54 L60 67 L75 54 C80 42 66 38 60 48 Z" fill="#e2735a" stroke="#e2735a" stroke-width="3"/></g></svg><span>Dev<b>Dad</b>Diary</span></div>
       <div id="pill"></div>
+      <div id="foot"></div>
 
 __AUDIO__
     </div>
@@ -448,6 +452,8 @@ __AUDIO__
         $("root").classList.add("doodle");
         $("pill").innerHTML = esc(E.seriesLabel) + " <b>#" + pad2(E.seriesNumber) + "</b>";
         $("pill").style.background = E.seriesColor;
+        if (E.seriesNumColor) $("pill").querySelector("b").style.color = E.seriesNumColor;
+        if (E.seriesFooter) { $("foot").textContent = E.seriesFooter; $("foot").classList.add("on"); }
       }
       const LOGO_SVG = (size, sw) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 120 120"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="lg1" pathLength="100" d="M26 28 L94 27 C98 27 100 29 100 33 L99 78 L21 79 L20 33 C20 29 22 28 26 28 Z" stroke="#15191c" stroke-width="' + sw + '"/><path class="lg2" pathLength="100" d="M8 81 L112 80 L104 93 L16 94 Z" stroke="#15191c" stroke-width="' + sw + '"/><path class="lg3" d="M60 48 C54 38 40 42 45 54 L60 67 L75 54 C80 42 66 38 60 48 Z" fill="#e2735a" stroke="#e2735a" stroke-width="3"/></g></svg>';
       // inline markup for lines and captions: *teal* and _coral_ (captions show both in amber)

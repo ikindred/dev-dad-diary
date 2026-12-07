@@ -68,6 +68,7 @@
         $("root").classList.add("doodle");
         $("pill").innerHTML = esc(T.seriesLabel) + " <b>#" + pad2(T.seriesNumber) + "</b>";
         $("pill").style.background = T.seriesColor;
+        if (T.seriesNumColor && $("pill").querySelector("b")) $("pill").querySelector("b").style.color = T.seriesNumColor;
         $("brand").innerHTML = '<svg width="64" height="64" viewBox="0 0 120 120"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26 28 L94 27 C98 27 100 29 100 33 L99 78 L21 79 L20 33 C20 29 22 28 26 28 Z" stroke="#15191c" stroke-width="7"/><path d="M8 81 L112 80 L104 93 L16 94 Z" stroke="#15191c" stroke-width="7"/><path d="M60 48 C54 38 40 42 45 54 L60 67 L75 54 C80 42 66 38 60 48 Z" fill="#e2735a" stroke="#e2735a" stroke-width="3"/></g></svg><span>Dev<b>Dad</b>Diary<small>@devdaddiaryph</small></span>';
         $("tag").textContent = T.seriesLabel + " #" + T.seriesNumber;
       } else {
