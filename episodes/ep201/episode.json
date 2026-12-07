@@ -1,0 +1,327 @@
+{
+  "number": 201,
+  "title": "Dad Lesson #1: Lungad is not suka",
+  "series": "dl",
+  "seriesNumber": 1,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "_Lungad_ is not *suka*",
+    "note": "Dad research · AAP, NIH, NHS"
+  },
+  "caption": "Lungad ba o suka? Hindi sila pareho. Here's what I learned, from official health sources. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Why Babies Spit Up: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Why-Babies-Spit-Up.aspx\n- AAP HealthyChildren.org, Causes of Vomiting in Infants: https://www.healthychildren.org/english/health-issues/conditions/abdominal/pages/infant-vomiting.aspx\n- NIH NIDDK, Acid Reflux (GER & GERD) in Infants: https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-infants/all-content\n- NIH MedlinePlus, Reflux in infants: https://medlineplus.gov/refluxininfants.html\n- NHS, Reflux in babies: https://www.nhs.uk/conditions/reflux-in-babies/\n- Mayo Clinic, Infant reflux: https://www.mayoclinic.org/diseases-conditions/infant-acid-reflux/symptoms-causes/syc-20351408\n- Seattle Children's, Reflux and spitting up: https://www.seattlechildrens.org/conditions/a-z/reflux-spitting-up/\n- NIH NCBI Bookshelf, Clinical Methods: Nausea and Vomiting: https://www.ncbi.nlm.nih.gov/books/NBK410/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "askcard",
+      "ask": "Lungad ba o suka?",
+      "left": "LUNGAD",
+      "right": "SUKA",
+      "leftAt": "c0+0.4",
+      "rightAt": "c0+0.9",
+      "signAt": "c1",
+      "captions": [
+        "Lungad ba, o suka?",
+        {
+          "say": "Hindi sila pareho.",
+          "show": "*Hindi sila pareho.*"
+        }
+      ]
+    },
+    {
+      "id": "shirt",
+      "type": "shirtspot",
+      "tag": "KAKADEDE LANG",
+      "chips": [
+        {
+          "text": "Dede",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "Burp",
+          "at": "c0+1.2"
+        }
+      ],
+      "spot": "Basa na naman",
+      "spotAt": "c1+0.5",
+      "thought": "Okay lang ba siya?",
+      "thoughtAt": "c2",
+      "captions": [
+        "Kyra just finished her feed, then burp.",
+        {
+          "say": "[sighs] Then, ayun. Basa na naman ang shirt ko.",
+          "show": "Then, ayun. *Basa na naman ang shirt ko.*"
+        },
+        "Okay lang ba siya? So I looked it up."
+      ]
+    },
+    {
+      "id": "lesson",
+      "type": "splitflow",
+      "left": {
+        "tag": "SPIT-UP",
+        "title": "LUNGAD",
+        "art": "calm",
+        "at": "c0",
+        "lines": [
+          {
+            "text": "Walang pwersa",
+            "at": "c1"
+          },
+          {
+            "text": "Valve, developing pa",
+            "at": "c2"
+          },
+          {
+            "text": "Kaunti, chill si baby",
+            "at": "c3"
+          }
+        ]
+      },
+      "right": {
+        "tag": "VOMITING",
+        "title": "SUKA",
+        "art": "force",
+        "at": "c4",
+        "lines": [
+          {
+            "text": "Malakas, may pwersa",
+            "at": "c4+0.6"
+          },
+          {
+            "text": "Tummy muscles, pumipiga",
+            "at": "c5"
+          },
+          {
+            "text": "Madalas, di komportable",
+            "at": "c6"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "say": "Lungad ang madalas na tawag sa spit-up.",
+          "show": "*Lungad* ang madalas na tawag sa spit-up."
+        },
+        "Milk flows back up from the stomach, walang pwersa.",
+        "Kasi her stomach valve is still developing.",
+        "Small amounts, and she's not bothered.",
+        {
+          "say": "Suka, or vomiting, is forceful.",
+          "show": "*Suka*, or vomiting, is forceful."
+        },
+        "Tummy muscles and diaphragm squeeze hard.",
+        "Often uncomfortable for baby."
+      ]
+    },
+    {
+      "id": "common",
+      "type": "facegrid",
+      "line": "Very common ang *lungad*.",
+      "faces": 12,
+      "facesAt": "c0+0.3",
+      "track": "Gumaganda habang lumalaki",
+      "from": "NEWBORN",
+      "to": "LUMALAKI",
+      "trackAt": "c1",
+      "captions": [
+        {
+          "say": "Good news: very common ang lungad sa healthy babies.",
+          "show": "Good news: *very common* ang lungad sa healthy babies."
+        },
+        "And spit-up usually gets better as she grows."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "flagstack",
+      "title": "RED FLAGS",
+      "flags": [
+        {
+          "text": "Forceful o bumubugang suka",
+          "src": "AAP · NHS",
+          "at": "c1"
+        },
+        {
+          "text": "May dugo ang suka o lungad",
+          "src": "AAP · NHS",
+          "at": "c2"
+        },
+        {
+          "text": "Berde o dilaw ang suka",
+          "src": "NHS · NIH",
+          "at": "c3"
+        },
+        {
+          "text": "Di bumibigat, ayaw dumede",
+          "src": "NHS · Mayo",
+          "at": "c4"
+        }
+      ],
+      "banner": "PEDIA AGAD",
+      "bannerAt": "c5",
+      "captions": [
+        "Pero ito ang ilang red flags.",
+        "Forceful or projectile vomiting.",
+        "May dugo ang lungad o suka.",
+        "Green or yellow ang suka.",
+        "Not gaining weight, or ayaw dumede.",
+        {
+          "say": "Pag nakita mo 'yan, o may iba kang kinakabahan, pedia agad.",
+          "show": "Pag nakita mo 'yan, o may iba kang kinakabahan, *pedia agad.*"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "refcard",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "detail": "HealthyChildren.org",
+          "at": "c1+0.2"
+        },
+        {
+          "name": "NIH",
+          "detail": "NIDDK · MedlinePlus · NCBI",
+          "at": "c1+0.7"
+        },
+        {
+          "name": "NHS",
+          "detail": "Reflux in babies",
+          "at": "c1+1.2"
+        },
+        {
+          "name": "Mayo Clinic",
+          "detail": "Infant reflux",
+          "at": "c1+1.7"
+        },
+        {
+          "name": "Seattle Children's",
+          "detail": "Reflux & spitting up",
+          "at": "c1+2.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+2.6",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "From AAP, NIH, NHS, Mayo, and Seattle Children's."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "pediacard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, pedia ang may huling salita.",
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        "Iba-iba ang bawat baby.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-07",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Why Babies Spit Up",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Why-Babies-Spit-Up.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Causes of Vomiting in Infants & Children",
+        "url": "https://www.healthychildren.org/english/health-issues/conditions/abdominal/pages/infant-vomiting.aspx"
+      },
+      {
+        "title": "NIH NIDDK: Acid Reflux (GER & GERD) in Infants",
+        "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-infants/all-content"
+      },
+      {
+        "title": "NIH MedlinePlus: Reflux in infants",
+        "url": "https://medlineplus.gov/refluxininfants.html"
+      },
+      {
+        "title": "NHS: Reflux in babies",
+        "url": "https://www.nhs.uk/conditions/reflux-in-babies/"
+      },
+      {
+        "title": "Mayo Clinic: Infant reflux",
+        "url": "https://www.mayoclinic.org/diseases-conditions/infant-acid-reflux/symptoms-causes/syc-20351408"
+      },
+      {
+        "title": "Seattle Children's: Reflux and spitting up",
+        "url": "https://www.seattlechildrens.org/conditions/a-z/reflux-spitting-up/"
+      },
+      {
+        "title": "NIH NCBI Bookshelf, Clinical Methods: Nausea and Vomiting (mechanism, cross-check)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK410/"
+      }
+    ],
+    "claims": [
+      "1. Spit-up (lungad) is milk flowing back up from the stomach and out without force (no forceful muscle contractions) [AAP Why Babies Spit Up; AAP Infant Vomiting; NCBI 'nonforceful']",
+      "2. It happens because the valve muscle between the stomach and esophagus (lower esophageal sphincter) is still developing [MedlinePlus; Mayo Clinic; NIDDK]",
+      "3. Spit-up is usually a small amount and doesn't bother/distress the baby [AAP Why Babies Spit Up; Seattle Children's 'no effort or crying']",
+      "4. Vomiting (suka) is the forceful throwing up of stomach contents [AAP both pages; NCBI]",
+      "5. In vomiting, the tummy (abdominal wall) muscles and diaphragm squeeze hard on the stomach, which is why it shoots out [NCBI Clinical Methods; AAP Infant Vomiting]",
+      "6. Vomiting is often uncomfortable for the baby [AAP Why Babies Spit Up; Seattle Children's]",
+      "7. Spit-up (lungad) is very common in healthy babies [MedlinePlus; AAP 'All babies spit up'; NHS 'very common']",
+      "8. Spit-up usually gets better as the baby grows (no age number given) [NHS; NIDDK; MedlinePlus; Seattle Children's; Mayo Clinic]",
+      "9. Red flag, see the pedia: forceful or projectile vomiting [AAP; NHS; NIDDK; Mayo Clinic]",
+      "10. Red flag: blood in the spit-up or vomit [AAP; NHS; NIDDK; Seattle Children's; Mayo Clinic]",
+      "11. Red flag: green or yellow vomit [NHS; NIDDK; Mayo Clinic; AAP (bile, green)]",
+      "12. Red flag: not gaining weight, or refusing to feed [NHS; MedlinePlus; Mayo Clinic; NIDDK]",
+      "13. 'Lungad' is said as the commonly used word for spit-up ('madalas na tawag'), not a dictionary claim",
+      "14. The four red flags are some of the signs, not the full list: any other worry also means pedia agad [NHS 'any other concerns'; Seattle Children's]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-07",
+      "result": "PASS WITH FIXES, fixes applied. A separate agent fetched all 8 sources and found every claim and red-flag chip supported. Fixes applied: vomiting mechanism now says the tummy muscles and diaphragm squeeze (the stomach itself is passive, per NCBI and AAP); 'very common' and 'gets better' now say lungad/spit-up, so they can't be read as being about vomiting; flag 1 widened from 'after every feeding' to forceful or projectile vomiting (AAP, NHS; the more cautious bar); the blood flag says spit-up or vomit; red flags framed as 'ilang red flags' plus a catch-all ('o may iba kang kinakabahan, pedia agad'); NCBI link added to the caption. Optional fixes also taken: 'still developing', 'Madalas, di komportable', 'Di bumibigat'. Optional fifth flag (breathing trouble, lethargy) left out to keep the episode short; the catch-all covers it."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

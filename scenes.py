@@ -13,7 +13,8 @@ BEAT = re.compile(r"c(\d+)([+-]\d+(?:\.\d+)?)?")
 SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", "code", "steps", "chart", "chat", "title", "counter", "storybook", "payoff", "outro",
                "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote",
                "fridge", "battery", "photochat", "mealboard", "receipt",
-               "budgetbar"]
+               "budgetbar",
+               "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -69,6 +70,13 @@ REQUIRED = {
     "mealboard": ["meals"],
     "receipt": ["items"],
     "budgetbar": ["cap", "parts"],
+    "askcard": ["ask", "left", "right"],
+    "shirtspot": ["spot"],
+    "splitflow": ["left", "right"],
+    "facegrid": ["line", "faces"],
+    "flagstack": ["flags"],
+    "refcard": ["refs", "checked"],
+    "pediacard": ["tag", "lines"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -98,6 +106,13 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "mealboard.title": 24, "mealboard.meals": (1, 4), "mealboard.time": 10, "mealboard.icon": 4, "mealboard.name": 24, "mealboard.note": 18, "mealboard.ribbon": 24,
     "receipt.title": 20, "receipt.items": (1, 6), "receipt.name": 16, "receipt.note": 26,
     "budgetbar.label": 24, "budgetbar.parts": (1, 4), "budgetbar.name": 14, "budgetbar.note": 28,
+    "askcard.ask": 22, "askcard.side": 10, "askcard.sign": 2, "askcard.note": 24,
+    "shirtspot.tag": 20, "shirtspot.chips": (0, 3), "shirtspot.chip": 16, "shirtspot.spot": 18, "shirtspot.thought": 24,
+    "splitflow.title": 10, "splitflow.tag": 14, "splitflow.lines": (1, 3), "splitflow.line": 24,
+    "facegrid.line": 26, "facegrid.faces": (4, 12), "facegrid.track": 26, "facegrid.end": 10,
+    "flagstack.title": 22, "flagstack.flags": (1, 4), "flagstack.text": 26, "flagstack.src": 16, "flagstack.banner": 16,
+    "refcard.headline": 30, "refcard.refs": (1, 5), "refcard.name": 22, "refcard.detail": 30, "refcard.checked": 7, "refcard.chip": 28,
+    "pediacard.tag": 20, "pediacard.lines": (1, 3), "pediacard.line": 52,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -517,6 +532,88 @@ def check_budgetbar(scene, c):
     c.text(scene, "note", "", LIMITS["budgetbar.note"], required=False)
 
 
+# ---------- Dad Lesson #1 (ep201, lungad vs suka): askcard, shirtspot, splitflow, facegrid, flagstack, refcard, pediacard ----------
+def check_askcard(scene, c):
+    """The hook question, then two term tiles (teal left, coral right) and a not-equal sign that pops between them."""
+    c.text(scene, "ask", "", LIMITS["askcard.ask"])
+    for key in ("left", "right"):
+        c.text(scene, key, "", LIMITS["askcard.side"])
+    c.text(scene, "sign", "", LIMITS["askcard.sign"], required=False)
+    c.text(scene, "note", "", LIMITS["askcard.note"], required=False)
+
+
+def check_shirtspot(scene, c):
+    """A dad's shirt: chips tick in (what just happened), a wet spot spreads with drips, then a worried thought bubble."""
+    c.text(scene, "tag", "", LIMITS["shirtspot.tag"], required=False)
+    if "chips" in scene:
+        for i, chip in enumerate(c.entries(scene, "chips", "", LIMITS["shirtspot.chips"])):
+            if not (isinstance(chip, dict) and is_text(chip.get("text")) and len(chip["text"]) <= LIMITS["shirtspot.chip"]):
+                c.error(f"chips[{i}]", f"must be like {{\"text\": up to {LIMITS['shirtspot.chip']} characters, \"at\": \"c0\"}}")
+    c.text(scene, "spot", "", LIMITS["shirtspot.spot"])
+    c.text(scene, "thought", "", LIMITS["shirtspot.thought"], required=False)
+
+
+def check_splitflow(scene, c):
+    """Two panels side by side for a confusable pair: a stomach doodle with a calm or forceful arrow, then the lines."""
+    for side in ("left", "right"):
+        node = scene[side]
+        if not isinstance(node, dict):
+            c.error(side, "must be an object like {\"title\": \"LUNGAD\", \"art\": \"calm\", \"lines\": [{\"text\": \"...\"}]}")
+            continue
+        c.text(node, "title", f"{side}.", LIMITS["splitflow.title"])
+        c.text(node, "tag", f"{side}.", LIMITS["splitflow.tag"], required=False)
+        if node.get("art", "calm") not in ("calm", "force"):
+            c.error(f"{side}.art", 'must be "calm" (a gentle wavy arrow) or "force" (a big arrow with squeeze marks)')
+        for i, line in enumerate(c.entries(node, "lines", f"{side}.", LIMITS["splitflow.lines"])):
+            if not (isinstance(line, dict) and is_text(line.get("text")) and len(line["text"]) <= LIMITS["splitflow.line"]):
+                c.error(f"{side}.lines[{i}]", f"must be like {{\"text\": up to {LIMITS['splitflow.line']} characters, \"at\": \"c1\"}}")
+
+
+def check_facegrid(scene, c):
+    """A line, a grid of doodle baby faces popping in (it's common), then a track that fills (it gets better)."""
+    c.text(scene, "line", "", LIMITS["facegrid.line"])
+    low, high = LIMITS["facegrid.faces"]
+    if not (isinstance(scene["faces"], int) and not isinstance(scene["faces"], bool) and low <= scene["faces"] <= high):
+        c.error("faces", f"must be a whole number of faces from {low} to {high}")
+    c.text(scene, "track", "", LIMITS["facegrid.track"], required=False)
+    for key in ("from", "to"):
+        c.text(scene, key, "", LIMITS["facegrid.end"], required=False)
+
+
+def check_flagstack(scene, c):
+    """Red-flag cards with a waving coral flag and a source chip each, then a banner that slams in."""
+    c.text(scene, "title", "", LIMITS["flagstack.title"], required=False)
+    for i, f in enumerate(c.entries(scene, "flags", "", LIMITS["flagstack.flags"])):
+        if not isinstance(f, dict):
+            c.error(f"flags[{i}]", "must be an object like {\"text\": \"May dugo\", \"src\": \"AAP\", \"at\": \"c2\"}")
+            continue
+        c.text(f, "text", f"flags[{i}].", LIMITS["flagstack.text"])
+        c.text(f, "src", f"flags[{i}].", LIMITS["flagstack.src"])
+    c.text(scene, "banner", "", LIMITS["flagstack.banner"], required=False)
+
+
+def check_refcard(scene, c):
+    """The sources scene: a headline, a numbered references card (each source ticks), "checked MM/YYYY", a links chip."""
+    c.text(scene, "headline", "", LIMITS["refcard.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["refcard.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", "must be an object like {\"name\": \"AAP\", \"detail\": \"HealthyChildren.org\"}")
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["refcard.name"])
+        c.text(r, "detail", f"refs[{i}].", LIMITS["refcard.detail"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["refcard.chip"], required=False)
+
+
+def check_pediacard(scene, c):
+    """The closing teal card: a tag with a beating heart, then up to three lines that land one by one."""
+    c.text(scene, "tag", "", LIMITS["pediacard.tag"])
+    for i, line in enumerate(c.entries(scene, "lines", "", LIMITS["pediacard.lines"])):
+        if not (isinstance(line, dict) and is_text(line.get("text")) and len(line["text"]) <= LIMITS["pediacard.line"]):
+            c.error(f"lines[{i}]", f"must be like {{\"text\": up to {LIMITS['pediacard.line']} characters, \"at\": \"c1\"}}")
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -593,7 +690,9 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "lockscreen": check_lockscreen, "nightlog": check_nightlog, "toolrun": check_toolrun, "stickies": check_stickies,
           "call": check_call, "voicenote": check_voicenote,
           "fridge": check_fridge, "battery": check_battery, "photochat": check_photochat, "mealboard": check_mealboard,
-          "receipt": check_receipt, "budgetbar": check_budgetbar}
+          "receipt": check_receipt, "budgetbar": check_budgetbar,
+          "askcard": check_askcard, "shirtspot": check_shirtspot, "splitflow": check_splitflow, "facegrid": check_facegrid,
+          "flagstack": check_flagstack, "refcard": check_refcard, "pediacard": check_pediacard}
 
 
 def validate(scene):

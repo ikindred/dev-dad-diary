@@ -524,6 +524,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | unused, free for a new episode | `toolrun`, `nightlog`, `call` |
 | ep102 (#2, bedtime story) | `title`, `counter`, `chat`, `storybook`, `payoff` |
 | ep103 (#3, baby budget) | `lockscreen`, `voicenote`, `budgetbar`, `stickies` |
+| ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -694,6 +695,99 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "tally", "type": "budgetbar", "label": "BABY BUDGET · WEEK", "cap": 3000,
  "parts": [{"name": "Diapers", "amount": 899}, {"name": "Wipes", "amount": 378}],
  "note": "our receipts, rough est.", "captions": ["Ten seconds later, may breakdown na."]}
+```
+
+#### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | The question, up to 22 characters; its `?` wobbles. |
+| `left`, `right` | The two terms, up to 10 characters each: a teal tile with a drop, a coral tile with a splash. |
+| `leftAt`, `rightAt`, `signAt` | Optional beats for the tiles and the sign. |
+| `sign` | Optional, up to 2 characters (default `≠`). `note` optional small line below, up to 24. |
+
+```json
+{"id": "hook", "type": "askcard", "ask": "Lungad ba o suka?", "left": "LUNGAD", "right": "SUKA",
+ "leftAt": "c0+0.4", "rightAt": "c0+0.9", "signAt": "c1", "captions": ["Lungad ba, o suka?", "Hindi sila pareho."]}
+```
+
+#### `shirtspot`: a dad's shirt, chips tick in, a wet spot spreads and drips, a thought bubble
+
+| Field | Meaning |
+| --- | --- |
+| `spot`, `spotAt` | The sticker that slams in with the spot, up to 18 characters. |
+| `chips` | Optional 0 to 3 `{"text": up to 16, "at"}` (each gets a ✓). |
+| `tag` | Optional small label on top, up to 20 characters. |
+| `thought`, `thoughtAt` | Optional bubble below, up to 24 characters. |
+
+```json
+{"id": "shirt", "type": "shirtspot", "tag": "KAKADEDE LANG", "chips": [{"text": "Dede", "at": "c0"}],
+ "spot": "Basa na naman", "spotAt": "c1", "thought": "Okay lang ba siya?", "captions": ["Kakadede lang.", "Basa na naman."]}
+```
+
+#### `splitflow`: two panels side by side, each with a stomach doodle and its lines
+
+| Field | Meaning |
+| --- | --- |
+| `left`, `right` | `{"tag": up to 14, "title": up to 10, "art": "calm" or "force", "at", "lines": 1 to 3 of {"text": up to 24, "at"}}`. `calm` draws a gentle wavy arrow up; `force` a big arrow with squeeze marks while the stomach squeezes. |
+
+```json
+{"id": "lesson", "type": "splitflow",
+ "left": {"tag": "SPIT-UP", "title": "LUNGAD", "art": "calm", "at": "c0", "lines": [{"text": "Walang pwersa", "at": "c0"}]},
+ "right": {"tag": "VOMITING", "title": "SUKA", "art": "force", "at": "c1", "lines": [{"text": "Malakas, may pwersa", "at": "c1"}]},
+ "captions": ["Lungad: walang pwersa.", "Suka: may pwersa."]}
+```
+
+#### `facegrid`: a line, doodle baby faces pop in, then a track fills
+
+| Field | Meaning |
+| --- | --- |
+| `line` | The line on top, up to 26 characters (`*teal*` markup). |
+| `faces`, `facesAt` | 4 to 12 faces (every third has a bow). |
+| `track`, `trackAt`, `from`, `to` | Optional card: label up to 26, a bar that fills, end labels up to 10. |
+
+```json
+{"id": "common", "type": "facegrid", "line": "Very common ang *lungad*.", "faces": 12, "track": "Gumaganda habang lumalaki",
+ "from": "NEWBORN", "to": "LUMALAKI", "trackAt": "c1", "captions": ["Very common 'to.", "Gumaganda habang lumalaki."]}
+```
+
+#### `flagstack`: red-flag cards with a waving flag and a source chip, then a banner
+
+| Field | Meaning |
+| --- | --- |
+| `flags` | 1 to 4 of `{"text": up to 26, "src": up to 16, "at"}`; `src` names the source that backs the flag. |
+| `title` | Optional small label on top, up to 22 characters. |
+| `banner`, `bannerAt` | Optional banner that slams in last, up to 16 characters (`PEDIA AGAD`). |
+
+```json
+{"id": "flags", "type": "flagstack", "title": "RED FLAGS", "flags": [{"text": "May dugo ang suka o lungad", "src": "AAP · NHS", "at": "c1"}],
+ "banner": "PEDIA AGAD", "bannerAt": "c1+1", "captions": ["Ito ang ilang red flags.", "May dugo? Pedia agad."]}
+```
+
+#### `refcard`: "Hindi hula. Research 'to." and the numbered references card
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional, up to 30 characters with markup. |
+| `refs` | 1 to 5 of `{"name": up to 22, "detail": up to 30, "at"}`; each row ticks ✓. |
+| `checked` | Month the sources were checked, `"MM/YYYY"`. |
+| `chip`, `chipAt` | Optional amber chip below, up to 28 characters (`📌 Links nasa description`). |
+
+```json
+{"id": "sources", "type": "refcard", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026",
+ "refs": [{"name": "AAP", "detail": "HealthyChildren.org"}], "chip": "📌 Links nasa description", "captions": ["Hindi hula. Research 'to."]}
+```
+
+#### `pediacard`: the closing teal card with a beating heart, and a stethoscope that draws itself
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters (`PARA SIGURADO 💛`). |
+| `lines` | 1 to 3 of `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "pediacard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
+ "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
 ```
 
 ### Props: visuals for the quiet stretches
