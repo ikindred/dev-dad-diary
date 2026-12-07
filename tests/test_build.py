@@ -585,3 +585,14 @@ def test_dad_lessons_stand_alone_and_get_fresh_components(tmp_path):
     (tmp_path / "ep101" / "episode.json").write_text(json.dumps({"series": "adh", "scenes": [{"type": "call"}]}))
     assert rejects(lambda e: build.check_fresh(e, tmp_path / "ep201"), {"series": "dl", "scenes": [{"type": "call"}]})
     build.check_fresh({"series": "dl", "scenes": [{"type": "outro"}]}, tmp_path / "ep201")
+
+
+def test_tiny_toes_is_doodle_from_ep03_and_only_warns_on_reused_components(tmp_path, capsys):
+    bare = {k: v for k, v in EP01.items() if k not in ("theme", "series", "seriesNumber")}
+    assert build.look({**bare, "number": 2})["theme"] == "kinetic"           # EP 01 and EP 02 keep the look they were posted in
+    assert build.look({**bare, "number": 3})["theme"] == "doodle"
+    assert build.look({**bare, "number": 3, "theme": "kinetic"})["theme"] == "kinetic"
+    (tmp_path / "ep02").mkdir()
+    (tmp_path / "ep02" / "episode.json").write_text(json.dumps({"series": "tt", "scenes": [{"type": "app"}]}))
+    build.check_fresh({"series": "tt", "scenes": [{"type": "app"}]}, tmp_path / "ep03")   # no failure, just a nudge
+    assert "fresher" in capsys.readouterr().out

@@ -24,7 +24,8 @@ Anchors work in both modes. A beat ("at" or any key ending in "At") is seconds f
 "day" / "day-0.15" / "day.c0+0.15" = that scene's start, or its caption 0, plus seconds.
 Optional "thumbnail": {"headline", "command", "cards": [[label, value], ...] (max 3), "note"}; every field is optional,
 the headline defaults to the first scene headline (or the title). It only draws frame 0 and the jpg.
-Optional "series" ("tt" Tiny Toes, the default, in the kinetic look; "adh" AI Dad Hacks or "dl" Dad Lessons, both in the doodle look), "theme" to override the look,
+Optional "series" ("tt" Tiny Toes, the default; "adh" AI Dad Hacks; "dl" Dad Lessons), all in the doodle look except Tiny Toes
+EP 01 and EP 02 (kinetic, as posted), "theme" to override the look,
 and "seriesNumber" (the number on the series pill; defaults to "number").
 Optional "hold" on a scene of a derived episode: the scene stays up at least that many seconds.
 Optional "clips" on any scene: muted video layers from episodes/epNN/clips (OpenMotion exports, HyperFrames renders),
@@ -75,11 +76,18 @@ THUMB_KEYS = {"headline", "command", "cards", "note"}
 # Look of the whole film. "kinetic" is the original Tiny Toes look; "doodle" is the AI Dad Hacks look (Shantell Sans,
 # ink-outlined cards, logo header, series pill, Clawd).
 THEMES = ("doodle", "kinetic")
-SERIES_THEME = {"tt": "kinetic", "adh": "doodle", "dl": "doodle"}  # each series has its own look; "theme" in episode.json overrides it
+SERIES_THEME = {"tt": "doodle", "adh": "doodle", "dl": "doodle"}  # each series has its own look; "theme" in episode.json overrides it
+
+
+KINETIC_TT = {1, 2}  # Tiny Toes EP 01 and EP 02 were posted in the kinetic look and keep it; EP 03 on is doodle (2026-12-07)
 
 
 def theme_of(ep):
-    return ep.get("theme") or SERIES_THEME.get(ep.get("series", "tt"), "kinetic")
+    if ep.get("theme"):
+        return ep["theme"]
+    if ep.get("series", DEFAULT_SERIES) == "tt" and ep.get("number") in KINETIC_TT:
+        return "kinetic"
+    return SERIES_THEME.get(ep.get("series", DEFAULT_SERIES), "doodle")
 # Series pill (doodle theme, top right): label and pill colour. Episode ids stay global (epNN); the pill shows
 # "seriesNumber" if set, else "number".
 # Each series has its own pill color; "numColor" is the episode number on the pill, "footer" a line on every frame.
@@ -731,7 +739,19 @@ SHARED_TYPES = {"outro"}
 
 
 def check_fresh(ep, ep_dir):
-    """An AI Dad Hacks episode may not reuse a scene type that another AI Dad Hacks episode already uses."""
+    """An AI Dad Hacks or Dad Lessons episode may not reuse a scene type that another one already uses. A Tiny Toes
+    episode only gets a warning when it reuses one from another Tiny Toes episode (fresh eyes where possible)."""
+    if ep.get("series", DEFAULT_SERIES) == "tt":
+        mine = {s.get("type") for s in ep.get("scenes", [])} - SHARED_TYPES
+        for other in sorted(ep_dir.parent.glob("ep*/episode.json")):
+            if other.parent.name == ep_dir.name or not re.fullmatch(r"ep\d+", other.parent.name):
+                continue
+            data = json.loads(other.read_text(encoding="utf-8"))
+            clash = sorted(mine & {s.get("type") for s in data.get("scenes", [])}) if data.get("series", DEFAULT_SERIES) == "tt" else []
+            if clash:
+                print(f"warning: {other.parent.name} already uses {clash}; Tiny Toes episodes look fresher with new "
+                      f"components where possible (README 'Fresh components')")
+        return
     if ep.get("series") not in FRESH:
         return
     mine = {s.get("type") for s in ep.get("scenes", [])} - SHARED_TYPES

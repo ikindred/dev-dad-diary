@@ -62,7 +62,8 @@
       .lane { display: flex; align-items: center; height: 150px; margin-top: 26px; opacity: 0; }
       .lane .lb { width: 250px; font-weight: 800; font-size: 44px; }
       .lane .lb small { display: block; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 24px; color: var(--muted); margin-top: 6px; }
-      .lane .tr { position: relative; flex: 1; height: 100%; border-radius: 22px; background: var(--card); box-shadow: 0 10px 28px rgba(21,25,28,.08); overflow: hidden; }
+      .lane .tr { position: relative; flex: 1; height: 100%; border-radius: 22px; background: var(--card); box-shadow: 0 10px 28px rgba(21,25,28,.08); overflow: hidden;
+        left: auto; right: auto; top: auto; border: 0; opacity: 1; }  /* undo the toolrun card's top-level .tr (ep101), which hid the lanes */
       .lane .blk { position: absolute; top: 18px; bottom: 18px; border-radius: 14px; transform-origin: 0 50%; transform: scaleX(0); }
       .lane.zz .tr { background: transparent; box-shadow: none; border: 5px dashed #cfccc4; }
       .lane.zz .q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: "Instrument Serif", serif; font-style: italic; font-size: 76px; color: var(--coral); opacity: 0; }
@@ -415,6 +416,9 @@
       .kin #brand { display: none; }
       /* the sheet stays full-frame (its transitions cover and push it); only the content inside is scaled into the safe
          zone, scaled 0.82 and moved down (design y 150 lands at 400) because kinetic headlines start higher than doodle ones */
+      /* doodle look, original scene types: their headlines sit at y≈230 (made for the full frame), so inside #safe they
+         would touch the header; .lift nudges them down a little more (design y 230 lands at ≈430). */
+      .lift { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(54px, 110px) scale(0.9); }
       .kinsafe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(97px, 277px) scale(0.82); }
       #safe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(50px, 143px) scale(0.908); }
     </style>
@@ -1305,11 +1309,14 @@ __AUDIO__
         STAGE = el(""); STAGE.id = "safe"; $("root").insertBefore(STAGE, $("bar"));
         document.querySelectorAll("video.vclip").forEach((v) => STAGE.appendChild(v));
       } else STAGE = { appendChild: (n) => $("root").insertBefore(n, $("bar")) };
+      const LIFT = new Set(["day", "app", "list", "quote", "compare", "stat", "code", "steps", "chart"]);  // original types with high headlines; a top clock/moon prop lifts any scene too
       const boxes = [];
       SC.forEach((sc, i) => {
         const box = el("scene"); box.id = "s" + (i + 1);
         const bg = sc.bg || "plain", deco = el("deco " + bg, DECO[bg]()), inner = el("inner");
-        if (DOODLE) box.append(deco, inner);
+        const topProp = (sc.props || []).some((p) => (p.kind === "clock" || p.kind === "sleep") && p.place !== "center");
+        if (DOODLE && (LIFT.has(sc.type) || topProp)) { const lf = el("lift"); lf.append(inner); box.append(deco, lf); }
+        else if (DOODLE) box.append(deco, inner);
         else { const ks = el("kinsafe"); ks.append(inner); box.append(deco, ks); } // Tiny Toes: full sheet, content in the safe zone
         STAGE.appendChild(box);
         if (DOODLE) box.style.background = "none"; // the dotted paper comes from #root; a scaled copy would show its edge

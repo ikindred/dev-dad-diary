@@ -98,7 +98,7 @@ Top level:
 | `voiceFile` | no | Your own recording, e.g. `"my-take.mp3"` next to `episode.json`. It replaces ElevenLabs voicing: the build aligns it to the script with ElevenLabs forced alignment, then cuts it per scene. Tags in the script are skipped when aligning. |
 | `voiceModel` | no | `"eleven_multilingual_v2"` (default), `"eleven_v3"` or `"eleven_v4"`. Only `eleven_v3` and `eleven_v4` read **audio tags** such as `[excited]`, `[laughs]`, `[warmly]` or `[Quick, light, playful pace]` as delivery directions; other models would say them aloud, so the build refuses tags without it. A tagged caption must be `{"say": "[excited] text", "show": "text"}`. |
 | `voiceSettings` | no | Delivery for every take. With `eleven_multilingual_v2`: any of `{"speed": 0.7–1.2, "stability": 0–1, "similarity": 0–1, "style": 0–1}` (lower stability and higher style sound livelier, speed above 1 talks faster). With `eleven_v4`: `{"stability": 0–1, "similarity": 0–1}`; set pace and emotion with audio tags. With `eleven_v3`: only `{"stability": 0, 0.5 or 1}` (creative, natural, robust). Left out, the channel defaults apply. Changing the model or settings re-voices the episode. |
-| `series` | no | `"tt"` = Tiny Toes (default), in the original **kinetic** look. `"adh"` = AI Dad Hacks, in the **doodle** look: Shantell Sans, ink-outlined cards, the laptop-and-heart logo top left, an `AI DAD HACKS #NN` pill top right, two-line ink captions, Clawd. |
+| `series` | no | `"tt"` = Tiny Toes (default, teal `TINY TOES #NN` pill), `"adh"` = AI Dad Hacks (ink pill, Clawd), `"dl"` = Dad Lessons (coral pill, research footer). All use the **doodle** look: Shantell Sans, ink-outlined cards, the laptop-and-heart logo top left, the series pill top right, two-line ink captions, top safe zone. Tiny Toes EP 01 and EP 02 keep the original **kinetic** look they were posted in. |
 | `theme` | no | Overrides the look of the series: `"kinetic"` or `"doodle"`. Normally left out. |
 | `seriesNumber` | no | The number on the series pill (episodes are numbered per series). Defaults to `number`. |
 | `locked` | no | `true` marks a published episode: `build.py` and the build workflow refuse to rebuild it. Set it to `false` to rebuild on purpose. |
@@ -504,6 +504,8 @@ looked it up, never by a doctor. Folders `ep201` onward; title `Dad Lesson #N: <
   limits to the others (`outro` is shared).
 
 ### Fresh components (AI Dad Hacks)
+
+Tiny Toes (from EP 03) aims for fresh components too: `build.py` warns (doesn't fail) when a Tiny Toes episode reuses a scene type from another Tiny Toes episode. Make new ones where possible.
 
 Every AI Dad Hacks episode gets its **own** scene types and illustrations, so no two episodes look alike.
 `build.py` refuses an `"adh"` episode that uses a scene type another `"adh"` episode already uses. Only the `outro`
