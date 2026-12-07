@@ -407,6 +407,15 @@
       /* series footer (Dad Lessons): one quiet line on every frame, under the captions */
       #foot { display: none; }
       .doodle #foot.on { display: block; position: absolute; z-index: 3; left: 80px; right: 80px; bottom: 96px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .03em; color: #3d4549; }
+      /* kinetic (Tiny Toes) branding: the same logo + wordmark and series pill as the doodle look, in the same top safe
+         zone (y≈290), drawn over the full-frame sheets; the old bottom "Dev Dad Diary" text gives way to it. */
+      .kin #hdr { display: flex; position: absolute; z-index: 3; left: 60px; top: 290px; align-items: center; gap: 18px; font-family: "Shantell Sans", cursive; font-weight: 800; font-size: 40px; }
+      .kin #hdr b { color: var(--teal); font-weight: 800; }
+      .kin #pill { display: block; position: absolute; z-index: 3; right: 60px; top: 296px; padding: 14px 26px; border-radius: 40px; color: #fff; font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .08em; }
+      .kin #brand { display: none; }
+      /* the sheet stays full-frame (its transitions cover and push it); only the content inside is scaled into the safe
+         zone, scaled 0.82 and moved down (design y 150 lands at 400) because kinetic headlines start higher than doodle ones */
+      .kinsafe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(97px, 277px) scale(0.82); }
       #safe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(50px, 143px) scale(0.908); }
     </style>
   </head>
@@ -454,6 +463,11 @@ __AUDIO__
         $("pill").style.background = E.seriesColor;
         if (E.seriesNumColor) $("pill").querySelector("b").style.color = E.seriesNumColor;
         if (E.seriesFooter) { $("foot").textContent = E.seriesFooter; $("foot").classList.add("on"); }
+      } else {
+        $("root").classList.add("kin");
+        $("pill").innerHTML = esc(E.seriesLabel) + " <b>#" + pad2(E.seriesNumber) + "</b>";
+        $("pill").style.background = E.seriesColor;
+        if (E.seriesNumColor) $("pill").querySelector("b").style.color = E.seriesNumColor;
       }
       const LOGO_SVG = (size, sw) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 120 120"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="lg1" pathLength="100" d="M26 28 L94 27 C98 27 100 29 100 33 L99 78 L21 79 L20 33 C20 29 22 28 26 28 Z" stroke="#15191c" stroke-width="' + sw + '"/><path class="lg2" pathLength="100" d="M8 81 L112 80 L104 93 L16 94 Z" stroke="#15191c" stroke-width="' + sw + '"/><path class="lg3" d="M60 48 C54 38 40 42 45 54 L60 67 L75 54 C80 42 66 38 60 48 Z" fill="#e2735a" stroke="#e2735a" stroke-width="3"/></g></svg>';
       // inline markup for lines and captions: *teal* and _coral_ (captions show both in amber)
@@ -1295,7 +1309,8 @@ __AUDIO__
       SC.forEach((sc, i) => {
         const box = el("scene"); box.id = "s" + (i + 1);
         const bg = sc.bg || "plain", deco = el("deco " + bg, DECO[bg]()), inner = el("inner");
-        box.append(deco, inner);
+        if (DOODLE) box.append(deco, inner);
+        else { const ks = el("kinsafe"); ks.append(inner); box.append(deco, ks); } // Tiny Toes: full sheet, content in the safe zone
         STAGE.appendChild(box);
         if (DOODLE) box.style.background = "none"; // the dotted paper comes from #root; a scaled copy would show its edge
         mo = MOTION[sc.motion] || MOTION.rise;
