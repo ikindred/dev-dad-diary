@@ -303,6 +303,10 @@ def test_an_approve_repeated_in_one_poll_dispatches_once():
     sent, dispatched = [], []
     msgs = [{"update_id": i, "message": {"chat": {"id": 7}, "text": t}} for i, t in enumerate(["Approve ep01 now", "approve ep01 now"])]
     saved = (poll.api, poll.reply, poll.run, poll.build.load_env, os.environ.get("TELEGRAM_CHAT_ID"))
+    saved_auto = (poll.autopost.STATE, poll.autopost.commit)
+    tmp = tempfile.TemporaryDirectory()  # never touch the real state/autopost.json or run git (ep103 lesson)
+    poll.autopost.STATE = Path(tmp.name) / "autopost.json"
+    poll.autopost.commit = lambda message: None
     poll.api = lambda method, **kw: msgs if "allowed_updates" in kw else []
     poll.reply = lambda chat, text: sent.append(text)
     poll.run = lambda label, cmd: dispatched.append(cmd)
@@ -312,6 +316,8 @@ def test_an_approve_repeated_in_one_poll_dispatches_once():
         poll.main()
     finally:
         poll.api, poll.reply, poll.run, poll.build.load_env = saved[:4]
+        poll.autopost.STATE, poll.autopost.commit = saved_auto
+        tmp.cleanup()
         if saved[4] is None: os.environ.pop("TELEGRAM_CHAT_ID")
         else: os.environ["TELEGRAM_CHAT_ID"] = saved[4]
     assert len(dispatched) == 1, dispatched
