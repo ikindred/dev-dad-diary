@@ -525,6 +525,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep102 (#2, bedtime story) | `title`, `counter`, `chat`, `storybook`, `payoff` |
 | ep103 (#3, baby budget) | `lockscreen`, `voicenote`, `budgetbar`, `stickies` |
 | ep104 (#4, night-before bag check) | `povcard`, `bagspread`, `snapask`, `packcheck`, `nightmorning` |
+| ep105 (#5, two-parent to-do split) | `seesaw`, `taskpile`, `voicecup`, `dutyboard`, `sendshot` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -770,6 +771,81 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "split", "type": "nightmorning", "tonight": {"head": "PACK TONIGHT", "items": ["Spare outfits", "Changing pad"]},
  "morning": {"head": "GRAB AT 8 AM", "items": [{"text": "Feeding bag", "at": "c1"}]}, "stamp": "DOUBLE-CHECK",
  "captions": ["Tonight, lahat ng kaya na.", "Bukas ng umaga, feeding bag."]}
+```
+
+#### `seesaw`: result first, task blocks tip a seesaw, half of them hop across and it levels
+
+| Field | Meaning |
+| --- | --- |
+| `line` | The headline over the seesaw, up to 26 characters; `*teal*` and `_coral_` markup. |
+| `left`, `right` | `{"name": up to 8, "blocks": 1 to 4}`: each side's label and its task blocks (up to 12 characters, text or `{"text"}`). Every block lands on the left end first and tips the plank. |
+| `hopAt` | Optional beat: the right side's blocks hop across one by one (default 45% in); the plank levels after the last one. |
+| `stamp` | Optional stamp over the seesaw, up to 16 characters, at `stampAt` (never before the plank levels). |
+
+```json
+{"id": "hook", "type": "seesaw", "line": "8 tasks. *Hati na.*", "hopAt": "c1", "stamp": "SPLIT ✓",
+ "left": {"name": "PAPA", "blocks": ["Palengke", "Basura"]}, "right": {"name": "MAMA", "blocks": ["Laba", "Bote"]},
+ "captions": ["Eight tasks today.", "Hati na."]}
+```
+
+#### `taskpile`: a brain dump, task tags tumble into a messy heap while a counter climbs
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional small label at the top, up to 24 characters. |
+| `tasks` | 4 to 9 of `{"icon", "name": up to 14, "at"}`: tags that drop in at odd angles; the coral counter ticks up as each lands. |
+| `count` | Optional label beside the counter, up to 14 characters (default `tasks`). |
+
+```json
+{"id": "pile", "type": "taskpile", "tag": "TUESDAY · 7 AM", "count": "tasks, 0 lista",
+ "tasks": [{"icon": "🧺", "name": "Laba"}, {"icon": "🍼", "name": "Hugas bote"}, {"icon": "🥬", "name": "Palengke"}, {"icon": "🗑️", "name": "Basura"}],
+ "captions": ["Lahat nasa utak ko."]}
+```
+
+#### `voicecup`: voice mode over coffee, the sound-wave button is tapped, an orb pulses, spoken lines float up
+
+| Field | Meaning |
+| --- | --- |
+| `app` | Optional window title, up to 20 characters (default `Claude`). |
+| `waveAt` | Optional beat: the sound-wave button is pressed and the orb appears (default 0.8 s). |
+| `chip` | Optional chip in the window title bar, up to 22 characters (`VOICE MODE`). |
+| `said` | 1 to 5 spoken lines, up to 46 characters each (English: what the viewer would say), text or `{"text", "at"}`; `*teal*` markup. |
+
+```json
+{"id": "talk", "type": "voicecup", "waveAt": 1.2, "chip": "VOICE MODE",
+ "said": ["Today: laundry, bottles, market...", {"text": "Split it *fairly* between us.", "at": "c1"}],
+ "captions": ["Sound wave icon. Voice mode.", "Split it fairly."]}
+```
+
+#### `dutyboard`: the reply as a two-column duty board, rows tick in, a shared row spans both, a swap chip
+
+| Field | Meaning |
+| --- | --- |
+| `app`, `title` | Optional window title (20) and reply title (26, default `Today's split:`). |
+| `left`, `right` | `{"name": up to 8, "items": 1 to 4}`: each person's column; items up to 16 characters, text or `{"text", "at"}`. |
+| `leftLook`, `rightLook` | Required, `"man"` or `"woman"`: the face drawn on each column (mom is a woman). |
+| `together` | Optional 0 to 2 shared rows across both columns, up to 22 characters. |
+| `ask` | Optional coral chip at the bottom, up to 26 characters (a follow-up like a swap), at `askAt` (default 82% in). |
+
+```json
+{"id": "board", "type": "dutyboard", "leftLook": "man", "rightLook": "woman",
+ "left": {"name": "PAPA", "items": ["Palengke", "Basura"]}, "right": {"name": "MAMA", "items": ["Laba", {"text": "Hugas bote", "at": "c1"}]},
+ "together": ["Bath ni baby, 5 PM"], "ask": "“Swap lunch & palengke?”", "captions": ["Ayun.", "Together kami."]}
+```
+
+#### `sendshot`: a screenshot flash, the shot lands in a chat to the partner, a typing bubble, a reply and a reaction
+
+| Field | Meaning |
+| --- | --- |
+| `to` | The chat's name, up to 14 characters; `toLook` (required, `"man"` or `"woman"`) picks the face. |
+| `caption` | Optional text under the screenshot in the sent bubble, up to 22 characters. |
+| `reply` | The partner's reply, up to 20 characters, at `replyAt` (default 60% in; a typing bubble comes first). |
+| `react` | Optional emoji reaction on the sent bubble, just after the reply. |
+| `note` | Optional pill under the chat, up to 28 characters, at `noteAt`. `snapAt` and `sentAt` move the flash and the sent bubble. |
+
+```json
+{"id": "send", "type": "sendshot", "to": "Mama 💛", "toLook": "woman", "caption": "Today's split 🙏", "reply": "Deal 👍", "react": "❤️",
+ "replyAt": "c1", "captions": ["Screenshot, send kay Mama.", "Deal."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

@@ -6,3 +6,4 @@
 | ep102 | 2026-12-06 | sleep & night shifts | Personalized bedtime story with Kyra as the hero | Claude or ChatGPT |
 | ep103 | 2026-12-07 | money & budget | Dictate the week's baby spending → totals by category, what's left, what to buy today | Claude app dictation (free plan, mic icon) |
 | ep104 | 2026-12-07 | home logistics | Night-before diaper bag check: one photo of everything on the bed → what's missing, pack tonight vs. grab in the morning | Claude app (+ → Camera, free plan) |
+| ep105 | 2026-12-08 | parent teamwork | Talk the day out in voice mode over coffee → to-dos split between both WFH parents around their meetings, shared tasks marked; screenshot to partner | Claude app voice mode (free plan, sound wave icon) |

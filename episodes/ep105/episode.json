@@ -1,0 +1,440 @@
+{
+  "number": 105,
+  "title": "AI Dad Hack #5: I talked out our whole day over coffee, and Claude split it between us",
+  "series": "adh",
+  "seriesNumber": 5,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "8 tasks. *Split* in one talk.",
+    "note": "Claude app · free plan · voice mode"
+  },
+  "caption": "Two work-from-home parents, a baby, eight tasks, zero list. Over coffee I talked our whole day out in Claude voice mode, and it split everything between us, around our meetings. Claude app, free plan: tap the sound wave icon.\n\nPrompt:\n\"Here's everything we need to do today: [tasks]. My meetings: [times]. My wife's meetings: [times]. Split it fairly between us around those, and mark what we should do together.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "seesaw",
+      "line": "8 tasks. *Hati na.*",
+      "hopAt": "c0+1.8",
+      "stamp": "SPLIT ✓",
+      "stampAt": "c1",
+      "left": {
+        "name": "PAPA",
+        "blocks": [
+          "Palengke",
+          "Meralco",
+          "Basura",
+          "Plantsa"
+        ]
+      },
+      "right": {
+        "name": "MAMA",
+        "blocks": [
+          "Laba",
+          "Bote",
+          "Lunch",
+          "Linis"
+        ]
+      },
+      "captions": [
+        {
+          "say": "Eight tasks today. Hati na, bago pa mag-nine a.m.",
+          "show": "*8 tasks.* Hati na, bago mag-9 a.m."
+        },
+        {
+          "say": "[chuckles] At hindi kami nag-away.",
+          "show": "At *hindi kami nag-away.*"
+        },
+        "Here's how."
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 780,
+          "y": 1150,
+          "w": 260,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 780,
+          "y": 1150,
+          "w": 260
+        }
+      ]
+    },
+    {
+      "id": "pile",
+      "type": "taskpile",
+      "transition": "fade",
+      "tag": "TUESDAY · 7 AM · WFH",
+      "count": "tasks, 0 lista",
+      "tasks": [
+        {
+          "icon": "🧺",
+          "name": "Laba",
+          "at": "c1"
+        },
+        {
+          "icon": "🍼",
+          "name": "Hugas bote",
+          "at": "c1+0.4"
+        },
+        {
+          "icon": "🥬",
+          "name": "Palengke",
+          "at": "c1+0.8"
+        },
+        {
+          "icon": "💡",
+          "name": "Bayad Meralco",
+          "at": "c1+1.2"
+        },
+        {
+          "icon": "🗑️",
+          "name": "Basura",
+          "at": "c1+1.6"
+        },
+        {
+          "icon": "🍲",
+          "name": "Lunch",
+          "at": "c1+2"
+        },
+        {
+          "icon": "🧹",
+          "name": "Linis sala",
+          "at": "c2"
+        },
+        {
+          "icon": "👕",
+          "name": "Plantsa",
+          "at": "c2+0.4"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Tuesday. Work from home kaming dalawa, tapos may baby.",
+          "show": "Tuesday. *WFH kaming dalawa,* may baby pa."
+        },
+        {
+          "say": "Laba, bote, palengke, Meralco, basura...",
+          "show": "Laba, bote, palengke, Meralco, basura..."
+        },
+        {
+          "say": "[sighs] Lahat nasa utak ko. Walang listahan.",
+          "show": "Lahat nasa utak ko. *Walang listahan.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "type": "voicecup",
+      "transition": "fade",
+      "waveAt": "c0+1.6",
+      "chip": "VOICE MODE",
+      "said": [
+        {
+          "text": "Today: laundry, bottles, market...",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "...and baby's bath at 5.",
+          "at": "c1+1.3"
+        },
+        {
+          "text": "Meetings: me 10 & 2, wife 9 & 3.",
+          "at": "c1+2.3"
+        },
+        {
+          "text": "Split it *fairly* between us.",
+          "at": "c2+0.3"
+        },
+        {
+          "text": "Mark what we do *together.*",
+          "at": "c2+1.6"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Habang nagkakape, binuksan ko ang Claude, sound wave icon. Voice mode.",
+          "show": "Habang nagkakape: *Claude,* sound wave icon. *Voice mode.*"
+        },
+        {
+          "say": "Kinuwento ko lang lahat, in English, kasama yung meetings namin.",
+          "show": "Kinuwento ko lahat *in English,* pati meetings namin."
+        },
+        {
+          "say": "Then: split it fairly between us, and mark what we do together.",
+          "show": "*Split it fairly,* and mark what we do together."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1215,
+          "w": 220,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 800,
+          "y": 1215,
+          "w": 220
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "type": "dutyboard",
+      "transition": "fade",
+      "title": "Today's split:",
+      "leftLook": "man",
+      "rightLook": "woman",
+      "left": {
+        "name": "PAPA",
+        "items": [
+          {
+            "text": "Palengke",
+            "at": "c1"
+          },
+          {
+            "text": "Bayad Meralco",
+            "at": "c1+0.4"
+          },
+          {
+            "text": "Basura",
+            "at": "c1+0.8"
+          },
+          {
+            "text": "Plantsa",
+            "at": "c1+1.2"
+          }
+        ]
+      },
+      "right": {
+        "name": "MAMA",
+        "items": [
+          {
+            "text": "Laba",
+            "at": "c1+1.8"
+          },
+          {
+            "text": "Hugas bote",
+            "at": "c1+2.2"
+          },
+          {
+            "text": "Lunch",
+            "at": "c1+2.6"
+          },
+          {
+            "text": "Linis sala",
+            "at": "c1+3"
+          }
+        ]
+      },
+      "together": [
+        {
+          "text": "Bath ni baby, 5 PM",
+          "at": "c2"
+        }
+      ],
+      "ask": "“Swap lunch & palengke?”",
+      "askAt": "c3",
+      "captions": [
+        {
+          "say": "Ayun, may duty board na kami.",
+          "show": "Ayun: *may duty board na kami.*"
+        },
+        {
+          "say": "Ako sa palengke at Meralco, si Mama sa laba at bote.",
+          "show": "Ako: *palengke, Meralco.* Si Mama: *laba, bote.*"
+        },
+        {
+          "say": "At yung bath time niya, together kami.",
+          "show": "Bath time niya? *Together kami.*"
+        },
+        {
+          "say": "Pag hindi swak, sabihin mo lang: swap.",
+          "show": "Hindi swak? *Sabihin mo lang: swap.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "type": "sendshot",
+      "transition": "fade",
+      "to": "Mama 💛",
+      "toLook": "woman",
+      "caption": "Today's split 🙏",
+      "reply": "Deal 👍",
+      "react": "❤️",
+      "sentAt": "c0+1.4",
+      "replyAt": "c1+0.6",
+      "note": "Claude can make mistakes",
+      "noteAt": "c2",
+      "captions": [
+        {
+          "say": "Nasa chat na yung transcript, kaya screenshot, send kay Mama.",
+          "show": "Nasa chat ang transcript: *screenshot, send kay Mama.*"
+        },
+        {
+          "say": "[laughs] Reply niya: deal.",
+          "show": "Reply niya: *Deal.*"
+        },
+        {
+          "say": "Double-check pa rin, kasi Claude can make mistakes.",
+          "show": "*Double-check pa rin.* Claude can make mistakes."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1200,
+          "w": 220,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 800,
+          "y": 1200,
+          "w": 220
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment who washes the bottles at your house."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan. Claude app. Sound wave icon.",
+          "show": "Free plan. Claude app. *Sound wave icon.*"
+        },
+        {
+          "say": "Comment: sino ang laging naghuhugas ng bote sa inyo?",
+          "show": "*Comment who washes the bottles at your house.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-08",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: tap the sound wave icon next to the mic in the chat input, pick a voice, talk; speak English (other languages are in beta); the transcript stays in the chat",
+    "sources": [
+      {
+        "title": "Claude help: Use voice mode (all plans incl. Free; mobile: sound wave icon next to the mic; transcript saved in chat history)",
+        "url": "https://support.claude.com/en/articles/11101966-use-voice-mode"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Voice mode is available on every Claude plan, Free included, in the iOS and Android apps",
+      "On mobile you start it with the sound wave icon next to the microphone in the text input",
+      "The conversation is spoken in English (non-English voice is in beta)",
+      "After a voice conversation the transcript is saved in the chat, so you can screenshot the split",
+      "Given the tasks and both parents' meeting times, Claude can split the to-dos between two people and mark shared ones, and revise when asked to swap",
+      "Claude can make mistakes, so double-check the split",
+      "No paid plan, connector or sponsorship; no medical, feeding-amount or money advice",
+      "Voice conversations count toward the plan's normal usage limits"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-08",
+      "result": "CONFIRMED WITH FIXES. All claims TRUE against support.claude.com 11101966 (voice mode on all plans incl. Free, iOS/Android, sound wave icon next to the mic, transcript saved in chat history as text) and 8525154 (Claude can make mistakes). 'Tagalog isn't listed' was unverified: now 'other languages are in beta'. Fixes applied: dropped 'fair/fairly' as a result claim (title, thumbnail, caption, hook line, stamp FAIR->SPLIT, board title); 'Ilang segundo lang / Seconds later' -> 'Ayun'; bath time at 5 now said in the voice talk so Claude doesn't invent it. Kyra never gendered wrongly; mom drawn as a woman; no medical/feeding/money advice; ChatGPT not claimed; ends with comment question then 'And follow the diary.'"
+    }
+  }
+}

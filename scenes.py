@@ -15,6 +15,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "fridge", "battery", "photochat", "mealboard", "receipt",
                "budgetbar",
                "povcard", "bagspread", "snapask", "packcheck", "nightmorning",
+               "seesaw", "taskpile", "voicecup", "dutyboard", "sendshot",
                "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
@@ -76,6 +77,11 @@ REQUIRED = {
     "snapask": ["photo", "prompt", "promptAt"],
     "packcheck": ["have", "missing"],
     "nightmorning": ["tonight", "morning"],
+    "seesaw": ["line", "left", "right"],
+    "taskpile": ["tasks"],
+    "voicecup": ["said"],
+    "dutyboard": ["left", "right"],
+    "sendshot": ["to", "reply"],
     "askcard": ["ask", "left", "right"],
     "shirtspot": ["spot"],
     "splitflow": ["left", "right"],
@@ -118,6 +124,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "packcheck.app": 20, "packcheck.title": 26, "packcheck.haveHead": 18, "packcheck.have": (1, 6), "packcheck.haveItem": 16,
     "packcheck.missHead": 18, "packcheck.missing": (1, 4), "packcheck.missItem": 30,
     "nightmorning.head": 14, "nightmorning.items": (1, 4), "nightmorning.item": 20, "nightmorning.stamp": 16,
+    "seesaw.line": 26, "seesaw.name": 8, "seesaw.blocks": (1, 4), "seesaw.block": 12, "seesaw.stamp": 16,
+    "taskpile.tag": 24, "taskpile.tasks": (4, 9), "taskpile.icon": 4, "taskpile.name": 14, "taskpile.count": 14,
+    "voicecup.app": 20, "voicecup.said": (1, 5), "voicecup.line": 46, "voicecup.chip": 22,
+    "dutyboard.app": 20, "dutyboard.title": 26, "dutyboard.name": 8, "dutyboard.items": (1, 4), "dutyboard.item": 16,
+    "dutyboard.together": (0, 2), "dutyboard.togetherItem": 22, "dutyboard.ask": 26,
+    "sendshot.to": 14, "sendshot.caption": 22, "sendshot.reply": 20, "sendshot.react": 4, "sendshot.note": 28,
     "askcard.ask": 22, "askcard.side": 10, "askcard.sign": 2, "askcard.note": 24,
     "shirtspot.tag": 20, "shirtspot.chips": (0, 3), "shirtspot.chip": 16, "shirtspot.spot": 18, "shirtspot.thought": 24,
     "splitflow.title": 10, "splitflow.tag": 14, "splitflow.lines": (1, 3), "splitflow.line": 24,
@@ -597,6 +609,68 @@ def check_nightmorning(scene, c):
     c.text(scene, "stamp", "", LIMITS["nightmorning.stamp"], required=False)
 
 
+# ---------- AI Dad Hack #5 (ep105, two-parent to-do split): seesaw, taskpile, voicecup, dutyboard, sendshot ----------
+def _side(c, scene, key, name_limit, items_key, items_limits, item_limit):
+    node = scene.get(key)
+    if not isinstance(node, dict):
+        c.error(key, f'must be an object like {{"name": "PAPA", "{items_key}": ["Palengke", ...]}}')
+        return
+    c.text(node, "name", f"{key}.", name_limit)
+    _line_items(c, node, items_key, items_limits, item_limit)
+
+
+def _looks(c, scene, keys, required=False):
+    """Who a drawn face is: "man" or "woman" (mom is drawn as a woman), so nobody is drawn as someone else."""
+    for key in keys:
+        if key in scene or required:
+            if scene.get(key) not in ("man", "woman"):
+                c.error(key, 'must be "man" or "woman" (draw every person as who they are)')
+
+
+def check_seesaw(scene, c):
+    """Result first: a seesaw tips under one side's task blocks, blocks hop across, the plank levels, a stamp slams."""
+    c.text(scene, "line", "", LIMITS["seesaw.line"])
+    for side in ("left", "right"):
+        _side(c, scene, side, LIMITS["seesaw.name"], "blocks", LIMITS["seesaw.blocks"], LIMITS["seesaw.block"])
+    c.text(scene, "stamp", "", LIMITS["seesaw.stamp"], required=False)
+
+
+def check_taskpile(scene, c):
+    """A brain dump: task tags tumble into a messy heap at odd angles, a counter climbs with them."""
+    c.text(scene, "tag", "", LIMITS["taskpile.tag"], required=False)
+    _icon_items(c, scene, "tasks", LIMITS["taskpile.tasks"], "name", LIMITS["taskpile.name"], LIMITS["taskpile.icon"])
+    c.text(scene, "count", "", LIMITS["taskpile.count"], required=False)
+
+
+def check_voicecup(scene, c):
+    """Voice mode over coffee: the sound-wave button is tapped, an orb pulses, spoken lines float up as speech strips."""
+    c.text(scene, "app", "", LIMITS["voicecup.app"], required=False)
+    _line_items(c, scene, "said", LIMITS["voicecup.said"], LIMITS["voicecup.line"])
+    c.text(scene, "chip", "", LIMITS["voicecup.chip"], required=False)
+
+
+def check_dutyboard(scene, c):
+    """The reply as a two-column duty board: each parent's rows drop in, a shared row spans both, a swap chip pops."""
+    c.text(scene, "app", "", LIMITS["dutyboard.app"], required=False)
+    c.text(scene, "title", "", LIMITS["dutyboard.title"], required=False)
+    for side in ("left", "right"):
+        _side(c, scene, side, LIMITS["dutyboard.name"], "items", LIMITS["dutyboard.items"], LIMITS["dutyboard.item"])
+    if "together" in scene:
+        _line_items(c, scene, "together", LIMITS["dutyboard.together"], LIMITS["dutyboard.togetherItem"])
+    c.text(scene, "ask", "", LIMITS["dutyboard.ask"], required=False)
+    _looks(c, scene, ("leftLook", "rightLook"), required=True)
+
+
+def check_sendshot(scene, c):
+    """A screenshot flash, the shot lands in a chat to the partner, a reply bubble and a reaction pop."""
+    c.text(scene, "to", "", LIMITS["sendshot.to"])
+    c.text(scene, "caption", "", LIMITS["sendshot.caption"], required=False)
+    c.text(scene, "reply", "", LIMITS["sendshot.reply"])
+    c.text(scene, "react", "", LIMITS["sendshot.react"], required=False)
+    c.text(scene, "note", "", LIMITS["sendshot.note"], required=False)
+    _looks(c, scene, ("toLook",), required=True)
+
+
 # ---------- Dad Lesson #1 (ep201, lungad vs suka): askcard, shirtspot, splitflow, facegrid, flagstack, refcard, pediacard ----------
 def check_askcard(scene, c):
     """The hook question, then two term tiles (teal left, coral right) and a not-equal sign that pops between them."""
@@ -758,6 +832,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "receipt": check_receipt, "budgetbar": check_budgetbar,
           "povcard": check_povcard, "bagspread": check_bagspread, "snapask": check_snapask, "packcheck": check_packcheck,
           "nightmorning": check_nightmorning,
+          "seesaw": check_seesaw, "taskpile": check_taskpile, "voicecup": check_voicecup, "dutyboard": check_dutyboard,
+          "sendshot": check_sendshot,
           "askcard": check_askcard, "shirtspot": check_shirtspot, "splitflow": check_splitflow, "facegrid": check_facegrid,
           "flagstack": check_flagstack, "refcard": check_refcard, "pediacard": check_pediacard}
 
