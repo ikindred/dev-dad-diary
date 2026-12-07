@@ -78,3 +78,22 @@ One scheduled Claude run a day at **1:57 PM Manila** makes one Dad Lessons episo
    every frame — exactly as steps 6–8 above (no Clawd).
 6. Add a line to `state/dl-topics.md`, commit and push to `main`. Report the episode, the parent question it answers
    (and where it was asked), the main sources and the review verdict, or the gate that stopped the run.
+
+# After the push: make sure it posts (every scheduled run, both series)
+
+GitHub runs the 10-minute `poll` schedule only when it has room (on 2026-12-07 it ran 4 times in 14 hours), so a
+queued episode can sit past its 30-minute hold. The run that pushed the episode sees it through instead; this costs
+no Actions minutes, and `poll.py` still honors `hold epNN` and `pause` before it posts anything.
+
+1. **Wait for the build.** Every 2–3 minutes (bash `sleep`, at most 9 minutes per call), check
+   `gh api "repos/ikindred/dev-dad-diary/actions/runs?branch=main&per_page=5" --jq '.workflow_runs[] | [.name, .status, .conclusion, .head_sha[0:7]] | @tsv'`
+   for the `build` run of your commit. Give up after 20 minutes. If it failed, report that (Telegram already got the
+   failure link) and stop.
+2. **Wait out the hold.** `git fetch origin main` and read `state/autopost.json` from `origin/main`: your episode is
+   `"queued"` with a `"due"` time. Sleep until 1 minute after `due`.
+3. **Start the poller:** `gh api -X POST repos/ikindred/dev-dad-diary/actions/workflows/poll.yml/dispatches -f ref=main`.
+   Never dispatch `publish.yml` yourself.
+4. **Confirm.** After 2 minutes, fetch again: the episode should be `"posted"` (or `"held"` if Kindred replied hold,
+   or still `"queued"` while `"paused"` is true; both are fine, stop). If it's still `"queued"` and not paused,
+   dispatch the poller once more and check again after 2 minutes.
+5. Add to the final report when it posted (Manila time) or why it didn't.
