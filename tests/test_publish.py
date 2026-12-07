@@ -424,7 +424,9 @@ def test_ep01_migration_records_its_scheduled_times_and_is_not_deleted_early():
     real = json.loads((ROOT / "episodes/ep01/published.json").read_text())
     last_post = max(schedule.as_utc(p["dueAt"]) for p in real["posts"].values())
     assert schedule.as_utc(real["delete_after"]) == last_post + timedelta(days=3)
-    assert real["deleted_at"] is None and real["storage_path"] == "ep01/ep01.mp4"
+    assert real["storage_path"] == "ep01/ep01.mp4"
+    # cleanup really ran on 2026-12-07: once deleted, it must have been after delete_after, never early
+    assert real["deleted_at"] is None or schedule.as_utc(real["deleted_at"]) >= schedule.as_utc(real["delete_after"])
     approval_plus_3_days = schedule.as_utc(real["uploaded_at"]) + timedelta(days=3)
     assert schedule.as_utc(real["delete_after"]) > approval_plus_3_days  # the old rule would have deleted it too early
     booked = json.loads((ROOT / "state/schedule.json").read_text())["posts"]
@@ -432,7 +434,7 @@ def test_ep01_migration_records_its_scheduled_times_and_is_not_deleted_early():
         (s, schedule.iso(schedule.as_utc(p["dueAt"])), p["id"]) for s, p in real["posts"].items()}
     world = World()
     try:
-        shutil.copy(ROOT / "episodes/ep01/published.json", world.root / "episodes" / "ep01" / "published.json")
+        (world.root / "episodes" / "ep01" / "published.json").write_text(json.dumps({**real, "deleted_at": None}))  # replay from before cleanup
         world.moment = approval_plus_3_days + timedelta(minutes=1)
         assert publish.cleanup() == ([], {})  # past the old deadline, before the real one
         world.moment = last_post + timedelta(days=3, minutes=1)
