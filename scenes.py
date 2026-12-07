@@ -14,6 +14,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote",
                "fridge", "battery", "photochat", "mealboard", "receipt",
                "budgetbar",
+               "povcard", "bagspread", "snapask", "packcheck", "nightmorning",
                "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
@@ -70,6 +71,11 @@ REQUIRED = {
     "mealboard": ["meals"],
     "receipt": ["items"],
     "budgetbar": ["cap", "parts"],
+    "povcard": ["pov", "time"],
+    "bagspread": ["items"],
+    "snapask": ["photo", "prompt", "promptAt"],
+    "packcheck": ["have", "missing"],
+    "nightmorning": ["tonight", "morning"],
     "askcard": ["ask", "left", "right"],
     "shirtspot": ["spot"],
     "splitflow": ["left", "right"],
@@ -106,6 +112,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "mealboard.title": 24, "mealboard.meals": (1, 4), "mealboard.time": 10, "mealboard.icon": 4, "mealboard.name": 24, "mealboard.note": 18, "mealboard.ribbon": 24,
     "receipt.title": 20, "receipt.items": (1, 6), "receipt.name": 16, "receipt.note": 26,
     "budgetbar.label": 24, "budgetbar.parts": (1, 4), "budgetbar.name": 14, "budgetbar.note": 28,
+    "povcard.pov": 26, "povcard.time": 8, "povcard.chips": (0, 3), "povcard.chip": 22,
+    "bagspread.tag": 24, "bagspread.items": (3, 6), "bagspread.icon": 4, "bagspread.name": 14, "bagspread.shot": 14,
+    "snapask.app": 20, "snapask.photo": 18, "snapask.prompt": (1, 5), "snapask.line": 32,
+    "packcheck.app": 20, "packcheck.title": 26, "packcheck.haveHead": 18, "packcheck.have": (1, 6), "packcheck.haveItem": 16,
+    "packcheck.missHead": 18, "packcheck.missing": (1, 4), "packcheck.missItem": 30,
+    "nightmorning.head": 14, "nightmorning.items": (1, 4), "nightmorning.item": 20, "nightmorning.stamp": 16,
     "askcard.ask": 22, "askcard.side": 10, "askcard.sign": 2, "askcard.note": 24,
     "shirtspot.tag": 20, "shirtspot.chips": (0, 3), "shirtspot.chip": 16, "shirtspot.spot": 18, "shirtspot.thought": 24,
     "splitflow.title": 10, "splitflow.tag": 14, "splitflow.lines": (1, 3), "splitflow.line": 24,
@@ -532,6 +544,59 @@ def check_budgetbar(scene, c):
     c.text(scene, "note", "", LIMITS["budgetbar.note"], required=False)
 
 
+# ---------- AI Dad Hack #4 (ep104, night-before bag check): povcard, bagspread, snapask, packcheck, nightmorning ----------
+def _line_items(c, scene, key, limits, limit):
+    """A list of short texts, or {"text", "at"} objects when an item needs its own beat."""
+    for i, item in enumerate(c.entries(scene, key, "", limits)):
+        text = item.get("text") if isinstance(item, dict) else item
+        if not is_text(text) or len(text) > limit:
+            c.error(f"{key}[{i}]", f"must be text up to {limit} characters (or {{\"text\": ..., \"at\": \"c1\"}})")
+
+
+def check_povcard(scene, c):
+    """A POV hook: a coral "POV:" slams, the line rises in, a doodle clock ticks on, context chips pop beside it."""
+    c.text(scene, "pov", "", LIMITS["povcard.pov"])
+    c.text(scene, "time", "", LIMITS["povcard.time"])
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["povcard.chips"], LIMITS["povcard.chip"])
+
+
+def check_bagspread(scene, c):
+    """Everything from the bag laid out on a bed; item cards drop on, then a camera frame closes in and the shutter flashes."""
+    c.text(scene, "tag", "", LIMITS["bagspread.tag"], required=False)
+    _icon_items(c, scene, "items", LIMITS["bagspread.items"], "name", LIMITS["bagspread.name"], LIMITS["bagspread.icon"])
+    c.text(scene, "shot", "", LIMITS["bagspread.shot"], required=False)
+
+
+def check_snapask(scene, c):
+    """A chat composer: + opens Camera / Photos / Files, Camera is tapped, the photo attaches, the prompt types, Send."""
+    c.text(scene, "app", "", LIMITS["snapask.app"], required=False)
+    c.text(scene, "photo", "", LIMITS["snapask.photo"])
+    _texts(c, scene, "prompt", LIMITS["snapask.prompt"], LIMITS["snapask.line"])
+
+
+def check_packcheck(scene, c):
+    """The reply as a bag check: what it saw ticks in as teal chips, then what is missing slides in as coral rows."""
+    c.text(scene, "app", "", LIMITS["packcheck.app"], required=False)
+    c.text(scene, "title", "", LIMITS["packcheck.title"], required=False)
+    c.text(scene, "haveHead", "", LIMITS["packcheck.haveHead"], required=False)
+    c.text(scene, "missHead", "", LIMITS["packcheck.missHead"], required=False)
+    _line_items(c, scene, "have", LIMITS["packcheck.have"], LIMITS["packcheck.haveItem"])
+    _line_items(c, scene, "missing", LIMITS["packcheck.missing"], LIMITS["packcheck.missItem"])
+
+
+def check_nightmorning(scene, c):
+    """Two cards, a night one with a moon and a morning one with a sun; checkbox rows drop in and tick; a stamp slams."""
+    for side in ("tonight", "morning"):
+        node = scene.get(side)
+        if not isinstance(node, dict):
+            c.error(side, 'must be an object like {"head": "PACK TONIGHT", "items": ["Spare outfits", ...]}')
+            continue
+        c.text(node, "head", f"{side}.", LIMITS["nightmorning.head"])
+        _line_items(c, node, "items", LIMITS["nightmorning.items"], LIMITS["nightmorning.item"])
+    c.text(scene, "stamp", "", LIMITS["nightmorning.stamp"], required=False)
+
+
 # ---------- Dad Lesson #1 (ep201, lungad vs suka): askcard, shirtspot, splitflow, facegrid, flagstack, refcard, pediacard ----------
 def check_askcard(scene, c):
     """The hook question, then two term tiles (teal left, coral right) and a not-equal sign that pops between them."""
@@ -691,6 +756,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "call": check_call, "voicenote": check_voicenote,
           "fridge": check_fridge, "battery": check_battery, "photochat": check_photochat, "mealboard": check_mealboard,
           "receipt": check_receipt, "budgetbar": check_budgetbar,
+          "povcard": check_povcard, "bagspread": check_bagspread, "snapask": check_snapask, "packcheck": check_packcheck,
+          "nightmorning": check_nightmorning,
           "askcard": check_askcard, "shirtspot": check_shirtspot, "splitflow": check_splitflow, "facegrid": check_facegrid,
           "flagstack": check_flagstack, "refcard": check_refcard, "pediacard": check_pediacard}
 

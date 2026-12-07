@@ -524,6 +524,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | unused, free for a new episode | `toolrun`, `nightlog`, `call` |
 | ep102 (#2, bedtime story) | `title`, `counter`, `chat`, `storybook`, `payoff` |
 | ep103 (#3, baby budget) | `lockscreen`, `voicenote`, `budgetbar`, `stickies` |
+| ep104 (#4, night-before bag check) | `povcard`, `bagspread`, `snapask`, `packcheck`, `nightmorning` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -695,6 +696,80 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "tally", "type": "budgetbar", "label": "BABY BUDGET · WEEK", "cap": 3000,
  "parts": [{"name": "Diapers", "amount": 899}, {"name": "Wipes", "amount": 378}],
  "note": "our receipts, rough est.", "captions": ["Ten seconds later, may breakdown na."]}
+```
+
+#### `povcard`: a POV hook, a ticking doodle clock and context chips
+
+| Field | Meaning |
+| --- | --- |
+| `pov` | The POV line, up to 26 characters, after a coral `POV:` that slams in; `*teal*` and `_coral_` markup. |
+| `time` | The time under the doodle clock, up to 8 characters (`10:04 PM`). The hour hand sits at ten; the minute hand creeps on through the scene. |
+| `timeAt` | Optional beat: the clock pops in (default early in the scene). |
+| `chips` | Optional 0 to 3 context chips beside the clock, up to 22 characters each: text, or `{"text", "at"}`. |
+
+```json
+{"id": "hook", "type": "povcard", "pov": "First long trip ni baby", "time": "10:04 PM",
+ "chips": [{"text": "BUKAS: 9 AM–3 PM", "at": "c1"}, "Bahay ni Lola"], "captions": ["POV: bukas ang first long trip ni baby.", "Nine to three, kina Lola."]}
+```
+
+#### `bagspread`: everything from the bag on a bed, then a camera frame and a shutter flash
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional small label above the bed, up to 24 characters. |
+| `items` | 3 to 6 of `{"icon", "name": up to 14, "at"}`: cards that drop onto the bed (three per row). |
+| `snapAt` | Optional beat: coral viewfinder corners close in and the shutter flashes (default 60% in). |
+| `shot` | Optional pill text after the flash, up to 14 characters (default `1 photo`; a 📷 is added). |
+
+```json
+{"id": "spread", "type": "bagspread", "tag": "LAMAN NG DIAPER BAG", "snapAt": "c1",
+ "items": [{"icon": "🍼", "name": "Bottle"}, {"icon": "🧻", "name": "Wipes"}, {"icon": "👕", "name": "1 onesie"}],
+ "captions": ["Nilabas ko lahat sa kama.", "One photo lang."]}
+```
+
+#### `snapask`: + opens Camera / Photos / Files, the photo attaches, the prompt types, Send
+
+| Field | Meaning |
+| --- | --- |
+| `app` | Optional window title, up to 20 characters (default `Claude`). |
+| `photo` | The attached photo's file name, up to 18 characters. `photoIcons` (optional) are the emoji drawn in the thumbnail. |
+| `plusAt`, `cameraAt`, `photoAt` | Optional beats: + is pressed and the menu opens, Camera lights up, the photo attaches. |
+| `prompt` | 1 to 5 lines, up to 32 characters each, typed into the message box from `promptAt` (required). |
+| `sendAt` | Optional beat: the send arrow is pressed (default just before the scene ends; typing is squeezed to finish first). |
+
+```json
+{"id": "ask", "type": "snapask", "photo": "diaper-bag.jpg", "cameraAt": "c0+1.2", "promptAt": "c1",
+ "prompt": ["Tomorrow 9 AM-3 PM at Lola's.", "What's missing?"], "captions": ["Plus, Camera.", "Then I typed the plan."]}
+```
+
+#### `packcheck`: the reply as a bag check, seen items tick in, missing ones slide in
+
+| Field | Meaning |
+| --- | --- |
+| `app` | Optional window title, up to 20 characters (default `Claude`). |
+| `title` | Optional reply title, up to 26 characters (default `Here's your bag check`). |
+| `haveHead`, `missHead` | Optional section labels, up to 18 characters (defaults `I CAN SEE ✓`, `MISSING +`). |
+| `have` | 1 to 6 teal chips, up to 16 characters: text or `{"text", "at"}` (without beats they tick in 0.3 s apart). |
+| `missing` | 1 to 4 coral rows, up to 30 characters: text or `{"text", "at"}`. |
+
+```json
+{"id": "check", "type": "packcheck", "have": ["Diapers ×6", "Wipes", "Bottle"],
+ "missing": [{"text": "Spare outfits ×2", "at": "c1"}, {"text": "Changing pad", "at": "c2"}],
+ "captions": ["Nakita niya lahat.", "Then: what's missing.", "Pati changing pad."]}
+```
+
+#### `nightmorning`: a night card and a morning card, checkbox rows tick, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `tonight` | `{"head": up to 14, "items": 1 to 4}`: the night card with a rocking moon. Items are up to 20 characters, text or `{"text", "at"}`. |
+| `morning` | Same shape: the morning card with a turning sun; it comes in just before its first item. |
+| `stamp` | Optional stamp under the cards, up to 16 characters, at `stampAt` (default 80% in). |
+
+```json
+{"id": "split", "type": "nightmorning", "tonight": {"head": "PACK TONIGHT", "items": ["Spare outfits", "Changing pad"]},
+ "morning": {"head": "GRAB AT 8 AM", "items": [{"text": "Feeding bag", "at": "c1"}]}, "stamp": "DOUBLE-CHECK",
+ "captions": ["Tonight, lahat ng kaya na.", "Bukas ng umaga, feeding bag."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

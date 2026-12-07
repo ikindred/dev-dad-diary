@@ -393,6 +393,73 @@
       .bgb-left { position: absolute; left: 0; right: 0; top: 1070px; text-align: center; }
       .bgb-left b { display: inline-block; padding: 18px 46px; border: 4px solid var(--ink); border-radius: 50px; background: var(--teal); color: #fff; font-size: 64px; font-weight: 800; box-shadow: 6px 8px 0 var(--ink); opacity: 0; }
       .bgb-note { position: absolute; left: 0; right: 0; top: 1200px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 30px; color: var(--muted); opacity: 0; }
+      /* ---------- AI Dad Hack #4 (ep104, night-before bag check): povcard, bagspread, snapask, packcheck, nightmorning ---------- */
+      .pv-pov { position: absolute; left: 90px; top: 300px; padding: 6px 34px 14px; border: 5px solid var(--ink); border-radius: 26px; background: var(--coral); color: #fff; font-size: 92px; font-weight: 800; line-height: 1; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .pv-ln { position: absolute; left: 90px; right: 70px; top: 470px; font-size: 104px; font-weight: 800; line-height: 1.06; }
+      .pv-ln .w { display: inline-block; } .pv-ln .w.ac { color: var(--teal); } .pv-ln .w.it { color: var(--coral); }
+      .pv-clk { position: absolute; left: 90px; top: 760px; width: 300px; height: 300px; opacity: 0; }
+      .pv-clk svg { width: 300px; height: 300px; overflow: visible; }
+      .pv-tm { position: absolute; left: 90px; top: 1080px; width: 300px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 46px; font-weight: 500; opacity: 0; }
+      .pv-chips { position: absolute; left: 440px; right: 70px; top: 800px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+      .pv-chip { padding: 16px 30px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; font-size: 46px; font-weight: 800; box-shadow: 6px 8px 0 var(--ink); opacity: 0; }
+      .pv-chip:nth-child(2) { background: #bfe3df; } .pv-chip:nth-child(3) { background: #f7d37a; }
+      .bs-tag { position: absolute; left: 0; right: 0; top: 296px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 32px; color: var(--teal); letter-spacing: .08em; opacity: 0; }
+      .bs-bed { position: absolute; left: 70px; width: 940px; top: 400px; height: 760px; border: 5px solid var(--ink); border-radius: 44px; box-shadow: 10px 12px 0 var(--ink); background: repeating-linear-gradient(45deg, #e6f2ef 0 34px, #d3ebe6 34px 68px); opacity: 0; }
+      .bs-bed .bs-pil { position: absolute; left: 50%; top: 34px; width: 380px; height: 110px; margin-left: -190px; border: 4px solid var(--ink); border-radius: 50px; background: #fffdf6; }
+      .bs-it { position: absolute; width: 260px; height: 250px; border: 4px solid var(--ink); border-radius: 26px; background: #fff; box-shadow: 6px 8px 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; opacity: 0; }
+      .bs-it b { font-size: 96px; line-height: 1; font-weight: 400; }
+      .bs-it span { font-size: 40px; font-weight: 800; text-align: center; line-height: 1.05; padding: 0 12px; }
+      .bs-vf { position: absolute; left: 40px; width: 1000px; top: 365px; height: 830px; opacity: 0; }
+      .bs-vf i { position: absolute; width: 110px; height: 110px; border: 0 solid var(--coral); }
+      .bs-vf i:nth-child(1) { left: 0; top: 0; border-top-width: 12px; border-left-width: 12px; border-top-left-radius: 30px; }
+      .bs-vf i:nth-child(2) { right: 0; top: 0; border-top-width: 12px; border-right-width: 12px; border-top-right-radius: 30px; }
+      .bs-vf i:nth-child(3) { left: 0; bottom: 0; border-bottom-width: 12px; border-left-width: 12px; border-bottom-left-radius: 30px; }
+      .bs-vf i:nth-child(4) { right: 0; bottom: 0; border-bottom-width: 12px; border-right-width: 12px; border-bottom-right-radius: 30px; }
+      .bs-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; pointer-events: none; }
+      .bs-shot { position: absolute; left: 0; right: 0; top: 1215px; text-align: center; }
+      .bs-shot b { display: inline-block; padding: 12px 34px; border: 4px solid var(--ink); border-radius: 40px; background: var(--ink); color: #fff; font-size: 44px; font-weight: 800; opacity: 0; }
+      .sa { position: absolute; left: 80px; right: 80px; top: 300px; height: 900px; border: 3px solid var(--ink); border-radius: 40px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .sa .sa-hd { height: 84px; display: flex; align-items: center; gap: 14px; padding: 0 34px; border-bottom: 3px solid var(--ink); }
+      .sa .sa-hd i { width: 22px; height: 22px; border-radius: 50%; display: block; }
+      .sa .sa-hd span { margin-left: 16px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--muted); }
+      .sa .sa-menu { position: absolute; left: 40px; right: 40px; top: 130px; border: 4px solid var(--ink); border-radius: 30px; background: #fffdf6; overflow: hidden; opacity: 0; }
+      .sa .sa-opt { display: flex; align-items: center; gap: 26px; padding: 26px 34px; font-size: 48px; font-weight: 800; border-bottom: 3px solid #e4e1d8; position: relative; }
+      .sa .sa-opt:last-child { border-bottom: none; }
+      .sa .sa-opt b { font-size: 56px; font-weight: 400; }
+      .sa .sa-opt .sa-hl { position: absolute; inset: 0; background: rgba(11,110,117,.16); opacity: 0; }
+      .sa .sa-att { position: absolute; left: 40px; top: 130px; width: 330px; padding: 16px 16px 14px; border: 4px solid var(--ink); border-radius: 18px; background: #fff; box-shadow: 6px 8px 0 var(--ink); opacity: 0; }
+      .sa .sa-att .sa-pic { height: 200px; border-radius: 10px; background: repeating-linear-gradient(45deg, #e6f2ef 0 18px, #d3ebe6 18px 36px); display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 4px 10px; font-size: 54px; }
+      .sa .sa-att .sa-fn { font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--muted); margin-top: 10px; text-align: center; }
+      .sa .sa-pr { position: absolute; left: 40px; right: 40px; top: 460px; padding: 28px 30px; border: 3px solid var(--ink); border-radius: 28px; background: #fffdf6; font-family: "JetBrains Mono", monospace; font-size: 33px; line-height: 1.5; opacity: 0; }
+      .sa .sa-pr div { overflow: hidden; white-space: pre; }
+      .sa .sa-bar { position: absolute; left: 40px; right: 40px; bottom: 34px; height: 100px; display: flex; align-items: center; gap: 22px; }
+      .sa .sa-plus { flex: none; width: 92px; height: 92px; border: 4px solid var(--ink); border-radius: 50%; background: #fff; font-size: 64px; font-weight: 800; line-height: 80px; text-align: center; }
+      .sa .sa-field { flex: 1; height: 80px; border: 3px solid #cfccc4; border-radius: 40px; }
+      .sa .sa-snd { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 56px; font-weight: 800; line-height: 92px; text-align: center; opacity: 0; }
+      .pk { position: absolute; left: 80px; right: 80px; top: 300px; border: 3px solid var(--ink); border-radius: 40px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .pk .pk-hd { height: 84px; display: flex; align-items: center; gap: 14px; padding: 0 34px; border-bottom: 3px solid var(--ink); font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--muted); }
+      .pk .pk-bd { padding: 30px 36px 40px; }
+      .pk .pk-ti { font-size: 52px; font-weight: 800; line-height: 1.1; opacity: 0; }
+      .pk .pk-sh { margin-top: 30px; font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .08em; color: var(--teal); opacity: 0; }
+      .pk .pk-sh.pk-miss { color: var(--coral); }
+      .pk .pk-have { display: flex; flex-wrap: wrap; gap: 16px 18px; margin-top: 16px; }
+      .pk .pk-chip { padding: 10px 22px; border: 3px solid var(--ink); border-radius: 30px; background: #bfe3df; font-size: 38px; font-weight: 800; opacity: 0; }
+      .pk .pk-chip b { color: var(--teal); margin-right: 8px; }
+      .pk .pk-rows { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+      .pk .pk-row { display: flex; align-items: center; gap: 22px; padding: 16px 22px; border: 3px solid var(--coral); border-radius: 22px; background: #fbe2da; font-size: 42px; font-weight: 800; line-height: 1.1; opacity: 0; }
+      .pk .pk-row b { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--coral); color: #fff; font-size: 46px; line-height: 54px; text-align: center; }
+      .nm-c { position: absolute; top: 300px; width: 450px; height: 700px; border: 4px solid var(--ink); border-radius: 40px; box-shadow: 10px 12px 0 var(--ink); padding: 34px 30px; opacity: 0; }
+      .nm-c.nm-n { left: 70px; background: #1f2a33; color: #f7f6f2; } .nm-c.nm-m { left: 560px; background: #fff3d6; }
+      .nm-c svg { display: block; width: 150px; height: 150px; margin: 0 auto; overflow: visible; }
+      .nm-c .nm-hd { margin-top: 14px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: .08em; }
+      .nm-c.nm-n .nm-hd { color: var(--amber); } .nm-c.nm-m .nm-hd { color: var(--coral); }
+      .nm-c .nm-rows { margin-top: 30px; display: flex; flex-direction: column; gap: 22px; }
+      .nm-c .nm-row { display: flex; align-items: center; gap: 18px; font-size: 40px; font-weight: 800; line-height: 1.1; opacity: 0; }
+      .nm-c .nm-box { flex: none; position: relative; width: 50px; height: 50px; border: 4px solid currentColor; border-radius: 12px; }
+      .nm-c .nm-box b { position: absolute; left: -2px; top: -16px; font-size: 54px; color: var(--teal); opacity: 0; }
+      .nm-c.nm-n .nm-box b { color: #7fd49a; }
+      .nm-stamp { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; }
+      .nm-stamp b { display: inline-block; padding: 12px 34px; border: 6px solid var(--coral); border-radius: 16px; color: var(--coral); background: rgba(255,255,255,.8); font-size: 60px; font-weight: 800; letter-spacing: .03em; opacity: 0; }
       /* ---------- Dad Lesson #1 (ep201, lungad vs suka): askcard, shirtspot, splitflow, facegrid, flagstack, refcard, pediacard ---------- */
       .ak-q { position: absolute; left: 60px; right: 60px; top: 330px; text-align: center; font-size: 104px; font-weight: 800; line-height: 1.05; opacity: 0; }
       .ak-q .ak-qm { display: inline-block; color: var(--coral); }
@@ -1418,6 +1485,153 @@ __AUDIO__
         drawIn(art.querySelector(".pd-s1"), aa, 0.9); drawIn(art.querySelector(".pd-s2"), aa + 0.6, 0.7);
         tl.fromTo(art.querySelector(".pd-s3"), { scale: 0, svgOrigin: "236 190" }, { scale: 1, svgOrigin: "236 190", duration: 0.4, ease: "back.out(2.6)" }, aa + 1.2);
         bob(art, aa + 1.8, sc.end, 1.8, -10);
+      };
+
+      // ---------- AI Dad Hack #4 (ep104, night-before bag check): povcard, bagspread, snapask, packcheck, nightmorning ----------
+      const itemText = (x) => (typeof x === "string" ? x : x.text);
+      const itemAt = (x, sc, t, i, n, lead, share) => (typeof x === "object" && x.at != null ? t + x.at : spread(sc, t, i, n, lead, share));
+
+      // povcard: a coral "POV:" slams, the line rises word by word, a doodle clock ticks on, context chips pop beside it
+      BUILD.povcard = (sc, box, t) => {
+        const L = sc.end - t, chips = sc.chips || [];
+        box.innerHTML = '<div class="pv-pov">POV:</div><div class="pv-ln"></div><div class="pv-clk"><svg viewBox="0 0 200 200">'
+          + '<circle cx="100" cy="100" r="88" fill="#fffdf6" stroke="#15191c" stroke-width="8"/>'
+          + Array.from({ length: 12 }, (_, k) => '<line x1="100" y1="22" x2="100" y2="' + (k % 3 ? 32 : 40) + '" stroke="#15191c" stroke-width="' + (k % 3 ? 4 : 7) + '" stroke-linecap="round" transform="rotate(' + k * 30 + ' 100 100)"/>').join("")
+          + '<line class="pv-hh" x1="100" y1="100" x2="100" y2="56" stroke="#15191c" stroke-width="10" stroke-linecap="round"/>'
+          + '<line class="pv-mh" x1="100" y1="108" x2="100" y2="34" stroke="#e2735a" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="100" r="9" fill="#0b6e75"/>'
+          + '<path class="pv-zz" d="M150 20 l22 0 l-22 24 l22 0" fill="none" stroke="#0b6e75" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+          + '<div class="pv-tm"></div><div class="pv-chips"></div>';
+        slam(part(box, "pv-pov"), t + 0.1, -4);
+        words(headline(part(box, "pv-ln"), sc.pov), t + 0.45, 0.09);
+        const clk = part(box, "pv-clk"), ca = t + (sc.timeAt ?? Math.min(1.4, L * 0.25));
+        tl.fromTo(clk, { opacity: 0, scale: 0.5, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, ca);
+        // 10 o'clock: hour hand at 300 deg; the minute hand creeps on while the scene runs (time passing, still not packed)
+        tl.set(clk.querySelector(".pv-hh"), { rotation: 300, svgOrigin: "100 100" }, t);
+        tl.fromTo(clk.querySelector(".pv-mh"), { rotation: 0, svgOrigin: "100 100" }, { rotation: 300, svgOrigin: "100 100", duration: Math.max(1, sc.end - ca), ease: "none" }, ca);
+        for (let a = ca + 0.8; a < sc.end - 0.5; a += 1.6) tl.fromTo(clk.querySelector(".pv-zz"), { opacity: 0, y: 10 }, { opacity: 1, y: -14, duration: 0.8, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        const tm = part(box, "pv-tm"); tm.textContent = sc.time;
+        tl.fromTo(tm, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, ca + 0.3);
+        chips.forEach((c, i) => {
+          const d = el("pv-chip", mk(itemText(c))); part(box, "pv-chips").appendChild(d);
+          tl.fromTo(d, { opacity: 0, x: 80, rotation: i % 2 ? 4 : -4 }, { opacity: 1, x: 0, rotation: i % 2 ? 1.5 : -1.5, duration: 0.45, ease: "back.out(2)" }, itemAt(c, sc, t, i, chips.length, Math.min(1.8, L * 0.3), 0.6));
+        });
+      };
+
+      // bagspread: a bed with everything from the bag on it; item cards drop on, a camera frame closes in, the shutter flashes
+      BUILD.bagspread = (sc, box, t) => {
+        const L = sc.end - t, n = sc.items.length, cols = 3, rows = Math.ceil(n / cols);
+        box.innerHTML = (sc.tag ? '<div class="bs-tag"></div>' : "") + '<div class="bs-bed"><i class="bs-pil"></i></div><div class="bs-vf"><i></i><i></i><i></i><i></i></div>'
+          + '<div class="bs-shot"><b></b></div><div class="bs-flash"></div>';
+        if (sc.tag) { part(box, "bs-tag").textContent = sc.tag; tl.fromTo(part(box, "bs-tag"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.1); }
+        const bed = part(box, "bs-bed");
+        tl.fromTo(bed, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.05);
+        const snap = t + (sc.snapAt ?? L * 0.6);
+        sc.items.forEach((it, i) => {
+          const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, n - r * cols);
+          const left = 470 - (inRow * 290 - 30) / 2 + c * 290, top = 190 + r * 290 + (rows === 1 ? 140 : 0);
+          const d = el("bs-it", "<b>" + esc(it.icon || "•") + "</b><span>" + esc(it.name) + "</span>");
+          d.style.left = left + "px"; d.style.top = top + "px"; bed.appendChild(d);
+          const rot = [-5, 3, -2, 4, -3, 2][i % 6];
+          tl.fromTo(d, { opacity: 0, y: -260, rotation: rot * 3 }, { opacity: 1, y: 0, rotation: rot, duration: 0.55, ease: "bounce.out" }, it.at != null ? t + it.at : t + 0.6 + (i * Math.max(0.3, snap - t - 1.4)) / n);
+        });
+        const vf = part(box, "bs-vf");
+        tl.fromTo(vf, { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, snap - 0.55);
+        tl.fromTo(part(box, "bs-flash"), { opacity: 0 }, { opacity: 0.9, duration: 0.06, yoyo: true, repeat: 1, ease: "none", ...NO }, snap);
+        tl.to(vf, { opacity: 0, duration: 0.3 }, snap + 0.35);
+        tl.fromTo(bed, { scale: 1 }, { scale: 0.97, duration: 0.12, yoyo: true, repeat: 1, ...NO }, snap + 0.02);
+        const shot = box.querySelector(".bs-shot b"); shot.textContent = "📷 " + (sc.shot || "1 photo");
+        tl.fromTo(shot, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, snap + 0.25);
+      };
+
+      // snapask: a chat composer; + opens Camera / Photos / Files, Camera is tapped, the photo attaches, the prompt types, Send
+      BUILD.snapask = (sc, box, t) => {
+        const L = sc.end - t, pa = t + sc.promptAt;
+        const opts = [["📷", "Camera"], ["🖼️", "Photos"], ["📁", "Files"]];
+        box.innerHTML = '<div class="sa"><div class="sa-hd"><i style="background:#e2735a"></i><i style="background:#e9a23b"></i><i style="background:#0b6e75"></i><span></span></div>'
+          + '<div class="sa-menu">' + opts.map(([ic, nm]) => '<div class="sa-opt"><i class="sa-hl"></i><b>' + ic + "</b>" + nm + "</div>").join("") + "</div>"
+          + '<div class="sa-att"><div class="sa-pic">' + (sc.photoIcons || ["🍼", "🧻", "👕"]).map(esc).join("") + '</div><div class="sa-fn"></div></div>'
+          + '<div class="sa-pr"></div><div class="sa-bar"><div class="sa-plus">+</div><div class="sa-field"></div><div class="sa-snd">↑</div></div></div>';
+        part(box, "sa-hd").querySelector("span").textContent = sc.app || "Claude";
+        part(box, "sa-fn").textContent = sc.photo;
+        tl.fromTo(part(box, "sa"), { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t + 0.05);
+        const plus = part(box, "sa-plus"), menu = part(box, "sa-menu"), hl = box.querySelectorAll(".sa-hl")[0];
+        const open = t + (sc.plusAt ?? 0.5), cam = t + (sc.cameraAt ?? Math.min(open - t + 1.2, (pa - t) * 0.45)), att = t + (sc.photoAt ?? (cam - t) + 0.8);
+        tl.fromTo(plus, { scale: 1, backgroundColor: "#ffffff" }, { scale: 0.85, backgroundColor: "#bfe3df", duration: 0.12, yoyo: true, repeat: 1, ...NO }, open);
+        tl.fromTo(menu, { opacity: 0, y: 60, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, open + 0.2);
+        tl.fromTo(hl, { opacity: 0 }, { opacity: 1, duration: 0.15, yoyo: true, repeat: 3, ...NO }, cam);
+        tl.to(menu, { opacity: 0, y: 40, duration: 0.3 }, att - 0.3);
+        const at = part(box, "sa-att");
+        tl.fromTo(at, { opacity: 0, y: -120, rotation: -8 }, { opacity: 1, y: 0, rotation: -2, duration: 0.55, ease: "back.out(1.8)" }, att);
+        const pr = part(box, "sa-pr");
+        tl.fromTo(pr, { opacity: 0 }, { opacity: 1, duration: 0.25 }, pa - 0.1);
+        const send = t + (sc.sendAt ?? L - 0.9);
+        const want = sc.prompt.map((l) => Math.min(1.1, 0.04 * l.length + 0.15));
+        const squeeze = Math.min(1, Math.max(0.5, send - pa - 0.3) / want.reduce((x, y) => x + y, 0));
+        let a = pa;
+        sc.prompt.forEach((line, i) => {
+          const d = el(""); d.textContent = line; pr.appendChild(d);
+          const nch = line.length, dur = want[i] * squeeze;
+          tl.fromTo(d, { width: "0ch" }, { width: nch + "ch", duration: Math.max(0.05, dur), ease: "steps(" + Math.max(1, nch) + ")" }, a);
+          a += dur;
+        });
+        const snd = part(box, "sa-snd");
+        tl.fromTo(snd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, Math.min(a, send - 0.4));
+        tl.fromTo(snd, { scale: 1, y: 0 }, { scale: 0.88, y: 8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, send);
+      };
+
+      // packcheck: the reply as a bag check; what it saw ticks in as teal chips, then what's missing slides in as coral rows
+      BUILD.packcheck = (sc, box, t) => {
+        const L = sc.end - t;
+        box.innerHTML = '<div class="pk"><div class="pk-hd"><i style="width:22px;height:22px;border-radius:50%;background:#e2735a;display:block"></i><i style="width:22px;height:22px;border-radius:50%;background:#e9a23b;display:block"></i><i style="width:22px;height:22px;border-radius:50%;background:#0b6e75;display:block"></i><span style="margin-left:16px"></span></div>'
+          + '<div class="pk-bd"><div class="pk-ti"></div><div class="pk-sh pk-saw"></div><div class="pk-have"></div><div class="pk-sh pk-miss"></div><div class="pk-rows"></div></div></div>';
+        part(box, "pk-hd").querySelector("span").textContent = sc.app || "Claude";
+        part(box, "pk-ti").innerHTML = mk(sc.title || "Here's your bag check");
+        part(box, "pk-saw").textContent = sc.haveHead || "I CAN SEE ✓";
+        part(box, "pk-miss").textContent = sc.missHead || "MISSING +";
+        tl.fromTo(part(box, "pk"), { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t + 0.05);
+        tl.fromTo(part(box, "pk-ti"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, t + 0.35);
+        const nh = sc.have.length, nmiss = sc.missing.length;
+        const first = itemAt(sc.have[0], sc, t, 0, nh, 0.7, 0.3);
+        tl.fromTo(part(box, "pk-saw"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, first - 0.25);
+        sc.have.forEach((h, i) => {
+          const d = el("pk-chip", "<b>✓</b>" + esc(itemText(h))); part(box, "pk-have").appendChild(d);
+          tl.fromTo(d, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, typeof h === "object" && h.at != null ? t + h.at : first + i * 0.3);
+        });
+        const mfirst = itemAt(sc.missing[0], sc, t, 0, nmiss, L * 0.4, 0.5);
+        tl.fromTo(part(box, "pk-miss"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, mfirst - 0.25);
+        sc.missing.forEach((m, i) => {
+          const d = el("pk-row", "<b>+</b><span>" + mk(itemText(m)) + "</span>"); part(box, "pk-rows").appendChild(d);
+          tl.fromTo(d, { opacity: 0, x: -140 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, i === 0 ? mfirst : itemAt(m, sc, t, i, nmiss, mfirst - t, 0.62));
+        });
+      };
+
+      // nightmorning: a night card (moon) and a morning card (sun); checkbox rows drop in and tick; a stamp slams below
+      BUILD.nightmorning = (sc, box, t) => {
+        const L = sc.end - t;
+        const MOONI = '<svg viewBox="0 0 120 120"><path class="nm-mn" d="M78 14 C46 18 28 44 32 72 C36 100 66 114 92 102 C68 100 52 82 54 58 C56 38 64 24 78 14 Z" fill="#e9a23b" stroke="#15191c" stroke-width="5" stroke-linejoin="round"/>'
+          + '<circle class="nm-st" cx="96" cy="34" r="5" fill="#f7f6f2"/><circle class="nm-st" cx="22" cy="28" r="4" fill="#f7f6f2"/></svg>';
+        const SUNI = '<svg viewBox="0 0 120 120"><g class="nm-ray" stroke="#e9a23b" stroke-width="7" stroke-linecap="round">'
+          + Array.from({ length: 8 }, (_, k) => '<line x1="60" y1="8" x2="60" y2="22" transform="rotate(' + k * 45 + ' 60 60)"/>').join("")
+          + '</g><circle cx="60" cy="60" r="30" fill="#f7d37a" stroke="#15191c" stroke-width="5"/></svg>';
+        const sides = [["nm-n", sc.tonight, MOONI], ["nm-m", sc.morning, SUNI]];
+        const cards = sides.map(([cls, node, art]) => {
+          const c = el("nm-c " + cls, art + '<div class="nm-hd">' + esc(node.head) + '</div><div class="nm-rows"></div>'); box.appendChild(c); return c;
+        });
+        const mStart = (() => { const m = sc.morning.items[0]; return typeof m === "object" && m.at != null ? t + m.at : t + L * 0.45; })();
+        tl.fromTo(cards[0], { opacity: 0, y: 100, rotation: -3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.55, ease: "back.out(1.5)" }, t + 0.05);
+        tl.fromTo(cards[1], { opacity: 0, y: 100, rotation: 3 }, { opacity: 1, y: 0, rotation: 1, duration: 0.55, ease: "back.out(1.5)" }, Math.max(t + 0.3, mStart - 0.6));
+        for (let a = t + 0.8; a < sc.end - 0.5; a += 1.8) tl.fromTo(cards[0].querySelector(".nm-mn"), { rotation: -6, svgOrigin: "60 60" }, { rotation: 6, svgOrigin: "60 60", duration: 0.9, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        tl.fromTo(cards[1].querySelector(".nm-ray"), { rotation: 0, svgOrigin: "60 60" }, { rotation: 90, svgOrigin: "60 60", duration: Math.max(1, sc.end - mStart), ease: "none" }, mStart);
+        sides.forEach(([, node], s) => {
+          const n = node.items.length, base = s === 0 ? t + 0.7 : mStart, span = s === 0 ? Math.max(0.6, mStart - t - 1.2) : Math.max(0.6, L * 0.3);
+          node.items.forEach((it, i) => {
+            const row = el("nm-row", '<i class="nm-box"><b>✓</b></i><span>' + mk(itemText(it)) + "</span>"); part(cards[s], "nm-rows").appendChild(row);
+            const at = typeof it === "object" && it.at != null ? t + it.at : base + (i * span) / Math.max(1, n);
+            tl.fromTo(row, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, at);
+            tl.fromTo(row.querySelector(".nm-box b"), { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, at + 0.45);
+          });
+        });
+        if (sc.stamp) { const st = box.appendChild(el("nm-stamp", "<b></b>")).querySelector("b"); st.textContent = sc.stamp; slam(st, t + (sc.stampAt ?? L * 0.8), -6); }
       };
 
       // props ("props" on any scene): visuals for stretches where the voice runs over a still screen

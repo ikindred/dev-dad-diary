@@ -1,0 +1,427 @@
+{
+  "number": 104,
+  "title": "AI Dad Hack #4: One photo of the diaper bag, and Claude told me what was missing",
+  "series": "adh",
+  "seriesNumber": 4,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "One photo. _What's missing_ for tomorrow?",
+    "note": "Claude app · free plan · + then Camera"
+  },
+  "caption": "10 p.m., first long trip with our baby tomorrow, nothing packed. I laid the diaper bag out on the bed, took one photo, and Claude told me what was missing. Claude app, free plan: tap +, then Camera.\n\nPrompt:\n\"Tomorrow we're out [time] at [place], by [car/commute], with our [age] baby. This photo is everything in our diaper bag. What's missing? Split it: pack tonight vs. grab in the morning.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "povcard",
+      "pov": "*First long trip* ni baby",
+      "time": "10:04 PM",
+      "timeAt": "c1",
+      "chips": [
+        {
+          "text": "BUKAS · 9 AM–3 PM",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "Kina Lola, by car",
+          "at": "c1+1.2"
+        },
+        {
+          "text": "Nakaimpake: 0",
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        {
+          "say": "P-O-V: bukas ang first long trip ni baby.",
+          "show": "POV: bukas ang *first long trip* ni baby."
+        },
+        {
+          "say": "Nine to three, kina Lola, by car.",
+          "show": "9 to 3, kina Lola, by car."
+        },
+        {
+          "say": "[sighs] Ten p.m. na, at wala pa akong naiimpake.",
+          "show": "10 p.m. na, *wala pa akong naiimpake.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 770,
+          "y": 1150,
+          "w": 280,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 770,
+          "y": 1150,
+          "w": 280
+        }
+      ]
+    },
+    {
+      "id": "spread",
+      "type": "bagspread",
+      "transition": "fade",
+      "tag": "LAMAN NG DIAPER BAG",
+      "snapAt": "c2",
+      "items": [
+        {
+          "icon": "👶",
+          "name": "Diapers ×6",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "🧻",
+          "name": "Wipes",
+          "at": "c0+1.1"
+        },
+        {
+          "icon": "🍼",
+          "name": "Bottle",
+          "at": "c0+1.6"
+        },
+        {
+          "icon": "👕",
+          "name": "1 onesie",
+          "at": "c1"
+        },
+        {
+          "icon": "🧦",
+          "name": "Socks",
+          "at": "c1+0.5"
+        },
+        {
+          "icon": "🧣",
+          "name": "Burp cloth",
+          "at": "c1+1"
+        }
+      ],
+      "captions": [
+        "Kaya nilabas ko lahat ng laman ng diaper bag sa kama.",
+        {
+          "say": "Opened Claude, tapped plus, then Camera.",
+          "show": "Opened *Claude*: plus, then *Camera.*"
+        },
+        "One photo lang."
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "snapask",
+      "transition": "fade",
+      "photo": "diaper-bag.jpg",
+      "photoIcons": [
+        "👶",
+        "🍼",
+        "🧻",
+        "👕"
+      ],
+      "plusAt": 0.4,
+      "cameraAt": 1.4,
+      "photoAt": 2.3,
+      "promptAt": "c1",
+      "sendAt": "c2+2.2",
+      "prompt": [
+        "Tomorrow: 9 AM-3 PM at Lola's,",
+        "by car, with our baby.",
+        "This photo is our diaper bag.",
+        "What's missing? Split it:",
+        "pack tonight vs. morning."
+      ],
+      "captions": [
+        "Naka-attach na yung photo.",
+        {
+          "say": "Tapos tinype ko yung plano bukas: nine to three, by car.",
+          "show": "Tinype ko ang plano: *9 to 3, by car.*"
+        },
+        {
+          "say": "What's missing? At hatiin: pack tonight, or grab in the morning.",
+          "show": "*What's missing?* Pack tonight, or grab in the morning?"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1215,
+          "w": 220,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 800,
+          "y": 1215,
+          "w": 220
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "packcheck",
+      "transition": "fade",
+      "title": "Here's your bag check",
+      "have": [
+        {
+          "text": "Diapers ×6",
+          "at": "c0+0.8"
+        },
+        "Wipes",
+        "Bottle",
+        "1 onesie",
+        "Socks",
+        "Burp cloth"
+      ],
+      "missing": [
+        {
+          "text": "Spare outfits ×2",
+          "at": "c2"
+        },
+        {
+          "text": "Changing pad",
+          "at": "c2+1"
+        },
+        {
+          "text": "Plastic bags (wet clothes)",
+          "at": "c2+2"
+        },
+        {
+          "text": "Spare shirt for Papa",
+          "at": "c3"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Ilang segundo lang, inisa-isa niya yung nasa kama.",
+          "show": "Seconds later: inisa-isa niya *yung nasa kama.*"
+        },
+        "Then, what's missing.",
+        {
+          "say": "Extra outfits, changing pad, plastic bags for the wet clothes.",
+          "show": "Extra outfits, changing pad, *plastic bags.*"
+        },
+        {
+          "say": "[chuckles] Pati spare shirt para sa'kin. Lungad is real.",
+          "show": "Pati spare shirt para sa'kin. *Lungad is real.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1215,
+          "w": 220,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c3",
+          "place": "char-r",
+          "x": 800,
+          "y": 1215,
+          "w": 220
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "type": "nightmorning",
+      "transition": "fade",
+      "tonight": {
+        "head": "PACK TONIGHT",
+        "items": [
+          {
+            "text": "Spare outfits ×2",
+            "at": "c0+0.6"
+          },
+          {
+            "text": "Changing pad",
+            "at": "c0+1.2"
+          },
+          {
+            "text": "Plastic bags",
+            "at": "c0+1.8"
+          },
+          {
+            "text": "Shirt for Papa",
+            "at": "c0+2.4"
+          }
+        ]
+      },
+      "morning": {
+        "head": "GRAB AT 8 AM",
+        "items": [
+          {
+            "text": "Feeding bag",
+            "at": "c1+0.4"
+          },
+          {
+            "text": "Phone + charger",
+            "at": "c1+1.1"
+          },
+          {
+            "text": "Her blanket",
+            "at": "c1+1.8"
+          }
+        ]
+      },
+      "stamp": "DOUBLE-CHECK",
+      "stampAt": "c2",
+      "captions": [
+        "Tonight: lahat ng pwede nang i-pack ngayon.",
+        {
+          "say": "Bukas ng umaga: feeding bag, charger, at yung blanket niya.",
+          "show": "Bukas ng umaga: *feeding bag, charger, blanket niya.*"
+        },
+        {
+          "say": "Pero double-check mo pa rin. Claude can make mistakes.",
+          "show": "*Double-check mo pa rin.* Claude can make mistakes."
+        },
+        {
+          "say": "Tulog by ten-thirty.",
+          "show": "Tulog by *10:30.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 840,
+          "y": 1180,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-sleepy.webm",
+          "at": "c3",
+          "place": "char-r",
+          "x": 840,
+          "y": 1180,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the one thing you always forget."
+        }
+      ],
+      "captions": [
+        "The prompt is in the description.",
+        {
+          "say": "Free plan. Claude app. Plus, then Camera.",
+          "show": "Free plan. Claude app. *Plus, then Camera.*"
+        },
+        {
+          "say": "Comment: ano yung laging naiiwan n'yo pag umaalis?",
+          "show": "*Comment the one thing you always forget.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-07",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: tap + in the chat box, choose Camera (or Photos), then type the prompt",
+    "sources": [
+      {
+        "title": "Claude help: Upload files to Claude (mobile: + then Camera, Photos or Files; up to 20 files per chat)",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Claude help: Can I upload images to Claude?",
+        "url": "https://support.claude.com/en/articles/9002501-can-i-upload-images-to-claude-ai"
+      },
+      {
+        "title": "Claude help: Can Claude produce images? (Claude can view and analyze images you upload)",
+        "url": "https://support.claude.com/en/articles/9002504"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "In the Claude app on iOS or Android you tap + and choose Camera to take a photo and attach it to the chat",
+      "Image upload has no plan gate in the help center; it works on the Free plan",
+      "Claude can view and analyze an uploaded photo and list the items it sees",
+      "With the trip details typed in, Claude can suggest what's missing and split it into pack tonight vs. grab in the morning",
+      "Claude can make mistakes (miscount or miss an item), so double-check the bag",
+      "No medical, dosing or feeding-amount advice; no paid plan, connector or sponsorship"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-07",
+      "result": "CONFIRMED WITH FIXES. All 6 claims TRUE against the sources: + then Camera/Photos/Files on iOS and Android; image upload has no plan gate in official docs (Free confirmed on mobile via the pricing page, no page states image upload on Free outright); Claude views and analyzes uploaded images; Claude can make mistakes. No medical, dosing or feeding-amount advice; Kyra she/her; ChatGPT not claimed; all 4 URLs load and match. Fix applied: 'nakita niya lahat' (overclaims perfect recognition) became 'inisa-isa niya yung nasa kama'. Packing items reasonable and safe."
+    }
+  }
+}
