@@ -150,7 +150,7 @@
       video.vclip.card { left: 90px; top: 560px; width: 900px; height: 900px; border-radius: 48px; background: var(--card); box-shadow: 0 30px 80px rgba(21,25,28,.18); }
       video.vclip.full { left: 0; top: 0; width: 1080px; height: 1920px; }
       /* character overlays (transparent webm, e.g. Clawd acts): no card, sit above the captions */
-      video.vclip.char-l, video.vclip.char-c, video.vclip.char-r { width: 420px; height: 290px; top: 1040px; object-fit: contain; background: transparent; transform-origin: 50% 100%; }
+      video.vclip.char-l, video.vclip.char-c, video.vclip.char-r { width: 420px; height: 290px; top: 1180px; object-fit: contain; background: transparent; transform-origin: 50% 100%; }
       video.vclip.char-l { left: 50px; } video.vclip.char-c { left: 330px; } video.vclip.char-r { left: 610px; }
       #bar, #brand, #count, #cap { z-index: 2; }
       /* captions + taglish bubble */
@@ -809,9 +809,10 @@
       /* doodle header and captions, as in the sample: two-line ink boxes, *emphasis* in amber */
       .doodle #hdr { left: 60px; top: 70px; gap: 18px; font-size: 40px; }
       .doodle #pill { right: 60px; top: 78px; font-size: 28px; padding: 14px 26px; }
-      /* bottom guard: Reels, TikTok and Shorts cover the bottom ~400 px (username, post caption, comment bar), so the
-         captions end at y≈1490 and the Dad Lessons footer sits just under them; nothing readable goes below y 1520. */
-      .doodle #cap { left: 80px; right: 80px; top: auto; bottom: 430px; height: auto; }
+      /* bottom guard: measured on TikTok and Reels (video area ends at the comment bar), their username and post caption
+         start at y≈1700, so captions end at y≈1620 and the Dad Lessons footer sits just under them; nothing readable
+         goes below y 1660. */
+      .doodle #cap { left: 80px; right: 80px; top: auto; bottom: 300px; height: auto; }
       .doodle #cap .c { background: none; padding: 0; white-space: normal; text-align: center; font-size: 52px; line-height: 1.25; align-self: end; }
       .doodle #cap .c span { background: var(--ink); color: var(--bg); padding: 6px 18px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
       .doodle #cap b.ac, .doodle #cap b.it { color: var(--amber); }
@@ -822,7 +823,7 @@
       .doodle #pill { top: 296px; }
       /* series footer (Dad Lessons): one quiet line on every frame, under the captions and above the bottom guard */
       #foot { display: none; }
-      .doodle #foot.on { display: block; position: absolute; z-index: 3; left: 80px; right: 80px; bottom: 385px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .03em; color: #3d4549; }
+      .doodle #foot.on { display: block; position: absolute; z-index: 3; left: 80px; right: 80px; bottom: 262px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .03em; color: #3d4549; }
       /* kinetic (Tiny Toes) branding: the same logo + wordmark and series pill as the doodle look, in the same top safe
          zone (y≈290), drawn over the full-frame sheets; the old bottom "Dev Dad Diary" text gives way to it. */
       .kin #hdr { display: flex; position: absolute; z-index: 3; left: 60px; top: 290px; align-items: center; gap: 18px; font-family: "Shantell Sans", cursive; font-weight: 800; font-size: 40px; }
@@ -2810,6 +2811,29 @@ __AUDIO__
         else tl.fromTo(v, { opacity: 0, scale: card ? 0.92 : 1 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, a);
         tl.to(v, { opacity: 0, duration: 0.25 }, Math.max(a + 0.35, b - 0.25));
       });
+
+      // doodle: pull each scene's main object up under its headline, so a one-line headline doesn't leave a hole above a
+      // card or phone that was placed for a three-line one. Runs again once the fonts are in (line count depends on them).
+      const SNAP_GAP = 80;
+      const snap = () => document.querySelectorAll(".scene .inner").forEach((inner) => {
+        const h = [...inner.children].find((c) => c.classList.contains("h"));
+        if (!h) return;
+        const kids = [...inner.children].filter((c) => c !== h && !c.classList.contains("tag") && !/\bprop-/.test(c.className) && getComputedStyle(c).position === "absolute");
+        kids.forEach((c) => {
+          if (c.dataset.st === undefined) { c.dataset.st = c.style.top; c.dataset.sb = c.style.bottom; c.dataset.sh = c.style.height; }
+          c.style.top = c.dataset.st; c.style.bottom = c.dataset.sb; c.style.height = c.dataset.sh;
+        });
+        const hb = h.offsetTop + h.offsetHeight;
+        const below = kids.filter((c) => c.offsetTop >= hb - 4 && c.offsetHeight > 0);
+        if (!below.length) return;
+        const shift = Math.min(...below.map((c) => c.offsetTop)) - hb - SNAP_GAP;
+        if (shift <= 20) return;
+        below.map((c) => [c, c.offsetTop, c.offsetHeight]).forEach(([c, top, ht]) => {
+          c.style.top = top - shift + "px"; c.style.bottom = "auto";
+          if (c.offsetHeight !== ht) c.style.height = ht + "px";
+        });
+      });
+      if (DOODLE) { snap(); if (document.fonts) document.fonts.ready.then(snap); }
 
       // captions
       CAPS.forEach(([a, b, t]) => {
