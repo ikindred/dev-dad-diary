@@ -97,3 +97,11 @@ no Actions minutes, and `poll.py` still honors `hold epNN` and `pause` before it
    or still `"queued"` while `"paused"` is true; both are fine, stop). If it's still `"queued"` and not paused,
    dispatch the poller once more and check again after 2 minutes.
 5. Add to the final report when it posted (Manila time) or why it didn't.
+
+# Fallback runner (GitHub Actions)
+
+`.github/workflows/episode-fallback.yml` checks each slot about an hour after it (6:52 AM, 3:12 PM, 7:58 PM Manila).
+If that slot's topic line was already pushed (`state/topics.md` or `state/dl-topics.md`), it stops in seconds. If
+not, Claude Code makes the episode in Actions from `automation/prompts/<slot>.md` (same rules as above), starts
+`build.yml`, waits out the hold and starts `poll.yml`. "Run workflow" with a slot (and `force`) makes one on demand.
+It needs the repo secret `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY`.

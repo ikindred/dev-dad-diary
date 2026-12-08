@@ -6,3 +6,4 @@ __pycache__/
 .DS_Store
 episodes/_*/voice/
 episodes/_*/clips/
+.fallback-episode

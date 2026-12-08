@@ -1,0 +1,115 @@
+name: episode-fallback
+
+# Backup for the three Claude scheduled tasks (AI Dad Hacks 5:37 AM, Dad Lessons 1:57 PM, AI Dad Hacks 6:43 PM Manila).
+# About an hour after each slot it checks whether that slot's episode was pushed. If it was, it stops in seconds
+# (about 1 Actions minute). If not, Claude Code makes the episode here, then this job sees it through the 30-minute
+# hold and starts the poller. Run it by hand with "Run workflow" (slot + force) to make an episode now.
+# Needs one repo secret: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`) or ANTHROPIC_API_KEY.
+
+on:
+  schedule:
+    - cron: "52 22 * * *" # 6:52 AM Manila: morning AI Dad Hacks slot (5:37) not shipped?
+    - cron: "12 7 * * *" # 3:12 PM Manila: Dad Lessons slot (1:57) not shipped?
+    - cron: "58 11 * * *" # 7:58 PM Manila: evening AI Dad Hacks slot (6:43) not shipped?
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: Which episode to make
+        type: choice
+        options: [morning, afternoon, evening]
+        required: true
+      force:
+        description: Make it even if this slot's episode was already pushed today
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # pushes the episode
+  actions: write # starts build.yml and poll.yml
+  id-token: write # used by claude-code-action
+
+concurrency:
+  group: episode-fallback
+  cancel-in-progress: false
+
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 100
+
+      - name: Was this slot already shipped?
+        id: slot
+        env:
+          CRON: ${{ github.event.schedule }}
+          SLOT_IN: ${{ inputs.slot }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          python3 - <<'EOF'
+          import os, subprocess, datetime as dt
+          manila = dt.timezone(dt.timedelta(hours=8))
+          by_cron = {"52 22 * * *": "morning", "12 7 * * *": "afternoon", "58 11 * * *": "evening"}
+          slot = os.environ.get("SLOT_IN") or by_cron[os.environ["CRON"]]
+          start = {"morning": (5, 37), "afternoon": (13, 57), "evening": (18, 43)}[slot]
+          log = "state/dl-topics.md" if slot == "afternoon" else "state/topics.md"
+          since = dt.datetime.now(manila).replace(hour=start[0], minute=start[1], second=0, microsecond=0)
+          if since > dt.datetime.now(manila):
+              since -= dt.timedelta(days=1)
+          shipped = subprocess.run(["git", "log", "--since", since.isoformat(), "--format=%h %s", "--", log],
+                                   capture_output=True, text=True, check=True).stdout.strip()
+          run = os.environ.get("FORCE") == "true" or not shipped
+          print(f"slot={slot} since={since.isoformat()} shipped={shipped or 'nothing'} -> {'make it' if run else 'skip'}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"slot={slot}\nrun={'true' if run else 'false'}\n")
+          EOF
+
+      - uses: actions/setup-node@v7
+        if: steps.slot.outputs.run == 'true'
+        with:
+          node-version: 22
+
+      - name: Install tools for the checks
+        if: steps.slot.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install --quiet playwright pillow pytest
+          python3 -m playwright install --with-deps chromium
+
+      - name: Make the episode (Claude Code)
+        if: steps.slot.outputs.run == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Read automation/prompts/${{ steps.slot.outputs.slot }}.md and do exactly what it says.
+          claude_args: |
+            --max-turns 300
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash,WebSearch,WebFetch,Task,TodoWrite"
+
+      - name: See it through the hold, then start the poller
+        if: steps.slot.outputs.run == 'true'
+        run: |
+          [ -f .fallback-episode ] || { echo "No episode was pushed (a gate stopped the run); see the step above."; exit 0; }
+          EP=$(tr -d ' \n' < .fallback-episode); echo "episode: $EP"
+          due=""
+          for i in $(seq 1 30); do  # build + queue: up to 30 minutes
+            git fetch -q origin main
+            due=$(git show origin/main:state/autopost.json | python3 -c "import json,sys;e=json.load(sys.stdin)['episodes'].get('$EP') or {};print(e.get('due','') if e.get('status')=='queued' else '')")
+            [ -n "$due" ] && break; sleep 60
+          done
+          [ -n "$due" ] || { echo "$EP never got queued (did the build fail? Telegram has the link)."; exit 1; }
+          wait=$(( $(date -d "$due" +%s) + 60 - $(date +%s) )); echo "queued, due $due; waiting ${wait}s"
+          [ "$wait" -gt 0 ] && sleep "$wait"
+          for try in 1 2; do
+            gh workflow run poll.yml --ref main; sleep 150; git fetch -q origin main
+            status=$(git show origin/main:state/autopost.json | python3 -c "import json,sys;d=json.load(sys.stdin);e=d['episodes'].get('$EP',{});print('paused' if d.get('paused') else e.get('status',''))")
+            echo "status: $status"; [ "$status" != "queued" ] && exit 0
+          done
+          echo "$EP still queued after two polls"; exit 1
