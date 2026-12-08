@@ -1,0 +1,48 @@
+You are the scheduled AFTERNOON run of Kindred's Dad Lessons automation for the Dev Dad Diary channel. Read
+automation/scheduled/_setup.md first and follow it. Make exactly one new Dad Lessons episode (`"series": "dl"`, next
+free folder from ep201) that teaches parents one real baby thing, backed by official health sources, and push it.
+Health content: when in doubt, leave it out.
+
+Read AUTOMATION.md ("Dad Lessons automation" and "After the push"), CLAUDE.md, README "Dad Lessons rules" and
+"Fresh components". The repo already supports the "dl" series (coral pill, research footer, top safe zone,
+health-source and pedia checks).
+
+PICK THE TOPIC
+- If colic is NOT in state/dl-topics.md yet, make the colic episode (Kindred's pick). Use briefs/dl02-colic-plan.md as
+  the brief (claims table, scenes, narration, caption, verified block); use the next free episode folder and Dad
+  Lesson number. Re-fetch its sources (AAP Colic, NHS Colic, Johns Hopkins Colic) and try MedlinePlus 000978 and
+  Seattle Children's Colic as cross-checks; keep only claims the sources still back. Keep its deliberate choices: the
+  "take a break, lay baby on her back in the crib, step out a few minutes" beat and the "never shake a baby" card
+  (AAP); a weak or high-pitched cry, or one unlike baby's normal cry, is emergency agad (NHS), not pedia agad; no
+  treatments, feeding/formula changes, drops, probiotics, massage or swaddling. Make every scene type and illustration
+  fresh.
+- Otherwise, find what parents keep asking about babies 0–24 months with WebSearch (r/beyondthebump, r/NewParents,
+  r/daddit, r/ScienceBasedParenting, Philippine parenting threads; never log in; Reddit only says WHAT parents ask,
+  never backs a claim) and pick one NOT in state/dl-topics.md. Prefer topics where a Filipino term helps (lungad,
+  kabag, bungang-araw), said as "madalas na tawag". Skip medicines, doses, fever numbers, treatments, diagnosing,
+  vaccine debates.
+
+RESEARCH: primary sources only (AAP HealthyChildren.org, NIH NIDDK/MedlinePlus, CDC, WHO, NHS, DOH Philippines, PPS);
+hospital pages (Seattle Children's, Mayo Clinic, Cleveland Clinic, Johns Hopkins) only as cross-checks; build.py
+rejects hosts outside HEALTH_HOSTS (if hopkinsmedicine.org isn't there, add it as a cross-check host with a test, or
+drop it). Claim only what the sources say; if two differ, use the more cautious one. Claims table in briefs/epNNN.md
+and "verified" in episode.json ("pediaReview": "none (light-delivery disclaimer rule applies)").
+
+SHAPE (~45–55 s, 9:16, Taglish ~60/40 English-leading, numbers as English words): HOOK (vary it) → PROBLEM (dad moment
+with Kyra, she/her; mom drawn as a woman) → LESSON → RED FLAGS (short cards with source chips; "pedia agad") → SOURCES
+("Hindi hula. Research 'to." + numbered "📚 MGA PINAGBATAYAN · checked MM/YYYY" card + "📌 Links nasa description") →
+CTA (teal "PARA SIGURADO 💛 · Si pedia pa rin ang best na kausap. Iba-iba ang bawat baby. Research ang gabay, pedia ang
+may huling salita." + "Anong baby thing ang gusto mong ma-explain next?" + logo). Narration says once, warmly: "Dad
+research lang 'to, hindi kapalit ng pedia." and ends with "Follow the diary." No fear-bait, no tease. Post caption:
+the source links plus "Dad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni
+baby ang tanungin. 💛"
+
+GATES (all must pass or push nothing): a SEPARATE agent re-checks every claim, card, caption and narration line
+against the sources (apply fixes, drop what it can't confirm, fill verified.review); every tests/test_*.py passes;
+`python3 build.py epNNN --dry` has no warnings; `python3 scripts/frames.py epNNN`, then look at every frame and fix
+anything overlapping, cut off, empty, unreadable, off-center or touching the header; "autoPublish": true only if all
+passed. Then add the topic to state/dl-topics.md, commit, push to main.
+
+FINAL MESSAGE: episode id and title, the parent question it answers (and where you saw it asked, or "Kindred's
+pick"), the main sources, the review verdict, when it posted (Manila time) or why not, or which gate stopped the run
+and why.
