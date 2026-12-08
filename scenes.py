@@ -17,6 +17,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "povcard", "bagspread", "snapask", "packcheck", "nightmorning",
                "seesaw", "taskpile", "voicecup", "dutyboard", "sendshot",
                "memjar", "monthcal", "nightmic", "letterfold",
+               "onehand", "armmic", "standup3", "callread",
                "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard",
                "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote",
                "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote"]
@@ -89,6 +90,10 @@ REQUIRED = {
     "monthcal": ["days", "marks"],
     "nightmic": ["lines"],
     "letterfold": ["greet", "lines", "sign"],
+    "onehand": ["line", "typed"],
+    "armmic": ["lines"],
+    "standup3": ["rows"],
+    "callread": ["lines", "look"],
     "askcard": ["ask", "left", "right"],
     "shirtspot": ["spot"],
     "splitflow": ["left", "right"],
@@ -158,6 +163,10 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "monthcal.title": 16, "monthcal.marks": (1, 4), "monthcal.icon": 4, "monthcal.label": 16, "monthcal.stamp": 16,
     "nightmic.app": 20, "nightmic.lines": (1, 5), "nightmic.line": 34, "nightmic.chip": 22,
     "letterfold.tag": 20, "letterfold.greet": 20, "letterfold.lines": (1, 5), "letterfold.line": 32, "letterfold.sign": 16, "letterfold.note": 28,
+    "onehand.line": 26, "onehand.typed": 28, "onehand.chip": 20, "onehand.note": 20,
+    "armmic.app": 20, "armmic.lines": (1, 5), "armmic.line": 34, "armmic.chip": 22, "armmic.safe": 26,
+    "standup3.title": 22, "standup3.rows": (1, 3), "standup3.label": 10, "standup3.text": 26, "standup3.stamp": 14, "standup3.note": 28,
+    "callread.title": 24, "callread.names": (1, 3), "callread.name": 8, "callread.lines": (1, 3), "callread.line": 26, "callread.react": 4, "callread.chip": 22,
     "askcard.ask": 22, "askcard.side": 10, "askcard.sign": 2, "askcard.note": 24,
     "shirtspot.tag": 20, "shirtspot.chips": (0, 3), "shirtspot.chip": 16, "shirtspot.spot": 18, "shirtspot.thought": 24,
     "splitflow.title": 10, "splitflow.tag": 14, "splitflow.lines": (1, 3), "splitflow.line": 24,
@@ -756,6 +765,47 @@ def check_letterfold(scene, c):
     c.text(scene, "note", "", LIMITS["letterfold.note"], required=False)
 
 
+# ---------- AI Dad Hack #7 (ep107, one-handed standup): onehand, armmic, standup3, callread ----------
+def check_onehand(scene, c):
+    """A funny baby moment: the line rises, a laptop with a team chat, a baby's hand grabs dad's finger, gibberish types."""
+    c.text(scene, "line", "", LIMITS["onehand.line"])
+    c.text(scene, "typed", "", LIMITS["onehand.typed"])
+    c.text(scene, "chip", "", LIMITS["onehand.chip"], required=False)
+    c.text(scene, "note", "", LIMITS["onehand.note"], required=False)
+
+
+def check_armmic(scene, c):
+    """Dictation with a baby on one arm: a swaddled baby on the left, a phone on the right, the mic pulses, lines fill in, Send."""
+    c.text(scene, "app", "", LIMITS["armmic.app"], required=False)
+    _line_items(c, scene, "lines", LIMITS["armmic.lines"], LIMITS["armmic.line"])
+    c.text(scene, "chip", "", LIMITS["armmic.chip"], required=False)
+    c.text(scene, "safe", "", LIMITS["armmic.safe"], required=False)
+
+
+def check_standup3(scene, c):
+    """The reply as a standup: a long grey ramble squeezes into a card, three labeled rows flip in, a stamp, a note."""
+    c.text(scene, "title", "", LIMITS["standup3.title"], required=False)
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS["standup3.rows"])):
+        if not isinstance(r, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"label": "TODAY", "text": "Fixing the export bug."}')
+            continue
+        c.text(r, "label", f"rows[{i}].", LIMITS["standup3.label"])
+        c.text(r, "text", f"rows[{i}].", LIMITS["standup3.text"])
+    c.text(scene, "stamp", "", LIMITS["standup3.stamp"], required=False)
+    c.text(scene, "note", "", LIMITS["standup3.note"], required=False)
+
+
+def check_callread(scene, c):
+    """A video call: teammate tiles, the parent's tile with the baby on one arm, the lines light up as they are read, reactions."""
+    c.text(scene, "title", "", LIMITS["callread.title"], required=False)
+    if "names" in scene:
+        _line_items(c, scene, "names", LIMITS["callread.names"], LIMITS["callread.name"])
+    _line_items(c, scene, "lines", LIMITS["callread.lines"], LIMITS["callread.line"])
+    c.text(scene, "react", "", LIMITS["callread.react"], required=False)
+    c.text(scene, "chip", "", LIMITS["callread.chip"], required=False)
+    _looks(c, scene, ("look",), required=True)
+
+
 # ---------- Dad Lesson #1 (ep201, lungad vs suka): askcard, shirtspot, splitflow, facegrid, flagstack, refcard, pediacard ----------
 def check_askcard(scene, c):
     """The hook question, then two term tiles (teal left, coral right) and a not-equal sign that pops between them."""
@@ -1106,6 +1156,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "seesaw": check_seesaw, "taskpile": check_taskpile, "voicecup": check_voicecup, "dutyboard": check_dutyboard,
           "sendshot": check_sendshot,
           "memjar": check_memjar, "monthcal": check_monthcal, "nightmic": check_nightmic, "letterfold": check_letterfold,
+          "onehand": check_onehand, "armmic": check_armmic, "standup3": check_standup3, "callread": check_callread,
           "askcard": check_askcard, "shirtspot": check_shirtspot, "splitflow": check_splitflow, "facegrid": check_facegrid,
           "flagstack": check_flagstack, "refcard": check_refcard, "pediacard": check_pediacard,
           "checkcry": check_checkcry, "duskroom": check_duskroom, "ruleof3": check_ruleof3, "cuebaby": check_cuebaby,

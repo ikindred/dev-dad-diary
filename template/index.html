@@ -581,6 +581,73 @@
       .lf-seal { position: absolute; left: 480px; top: 1010px; width: 120px; height: 120px; border: 5px solid var(--ink); border-radius: 50%; background: var(--coral); color: #fff; font-size: 62px; line-height: 108px; text-align: center; opacity: 0; }
       .lf-note { position: absolute; left: 80px; top: 1215px; }
       .lf-note b { display: inline-block; padding: 10px 28px; border: 4px solid var(--ink); border-radius: 30px; background: #fff; font-family: "JetBrains Mono", monospace; font-size: 31px; font-weight: 500; opacity: 0; }
+      /* ---------- AI Dad Hack #7 (ep107, one-handed standup): onehand, armmic, standup3, callread ---------- */
+      .oh-ln { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; font-size: 96px; font-weight: 800; line-height: 1.06; }
+      .oh-ln .w { display: inline-block; } .oh-ln .w.ac { color: var(--teal); } .oh-ln .w.it { color: var(--coral); }
+      .oh-chip { position: absolute; left: 0; right: 0; top: 525px; text-align: center; }
+      .oh-chip b { display: inline-block; padding: 10px 26px; border: 4px solid var(--ink); border-radius: 30px; background: var(--amber); font-family: "JetBrains Mono", monospace; font-size: 34px; font-weight: 500; opacity: 0; }
+      .oh-lap { position: absolute; left: 110px; top: 630px; width: 860px; height: 500px; opacity: 0; }
+      .oh-scr { position: absolute; left: 60px; top: 0; width: 740px; height: 380px; border: 6px solid var(--ink); border-radius: 26px 26px 8px 8px; background: #fff; overflow: hidden; }
+      .oh-hd { height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 4px solid var(--ink); background: #e6f2ef; font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--muted); }
+      .oh-hd i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+      .oh-msg { position: absolute; left: 24px; right: 24px; top: 90px; padding: 14px 20px; border-radius: 18px; background: #fbe2da; font-size: 32px; font-weight: 800; line-height: 1.2; }
+      .oh-msg small { display: block; font-size: 22px; font-weight: 500; color: var(--muted); }
+      .oh-in { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 96px; border: 4px solid var(--ink); border-radius: 20px; display: flex; align-items: center; padding: 0 20px; font-family: "JetBrains Mono", monospace; font-size: 34px; white-space: nowrap; overflow: hidden; }
+      .oh-in span { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+      .oh-in u { display: inline-block; width: 4px; height: 44px; background: var(--ink); text-decoration: none; margin-left: 4px; vertical-align: middle; }
+      .oh-kb { position: absolute; left: 0; top: 380px; width: 860px; height: 70px; border: 6px solid var(--ink); border-radius: 0 0 40px 40px; background: #cfccc4; }
+      .oh-hand { position: absolute; left: 470px; top: 240px; width: 300px; height: 300px; opacity: 0; }
+      .oh-hand svg { width: 300px; height: 300px; overflow: visible; }
+      .oh-note { position: absolute; left: 70px; top: 1080px; }
+      .oh-note b { display: inline-block; padding: 14px 32px; border: 5px solid var(--coral); border-radius: 30px; background: #fff; color: var(--coral); font-size: 48px; font-weight: 800; opacity: 0; }
+      .am-sun { position: absolute; left: 70px; top: 300px; width: 200px; height: 200px; opacity: 0; }
+      .am-sun svg { width: 200px; height: 200px; overflow: visible; }
+      .am-chip { position: absolute; left: 300px; top: 330px; padding: 8px 20px; border: 3px solid var(--teal); border-radius: 22px; background: #fff; color: var(--teal); font-family: "JetBrains Mono", monospace; font-size: 28px; opacity: 0; }
+      .am-arm { position: absolute; left: 40px; top: 560px; width: 380px; height: 480px; opacity: 0; }
+      .am-arm svg { width: 380px; height: 480px; overflow: visible; }
+      .am-ph { position: absolute; left: 400px; top: 420px; width: 620px; height: 760px; border: 6px solid var(--ink); border-radius: 56px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .am-ph .am-hd { height: 84px; display: flex; align-items: center; justify-content: center; border-bottom: 4px solid var(--ink); font-size: 34px; font-weight: 800; color: var(--coral); }
+      .am-ph .am-tx { position: absolute; left: 22px; right: 22px; top: 110px; bottom: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+      .am-ph .am-l { align-self: flex-end; max-width: 540px; padding: 12px 18px; border: 3px solid var(--ink); border-radius: 20px 20px 4px 20px; background: #e6f2ef; font-size: 28px; font-weight: 500; line-height: 1.2; opacity: 0; }
+      .am-ph .am-l.am-ask { background: #f7d37a; font-weight: 800; }
+      .am-ph .am-bar { position: absolute; left: 20px; right: 20px; bottom: 22px; height: 104px; display: flex; align-items: center; gap: 14px; }
+      .am-ph .am-wv { flex: 1; height: 80px; border: 3px solid #cfccc4; border-radius: 40px; display: flex; align-items: center; justify-content: center; gap: 7px; }
+      .am-ph .am-wv s { display: block; width: 8px; height: 34px; border-radius: 4px; background: var(--teal); text-decoration: none; opacity: 0; }
+      .am-ph .am-mic { flex: none; position: relative; width: 92px; height: 92px; border: 4px solid var(--ink); border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+      .am-ph .am-mic svg { width: 40px; height: 56px; }
+      .am-ph .am-rg { position: absolute; left: -4px; top: -4px; width: 92px; height: 92px; border: 5px solid var(--teal); border-radius: 50%; opacity: 0; }
+      .am-ph .am-go { flex: none; width: 84px; height: 84px; border: 4px solid var(--ink); border-radius: 50%; background: var(--coral); color: #fff; font-size: 48px; font-weight: 800; line-height: 76px; text-align: center; opacity: 0; }
+      .am-safe { position: absolute; left: 40px; top: 1080px; padding: 10px 22px; border: 4px solid var(--ink); border-radius: 26px; background: #fff; box-shadow: 4px 5px 0 var(--ink); font-size: 32px; font-weight: 800; opacity: 0; }
+      .su-tag { position: absolute; left: 0; right: 0; top: 296px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 32px; color: var(--teal); letter-spacing: .08em; opacity: 0; }
+      .su-ram { position: absolute; left: 150px; top: 370px; width: 780px; height: 640px; padding: 30px 36px; border: 4px dashed #b9b5ab; border-radius: 26px; background: #fff; transform-origin: 50% 0%; opacity: 0; }
+      .su-ram i { display: block; height: 18px; margin: 0 0 20px; border-radius: 9px; background: #d8d5cd; }
+      .su-card { position: absolute; left: 90px; right: 90px; top: 370px; border: 5px solid var(--ink); border-radius: 34px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); padding: 26px 30px 30px; opacity: 0; }
+      .su-card .su-ti { display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 800; margin-bottom: 18px; }
+      .su-card .su-ti i { width: 26px; height: 26px; border-radius: 50%; background: var(--coral); display: block; border: 4px solid var(--ink); }
+      .su-row { display: flex; align-items: center; gap: 18px; margin-top: 16px; padding: 14px 16px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; opacity: 0; }
+      .su-row .su-lb { flex: none; width: 230px; padding: 10px 0; border-radius: 14px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 500; color: #fff; }
+      .su-row .su-tx { font-size: 36px; font-weight: 800; line-height: 1.1; }
+      .su-stamp { position: absolute; left: 0; right: 0; top: 850px; text-align: center; }
+      .su-stamp b { display: inline-block; padding: 12px 34px; border: 7px solid var(--teal); border-radius: 18px; background: rgba(255,255,255,.92); color: var(--teal); font-size: 72px; font-weight: 800; opacity: 0; }
+      .su-note { position: absolute; left: 80px; top: 1040px; }
+      .su-note b { display: inline-block; padding: 10px 28px; border: 4px solid var(--ink); border-radius: 30px; background: #fff; font-family: "JetBrains Mono", monospace; font-size: 31px; font-weight: 500; opacity: 0; }
+      .cr-win { position: absolute; left: 60px; right: 60px; top: 300px; height: 820px; border: 5px solid var(--ink); border-radius: 36px; background: #22262b; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .cr-win .cr-hd { height: 70px; display: flex; align-items: center; gap: 14px; padding: 0 28px; color: #fff; font-family: "JetBrains Mono", monospace; font-size: 28px; }
+      .cr-win .cr-hd .cr-rec { width: 20px; height: 20px; border-radius: 50%; background: var(--coral); display: block; }
+      .cr-win .cr-tiles { position: absolute; left: 22px; right: 22px; top: 76px; height: 180px; display: flex; gap: 16px; }
+      .cr-win .cr-t { position: relative; flex: 1; border-radius: 22px; background: #3a4048; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; opacity: 0; }
+      .cr-win .cr-t .cr-av { width: 92px; height: 92px; border-radius: 50%; border: 4px solid #15191c; color: #15191c; font-size: 44px; font-weight: 800; line-height: 84px; text-align: center; }
+      .cr-win .cr-t .cr-nm { color: #fff; font-size: 26px; font-weight: 500; }
+      .cr-win .cr-t .cr-re { position: absolute; right: 12px; top: 8px; font-size: 48px; opacity: 0; }
+      .cr-win .cr-me { position: absolute; left: 22px; right: 22px; top: 272px; height: 300px; border: 5px solid var(--teal); border-radius: 26px; background: #e6f2ef; overflow: hidden; }
+      .cr-win .cr-me svg { position: absolute; left: 40px; top: 6px; width: 300px; height: 290px; overflow: visible; }
+      .cr-win .cr-me .cr-you { position: absolute; left: 20px; bottom: 14px; padding: 4px 14px; border-radius: 12px; background: rgba(21,25,28,.75); color: #fff; font-size: 24px; }
+      .cr-win .cr-me .cr-wave { position: absolute; left: 380px; top: 110px; display: flex; gap: 8px; align-items: center; }
+      .cr-win .cr-me .cr-wave s { display: block; width: 12px; height: 60px; border-radius: 6px; background: var(--teal); text-decoration: none; }
+      .cr-win .cr-tp { position: absolute; left: 22px; right: 22px; top: 592px; bottom: 22px; border-radius: 22px; background: #fffdf6; padding: 16px 26px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+      .cr-win .cr-ln { font-size: 36px; font-weight: 800; line-height: 1.15; color: #b9b5ab; white-space: nowrap; }
+      .cr-chip { position: absolute; left: 0; right: 0; top: 1140px; text-align: left; padding-left: 80px; }
+      .cr-chip b { display: inline-block; padding: 12px 30px; border: 5px solid var(--teal); border-radius: 30px; background: #fff; color: var(--teal); font-size: 42px; font-weight: 800; opacity: 0; }
       /* ---------- Dad Lesson #1 (ep201, lungad vs suka): askcard, shirtspot, splitflow, facegrid, flagstack, refcard, pediacard ---------- */
       .ak-q { position: absolute; left: 60px; right: 60px; top: 330px; text-align: center; font-size: 104px; font-weight: 800; line-height: 1.05; opacity: 0; }
       .ak-q .ak-qm { display: inline-block; color: var(--coral); }
@@ -2174,6 +2241,159 @@ __AUDIO__
         slam(part(box, "lf-seal"), end + 0.5, 0);
         for (let a = end + 1.2; a < sc.end - 0.4; a += 1.1) tl.fromTo(part(box, "lf-seal"), { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ...NO }, a);
         if (sc.note) { const nb = box.querySelector(".lf-note b"); nb.textContent = sc.note; tl.fromTo(nb, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, Math.max(end + 0.8, t + (sc.noteAt ?? L * 0.75))); }
+      };
+
+      // ---------- AI Dad Hack #7 (ep107, one-handed standup): onehand, armmic, standup3, callread ----------
+      const MICSVG = '<svg viewBox="0 0 40 56"><rect x="11" y="2" width="18" height="32" rx="9" fill="#fff"/><path d="M4 24 C4 46 36 46 36 24 M20 42 L20 54 M11 54 L29 54" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
+      // onehand: a funny baby moment; the line rises, a laptop with the team chat, a baby's hand grabs dad's finger, gibberish types
+      BUILD.onehand = (sc, box, t) => {
+        const L = sc.end - t;
+        box.innerHTML = '<div class="oh-ln"></div>' + (sc.chip ? '<div class="oh-chip"><b></b></div>' : "")
+          + '<div class="oh-lap"><div class="oh-scr"><div class="oh-hd"><i style="background:#e2735a"></i><i style="background:#e9a23b"></i><i style="background:#0b6e75"></i><span style="margin-left:10px"># team-standup</span></div>'
+          + '<div class="oh-msg"><small>Lead · 8:55</small>Updates please! 🙏</div><div class="oh-in"><span></span><u></u></div></div><div class="oh-kb"></div>'
+          + '<div class="oh-hand"><svg viewBox="0 0 300 300"><g stroke="#15191c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
+          + '<path d="M40 300 L60 200 C66 170 90 160 120 166 L230 186 C250 190 252 214 232 218 L150 210" fill="#e0b48c"/>'
+          + '<path d="M150 210 L246 232 C266 236 262 262 242 260 L140 246" fill="#e0b48c"/>'
+          + '<g class="oh-bb"><path d="M170 120 C150 130 150 170 176 190 C196 206 232 200 236 176 C240 150 214 118 190 118 Z" fill="#f3c9a4"/>'
+          + '<path d="M184 196 C178 214 196 226 206 212 M204 200 C204 220 224 226 228 208" fill="#f3c9a4" stroke-width="6"/>'
+          + '<path d="M176 150 q8 -8 16 0 M202 146 q8 -8 16 0" fill="none" stroke-width="5"/><path d="M190 170 q12 12 24 0" fill="#e2735a" stroke-width="5"/>'
+          + '</g></g></svg></div></div>'
+          + (sc.note ? '<div class="oh-note"><b></b></div>' : "");
+        words(headline(part(box, "oh-ln"), sc.line), t + 0.1, 0.08);
+        if (sc.chip) { const c = box.querySelector(".oh-chip b"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, t + 0.6); }
+        const lap = part(box, "oh-lap"), hand = part(box, "oh-hand"), sp = box.querySelector(".oh-in span"), cur = box.querySelector(".oh-in u");
+        tl.fromTo(lap, { opacity: 0, y: 100 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.4);
+        tl.fromTo(hand, { opacity: 0, x: 160, y: 120, rotation: 12 }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.55, ease: "back.out(1.6)" }, t + 0.9);
+        for (let a = t + 1.1; a < sc.end - 0.4; a += 0.8) tl.fromTo(cur, { opacity: 1 }, { opacity: 0, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a);
+        // the gibberish types in bursts while the hand gets tugged
+        const typeAt = t + (sc.typeAt ?? Math.min(2, L * 0.3)), n = sc.typed.length;
+        sp.textContent = sc.typed;
+        const full = Math.min(620, n * 20.6);
+        const bursts = 4, span = Math.max(1.6, Math.min(4, L * 0.45));
+        for (let k = 0; k < bursts; k++) {
+          const a = typeAt + (k * span) / bursts;
+          tl.fromTo(sp, { width: (full * k) / bursts }, { width: (full * (k + 1)) / bursts, duration: span / bursts * 0.6, ease: "steps(" + Math.max(1, Math.round(n / bursts)) + ")" }, a);
+          tl.fromTo(hand, { x: 0, rotation: 0 }, { x: k % 2 ? 22 : -22, rotation: k % 2 ? 4 : -4, duration: 0.15, yoyo: true, repeat: 3, ...NO }, a);
+        }
+        tl.set(sp, { width: 0 }, t);
+        for (let a = typeAt + span + 0.4; a < sc.end - 0.5; a += 1.3) tl.fromTo(box.querySelector(".oh-bb"), { rotation: 0, transformOrigin: "190px 160px" }, { rotation: 6, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        if (sc.note) { const nb = box.querySelector(".oh-note b"); nb.textContent = sc.note; tl.fromTo(nb, { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.noteAt ?? L * 0.7)); }
+      };
+
+      // armmic: dictation with a baby on one arm; a morning sun, a swaddled baby on the left, a phone on the right,
+      // the mic is tapped and pulses, the dictated lines fill in as bubbles, the ask lands in amber, Send
+      BUILD.armmic = (sc, box, t) => {
+        const L = sc.end - t, n = sc.lines.length;
+        box.innerHTML = '<div class="am-sun"><svg viewBox="0 0 200 200"><g class="am-rays" stroke="#e9a23b" stroke-width="8" stroke-linecap="round">'
+          + [0, 45, 90, 135, 180, 225, 270, 315].map((d) => '<path d="M100 18 L100 40" transform="rotate(' + d + ' 100 100)"/>').join("")
+          + '</g><circle cx="100" cy="100" r="44" fill="#f7d37a" stroke="#15191c" stroke-width="6"/></svg></div>'
+          + '<div class="am-chip"></div>'
+          + '<div class="am-arm"><svg viewBox="0 0 380 480"><g stroke="#15191c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
+          + '<path d="M20 470 L40 330 C50 280 90 270 140 280 L330 320 C356 326 352 360 326 360 L160 350" fill="#e0b48c"/>'
+          + '<g class="am-bb"><path d="M70 300 C40 240 70 150 150 140 C240 130 300 200 300 260 C300 300 270 330 230 330 L120 330 C96 330 80 320 70 300 Z" fill="#bfe3df"/>'
+          + '<circle cx="170" cy="170" r="62" fill="#f3c9a4"/><path d="M146 168 q8 -8 16 0 M182 164 q8 -8 16 0" fill="none" stroke-width="5"/>'
+          + '<path d="M160 196 q12 10 24 0" fill="none" stroke-width="5"/><circle cx="134" cy="190" r="10" fill="#e2735a" stroke="none" opacity=".4"/><circle cx="206" cy="186" r="10" fill="#e2735a" stroke="none" opacity=".4"/>'
+          + '<path d="M150 112 C148 96 166 92 168 108" fill="none" stroke-width="5"/>'
+          + '<path class="am-hd" d="M250 230 C270 212 292 216 300 232 C306 246 290 256 276 250" fill="#f3c9a4" stroke-width="6"/></g></g></svg></div>'
+          + '<div class="am-ph"><div class="am-hd"></div><div class="am-tx"></div><div class="am-bar"><div class="am-wv">' + "<s></s>".repeat(16) + '</div>'
+          + '<div class="am-mic">' + MICSVG + '<div class="am-rg"></div></div><div class="am-go">↑</div></div></div>'
+          + (sc.safe ? '<div class="am-safe"></div>' : "");
+        box.querySelector(".am-ph .am-hd").textContent = sc.app || "Claude";
+        const sun = part(box, "am-sun"), arm = part(box, "am-arm"), ph = part(box, "am-ph"), mic = part(box, "am-mic"), rg = part(box, "am-rg"), tx = part(box, "am-tx");
+        tl.fromTo(sun, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, t + 0.1);
+        tl.fromTo(box.querySelector(".am-rays"), { rotation: 0, transformOrigin: "100px 100px" }, { rotation: 90, duration: Math.max(1, L - 0.2), ease: "none" }, t + 0.1);
+        tl.fromTo(arm, { opacity: 0, x: -160 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, t + 0.25);
+        tl.fromTo(ph, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t + 0.4);
+        if (sc.chip) { const c = part(box, "am-chip"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35 }, t + 0.7); }
+        // the baby rocks gently on the arm and reaches for the phone now and then
+        const bb = box.querySelector(".am-bb"), hd = box.querySelector(".am-hd");
+        for (let a = t + 1; a < sc.end - 0.5; a += 1.6) tl.fromTo(bb, { rotation: 0, transformOrigin: "180px 330px" }, { rotation: -3, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        for (let a = t + 1.6; a < sc.end - 0.5; a += 2.4) tl.fromTo(hd, { x: 0, y: 0 }, { x: 14, y: -10, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        const tap = t + (sc.micAt ?? Math.min(1.2, L * 0.15)), send = t + (sc.sendAt ?? L * 0.86);
+        tl.fromTo(mic, { scale: 1 }, { scale: 0.8, duration: 0.12, yoyo: true, repeat: 1, ...NO }, tap);
+        for (let a = tap + 0.3; a < send - 0.3; a += 1.1) tl.fromTo(rg, { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.7, duration: 1, ease: "power1.out", ...NO }, a);
+        box.querySelectorAll(".am-wv s").forEach((b, k) => {
+          tl.fromTo(b, { opacity: 0 }, { opacity: 1, duration: 0.1 }, tap + 0.2);
+          for (let a = tap + 0.3 + (k % 4) * 0.09; a < send - 0.3; a += 0.6) tl.fromTo(b, { scaleY: 1 }, { scaleY: 0.25 + ((k * 53) % 10) / 9, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+          tl.to(b, { opacity: 0, duration: 0.15 }, send);
+        });
+        sc.lines.forEach((ln, i) => {
+          const d = el("am-l" + (i === n - 1 && n > 1 ? " am-ask" : ""), mk(itemText(ln))); tx.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, itemAt(ln, sc, t, i, n, tap - t + 0.7, 0.75));
+        });
+        const go = part(box, "am-go");
+        tl.fromTo(go, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, send - 0.4);
+        tl.fromTo(go, { scale: 1 }, { scale: 0.8, duration: 0.12, yoyo: true, repeat: 1, ...NO }, send);
+        tl.to(tx, { y: -18, duration: 0.3 }, send + 0.1);
+        if (sc.safe) { const s = part(box, "am-safe"); s.textContent = sc.safe; tl.fromTo(s, { opacity: 0, scale: 0.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.safeAt ?? L * 0.9)); }
+      };
+
+      // standup3: the reply as a standup; a long grey ramble squeezes up into a card, three labeled rows flip in, a stamp, a note
+      BUILD.standup3 = (sc, box, t) => {
+        const L = sc.end - t, rows = sc.rows, cols = ["#0b6e75", "#e9a23b", "#e2735a"];
+        box.innerHTML = '<div class="su-tag"></div><div class="su-ram">' + "<i></i>".repeat(18) + '</div><div class="su-card"><div class="su-ti"><i></i><span></span></div></div>'
+          + (sc.stamp ? '<div class="su-stamp"><b></b></div>' : "") + (sc.note ? '<div class="su-note"><b></b></div>' : "");
+        part(box, "su-tag").textContent = "CLAUDE · REPLY";
+        tl.fromTo(part(box, "su-tag"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.1);
+        const ram = part(box, "su-ram"), card = part(box, "su-card");
+        box.querySelectorAll(".su-ram i").forEach((b, k) => { b.style.width = 55 + ((k * 37) % 45) + "%"; });
+        tl.fromTo(ram, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, t + 0.1);
+        tl.to(ram, { scaleY: 0.12, scaleX: 0.8, opacity: 0, duration: 0.6, ease: "power3.in" }, t + 1.1);
+        card.querySelector(".su-ti span").textContent = sc.title || "Standup update";
+        tl.fromTo(card, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, t + 1.55);
+        rows.forEach((r, i) => {
+          const d = el("su-row", '<div class="su-lb"></div><div class="su-tx"></div>'); card.appendChild(d);
+          d.querySelector(".su-lb").textContent = r.label; d.querySelector(".su-lb").style.background = cols[i % 3];
+          d.querySelector(".su-tx").innerHTML = mk(r.text);
+          tl.fromTo(d, { opacity: 0, rotationX: -90, transformOrigin: "50% 0%", transformPerspective: 900 }, { opacity: 1, rotationX: 0, duration: 0.45, ease: "back.out(1.6)" }, itemAt(r, sc, t, i, rows.length, 2.1, 0.45));
+        });
+        if (sc.stamp) { const st = box.querySelector(".su-stamp b"); st.textContent = sc.stamp; slam(st, t + (sc.stampAt ?? L * 0.6), -5); }
+        if (sc.note) { const nb = box.querySelector(".su-note b"); nb.textContent = sc.note; tl.fromTo(nb, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, t + (sc.noteAt ?? L * 0.78)); }
+        for (let a = t + L * 0.62; a < sc.end - 0.5; a += 1.5) tl.fromTo(card, { rotation: 0 }, { rotation: 0.8, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+      };
+
+      // callread: a video call; teammate tiles pop in, the parent's tile (baby on one arm, phone in hand) talks,
+      // the lines light up one by one as they are read, reactions float on the tiles, a chip
+      BUILD.callread = (sc, box, t) => {
+        const L = sc.end - t, names = sc.names || ["Ana", "Ben", "Jo"], av = ["#f7d37a", "#bfe3df", "#fbe2da"];
+        const hair = sc.look === "woman" ? '<path d="M100 40 C60 40 52 90 60 140 L70 140 C70 100 80 78 100 76 C130 76 150 96 152 140 L162 140 C170 90 150 40 100 40 Z" fill="#3a2e28"/>'
+          : '<path d="M62 92 C60 56 82 38 110 40 C140 42 158 62 154 92 C140 74 120 70 100 72 C84 74 72 80 62 92 Z" fill="#3a2e28"/>';
+        box.innerHTML = '<div class="cr-win"><div class="cr-hd"><i class="cr-rec"></i><span></span></div><div class="cr-tiles"></div>'
+          + '<div class="cr-me"><svg viewBox="0 0 300 290"><g stroke="#15191c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+          + '<path d="M20 290 C20 220 60 196 108 196 C160 196 200 220 200 290 Z" fill="#0b6e75"/>'
+          + '<circle cx="108" cy="110" r="56" fill="#e0b48c"/>' + hair
+          + '<path d="M90 108 l0 6 M126 108 l0 6" stroke-width="7"/><path class="cr-mo" d="M96 140 q12 10 24 0" fill="#e2735a" stroke-width="5"/>'
+          + '<g class="cr-bb"><path d="M120 290 C110 240 150 214 196 220 C240 226 250 270 240 290 Z" fill="#fbe2da"/><circle cx="196" cy="232" r="30" fill="#f3c9a4"/>'
+          + '<path d="M184 232 q6 -6 12 0 M200 230 q6 -6 12 0" fill="none" stroke-width="4"/></g>'
+          + '<rect class="cr-ph" x="236" y="120" width="54" height="94" rx="10" fill="#fff" stroke-width="5"/></g></svg>'
+          + '<div class="cr-wave">' + "<s></s>".repeat(6) + '</div><div class="cr-you">You</div></div><div class="cr-tp"></div></div>'
+          + (sc.chip ? '<div class="cr-chip"><b></b></div>' : "");
+        box.querySelector(".cr-hd span").textContent = sc.title || "Daily standup · 9:00";
+        const win = part(box, "cr-win"), tiles = part(box, "cr-tiles"), tp = part(box, "cr-tp");
+        tl.fromTo(win, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, t + 0.05);
+        for (let a = t + 0.6; a < sc.end - 0.4; a += 1) tl.fromTo(box.querySelector(".cr-rec"), { opacity: 1 }, { opacity: 0.2, duration: 0.3, yoyo: true, repeat: 1, ...NO }, a);
+        const tl0 = names.map((nm, i) => {
+          const d = el("cr-t", '<div class="cr-av"></div><div class="cr-nm"></div><div class="cr-re"></div>'); tiles.appendChild(d);
+          const s = itemText(nm); d.querySelector(".cr-av").textContent = s.charAt(0).toUpperCase(); d.querySelector(".cr-av").style.background = av[i % 3];
+          d.querySelector(".cr-nm").textContent = s; d.querySelector(".cr-re").textContent = sc.react || "👍";
+          tl.fromTo(d, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, t + 0.35 + i * 0.15);
+          return d;
+        });
+        const n = sc.lines.length, lines = sc.lines.map((ln) => { const d = el("cr-ln", mk(itemText(ln))); tp.appendChild(d); return d; });
+        const readAt = t + (sc.readAt ?? 0.9), share = Math.max(0.8, (L * 0.62 - (readAt - t)) / n);
+        const bars = box.querySelectorAll(".cr-wave s"), mo2 = box.querySelector(".cr-mo");
+        lines.forEach((d, i) => {
+          const a = typeof sc.lines[i] === "object" && sc.lines[i].at != null ? t + sc.lines[i].at : readAt + i * share;
+          tl.fromTo(d, { color: "#b9b5ab", x: 0 }, { color: "#15191c", x: 12, duration: 0.25 }, a);
+          if (i > 0) tl.to(lines[i - 1], { color: "#0b6e75", x: 0, duration: 0.25 }, a);
+        });
+        const lastL = sc.lines[n - 1], readEnd = (typeof lastL === "object" && lastL.at != null ? t + lastL.at : readAt + (n - 1) * share) + share;
+        tl.to(lines[n - 1], { color: "#0b6e75", x: 0, duration: 0.25 }, readEnd);
+        bars.forEach((b, k) => { for (let a = readAt + (k % 3) * 0.07; a < readEnd - 0.2; a += 0.5) tl.fromTo(b, { scaleY: 0.3 }, { scaleY: 0.5 + ((k * 41) % 10) / 12, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a); });
+        for (let a = readAt; a < readEnd - 0.2; a += 0.45) tl.fromTo(mo2, { scaleY: 1, transformOrigin: "108px 140px" }, { scaleY: 1.8, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a);
+        for (let a = t + 1.2; a < sc.end - 0.5; a += 1.8) tl.fromTo(box.querySelector(".cr-bb"), { y: 0 }, { y: -6, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        tl0.forEach((d, i) => { const re = d.querySelector(".cr-re"); tl.fromTo(re, { opacity: 0, y: 30, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(3)" }, readEnd + 0.1 + i * 0.25); });
+        if (sc.chip) { const c = box.querySelector(".cr-chip b"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.4)" }, t + (sc.chipAt ?? Math.max(readEnd + 0.6, L * 0.75))); }
       };
 
       // ---------- Dad Lesson #2 (ep202, colic). Each Dad Lessons episode owns its scene types (check_fresh). ----------

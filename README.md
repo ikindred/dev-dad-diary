@@ -527,6 +527,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep104 (#4, night-before bag check) | `povcard`, `bagspread`, `snapask`, `packcheck`, `nightmorning` |
 | ep105 (#5, two-parent to-do split) | `seesaw`, `taskpile`, `voicecup`, `dutyboard`, `sendshot` |
 | ep106 (#6, one-month letter) | `memjar`, `monthcal`, `nightmic`, `letterfold` |
+| ep107 (#7, one-handed standup) | `onehand`, `armmic`, `standup3`, `callread` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -908,6 +909,67 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "letter", "type": "letterfold", "tag": "FROM PAPA · MONTH 1", "greet": "Dear anak,",
  "lines": ["On day 3 you held my finger,", "and I forgot I was tired."], "sign": "— Papa",
  "note": "Read it. Fix what's off. ✍️", "captions": ["Ayun: isang sulat para sa kanya.", "Binasa ko, inayos ang mali."]}
+```
+
+#### `onehand`: a funny baby moment, a laptop with the team chat, a baby's hand grabs dad's finger, gibberish types
+
+| Field | Meaning |
+| --- | --- |
+| `line` | The headline, up to 26 characters (`*teal*`, `_coral_`). |
+| `typed` | The gibberish that types into the chat input in bursts, up to 28 characters; `typeAt` sets when. |
+| `chip` | Optional chip under the headline, up to 20 characters. |
+| `note` | Optional coral chip under the laptop, up to 20 characters; `noteAt` sets when. |
+
+```json
+{"id": "hook", "type": "onehand", "line": "Standup in *5 minutes.*", "chip": "⏰ 8:55 AM",
+ "typed": "asdfg;;; kkkkk nnnn 👶", "note": "One hand. 😅", "captions": ["Standup in 5 minutes.", "Ayan ang result."]}
+```
+
+#### `armmic`: dictation with a baby on one arm, a morning sun, the mic pulses, dictated bubbles fill in, Send
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 5 dictated lines, up to 34 characters each (text or `{"text", "at"}`); the last one is the ask (amber). English: dictation has no Tagalog. |
+| `app` | Optional phone title, up to 20 characters (default `Claude`). |
+| `chip` | Optional chip beside the sun, up to 22 characters. |
+| `safe` | Optional safety chip under the baby, up to 26 characters; `safeAt` sets when. |
+| `micAt`, `sendAt` | When the mic is tapped and when the send arrow is pressed. |
+
+```json
+{"id": "dictate", "type": "armmic", "chip": "🎙️ DICTATION · EN", "micAt": "c0+1",
+ "lines": ["Yesterday I finished the login.", "Turn this into a 3-line standup:"], "sendAt": "c1+2",
+ "safe": "🔒 No client secrets", "captions": ["Claude app, tap the mic.", "Turn this into a 3-line standup."]}
+```
+
+#### `standup3`: the reply as a standup, a grey ramble squeezes into a card, three labeled rows flip in, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `rows` | 1 to 3 rows `{"label", "text", "at"}`: label up to 10 characters (teal, amber, coral), text up to 26. |
+| `title` | Optional card title, up to 22 characters (default `Standup update`). |
+| `stamp` | Optional stamp, up to 14 characters; `stampAt` sets when. |
+| `note` | Optional chip under the card, up to 28 characters; `noteAt` sets when. |
+
+```json
+{"id": "reply", "type": "standup3", "rows": [{"label": "YESTERDAY", "text": "Finished the login page."},
+ {"label": "TODAY", "text": "Fixing the export bug."}, {"label": "BLOCKER", "text": "Waiting on design files."}],
+ "stamp": "3 LINES ✓", "note": "Read it. Fix what's off. ✍️", "captions": ["Ayun: three lines.", "Claude can make mistakes."]}
+```
+
+#### `callread`: a video call, teammate tiles, the parent's tile with the baby, lines light up as read, reactions
+
+| Field | Meaning |
+| --- | --- |
+| `look` | Who the parent in the big tile is: `"man"` or `"woman"` (required). |
+| `lines` | 1 to 3 lines, up to 26 characters each (text or `{"text", "at"}`), lit one by one from `readAt`. |
+| `names` | Optional 1 to 3 teammate names, up to 8 characters (default Ana, Ben, Jo). |
+| `title` | Optional call title, up to 24 characters. |
+| `react` | Optional reaction emoji on each teammate tile once the reading ends. |
+| `chip` | Optional chip under the call, up to 22 characters; `chipAt` sets when. |
+
+```json
+{"id": "call", "type": "callread", "look": "man", "lines": ["Yesterday: login, done.", "Today: the export bug."],
+ "react": "👍", "chip": "Walang typing ✓", "captions": ["Basahin lang, karga si baby.", "Walang typing."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

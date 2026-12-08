@@ -8,3 +8,4 @@
 | ep104 | 2026-12-07 | home logistics | Night-before diaper bag check: one photo of everything on the bed → what's missing, pack tonight vs. grab in the morning | Claude app (+ → Camera, free plan) |
 | ep105 | 2026-12-08 | parent teamwork | Talk the day out in voice mode over coffee → to-dos split between both WFH parents around their meetings, shared tasks marked; screenshot to partner | Claude app voice mode (free plan, sound wave icon) |
 | ep106 | 2026-12-08 | milestones & memories | After she sleeps, tap the mic and say the month's moments → a short letter to the baby for her monthsary; read, fix, screenshot to her album | Claude app dictation (free plan, mic icon) |
+| ep107 | 2026-12-09 | work-from-home parent | Standup in five minutes with the baby on one arm: tap the mic, ramble the update → 3-line standup (Yesterday, Today, Blocker) read aloud on the call | Claude app dictation (free plan, mic icon) |

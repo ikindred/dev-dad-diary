@@ -1,0 +1,329 @@
+{
+  "number": 107,
+  "title": "AI Dad Hack #7: Standup in five minutes, baby on one arm, so I said my update out loud and Claude made it three lines",
+  "series": "adh",
+  "seriesNumber": 7,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Baby on one arm. *Standup* in _3 lines._",
+    "note": "Claude app · free plan · mic icon"
+  },
+  "caption": "Standup in five minutes and my daughter would not let go of my hand. I tapped the mic in the Claude app, said my update out loud, and Claude turned it into three lines I just read on the call. Free plan.\n\nPrompt:\n\"Turn this into a 3-line standup update: Yesterday, Today, Blocker. Short and plain, one line each. Here's my update: [say it out loud]\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "onehand",
+      "line": "Standup in *5 minutes.*",
+      "chip": "⏰ 8:55 AM",
+      "typed": "asdfg;;; kkkkk nnnn 👶",
+      "typeAt": "c0+2",
+      "note": "One hand. 😅",
+      "noteAt": "c1+0.6",
+      "captions": [
+        {
+          "say": "[laughs] Nine AM standup, five minutes na lang, and si baby, ayaw bitawan ang kamay ko.",
+          "show": "*9 AM standup,* 5 minutes. Si baby, *ayaw bumitaw.*"
+        },
+        {
+          "say": "Isang kamay, nagta-type ng update? Ayan ang result.",
+          "show": "Isang kamay, nagta-type? *Ayan ang result.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230
+        }
+      ]
+    },
+    {
+      "id": "dictate",
+      "type": "armmic",
+      "transition": "fade",
+      "chip": "🎙️ DICTATION · EN",
+      "micAt": "c0+1.6",
+      "lines": [
+        {
+          "text": "Yesterday I finished the login.",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "Today, um, the export bug.",
+          "at": "c1+1.6"
+        },
+        {
+          "text": "Still waiting on the design files.",
+          "at": "c1+2.8"
+        },
+        {
+          "text": "Turn this into a 3-line standup:",
+          "at": "c2+0.2"
+        },
+        {
+          "text": "Yesterday, Today, Blocker.",
+          "at": "c2+1.6"
+        }
+      ],
+      "sendAt": "c2+3.2",
+      "safe": "🔒 No client secrets",
+      "safeAt": "c3",
+      "captions": [
+        {
+          "say": "Kaya binuksan ko ang Claude app, tapos tinap ko ang mic.",
+          "show": "*Claude app,* tap the *mic.*"
+        },
+        {
+          "say": "Kinuwento ko lang, in English, kahit magulo: ano'ng natapos kahapon, ano'ng gagawin today, saan ako stuck.",
+          "show": "Kinuwento ko, *in English,* kahit magulo."
+        },
+        {
+          "say": "Then: turn this into a three-line standup. Yesterday, today, blocker.",
+          "show": "*Turn this into a 3-line standup.*"
+        },
+        {
+          "say": "Pero walang client secrets, ha. Sundin ang AI rules ng company niyo.",
+          "show": "No client secrets. *Sundin ang AI rules ng company.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "endAt": "c1+3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1+3",
+          "endAt": "c3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "type": "standup3",
+      "transition": "fade",
+      "title": "Standup update",
+      "rows": [
+        {
+          "label": "YESTERDAY",
+          "text": "Finished the login page.",
+          "at": "c0+1"
+        },
+        {
+          "label": "TODAY",
+          "text": "Fixing the export bug.",
+          "at": "c0+2"
+        },
+        {
+          "label": "BLOCKER",
+          "text": "Waiting on design files.",
+          "at": "c0+3"
+        }
+      ],
+      "stamp": "3 LINES ✓",
+      "stampAt": "c1+0.4",
+      "note": "Read it. Fix what's off. ✍️",
+      "noteAt": "c2",
+      "captions": [
+        {
+          "say": "Ayun. Tatlong linya: yesterday, today, blocker.",
+          "show": "Ayun: *three lines.* Yesterday, today, blocker."
+        },
+        {
+          "say": "Yung magulo kong kwento, malinaw na.",
+          "show": "Yung magulo kong kwento, *malinaw na.*"
+        },
+        {
+          "say": "Binasa ko muna at inayos ang mali, kasi Claude can make mistakes.",
+          "show": "Binasa, inayos ang mali. *Claude can make mistakes.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "type": "callread",
+      "transition": "fade",
+      "title": "Daily standup · 9:00",
+      "look": "man",
+      "names": [
+        "Ana",
+        "Ben",
+        "Jo"
+      ],
+      "lines": [
+        "Yesterday: login, done.",
+        "Today: the export bug.",
+        "Blocker: design files."
+      ],
+      "readAt": "c0+1",
+      "react": "👍",
+      "chip": "Walang typing ✓",
+      "chipAt": "c1+0.4",
+      "captions": [
+        {
+          "say": "Pag-join ko sa call, binasa ko lang, habang karga ko siya.",
+          "show": "Join the call, *basahin lang,* karga si baby."
+        },
+        {
+          "say": "[relieved] Walang typing. Walang gibberish.",
+          "show": "*Walang typing.* Walang gibberish."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment your funniest baby-on-a-call moment."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan. Claude app. Mic icon.",
+          "show": "Free plan. Claude app. *Mic icon.*"
+        },
+        {
+          "say": "Comment: ano ang pinaka-funny na nangyari sa work call mo dahil kay baby?",
+          "show": "*Comment your funniest baby-on-a-call moment.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-08",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: start a new chat, tap the mic icon on the right of the chat input (dictation; English, other languages in beta, no Tagalog), say the update and the request, then tap the send arrow; read the reply aloud on the call",
+    "sources": [
+      {
+        "title": "Claude help: Use dictation on Claude Mobile (all plans incl. Free; mic icon on the right of the chat input; languages)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude help: What are some things I can use Claude for? (concise summaries of conversations; draft a text message or an email)",
+        "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Dictation works in the Claude iOS and Android apps on every plan, Free included",
+      "You start it with the microphone icon on the right of the chat input; the words appear as text and you send them with the arrow",
+      "Dictation has no Tagalog, so the dictated update and request are in English",
+      "Given a spoken, messy update, Claude can draft a short 3-line standup (Yesterday, Today, Blocker)",
+      "Claude can make mistakes, so read the reply and fix what's off before using it",
+      "Reading it aloud on the call is the parent's own step; no copy button or other app feature is claimed",
+      "'No client secrets, follow your company's AI rules' is advice, not a Claude feature",
+      "No paid plan, connector or sponsorship; no medical or money advice; ChatGPT not claimed; no speed or accuracy claims"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-08",
+      "result": "CONFIRMED. All claims TRUE against support.claude.com 10065434 (dictation on all plans incl. Free, iOS/Android, mic on the right of the chat input, text appears then send arrow, no Tagalog, non-English in beta), 7996845 (concise summaries of conversations; drafts text messages and emails) and 8525154 (Claude can make mistakes). No copy-button, speed, accuracy, ChatGPT, paid, medical or money claims; baby she/her or neutral 'siya'; caption story ~205 chars + Prompt + hashtag; comment question then 'And follow the diary.'; no tease. Optional fix applied: the dictated request on screen now names the format (Yesterday, Today, Blocker) to match the caption prompt."
+    }
+  }
+}
