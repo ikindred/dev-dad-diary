@@ -3,3 +3,4 @@
 | Episode | Date | Topic | Parent question seen at | Main sources |
 | --- | --- | --- | --- | --- |
 | ep201 | 2026-12-07 | Lungad is not suka (spit-up vs vomit) | First topic set by AUTOMATION.md and the series brief; a common question on r/NewParents and r/beyondthebump | AAP HealthyChildren.org, NIH (NIDDK, MedlinePlus, NCBI), NHS, Mayo Clinic, Seattle Children's |
+| ep202 | 2026-12-08 | Colic (iyak nang iyak, rule of threes, soothing, parent break, red flags) | Kindred's pick (claude.ai Project doc episodes/dl02-colic.md) | AAP HealthyChildren.org, NHS, NIH MedlinePlus, Seattle Children's |

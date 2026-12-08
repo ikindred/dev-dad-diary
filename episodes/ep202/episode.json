@@ -1,0 +1,390 @@
+{
+  "number": 202,
+  "title": "Dad Lesson #2: Iyak nang iyak? Baka colic.",
+  "series": "dl",
+  "seriesNumber": 2,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Iyak nang iyak? Baka *colic.*",
+    "note": "Dad research · AAP, NHS, NIH"
+  },
+  "caption": "Busog, malinis ang diaper, pero iyak pa rin nang iyak? Here's what I learned about colic, from official health sources. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nKung sobrang pagod ka na: ipakarga muna si baby sa iba, o ihiga siya nang patihaya sa crib at lumabas muna ng ilang minuto. Humingi ng tulong. Never shake a baby.\n\nSources:\n- AAP HealthyChildren.org, Colic Relief Tips for Parents: https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Colic.aspx\n- NHS, Colic: https://www.nhs.uk/conditions/colic/\n- NIH MedlinePlus, Colic and crying (self-care): https://medlineplus.gov/ency/patientinstructions/000753.htm\n- Seattle Children's, Crying baby (before 3 months old): https://www.seattlechildrens.org/conditions/a-z/crying-baby---before-3-months-old/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "checkcry",
+      "ask": "Iyak pa rin?",
+      "checks": [
+        {
+          "text": "Busog",
+          "at": "c0+0.2"
+        },
+        {
+          "text": "Malinis diaper",
+          "at": "c0+0.8"
+        }
+      ],
+      "cryAt": "c1",
+      "captions": [
+        "Busog, malinis ang diaper,",
+        {
+          "say": "pero iyak pa rin nang iyak?",
+          "show": "pero *iyak pa rin nang iyak?*"
+        }
+      ]
+    },
+    {
+      "id": "dusk",
+      "type": "duskroom",
+      "tag": "TUWING GABI",
+      "time": "6:00 PM",
+      "bubble": "Ano'ng mali?",
+      "bubbleAt": "c0+1.2",
+      "chip": "🔍 So I looked it up",
+      "chipAt": "c1",
+      "captions": [
+        {
+          "say": "[sighs] Six p.m., iyak na naman si Kyra.",
+          "show": "Six p.m., iyak na naman si Kyra."
+        },
+        "So I looked it up."
+      ]
+    },
+    {
+      "id": "rule",
+      "type": "ruleof3",
+      "title": "COLIC?",
+      "note": "Healthy baby · walang halatang dahilan",
+      "noteAt": "c1",
+      "tiles": [
+        {
+          "big": "3+",
+          "label": "ORAS / ARAW",
+          "at": "c2"
+        },
+        {
+          "big": "3",
+          "label": "ARAW / LINGGO",
+          "at": "c3"
+        },
+        {
+          "big": "1+",
+          "label": "LINGGO",
+          "at": "c3+1.2"
+        }
+      ],
+      "src": "NHS",
+      "srcAt": "c3+1.8",
+      "captions": [
+        {
+          "say": "Baka colic.",
+          "show": "Baka *colic.*"
+        },
+        "Healthy baby, walang halatang dahilan,",
+        "more than three hours a day,",
+        "three days a week, for at least a week."
+      ]
+    },
+    {
+      "id": "signs",
+      "type": "cuebaby",
+      "line": "Madalas sa *hapon o gabi.*",
+      "cues": [
+        {
+          "text": "Pulang mukha",
+          "at": "c1"
+        },
+        {
+          "text": "Kuyom ang kamao",
+          "at": "c1+1"
+        },
+        {
+          "text": "Tuhod sa tiyan",
+          "at": "c2"
+        },
+        {
+          "text": "Arko ang likod",
+          "at": "c2+1.1"
+        }
+      ],
+      "src": "NHS · AAP",
+      "srcAt": "c2+1.8",
+      "captions": [
+        "Madalas sa hapon o gabi.",
+        "Pulang mukha, kuyom ang kamao,",
+        "tuhod sa tiyan, o naka-arko ang likod."
+      ]
+    },
+    {
+      "id": "months",
+      "type": "monthpath",
+      "line": "Hindi forever 'to.",
+      "from": "ILANG LINGGO",
+      "fromAt": "c0",
+      "to": "3–4 MONTHS",
+      "toAt": "c0+1.6",
+      "note": "Exact cause? Di pa alam.",
+      "noteAt": "c0+2.6",
+      "src": "AAP · NHS · NIH",
+      "captions": [
+        {
+          "say": "Good news: usually nawawala by three to four months.",
+          "show": "Good news: usually nawawala by *three to four months.*"
+        }
+      ]
+    },
+    {
+      "id": "soothe",
+      "type": "soothekit",
+      "title": "Paano i-*handle?*",
+      "tools": [
+        {
+          "icon": "hold",
+          "text": "Karga + hele",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "noise",
+          "text": "White noise, fan",
+          "at": "c1"
+        },
+        {
+          "icon": "pacifier",
+          "text": "Pacifier",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · NHS",
+      "srcAt": "c2+0.8",
+      "captions": [
+        "Try karga at hele,",
+        "white noise gaya ng fan,",
+        "o pacifier."
+      ]
+    },
+    {
+      "id": "papa",
+      "type": "breakcard",
+      "tag": "PARA SA'YO, PAPA",
+      "steps": [
+        {
+          "text": "Pakarga muna sa iba",
+          "at": "c0+1"
+        },
+        {
+          "text": "Ihiga nang patihaya sa crib",
+          "at": "c1"
+        },
+        {
+          "text": "Lumabas ng ilang minuto",
+          "at": "c2"
+        }
+      ],
+      "warn": "HUWAG I-SHAKE SI BABY",
+      "warnAt": "c3",
+      "src": "AAP",
+      "captions": [
+        "Pag sobra na, Papa, ipakarga muna siya.",
+        "Mag-isa? Ihiga siya nang patihaya sa crib,",
+        "lumabas ng ilang minuto.",
+        {
+          "say": "Pero huwag na huwag siyang i-shake.",
+          "show": "Pero *huwag na huwag* siyang i-shake."
+        }
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "alertladder",
+      "title": "RED FLAGS",
+      "tiers": [
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "src": "NHS",
+          "labelAt": "c1",
+          "flags": [
+            {
+              "text": "Mahina o matinis na iyak",
+              "at": "c0+0.3"
+            },
+            {
+              "text": "Iba sa normal niyang iyak",
+              "at": "c0+1.3"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "pedia",
+          "src": "NHS",
+          "labelAt": "c4",
+          "flags": [
+            {
+              "text": "Hindi bumibigat nang tama",
+              "at": "c2"
+            },
+            {
+              "text": "Colic pa after 4 months",
+              "at": "c3"
+            },
+            {
+              "text": "Walang umeepekto",
+              "at": "c3+1.5"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        "Mahina, matinis, o kakaibang iyak?",
+        {
+          "say": "Emergency agad.",
+          "show": "*Emergency agad.*"
+        },
+        "Hindi bumibigat nang tama,",
+        "colic pa after four months, o walang umeepekto?",
+        {
+          "say": "Pedia agad.",
+          "show": "*Pedia agad.*"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "shelfrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "books": [
+        {
+          "name": "AAP",
+          "detail": "HealthyChildren.org",
+          "at": "c1+0.1"
+        },
+        {
+          "name": "NHS",
+          "detail": "Colic",
+          "at": "c1+0.6"
+        },
+        {
+          "name": "NIH MedlinePlus",
+          "detail": "Colic and crying",
+          "at": "c1+1.1"
+        },
+        {
+          "name": "Seattle Children's",
+          "detail": "Crying baby",
+          "at": "c1+1.6"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, NIH, Seattle Children's.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "heartnote",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, pedia ang may huling salita.",
+          "at": "c2"
+        }
+      ],
+      "stamp": "CHECK MUNA ✓",
+      "stampAt": "c1",
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        "Bago tawaging colic, ipa-check muna kay pedia.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-08",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Colic Relief Tips for Parents",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Colic.aspx"
+      },
+      {
+        "title": "NHS: Colic",
+        "url": "https://www.nhs.uk/conditions/colic/"
+      },
+      {
+        "title": "NIH MedlinePlus: Colic and crying - self-care",
+        "url": "https://medlineplus.gov/ency/patientinstructions/000753.htm"
+      },
+      {
+        "title": "Seattle Children's: Crying Baby - Before 3 Months Old (cross-check)",
+        "url": "https://www.seattlechildrens.org/conditions/a-z/crying-baby---before-3-months-old/"
+      }
+    ],
+    "claims": [
+      "1. Colic is when a healthy baby cries a lot with no obvious cause [NHS 'Colic is when a baby cries a lot but there's no obvious cause', 'otherwise healthy'; MedlinePlus 'provider needs to make sure your baby does not have other medical problems']",
+      "2. Pattern: more than three hours a day, three days a week, for at least a week [NHS 'more than 3 hours a day, 3 days a week for at least 1 week'; MedlinePlus and Seattle Children's give the 3-hours part]",
+      "3. Often in the afternoon or evening [NHS 'afternoon and evening'; AAP '6 p.m. and midnight', 'worse in the early evening'; MedlinePlus 'fussier in the evenings']",
+      "4. Signs: red face, clenched fists, knees brought up to the tummy or back arched, hard to settle [NHS (all); AAP 'pulling up their legs'; MedlinePlus fists and legs curl up; Seattle Children's 'very hard to comfort']",
+      "5. Can start when the baby is a few weeks old [NHS 'a few weeks old'; AAP 'between the second and fourth weeks'; MedlinePlus 'about 3 weeks']",
+      "6. Usually goes away by three to four months [NHS 'usually stops by ... 3 to 4 months'; AAP 'stops by 3 to 4 months' (can last until 6); MedlinePlus 'outgrow colic by 3 to 4 months']",
+      "7. The exact cause isn't known [NHS; AAP 'no definite explanation'; MedlinePlus 'exact cause of colic is unknown']",
+      "8. Soothe: hold her and rock her (karga + hele) [AAP 'Rock your baby'; NHS 'hold or cuddle', 'gently rock'; MedlinePlus]",
+      "9. Soothe: white noise, e.g. an electric fan [AAP 'a fan or a white-noise machine'; NHS 'gentle white noise'; MedlinePlus]",
+      "10. Soothe: a pacifier [AAP 'Introduce a pacifier'; MedlinePlus; Seattle Children's]",
+      "11. Parent: when it's too much, let someone else (mom or family) hold her [AAP 'have a family member or a friend look after the baby'; NHS 'Ask for support'; MedlinePlus 'ask family members or friends to help']",
+      "12. If alone: lay her on her back in the crib and leave the room for a few minutes [AAP 'lay the baby on their back in the crib or another safe place', 'leave the room for a few minutes']",
+      "13. Never shake a baby (spoken, on the warning card and in the caption) [AAP 'a baby should never be shaken'; Seattle Children's 'Never Shake a Baby']",
+      "14. Red flag, emergency agad: weak or high-pitched cry, or a cry that doesn't sound like her normal cry [NHS 'Go to A&E or call 999 if']",
+      "15. Red flag, pedia agad: not putting on weight as expected, colic symptoms still after four months, or nothing seems to work [NHS 'Call NHS 111 or see a GP if' list; said as 'pedia agad', the more cautious framing]",
+      "16. Check with the pedia before calling it colic [AAP 'consult your pediatrician to make sure that the crying is not related to any serious medical condition'; MedlinePlus 'provider needs to make sure your baby does not have other medical problems']",
+      "17. Caption: tell someone and get help if it's too much [AAP 'let your own doctor know if you are feeling depressed'; NHS; MedlinePlus 'Get help right away']"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-08",
+      "result": "PASS WITH FIXES, fixes applied. A separate agent that did not write the episode fetched all four sources (AAP Colic Relief Tips, NHS Colic, MedlinePlus Colic and crying self-care, Seattle Children's Crying Baby before 3 months) and confirmed all 17 claims, every card, chip and narration line; urgency tiers are not weaker than NHS; no treatments, no fear-bait, caption URLs correct. Required fixes applied: rule-of-threes chip now says NHS only (AAP has no such rule); claim 1 MedlinePlus quote corrected to the line on the page; claim 13 Seattle quote corrected. Optional fixes taken: 'Tupi ang tuhod' became 'Tuhod sa tiyan' / 'itinataas ang tuhod sa tiyan' (NHS: knees up to their tummy); 'Hindi tumataba' became 'Hindi bumibigat nang tama' (NHS: not putting on weight as expected). Johns Hopkins (in the original plan) did not load and was dropped. Narration was then trimmed for length and the same reviewer re-checked every changed spoken line against the sources: PASS, no fixes required (claim 13 trimmed to match what is now said)."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

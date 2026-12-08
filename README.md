@@ -527,6 +527,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep104 (#4, night-before bag check) | `povcard`, `bagspread`, `snapask`, `packcheck`, `nightmorning` |
 | ep105 (#5, two-parent to-do split) | `seesaw`, `taskpile`, `voicecup`, `dutyboard`, `sendshot` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
+| ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -938,6 +939,130 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "pedia", "type": "pediacard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
+ "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
+```
+
+#### `checkcry`: check chips tick in, then a crying baby doodle and the question (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `checks` | 1 to 3 `{"text": up to 16, "at"}`, each with a ✓. |
+| `ask`, `cryAt` | The question, up to 22 characters (its `?` wobbles); tears, sound waves and the question start at `cryAt`. |
+
+```json
+{"id": "hook", "type": "checkcry", "ask": "Iyak pa rin?", "checks": [{"text": "Busog", "at": "c0"}], "cryAt": "c1",
+ "captions": ["Busog na.", "Pero iyak pa rin?"]}
+```
+
+#### `duskroom`: a sunset window, a wall clock, a shaking crib, a thought bubble and a chip
+
+| Field | Meaning |
+| --- | --- |
+| `time` | Clock label, up to 8 characters (`6:00 PM`). The sky darkens and the moon rises across the scene. |
+| `tag` | Optional small label on top, up to 20. |
+| `bubble`, `bubbleAt` | Optional thought bubble, up to 20. `chip`, `chipAt` optional small chip, up to 24. |
+
+```json
+{"id": "dusk", "type": "duskroom", "time": "6:00 PM", "bubble": "Ano'ng mali?", "bubbleAt": "c0+1", "chip": "🔍 So I looked it up", "chipAt": "c1",
+ "captions": ["Six p.m. na naman.", "So I looked it up."]}
+```
+
+#### `ruleof3`: a big title, a note, counter tiles that drop in and count up, a source chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 14 characters. `note`, `noteAt` optional line, up to 40. |
+| `tiles` | 1 to 3 `{"big": up to 3 ("3+" counts up to 3), "label": up to 14, "at"}`. |
+| `src`, `srcAt` | Optional source chip, up to 16. |
+
+```json
+{"id": "rule", "type": "ruleof3", "title": "COLIC?", "tiles": [{"big": "3+", "label": "ORAS / ARAW", "at": "c1"}], "src": "NHS",
+ "captions": ["Baka colic.", "More than three hours a day."]}
+```
+
+#### `cuebaby`: a crying baby doodle in the middle, cue tags pop in around her
+
+| Field | Meaning |
+| --- | --- |
+| `line` | Line on top, up to 26 characters (`*teal*` markup). |
+| `cues` | 2 to 5 `{"text": up to 16, "at"}`: left and right of the baby, the fifth below. |
+| `src`, `srcAt` | Optional source chip, up to 16. |
+
+```json
+{"id": "signs", "type": "cuebaby", "line": "Madalas sa *gabi.*", "cues": [{"text": "Pulang mukha", "at": "c0"}, {"text": "Kuyom ang kamao", "at": "c1"}],
+ "captions": ["Pulang mukha,", "kuyom ang kamao."]}
+```
+
+#### `monthpath`: a road draws itself from a start pin to a sun, the end pin slams in, a note chip
+
+| Field | Meaning |
+| --- | --- |
+| `from`, `fromAt`, `to`, `toAt` | Start and end pins, up to 14 characters each; the road draws between the two beats. |
+| `line` | Optional line on top, up to 26. `note`, `noteAt` optional dashed chip, up to 28. `src` optional, up to 16. |
+
+```json
+{"id": "months", "type": "monthpath", "from": "ILANG LINGGO", "to": "3–4 MONTHS", "toAt": "c0+1.5",
+ "captions": ["Usually nawawala by three to four months."]}
+```
+
+#### `soothekit`: tool cards drop in with moving doodles (rocking arms, a spinning fan, a pacifier)
+
+| Field | Meaning |
+| --- | --- |
+| `tools` | 1 to 3 `{"icon": "hold", "noise" or "pacifier", "text": up to 20, "at"}`. |
+| `title` | Optional, up to 22 (markup). `src`, `srcAt` optional chip, up to 16. |
+
+```json
+{"id": "soothe", "type": "soothekit", "tools": [{"icon": "hold", "text": "Karga + hele", "at": "c0"}, {"icon": "pacifier", "text": "Pacifier", "at": "c1"}],
+ "captions": ["Karga at hele,", "o pacifier."]}
+```
+
+#### `breakcard`: for the parent, a crib and a door that swings open, numbered steps, then a warning card
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters (`PARA SA'YO, PAPA`). |
+| `steps` | 1 to 3 `{"text": up to 28, "at"}`; the door opens on the last one. |
+| `warn`, `warnAt` | The dark warning card with a no-shake sign, up to 22. `src` optional chip, up to 16. |
+
+```json
+{"id": "papa", "type": "breakcard", "tag": "PARA SA'YO, PAPA", "steps": [{"text": "Lumabas ng ilang minuto", "at": "c0"}],
+ "warn": "HUWAG I-SHAKE SI BABY", "warnAt": "c1", "src": "AAP", "captions": ["Lumabas ng ilang minuto.", "Huwag siyang i-shake."]}
+```
+
+#### `alertladder`: red flags in tiers, an emergency tier with a siren and a pedia tier with a stethoscope
+
+| Field | Meaning |
+| --- | --- |
+| `tiers` | 1 to 2 `{"label": up to 16, "tone": "er" or "pedia", "src": up to 16, "labelAt", "flags": 1 to 3 of {"text": up to 26, "at"}}`. The label slams onto the header at `labelAt`. |
+| `title` | Optional small label on top, up to 22. |
+
+```json
+{"id": "flags", "type": "alertladder", "tiers": [{"label": "PEDIA AGAD", "tone": "pedia", "src": "NHS", "labelAt": "c1",
+ "flags": [{"text": "Hindi bumibigat nang tama", "at": "c0"}]}], "captions": ["Hindi bumibigat nang tama?", "Pedia agad."]}
+```
+
+#### `shelfrefs`: "Hindi hula." and MGA PINAGBATAYAN, each source drops onto a stack of books
+
+| Field | Meaning |
+| --- | --- |
+| `books` | 1 to 5 `{"name": up to 20, "detail": up to 26, "at"}`, numbered from the bottom of the stack. |
+| `checked` | `"MM/YYYY"`. `headline` optional, up to 30. `chip`, `chipAt` optional, up to 28. |
+
+```json
+{"id": "sources", "type": "shelfrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026",
+ "books": [{"name": "AAP", "detail": "HealthyChildren.org"}], "chip": "📌 Links nasa description", "captions": ["Hindi hula. Research 'to."]}
+```
+
+#### `heartnote`: the closing teal note taped to the page, a heart draws itself and beats, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters (`PARA SIGURADO 💛`). |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. `stamp`, `stampAt` optional, up to 14. |
+
+```json
+{"id": "pedia", "type": "heartnote", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
  "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
 ```
 

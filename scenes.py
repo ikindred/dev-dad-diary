@@ -16,7 +16,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "budgetbar",
                "povcard", "bagspread", "snapask", "packcheck", "nightmorning",
                "seesaw", "taskpile", "voicecup", "dutyboard", "sendshot",
-               "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard"]
+               "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard",
+               "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -89,6 +90,16 @@ REQUIRED = {
     "flagstack": ["flags"],
     "refcard": ["refs", "checked"],
     "pediacard": ["tag", "lines"],
+    "checkcry": ["ask", "checks"],
+    "duskroom": ["time"],
+    "ruleof3": ["title", "tiles"],
+    "cuebaby": ["line", "cues"],
+    "monthpath": ["from", "to"],
+    "soothekit": ["tools"],
+    "breakcard": ["tag", "steps", "warn"],
+    "alertladder": ["tiers"],
+    "shelfrefs": ["books", "checked"],
+    "heartnote": ["tag", "lines"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -137,6 +148,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "flagstack.title": 22, "flagstack.flags": (1, 4), "flagstack.text": 26, "flagstack.src": 16, "flagstack.banner": 16,
     "refcard.headline": 30, "refcard.refs": (1, 5), "refcard.name": 22, "refcard.detail": 30, "refcard.checked": 7, "refcard.chip": 28,
     "pediacard.tag": 20, "pediacard.lines": (1, 3), "pediacard.line": 52,
+    "checkcry.ask": 22, "checkcry.checks": (1, 3), "checkcry.check": 16,
+    "duskroom.time": 8, "duskroom.tag": 20, "duskroom.bubble": 20, "duskroom.chip": 24,
+    "ruleof3.title": 14, "ruleof3.tiles": (1, 3), "ruleof3.big": 3, "ruleof3.label": 14, "ruleof3.note": 40, "ruleof3.src": 16,
+    "cuebaby.line": 26, "cuebaby.cues": (2, 5), "cuebaby.cue": 16, "cuebaby.src": 16,
+    "monthpath.line": 26, "monthpath.end": 14, "monthpath.note": 28, "monthpath.src": 16,
+    "soothekit.title": 22, "soothekit.tools": (1, 3), "soothekit.text": 20, "soothekit.src": 16,
+    "breakcard.tag": 22, "breakcard.steps": (1, 3), "breakcard.step": 28, "breakcard.warn": 22, "breakcard.src": 16,
+    "alertladder.title": 22, "alertladder.tiers": (1, 2), "alertladder.label": 16, "alertladder.flags": (1, 3), "alertladder.text": 26, "alertladder.src": 16,
+    "shelfrefs.headline": 30, "shelfrefs.books": (1, 5), "shelfrefs.name": 20, "shelfrefs.detail": 26, "shelfrefs.checked": 7, "shelfrefs.chip": 28,
+    "heartnote.tag": 20, "heartnote.lines": (1, 3), "heartnote.line": 52, "heartnote.stamp": 14,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -753,6 +774,115 @@ def check_pediacard(scene, c):
             c.error(f"lines[{i}]", f"must be like {{\"text\": up to {LIMITS['pediacard.line']} characters, \"at\": \"c1\"}}")
 
 
+# ---------- Dad Lesson #2 (ep202, colic): checkcry, duskroom, ruleof3, cuebaby, monthpath, soothekit, breakcard, alertladder, shelfrefs, heartnote ----------
+def _items(scene, c, key, limits, limit, label, extra=()):
+    """A list of {"text", "at"} entries (plus optional extra text keys) with one text limit."""
+    for i, item in enumerate(c.entries(scene, key, "", limits)):
+        if not (isinstance(item, dict) and is_text(item.get("text")) and len(item["text"]) <= limit):
+            c.error(f"{key}[{i}]", f"must be like {{\"text\": up to {limit} characters, \"at\": \"c1\"}} ({label})")
+
+
+def check_checkcry(scene, c):
+    """Hook: check chips tick in (fed, clean diaper...), then a big crying baby doodle with tears and the question."""
+    c.text(scene, "ask", "", LIMITS["checkcry.ask"])
+    _items(scene, c, "checks", LIMITS["checkcry.checks"], LIMITS["checkcry.check"], "each gets a ✓")
+
+
+def check_duskroom(scene, c):
+    """A window where the sun sets and the moon rises, a wall clock, a crib with sound waves, a thought bubble, a chip."""
+    c.text(scene, "time", "", LIMITS["duskroom.time"])
+    for key in ("tag", "bubble", "chip"):
+        c.text(scene, key, "", LIMITS[f"duskroom.{key}"], required=False)
+
+
+def check_ruleof3(scene, c):
+    """A title, a note line, then up to three big counter tiles that count up (the rule of threes), and a source chip."""
+    c.text(scene, "title", "", LIMITS["ruleof3.title"])
+    for i, tile in enumerate(c.entries(scene, "tiles", "", LIMITS["ruleof3.tiles"])):
+        if not isinstance(tile, dict):
+            c.error(f"tiles[{i}]", 'must be an object like {"big": "3+", "label": "ORAS/ARAW", "at": "c2"}')
+            continue
+        c.text(tile, "big", f"tiles[{i}].", LIMITS["ruleof3.big"])
+        c.text(tile, "label", f"tiles[{i}].", LIMITS["ruleof3.label"])
+    c.text(scene, "note", "", LIMITS["ruleof3.note"], required=False)
+    c.text(scene, "src", "", LIMITS["ruleof3.src"], required=False)
+
+
+def check_cuebaby(scene, c):
+    """A crying baby doodle in the middle; cue tags pop in around it with leader lines (signs to look for)."""
+    c.text(scene, "line", "", LIMITS["cuebaby.line"])
+    _items(scene, c, "cues", LIMITS["cuebaby.cues"], LIMITS["cuebaby.cue"], "a tag around the baby")
+    c.text(scene, "src", "", LIMITS["cuebaby.src"], required=False)
+
+
+def check_monthpath(scene, c):
+    """A winding dotted path from a start label to an end label with a sun; a dot walks it; an optional note chip."""
+    c.text(scene, "line", "", LIMITS["monthpath.line"], required=False)
+    for key in ("from", "to"):
+        c.text(scene, key, "", LIMITS["monthpath.end"])
+    c.text(scene, "note", "", LIMITS["monthpath.note"], required=False)
+    c.text(scene, "src", "", LIMITS["monthpath.src"], required=False)
+
+
+SOOTHE_ICONS = ("hold", "noise", "pacifier")
+
+
+def check_soothekit(scene, c):
+    """Tool cards drop in, each with a doodle (arms rocking, a fan with sound waves, a pacifier) and a line."""
+    c.text(scene, "title", "", LIMITS["soothekit.title"], required=False)
+    for i, tool in enumerate(c.entries(scene, "tools", "", LIMITS["soothekit.tools"])):
+        if not isinstance(tool, dict):
+            c.error(f"tools[{i}]", 'must be an object like {"icon": "hold", "text": "Karga + hele", "at": "c1"}')
+            continue
+        if tool.get("icon") not in SOOTHE_ICONS:
+            c.error(f"tools[{i}].icon", f"must be one of {', '.join(SOOTHE_ICONS)}")
+        c.text(tool, "text", f"tools[{i}].", LIMITS["soothekit.text"])
+    c.text(scene, "src", "", LIMITS["soothekit.src"], required=False)
+
+
+def check_breakcard(scene, c):
+    """For the parent: a teal card with a crib and a door that swings, numbered steps, then a dark warning card slams in."""
+    c.text(scene, "tag", "", LIMITS["breakcard.tag"])
+    _items(scene, c, "steps", LIMITS["breakcard.steps"], LIMITS["breakcard.step"], "a numbered step")
+    c.text(scene, "warn", "", LIMITS["breakcard.warn"])
+    c.text(scene, "src", "", LIMITS["breakcard.src"], required=False)
+
+
+def check_alertladder(scene, c):
+    """Red flags in tiers: an "er" tier (siren) and a "pedia" tier (stethoscope), each with its flags and a source chip."""
+    c.text(scene, "title", "", LIMITS["alertladder.title"], required=False)
+    for i, tier in enumerate(c.entries(scene, "tiers", "", LIMITS["alertladder.tiers"])):
+        if not isinstance(tier, dict):
+            c.error(f"tiers[{i}]", 'must be an object like {"label": "PEDIA AGAD", "tone": "pedia", "flags": [...]}')
+            continue
+        c.text(tier, "label", f"tiers[{i}].", LIMITS["alertladder.label"])
+        if tier.get("tone") not in ("er", "pedia"):
+            c.error(f"tiers[{i}].tone", 'must be "er" (emergency, siren) or "pedia" (see the pedia, stethoscope)')
+        c.text(tier, "src", f"tiers[{i}].", LIMITS["alertladder.src"])
+        _items(tier, c, "flags", LIMITS["alertladder.flags"], LIMITS["alertladder.text"], f"tiers[{i}] flag")
+
+
+def check_shelfrefs(scene, c):
+    """The sources scene as a stack of books: each source drops onto the stack with a number and a tick; a links chip."""
+    c.text(scene, "headline", "", LIMITS["shelfrefs.headline"], required=False)
+    for i, b in enumerate(c.entries(scene, "books", "", LIMITS["shelfrefs.books"])):
+        if not isinstance(b, dict):
+            c.error(f"books[{i}]", 'must be an object like {"name": "AAP", "detail": "HealthyChildren.org"}')
+            continue
+        c.text(b, "name", f"books[{i}].", LIMITS["shelfrefs.name"])
+        c.text(b, "detail", f"books[{i}].", LIMITS["shelfrefs.detail"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["shelfrefs.chip"], required=False)
+
+
+def check_heartnote(scene, c):
+    """The closing teal note taped to the page: a heart draws itself by the tag, lines land, an optional stamp thumps."""
+    c.text(scene, "tag", "", LIMITS["heartnote.tag"])
+    _items(scene, c, "lines", LIMITS["heartnote.lines"], LIMITS["heartnote.line"], "*amber* markup")
+    c.text(scene, "stamp", "", LIMITS["heartnote.stamp"], required=False)
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -835,7 +965,10 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "seesaw": check_seesaw, "taskpile": check_taskpile, "voicecup": check_voicecup, "dutyboard": check_dutyboard,
           "sendshot": check_sendshot,
           "askcard": check_askcard, "shirtspot": check_shirtspot, "splitflow": check_splitflow, "facegrid": check_facegrid,
-          "flagstack": check_flagstack, "refcard": check_refcard, "pediacard": check_pediacard}
+          "flagstack": check_flagstack, "refcard": check_refcard, "pediacard": check_pediacard,
+          "checkcry": check_checkcry, "duskroom": check_duskroom, "ruleof3": check_ruleof3, "cuebaby": check_cuebaby,
+          "monthpath": check_monthpath, "soothekit": check_soothekit, "breakcard": check_breakcard,
+          "alertladder": check_alertladder, "shelfrefs": check_shelfrefs, "heartnote": check_heartnote}
 
 
 def validate(scene):
