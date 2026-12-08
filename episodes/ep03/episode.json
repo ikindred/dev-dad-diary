@@ -1,0 +1,337 @@
+{
+  "number": 3,
+  "title": "Tulog ba talaga siya? So I'm coding sleep tracking",
+  "caption": "Ilang oras ba talaga natulog si Kyra? Walang nakakaalam, so I'm building sleep tracking into Tiny Toes. One tap pag tulog, one tap pag gising, synced kay Mama.\n\nIlang oras tulog ng baby mo kagabi? Comment below.\n\n#devdaddiaryph",
+  "thumbnail": {
+    "headline": "Tulog ba *talaga* _siya?_",
+    "command": "kyra.sleep.total()",
+    "cards": [
+      [
+        "Tulog na",
+        "8:14 pm"
+      ],
+      [
+        "Gising na",
+        "10:32 pm"
+      ],
+      [
+        "Total",
+        "auto"
+      ]
+    ],
+    "note": "One tap, logged"
+  },
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "headline": "Tulog ba *talaga* _siya?_",
+      "command": "kyra.sleep.total()",
+      "captions": [
+        "Last time, sabi ko sleep tracking next.",
+        "So eto na.",
+        {
+          "say": "[sighs] Tanong ni misis kaninang umaga:",
+          "show": "Tanong ni misis kaninang umaga:"
+        },
+        "Ilang oras ba talaga siya natulog?",
+        "Ako? Walang sagot."
+      ],
+      "termAt": "c1",
+      "typeAt": "c2",
+      "output": "undefined",
+      "outputAt": "c4",
+      "props": [
+        {
+          "kind": "sleep",
+          "label": "bedtime",
+          "at": "c0"
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "type": "day",
+      "headline": "Kagabi, _honestly_",
+      "captions": [
+        "Ganito 'yung gabi namin.",
+        "Si Kyra: tulog, gising, tulog ulit.",
+        "Si Mama, every feed.",
+        "Ako? Gising sa lahat ng 'yun.",
+        "Pero total? Hula lang."
+      ],
+      "lanes": [
+        {
+          "name": "Kyra",
+          "sub": "tulog",
+          "color": "var(--teal)",
+          "blocks": [
+            [
+              0,
+              2.5
+            ],
+            [
+              3,
+              5.5
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              20.5,
+              24
+            ]
+          ],
+          "at": "c1"
+        },
+        {
+          "name": "Mama",
+          "sub": "feeds",
+          "color": "var(--coral)",
+          "blocks": [
+            [
+              2.5,
+              3
+            ],
+            [
+              5.5,
+              6
+            ],
+            [
+              8,
+              8.5
+            ],
+            [
+              23,
+              23.5
+            ]
+          ],
+          "at": "c2"
+        }
+      ],
+      "sleep": {
+        "name": "Papa",
+        "sub": "tulog?",
+        "text": "…someday",
+        "at": "c3",
+        "textAt": "c4"
+      }
+    },
+    {
+      "id": "app",
+      "type": "app",
+      "headline": "One tap, _logged_",
+      "name": "Tiny Toes",
+      "sub": "sleep log",
+      "captions": [
+        "So I'm building it into Tiny Toes.",
+        "Isang tap pag nakatulog,",
+        "isang tap pag nagising.",
+        "Kita ni Mama sa phone niya,",
+        "kahit ako 'yung nag-log."
+      ],
+      "buttons": [
+        "Tulog na",
+        "Gising na",
+        "Feed",
+        "Diaper"
+      ],
+      "taps": [
+        {
+          "button": 0,
+          "label": "Tulog na",
+          "time": "8:14 pm",
+          "at": "c1"
+        },
+        {
+          "button": 1,
+          "label": "Gising na",
+          "time": "10:32 pm",
+          "at": "c2"
+        }
+      ],
+      "parents": [
+        [
+          "Mama",
+          "synced"
+        ],
+        [
+          "Papa",
+          "synced"
+        ]
+      ],
+      "parentsAt": "c3",
+      "bubble": {
+        "text": "“Ilang oras siya natulog?”",
+        "at": "c4",
+        "strikeAt": "c4+1.0",
+        "dimAt": "c4+1.4"
+      }
+    },
+    {
+      "id": "week",
+      "type": "chart",
+      "headline": "Tulog, _this week_",
+      "suffix": "h",
+      "captions": [
+        "Then the app does the math.",
+        {
+          "say": "Monday, eleven hours total.",
+          "show": "Monday, 11 hours total."
+        },
+        {
+          "say": "Wednesday, nine.",
+          "show": "Wednesday, 9."
+        },
+        {
+          "say": "Saturday? Twelve. Himala.",
+          "show": "Saturday? 12. *Himala.*"
+        }
+      ],
+      "bars": [
+        {
+          "label": "Mon",
+          "value": 11,
+          "at": "c1"
+        },
+        {
+          "label": "Wed",
+          "value": 9,
+          "at": "c2"
+        },
+        {
+          "label": "Sat",
+          "value": 12,
+          "at": "c3"
+        }
+      ],
+      "highlight": 2
+    },
+    {
+      "id": "lesson",
+      "type": "quote",
+      "label": "Dev lesson",
+      "quote": "You can't fix what you *never* logged.",
+      "by": "Every 3 a.m. bug report",
+      "captions": [
+        {
+          "say": "[chuckles] Dev lesson:",
+          "show": "Dev lesson:"
+        },
+        "you can't fix",
+        "what you never logged.",
+        "Pati tulog."
+      ],
+      "quoteAt": "c1",
+      "byAt": "c3"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "headline": "Follow the _diary_",
+      "sub": "@devdaddiaryph",
+      "small": "Sleep log, coming to Tiny Toes",
+      "captions": [
+        "Ilang oras tulog ng baby mo kagabi?",
+        "Comment below.",
+        "Follow the diary."
+      ],
+      "smallAt": "c0",
+      "subAt": "c2"
+    }
+  ],
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "key",
+      "hook.c2",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c2+0.3",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c2+0.6",
+      0.45
+    ],
+    [
+      "whoosh",
+      "night-0.15",
+      0.3
+    ],
+    [
+      "tick",
+      "night.c1",
+      0.45
+    ],
+    [
+      "tick",
+      "night.c2",
+      0.45
+    ],
+    [
+      "whoosh",
+      "app-0.15",
+      0.3
+    ],
+    [
+      "tick",
+      "app.c1",
+      0.5
+    ],
+    [
+      "tick",
+      "app.c2",
+      0.5
+    ],
+    [
+      "success",
+      "app.c3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "week-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "week.c3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "lesson-0.15",
+      0.3
+    ],
+    [
+      "page",
+      "lesson.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.35
+    ],
+    [
+      "ding",
+      "cta.c2",
+      0.3
+    ]
+  ]
+}
