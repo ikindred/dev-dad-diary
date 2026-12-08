@@ -42,12 +42,23 @@
       .doodle .term { box-shadow: 12px 14px 0 rgba(21,25,28,.9); }
       .doodle #brand { display: flex; align-items: center; gap: 18px; }
       .doodle #brand b { color: var(--teal); font-weight: 800; }
+      /* bottom fade: profile grids (TikTok, Reels) print the white view count over the bottom of the cover, so the
+         bottom fades from translucent ink to clear; the cards and note end above it, the brand reads light on it */
+      #fade { display: none; }
+      .doodle #fade { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 600px; pointer-events: none;
+        background: linear-gradient(to top, rgba(21,25,28,.68) 0%, rgba(21,25,28,.5) 40%, rgba(21,25,28,.18) 72%, rgba(21,25,28,0) 100%); }
+      .doodle #bottom { bottom: 440px; }
+      .doodle #brand { color: var(--bg); z-index: 1; }
+      .doodle #brand b { color: #9fd3c7; }
+      .doodle #brand small { color: #d9d6ce; }
+      .doodle #brand svg path[stroke="#15191c"] { stroke: var(--bg); }
     </style>
   </head>
   <body>
     <div id="root">
       <div id="top"><div class="tag" id="tag"></div><div class="h" id="h"></div></div>
       <div id="bottom"></div>
+      <div id="fade"></div>
       <div id="brand">Dev Dad Diary<small>@devdaddiaryph</small></div>
       <div id="pill"></div>
     </div>
