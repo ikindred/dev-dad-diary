@@ -258,7 +258,9 @@
       .oc .cd.t .tg { color: var(--amber); }
       .oc .cd .tx { font-size: 60px; font-weight: 800; line-height: 1.15; margin-top: 10px; }
       /* the lockup ends above the captions, which sit above the bottom guard (see #cap) */
-      .olock { position: absolute; left: 0; right: 0; top: 1020px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .ocol { position: absolute; left: 0; right: 0; top: 360px; min-height: 940px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 56px; }
+      .ocol .oc { position: static; width: 860px; } .ptop .ocol { top: 640px; min-height: 0; }
+      .olock { position: static; display: flex; flex-direction: column; align-items: center; gap: 10px; }
       .olock .wm { font-size: 66px; font-weight: 800; line-height: 1; opacity: 0; } .olock .wm b { color: var(--teal); font-weight: 800; }
       .olock .hd { font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--muted); opacity: 0; }
       /* ---------- AI Dad Hack #1 set (ep101): lockscreen, nightlog, toolrun, stickies, call ---------- */
@@ -1370,7 +1372,7 @@ __AUDIO__
       // outro: one or two call-to-action cards pop in, then the logo sketches itself in over the handle
       BUILD.outro = (sc, box, t) => {
         const L = sc.end - t;
-        box.innerHTML = '<div class="oc"></div><div class="olock">' + LOGO_SVG(160, 5.5) + '<div class="wm">Dev<b>Dad</b>Diary</div><div class="hd"></div></div>';
+        box.innerHTML = '<div class="ocol"><div class="oc"></div><div class="olock">' + LOGO_SVG(160, 5.5) + '<div class="wm">Dev<b>Dad</b>Diary</div><div class="hd"></div></div></div>';
         sc.cards.forEach((card, i) => {
           const d = el("cd" + (i ? "" : " t"), '<div class="tg">' + esc(card.tag) + '</div><div class="tx">' + mk(card.text) + "</div>"); part(box, "oc").appendChild(d);
           tl.fromTo(d, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.9)" }, t + 0.1 + i * 0.5);
@@ -2244,6 +2246,8 @@ __AUDIO__
       };
 
       // ---------- AI Dad Hack #7 (ep107, one-handed standup): onehand, armmic, standup3, callread ----------
+      // LIMB: a cartoon arm or finger, an ink stroke with a narrower colour stroke on top (round caps)
+      const LIMB = (d, w, c) => '<path d="' + d + '" fill="none" stroke="#15191c" stroke-width="' + (w + 14) + '"/><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>';
       const MICSVG = '<svg viewBox="0 0 40 56"><rect x="11" y="2" width="18" height="32" rx="9" fill="#fff"/><path d="M4 24 C4 46 36 46 36 24 M20 42 L20 54 M11 54 L29 54" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
       // onehand: a funny baby moment; the line rises, a laptop with the team chat, a baby's hand grabs dad's finger, gibberish types
       BUILD.onehand = (sc, box, t) => {
@@ -2251,12 +2255,19 @@ __AUDIO__
         box.innerHTML = '<div class="oh-ln"></div>' + (sc.chip ? '<div class="oh-chip"><b></b></div>' : "")
           + '<div class="oh-lap"><div class="oh-scr"><div class="oh-hd"><i style="background:#e2735a"></i><i style="background:#e9a23b"></i><i style="background:#0b6e75"></i><span style="margin-left:10px"># team-standup</span></div>'
           + '<div class="oh-msg"><small>Lead · 8:55</small>Updates please! 🙏</div><div class="oh-in"><span></span><u></u></div></div><div class="oh-kb"></div>'
-          + '<div class="oh-hand"><svg viewBox="0 0 300 300"><g stroke="#15191c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
-          + '<path d="M40 300 L60 200 C66 170 90 160 120 166 L230 186 C250 190 252 214 232 218 L150 210" fill="#e0b48c"/>'
-          + '<path d="M150 210 L246 232 C266 236 262 262 242 260 L140 246" fill="#e0b48c"/>'
-          + '<g class="oh-bb"><path d="M170 120 C150 130 150 170 176 190 C196 206 232 200 236 176 C240 150 214 118 190 118 Z" fill="#f3c9a4"/>'
-          + '<path d="M184 196 C178 214 196 226 206 212 M204 200 C204 220 224 226 228 208" fill="#f3c9a4" stroke-width="6"/>'
-          + '<path d="M176 150 q8 -8 16 0 M202 146 q8 -8 16 0" fill="none" stroke-width="5"/><path d="M190 170 q12 12 24 0" fill="#e2735a" stroke-width="5"/>'
+          + '<div class="oh-hand"><svg viewBox="0 0 300 300"><g stroke-linejoin="round" stroke-linecap="round" fill="none">'
+          // baby peeks up from under the laptop, both mitts gripping the keyboard's front edge (she's the one typing)
+          + '<g class="oh-bb">'
+          + '<path d="M56 390 C56 336 100 314 150 314 C200 314 244 336 244 390 Z" fill="#f4b8a6" stroke="#15191c" stroke-width="7"/>'
+          + LIMB("M92 338 L70 228", 26, "#f4b8a6") + LIMB("M208 338 L230 228", 26, "#f4b8a6")
+          + '<circle cx="150" cy="282" r="68" fill="#f3c9a4" stroke="#15191c" stroke-width="7"/>'
+          + '<path d="M146 218 C140 198 164 196 160 212" stroke="#15191c" stroke-width="5"/>'
+          + '<path d="M118 276 q10 -10 20 0 M162 276 q10 -10 20 0" stroke="#15191c" stroke-width="5"/>'
+          + '<circle cx="112" cy="300" r="11" fill="#e2735a" opacity=".35"/><circle cx="188" cy="300" r="11" fill="#e2735a" opacity=".35"/>'
+          + '<path d="M138 302 q12 14 24 0 Z" fill="#e2735a" stroke="#15191c" stroke-width="5"/>'
+          + '<ellipse cx="68" cy="210" rx="26" ry="22" fill="#f3c9a4" stroke="#15191c" stroke-width="6"/><path d="M58 196 l0 12 M70 194 l0 12 M82 196 l0 12" stroke="#15191c" stroke-width="4"/>'
+          + '<ellipse cx="232" cy="210" rx="26" ry="22" fill="#f3c9a4" stroke="#15191c" stroke-width="6"/><path d="M218 196 l0 12 M230 194 l0 12 M242 196 l0 12" stroke="#15191c" stroke-width="4"/>'
+          + '<path d="M28 214 l-22 4 M32 190 l-18 -12 M272 214 l22 4 M268 190 l18 -12" stroke="#e9a23b" stroke-width="6"/>'
           + '</g></g></svg></div></div>'
           + (sc.note ? '<div class="oh-note"><b></b></div>' : "");
         words(headline(part(box, "oh-ln"), sc.line), t + 0.1, 0.08);
@@ -2276,7 +2287,7 @@ __AUDIO__
           tl.fromTo(hand, { x: 0, rotation: 0 }, { x: k % 2 ? 22 : -22, rotation: k % 2 ? 4 : -4, duration: 0.15, yoyo: true, repeat: 3, ...NO }, a);
         }
         tl.set(sp, { width: 0 }, t);
-        for (let a = typeAt + span + 0.4; a < sc.end - 0.5; a += 1.3) tl.fromTo(box.querySelector(".oh-bb"), { rotation: 0, transformOrigin: "190px 160px" }, { rotation: 6, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        for (let a = typeAt + span + 0.4; a < sc.end - 0.5; a += 1.3) tl.fromTo(box.querySelector(".oh-bb"), { rotation: 0, transformOrigin: "150px 380px" }, { rotation: 6, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
         if (sc.note) { const nb = box.querySelector(".oh-note b"); nb.textContent = sc.note; tl.fromTo(nb, { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.noteAt ?? L * 0.7)); }
       };
 
@@ -2288,13 +2299,21 @@ __AUDIO__
           + [0, 45, 90, 135, 180, 225, 270, 315].map((d) => '<path d="M100 18 L100 40" transform="rotate(' + d + ' 100 100)"/>').join("")
           + '</g><circle cx="100" cy="100" r="44" fill="#f7d37a" stroke="#15191c" stroke-width="6"/></svg></div>'
           + '<div class="am-chip"></div>'
-          + '<div class="am-arm"><svg viewBox="0 0 380 480"><g stroke="#15191c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
-          + '<path d="M20 470 L40 330 C50 280 90 270 140 280 L330 320 C356 326 352 360 326 360 L160 350" fill="#e0b48c"/>'
-          + '<g class="am-bb"><path d="M70 300 C40 240 70 150 150 140 C240 130 300 200 300 260 C300 300 270 330 230 330 L120 330 C96 330 80 320 70 300 Z" fill="#bfe3df"/>'
-          + '<circle cx="170" cy="170" r="62" fill="#f3c9a4"/><path d="M146 168 q8 -8 16 0 M182 164 q8 -8 16 0" fill="none" stroke-width="5"/>'
-          + '<path d="M160 196 q12 10 24 0" fill="none" stroke-width="5"/><circle cx="134" cy="190" r="10" fill="#e2735a" stroke="none" opacity=".4"/><circle cx="206" cy="186" r="10" fill="#e2735a" stroke="none" opacity=".4"/>'
-          + '<path d="M150 112 C148 96 166 92 168 108" fill="none" stroke-width="5"/>'
-          + '<path class="am-hd" d="M250 230 C270 212 292 216 300 232 C306 246 290 256 276 250" fill="#f3c9a4" stroke-width="6"/></g></g></svg></div>'
+          + '<div class="am-arm"><svg viewBox="0 0 380 480"><g stroke-linejoin="round" stroke-linecap="round">'
+          // a swaddled baby (hood, blanket folds, one tiny hand out, reaching for the phone) in a bouncer
+          + '<g class="am-bb"><path d="M92 256 C74 186 112 124 182 120 C258 116 306 182 302 254 C298 324 252 374 188 374 C128 374 104 318 92 256 Z" fill="#bfe3df" stroke="#15191c" stroke-width="7"/>'
+          + '<path d="M124 302 C172 274 232 266 292 274 M146 340 C192 320 238 314 280 318" fill="none" stroke="#15191c" stroke-width="5"/>'
+          + '<circle cx="180" cy="174" r="80" fill="#8fcac0" stroke="#15191c" stroke-width="7"/>'
+          + '<circle cx="180" cy="178" r="60" fill="#f3c9a4" stroke="#15191c" stroke-width="7"/>'
+          + '<path d="M176 120 C170 102 194 100 190 118" fill="none" stroke="#15191c" stroke-width="5"/>'
+          + '<path d="M152 176 q8 -8 16 0 M190 176 q8 -8 16 0" fill="none" stroke="#15191c" stroke-width="5"/>'
+          + '<circle cx="146" cy="196" r="10" fill="#e2735a" opacity=".35"/><circle cx="214" cy="196" r="10" fill="#e2735a" opacity=".35"/>'
+          + '<path d="M168 202 q12 10 24 0" fill="none" stroke="#15191c" stroke-width="5"/>'
+          + '<path class="am-hd" d="M262 238 C266 216 296 210 306 226 C314 240 300 256 282 254 C270 252 260 248 262 238 Z" fill="#f3c9a4" stroke="#15191c" stroke-width="6"/></g>'
+          // the bouncer she sits in: a padded seat curve on a wire frame
+          + '<g fill="none">' + '<path d="M120 380 L80 462 M280 380 L320 462 M56 462 L344 462" stroke="#15191c" stroke-width="8"/>'
+          + LIMB("M66 318 C96 410 304 410 334 318", 30, "#e2735a") + '</g>'
+          + '</g></svg></div>'
           + '<div class="am-ph"><div class="am-hd"></div><div class="am-tx"></div><div class="am-bar"><div class="am-wv">' + "<s></s>".repeat(16) + '</div>'
           + '<div class="am-mic">' + MICSVG + '<div class="am-rg"></div></div><div class="am-go">↑</div></div></div>'
           + (sc.safe ? '<div class="am-safe"></div>' : "");

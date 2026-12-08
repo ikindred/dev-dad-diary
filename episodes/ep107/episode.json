@@ -41,18 +41,18 @@
           "file": "clawd-think.webm",
           "at": 0.2,
           "place": "char-r",
-          "x": 800,
-          "y": 1190,
-          "w": 230,
+          "x": 90,
+          "y": 1200,
+          "w": 200,
           "endAt": "c1"
         },
         {
           "file": "clawd-droop.webm",
           "at": "c1",
           "place": "char-r",
-          "x": 800,
-          "y": 1190,
-          "w": 230
+          "x": 90,
+          "y": 1200,
+          "w": 200
         }
       ]
     },
@@ -277,18 +277,18 @@
           "file": "clawd-cheer.webm",
           "at": 0.2,
           "place": "char-r",
-          "x": 720,
-          "y": 1160,
-          "w": 300,
+          "x": 790,
+          "y": 1250,
+          "w": 230,
           "endAt": "c1"
         },
         {
           "file": "clawd-wave.webm",
           "at": "c1",
           "place": "char-r",
-          "x": 720,
-          "y": 1160,
-          "w": 300
+          "x": 790,
+          "y": 1250,
+          "w": 230
         }
       ]
     }
