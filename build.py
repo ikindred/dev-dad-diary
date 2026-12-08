@@ -332,7 +332,7 @@ def _beats(node):
 
 
 # These types spread their own animation across the scene's length (typing, lines, counters), so they have no beats.
-SELF_PACED = {"chat", "title", "counter", "storybook", "payoff", "outro", "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote", "fridge", "battery", "photochat", "mealboard", "receipt", "budgetbar", "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard", "povcard", "bagspread", "snapask", "packcheck", "nightmorning", "seesaw", "taskpile", "voicecup", "dutyboard", "sendshot", "memjar", "monthcal", "nightmic", "letterfold", "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote"}
+SELF_PACED = {"chat", "title", "counter", "storybook", "payoff", "outro", "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote", "fridge", "battery", "photochat", "mealboard", "receipt", "budgetbar", "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard", "povcard", "bagspread", "snapask", "packcheck", "nightmorning", "seesaw", "taskpile", "voicecup", "dutyboard", "sendshot", "memjar", "monthcal", "nightmic", "letterfold", "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote", "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote"}
 
 
 def dead_air(resolved):

@@ -1,0 +1,254 @@
+{
+  "number": 203,
+  "title": "Dad Lesson #3: 'Hypnotic light show' para kay baby: okay ba?",
+  "series": "dl",
+  "seriesNumber": 3,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "*Light show* para kay baby: okay ba?",
+    "note": "Dad research · WHO, AAP"
+  },
+  "caption": "Lagi 'tong nasa feed: \"hypnotic light show\" para patahimikin si baby. Bago i-try kay Kyra, hinanap ko muna ang sabi ng WHO at AAP. Walang judgment kung nagamit mo na, ngayon alam na natin. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- WHO, Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age (2019): https://www.who.int/publications/i/item/9789241550536\n- AAP HealthyChildren.org, Where We Stand: Screen Time: https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx\n- AAP, Discussing screen time with parents: https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/discussing-screen-time-with-parents/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "verified": {
+    "checked": "2026-12-08",
+    "sources": [
+      {
+        "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age (2019)",
+        "url": "https://www.who.int/publications/i/item/9789241550536"
+      },
+      {
+        "title": "WHO guideline full text (NCBI Bookshelf NBK541173)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK541173/"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Where We Stand: Screen Time",
+        "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+      },
+      {
+        "title": "AAP Q&A Portal: Discussing screen time with parents",
+        "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/discussing-screen-time-with-parents/"
+      }
+    ],
+    "claims": [
+      "1. WHO: under two years, screen time is not recommended [WHO 2019: infants under 1 'Screen time is not recommended'; 1-year-olds 'sedentary screen time ... is not recommended'; age 2 no more than 1 hour]",
+      "2. AAP: under 18 months, minimize or eliminate screen media, except video chatting [HealthyChildren 'minimizing or eliminating media exposure, other than video chatting, for children under the age of 18 months']",
+      "3. (Removed after review: the 18 months+ note conflicted with WHO's under-2 advice.)",
+      "4. Instead: read and tell stories with baby [WHO 2019 infants: 'When sedentary, engaging in reading and storytelling with a caregiver is encouraged.']",
+      "5. Instead: interactive floor play; tummy time at least 30 minutes spread through the day while awake for babies not yet crawling [WHO 2019 infants: 'interactive floor-based play' and 'at least 30 minutes in prone position (tummy time) spread throughout the day while awake' for those not yet mobile]",
+      "6. Video call with Lola is the exception, per AAP (WHO gives no exception under one) [HealthyChildren 'other than video chatting']",
+      "7. Caption: research, not medical advice; ask your own pedia [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-08",
+      "result": "PASS WITH FIXES, fixes applied, then PASS on re-check. A separate agent that did not write the episode checked every spoken and on-screen line and the caption against WHO 2019 under-5 guidelines (NBK541173), AAP HealthyChildren 'Where We Stand: Screen Time' and the AAP Q&A Portal 'Discussing screen time with parents'. Fixes applied: the WHO gate and line now say under 2 (WHO: not recommended for infants or 1-year-olds, max 1 hour at age 2), the more cautious rule; the '18 months+' note (backed by one source and stricter WHO advice) was removed; tummy time says 'habang gising' (while awake); floor play says 'kasama ka' (interactive). Confirmed: AAP minimize or eliminate under 18 months except video chat; video call credited to AAP only; WHO reading and storytelling; feed thumbnails are generic; Kyra is never shown or said to have watched; pedia named warmly; no fear-bait, medicines, doses or diagnosis."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "swirlhook",
+      "tag": "HYPNOTIC LIGHT SHOW",
+      "calmAt": "c2",
+      "ask": "Magic?",
+      "askAt": "c2+0.6",
+      "captions": [
+        "Iyak nang iyak si baby,",
+        "tapos pinanood ng light show sa YouTube...",
+        {
+          "say": "tahimik agad. [chuckles] Magic?",
+          "show": "tahimik agad. *Magic?*"
+        }
+      ]
+    },
+    {
+      "id": "feed",
+      "type": "feedscroll",
+      "thumbs": [
+        {
+          "title": "Hypnotic baby lights",
+          "views": "12M views"
+        },
+        {
+          "title": "Sensory swirl, 1 hour",
+          "views": "8M views"
+        },
+        {
+          "title": "Calm baby colors",
+          "views": "5M views"
+        }
+      ],
+      "bubble": "Okay ba 'to?",
+      "bubbleAt": "c1",
+      "chip": "🔍 Hinanap ko muna",
+      "chipAt": "c1+1.2",
+      "captions": [
+        "Lagi 'tong lumalabas sa feed ko. Millions of views.",
+        "Pero bago ko i-try kay Kyra, hinanap ko muna."
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "agegate",
+      "title": "SABI NG *GUIDELINES*",
+      "gates": [
+        {
+          "age": "WALA PANG 2 TAON",
+          "text": "Hindi recommended",
+          "sub": "Ang screen time",
+          "src": "WHO",
+          "at": "c1"
+        },
+        {
+          "age": "WALA PANG 18 MONTHS",
+          "text": "Bawasan o iwasan",
+          "sub": "Maliban sa video call",
+          "src": "AAP",
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        "Pero ito ang sabi ng guidelines.",
+        {
+          "say": "WHO: wala pang two years old? Hindi recommended ang screen time.",
+          "show": "WHO: wala pang two years old? *Hindi recommended ang screen time.*"
+        },
+        "AAP: wala pang eighteen months,",
+        {
+          "say": "bawasan o iwasan, maliban sa video call.",
+          "show": "*bawasan o iwasan,* maliban sa video call."
+        }
+      ]
+    },
+    {
+      "id": "instead",
+      "type": "swapcards",
+      "title": "So ano'ng *gagawin?*",
+      "cards": [
+        {
+          "icon": "book",
+          "text": "Kwento + basa",
+          "at": "c1"
+        },
+        {
+          "icon": "tummy",
+          "text": "Tummy time",
+          "sub": "30+ min habang gising",
+          "at": "c2"
+        },
+        {
+          "icon": "floor",
+          "text": "Laro sa sahig",
+          "at": "c3"
+        }
+      ],
+      "src": "WHO",
+      "captions": [
+        "So ano'ng gagawin?",
+        "Kwentuhan at basahan si baby.",
+        "Kung hindi pa gumagapang, tummy time habang gising, at least thirty minutes sa buong araw.",
+        "At laro sa sahig, kasama ka."
+      ]
+    },
+    {
+      "id": "lola",
+      "type": "lolacall",
+      "tag": "PWEDE PA RIN 💛",
+      "name": "Lola",
+      "okAt": "c1",
+      "src": "AAP",
+      "captions": [
+        "Pero 'yung video call kay Lola?",
+        {
+          "say": "Ayon sa AAP, pwede 'yan.",
+          "show": "Ayon sa AAP, *pwede 'yan.*"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "pinboard",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "pins": [
+        {
+          "name": "WHO",
+          "detail": "Under-5 guidelines, 2019",
+          "at": "c1"
+        },
+        {
+          "name": "AAP",
+          "detail": "HealthyChildren.org",
+          "at": "c1+0.6"
+        },
+        {
+          "name": "AAP",
+          "detail": "Screen time Q&A",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "Galing sa WHO at AAP.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "stethnote",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Walang judgment. Ngayon, *alam na natin.*",
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        },
+        "At walang judgment kung nagamit mo na 'to. Ngayon, alam na natin."
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Ano pang baby thing ang gusto mong ma-explain?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Ano pang baby thing ang gusto mong ma-explain? Comment mo.",
+          "show": "*Comment:* ano pang baby thing ang gusto mong ma-explain?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

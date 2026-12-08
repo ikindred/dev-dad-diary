@@ -529,6 +529,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep106 (#6, one-month letter) | `memjar`, `monthcal`, `nightmic`, `letterfold` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
+| ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -1123,6 +1124,90 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "pedia", "type": "heartnote", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
+ "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
+```
+
+#### `swirlhook`: a phone spins rainbow rings, a crying baby face goes calm, the ask lands
+
+| Field | Meaning |
+| --- | --- |
+| `ask`, `askAt` | The big question, up to 14 characters (`*teal*` markup); `?` wobbles. |
+| `tag` | Optional mono tag on top, up to 22. `calmAt`: when the face stops crying and the light rings glow in its eyes. |
+
+```json
+{"id": "hook", "type": "swirlhook", "tag": "HYPNOTIC LIGHT SHOW", "ask": "Magic?", "calmAt": "c1",
+ "captions": ["Iyak nang iyak si baby,", "tahimik agad. Magic?"]}
+```
+
+#### `feedscroll`: a phone feed scrolls swirl-video thumbnails, a dad doodle thinks, a bubble and a chip
+
+| Field | Meaning |
+| --- | --- |
+| `thumbs` | 1 to 3 `{"title": up to 22, "views": up to 10}`; the feed loops through them. |
+| `bubble`, `bubbleAt` | Optional thought bubble, up to 18. `chip`, `chipAt` optional chip that slams in, up to 24. |
+
+```json
+{"id": "feed", "type": "feedscroll", "thumbs": [{"title": "Hypnotic baby lights", "views": "12M views"}], "bubble": "Okay ba 'to?", "bubbleAt": "c1",
+ "captions": ["Lagi 'tong nasa feed ko.", "Okay ba 'to?"]}
+```
+
+#### `agegate`: age gates slide in, a phone gets crossed out, the rule and its source badge, a note chip
+
+| Field | Meaning |
+| --- | --- |
+| `gates` | 1 to 2 `{"age": up to 20, "text": up to 20, "sub": optional up to 24, "src": up to 8, "at"}`. |
+| `title` | Optional, up to 24 (markup). `note`, `noteAt` optional dashed chip up to 42, `noteSrc` up to 8. |
+
+```json
+{"id": "rules", "type": "agegate", "gates": [{"age": "WALA PANG 1 TAON", "text": "Wala munang screen", "src": "WHO", "at": "c0"}],
+ "captions": ["WHO: wala pang one year old? Wala munang screen."]}
+```
+
+#### `swapcards`: each card starts as a crossed-out phone and flips to an activity doodle
+
+| Field | Meaning |
+| --- | --- |
+| `cards` | 1 to 3 `{"icon": "book", "tummy" or "floor", "text": up to 16, "sub": optional up to 22, "at"}`; the flip lands at `at`. |
+| `title` | Optional, up to 24 (markup). `src`, `srcAt` optional chip, up to 16. |
+
+```json
+{"id": "instead", "type": "swapcards", "cards": [{"icon": "book", "text": "Kwento + basa", "at": "c0"}], "src": "WHO",
+ "captions": ["Kwentuhan at basahan si baby."]}
+```
+
+#### `lolacall`: a phone rings, a video call opens on a waving grandma, hearts float, an OK badge stamps in
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Who is calling, up to 10 (`Lola`). `okAt`: when the "✓ PWEDE" badge stamps in. |
+| `tag` | Optional mono tag, up to 20. `src` optional, up to 8, shown in the badge. |
+
+```json
+{"id": "lola", "type": "lolacall", "name": "Lola", "okAt": "c1", "src": "AAP",
+ "captions": ["Video call kay Lola?", "Pwede 'yan."]}
+```
+
+#### `pinboard`: the sources scene as a cork board, numbered index cards get pinned up with a tick
+
+| Field | Meaning |
+| --- | --- |
+| `pins` | 1 to 4 `{"name": up to 12, "detail": optional up to 26, "at"}`. `checked`: month checked, like `12/2026`. |
+| `headline` | Optional, up to 30 (markup). `chip`, `chipAt` optional, up to 28. |
+
+```json
+{"id": "sources", "type": "pinboard", "checked": "12/2026", "pins": [{"name": "WHO", "detail": "Under-5 guidelines, 2019"}],
+ "captions": ["Hindi hula. Research 'to."]}
+```
+
+#### `stethnote`: a stethoscope draws itself, its chestpiece a beating heart, over the closing teal card
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters (`PARA SIGURADO 💛`). |
+| `lines` | 1 to 3 `{"text": up to 48, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "stethnote", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
  "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
 ```
 

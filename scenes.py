@@ -18,7 +18,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "seesaw", "taskpile", "voicecup", "dutyboard", "sendshot",
                "memjar", "monthcal", "nightmic", "letterfold",
                "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard",
-               "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote"]
+               "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote",
+               "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -105,6 +106,13 @@ REQUIRED = {
     "alertladder": ["tiers"],
     "shelfrefs": ["books", "checked"],
     "heartnote": ["tag", "lines"],
+    "swirlhook": ["ask"],
+    "feedscroll": ["thumbs"],
+    "agegate": ["gates"],
+    "swapcards": ["cards"],
+    "lolacall": ["name"],
+    "pinboard": ["pins", "checked"],
+    "stethnote": ["tag", "lines"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -166,6 +174,13 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "breakcard.tag": 22, "breakcard.steps": (1, 3), "breakcard.step": 28, "breakcard.warn": 22, "breakcard.src": 16,
     "alertladder.title": 22, "alertladder.tiers": (1, 2), "alertladder.label": 16, "alertladder.flags": (1, 3), "alertladder.text": 26, "alertladder.src": 16,
     "shelfrefs.headline": 30, "shelfrefs.books": (1, 5), "shelfrefs.name": 20, "shelfrefs.detail": 26, "shelfrefs.checked": 7, "shelfrefs.chip": 28,
+    "swirlhook.tag": 22, "swirlhook.ask": 14,
+    "feedscroll.thumbs": (1, 3), "feedscroll.title": 22, "feedscroll.views": 10, "feedscroll.bubble": 18, "feedscroll.chip": 24,
+    "agegate.title": 24, "agegate.gates": (1, 2), "agegate.age": 20, "agegate.text": 20, "agegate.sub": 24, "agegate.src": 8, "agegate.note": 42,
+    "swapcards.title": 24, "swapcards.cards": (1, 3), "swapcards.text": 16, "swapcards.sub": 22, "swapcards.src": 16,
+    "lolacall.tag": 20, "lolacall.name": 10, "lolacall.src": 8,
+    "pinboard.headline": 30, "pinboard.pins": (1, 4), "pinboard.name": 12, "pinboard.detail": 26, "pinboard.chip": 28,
+    "stethnote.tag": 20, "stethnote.lines": (1, 3), "stethnote.line": 48,
     "heartnote.tag": 20, "heartnote.lines": (1, 3), "heartnote.line": 52, "heartnote.stamp": 14,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
@@ -932,6 +947,83 @@ def check_heartnote(scene, c):
     c.text(scene, "stamp", "", LIMITS["heartnote.stamp"], required=False)
 
 
+# ---------- Dad Lesson #3 (ep203, light-show videos): swirlhook, feedscroll, agegate, swapcards, lolacall, pinboard, stethnote ----------
+def check_swirlhook(scene, c):
+    """Hook: a phone whose screen swirls with rainbow rings; a crying baby face beside it goes calm at calmAt; the ask lands."""
+    c.text(scene, "tag", "", LIMITS["swirlhook.tag"], required=False)
+    c.text(scene, "ask", "", LIMITS["swirlhook.ask"])
+
+
+def check_feedscroll(scene, c):
+    """A phone feed scrolls video thumbnails with view counts; a dad doodle with a thought bubble; a chip."""
+    for i, th in enumerate(c.entries(scene, "thumbs", "", LIMITS["feedscroll.thumbs"])):
+        if not isinstance(th, dict):
+            c.error(f"thumbs[{i}]", 'must be an object like {"title": "Hypnotic baby lights", "views": "12M views"}')
+            continue
+        c.text(th, "title", f"thumbs[{i}].", LIMITS["feedscroll.title"])
+        c.text(th, "views", f"thumbs[{i}].", LIMITS["feedscroll.views"], required=False)
+    for key in ("bubble", "chip"):
+        c.text(scene, key, "", LIMITS[f"feedscroll.{key}"], required=False)
+
+
+def check_agegate(scene, c):
+    """Age gates: each a bar with an age label, a crossed-out phone and the rule, plus its source badge; an optional note."""
+    c.text(scene, "title", "", LIMITS["agegate.title"], required=False)
+    for i, g in enumerate(c.entries(scene, "gates", "", LIMITS["agegate.gates"])):
+        if not isinstance(g, dict):
+            c.error(f"gates[{i}]", 'must be an object like {"age": "WALA PANG 1 TAON", "text": "Wala munang screen", "src": "WHO", "at": "c1"}')
+            continue
+        for key in ("age", "text", "src"):
+            c.text(g, key, f"gates[{i}].", LIMITS[f"agegate.{key}"])
+        c.text(g, "sub", f"gates[{i}].", LIMITS["agegate.sub"], required=False)
+    c.text(scene, "note", "", LIMITS["agegate.note"], required=False)
+    c.text(scene, "noteSrc", "", LIMITS["agegate.src"], required=False)
+
+
+SWAP_ICONS = ("book", "tummy", "floor")
+
+
+def check_swapcards(scene, c):
+    """Cards that start as a crossed-out phone and flip to an activity doodle (a book, tummy time, floor play)."""
+    c.text(scene, "title", "", LIMITS["swapcards.title"], required=False)
+    for i, card in enumerate(c.entries(scene, "cards", "", LIMITS["swapcards.cards"])):
+        if not isinstance(card, dict):
+            c.error(f"cards[{i}]", 'must be an object like {"icon": "book", "text": "Kwento + basa", "at": "c1"}')
+            continue
+        if card.get("icon") not in SWAP_ICONS:
+            c.error(f"cards[{i}].icon", f"must be one of {', '.join(SWAP_ICONS)}")
+        c.text(card, "text", f"cards[{i}].", LIMITS["swapcards.text"])
+        c.text(card, "sub", f"cards[{i}].", LIMITS["swapcards.sub"], required=False)
+    c.text(scene, "src", "", LIMITS["swapcards.src"], required=False)
+
+
+def check_lolacall(scene, c):
+    """A phone rings, a video call opens on a waving grandparent, hearts float up, an OK badge stamps in at okAt."""
+    c.text(scene, "tag", "", LIMITS["lolacall.tag"], required=False)
+    c.text(scene, "name", "", LIMITS["lolacall.name"])
+    c.text(scene, "src", "", LIMITS["lolacall.src"], required=False)
+
+
+def check_pinboard(scene, c):
+    """The sources scene as a cork board: numbered index cards get pinned up one by one with a tick; a links chip."""
+    c.text(scene, "headline", "", LIMITS["pinboard.headline"], required=False)
+    for i, p in enumerate(c.entries(scene, "pins", "", LIMITS["pinboard.pins"])):
+        if not isinstance(p, dict):
+            c.error(f"pins[{i}]", 'must be an object like {"name": "WHO", "detail": "Under-5 guidelines, 2019"}')
+            continue
+        c.text(p, "name", f"pins[{i}].", LIMITS["pinboard.name"])
+        c.text(p, "detail", f"pins[{i}].", LIMITS["pinboard.detail"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["pinboard.chip"], required=False)
+
+
+def check_stethnote(scene, c):
+    """The closing note: a stethoscope draws itself around a heart, lines land on a teal card."""
+    c.text(scene, "tag", "", LIMITS["stethnote.tag"])
+    _items(scene, c, "lines", LIMITS["stethnote.lines"], LIMITS["stethnote.line"], "*amber* markup")
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -1018,7 +1110,9 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flagstack": check_flagstack, "refcard": check_refcard, "pediacard": check_pediacard,
           "checkcry": check_checkcry, "duskroom": check_duskroom, "ruleof3": check_ruleof3, "cuebaby": check_cuebaby,
           "monthpath": check_monthpath, "soothekit": check_soothekit, "breakcard": check_breakcard,
-          "alertladder": check_alertladder, "shelfrefs": check_shelfrefs, "heartnote": check_heartnote}
+          "alertladder": check_alertladder, "shelfrefs": check_shelfrefs, "heartnote": check_heartnote,
+          "swirlhook": check_swirlhook, "feedscroll": check_feedscroll, "agegate": check_agegate, "swapcards": check_swapcards,
+          "lolacall": check_lolacall, "pinboard": check_pinboard, "stethnote": check_stethnote}
 
 
 def validate(scene):
