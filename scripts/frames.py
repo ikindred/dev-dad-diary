@@ -4,6 +4,9 @@
   python3 build.py epNN --dry          (writes episodes/epNN/build/index.html with silent placeholder voice)
   python3 scripts/frames.py epNN       -> episodes/epNN/out/frames/NN-<scene>.png (+ contact.png, all scenes in a row)
 
+Spacing check (every frame): fails when visible scene content overlaps the caption box, or when readable content
+reaches into the bottom guard (y > 1520, covered by the Reels / TikTok / Shorts username, caption and comment bar).
+
 Needs Playwright with Chromium (pip install playwright && python3 -m playwright install chromium) and npm (for a local
 gsap copy, so the page works without the CDN). Media files are stripped from a temp copy: frames show layout only.
 """
@@ -19,11 +22,47 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+GUARD_Y = 1520  # below this the platforms draw their own UI
+SLACK = 6       # px of overlap forgiven (shadows, anti-aliasing)
+SPACING_JS = """([guard, slack]) => {
+  const shown = (el) => { for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+    const cs = getComputedStyle(n); if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) < 0.05) return false; } return true; };
+  const caps = [...document.querySelectorAll("#cap .c span, #cap .c")].filter(shown)
+    .map((c) => c.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0);
+  const owned = (n) => [...n.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim());
+  const name = (n) => (typeof n.className === "string" && n.className ? "." + n.className.trim().split(/\\s+/)[0] : n.tagName.toLowerCase())
+    + (n.textContent.trim() ? ' "' + n.textContent.trim().slice(0, 30) + '"' : "");
+  const out = [];
+  document.querySelectorAll(".scene .inner, .scene .lift, .scene .kinsafe").forEach((inner) => {
+    inner.querySelectorAll("*").forEach((n) => {
+      if (n.closest("svg") && n.tagName.toLowerCase() !== "svg") return;
+      if (!(owned(n) || ["svg", "img"].includes(n.tagName.toLowerCase()))) return;
+      if (!shown(n)) return;
+      const b = n.getBoundingClientRect(), r = { left: b.left, top: b.top, right: b.right, bottom: b.bottom };
+      for (let a = n.parentElement; a && a !== document.documentElement; a = a.parentElement) {  // clipped by a phone, card...
+        const cs = getComputedStyle(a);
+        if (cs.overflow !== "visible" || cs.overflowX !== "visible" || cs.overflowY !== "visible") {
+          const q = a.getBoundingClientRect();
+          r.left = Math.max(r.left, q.left); r.top = Math.max(r.top, q.top); r.right = Math.min(r.right, q.right); r.bottom = Math.min(r.bottom, q.bottom);
+        }
+      }
+      if (r.right - r.left < 2 || r.bottom - r.top < 2) return;
+      for (const c of caps) {
+        const w = Math.min(r.right, c.right) - Math.max(r.left, c.left), h = Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top);
+        if (w > slack && h > slack) { out.push("overlaps the caption: " + name(n)); break; }
+      }
+      if (r.bottom > guard + slack && r.top < 1920) out.push("in the bottom guard (y " + Math.round(r.bottom) + "): " + name(n));
+    });
+  });
+  return [...new Set(out)];
+}"""
+
+
 async def shoot(page_path, times, out_dir):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        errors, shots = [], []
+        errors, shots, spacing = [], [], []
         for name, t in times:
             page = await browser.new_page(viewport={"width": 1080, "height": 1920})
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -34,9 +73,10 @@ async def shoot(page_path, times, out_dir):
             shot = out_dir / f"{len(shots) + 1:02d}-{name}.png"
             await page.screenshot(path=str(shot), timeout=15000)
             shots.append(shot)
+            spacing += [f"{shot.name}: {msg}" for msg in await page.evaluate(SPACING_JS, [GUARD_Y, SLACK])]
             await page.close()
         await browser.close()
-    return shots, errors
+    return shots, errors, spacing
 
 
 def main():
@@ -59,7 +99,7 @@ def main():
         shutil.copytree(build / "assets", tmp / "assets", dirs_exist_ok=True)
         page = tmp / "index.html"
         page.write_text(html, encoding="utf-8")
-        shots, errors = asyncio.run(shoot(page, times, out_dir))
+        shots, errors, spacing = asyncio.run(shoot(page, times, out_dir))
     try:
         from PIL import Image
         thumbs = [Image.open(s).resize((360, 640)) for s in shots]
@@ -70,8 +110,13 @@ def main():
     except ImportError:
         pass
     print("\n".join(str(s) for s in shots))
+    problems = []
     if errors:
-        sys.exit("page errors:\n" + "\n".join(errors))
+        problems.append("page errors:\n" + "\n".join(errors))
+    if spacing:
+        problems.append("spacing (move the content up or shorten the caption):\n" + "\n".join(spacing))
+    if problems:
+        sys.exit("\n".join(problems))
 
 
 if __name__ == "__main__":

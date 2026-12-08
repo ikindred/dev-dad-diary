@@ -15,3 +15,4 @@ Automation that builds, reviews and publishes the Dev Dad Diary short videos. Se
 - Tiny Toes from EP 03 uses the doodle look (EP 01 and EP 02 stay kinetic) and should use fresh scene types where possible; the build warns on reuse.
 - Dad Lessons episodes (`"series": "dl"`, ep201+) are researched baby explainers: official health sources only, a finished separate review, the pedia named warmly in the narration and caption, no Clawd. See README "Dad Lessons rules".
 - Scheduled AI Dad Hacks and Dad Lessons runs follow `AUTOMATION.md` step by step (topic logs in `state/topics.md` and `state/dl-topics.md`, `"autoPublish": true`, 30-minute hold window before posting).
+- Spacing, every series: the bottom 400 px is covered by Reels / TikTok / Shorts UI, so captions end at y≈1490 and nothing readable goes below y 1520. `scripts/frames.py` fails an episode whose content overlaps the captions or the bottom guard; fix it before handing over.
