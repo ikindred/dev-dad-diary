@@ -1,0 +1,20 @@
+{
+  "posts": {
+    "facebook": {
+      "id": "6b180bb20b5bd3b24d67162e",
+      "dueAt": "2026-12-08T13:52:50.328Z"
+    },
+    "instagram": {
+      "id": "6b180bbc82c10b8bada64d16",
+      "dueAt": "2026-12-08T13:53:00.785Z"
+    },
+    "tiktok": {
+      "id": "6b180bc72558569ff2475464",
+      "dueAt": "2026-12-08T13:53:11.317Z"
+    }
+  },
+  "storage_path": "ep203/ep203.mp4",
+  "uploaded_at": "2026-12-08T13:52:44+00:00",
+  "deleted_at": null,
+  "delete_after": "2026-12-11T13:53:11Z"
+}
