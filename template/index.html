@@ -150,7 +150,7 @@
       video.vclip.card { left: 90px; top: 560px; width: 900px; height: 900px; border-radius: 48px; background: var(--card); box-shadow: 0 30px 80px rgba(21,25,28,.18); }
       video.vclip.full { left: 0; top: 0; width: 1080px; height: 1920px; }
       /* character overlays (transparent webm, e.g. Clawd acts): no card, sit above the captions */
-      video.vclip.char-l, video.vclip.char-c, video.vclip.char-r { width: 420px; height: 290px; top: 1290px; object-fit: contain; background: transparent; transform-origin: 50% 100%; }
+      video.vclip.char-l, video.vclip.char-c, video.vclip.char-r { width: 420px; height: 290px; top: 1040px; object-fit: contain; background: transparent; transform-origin: 50% 100%; }
       video.vclip.char-l { left: 50px; } video.vclip.char-c { left: 330px; } video.vclip.char-r { left: 610px; }
       #bar, #brand, #count, #cap { z-index: 2; }
       /* captions + taglish bubble */
@@ -249,15 +249,16 @@
       .po .big { display: flex; justify-content: center; align-items: baseline; font-size: 260px; font-weight: 800; line-height: 1; }
       .po .big small { font-size: 110px; font-weight: 800; margin-left: .25em; }
       .po .nt { font-size: 52px; font-weight: 800; color: var(--teal); opacity: 0; }
-      .oc { position: absolute; left: 110px; top: 360px; width: 860px; display: flex; flex-direction: column; gap: 56px; }
+      .oc { position: absolute; left: 110px; top: 360px; width: 860px; display: flex; flex-direction: column; gap: 44px; }
       .oc .cd { padding: 50px 56px; border: 3px solid var(--ink); border-radius: 36px; box-shadow: 10px 12px 0 var(--ink); background: #fff; opacity: 0; }
       .oc .cd.t { background: var(--teal); color: var(--bg); }
       .oc .cd .tg { font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: .08em; color: var(--coral); }
       .oc .cd.t .tg { color: var(--amber); }
       .oc .cd .tx { font-size: 60px; font-weight: 800; line-height: 1.15; margin-top: 10px; }
-      .olock { position: absolute; left: 0; right: 0; top: 1180px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-      .olock .wm { font-size: 84px; font-weight: 800; line-height: 1; opacity: 0; } .olock .wm b { color: var(--teal); font-weight: 800; }
-      .olock .hd { font-family: "JetBrains Mono", monospace; font-size: 32px; color: var(--muted); opacity: 0; }
+      /* the lockup ends above the captions, which sit above the bottom guard (see #cap) */
+      .olock { position: absolute; left: 0; right: 0; top: 1020px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .olock .wm { font-size: 66px; font-weight: 800; line-height: 1; opacity: 0; } .olock .wm b { color: var(--teal); font-weight: 800; }
+      .olock .hd { font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--muted); opacity: 0; }
       /* ---------- AI Dad Hack #1 set (ep101): lockscreen, nightlog, toolrun, stickies, call ---------- */
       .ls-ph { position: absolute; left: 150px; top: 340px; width: 600px; height: 1200px; border: 5px solid var(--ink); border-radius: 84px; background: #fff; box-shadow: 12px 14px 0 var(--ink); overflow: hidden; opacity: 0; }
       .ls-ph .ntch { position: absolute; left: 50%; top: 26px; width: 170px; height: 44px; margin-left: -85px; border-radius: 30px; background: var(--ink); }
@@ -806,7 +807,9 @@
       /* doodle header and captions, as in the sample: two-line ink boxes, *emphasis* in amber */
       .doodle #hdr { left: 60px; top: 70px; gap: 18px; font-size: 40px; }
       .doodle #pill { right: 60px; top: 78px; font-size: 28px; padding: 14px 26px; }
-      .doodle #cap { left: 80px; right: 80px; top: auto; bottom: 150px; height: auto; }
+      /* bottom guard: Reels, TikTok and Shorts cover the bottom ~400 px (username, post caption, comment bar), so the
+         captions end at y≈1490 and the Dad Lessons footer sits just under them; nothing readable goes below y 1520. */
+      .doodle #cap { left: 80px; right: 80px; top: auto; bottom: 430px; height: auto; }
       .doodle #cap .c { background: none; padding: 0; white-space: normal; text-align: center; font-size: 52px; line-height: 1.25; align-self: end; }
       .doodle #cap .c span { background: var(--ink); color: var(--bg); padding: 6px 18px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
       .doodle #cap b.ac, .doodle #cap b.it { color: var(--amber); }
@@ -815,9 +818,9 @@
          1080x1920 design that moves design y 250 down to 370 and keeps the bottom where it was (design 1560 -> 1560). */
       .doodle #hdr { top: 290px; }
       .doodle #pill { top: 296px; }
-      /* series footer (Dad Lessons): one quiet line on every frame, under the captions */
+      /* series footer (Dad Lessons): one quiet line on every frame, under the captions and above the bottom guard */
       #foot { display: none; }
-      .doodle #foot.on { display: block; position: absolute; z-index: 3; left: 80px; right: 80px; bottom: 96px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .03em; color: #3d4549; }
+      .doodle #foot.on { display: block; position: absolute; z-index: 3; left: 80px; right: 80px; bottom: 385px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .03em; color: #3d4549; }
       /* kinetic (Tiny Toes) branding: the same logo + wordmark and series pill as the doodle look, in the same top safe
          zone (y≈290), drawn over the full-frame sheets; the old bottom "Dev Dad Diary" text gives way to it. */
       .kin #hdr { display: flex; position: absolute; z-index: 3; left: 60px; top: 290px; align-items: center; gap: 18px; font-family: "Shantell Sans", cursive; font-weight: 800; font-size: 40px; }
@@ -1297,7 +1300,7 @@ __AUDIO__
       // outro: one or two call-to-action cards pop in, then the logo sketches itself in over the handle
       BUILD.outro = (sc, box, t) => {
         const L = sc.end - t;
-        box.innerHTML = '<div class="oc"></div><div class="olock">' + LOGO_SVG(220, 5.5) + '<div class="wm">Dev<b>Dad</b>Diary</div><div class="hd"></div></div>';
+        box.innerHTML = '<div class="oc"></div><div class="olock">' + LOGO_SVG(160, 5.5) + '<div class="wm">Dev<b>Dad</b>Diary</div><div class="hd"></div></div>';
         sc.cards.forEach((card, i) => {
           const d = el("cd" + (i ? "" : " t"), '<div class="tg">' + esc(card.tag) + '</div><div class="tx">' + mk(card.text) + "</div>"); part(box, "oc").appendChild(d);
           tl.fromTo(d, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.9)" }, t + 0.1 + i * 0.5);
