@@ -43,14 +43,14 @@ Every day, weekends included. A run that can't make an episode that really works
    (`build.py` enforces it): add 4–5 new types to `scenes.py` (SCENE_TYPES, REQUIRED, LIMITS, check, CHECKS), draw
    them in `template/index.html` (CSS + `BUILD.<type>`), add each to `SELF_PACED` in `build.py`, document each in
    README with a valid `{"id": ...}` example and the owners table. Give every scene a Clawd act (`clawd/acts/`),
-   chain two acts when a scene runs over ~8 s. Keep content above y≈1040 where Clawd stands (default `char-*` spot), and leave the caption band (y≈1360–1490) and the bottom guard (below y 1520) clear.
+   chain two acts when a scene runs over ~8 s. Keep content above y≈1180 where Clawd stands (default `char-*` spot), and leave the caption band (y≈1490–1620) and the bottom guard (below y 1660) clear. The main object of a scene snaps up under its headline on its own.
 7. **Separate review.** A fresh agent that didn't write the episode re-checks every claim against the sources
    (and food safety or prices where relevant). Apply its fixes. Fill `"verified"` (checked, worksIn, sources,
    claims, review with `"by": "subagent"`). A review that can't confirm the hack = no push.
 8. **Checks:** every `tests/test_*.py` passes; `python3 build.py epNNN --dry` passes with no warnings left;
    `python3 scripts/frames.py epNNN` and look at every frame (nothing overlapping, cut off, empty or unreadable;
    emoji render; captions readable). `frames.py` also fails on spacing: content overlapping the caption box or
-   reaching into the bottom guard (y > 1520, under the platforms' username and comment bar). Fix and re-check.
+   reaching into the bottom guard (y > 1660, under the platforms' username and comment bar). Fix and re-check.
 9. **Ship:** add a line to `state/topics.md`, commit everything (author Claude, with the session trailer), and push
    to `main`. The push starts the build; nothing else is needed.
 10. **Report** (final message of the run): episode id, title, the hack in one line, where it works, and the review

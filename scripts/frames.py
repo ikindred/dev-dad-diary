@@ -5,7 +5,7 @@
   python3 scripts/frames.py epNN       -> episodes/epNN/out/frames/NN-<scene>.png (+ contact.png, all scenes in a row)
 
 Spacing check (every frame): fails when visible scene content overlaps the caption box, or when readable content
-reaches into the bottom guard (y > 1520, covered by the Reels / TikTok / Shorts username, caption and comment bar).
+reaches into the bottom guard (y > 1660, covered by the Reels / TikTok / Shorts username, caption and comment bar).
 
 Needs Playwright with Chromium (pip install playwright && python3 -m playwright install chromium) and npm (for a local
 gsap copy, so the page works without the CDN). Media files are stripped from a temp copy: frames show layout only.
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-GUARD_Y = 1520  # below this the platforms draw their own UI
+GUARD_Y = 1660  # below this the platforms draw their own UI (username, post caption)
 SLACK = 6       # px of overlap forgiven (shadows, anti-aliasing)
 SPACING_JS = """([guard, slack]) => {
   const shown = (el) => { for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
