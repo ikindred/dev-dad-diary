@@ -526,6 +526,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep103 (#3, baby budget) | `lockscreen`, `voicenote`, `budgetbar`, `stickies` |
 | ep104 (#4, night-before bag check) | `povcard`, `bagspread`, `snapask`, `packcheck`, `nightmorning` |
 | ep105 (#5, two-parent to-do split) | `seesaw`, `taskpile`, `voicecup`, `dutyboard`, `sendshot` |
+| ep106 (#6, one-month letter) | `memjar`, `monthcal`, `nightmic`, `letterfold` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 
@@ -847,6 +848,65 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "send", "type": "sendshot", "to": "Mama 💛", "toLook": "woman", "caption": "Today's split 🙏", "reply": "Deal 👍", "react": "❤️",
  "replyAt": "c1", "captions": ["Screenshot, send kay Mama.", "Deal."]}
+```
+
+#### `memjar`: a question to the viewer, memory slips drop into a jar, then a fog rolls over them
+
+| Field | Meaning |
+| --- | --- |
+| `line` | The question, up to 26 characters; `*teal*` and `_coral_` markup. |
+| `slips` | 2 to 5 memory slips, up to 12 characters each (text or `{"text", "at"}`), that drop into the jar. |
+| `fog` | Optional chip that pops over the fogged jar, up to 20 characters. `fogAt` sets when the fog rolls in. |
+
+```json
+{"id": "hook", "type": "memjar", "line": "Day 3 ni baby mo?", "slips": ["Day 3 ?", "Day 9 ?", "Day 18 ?"],
+ "fog": "Malabo na 😅", "fogAt": "c1", "captions": ["Ano'ng ginawa ni baby nung day three?", "Hindi mo na maalala, 'no?"]}
+```
+
+#### `monthcal`: a month calendar, marked days light up with an icon and a callout chip, then a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional header, up to 16 characters (default `MONTH 1`). |
+| `days` | How many day cells to draw, 28 to 31. |
+| `marks` | 1 to 4 of `{"day", "icon", "label", "at"}`: the day number, an emoji, a label up to 16 characters. |
+| `stamp` | Optional stamp, up to 16 characters; `stampAt` sets when it slams. |
+
+```json
+{"id": "month", "type": "monthcal", "title": "MONTH 1", "days": 30,
+ "marks": [{"day": 3, "icon": "✋", "label": "Hawak daliri"}, {"day": 18, "icon": "😊", "label": "First smile"}],
+ "stamp": "1 MONTH ✓", "captions": ["One month na si baby.", "Ang bilis makalimutan."]}
+```
+
+#### `nightmic`: night dictation, the mic is tapped and pulses, dictated lines fill the input, Send
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 5 dictated lines, up to 34 characters each (text or `{"text", "at"}`). English: dictation has no Tagalog. |
+| `app` | Optional window title, up to 20 characters (default `Claude`). |
+| `chip` | Optional chip in the night sky, up to 22 characters. |
+| `micAt`, `sendAt` | When the mic is tapped and when the send arrow is pressed. |
+
+```json
+{"id": "dictate", "type": "nightmic", "chip": "🎙️ DICTATION · EN", "micAt": "c0+1",
+ "lines": ["She turns one month today.", "Day 3: she held my finger.", "Write her a short letter from me."],
+ "sendAt": "c1+2", "captions": ["Pagkatulog niya, tap the mic.", "Sinabi ko ang moments, in English."]}
+```
+
+#### `letterfold`: the reply as a letter, a pen writes it in, the sign, a heart seal and a note
+
+| Field | Meaning |
+| --- | --- |
+| `greet` | The greeting, up to 20 characters. |
+| `lines` | 1 to 5 lines, up to 32 characters each (text or `{"text", "at"}`), written in one after another. |
+| `sign` | The signature, up to 16 characters. |
+| `tag` | Optional small label above the letter, up to 20 characters. |
+| `note` | Optional chip under the envelope, up to 28 characters; `noteAt` sets when. |
+
+```json
+{"id": "letter", "type": "letterfold", "tag": "FROM PAPA · MONTH 1", "greet": "Dear anak,",
+ "lines": ["On day 3 you held my finger,", "and I forgot I was tired."], "sign": "— Papa",
+ "note": "Read it. Fix what's off. ✍️", "captions": ["Ayun: isang sulat para sa kanya.", "Binasa ko, inayos ang mali."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

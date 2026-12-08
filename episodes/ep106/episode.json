@@ -1,0 +1,341 @@
+{
+  "number": 106,
+  "title": "AI Dad Hack #6: One month na si baby, so I said her best moments out loud and Claude wrote her a letter",
+  "series": "adh",
+  "seriesNumber": 6,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Her *first month,* in one _letter._",
+    "note": "Claude app · free plan · mic icon"
+  },
+  "caption": "One month na si baby, and I was already forgetting the small stuff. After she slept, I tapped the mic in the Claude app, said her best moments out loud, and Claude turned them into a letter for her. Free plan.\n\nPrompt:\n\"My [daughter/son] turns [age] today. Moments from this month: [day + moment, day + moment]. Write a short letter from me to my [daughter/son], to read someday. Warm and simple, under 150 words.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "memjar",
+      "line": "Day 3 ni baby mo?",
+      "slips": [
+        {
+          "text": "Day 3 ?",
+          "at": "c0+1"
+        },
+        {
+          "text": "Day 9 ?",
+          "at": "c0+1.5"
+        },
+        {
+          "text": "Day 18 ?",
+          "at": "c0+2"
+        }
+      ],
+      "fog": "Malabo na 😅",
+      "fogAt": "c1",
+      "captions": [
+        {
+          "say": "Quick question: ano'ng ginawa ng baby mo nung day three?",
+          "show": "*Quick question:* ano'ng ginawa ni baby nung *day 3?*"
+        },
+        {
+          "say": "[chuckles] Hindi mo na maalala, 'no? Ako rin.",
+          "show": "Hindi mo na maalala, 'no? *Ako rin.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230
+        }
+      ]
+    },
+    {
+      "id": "month",
+      "type": "monthcal",
+      "transition": "fade",
+      "title": "MONTH 1",
+      "days": 30,
+      "marks": [
+        {
+          "day": 3,
+          "icon": "✋",
+          "label": "Hawak daliri",
+          "at": "c1"
+        },
+        {
+          "day": 9,
+          "icon": "🛁",
+          "label": "First bath",
+          "at": "c1+1.4"
+        },
+        {
+          "day": 18,
+          "icon": "😊",
+          "label": "First smile",
+          "at": "c1+2.8"
+        }
+      ],
+      "stamp": "1 MONTH ✓",
+      "stampAt": "c2+0.4",
+      "captions": [
+        {
+          "say": "One month na si baby ngayong gabi.",
+          "show": "*One month* na si baby ngayong gabi."
+        },
+        {
+          "say": "Hawak sa daliri ko, first bath niya, first smile niya.",
+          "show": "Hawak sa daliri, *first bath,* *first smile.*"
+        },
+        {
+          "say": "Isang buwan lang, pero ang bilis makalimutan.",
+          "show": "Isang buwan lang, pero *ang bilis makalimutan.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "dictate",
+      "type": "nightmic",
+      "transition": "fade",
+      "chip": "🎙️ DICTATION · EN",
+      "micAt": "c0+2.2",
+      "lines": [
+        {
+          "text": "She turns one month today.",
+          "at": "c1"
+        },
+        {
+          "text": "Day 3: she held my finger.",
+          "at": "c1+1"
+        },
+        {
+          "text": "Day 9: first bath, she yelled. 😂",
+          "at": "c1+2"
+        },
+        {
+          "text": "Day 18: first smile, Mama singing.",
+          "at": "c1+3"
+        },
+        {
+          "text": "Write her a short letter from me.",
+          "at": "c2+0.3"
+        }
+      ],
+      "sendAt": "c2+2.6",
+      "captions": [
+        {
+          "say": "Kaya pagkatulog niya, binuksan ko ang Claude app, tapos tinap ko ang mic.",
+          "show": "Pagkatulog niya: *Claude app,* tap the *mic.*"
+        },
+        {
+          "say": "Sinabi ko yung mga moments, in English.",
+          "show": "Sinabi ko ang moments, *in English.*"
+        },
+        {
+          "say": "Then: write her a short letter from me, to read someday.",
+          "show": "*Write her a short letter* from me, to read someday."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "type": "letterfold",
+      "transition": "fade",
+      "tag": "FROM PAPA · MONTH 1",
+      "greet": "Dear anak,",
+      "lines": [
+        {
+          "text": "On day 3 you held my finger,",
+          "at": "c0+1.2"
+        },
+        {
+          "text": "and I forgot I was tired.",
+          "at": "c0+2.4"
+        },
+        {
+          "text": "Day 18, Mama sang. You smiled.",
+          "at": "c1"
+        },
+        {
+          "text": "Stay curious, little one.",
+          "at": "c1+1.4"
+        }
+      ],
+      "sign": "— Papa",
+      "note": "Read it. Fix what's off. ✍️",
+      "noteAt": "c2",
+      "captions": [
+        {
+          "say": "Ayun. Isang sulat para sa kanya, galing sa mga sinabi ko.",
+          "show": "Ayun: *isang sulat para sa kanya,* galing sa sinabi ko."
+        },
+        {
+          "say": "[thoughtful] Yung day three na akala ko limot ko na? Nandito na.",
+          "show": "Yung day 3 na akala ko limot ko na? *Nandito na.*"
+        },
+        {
+          "say": "Binasa ko, inayos ko yung mali, kasi Claude can make mistakes.",
+          "show": "Binasa ko, inayos ang mali. *Claude can make mistakes.*"
+        },
+        {
+          "say": "Screenshot, save sa album niya. Isa every month.",
+          "show": "Screenshot, save sa album niya. *Isa every month.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment your baby's first milestone."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan. Claude app. Mic icon.",
+          "show": "Free plan. Claude app. *Mic icon.*"
+        },
+        {
+          "say": "Comment: ano ang first milestone ng baby mo?",
+          "show": "*Comment your baby's first milestone.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 720,
+          "y": 1160,
+          "w": 300
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-08",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: start a new chat, tap the mic icon on the right of the chat input (dictation; English, other languages in beta, no Tagalog), then tap the send arrow",
+    "sources": [
+      {
+        "title": "Claude help: Use dictation on Claude Mobile (all plans incl. Free; mic icon on the right of the chat input; languages)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude help: What are some things I can use Claude for? (draft everything from a text message or an email to a screenplay or a novel)",
+        "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Dictation works in the Claude iOS and Android apps on every plan, Free included",
+      "You start it with the microphone icon on the right side of the chat input; the words appear as text and you send them with the arrow",
+      "Dictation has no Tagalog, so the dictated moments and request are in English",
+      "Given the moments, Claude can draft a short personal letter from the parent to the child",
+      "Claude can make mistakes, so read the letter and fix what's off before saving it",
+      "Saving it is a phone screenshot, not a Claude feature",
+      "No paid plan, connector or sponsorship; no medical, feeding-amount or money advice; ChatGPT not claimed"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-08",
+      "result": "CONFIRMED. All claims TRUE against support.claude.com 10065434 (dictation on all plans incl. Free, iOS/Android, mic icon on the right of the chat input, text appears then send arrow, no Tagalog, non-English in beta), 7996845 (Claude drafts writing from a text message to a novel) and 8525154 (Claude can make mistakes). No speed/quality/memory claims, no ChatGPT claim, no medical/feeding/money advice, baby she/her throughout, caption story 209 chars + Prompt + hashtag. Optional fix applied: 'Day 9: slept on my chest' (could read against safe-sleep guidance) became 'Day 9: first bath'."
+    }
+  }
+}

@@ -16,6 +16,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "budgetbar",
                "povcard", "bagspread", "snapask", "packcheck", "nightmorning",
                "seesaw", "taskpile", "voicecup", "dutyboard", "sendshot",
+               "memjar", "monthcal", "nightmic", "letterfold",
                "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard",
                "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -83,6 +84,10 @@ REQUIRED = {
     "voicecup": ["said"],
     "dutyboard": ["left", "right"],
     "sendshot": ["to", "reply"],
+    "memjar": ["line", "slips"],
+    "monthcal": ["days", "marks"],
+    "nightmic": ["lines"],
+    "letterfold": ["greet", "lines", "sign"],
     "askcard": ["ask", "left", "right"],
     "shirtspot": ["spot"],
     "splitflow": ["left", "right"],
@@ -141,6 +146,10 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "dutyboard.app": 20, "dutyboard.title": 26, "dutyboard.name": 8, "dutyboard.items": (1, 4), "dutyboard.item": 16,
     "dutyboard.together": (0, 2), "dutyboard.togetherItem": 22, "dutyboard.ask": 26,
     "sendshot.to": 14, "sendshot.caption": 22, "sendshot.reply": 20, "sendshot.react": 4, "sendshot.note": 28,
+    "memjar.line": 26, "memjar.slips": (2, 5), "memjar.slip": 12, "memjar.fog": 20,
+    "monthcal.title": 16, "monthcal.marks": (1, 4), "monthcal.icon": 4, "monthcal.label": 16, "monthcal.stamp": 16,
+    "nightmic.app": 20, "nightmic.lines": (1, 5), "nightmic.line": 34, "nightmic.chip": 22,
+    "letterfold.tag": 20, "letterfold.greet": 20, "letterfold.lines": (1, 5), "letterfold.line": 32, "letterfold.sign": 16, "letterfold.note": 28,
     "askcard.ask": 22, "askcard.side": 10, "askcard.sign": 2, "askcard.note": 24,
     "shirtspot.tag": 20, "shirtspot.chips": (0, 3), "shirtspot.chip": 16, "shirtspot.spot": 18, "shirtspot.thought": 24,
     "splitflow.title": 10, "splitflow.tag": 14, "splitflow.lines": (1, 3), "splitflow.line": 24,
@@ -692,6 +701,46 @@ def check_sendshot(scene, c):
     _looks(c, scene, ("toLook",), required=True)
 
 
+# ---------- AI Dad Hack #6 (ep106, one-month letter): memjar, monthcal, nightmic, letterfold ----------
+def check_memjar(scene, c):
+    """A question to the viewer: the line rises, memory slips drop into a glass jar, then a fog rolls over them and a chip pops."""
+    c.text(scene, "line", "", LIMITS["memjar.line"])
+    _line_items(c, scene, "slips", LIMITS["memjar.slips"], LIMITS["memjar.slip"])
+    c.text(scene, "fog", "", LIMITS["memjar.fog"], required=False)
+
+
+def check_monthcal(scene, c):
+    """A month calendar: day cells pop in a wave, marked days get an icon and a callout chip, then a stamp slams."""
+    c.text(scene, "title", "", LIMITS["monthcal.title"], required=False)
+    days = scene.get("days")
+    if not (isinstance(days, int) and not isinstance(days, bool) and 28 <= days <= 31):
+        c.error("days", "must be the number of days to draw, 28 to 31")
+        days = 31
+    for i, m in enumerate(c.entries(scene, "marks", "", LIMITS["monthcal.marks"])):
+        if not (isinstance(m, dict) and isinstance(m.get("day"), int) and not isinstance(m.get("day"), bool) and 1 <= m["day"] <= days):
+            c.error(f"marks[{i}]", f"must be like {{\"day\": 1..{days}, \"icon\": \"😊\", \"label\": \"First smile\"}}")
+            continue
+        c.text(m, "label", f"marks[{i}].", LIMITS["monthcal.label"])
+        c.text(m, "icon", f"marks[{i}].", LIMITS["monthcal.icon"], required=False)
+    c.text(scene, "stamp", "", LIMITS["monthcal.stamp"], required=False)
+
+
+def check_nightmic(scene, c):
+    """Night dictation: a dark room with a moon and a sleeping crib, the mic is tapped, dictated lines fill the input, Send."""
+    c.text(scene, "app", "", LIMITS["nightmic.app"], required=False)
+    _line_items(c, scene, "lines", LIMITS["nightmic.lines"], LIMITS["nightmic.line"])
+    c.text(scene, "chip", "", LIMITS["nightmic.chip"], required=False)
+
+
+def check_letterfold(scene, c):
+    """The reply as a letter: it slides out of an envelope, the lines write in under a pen, the sign, a heart seal, a note."""
+    c.text(scene, "tag", "", LIMITS["letterfold.tag"], required=False)
+    c.text(scene, "greet", "", LIMITS["letterfold.greet"])
+    _line_items(c, scene, "lines", LIMITS["letterfold.lines"], LIMITS["letterfold.line"])
+    c.text(scene, "sign", "", LIMITS["letterfold.sign"])
+    c.text(scene, "note", "", LIMITS["letterfold.note"], required=False)
+
+
 # ---------- Dad Lesson #1 (ep201, lungad vs suka): askcard, shirtspot, splitflow, facegrid, flagstack, refcard, pediacard ----------
 def check_askcard(scene, c):
     """The hook question, then two term tiles (teal left, coral right) and a not-equal sign that pops between them."""
@@ -964,6 +1013,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "nightmorning": check_nightmorning,
           "seesaw": check_seesaw, "taskpile": check_taskpile, "voicecup": check_voicecup, "dutyboard": check_dutyboard,
           "sendshot": check_sendshot,
+          "memjar": check_memjar, "monthcal": check_monthcal, "nightmic": check_nightmic, "letterfold": check_letterfold,
           "askcard": check_askcard, "shirtspot": check_shirtspot, "splitflow": check_splitflow, "facegrid": check_facegrid,
           "flagstack": check_flagstack, "refcard": check_refcard, "pediacard": check_pediacard,
           "checkcry": check_checkcry, "duskroom": check_duskroom, "ruleof3": check_ruleof3, "cuebaby": check_cuebaby,
