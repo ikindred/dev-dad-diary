@@ -2444,7 +2444,7 @@ __AUDIO__
       // swirlhook: a phone whose screen spins with rainbow rings; a crying baby face beside it goes calm at calmAt; the ask lands
       BUILD.swirlhook = (sc, box, t) => {
         const L = sc.end - t, ca = t + (sc.calmAt ?? L * 0.6), cid = "lshc-" + sc.id;
-        if (sc.tag) { const tg = el("lsh-tag"); tg.textContent = sc.tag; box.appendChild(tg); tl.fromTo(tg, { opacity: 0, letterSpacing: "0.4em" }, { opacity: 1, letterSpacing: "0.1em", duration: 0.5 }, t + 0.05); }
+        if (sc.tag) { const tg = el("lsh-tag"); tg.textContent = sc.tag; box.appendChild(tg); tl.fromTo(tg, { opacity: 0, scaleX: 1.6 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out" }, t + 0.05); }
         const RINGS = ["#e2735a", "#e9a23b", "#ffd36b", "#9fd3c7", "#0b6e75", "#8e7cc3"];
         box.insertAdjacentHTML("beforeend", '<svg class="lsh-ph" viewBox="0 0 420 720"><defs><clipPath id="' + cid + '"><rect x="26" y="70" width="368" height="590" rx="26"/></clipPath></defs>'
           + '<rect x="6" y="6" width="408" height="708" rx="56" fill="#15191c"/><g clip-path="url(#' + cid + ')"><rect x="26" y="70" width="368" height="590" fill="#1f2a44"/>'
