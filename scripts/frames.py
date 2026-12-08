@@ -58,7 +58,7 @@ SPACING_JS = """([guard, slack]) => {
 }"""
 
 
-async def shoot(page_path, times, out_dir):
+async def shoot(page_path, times, out_dir, caption_times=()):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         browser = await p.chromium.launch()
@@ -75,8 +75,17 @@ async def shoot(page_path, times, out_dir):
             shots.append(shot)
             spacing += [f"{shot.name}: {msg}" for msg in await page.evaluate(SPACING_JS, [GUARD_Y, SLACK])]
             await page.close()
+        # spacing again with every caption fully up (a caption can cover content that the end-of-scene frame shows clear)
+        page = await browser.new_page(viewport={"width": 1080, "height": 1920})
+        await page.goto(page_path.as_uri(), wait_until="commit")
+        await page.wait_for_timeout(1200)
+        for name, t in caption_times:
+            await page.evaluate(f"void window.__timelines.main.seek({t})")
+            await page.wait_for_timeout(80)
+            spacing += [f"{name} @ {t:g}s: {msg}" for msg in await page.evaluate(SPACING_JS, [GUARD_Y, SLACK])]
+        await page.close()
         await browser.close()
-    return shots, errors, spacing
+    return shots, errors, list(dict.fromkeys(spacing))
 
 
 def main():
@@ -87,6 +96,8 @@ def main():
     resolved = json.loads((build / "episode.resolved.json").read_text(encoding="utf-8"))
     starts = [s["start"] for s in resolved["scenes"]] + [resolved["duration"]]
     times = [(s["id"], round(b - 0.3, 2)) for s, b in zip(resolved["scenes"], starts[1:])]
+    caption_times = [(s["id"], round(c[1] - 0.12, 2)) for s in resolved["scenes"] for c in s.get("captions", [])
+                     if isinstance(c, list) and len(c) >= 2]
     out_dir = ep_dir / "out" / "frames"
     shutil.rmtree(out_dir, ignore_errors=True)
     out_dir.mkdir(parents=True)
@@ -99,7 +110,7 @@ def main():
         shutil.copytree(build / "assets", tmp / "assets", dirs_exist_ok=True)
         page = tmp / "index.html"
         page.write_text(html, encoding="utf-8")
-        shots, errors, spacing = asyncio.run(shoot(page, times, out_dir))
+        shots, errors, spacing = asyncio.run(shoot(page, times, out_dir, caption_times))
     try:
         from PIL import Image
         thumbs = [Image.open(s).resize((360, 640)) for s in shots]
