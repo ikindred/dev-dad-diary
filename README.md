@@ -533,6 +533,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
 | ep204 (Dad Lesson #4, hiccups) | `hichook`, `threadhead`, `normalnote`, `feedpause`, `sourcescan`, `flagsplit`, `refclip`, `armscard` |
+| ep205 (Dad Lesson #5, burping) | `pathook`, `airbelly`, `burphold`, `burpclock`, `bikelegs`, `pediaalarm`, `tickrefs`, `wavebye` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -1435,6 +1436,114 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "pedia", "type": "armscard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
+ "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
+```
+
+#### `pathook`: the onesie baby, fussy, while dad's hand pats her back; an empty speech bubble wobbles; the ask lands
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional, up to 22 characters, small coral label on top. |
+| `ask` | Up to 24 characters, the big question (`*amber*` markup), at `askAt`. |
+
+```json
+{"id": "hook", "type": "pathook", "tag": "BURP NI BABY", "ask": "Ayaw pa rin *mag-burp?*", "askAt": 0.5,
+ "captions": ["Tapik nang tapik, pero ayaw pa rin mag-burp?"]}
+```
+
+#### `airbelly`: a onesie tummy where air bubbles rise; a cause card with its source; a chip; sign chips in a row
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `cause` | Up to 26 characters, the cause card (`causeSrc` up to 12, at `causeAt`). |
+| `chip` | Optional, up to 30 characters, slams in at `chipAt`. |
+| `signs` | Optional, 1 to 4 texts up to 16 characters each, pop in a row at `signsAt` (`signsSrc` up to 12). |
+
+```json
+{"id": "why", "type": "airbelly", "title": "Bakit *i-burp?*", "cause": "Hangin = *iyak* o *lungad*", "causeSrc": "AAP", "causeAt": "c1",
+ "signs": ["iyak", "arko ng likod"], "signsSrc": "NHS", "captions": ["So hinanap ko.", "'Yan ang pwedeng magpa-iyak o magpalungad sa kanya."]}
+```
+
+#### `burphold`: one burp hold with dad's hands (shoulder, lap or face down); a hand pats, then BURP!, a shake and a happy face
+
+| Field | Meaning |
+| --- | --- |
+| `pose` | `shoulder` (over dad's shoulder), `lap` (sitting, leaning forward, chin held) or `facedown` (across the lap, head higher). |
+| `title` | Up to 22 characters. |
+| `chips` | 1 to 3 `{"text": up to 30, "src": up to 14, "warn": true for a red chip, "at"}`. |
+| `burpAt` | Optional beat for the burp; the fists open and the face turns happy then. |
+
+```json
+{"id": "lap", "type": "burphold", "pose": "lap", "title": "2 · Upo sa *kandungan*", "burpAt": "c1+1",
+ "chips": [{"text": "Baba, hindi leeg", "src": "NHS", "warn": true, "at": "c1"}],
+ "captions": ["Two: paupuin sa kandungan, naka-lean forward.", "Hawakan ang baba, hindi ang leeg."]}
+```
+
+#### `burpclock`: a bottle with ounce marks that fills, dad's hand on it; cards land; a timer chip with a ticking hand
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 22 characters. |
+| `cards` | 1 to 2 `{"text": up to 30, "at"}` with `*coral*` markup. |
+| `timer` | Optional, up to 26 characters, at `timerAt` (`timerSrc` up to 14). |
+
+```json
+{"id": "when", "type": "burpclock", "title": "*Kailan?*", "cards": [{"text": "Bote: mga every *2-3 oz*", "at": "c0+0.8"}],
+ "timer": "Mga 2 minuto, sapat na", "timerSrc": "NHS", "timerAt": "c1", "captions": ["Kailan? Every two to three ounces sa bote.", "Mga two minutes, sapat na."]}
+```
+
+#### `bikelegs`: the onesie baby on her back; dad's hand rubs her tummy, then holds her ankles and pedals slowly; relief
+
+| Field | Meaning |
+| --- | --- |
+| `stamp` | Up to 18 characters (`OKAY LANG 'YAN`). |
+| `chips` | 1 to 4 `{"text": up to 30, "src": up to 12, "warn", "at"}`. |
+| `rubAt`, `pedalAt`, `reliefAt` | Optional beats: tummy rub starts, the pedalling starts (a dashed loop, bike wheels sketch in and fade), bubbles out and a happy "ahh~". |
+
+```json
+{"id": "noburp", "type": "bikelegs", "stamp": "OKAY LANG 'YAN", "rubAt": "c1", "pedalAt": "c1+1.4", "reliefAt": "c1+3",
+ "chips": [{"text": "Tummy rub + bicycle legs", "src": "NHS", "at": "c1"}],
+ "captions": ["Hindi nag-burp? Okay lang.", "I-massage ang tiyan, tapos dahan-dahang bicycle legs."]}
+```
+
+#### `pediaalarm`: a pulsing coral alarm card with a ringing bell, flag rows slide in, the source; a quieter teal note
+
+| Field | Meaning |
+| --- | --- |
+| `label` | Up to 18 characters (`PEDIA AGAD`). |
+| `items` | 1 to 4 `{"text": up to 36, "at"}`. |
+| `src` | Optional, up to 14 characters, under the rows. |
+| `note` | Optional, up to 72 characters, the non-urgent note at `noteAt` (`noteSrc` up to 14). |
+
+```json
+{"id": "flags", "type": "pediaalarm", "label": "PEDIA AGAD", "items": [{"text": "Sumisirit na suka", "at": "c0"}], "src": "NHS",
+ "captions": ["Sumisirit na suka? Pedia agad."]}
+```
+
+#### `tickrefs`: "Hindi hula." and a numbered references card; each source writes in and a check ticks; a date stamp; a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional, up to 30 characters. |
+| `refs` | 1 to 6 `{"name": up to 22, "at"}`. |
+| `checked` | The month the sources were checked, `"12/2026"`. |
+| `chip` | Optional, up to 28 characters, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "tickrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026",
+ "refs": [{"name": "AAP · HealthyChildren", "at": "c0+0.5"}], "captions": ["Hindi hula. Research 'to."]}
+```
+
+#### `wavebye`: the closing teal card; under it the onesie baby's happy face and dad's hand waving
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters (`PARA SIGURADO 💛`). |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "wavebye", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
  "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
 ```
 

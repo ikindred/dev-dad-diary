@@ -1,0 +1,350 @@
+{
+  "number": 205,
+  "title": "Dad Lesson #5: 3 paraan mag-burp ni baby",
+  "series": "dl",
+  "seriesNumber": 5,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "3 paraan mag-*burp* ni baby",
+    "note": "Dad research · AAP, NHS, MedlinePlus"
+  },
+  "caption": "3 paraan mag-burp ni baby, plus ano'ng gagawin kung ayaw talaga. Hinanap ko sa AAP, NHS at MedlinePlus, at sinubukan namin sa bahay. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Baby Burping, Hiccups & Spit-Up: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Baby-Burping-Hiccups-and-Spit-Up.aspx\n- NHS, How to burp your baby: https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/bottle-feeding/bottle-feeding-your-baby/how-to-burp-your-baby/\n- NHS, Burping your baby (breastfeeding): https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/how-to-breastfeed/burping-your-baby/\n- NHS, Reflux in babies: https://www.nhs.uk/conditions/reflux-in-babies/\n- MedlinePlus, Baby burping position: https://medlineplus.gov/ency/imagepages/19651.htm\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "verified": {
+    "checked": "2026-12-09",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Baby Burping, Hiccups & Spit-Up",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Baby-Burping-Hiccups-and-Spit-Up.aspx"
+      },
+      {
+        "title": "NHS: How to burp your baby",
+        "url": "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/bottle-feeding/bottle-feeding-your-baby/how-to-burp-your-baby/"
+      },
+      {
+        "title": "NHS: Burping your baby (breastfeeding)",
+        "url": "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/how-to-breastfeed/burping-your-baby/"
+      },
+      {
+        "title": "NHS: Reflux in babies",
+        "url": "https://www.nhs.uk/conditions/reflux-in-babies/"
+      },
+      {
+        "title": "MedlinePlus: Baby burping position",
+        "url": "https://medlineplus.gov/ency/imagepages/19651.htm"
+      }
+    ],
+    "claims": [
+      "1. Babies swallow air while feeding, which can (pwedeng) make them fussy or spit up [AAP Baby Burping, Hiccups & Spit-Up]",
+      "2. Swallowing air happens more often with the bottle ('Mas madalas sa bote') [AAP]",
+      "3. Signs of trapped wind: crying, arching back, drawing legs up, clenched fists [NHS How to burp your baby; NHS breastfeeding burping]",
+      "4. Over the shoulder: chin on your shoulder, support head, gentle pats; walking around can help [AAP; NHS]",
+      "5. Sitting on the lap, leaning slightly forward; support the chin, not the throat [NHS; AAP; MedlinePlus Baby burping position]",
+      "6. Face down across the lap, head higher than chest; support the chin; gentle pat or rub [AAP; NHS]",
+      "7. When: bottle about every 2-3 oz, breastfeeding when switching breasts [AAP]",
+      "8. A couple of minutes is enough [NHS How to burp your baby]",
+      "9. No burp? Okay: no baby burps every time [AAP]",
+      "10. Gently massage the tummy, then gently move the legs like a bicycle, baby on her back [NHS How to burp your baby]",
+      "11. Keep baby upright 10-15 minutes after the feed [AAP]",
+      "12. Sleep always on the back on a flat surface [AAP; NHS Reflux in babies]",
+      "13. Pedia agad: green, yellow or bloody vomit; projectile vomiting; refuses to feed; won't stop crying and very distressed [NHS Reflux in babies, urgent list]",
+      "14. Kausapin si pedia: not gaining or losing weight, or tips not helping [NHS Reflux in babies, see a GP; NHS How to burp your baby, talk to your health visitor]",
+      "15. Caption: research, not medical advice; ask your own pedia [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-09",
+      "result": "PASS WITH FIXES, fixes applied. A separate agent that did not write the episode checked every claim against AAP, NHS (bottle burping, breastfeeding burping, reflux) and MedlinePlus (KidsHealth and UNICEF read as cross-checks). Fixed: 'pwedeng' on the air -> crying/spit-up line (air is one cause, not the only one); 'Mas madalas sa bote' instead of 'mas maraming hangin' (AAP says more often with the bottle); the cupped-hand comparison dropped (no primary source), now 'dahan-dahang tapik o hagod'. Adopted the optional fixes: sleep on a flat surface; 'hindi bumibigat o pumapayat'. Red flags keep 'and very distressed'. Positions, timing and urgency levels match their sources."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "pathook",
+      "tag": "BURP NI BABY",
+      "ask": "Ayaw pa rin *mag-burp?*",
+      "askAt": 0.5,
+      "captions": [
+        "Tapik nang tapik, pero ayaw pa rin mag-burp?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "airbelly",
+      "title": "Bakit *i-burp?*",
+      "cause": "Hangin = *iyak* o *lungad*",
+      "causeSrc": "AAP",
+      "causeAt": "c2",
+      "chip": "Mas madalas sa bote",
+      "chipAt": "c1+1",
+      "signs": [
+        "iyak",
+        "arko ng likod",
+        "hila ng binti",
+        "kuyom na kamao"
+      ],
+      "signsSrc": "NHS",
+      "signsAt": "c2+1.6",
+      "captions": [
+        "So hinanap ko.",
+        "Habang dumedede, nakakalunok si baby ng hangin, lalo na sa bote.",
+        "'Yan ang pwedeng magpa-iyak o magpalungad sa kanya."
+      ]
+    },
+    {
+      "id": "shoulder",
+      "type": "burphold",
+      "pose": "shoulder",
+      "title": "1 · Sa *balikat*",
+      "burpAt": "c2+0.6",
+      "chips": [
+        {
+          "text": "Baba sa balikat mo",
+          "src": "AAP · NHS",
+          "at": "c1"
+        },
+        {
+          "text": "Suporta sa ulo",
+          "at": "c1+1.2"
+        },
+        {
+          "text": "Pwedeng maglakad",
+          "src": "NHS",
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        "Three ways. One: sa balikat.",
+        "Baba niya sa shoulder mo, suportahan ang ulo, dahan-dahang tapik.",
+        "Pwede ring maglakad-lakad."
+      ]
+    },
+    {
+      "id": "lap",
+      "type": "burphold",
+      "pose": "lap",
+      "title": "2 · Upo sa *kandungan*",
+      "burpAt": "c1+1",
+      "chips": [
+        {
+          "text": "Bahagyang naka-lean forward",
+          "src": "NHS",
+          "at": "c0+1"
+        },
+        {
+          "text": "Baba, hindi leeg",
+          "src": "NHS",
+          "warn": true,
+          "at": "c1"
+        }
+      ],
+      "captions": [
+        "Two: paupuin sa kandungan, naka-lean forward.",
+        "Hawakan ang baba, hindi ang leeg."
+      ]
+    },
+    {
+      "id": "facedown",
+      "type": "burphold",
+      "pose": "facedown",
+      "title": "3 · Dapa sa *hita*",
+      "burpAt": "c1+1.4",
+      "chips": [
+        {
+          "text": "Ulo mas mataas sa dibdib",
+          "src": "AAP",
+          "at": "c0+1"
+        },
+        {
+          "text": "Baba pa rin, hindi leeg",
+          "src": "NHS",
+          "warn": true,
+          "at": "c1"
+        },
+        {
+          "text": "Dahan-dahang tapik o hagod",
+          "src": "AAP · NHS",
+          "at": "c1+1"
+        }
+      ],
+      "captions": [
+        "Three: padapa sa hita, mas mataas ang ulo kaysa dibdib.",
+        "Baba pa rin ang hawak, dahan-dahang tapik."
+      ]
+    },
+    {
+      "id": "when",
+      "type": "burpclock",
+      "title": "*Kailan?*",
+      "cards": [
+        {
+          "text": "Bote: mga every *2-3 oz*",
+          "at": "c0+0.8"
+        },
+        {
+          "text": "Dede: pag *lilipat ng side*",
+          "at": "c1"
+        }
+      ],
+      "timer": "Mga 2 minuto, sapat na",
+      "timerSrc": "AAP · NHS",
+      "timerAt": "c2",
+      "captions": [
+        "Kailan? Every two to three ounces sa bote,",
+        "o pag lilipat ng dede.",
+        "Mga two minutes, sapat na."
+      ]
+    },
+    {
+      "id": "noburp",
+      "type": "bikelegs",
+      "stamp": "OKAY LANG 'YAN",
+      "rubAt": "c1",
+      "pedalAt": "c1+1.4",
+      "reliefAt": "c2+0.4",
+      "chips": [
+        {
+          "text": "Tummy rub + bicycle legs",
+          "src": "NHS",
+          "at": "c1"
+        },
+        {
+          "text": "Dahan-dahan lang",
+          "warn": true,
+          "at": "c1+1.6"
+        },
+        {
+          "text": "10-15 min nakatayo after",
+          "src": "AAP",
+          "at": "c2"
+        },
+        {
+          "text": "Tulog: nakatihaya, flat",
+          "src": "AAP",
+          "at": "c3"
+        }
+      ],
+      "captions": [
+        "Hindi nag-burp? Okay lang.",
+        "I-massage ang tiyan, tapos dahan-dahang bicycle legs.",
+        "After dumede, keep her upright ng ten to fifteen minutes.",
+        "Pagtulog, laging nakatihaya."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "pediaalarm",
+      "label": "PEDIA AGAD",
+      "items": [
+        {
+          "text": "Berde, dilaw o may dugong suka",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Sumisirit na suka",
+          "at": "c1"
+        },
+        {
+          "text": "Ayaw dumede",
+          "at": "c1+0.9"
+        },
+        {
+          "text": "Hindi tumatahan, sobrang distressed",
+          "at": "c2"
+        }
+      ],
+      "src": "NHS",
+      "note": "Kausapin si pedia: hindi bumibigat o pumapayat, o walang epekto ang tips",
+      "noteSrc": "NHS",
+      "noteAt": "c3",
+      "captions": [
+        "Pero berde, dilaw, o may dugong suka?",
+        "Sumisirit, o ayaw dumede?",
+        {
+          "say": "Hindi tumatahan at sobrang distressed? Pedia agad.",
+          "show": "Hindi tumatahan at sobrang distressed? *Pedia agad.*"
+        },
+        "Hindi bumibigat, o walang epekto ang tips? Kausapin si pedia."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "tickrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP · HealthyChildren",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "MedlinePlus (NIH)",
+          "at": "c1+0.8"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+1.8",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "Galing sa AAP, NHS, at MedlinePlus. Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "wavebye",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Ano pang baby thing ang gusto mong ma-explain?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Ano pang baby thing ang gusto mong ma-explain? Comment mo.",
+          "show": "*Comment:* ano pang baby thing ang gusto mong ma-explain?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote",
                "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote",
                "hichook", "threadhead", "normalnote", "feedpause", "sourcescan", "flagsplit", "refclip", "armscard",
-               "pagestuck", "cribside", "explain3", "quizcard"]
+               "pagestuck", "cribside", "explain3", "quizcard",
+               "pathook", "airbelly", "burphold", "burpclock", "bikelegs", "pediaalarm", "tickrefs", "wavebye"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -128,6 +129,14 @@ REQUIRED = {
     "flagsplit": ["groups"],
     "refclip": ["refs", "checked"],
     "armscard": ["tag", "lines"],
+    "pathook": ["ask"],
+    "airbelly": ["cause"],
+    "burphold": ["pose", "title", "chips"],
+    "burpclock": ["cards"],
+    "bikelegs": ["stamp", "chips"],
+    "pediaalarm": ["label", "items"],
+    "tickrefs": ["refs", "checked"],
+    "wavebye": ["tag", "lines"],
     "pagestuck": ["line", "page", "days"],
     "cribside": ["prompt", "photo"],
     "explain3": ["points"],
@@ -212,6 +221,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "flagsplit.groups": (1, 2), "flagsplit.label": 20, "flagsplit.items": (1, 3), "flagsplit.text": 34, "flagsplit.src": 22,
     "refclip.headline": 30, "refclip.refs": (1, 6), "refclip.name": 22, "refclip.chip": 28,
     "armscard.tag": 20, "armscard.lines": (1, 3), "armscard.line": 52,
+    "pathook.tag": 22, "pathook.ask": 24,
+    "airbelly.title": 24, "airbelly.cause": 26, "airbelly.causeSrc": 12, "airbelly.chip": 30, "airbelly.signs": (1, 4), "airbelly.sign": 16, "airbelly.signsSrc": 12,
+    "burphold.title": 22, "burphold.chips": (1, 3), "burphold.text": 30, "burphold.src": 14,
+    "burpclock.title": 22, "burpclock.cards": (1, 2), "burpclock.card": 30, "burpclock.timer": 26, "burpclock.timerSrc": 14,
+    "bikelegs.stamp": 18, "bikelegs.chips": (1, 4), "bikelegs.text": 30, "bikelegs.src": 12,
+    "pediaalarm.label": 18, "pediaalarm.items": (1, 4), "pediaalarm.item": 36, "pediaalarm.src": 14, "pediaalarm.note": 72, "pediaalarm.noteSrc": 14,
+    "tickrefs.headline": 30, "tickrefs.refs": (1, 6), "tickrefs.name": 22, "tickrefs.chip": 28,
+    "wavebye.tag": 20, "wavebye.lines": (1, 3), "wavebye.line": 52,
     "heartnote.tag": 20, "heartnote.lines": (1, 3), "heartnote.line": 52, "heartnote.stamp": 14,
     "pagestuck.line": 26, "pagestuck.page": 3, "pagestuck.days": 3, "pagestuck.daysLabel": 14, "pagestuck.chip": 22, "pagestuck.note": 24,
     "cribside.app": 20, "cribside.prompt": (1, 4), "cribside.promptLine": 34, "cribside.photo": 18, "cribside.pick": 10, "cribside.chip": 22, "cribside.safe": 26,
@@ -1190,6 +1207,92 @@ def check_armscard(scene, c):
     _items(scene, c, "lines", LIMITS["armscard.lines"], LIMITS["armscard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #5 (ep205, burping): pathook, airbelly, burphold, burpclock, bikelegs, pediaalarm, tickrefs, wavebye ----------
+BURPHOLD_POSES = ("shoulder", "lap", "facedown")
+
+
+def _chips(scene, c, key, limits, text_limit, src_limit):
+    for i, it in enumerate(c.entries(scene, key, "", limits)):
+        if not isinstance(it, dict):
+            c.error(f"{key}[{i}]", 'must be an object like {"text": "baba, hindi leeg", "src": "AAP", "warn": true, "at": "c1"}')
+            continue
+        c.text(it, "text", f"{key}[{i}].", text_limit)
+        c.text(it, "src", f"{key}[{i}].", src_limit, required=False)
+        if "warn" in it and not isinstance(it["warn"], bool):
+            c.error(f"{key}[{i}].warn", "must be true or false")
+
+
+def check_pathook(scene, c):
+    """Hook: the onesie baby, upright and fussy, while dad's hand pats her back; an empty speech bubble wobbles; the ask lands."""
+    c.text(scene, "tag", "", LIMITS["pathook.tag"], required=False)
+    c.text(scene, "ask", "", LIMITS["pathook.ask"])
+
+
+def check_airbelly(scene, c):
+    """A onesie tummy where air bubbles rise; a cause card with its source; a chip; then sign chips pop in a row."""
+    c.text(scene, "title", "", LIMITS["airbelly.title"], required=False)
+    c.text(scene, "cause", "", LIMITS["airbelly.cause"])
+    c.text(scene, "causeSrc", "", LIMITS["airbelly.causeSrc"], required=False)
+    c.text(scene, "chip", "", LIMITS["airbelly.chip"], required=False)
+    if "signs" in scene:
+        for i, s in enumerate(c.entries(scene, "signs", "", LIMITS["airbelly.signs"])):
+            if not (is_text(s) and len(s) <= LIMITS["airbelly.sign"]):
+                c.error(f"signs[{i}]", f"must be text up to {LIMITS['airbelly.sign']} characters")
+    c.text(scene, "signsSrc", "", LIMITS["airbelly.signsSrc"], required=False)
+
+
+def check_burphold(scene, c):
+    """One burp hold drawn with dad's hands: the onesie baby over the shoulder, sitting on the lap or face down across
+    it; a hand pats, the face goes from fussy to happy and a BURP! bubble pops at burpAt; chips (warn = red)."""
+    if scene.get("pose") not in BURPHOLD_POSES:
+        c.error("pose", f"must be one of {', '.join(BURPHOLD_POSES)}")
+    c.text(scene, "title", "", LIMITS["burphold.title"])
+    _chips(scene, c, "chips", LIMITS["burphold.chips"], LIMITS["burphold.text"], LIMITS["burphold.src"])
+
+
+def check_burpclock(scene, c):
+    """When to burp: a bottle with ounce marks that fills, dad's hand on it; cards land; a timer chip."""
+    c.text(scene, "title", "", LIMITS["burpclock.title"], required=False)
+    _items(scene, c, "cards", LIMITS["burpclock.cards"], LIMITS["burpclock.card"], "*amber* markup")
+    c.text(scene, "timer", "", LIMITS["burpclock.timer"], required=False)
+    c.text(scene, "timerSrc", "", LIMITS["burpclock.timerSrc"], required=False)
+
+
+def check_bikelegs(scene, c):
+    """No burp? A stamp; the onesie baby on her back, dad's hand rubs her tummy, then his hands hold her ankles and
+    pedal slowly (a dashed loop, bike wheels sketch in and fade); bubbles out and a happy face at reliefAt; chips."""
+    c.text(scene, "stamp", "", LIMITS["bikelegs.stamp"])
+    _chips(scene, c, "chips", LIMITS["bikelegs.chips"], LIMITS["bikelegs.text"], LIMITS["bikelegs.src"])
+
+
+def check_pediaalarm(scene, c):
+    """Red flags: a pulsing coral alarm card, flag rows slide in, a source chip; then a quieter teal note."""
+    c.text(scene, "label", "", LIMITS["pediaalarm.label"])
+    _items(scene, c, "items", LIMITS["pediaalarm.items"], LIMITS["pediaalarm.item"], "one red flag")
+    c.text(scene, "src", "", LIMITS["pediaalarm.src"], required=False)
+    c.text(scene, "note", "", LIMITS["pediaalarm.note"], required=False)
+    c.text(scene, "noteSrc", "", LIMITS["pediaalarm.noteSrc"], required=False)
+
+
+def check_tickrefs(scene, c):
+    """The sources scene: a numbered references card, each source writes in and a check mark ticks; a date stamp; a chip."""
+    c.text(scene, "headline", "", LIMITS["tickrefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["tickrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP · HealthyChildren", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["tickrefs.name"])
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["tickrefs.chip"], required=False)
+
+
+def check_wavebye(scene, c):
+    """The closing teal card; under it the onesie baby's happy face and dad's hand waving."""
+    c.text(scene, "tag", "", LIMITS["wavebye.tag"])
+    _items(scene, c, "lines", LIMITS["wavebye.lines"], LIMITS["wavebye.line"], "*amber* markup")
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -1335,7 +1438,9 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "lolacall": check_lolacall, "pinboard": check_pinboard, "stethnote": check_stethnote,
           "hichook": check_hichook, "threadhead": check_threadhead, "normalnote": check_normalnote, "feedpause": check_feedpause,
           "sourcescan": check_sourcescan, "flagsplit": check_flagsplit, "refclip": check_refclip, "armscard": check_armscard,
-          "pagestuck": check_pagestuck, "cribside": check_cribside, "explain3": check_explain3, "quizcard": check_quizcard}
+          "pagestuck": check_pagestuck, "cribside": check_cribside, "explain3": check_explain3, "quizcard": check_quizcard,
+          "pathook": check_pathook, "airbelly": check_airbelly, "burphold": check_burphold, "burpclock": check_burpclock,
+          "bikelegs": check_bikelegs, "pediaalarm": check_pediaalarm, "tickrefs": check_tickrefs, "wavebye": check_wavebye}
 
 
 def validate(scene):
