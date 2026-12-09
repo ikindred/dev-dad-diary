@@ -1,0 +1,25 @@
+# AI Dad Hacks topic queue (Kindred's picks)
+
+MORNING runs check this file first (AUTOMATION.md step 2). Take the first row with status `queued`, use its section in
+`briefs/adh-work-pack.md` as the brief, and when you ship it set its status to `done epNNN` in the same commit as the
+`state/topics.md` line. Evening runs ignore this file. When no row is `queued`, go back to the normal lane rotation.
+
+Queued topics are Kindred-approved exceptions to two step-2 rules only: they may need a paid Claude plan (Pro or
+higher), and W1/W2 involve a coding workflow (terminal command, GitHub repo). Every other gate still applies: research
+each claim in official docs, separate review, fresh components, tests, `build.py --dry`, frames. The plan and setup
+go in the caption, and the narration says the plan out loud (e.g. "Claude Pro and up"). If the review can't confirm
+the hack, mark the row `blocked: <reason>`, skip to the next `queued` row, and make that one instead.
+
+The lane for these is `work-from-home parent`. The lane rotation continues from the last non-queue episode
+afterwards.
+
+| Order | Pick | Hack | Hook | Status |
+| --- | --- | --- | --- | --- |
+| 1 | W1 | Claude Code Remote Control: keep a local session going from the phone while out (pedia waiting room) | "watch this" cold open | queued |
+| 2 | W3 | Connectors (Gmail, Google Calendar, Notion): one morning prompt → top 3, what's late, draft replies to review | question to the viewer | queued |
+| 3 | W2 | Claude Code cloud sessions from the Claude app Code tab: task runs with the laptop closed, branch ready after | bold claim | queued |
+| 4 | W4 | Other AI tools via MCP: ElevenLabs connector, Claude writes the script and voices it in the same chat | result first | queued |
+| 5 | W5 | Recap: a WFH dad's workday with Claude (W1–W4 on a clock), no new claims | sweet/funny baby moment | queued |
+
+If the hook in a row matches either of the last two episodes' hooks, pick another style from AUTOMATION.md step 4
+and note it in the brief.

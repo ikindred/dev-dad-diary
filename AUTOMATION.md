@@ -15,7 +15,9 @@ Every day, weekends included. A run that can't make an episode that really works
 
 1. **Read the rules first:** `CLAUDE.md`, README sections "AI Dad Hacks must really work", "Fresh components",
    "AI Dad Hacks rules", and `state/topics.md` (every topic already used, with its lane and tools).
-2. **Pick a topic.** It must be new (not in `state/topics.md`, not a near-duplicate), in the lane after the last
+2. **Pick a topic.** MORNING runs: if `state/queue.md` has a row with status `queued`, make that topic and follow
+   the rules at the top of that file (they replace the free-plan and no-coding rules below for that episode only).
+   Otherwise: it must be new (not in `state/topics.md`, not a near-duplicate), in the lane after the last
    one used (rotation below), and fit the run's mood. A real problem of parents of a newborn/baby (Kindred's
    daughter Kyra is one month old in December 2026; adjust as she grows), solved with Claude, Claude plus a
    connector or another app, or another tool. It must work for an ordinary parent on a **free plan**, from a phone,
@@ -51,7 +53,7 @@ Every day, weekends included. A run that can't make an episode that really works
    `python3 scripts/frames.py epNNN` and look at every frame (nothing overlapping, cut off, empty or unreadable;
    emoji render; captions readable). `frames.py` also fails on spacing: content overlapping the caption box or
    reaching into the bottom guard (y > 1660, under the platforms' username and comment bar). Fix and re-check.
-9. **Ship:** add a line to `state/topics.md`, commit everything (author Claude, with the session trailer), and push
+9. **Ship:** add a line to `state/topics.md` (and mark the row `done epNNN` in `state/queue.md` if it came from there), commit everything (author Claude, with the session trailer), and push
    to `main`. The push starts the build; nothing else is needed.
 10. **Report** (final message of the run): episode id, title, the hack in one line, where it works, and the review
    verdict. If the run stopped at a gate, say which and why.
