@@ -23,7 +23,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote",
                "hichook", "threadhead", "normalnote", "feedpause", "sourcescan", "flagsplit", "refclip", "armscard",
                "pagestuck", "cribside", "explain3", "quizcard",
-               "pathook", "airbelly", "burphold", "burpclock", "bikelegs", "pediaalarm", "tickrefs", "wavebye"]
+               "pathook", "airbelly", "burphold", "burpclock", "bikelegs", "pediaalarm", "tickrefs", "wavebye",
+               "aislewin", "listscraps", "doormic", "aislesort"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -141,6 +142,10 @@ REQUIRED = {
     "cribside": ["prompt", "photo"],
     "explain3": ["points"],
     "quizcard": ["rounds"],
+    "aislewin": ["line", "sections"],
+    "listscraps": ["scraps"],
+    "doormic": ["ask", "lines"],
+    "aislesort": ["groups"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -234,6 +239,10 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "cribside.app": 20, "cribside.prompt": (1, 4), "cribside.promptLine": 34, "cribside.photo": 18, "cribside.pick": 10, "cribside.chip": 22, "cribside.safe": 26,
     "explain3.title": 22, "explain3.points": (1, 3), "explain3.text": 26, "explain3.page": 3, "explain3.note": 28,
     "quizcard.title": 20, "quizcard.rounds": (1, 3), "quizcard.q": 30, "quizcard.a": 24, "quizcard.follow": 18, "quizcard.chip": 24,
+    "aislewin.line": 26, "aislewin.sections": (3, 5), "aislewin.section": 14, "aislewin.chip": 22, "aislewin.note": 24,
+    "listscraps.scraps": (2, 3), "listscraps.from": 16, "listscraps.items": (1, 3), "listscraps.item": 16, "listscraps.back": 28, "listscraps.chip": 26,
+    "doormic.app": 20, "doormic.ask": (1, 4), "doormic.lines": (1, 4), "doormic.line": 32, "doormic.time": 8, "doormic.chip": 22, "doormic.safe": 26,
+    "aislesort.title": 26, "aislesort.groups": (2, 5), "aislesort.name": 14, "aislesort.items": (1, 3), "aislesort.item": 14, "aislesort.note": 30,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -1416,6 +1425,56 @@ def check_quizcard(scene, c):
     c.text(scene, "chip", "", LIMITS["quizcard.chip"], required=False)
 
 
+# ---------- AI Dad Hack #9 (ep109, one-loop grocery run): aislewin, listscraps, doormic, aislesort ----------
+def check_aislewin(scene, c):
+    """Result first: a store floor plan, section blocks; a cart rolls one clean loop through them, each block ticks; a chip."""
+    c.text(scene, "line", "", LIMITS["aislewin.line"])
+    _line_items(c, scene, "sections", LIMITS["aislewin.sections"], LIMITS["aislewin.section"])
+    c.text(scene, "chip", "", LIMITS["aislewin.chip"], required=False)
+    c.text(scene, "note", "", LIMITS["aislewin.note"], required=False)
+
+
+SCRAP_KINDS = ("note", "chat", "receipt")
+
+
+def check_listscraps(scene, c):
+    """The scattered list: scraps (a sticky note, a chat bubble, a receipt back) drop in with their items, a coral
+    back-and-forth scribble draws across them with its label, then a chip."""
+    for i, sp in enumerate(c.entries(scene, "scraps", "", LIMITS["listscraps.scraps"])):
+        if not isinstance(sp, dict):
+            c.error(f"scraps[{i}]", "must be an object like {\"from\": \"REF NOTE\", \"items\": [\"Milk\"], \"at\": \"c0\"}")
+            continue
+        c.text(sp, "from", f"scraps[{i}].", LIMITS["listscraps.from"])
+        _line_items(c, sp, "items", LIMITS["listscraps.items"], LIMITS["listscraps.item"])
+        if sp.get("kind", SCRAP_KINDS[i % 3]) not in SCRAP_KINDS:
+            c.error(f"scraps[{i}].kind", f"must be one of {list(SCRAP_KINDS)}")
+    c.text(scene, "back", "", LIMITS["listscraps.back"], required=False)
+    c.text(scene, "chip", "", LIMITS["listscraps.chip"], required=False)
+
+
+def check_doormic(scene, c):
+    """Morning dictation by the front door: a door, a hanging bayong, swinging keys, a wall clock; the phone below: the
+    mic is tapped, a red rec dot and timer run, the ask (amber) and the dictated lines fill the field, Send."""
+    c.text(scene, "app", "", LIMITS["doormic.app"], required=False)
+    _line_items(c, scene, "ask", LIMITS["doormic.ask"], LIMITS["doormic.line"])
+    _line_items(c, scene, "lines", LIMITS["doormic.lines"], LIMITS["doormic.line"])
+    c.text(scene, "time", "", LIMITS["doormic.time"], required=False)
+    c.text(scene, "chip", "", LIMITS["doormic.chip"], required=False)
+    c.text(scene, "safe", "", LIMITS["doormic.safe"], required=False)
+
+
+def check_aislesort(scene, c):
+    """The reply sorted by section: item tags fly in from a messy heap into their section rows, checkboxes draw, a note."""
+    c.text(scene, "title", "", LIMITS["aislesort.title"], required=False)
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["aislesort.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", "must be an object like {\"name\": \"Dairy\", \"items\": [\"Milk\"], \"at\": \"c0\"}")
+            continue
+        c.text(g, "name", f"groups[{i}].", LIMITS["aislesort.name"])
+        _line_items(c, g, "items", LIMITS["aislesort.items"], LIMITS["aislesort.item"])
+    c.text(scene, "note", "", LIMITS["aislesort.note"], required=False)
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -1440,7 +1499,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "sourcescan": check_sourcescan, "flagsplit": check_flagsplit, "refclip": check_refclip, "armscard": check_armscard,
           "pagestuck": check_pagestuck, "cribside": check_cribside, "explain3": check_explain3, "quizcard": check_quizcard,
           "pathook": check_pathook, "airbelly": check_airbelly, "burphold": check_burphold, "burpclock": check_burpclock,
-          "bikelegs": check_bikelegs, "pediaalarm": check_pediaalarm, "tickrefs": check_tickrefs, "wavebye": check_wavebye}
+          "bikelegs": check_bikelegs, "pediaalarm": check_pediaalarm, "tickrefs": check_tickrefs, "wavebye": check_wavebye,
+          "aislewin": check_aislewin, "listscraps": check_listscraps, "doormic": check_doormic, "aislesort": check_aislesort}
 
 
 def validate(scene):

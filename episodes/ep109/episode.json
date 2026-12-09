@@ -1,0 +1,400 @@
+{
+  "number": 109,
+  "title": "AI Dad Hack #9: Our grocery list was everywhere, so I said it out loud and Claude sorted it by store section",
+  "series": "adh",
+  "seriesNumber": 9,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Grocery list, *sorted* by _aisle._",
+    "note": "Claude app · free plan · mic icon"
+  },
+  "caption": "Our grocery list lived on the ref, in my wife's chat and on an old receipt. This morning I tapped the mic in the Claude app, said it all out loud, and Claude sorted it by store section. One loop around the store. Free plan.\n\nPrompt:\n\"Sort my grocery list by store section: produce, meat and fish, dairy, baby, household. Make it a checklist. Here's my list: [say it out loud]\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "aislewin",
+      "line": "*Isang ikot* _lang._",
+      "sections": [
+        "🥬 Produce",
+        "🍗 Meat & fish",
+        "🥛 Dairy",
+        "🍼 Baby",
+        "🧻 Household"
+      ],
+      "note": "📝 1 list · 5 sections",
+      "noteAt": 0.7,
+      "chip": "✓ Walang balikan",
+      "chipAt": "c1",
+      "captions": [
+        {
+          "say": "Isang ikot lang sa grocery. Walang balikan, kahit isang aisle.",
+          "show": "*Isang ikot lang.* Walang balikan."
+        },
+        {
+          "say": "[chuckles] Ganito ko siya ginawa.",
+          "show": "Ganito ko ginawa."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "mess",
+      "type": "listscraps",
+      "transition": "fade",
+      "scraps": [
+        {
+          "from": "📌 REF NOTE",
+          "items": [
+            "Milk",
+            "Diapers"
+          ],
+          "at": "c0+0.6"
+        },
+        {
+          "from": "💬 CHAT NI MISIS",
+          "items": [
+            "Wipes",
+            "Bangus",
+            "Dish soap"
+          ],
+          "at": "c1+0.2"
+        },
+        {
+          "from": "🧾 RESIBO",
+          "items": [
+            "Onions",
+            "Eggs",
+            "Tissue"
+          ],
+          "at": "c1+1.6"
+        }
+      ],
+      "back": "↩ Dairy → gulay → dairy",
+      "backAt": "c2",
+      "chip": "🍼 Naghihintay si baby",
+      "chipAt": "c3",
+      "captions": [
+        {
+          "say": "Dati, ang grocery list namin, nakakalat.",
+          "show": "Dati, *nakakalat* ang list."
+        },
+        {
+          "say": "Sa ref, sa chat ni misis, sa likod ng resibo.",
+          "show": "Sa ref, sa chat, *sa likod ng resibo.*"
+        },
+        {
+          "say": "Kaya sa grocery, pabalik-balik ako: dairy, gulay, tapos dairy ulit.",
+          "show": "Dairy, gulay, *dairy ulit.*"
+        },
+        {
+          "say": "[sighs] Habang si baby, naghihintay sa bahay.",
+          "show": "Habang si baby, *naghihintay.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "dictate",
+      "type": "doormic",
+      "transition": "fade",
+      "chip": "☀️ 7:30 AM",
+      "micAt": "c0+2.6",
+      "ask": [
+        {
+          "text": "Sort my grocery list by store",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "section: produce, meat and fish,",
+          "at": "c1+2.6"
+        },
+        {
+          "text": "dairy, baby, household. Make it",
+          "at": "c1+4.6"
+        },
+        {
+          "text": "a checklist. Here's my list:",
+          "at": "c1+6.2"
+        }
+      ],
+      "lines": [
+        {
+          "text": "diapers, onions, milk, wipes,",
+          "at": "c2+0.3"
+        },
+        {
+          "text": "bangus, eggs, dish soap,",
+          "at": "c2+1.5"
+        },
+        {
+          "text": "tomatoes, chicken, tissue.",
+          "at": "c2+2.7"
+        }
+      ],
+      "sendAt": "c3+2",
+      "safe": "🎙️ English lang sa mic",
+      "safeAt": "c3",
+      "captions": [
+        {
+          "say": "Kaya ngayong umaga, bago umalis, binuksan ko ang Claude app at tinap ang mic.",
+          "show": "Bago umalis: *Claude app, tap the mic.*"
+        },
+        {
+          "say": "In English, sabi ko: sort my grocery list by store section: produce, meat and fish, dairy, baby, household. Make it a checklist.",
+          "show": "*Sort by store section. Make it a checklist.*"
+        },
+        {
+          "say": "Tapos sinabi ko lahat ng items, kahit magulo ang order.",
+          "show": "Tapos lahat ng items, *kahit magulo.*"
+        },
+        {
+          "say": "English lang, kasi walang Tagalog ang dictation.",
+          "show": "*English lang,* walang Tagalog ang dictation."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "endAt": "c1+1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+1",
+          "endAt": "c2+1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "type": "aislesort",
+      "transition": "fade",
+      "title": "Grocery list, by section",
+      "groups": [
+        {
+          "name": "🥬 Produce",
+          "items": [
+            "Onions",
+            "Tomatoes"
+          ],
+          "at": "c0+0.6"
+        },
+        {
+          "name": "🍗 Meat & fish",
+          "items": [
+            "Bangus",
+            "Chicken"
+          ],
+          "at": "c0+1.1"
+        },
+        {
+          "name": "🥛 Dairy",
+          "items": [
+            "Milk",
+            "Eggs"
+          ],
+          "at": "c0+1.6"
+        },
+        {
+          "name": "🍼 Baby",
+          "items": [
+            "Diapers",
+            "Wipes"
+          ],
+          "at": "c0+2.1"
+        },
+        {
+          "name": "🧻 Household",
+          "items": [
+            "Dish soap",
+            "Tissue"
+          ],
+          "at": "c0+2.6"
+        }
+      ],
+      "scanAt": "c1",
+      "note": "✍️ Read it before you go",
+      "noteAt": "c2",
+      "captions": [
+        {
+          "say": "[laughs] Ayun. Naka-group na, section by section.",
+          "show": "Ayun: *section by section.*"
+        },
+        {
+          "say": "Isang tingin lang sa phone bawat aisle.",
+          "show": "Isang tingin *bawat aisle.*"
+        },
+        {
+          "say": "Pero binasa ko muna, kasi Claude can make mistakes.",
+          "show": "Binasa muna. *Claude can make mistakes.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment what you always forget to buy."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan. Claude app. Mic icon.",
+          "show": "Free plan. Claude app. *Mic icon.*"
+        },
+        {
+          "say": "Comment: ano ang laging nakakalimutan niyo sa grocery?",
+          "show": "*Comment what you always forget to buy.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-09",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: start a new chat, tap the mic icon on the right of the chat input (dictation; English, other languages in beta, no Tagalog), say the request and the list, then tap the send arrow",
+    "sources": [
+      {
+        "title": "Claude help: Use dictation on Claude Mobile (all plans incl. Free; mic icon on the right of the chat input; languages)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude product overview (Claude pulls items into one list; groups information into themes)",
+        "url": "https://claude.com/product/overview"
+      },
+      {
+        "title": "Claude help: What are some things I can use Claude for?",
+        "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude pricing: Free plan (chat on web, iOS, Android and desktop)",
+        "url": "https://claude.com/pricing"
+      }
+    ],
+    "claims": [
+      "Dictation works in the Claude iOS and Android apps on every plan, Free included",
+      "You start it with the microphone icon on the right of the chat input; the words appear as text and you send them with the arrow",
+      "Dictation has no Tagalog, so the dictated request and list are in English",
+      "Given a spoken list in random order, Claude can group it into the sections you name (produce, meat and fish, dairy, baby, household) as a checklist written in text: ordinary chat text output, like the overview's 'pulls action items and owners into one list' and 'Group it into themes'; no interactive checkboxes claimed",
+      "Claude can make mistakes, so read the list before you go",
+      "'One loop, no going back' is the dad's own story, not a claimed result",
+      "No paid plan, connector or sponsorship; no prices; no food-safety, medical or money advice; ChatGPT not claimed; no speed or accuracy claims"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-09",
+      "result": "CONFIRMED WITH FIXES (applied). TRUE against support.claude.com 10065434 (dictation for all plans incl. Free on iOS/Android; mic icon on the right of the chat input; arrow to send; 12 languages, no Tagalog/Filipino; non-English in beta), 8525154 (Claude can make mistakes; not a single source of truth) and claude.com/pricing (Free: chat on web, iOS, Android, desktop). The grouping claim was unsupported by 7996845 alone; fix applied: claude.com/product/overview added ('pulls action items and owners into one list', 'Group it into themes with counts') and the claim reworded as ordinary text output. Optional fix applied: the spoken and on-screen prompt now names the five sections to match the caption prompt. 'One loop' is the dad's story; no speed, accuracy, checkbox, price, ChatGPT, food-safety, medical or money claims; baby neutral; caption story 223 chars + Prompt + hashtag; comment question then 'And follow the diary.'; no tease."
+    }
+  }
+}

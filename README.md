@@ -529,6 +529,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep106 (#6, one-month letter) | `memjar`, `monthcal`, `nightmic`, `letterfold` |
 | ep107 (#7, one-handed standup) | `onehand`, `armmic`, `standup3`, `callread` |
 | ep108 (#8, page photo → explain + quiz) | `pagestuck`, `cribside`, `explain3`, `quizcard` |
+| ep109 (#9, grocery list by store section) | `aislewin`, `listscraps`, `doormic`, `aislesort` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1035,6 +1036,69 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "quiz", "type": "quizcard", "rounds": [{"q": "Why start *tiny?*", "a": "So it's easy to repeat.", "at": "c0+0.6"},
  {"q": "When do you do it?", "a": "When I feel like it?", "wrong": true, "follow": "Why not? 🤔", "at": "c1"}],
  "chip": "Page 20 na 📖", "captions": ["Isang tanong, isang sagot.", "Mali? Why not?"]}
+```
+
+#### `aislewin`: result first, a store floor plan, a cart rolls one clean loop past every section and each one ticks
+
+| Field | Meaning |
+| --- | --- |
+| `line` | The headline, up to 26 characters (`*teal*`, `_coral_`). |
+| `sections` | 3 to 5 section names, up to 14 characters each (an emoji first reads well). The cart passes them in order. |
+| `note` | Optional amber chip under the headline, up to 24 characters; `noteAt` sets when. |
+| `chip` | Optional teal chip in the middle of the map, up to 22 characters; `chipAt` sets when (the cart reaches OUT just before it). |
+
+```json
+{"id": "hook", "type": "aislewin", "line": "*Isang ikot* _lang._",
+ "sections": ["🥬 Produce", "🍗 Meat & fish", "🥛 Dairy", "🍼 Baby", "🧻 Household"],
+ "note": "📝 1 list · 5 sections", "chip": "✓ Walang balikan", "chipAt": "c1",
+ "captions": ["Isang ikot lang sa grocery.", "Ganito ko ginawa."]}
+```
+
+#### `listscraps`: the list lives everywhere, scraps drop in, a back-and-forth scribble draws across them
+
+| Field | Meaning |
+| --- | --- |
+| `scraps` | 2 or 3 `{"from": up to 16, "items": 1 to 3 (up to 16 each), "at"}`; optional `kind`: `"note"` (sticky), `"chat"` (bubble) or `"receipt"` (default by order). |
+| `back` | Optional coral label of the scribble, up to 28 characters; `backAt` sets when the scribble draws. |
+| `chip` | Optional amber chip, up to 26 characters; `chipAt` sets when. |
+
+```json
+{"id": "mess", "type": "listscraps", "scraps": [{"from": "📌 REF NOTE", "items": ["Milk", "Diapers"], "at": "c0+0.6"},
+ {"from": "💬 CHAT NI MISIS", "items": ["Wipes", "Bangus"], "at": "c1"}], "back": "↩ Dairy → gulay → dairy", "backAt": "c2",
+ "captions": ["Nakakalat ang list.", "Sa ref, sa chat.", "Dairy, gulay, dairy ulit."]}
+```
+
+#### `doormic`: morning dictation by the front door, a rec dot and timer, the ask and the list fill the field, Send
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | 1 to 4 lines, up to 32 characters each, shown in amber first (the request). Strings or `{"text", "at"}`. |
+| `lines` | 1 to 4 lines, up to 32 characters each (the dictated list). Dictation has no Tagalog: keep them English. Keep `ask` plus `lines` to 7 so the phone holds them. |
+| `micAt`, `sendAt` | When the mic is tapped and when Send is pressed. |
+| `app` | Optional phone title, up to 20 characters (default `Claude`). |
+| `chip` | Optional time chip in the room, up to 22 characters. |
+| `safe` | Optional note card beside the phone, up to 26 characters; `safeAt` sets when. |
+
+```json
+{"id": "dictate", "type": "doormic", "chip": "☀️ 7:30 AM", "micAt": "c0+1.5",
+ "ask": ["Sort my grocery list by store", "section. Make it a checklist."],
+ "lines": [{"text": "Here's my list: diapers,", "at": "c1"}, {"text": "onions, milk, wipes.", "at": "c1+1"}],
+ "sendAt": "c2", "safe": "🎙️ English lang sa mic", "captions": ["Tap the mic.", "Sinabi ko lahat.", "Send."]}
+```
+
+#### `aislesort`: the reply by store section, item tags fly in from a heap into their rows, a highlight walks the aisles
+
+| Field | Meaning |
+| --- | --- |
+| `groups` | 2 to 5 `{"name": up to 14, "items": 1 to 3 (up to 14 each), "at"}`. Items show with an empty ☐ (text, not a tappable box). |
+| `title` | Optional card title, up to 26 characters (default `Grocery list, by section`). |
+| `scanAt` | Optional: when the highlight starts walking down the rows. |
+| `note` | Optional mono note under the card, up to 30 characters; `noteAt` sets when. |
+
+```json
+{"id": "reply", "type": "aislesort", "groups": [{"name": "🥬 Produce", "items": ["Onions", "Tomatoes"], "at": "c0+1"},
+ {"name": "🥛 Dairy", "items": ["Milk", "Eggs"], "at": "c0+2"}], "scanAt": "c1", "note": "✍️ Read it before you go",
+ "captions": ["Naka-group na by section.", "Isang tingin bawat aisle."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)
