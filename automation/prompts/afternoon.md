@@ -5,6 +5,9 @@ Make exactly one new Dad Lessons episode (`"series": "dl"`, next free folder fro
 baby thing, backed by official health sources, and push it. Follow AUTOMATION.md "Dad Lessons automation" and the
 README "Dad Lessons rules" and "Fresh components".
 
+Kindred's pick for 2026-12-09 (Manila): if hiccups (sinok) is NOT in state/dl-topics.md yet, follow the hiccups
+bullet in automation/scheduled/afternoon.md (brief: briefs/dl04-hiccups-plan.md) instead of searching for a topic.
+
 Topic: one parents actually ask about (babies 0–24 months) and NOT already in state/dl-topics.md. Find what parents ask
 with WebSearch (Reddit r/beyondthebump, r/NewParents, r/daddit, r/ScienceBasedParenting, Philippine parenting
 threads); never log in; Reddit only says WHAT parents ask, never backs a claim. If colic is not in state/dl-topics.md
