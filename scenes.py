@@ -214,7 +214,7 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "armscard.tag": 20, "armscard.lines": (1, 3), "armscard.line": 52,
     "heartnote.tag": 20, "heartnote.lines": (1, 3), "heartnote.line": 52, "heartnote.stamp": 14,
     "pagestuck.line": 26, "pagestuck.page": 3, "pagestuck.days": 3, "pagestuck.daysLabel": 14, "pagestuck.chip": 22, "pagestuck.note": 24,
-    "cribside.app": 20, "cribside.prompt": (1, 3), "cribside.promptLine": 34, "cribside.photo": 18, "cribside.pick": 10, "cribside.chip": 22, "cribside.safe": 26,
+    "cribside.app": 20, "cribside.prompt": (1, 4), "cribside.promptLine": 34, "cribside.photo": 18, "cribside.pick": 10, "cribside.chip": 22, "cribside.safe": 26,
     "explain3.title": 22, "explain3.points": (1, 3), "explain3.text": 26, "explain3.page": 3, "explain3.note": 28,
     "quizcard.title": 20, "quizcard.rounds": (1, 3), "quizcard.q": 30, "quizcard.a": 24, "quizcard.follow": 18, "quizcard.chip": 24,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,

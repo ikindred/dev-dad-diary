@@ -994,7 +994,7 @@ Every item below takes an optional `at` beat; without one the items spread acros
 | Field | Meaning |
 | --- | --- |
 | `photo` | The attached photo's file name, up to 18 characters. |
-| `prompt` | 1 to 3 typed lines, up to 34 characters each (text or `{"text", "at"}`). |
+| `prompt` | 1 to 4 typed lines, up to 34 characters each (text or `{"text", "at"}`). |
 | `pick` | Optional menu item that flashes: `Camera`, `Photos` (default) or `Files`. |
 | `app` | Optional phone title, up to 20 characters (default `Claude`). |
 | `chip` | Optional chip under the moon window, up to 22 characters. |
