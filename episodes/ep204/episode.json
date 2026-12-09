@@ -1,0 +1,334 @@
+{
+  "number": 204,
+  "title": "Dad Lesson #4: Sinok ni baby: dapat bang mag-alala?",
+  "series": "dl",
+  "seriesNumber": 4,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "*Sinok* ni baby: dapat bang mag-alala?",
+    "note": "Dad research · AAP, NHS, MedlinePlus"
+  },
+  "caption": "Sinok ni baby: normal lang ba? Sinulid sa noo agad, o dapat bang mag-alala? Hinanap ko ang sabi ng AAP, NHS at MedlinePlus. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Baby Burping, Hiccups & Spit-Up: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Baby-Burping-Hiccups-and-Spit-Up.aspx\n- AAP HealthyChildren.org, GERD & Reflux in Infants: https://www.healthychildren.org/English/health-issues/conditions/abdominal/Pages/GERD-Reflux.aspx\n- NHS, Reflux in babies: https://www.nhs.uk/conditions/reflux-in-babies/\n- MedlinePlus, Hiccups: https://medlineplus.gov/ency/article/003068.htm\n- healthdirect, Hiccups: https://www.healthdirect.gov.au/hiccups\n- Seattle Children's, Emergency Symptoms Not to Miss: https://www.seattlechildrens.org/conditions/a-z/emergency-symptoms-not-to-miss/\n- Cleveland Clinic, What to Do When Your Baby Has the Hiccups: https://health.clevelandclinic.org/heres-what-to-do-when-your-baby-has-the-hiccups\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "verified": {
+    "checked": "2026-12-09",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Baby Burping, Hiccups & Spit-Up",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Baby-Burping-Hiccups-and-Spit-Up.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: GERD & Reflux in Infants",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/abdominal/Pages/GERD-Reflux.aspx"
+      },
+      {
+        "title": "NHS: Reflux in babies",
+        "url": "https://www.nhs.uk/conditions/reflux-in-babies/"
+      },
+      {
+        "title": "MedlinePlus: Hiccups",
+        "url": "https://medlineplus.gov/ency/article/003068.htm"
+      },
+      {
+        "title": "healthdirect: Hiccups",
+        "url": "https://www.healthdirect.gov.au/hiccups"
+      },
+      {
+        "title": "Seattle Children's: Emergency Symptoms Not to Miss",
+        "url": "https://www.seattlechildrens.org/conditions/a-z/emergency-symptoms-not-to-miss/"
+      },
+      {
+        "title": "Cleveland Clinic: What to Do When Your Baby Has the Hiccups",
+        "url": "https://health.clevelandclinic.org/heres-what-to-do-when-your-baby-has-the-hiccups"
+      }
+    ],
+    "claims": [
+      "1. Hiccups are common and normal in newborns [MedlinePlus Hiccups: 'Hiccups are common and normal in newborns and infants.'; AAP: 'Most babies hiccup from time to time.']",
+      "2. Babies can hiccup even in the womb [healthdirect Hiccups: babies 'can even have hiccups in the uterus'; Cleveland Clinic cross-check]",
+      "3. Hiccups usually bother parents more than the baby [AAP Baby Burping, Hiccups & Spit-Up: 'Usually this bothers parents more than the infant.']",
+      "4. Usually (kadalasan) they go away on their own after a few minutes [MedlinePlus: hiccups 'most often disappear after a few minutes'; healthdirect: usually go away on their own]",
+      "5. If hiccups start during a feed: change position, burp, or help baby relax [AAP Baby Burping, Hiccups & Spit-Up]",
+      "6. A pacifier may help [Cleveland Clinic cross-check: offer a pacifier, sucking may relax the diaphragm]",
+      "7. If baby hiccups often, feed when calm and before very hungry [AAP Baby Burping, Hiccups & Spit-Up]",
+      "8. The sources don't mention sinulid sa noo; they say hiccups usually stop on their own [absence checked on AAP, MedlinePlus and Cleveland Clinic pages; MedlinePlus and healthdirect]",
+      "9. Emergency agad: trouble breathing or bluish lips [Seattle Children's Emergency Symptoms Not to Miss: struggling to breathe, bluish lips: call 911]",
+      "10. Kausapin si pedia: hiccups with coughing, spit-up getting more frequent or forceful, crying that won't settle, back arching during feeds [NHS Reflux in babies lists coughing or hiccupping when feeding and being unsettled; AAP GERD: contact the pediatrician for crying/arching during feeds, increase in frequency or intensity of spit-up, coughing]",
+      "11. Kausapin si pedia: hiccups that last a long time, or come with vomiting [healthdirect Hiccups: if baby's hiccups last a long time or they have other symptoms like vomiting, speak to your doctor]",
+      "12. Caption: research, not medical advice; ask your own pedia [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-09",
+      "result": "PASS WITH FIXES, fixes applied. A separate agent that did not write the episode checked every spoken and on-screen line and the caption against AAP (Burping/Hiccups, GERD), healthdirect, Seattle Children's and Cleveland Clinic. Fixed: 'kadalasan' on the stop-on-their-own line and result card, AAP's 'if often' condition on the calm-feeding tip, 'habang dumedede' on the crying/arching row, 'pwede' for hiccups in the womb, 'Kadalasan, tayo ang bothered', and the sources line no longer says 'children's hospital'. MedlinePlus (common and normal in newborns; most often disappear after a few minutes; no thread remedy) and NHS Reflux in babies (coughing or hiccupping when feeding) were confirmed by the separate review of the draft brief the same day; the reflux flag is also backed by AAP GERD and Cleveland Clinic. Emergency line follows Seattle Children's (911); reflux and long-hiccup flags say 'kausapin si pedia'. No doses, treatments, diagnosis or fear-bait; Kyra not shown."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hichook",
+      "tag": "SINOK NI BABY",
+      "ask": "Sinisinok na naman?",
+      "askAt": "c1",
+      "captions": [
+        {
+          "say": "Hik. Hik. Hik.",
+          "show": "*Hik. Hik. Hik.*"
+        },
+        "Kakatapos lang dumede ni baby, tapos sinisinok na naman."
+      ]
+    },
+    {
+      "id": "thread",
+      "type": "threadhead",
+      "label": "SINULID SA NOO?",
+      "bubble": "Okay lang ba?",
+      "bubbleAt": "c1",
+      "chip": "🔍 Hinanap ko",
+      "chipAt": "c2",
+      "captions": [
+        "Sinulid sa noo agad?",
+        "O dapat bang mag-alala?",
+        "So hinanap ko."
+      ]
+    },
+    {
+      "id": "normal",
+      "type": "normalnote",
+      "title": "Normal *'to* ✓",
+      "items": [
+        {
+          "text": "Normal sa newborns",
+          "src": "MedlinePlus",
+          "at": "c0"
+        },
+        {
+          "text": "Kahit nasa tiyan pa",
+          "src": "healthdirect",
+          "at": "c1"
+        },
+        {
+          "text": "Kadalasan tayo'ng bothered",
+          "src": "AAP",
+          "at": "c2"
+        }
+      ],
+      "timer": "Kadalasan, ilang minuto lang",
+      "timerAt": "c3",
+      "captions": [
+        "Normal pala ang sinok sa newborns.",
+        "Kahit nasa tiyan pa lang, pwede na silang sinukin.",
+        "At madalas, mas bothered pa tayo kaysa kay baby.",
+        {
+          "say": "Kadalasan, kusa siyang nawawala after a few minutes.",
+          "show": "Kadalasan, *kusa siyang nawawala* after a few minutes."
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "type": "feedpause",
+      "title": "Habang *dumedede?*",
+      "actions": [
+        {
+          "icon": "pos",
+          "text": "Ibang position",
+          "src": "AAP",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "burp",
+          "text": "I-burp",
+          "src": "AAP",
+          "at": "c0+1.4"
+        },
+        {
+          "icon": "calm",
+          "text": "Pakalmahin",
+          "src": "AAP",
+          "at": "c0+2.2"
+        },
+        {
+          "icon": "paci",
+          "text": "Pacifier",
+          "src": "Cleveland",
+          "at": "c1"
+        }
+      ],
+      "tip": "Padedehin habang *kalmado*",
+      "tipSrc": "AAP",
+      "tipAt": "c2",
+      "captions": [
+        "Kung habang dumedede: ibahin ang position, i-burp, o pakalmahin.",
+        "Pwede ring pacifier.",
+        "Kung madalas sinokin: padedehin habang kalmado pa, bago sobrang gutom."
+      ]
+    },
+    {
+      "id": "sinulid",
+      "type": "sourcescan",
+      "title": "'Yung *sinulid?*",
+      "names": [
+        "AAP",
+        "MedlinePlus"
+      ],
+      "result": "Kadalasan, kusang humihinto",
+      "resultSrc": "MedlinePlus",
+      "resultAt": "c1",
+      "captions": [
+        "'Yung sinulid? Walang nabanggit ang sources.",
+        {
+          "say": "Ang sabi lang nila, kadalasan kusa namang humihinto.",
+          "show": "Ang sabi lang nila, *kadalasan kusa namang humihinto.*"
+        }
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "flagsplit",
+      "groups": [
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "items": [
+            {
+              "text": "Hirap huminga",
+              "src": "Seattle Children's",
+              "at": "c1"
+            },
+            {
+              "text": "Nangangasul ang labi",
+              "src": "Seattle Children's",
+              "at": "c1+1"
+            }
+          ]
+        },
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "pedia",
+          "items": [
+            {
+              "text": "Sinok + ubo, lumalalang lungad",
+              "src": "NHS · AAP",
+              "at": "c2"
+            },
+            {
+              "text": "Iyak/arko habang dumedede",
+              "src": "NHS · AAP",
+              "at": "c3"
+            },
+            {
+              "text": "Matagal, o may pagsusuka",
+              "src": "healthdirect",
+              "at": "c4"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        "Red flags:",
+        {
+          "say": "hirap huminga o nangangasul ang labi? Emergency agad.",
+          "show": "hirap huminga o nangangasul ang labi? *Emergency agad.*"
+        },
+        "May kasamang ubo, lumalala o lumalakas na lungad,",
+        "iyak nang iyak, o umaarko ang likod habang dumedede?",
+        {
+          "say": "O matagal at hindi tumitigil, o may pagsusuka? Kausapin si pedia.",
+          "show": "O matagal at hindi tumitigil, o may pagsusuka? *Kausapin si pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "refclip",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP · HealthyChildren",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "MedlinePlus (NIH)",
+          "at": "c1+0.8"
+        },
+        {
+          "name": "healthdirect",
+          "at": "c1+1.2"
+        },
+        {
+          "name": "Seattle Children's",
+          "at": "c1+1.6"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "at": "c1+2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "Galing sa AAP, NHS, MedlinePlus, at iba pang health sources.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "armscard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

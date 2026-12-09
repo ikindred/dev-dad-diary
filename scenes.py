@@ -20,7 +20,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "onehand", "armmic", "standup3", "callread",
                "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard",
                "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote",
-               "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote"]
+               "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote",
+               "hichook", "threadhead", "normalnote", "feedpause", "sourcescan", "flagsplit", "refclip", "armscard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -118,6 +119,14 @@ REQUIRED = {
     "lolacall": ["name"],
     "pinboard": ["pins", "checked"],
     "stethnote": ["tag", "lines"],
+    "hichook": ["ask"],
+    "threadhead": [],
+    "normalnote": ["items"],
+    "feedpause": ["actions"],
+    "sourcescan": ["names", "result"],
+    "flagsplit": ["groups"],
+    "refclip": ["refs", "checked"],
+    "armscard": ["tag", "lines"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -190,6 +199,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "lolacall.tag": 20, "lolacall.name": 10, "lolacall.src": 8,
     "pinboard.headline": 30, "pinboard.pins": (1, 4), "pinboard.name": 12, "pinboard.detail": 26, "pinboard.chip": 28,
     "stethnote.tag": 20, "stethnote.lines": (1, 3), "stethnote.line": 48,
+    "hichook.tag": 22, "hichook.ask": 22,
+    "threadhead.bubble": 16, "threadhead.chip": 28, "threadhead.label": 22,
+    "normalnote.title": 22, "normalnote.items": (1, 3), "normalnote.text": 26, "normalnote.src": 14, "normalnote.timer": 34,
+    "feedpause.title": 22, "feedpause.actions": (1, 4), "feedpause.text": 16, "feedpause.src": 16, "feedpause.tip": 30, "feedpause.tipSrc": 12,
+    "sourcescan.title": 26, "sourcescan.names": (1, 3), "sourcescan.name": 12, "sourcescan.result": 28, "sourcescan.resultSrc": 24,
+    "flagsplit.groups": (1, 2), "flagsplit.label": 20, "flagsplit.items": (1, 3), "flagsplit.text": 34, "flagsplit.src": 22,
+    "refclip.headline": 30, "refclip.refs": (1, 6), "refclip.name": 22, "refclip.chip": 28,
+    "armscard.tag": 20, "armscard.lines": (1, 3), "armscard.line": 52,
     "heartnote.tag": 20, "heartnote.lines": (1, 3), "heartnote.line": 52, "heartnote.stamp": 14,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
@@ -1074,6 +1091,96 @@ def check_stethnote(scene, c):
     _items(scene, c, "lines", LIMITS["stethnote.lines"], LIMITS["stethnote.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #4 (ep204, hiccups): hichook, threadhead, normalnote, feedpause, sourcescan, flagsplit, refclip, armscard ----------
+def check_hichook(scene, c):
+    """Hook: a baby face jolts with each hiccup, "HIK!" bubbles pop out around it; the ask lands."""
+    c.text(scene, "tag", "", LIMITS["hichook.tag"], required=False)
+    c.text(scene, "ask", "", LIMITS["hichook.ask"])
+
+
+def check_threadhead(scene, c):
+    """A big baby head where a red thread draws itself across the forehead, a question bubble, then a chip."""
+    for key in ("label", "bubble", "chip"):
+        c.text(scene, key, "", LIMITS[f"threadhead.{key}"], required=False)
+
+
+def _src_items(scene, c, key, limits, text_limit, src_limit, example, src_required=False):
+    for i, it in enumerate(c.entries(scene, key, "", limits)):
+        if not isinstance(it, dict):
+            c.error(f"{key}[{i}]", f"must be an object like {example}")
+            continue
+        c.text(it, "text", f"{key}[{i}].", text_limit)
+        c.text(it, "src", f"{key}[{i}].", src_limit, required=src_required)
+
+
+def check_normalnote(scene, c):
+    """A notebook page titled with a big check: lines get ticked one by one with their source chips; a stopwatch chip."""
+    c.text(scene, "title", "", LIMITS["normalnote.title"], required=False)
+    _src_items(scene, c, "items", LIMITS["normalnote.items"], LIMITS["normalnote.text"], LIMITS["normalnote.src"],
+               '{"text": "Normal sa newborns", "src": "MedlinePlus", "at": "c0"}')
+    c.text(scene, "timer", "", LIMITS["normalnote.timer"], required=False)
+
+
+FEEDPAUSE_ICONS = ("pos", "burp", "calm", "paci")
+
+
+def check_feedpause(scene, c):
+    """A bottle tips away (feed paused) and action bubbles pop around it: change position, burp, calm, pacifier; a tip strip."""
+    c.text(scene, "title", "", LIMITS["feedpause.title"], required=False)
+    for i, a in enumerate(c.entries(scene, "actions", "", LIMITS["feedpause.actions"])):
+        if not isinstance(a, dict):
+            c.error(f"actions[{i}]", 'must be an object like {"icon": "burp", "text": "I-burp", "at": "c0"}')
+            continue
+        if a.get("icon") not in FEEDPAUSE_ICONS:
+            c.error(f"actions[{i}].icon", f"must be one of {', '.join(FEEDPAUSE_ICONS)}")
+        c.text(a, "text", f"actions[{i}].", LIMITS["feedpause.text"])
+        c.text(a, "src", f"actions[{i}].", LIMITS["feedpause.src"], required=False)
+    c.text(scene, "tip", "", LIMITS["feedpause.tip"], required=False)
+    c.text(scene, "tipSrc", "", LIMITS["feedpause.tipSrc"], required=False)
+
+
+def check_sourcescan(scene, c):
+    """A magnifier glides over source cards looking for something and finds nothing ("?"); then a result line lands."""
+    c.text(scene, "title", "", LIMITS["sourcescan.title"], required=False)
+    for i, n in enumerate(c.entries(scene, "names", "", LIMITS["sourcescan.names"])):
+        if not (is_text(n) and len(n) <= LIMITS["sourcescan.name"]):
+            c.error(f"names[{i}]", f"must be text up to {LIMITS['sourcescan.name']} characters")
+    c.text(scene, "result", "", LIMITS["sourcescan.result"])
+    c.text(scene, "resultSrc", "", LIMITS["sourcescan.resultSrc"], required=False)
+
+
+def check_flagsplit(scene, c):
+    """Red flags in two lanes: a coral siren lane (emergency) and a teal phone lane (talk to the pedia), each row with a source."""
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["flagsplit.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "EMERGENCY AGAD", "tone": "er", "items": [...]}')
+            continue
+        if g.get("tone") not in ("er", "pedia"):
+            c.error(f"groups[{i}].tone", "must be er or pedia")
+        c.text(g, "label", f"groups[{i}].", LIMITS["flagsplit.label"])
+        _src_items(g, c, "items", LIMITS["flagsplit.items"], LIMITS["flagsplit.text"], LIMITS["flagsplit.src"],
+                   '{"text": "Hirap huminga", "src": "Seattle Children\'s", "at": "c1"}', src_required=True)
+
+
+def check_refclip(scene, c):
+    """The sources scene as a clipboard: numbered reference lines write in with ticks, a checked-date stamp, a links chip."""
+    c.text(scene, "headline", "", LIMITS["refclip.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["refclip.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP · HealthyChildren", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["refclip.name"])
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["refclip.chip"], required=False)
+
+
+def check_armscard(scene, c):
+    """The closing note: two arms cradle a sleeping baby above a teal card; a heart rises; lines land on the card."""
+    c.text(scene, "tag", "", LIMITS["armscard.tag"])
+    _items(scene, c, "lines", LIMITS["armscard.lines"], LIMITS["armscard.line"], "*amber* markup")
+
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -1163,7 +1270,9 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "monthpath": check_monthpath, "soothekit": check_soothekit, "breakcard": check_breakcard,
           "alertladder": check_alertladder, "shelfrefs": check_shelfrefs, "heartnote": check_heartnote,
           "swirlhook": check_swirlhook, "feedscroll": check_feedscroll, "agegate": check_agegate, "swapcards": check_swapcards,
-          "lolacall": check_lolacall, "pinboard": check_pinboard, "stethnote": check_stethnote}
+          "lolacall": check_lolacall, "pinboard": check_pinboard, "stethnote": check_stethnote,
+          "hichook": check_hichook, "threadhead": check_threadhead, "normalnote": check_normalnote, "feedpause": check_feedpause,
+          "sourcescan": check_sourcescan, "flagsplit": check_flagsplit, "refclip": check_refclip, "armscard": check_armscard}
 
 
 def validate(scene):

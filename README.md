@@ -531,6 +531,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
+| ep204 (Dad Lesson #4, hiccups) | `hichook`, `threadhead`, `normalnote`, `feedpause`, `sourcescan`, `flagsplit`, `refclip`, `armscard` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -1270,6 +1271,107 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "pedia", "type": "stethnote", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
+ "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
+```
+
+#### `hichook`: a baby face jolts with each hiccup while "HIK!" bubbles pop around it; the ask lands
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional, up to 22 characters, above the face. |
+| `ask` | Up to 22 characters; lands at `askAt`. |
+
+```json
+{"id": "hook", "type": "hichook", "tag": "SINOK NI BABY", "ask": "Sinisinok na naman?", "askAt": "c1",
+ "captions": ["Hik. Hik. Hik.", "Kakatapos lang dumede ni baby."]}
+```
+
+#### `threadhead`: a big baby head; a red thread draws itself across the forehead; a question bubble and a chip
+
+| Field | Meaning |
+| --- | --- |
+| `label` | Optional, up to 22 characters, above the head. |
+| `bubble` | Optional, up to 16 characters, at `bubbleAt`. |
+| `chip` | Optional, up to 28 characters, at `chipAt`. |
+
+```json
+{"id": "thread", "type": "threadhead", "label": "SINULID SA NOO?", "bubble": "Okay lang ba?", "bubbleAt": "c1",
+ "captions": ["Sinulid sa noo agad?", "O dapat bang mag-alala?"]}
+```
+
+#### `normalnote`: a notebook page; each line gets its box ticked with a source chip; a stopwatch chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 22 characters, `*teal*` markup. |
+| `items` | 1 to 3 `{"text": up to 26, "src": up to 14, "at"}`. |
+| `timer` | Optional, up to 34 characters, at `timerAt`. |
+
+```json
+{"id": "normal", "type": "normalnote", "title": "Normal *'to*", "items": [{"text": "Normal sa newborns", "src": "MedlinePlus", "at": "c0"}],
+ "timer": "Kadalasan, ilang minuto lang", "captions": ["Normal pala ang sinok sa newborns."]}
+```
+
+#### `feedpause`: the bottle tips away with a pause badge; action cards pop into a 2x2 grid; a tip strip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 22 characters. |
+| `actions` | 1 to 4 `{"icon": "pos" \| "burp" \| "calm" \| "paci", "text": up to 16, "src": up to 16, "at"}`. |
+| `tip` | Optional, up to 30 characters, at `tipAt`; `tipSrc` up to 12. |
+
+```json
+{"id": "fix", "type": "feedpause", "title": "Habang *dumedede?*", "actions": [{"icon": "burp", "text": "I-burp", "src": "AAP", "at": "c0"}],
+ "captions": ["Kung habang dumedede: i-burp."]}
+```
+
+#### `sourcescan`: a magnifier searches source cards and finds nothing ("?"); a teal result card lands
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 26 characters. |
+| `names` | 1 to 3 source names, up to 12 characters each. |
+| `result` | Up to 28 characters, at `resultAt`; `resultSrc` up to 24. |
+
+```json
+{"id": "sinulid", "type": "sourcescan", "names": ["AAP", "MedlinePlus"], "result": "Kusa namang humihinto", "resultAt": "c1",
+ "captions": ["Walang nabanggit ang sources.", "Kusa namang humihinto."]}
+```
+
+#### `flagsplit`: red flags in two lanes, a coral siren lane and a teal phone lane, each row with its source
+
+| Field | Meaning |
+| --- | --- |
+| `groups` | 1 to 2 `{"label": up to 20, "tone": "er" \| "pedia", "items": 1 to 3 {"text": up to 34, "src": up to 22, "at"}}`. |
+
+```json
+{"id": "flags", "type": "flagsplit", "groups": [{"label": "EMERGENCY AGAD", "tone": "er", "items": [{"text": "Hirap huminga", "src": "Seattle Children's", "at": "c0"}]}],
+ "captions": ["Hirap huminga? Emergency agad."]}
+```
+
+#### `refclip`: the sources scene as a clipboard; numbered lines write in with ticks; a checked stamp; a links chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional, up to 30 characters. |
+| `refs` | 1 to 6 `{"name": up to 22, "at"}`. |
+| `checked` | The month the sources were checked, `"12/2026"`. |
+| `chip` | Optional, up to 28 characters, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "refclip", "checked": "12/2026", "refs": [{"name": "AAP · HealthyChildren", "at": "c0"}],
+ "captions": ["Hindi hula. Research 'to."]}
+```
+
+#### `armscard`: arms rock a sleeping baby above the closing teal card; a heart beats; lines land
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters (`PARA SIGURADO 💛`). |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "armscard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
  "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
 ```
 
