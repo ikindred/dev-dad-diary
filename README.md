@@ -528,6 +528,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep105 (#5, two-parent to-do split) | `seesaw`, `taskpile`, `voicecup`, `dutyboard`, `sendshot` |
 | ep106 (#6, one-month letter) | `memjar`, `monthcal`, `nightmic`, `letterfold` |
 | ep107 (#7, one-handed standup) | `onehand`, `armmic`, `standup3`, `callread` |
+| ep108 (#8, page photo → explain + quiz) | `pagestuck`, `cribside`, `explain3`, `quizcard` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -971,6 +972,68 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "call", "type": "callread", "look": "man", "lines": ["Yesterday: login, done.", "Today: the export bug."],
  "react": "👍", "chip": "Walang typing ✓", "captions": ["Basahin lang, karga si baby.", "Walang typing."]}
+```
+
+#### `pagestuck`: a bold-number hook, a book stuck on one page with a ribbon, a day counter climbs, z's float up
+
+| Field | Meaning |
+| --- | --- |
+| `line` | The headline, up to 26 characters (`*teal*`, `_coral_`). |
+| `page` | The circled page number on the book, up to 3 characters. |
+| `days` | Whole number 1 to 999 the flip calendar counts up to; `daysLabel` optional, up to 14 (default `DAYS`). |
+| `chip` | Optional amber chip under the headline, up to 22 characters. |
+| `note` | Optional coral chip under the book, up to 24 characters; `noteAt` sets when. |
+
+```json
+{"id": "hook", "type": "pagestuck", "line": "*Page 12.* _1 month._", "page": "12", "days": 30, "daysLabel": "DAYS NA",
+ "chip": "📖 Every night", "note": "😴 Tulog agad.", "captions": ["Page twelve.", "Tulog na ako bago matapos."]}
+```
+
+#### `cribside`: night by the crib, + opens Camera / Photos / Files, the photo attaches, the prompt types, Send
+
+| Field | Meaning |
+| --- | --- |
+| `photo` | The attached photo's file name, up to 18 characters. |
+| `prompt` | 1 to 3 typed lines, up to 34 characters each (text or `{"text", "at"}`). |
+| `pick` | Optional menu item that flashes: `Camera`, `Photos` (default) or `Files`. |
+| `app` | Optional phone title, up to 20 characters (default `Claude`). |
+| `chip` | Optional chip under the moon window, up to 22 characters. |
+| `safe` | Optional card beside the phone, up to 26 characters; `safeAt` sets when. |
+| `plusAt`, `photoAt`, `promptAt`, `sendAt` | When + is tapped, the photo attaches, the prompt starts typing, Send. |
+
+```json
+{"id": "snap", "type": "cribside", "chip": "🤫 Tahimik lang", "photo": "page-12.jpg", "pick": "Photos",
+ "prompt": ["Explain this page in 3 simple", "points. Then quiz me."], "safe": "📖 Your own book or notes",
+ "captions": ["Pagkatulog niya, Claude app.", "Tap +, Photos."]}
+```
+
+#### `explain3`: the page photo gets highlighted, shrinks into a card, numbered points flip in and their bulbs light
+
+| Field | Meaning |
+| --- | --- |
+| `points` | 1 to 3 `{"text": up to 26, "at"}`. |
+| `title` | Optional card title, up to 22 characters (default `In 3 simple points`). |
+| `page` | Optional page label on the photo and thumbnail, up to 3 characters. |
+| `note` | Optional chip under the card, up to 28 characters; `noteAt` sets when. |
+
+```json
+{"id": "explain", "type": "explain3", "title": "Page 12, simply", "page": "12",
+ "points": [{"text": "Start tiny.", "at": "c0+1.8"}, {"text": "Same time, same place.", "at": "c1"}],
+ "note": "Check it vs. the book ✍️", "captions": ["Three simple points.", "Claude can make mistakes."]}
+```
+
+#### `quizcard`: one question at a time, a flashcard flips in, the typed answer, a tick or a cross, score dots
+
+| Field | Meaning |
+| --- | --- |
+| `rounds` | 1 to 3 `{"q": up to 30 (markup), "a": up to 24, "at"}`; optional `"wrong": true` (coral cross) and `follow` (a follow-up bubble, up to 18). |
+| `title` | Optional mono tag, up to 20 characters (default `QUIZ · ONE AT A TIME`). |
+| `chip` | Optional teal chip, up to 24 characters; `chipAt` sets when. |
+
+```json
+{"id": "quiz", "type": "quizcard", "rounds": [{"q": "Why start *tiny?*", "a": "So it's easy to repeat.", "at": "c0+0.6"},
+ {"q": "When do you do it?", "a": "When I feel like it?", "wrong": true, "follow": "Why not? 🤔", "at": "c1"}],
+ "chip": "Page 20 na 📖", "captions": ["Isang tanong, isang sagot.", "Mali? Why not?"]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

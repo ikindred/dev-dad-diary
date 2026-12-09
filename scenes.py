@@ -21,7 +21,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard",
                "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote",
                "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote",
-               "hichook", "threadhead", "normalnote", "feedpause", "sourcescan", "flagsplit", "refclip", "armscard"]
+               "hichook", "threadhead", "normalnote", "feedpause", "sourcescan", "flagsplit", "refclip", "armscard",
+               "pagestuck", "cribside", "explain3", "quizcard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -127,6 +128,10 @@ REQUIRED = {
     "flagsplit": ["groups"],
     "refclip": ["refs", "checked"],
     "armscard": ["tag", "lines"],
+    "pagestuck": ["line", "page", "days"],
+    "cribside": ["prompt", "photo"],
+    "explain3": ["points"],
+    "quizcard": ["rounds"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -208,6 +213,10 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "refclip.headline": 30, "refclip.refs": (1, 6), "refclip.name": 22, "refclip.chip": 28,
     "armscard.tag": 20, "armscard.lines": (1, 3), "armscard.line": 52,
     "heartnote.tag": 20, "heartnote.lines": (1, 3), "heartnote.line": 52, "heartnote.stamp": 14,
+    "pagestuck.line": 26, "pagestuck.page": 3, "pagestuck.days": 3, "pagestuck.daysLabel": 14, "pagestuck.chip": 22, "pagestuck.note": 24,
+    "cribside.app": 20, "cribside.prompt": (1, 3), "cribside.promptLine": 34, "cribside.photo": 18, "cribside.pick": 10, "cribside.chip": 22, "cribside.safe": 26,
+    "explain3.title": 22, "explain3.points": (1, 3), "explain3.text": 26, "explain3.page": 3, "explain3.note": 28,
+    "quizcard.title": 20, "quizcard.rounds": (1, 3), "quizcard.q": 30, "quizcard.a": 24, "quizcard.follow": 18, "quizcard.chip": 24,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -1251,6 +1260,59 @@ def check_clips(scene, c):
             c.error(f"{where}.from", "must be seconds into the clip, 0 or more")
 
 
+# ---------- AI Dad Hack #8 (ep108, night-feed study): pagestuck, cribside, explain3, quizcard ----------
+def check_pagestuck(scene, c):
+    """A bold-number hook: an open book stuck on one page with a ribbon, a day counter climbs, z's float off the page."""
+    c.text(scene, "line", "", LIMITS["pagestuck.line"])
+    c.text(scene, "page", "", LIMITS["pagestuck.page"])
+    days = scene.get("days")
+    if not (isinstance(days, int) and not isinstance(days, bool) and 1 <= days <= 999):
+        c.error("days", "must be a whole number from 1 to 999 (the counter climbs to it)")
+    c.text(scene, "daysLabel", "", LIMITS["pagestuck.daysLabel"], required=False)
+    c.text(scene, "chip", "", LIMITS["pagestuck.chip"], required=False)
+    c.text(scene, "note", "", LIMITS["pagestuck.note"], required=False)
+
+
+def check_cribside(scene, c):
+    """Night by the crib: the baby asleep, dad in an armchair beside her; the phone below: + opens a menu, the photo
+    attaches, the prompt types, Send."""
+    c.text(scene, "app", "", LIMITS["cribside.app"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["cribside.prompt"], LIMITS["cribside.promptLine"])
+    c.text(scene, "photo", "", LIMITS["cribside.photo"])
+    c.text(scene, "pick", "", LIMITS["cribside.pick"], required=False)
+    c.text(scene, "chip", "", LIMITS["cribside.chip"], required=False)
+    c.text(scene, "safe", "", LIMITS["cribside.safe"], required=False)
+
+
+def check_explain3(scene, c):
+    """The reply as a lesson: the page photo shrinks into a corner, numbered points light up with a bulb each, a note."""
+    c.text(scene, "title", "", LIMITS["explain3.title"], required=False)
+    c.text(scene, "page", "", LIMITS["explain3.page"], required=False)
+    for i, p in enumerate(c.entries(scene, "points", "", LIMITS["explain3.points"])):
+        if not isinstance(p, dict):
+            c.error(f"points[{i}]", "must be an object like {\"text\": \"...\", \"at\": \"c0\"}")
+            continue
+        c.text(p, "text", f"points[{i}].", LIMITS["explain3.text"])
+    c.text(scene, "note", "", LIMITS["explain3.note"], required=False)
+
+
+def check_quizcard(scene, c):
+    """A flashcard quiz: each round a question card flips in, the parent's answer types in, an optional follow-up
+    ("Why?") bubble, a tick (a cross when "wrong": true); score dots fill; a chip."""
+    c.text(scene, "title", "", LIMITS["quizcard.title"], required=False)
+    for i, r in enumerate(c.entries(scene, "rounds", "", LIMITS["quizcard.rounds"])):
+        if not isinstance(r, dict):
+            c.error(f"rounds[{i}]", "must be an object like {\"q\": \"...\", \"a\": \"...\", \"at\": \"c0\"}")
+            continue
+        c.text(r, "q", f"rounds[{i}].", LIMITS["quizcard.q"])
+        c.text(r, "a", f"rounds[{i}].", LIMITS["quizcard.a"])
+        c.text(r, "follow", f"rounds[{i}].", LIMITS["quizcard.follow"], required=False)
+        if "wrong" in r and not isinstance(r["wrong"], bool):
+            c.error(f"rounds[{i}].wrong", "must be true or false")
+        c.has_beat(r, "at", f"rounds[{i}].")
+    c.text(scene, "chip", "", LIMITS["quizcard.chip"], required=False)
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -1272,7 +1334,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "swirlhook": check_swirlhook, "feedscroll": check_feedscroll, "agegate": check_agegate, "swapcards": check_swapcards,
           "lolacall": check_lolacall, "pinboard": check_pinboard, "stethnote": check_stethnote,
           "hichook": check_hichook, "threadhead": check_threadhead, "normalnote": check_normalnote, "feedpause": check_feedpause,
-          "sourcescan": check_sourcescan, "flagsplit": check_flagsplit, "refclip": check_refclip, "armscard": check_armscard}
+          "sourcescan": check_sourcescan, "flagsplit": check_flagsplit, "refclip": check_refclip, "armscard": check_armscard,
+          "pagestuck": check_pagestuck, "cribside": check_cribside, "explain3": check_explain3, "quizcard": check_quizcard}
 
 
 def validate(scene):

@@ -1,0 +1,330 @@
+{
+  "number": 108,
+  "title": "AI Dad Hack #8: Stuck on page 12 for a month, so I sent Claude a photo of the page and it quizzed me while she slept",
+  "series": "adh",
+  "seriesNumber": 8,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Page 12 for a month. *Claude* _quizzed_ me.",
+    "note": "Claude app · free plan · + → Photos"
+  },
+  "caption": "Same book, same page 12, for a whole month. While my daughter slept, I sent Claude a photo of the page. It explained it in three simple points, then quizzed me one question at a time. Free plan.\n\nPrompt:\n\"Explain this page in 3 simple points. Then quiz me with 3 questions, one at a time. Wait for my answer before the next one.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "pagestuck",
+      "line": "*Page 12.* _1 month._",
+      "page": "12",
+      "days": 30,
+      "daysLabel": "DAYS NA",
+      "chip": "📖 Every night",
+      "note": "😴 Tulog agad.",
+      "noteAt": "c1+0.4",
+      "captions": [
+        {
+          "say": "Page twelve. Isang buwan na akong nasa page twelve.",
+          "show": "*Page 12.* Isang buwan na."
+        },
+        {
+          "say": "[sighs] Every night, bubuksan ko, tapos tulog na ako bago matapos ang isang page.",
+          "show": "Every night, *tulog na ako* bago matapos."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230,
+          "endAt": "c1+2"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1+2",
+          "place": "char-r",
+          "x": 800,
+          "y": 1190,
+          "w": 230
+        }
+      ]
+    },
+    {
+      "id": "snap",
+      "type": "cribside",
+      "transition": "fade",
+      "chip": "🤫 Tahimik lang",
+      "photo": "page-12.jpg",
+      "pick": "Photos",
+      "plusAt": "c1",
+      "photoAt": "c1+1.8",
+      "prompt": [
+        "Explain this page in 3 simple",
+        "points. Then quiz me with 3",
+        "questions, one at a time."
+      ],
+      "promptAt": "c2",
+      "sendAt": "c2+3.6",
+      "safe": "📖 Your own book or notes",
+      "safeAt": "c3",
+      "captions": [
+        {
+          "say": "[whispers] Kaya kagabi, pagkatulog niya sa crib, binuksan ko ang Claude app.",
+          "show": "Pagkatulog niya, *Claude app.*"
+        },
+        {
+          "say": "Tap the plus, Photos, yung picture ng page na kinunan ko kanina.",
+          "show": "Tap *+*, *Photos,* yung picture ng page."
+        },
+        {
+          "say": "Then type: explain this page in three simple points, then quiz me, one question at a time.",
+          "show": "*Explain in 3 points, then quiz me.*"
+        },
+        {
+          "say": "Walang salita, walang ingay. Tahimik pa rin ang kwarto.",
+          "show": "Walang salita, *tahimik pa rin.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "type": "explain3",
+      "transition": "fade",
+      "title": "Page 12, simply",
+      "page": "12",
+      "points": [
+        {
+          "text": "Start tiny.",
+          "at": "c0+1.8"
+        },
+        {
+          "text": "Same time, same place.",
+          "at": "c0+3"
+        },
+        {
+          "text": "Track it, don't judge it.",
+          "at": "c1"
+        }
+      ],
+      "note": "Check it vs. the book ✍️",
+      "noteAt": "c2",
+      "captions": [
+        {
+          "say": "Ayun. Yung buong page, three simple points na lang.",
+          "show": "Ayun: *three simple points.*"
+        },
+        {
+          "say": "Malinaw, maikli, kaya kahit antok, gets ko.",
+          "show": "Malinaw, maikli. *Kahit antok, gets.*"
+        },
+        {
+          "say": "Pero chineck ko pa rin sa libro, kasi Claude can make mistakes.",
+          "show": "Chineck sa libro. *Claude can make mistakes.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quizcard",
+      "transition": "fade",
+      "title": "QUIZ · ONE AT A TIME",
+      "rounds": [
+        {
+          "q": "Why start *tiny?*",
+          "a": "So it's easy to repeat.",
+          "at": "c0+0.6"
+        },
+        {
+          "q": "When do you do it?",
+          "a": "When I feel like it?",
+          "wrong": true,
+          "follow": "Why not? 🤔",
+          "at": "c1+0.4"
+        },
+        {
+          "q": "What do you *track?*",
+          "a": "If I did it. No judging.",
+          "at": "c2+0.8"
+        }
+      ],
+      "chip": "Page 20 na 📖",
+      "chipAt": "c3+0.2",
+      "captions": [
+        {
+          "say": "Tapos ang quiz: isang tanong, isang sagot, type lang gamit ang isang thumb.",
+          "show": "*Quiz:* isang tanong, isang sagot."
+        },
+        {
+          "say": "Pag mali ako, tinatanong ko lang siya: why not?",
+          "show": "Mali? Tanungin lang: *why not?*"
+        },
+        {
+          "say": "Tapos next question na. Hindi na ako natulog sa page.",
+          "show": "Next question. *Hindi na natulog sa page.*"
+        },
+        {
+          "say": "[laughs] After a week, page twenty na ako.",
+          "show": "After a week: *page 20 na.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the book you never finish."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan. Claude app. Plus, Photos.",
+          "show": "Free plan. Claude app. *Plus, Photos.*"
+        },
+        {
+          "say": "Comment: anong libro ang matagal mo nang hindi matapos?",
+          "show": "*Comment the book you never finish.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-09",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: start a new chat, tap + in the chat input, choose Photos (or Camera), pick the photo of the page, type the prompt and tap the send arrow; answer each quiz question by typing",
+    "sources": [
+      {
+        "title": "Claude help: Upload files to Claude (mobile: + then Camera, Photos or Files; JPEG/PNG/GIF/WebP; up to 20 files per chat)",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Claude help: Can Claude produce images? (Claude can view and analyze images you upload)",
+        "url": "https://support.claude.com/en/articles/9002504"
+      },
+      {
+        "title": "Claude docs: Vision (image quality guidance: keep important text legible; Claude may make mistakes on low-quality, rotated or tiny images)",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+      },
+      {
+        "title": "Claude help: What are some things I can use Claude for? (ask Claude to teach you; concise summaries of documents and books)",
+        "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+      },
+      {
+        "title": "Claude pricing: Free plan (chat on web, iOS, Android and desktop)",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "In the Claude app on iOS or Android you tap + and choose Photos (or Camera) to attach a photo to the chat",
+      "Photo upload has no plan gate in the help center, and the Free plan includes chat on iOS and Android, so it works on Free",
+      "Claude can view and analyze an uploaded photo; a clear, legible photo of a printed page works best",
+      "Asked to, Claude can explain the page in a few simple points and then ask quiz questions one at a time, waiting for each typed answer (ordinary chat; Claude can teach and summarize)",
+      "Claude can make mistakes, so check the points against the book",
+      "Nothing is spoken: the prompt and answers are typed, so the room stays quiet",
+      "The book page shown is an illustration; 'page 20 after a week' is the dad's own story, not a claimed result",
+      "No paid plan, connector, learning style or sponsorship; no medical or money advice; ChatGPT not claimed; no speed or accuracy claims"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-09",
+      "result": "pending"
+    }
+  }
+}
