@@ -8,6 +8,16 @@ Read AUTOMATION.md ("Dad Lessons automation" and "After the push"), CLAUDE.md, R
 health-source and pedia checks).
 
 PICK THE TOPIC
+- Kindred's pick for 2026-12-09 (Manila): if hiccups (sinok) is NOT in state/dl-topics.md yet, make the hiccups
+  episode and skip the Reddit search. Use briefs/dl04-hiccups-plan.md (rev 2, already passed one separate review) as
+  the brief: claims table, scenes, narration, caption, verified block. Next free folder and Dad Lesson number. Re-fetch
+  its sources and keep only claims they still back. HEALTH_HOSTS: drop Nationwide Children's (re-source row 2 to AAP,
+  row 4 and row 9 to MedlinePlus, row 7 pacifier to Cleveland Clinic) and drop the UCL fun-fact scene and its doi.org
+  source; do not add hosts. Keep its deliberate choices: sinulid sa noo shown respectfully, never said to work or to be
+  harmful; trouble breathing or bluish lips is emergency agad; the reflux-sign and long-hiccups flags say "kausapin si
+  pedia", not "pedia agad"; "lumalala o lumalakas na lungad", never "madalas na lungad"; "kadalasan" before "after a
+  few minutes". The PROBLEM beat stays a generic baby, not a claimed Kyra moment. Still run the separate review and
+  every gate; make every scene type and illustration fresh.
 - If colic is NOT in state/dl-topics.md yet, make the colic episode (Kindred's pick). Use briefs/dl02-colic-plan.md as
   the brief (claims table, scenes, narration, caption, verified block); use the next free episode folder and Dad
   Lesson number. Re-fetch its sources (AAP Colic, NHS Colic, Johns Hopkins Colic) and try MedlinePlus 000978 and
