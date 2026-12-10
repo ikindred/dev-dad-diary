@@ -1,0 +1,20 @@
+{
+  "posts": {
+    "facebook": {
+      "id": "6b1b26d61f13833596b4e927",
+      "dueAt": "2026-12-10T22:25:26.632Z"
+    },
+    "instagram": {
+      "id": "6b1b26e003cb1d9c11a21258",
+      "dueAt": "2026-12-10T22:25:37.003Z"
+    },
+    "tiktok": {
+      "id": "6b1b26ebffb008d7258543c2",
+      "dueAt": "2026-12-10T22:25:47.457Z"
+    }
+  },
+  "storage_path": "ep111/ep111.mp4",
+  "uploaded_at": "2026-12-10T22:25:20+00:00",
+  "deleted_at": null,
+  "delete_after": "2026-12-13T22:25:47Z"
+}
