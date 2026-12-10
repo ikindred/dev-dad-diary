@@ -531,6 +531,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep108 (#8, page photo → explain + quiz) | `pagestuck`, `cribside`, `explain3`, `quizcard` |
 | ep109 (#9, grocery list by store section) | `aislewin`, `listscraps`, `doormic`, `aislesort` |
 | ep110 (#10, night-shift split) | `shiftq`, `bothup`, `couchmic`, `shiftbar` |
+| ep111 (#11, Remote Control from the waiting room) | `phonepeek`, `qrbeam`, `approvetap`, `laptopawake` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1165,6 +1166,68 @@ Every item below takes an optional `at` beat; without one the items spread acros
  "shifts": [{"who": 0, "from": 0, "to": 5, "at": "c0"}, {"who": 1, "from": 5, "to": 10, "at": "c0+1.5"}],
  "handoff": "🔁 Handoff 2 AM", "lines": ["9PM–2AM: you on, she sleeps"], "note": "✍️ Read it first",
  "captions": ["Ako muna, 9 to 2.", "Si misis, 2 to 7."]}
+```
+
+#### `phonepeek`: a "watch this" cold open, a waiting room, a phone in hand whose Code session lines scroll in
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 6 session activity lines, up to 26 characters each, in mono. Strings or `{"text", "at"}`. |
+| `session` | Optional session name in the phone header, up to 20 characters. |
+| `place` | Optional place chip, up to 22 characters. |
+| `wait` | Optional coral wait chip, up to 18 characters; `waitAt` sets when. |
+| `chip` | Optional amber chip, up to 26 characters; `chipAt` sets when. |
+
+```json
+{"id": "cold", "type": "phonepeek", "place": "🏥 Pedia clinic", "wait": "⏳ 30 min pa", "session": "mylaptop-happy-otter",
+ "lines": ["● Reading invoice.js", {"text": "✓ Found the date bug", "at": "c1"}], "chip": "👀 Sa phone ko 'to", "chipAt": "c2",
+ "captions": ["Watch this.", "Thirty minutes pa.", "Tuloy si Claude."]}
+```
+
+#### `qrbeam`: a laptop types the command, the space key presses, a QR code pops, a phone scans it and connects
+
+| Field | Meaning |
+| --- | --- |
+| `command` | The terminal command, up to 24 characters; `typeAt` sets when it types. |
+| `hint` | Optional grey hint line under it, up to 24 characters (default `space → QR code`). |
+| `spaceAt`, `scanAt` | When the space key is pressed (the QR code pops right after) and when the phone connects. |
+| `session` | Optional session name on the phone, up to 20 characters. |
+| `chip` | Optional amber chip, up to 26 characters; `chipAt` sets when. |
+
+```json
+{"id": "desk", "type": "qrbeam", "command": "claude remote-control", "typeAt": "c0+1", "spaceAt": "c1", "scanAt": "c2+1",
+ "session": "mylaptop-happy-otter", "chip": "📱 Claude app → Code tab", "captions": ["Type the command.", "Spacebar.", "Scan."]}
+```
+
+#### `approvetap`: the Code tab on the phone, a permission card, a finger taps allow, steps tick, a screenshot attaches
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | The permission question, up to 22 characters; `cardAt` sets when the card comes in, `tapAt` when allow is tapped. |
+| `allow`, `deny` | Optional button labels, up to 8 characters (default `Allow`, `Deny`). |
+| `session` | Optional header title, up to 20 characters. |
+| `msg` | Optional message bubble, up to 28 characters; `msgAt` sets when. |
+| `steps` | Optional 1 to 3 progress lines, up to 26 characters, ticked after the tap. Strings or `{"text", "at"}`. |
+| `attach` | Optional attachment chip name, up to 18 characters; `attachAt` sets when. |
+
+```json
+{"id": "steer", "type": "approvetap", "msg": "Fix the invoice date bug.", "ask": "Edit invoice.js?", "tapAt": "c1+2",
+ "steps": ["Editing invoice.js"], "attach": "bug.png", "attachAt": "c2", "captions": ["Code tab.", "Tap, allow.", "Attach a screenshot."]}
+```
+
+#### `laptopawake`: the catch, a plugged-in laptop at home glows, a sticky slaps on, a phone window, rules tick in
+
+| Field | Meaning |
+| --- | --- |
+| `rules` | 1 to 3 rule rows, up to 30 characters each, ticked one by one. Strings or `{"text", "at"}`; `rulesAt` sets when the card comes in. |
+| `sticky` | Optional sticky note on the house, up to 10 characters; `stickyAt` sets when. |
+| `screen` | Optional text on the laptop screen, up to 14 characters (default `claude`). |
+| `phone` | Optional label on the phone, up to 16 characters (default `Window lang`). |
+| `plan` | Optional amber plan chip, up to 26 characters; `planAt` sets when. |
+
+```json
+{"id": "truth", "type": "laptopawake", "sticky": "STAY ON", "rules": ["Laptop on, not shut down", "claude still running"],
+ "plan": "💳 Claude Pro and up", "captions": ["Isang catch.", "Bintana lang ang phone."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

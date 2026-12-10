@@ -1,0 +1,366 @@
+{
+  "number": 111,
+  "title": "AI Dad Hack #11: Stuck at the pedia, so I kept coding from my phone with Claude Code Remote Control",
+  "series": "adh",
+  "seriesNumber": 11,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Coding from the *pedia's* _waiting room._",
+    "command": "claude remote-control",
+    "note": "Claude Code · Pro and up · laptop stays on"
+  },
+  "caption": "Pedia check-up with Kyra, 30-minute wait, and Claude kept working on my laptop at home. Claude Code Remote Control: run the command below in your project, press space, scan the QR with the Claude app, then reply and approve in the Code tab. Claude Pro and up; laptop stays on.\n\nPrompt:\n\"claude remote-control\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "cold",
+      "type": "phonepeek",
+      "place": "🏥 Pedia clinic",
+      "wait": "⏳ 30 min pa",
+      "waitAt": "c1+0.5",
+      "session": "mylaptop-happy-otter",
+      "lines": [
+        {
+          "text": "● Reading invoice.js",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "✓ Found the date bug",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "✎ Fixing invoice.js",
+          "at": "c1+2.4"
+        },
+        {
+          "text": "▶ Running the tests",
+          "at": "c2+0.6"
+        },
+        {
+          "text": "✓ Tests pass",
+          "at": "c2+2.4"
+        }
+      ],
+      "chip": "👀 Sa phone ko 'to",
+      "chipAt": "c2+1.2",
+      "captions": [
+        {
+          "say": "Watch this.",
+          "show": "*Watch this.*"
+        },
+        {
+          "say": "Nasa pedia kami ni Kyra para sa check-up niya. Thirty minutes pa ang pila.",
+          "show": "Check-up ni Kyra. *30 minutes pa ang pila.*"
+        },
+        {
+          "say": "[chuckles] Pero si Claude? Tuloy ang trabaho, sa laptop ko sa bahay.",
+          "show": "Si Claude? *Tuloy, sa laptop sa bahay.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+1.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "type": "qrbeam",
+      "transition": "fade",
+      "command": "claude remote-control",
+      "typeAt": "c0+1.6",
+      "spaceAt": "c1+0.4",
+      "hint": "space → QR code",
+      "session": "mylaptop-happy-otter",
+      "scanAt": "c2+1",
+      "chip": "📱 Claude app → Code tab",
+      "chipAt": "c2+2.4",
+      "captions": [
+        {
+          "say": "Bago kami umalis, sa project folder, type ko: claude remote-control.",
+          "show": "Sa project folder: *claude remote-control*"
+        },
+        {
+          "say": "Pindot ng spacebar, lalabas ang QR code.",
+          "show": "Pindot ng *spacebar* → QR code."
+        },
+        {
+          "say": "Scan sa Claude app. Ayun, nasa phone ko na ang session.",
+          "show": "Scan sa Claude app. *Nasa phone na.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "steer",
+      "type": "approvetap",
+      "transition": "fade",
+      "session": "Fix invoice date bug",
+      "msg": "Fix the invoice date bug.",
+      "msgAt": "c0+0.8",
+      "ask": "Edit invoice.js?",
+      "cardAt": "c1",
+      "tapAt": "c1+2.6",
+      "steps": [
+        {
+          "text": "Editing invoice.js",
+          "at": "c1+3"
+        },
+        {
+          "text": "Running the tests",
+          "at": "c2+0.4"
+        }
+      ],
+      "attach": "bug.png",
+      "attachAt": "c2+1.6",
+      "captions": [
+        {
+          "say": "Sa Code tab, tuloy lang ang usapan namin ni Claude.",
+          "show": "*Code tab:* tuloy ang usapan."
+        },
+        {
+          "say": "Nagpaalam siya bago mag-edit ng file. [laughs] Tap, allow.",
+          "show": "Nagpaalam bago mag-edit. *Tap, Allow.*"
+        },
+        {
+          "say": "Pwede rin akong mag-attach ng screenshot ng bug, galing sa phone.",
+          "show": "Pwede ring *mag-attach ng screenshot.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "type": "laptopawake",
+      "transition": "fade",
+      "sticky": "STAY ON",
+      "stickyAt": "c0+1",
+      "screen": "claude",
+      "phone": "Window lang",
+      "rulesAt": "c0+0.4",
+      "rules": [
+        {
+          "text": "Laptop on, not shut down",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "claude still running",
+          "at": "c0+3.2"
+        },
+        {
+          "text": "Claude Code + Pro plan or up",
+          "at": "c2+0.4"
+        }
+      ],
+      "plan": "💳 Claude Pro and up",
+      "planAt": "c2+1.8",
+      "captions": [
+        {
+          "say": "Isang catch lang: dapat naka-on ang laptop sa bahay, at tumatakbo pa ang claude.",
+          "show": "Catch: *naka-on ang laptop,* tumatakbo ang claude."
+        },
+        {
+          "say": "Doon talaga gumagana si Claude. Bintana lang ang phone.",
+          "show": "Doon gumagana si Claude. *Bintana lang ang phone.*"
+        },
+        {
+          "say": "Kailangan ng Claude Code at Claude Pro and up. Setup is in the caption.",
+          "show": "*Claude Pro and up.* Setup is in the caption."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Setup is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment where you last coded outside the house."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment: saan ka huling nag-code outside the house?",
+          "show": "*Comment where you last coded outside the house.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-10",
+    "worksIn": "Claude Code Remote Control: on the computer, in the project folder run `claude remote-control` (alias `claude rc`; or /remote-control in a running session, the Desktop app's Code tab or the VS Code extension), press spacebar to show the QR code, scan it with the Claude app (iOS or Android) or open Code in the app and pick the session; Pro, Max, Ultra, Team and Enterprise plans (Team/Enterprise: an Owner turns Remote Control on), claude.ai login, no API keys; the computer stays on and the claude process keeps running",
+    "sources": [
+      {
+        "title": "Claude Code docs: Continue local sessions from any device with Remote Control (requirements, server mode, spacebar QR code, connect from another device, attachments, forwarded permission prompts, local process must keep running)",
+        "url": "https://code.claude.com/docs/en/remote-control"
+      },
+      {
+        "title": "Claude Code docs: Claude Code on mobile (Code tab, Remote Control needs the machine on, photo attachments reach the local session)",
+        "url": "https://code.claude.com/docs/en/mobile"
+      },
+      {
+        "title": "Claude Code docs: Permission modes (Manual mode asks before editing files; Remote Control sessions offer Manual from the app)",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      },
+      {
+        "title": "Claude Code docs: Feature availability (Remote Control: Pro, Max, Ultra; Team and Enterprise admin-enabled)",
+        "url": "https://code.claude.com/docs/en/feature-availability"
+      }
+    ],
+    "claims": [
+      "Remote Control connects the Claude app (iOS/Android) or claude.ai/code to a Claude Code session running on your own computer; Claude keeps running locally, so code execution and files stay on the computer",
+      "Start it by running `claude remote-control` in your project directory (`claude rc` is an alias); /remote-control (or /rc) works inside a running session, the Desktop app and VS Code",
+      "With `claude remote-control`, pressing spacebar shows a QR code; scanning it opens the session in the Claude app; the session is also listed under Code in the app",
+      "From the phone you can send messages to the session and answer the permission prompts it forwards (Manual mode asks before editing files)",
+      "You can attach a photo (a screenshot) from the Claude app; Claude sees attached photos as part of the message",
+      "The computer has to stay on and the claude process has to keep running; the phone is a window into the local session",
+      "Available on Pro, Max, Ultra, Team and Enterprise plans (said as 'Claude Pro and up'); needs Claude Code on the computer; API keys are not supported",
+      "The invoice bug, the test run and the 30-minute wait are the dad's own illustrative story; no speed or accuracy claims; ChatGPT not claimed; no medical content (the pedia visit is only the setting)",
+      "Drawn UI is a stylization: the session names follow the docs' auto-name pattern (hostname plus two words) and the title then follows the first prompt; the Allow/Deny labels and the Connected tick are generic, the docs only confirm forwarded permission prompts can be answered from the device and that online sessions show a green dot"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-10",
+      "result": "CONFIRMED, no required fixes. A separate agent re-read code.claude.com remote-control, mobile, permission-modes and feature-availability: command and `claude rc` alias, spacebar QR code, scan with the Claude app or pick the session under Code, send messages and answer forwarded permission prompts (Manual mode asks before editing files), attach photos, the computer stays on and the claude process keeps running ('a window into that local session'), Pro, Max, Ultra, Team, Enterprise (Team/Enterprise Owner toggle), claude.ai login, no API keys. Caption story 276 chars; comment ask then 'And follow the diary.'; no ChatGPT, medical or speed claims. Optional nits applied: session names in the docs' auto-name style and the steer title following the prompt; edit step now shows before the tests step; first-run prompts (Enable Remote Control y/n, trust folder) and the Team/Enterprise Owner toggle moved to the pinned-comment idea."
+    }
+  }
+}

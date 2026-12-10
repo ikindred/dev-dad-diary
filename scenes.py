@@ -26,7 +26,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "pathook", "airbelly", "burphold", "burpclock", "bikelegs", "pediaalarm", "tickrefs", "wavebye",
                "aislewin", "listscraps", "doormic", "aislesort",
                "startlepov", "nightsearch", "moroname", "triggertiles", "fadecurve", "swaddlecheck", "stoplight", "stamprefs", "nightlight",
-               "shiftq", "bothup", "couchmic", "shiftbar"]
+               "shiftq", "bothup", "couchmic", "shiftbar",
+               "phonepeek", "qrbeam", "approvetap", "laptopawake"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -152,6 +153,10 @@ REQUIRED = {
     "bothup": ["cries"],
     "couchmic": ["ask", "lines"],
     "shiftbar": ["people", "shifts"],
+    "phonepeek": ["lines"],
+    "qrbeam": ["command"],
+    "approvetap": ["ask"],
+    "laptopawake": ["rules"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -272,6 +277,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "couchmic.app": 20, "couchmic.ask": (1, 5), "couchmic.lines": (1, 4), "couchmic.line": 32, "couchmic.chip": 22, "couchmic.safe": 26,
     "shiftbar.title": 26, "shiftbar.hours": (4, 12), "shiftbar.name": 10, "shiftbar.shifts": (2, 4), "shiftbar.label": 14, "shiftbar.handoff": 16,
     "shiftbar.lines": (1, 3), "shiftbar.line": 30, "shiftbar.note": 30,
+    "phonepeek.place": 22, "phonepeek.wait": 18, "phonepeek.session": 20, "phonepeek.lines": (1, 6), "phonepeek.line": 26, "phonepeek.chip": 26,
+    "qrbeam.command": 24, "qrbeam.hint": 24, "qrbeam.session": 20, "qrbeam.chip": 26,
+    "approvetap.session": 20, "approvetap.msg": 28, "approvetap.ask": 22, "approvetap.button": 8, "approvetap.steps": (1, 3),
+    "approvetap.step": 26, "approvetap.attach": 18,
+    "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -1690,6 +1700,49 @@ def check_shiftbar(scene, c):
     c.text(scene, "note", "", LIMITS["shiftbar.note"], required=False)
 
 
+# ---------- AI Dad Hack #11 (ep111, Remote Control from the pedia's waiting room): phonepeek, qrbeam, approvetap, laptopawake ----------
+def check_phonepeek(scene, c):
+    """A "watch this" cold open: a waiting room (chairs, a wall clock, a now-serving board that flips), a place chip and a
+    wait chip; a phone in hand shows a Code session whose activity lines scroll in under a blinking cursor; then a chip."""
+    c.text(scene, "place", "", LIMITS["phonepeek.place"], required=False)
+    c.text(scene, "wait", "", LIMITS["phonepeek.wait"], required=False)
+    c.text(scene, "session", "", LIMITS["phonepeek.session"], required=False)
+    _line_items(c, scene, "lines", LIMITS["phonepeek.lines"], LIMITS["phonepeek.line"])
+    c.text(scene, "chip", "", LIMITS["phonepeek.chip"], required=False)
+
+
+def check_qrbeam(scene, c):
+    """A laptop at home: the command types into its terminal, the space key presses, a QR code pops on the screen, a phone
+    beside it scans it (a beam sweeps across) and shows the session as connected; then a chip."""
+    c.text(scene, "command", "", LIMITS["qrbeam.command"])
+    c.text(scene, "hint", "", LIMITS["qrbeam.hint"], required=False)
+    c.text(scene, "session", "", LIMITS["qrbeam.session"], required=False)
+    c.text(scene, "chip", "", LIMITS["qrbeam.chip"], required=False)
+
+
+def check_approvetap(scene, c):
+    """The phone in the Code tab: the dad's message, a permission card with two buttons, a thumb taps the second one
+    (allow), the card turns into a tick, progress steps tick in, then a screenshot attaches in the composer and Send."""
+    c.text(scene, "session", "", LIMITS["approvetap.session"], required=False)
+    c.text(scene, "msg", "", LIMITS["approvetap.msg"], required=False)
+    c.text(scene, "ask", "", LIMITS["approvetap.ask"])
+    for key in ("allow", "deny"):
+        c.text(scene, key, "", LIMITS["approvetap.button"], required=False)
+    if "steps" in scene:
+        _line_items(c, scene, "steps", LIMITS["approvetap.steps"], LIMITS["approvetap.step"])
+    c.text(scene, "attach", "", LIMITS["approvetap.attach"], required=False)
+
+
+def check_laptopawake(scene, c):
+    """The catch: a house with the laptop on the table, plugged in, its screen glowing with the running session, a sticky
+    slaps on; dots travel between it and a phone outside (the window); rule rows tick in; then a plan chip."""
+    c.text(scene, "sticky", "", LIMITS["laptopawake.sticky"], required=False)
+    c.text(scene, "screen", "", LIMITS["laptopawake.screen"], required=False)
+    c.text(scene, "phone", "", LIMITS["laptopawake.phone"], required=False)
+    _line_items(c, scene, "rules", LIMITS["laptopawake.rules"], LIMITS["laptopawake.rule"])
+    c.text(scene, "plan", "", LIMITS["laptopawake.plan"], required=False)
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -1717,7 +1770,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "bikelegs": check_bikelegs, "pediaalarm": check_pediaalarm, "tickrefs": check_tickrefs, "wavebye": check_wavebye,
           "aislewin": check_aislewin, "listscraps": check_listscraps, "doormic": check_doormic, "aislesort": check_aislesort,
           "startlepov": check_startlepov, "nightsearch": check_nightsearch, "moroname": check_moroname, "triggertiles": check_triggertiles, "fadecurve": check_fadecurve, "swaddlecheck": check_swaddlecheck, "stoplight": check_stoplight, "stamprefs": check_stamprefs, "nightlight": check_nightlight,
-          "shiftq": check_shiftq, "bothup": check_bothup, "couchmic": check_couchmic, "shiftbar": check_shiftbar}
+          "shiftq": check_shiftq, "bothup": check_bothup, "couchmic": check_couchmic, "shiftbar": check_shiftbar,
+          "phonepeek": check_phonepeek, "qrbeam": check_qrbeam, "approvetap": check_approvetap, "laptopawake": check_laptopawake}
 
 
 def validate(scene):

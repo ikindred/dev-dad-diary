@@ -1277,6 +1277,85 @@
       .sbr-ln { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 500; line-height: 1.5; white-space: nowrap; opacity: 0; }
       .sbr-note { position: absolute; left: 60px; right: 60px; top: 1060px; text-align: center; }
       .sbr-note b { display: inline-block; padding: 10px 26px; border: 4px solid var(--ink); border-radius: 30px; background: #fff; font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 500; white-space: nowrap; opacity: 0; }
+      /* ---------- AI Dad Hack #11 (ep111, Remote Control): phonepeek, qrbeam, approvetap, laptopawake ---------- */
+      .ppk-room { position: absolute; left: 50px; top: 290px; width: 980px; height: 330px; border: 5px solid var(--ink); border-radius: 30px; background: #dcebe9; overflow: hidden; opacity: 0; }
+      .ppk-room svg { position: absolute; left: 0; top: 0; width: 980px; height: 330px; }
+      .ppk-board { position: absolute; left: 600px; top: 34px; width: 300px; height: 120px; border: 5px solid var(--ink); border-radius: 18px; background: #15191c; color: #f7d37a; text-align: center; font-family: "JetBrains Mono", monospace; }
+      .ppk-board small { display: block; margin-top: 8px; font-size: 22px; color: #9fd3c7; letter-spacing: .08em; }
+      .ppk-num { position: relative; height: 60px; font-size: 52px; font-weight: 500; }
+      .ppk-num i { position: absolute; left: 0; right: 0; top: 0; font-style: normal; opacity: 0; }
+      .ppk-place { position: absolute; left: 70px; top: 640px; padding: 8px 22px; border: 4px solid var(--ink); border-radius: 28px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .ppk-wait { position: absolute; left: 70px; top: 712px; padding: 8px 22px; border: 4px solid var(--coral); border-radius: 28px; background: #fff; color: var(--coral); font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .ppk-ph { position: absolute; left: 420px; top: 650px; width: 560px; height: 530px; border: 6px solid var(--ink); border-radius: 48px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .ppk-hd { height: 74px; display: flex; align-items: center; gap: 12px; padding: 0 26px; border-bottom: 4px solid var(--ink); font-size: 27px; font-weight: 800; white-space: nowrap; }
+      .ppk-hd b { color: var(--coral); }
+      .ppk-dot { width: 20px; height: 20px; border-radius: 50%; background: #3fae6a; border: 3px solid var(--ink); }
+      .ppk-tx { position: absolute; left: 24px; right: 24px; top: 96px; font-family: "JetBrains Mono", monospace; font-size: 27px; line-height: 1.6; }
+      .ppk-l { white-space: nowrap; opacity: 0; }
+      .ppk-cur { display: inline-block; width: 16px; height: 30px; background: var(--ink); vertical-align: middle; opacity: 0; }
+      .ppk-hand { position: absolute; left: 300px; top: 1000px; width: 190px; height: 300px; opacity: 0; }
+      .ppk-chip { position: absolute; left: 50px; top: 860px; padding: 12px 22px; white-space: nowrap; border: 4px solid var(--ink); border-radius: 22px; background: var(--amber); box-shadow: 4px 5px 0 var(--ink); font-size: 34px; font-weight: 800; line-height: 1.15; text-align: center; opacity: 0; }
+      .qrb-lap { position: absolute; left: 50px; top: 300px; width: 620px; height: 520px; opacity: 0; }
+      .qrb-scr { position: absolute; left: 30px; top: 0; width: 560px; height: 380px; border: 6px solid var(--ink); border-radius: 24px; background: #15191c; overflow: hidden; }
+      .qrb-ln { position: absolute; left: 22px; top: 26px; font-family: "JetBrains Mono", monospace; font-size: 26px; color: #fffdf6; white-space: nowrap; }
+      .qrb-ln b { color: #9fd3c7; font-weight: 500; }
+      .qrb-cmd { display: inline-block; overflow: hidden; vertical-align: top; width: 0; color: #f7d37a; }
+      .qrb-hint { position: absolute; left: 26px; top: 80px; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #9b9b9b; white-space: nowrap; opacity: 0; }
+      .qrb-qr { position: absolute; left: 170px; top: 130px; width: 220px; height: 220px; padding: 12px; background: #fff; border-radius: 10px; display: grid; grid-template-columns: repeat(11, 1fr); opacity: 0; }
+      .qrb-qr i { display: block; }
+      .qrb-qr i.on { background: #15191c; }
+      .qrb-deck { position: absolute; left: 0; top: 386px; width: 620px; height: 110px; border: 6px solid var(--ink); border-radius: 10px 10px 34px 34px; background: #cfccc4; }
+      .qrb-key { position: absolute; left: 190px; top: 40px; width: 240px; height: 46px; border: 4px solid var(--ink); border-radius: 12px; background: #fffdf6; box-shadow: 0 6px 0 var(--ink); font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 38px; text-align: center; }
+      .qrb-ph { position: absolute; left: 720px; top: 330px; width: 300px; height: 560px; border: 6px solid var(--ink); border-radius: 42px; background: #fff; box-shadow: 8px 10px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .qrb-phd { height: 62px; display: flex; align-items: center; justify-content: center; border-bottom: 4px solid var(--ink); font-size: 26px; font-weight: 800; color: var(--coral); }
+      .qrb-vf { position: absolute; left: 40px; top: 120px; width: 208px; height: 208px; }
+      .qrb-vf svg { width: 208px; height: 208px; }
+      .qrb-scan { position: absolute; left: 44px; top: 124px; width: 200px; height: 6px; background: var(--coral); border-radius: 3px; opacity: 0; }
+      .qrb-ok { position: absolute; left: 14px; right: 14px; top: 360px; text-align: center; opacity: 0; }
+      .qrb-ok b { display: block; font-size: 32px; font-weight: 800; color: #2f8a55; }
+      .qrb-ok span { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 14px; border: 3px solid var(--ink); border-radius: 18px; font-family: "JetBrains Mono", monospace; font-size: 16px; white-space: nowrap; }
+      .qrb-ok span i { width: 14px; height: 14px; border-radius: 50%; background: #3fae6a; }
+      .qrb-beam { position: absolute; left: 440px; top: 520px; width: 330px; height: 0; border-top: 6px dashed var(--coral); transform-origin: left center; opacity: 0; }
+      .qrb-chip { position: absolute; left: 0; right: 0; top: 960px; text-align: center; }
+      .qrb-chip b { display: inline-block; padding: 10px 28px; border: 4px solid var(--ink); border-radius: 30px; background: var(--amber); font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .apt-ph { position: absolute; left: 110px; top: 290px; width: 680px; height: 890px; border: 6px solid var(--ink); border-radius: 52px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .apt-hd { height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 28px; border-bottom: 4px solid var(--ink); font-size: 30px; font-weight: 800; white-space: nowrap; }
+      .apt-hd em { font-style: normal; color: var(--coral); }
+      .apt-hd i { width: 18px; height: 18px; border-radius: 50%; background: #3fae6a; border: 3px solid var(--ink); }
+      .apt-me { position: absolute; right: 26px; top: 110px; max-width: 520px; padding: 14px 22px; border: 4px solid var(--ink); border-radius: 26px 26px 6px 26px; background: #9fd3c7; font-size: 30px; font-weight: 700; white-space: nowrap; opacity: 0; }
+      .apt-card { position: absolute; left: 26px; right: 26px; top: 220px; padding: 20px 24px 24px; border: 5px solid var(--ink); border-radius: 28px; background: #fdf3df; opacity: 0; }
+      .apt-who { font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--muted); }
+      .apt-ask { margin: 6px 0 18px; font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .apt-btns { display: flex; gap: 18px; }
+      .apt-btn { flex: 1; height: 76px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; font-size: 32px; font-weight: 800; line-height: 68px; text-align: center; }
+      .apt-btn.apt-yes { background: var(--teal); color: #fff; }
+      .apt-done { position: absolute; left: 26px; top: 220px; padding: 12px 24px; border: 4px solid #2f8a55; border-radius: 26px; background: #e4f4ea; color: #2f8a55; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .apt-steps { position: absolute; left: 34px; right: 26px; top: 310px; }
+      .apt-st { display: flex; align-items: center; gap: 14px; height: 62px; font-family: "JetBrains Mono", monospace; font-size: 28px; white-space: nowrap; opacity: 0; }
+      .apt-st b { width: 40px; height: 40px; border: 4px solid var(--ink); border-radius: 10px; font-size: 26px; line-height: 32px; text-align: center; color: #fff; background: #fff; }
+      .apt-cmp { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 96px; border: 4px solid #cfccc4; border-radius: 30px; display: flex; align-items: center; gap: 14px; padding: 0 14px; }
+      .apt-plus { flex: none; width: 64px; height: 64px; border: 4px solid var(--ink); border-radius: 50%; font-size: 44px; font-weight: 800; line-height: 54px; text-align: center; }
+      .apt-shot { flex: none; display: flex; align-items: center; gap: 10px; height: 66px; padding: 0 16px; border: 4px solid var(--ink); border-radius: 16px; background: #fdf3df; font-family: "JetBrains Mono", monospace; font-size: 24px; white-space: nowrap; opacity: 0; }
+      .apt-shot svg { width: 46px; height: 40px; }
+      .apt-sp { flex: 1; }
+      .apt-go { flex: none; width: 64px; height: 64px; border: 4px solid var(--ink); border-radius: 50%; background: var(--coral); color: #fff; font-size: 40px; font-weight: 800; line-height: 56px; text-align: center; }
+      .apt-thumb { position: absolute; left: 0; top: 0; width: 150px; height: 230px; opacity: 0; pointer-events: none; }
+      .lpa-home { position: absolute; left: 50px; top: 290px; width: 600px; height: 480px; opacity: 0; }
+      .lpa-home svg { position: absolute; left: 0; top: 0; width: 600px; height: 480px; }
+      .lpa-scr { position: absolute; left: 196px; top: 236px; width: 196px; height: 118px; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #fffdf6; padding: 14px 12px; white-space: nowrap; }
+      .lpa-scr i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 50%; background: #3fae6a; }
+      .lpa-sticky { position: absolute; left: 414px; top: 196px; width: 150px; padding: 14px 8px; background: #f7d37a; border: 4px solid var(--ink); box-shadow: 4px 5px 0 var(--ink); font-size: 30px; font-weight: 800; line-height: 1.05; text-align: center; opacity: 0; }
+      .lpa-ph { position: absolute; left: 790px; top: 360px; width: 210px; height: 340px; border: 6px solid var(--ink); border-radius: 34px; background: #fff; box-shadow: 6px 8px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .lpa-ph svg { position: absolute; left: 30px; top: 70px; width: 138px; height: 138px; }
+      .lpa-phl { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-size: 26px; font-weight: 800; color: var(--teal); }
+      .lpa-link { position: absolute; left: 560px; top: 520px; width: 230px; height: 30px; }
+      .lpa-link i { position: absolute; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--coral); opacity: 0; }
+      .lpa-link::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; border-top: 4px dotted var(--ink); }
+      .lpa-rules { position: absolute; left: 50px; right: 50px; top: 810px; padding: 14px 28px; border: 5px solid var(--ink); border-radius: 30px; background: #fff; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .lpa-row { display: flex; align-items: center; gap: 18px; height: 66px; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .lpa-row b { flex: none; width: 46px; height: 46px; border: 4px solid var(--ink); border-radius: 12px; color: #fff; font-size: 30px; line-height: 38px; text-align: center; background: #fff; }
+      .lpa-plan { position: absolute; left: 50px; top: 1090px; }
+      .lpa-plan b { display: inline-block; padding: 10px 28px; border: 4px solid var(--ink); border-radius: 30px; background: var(--amber); font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; }
     </style>
   </head>
   <body>
@@ -4511,6 +4590,197 @@ __AUDIO__
           });
         }
         if (sc.note) { const nb = box.querySelector(".sbr-note b"); nb.textContent = sc.note; tl.fromTo(nb, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, t + (sc.noteAt ?? L * 0.8)); }
+      };
+
+      // ---------- AI Dad Hack #11 (ep111, Remote Control from the pedia's waiting room): phonepeek, qrbeam, approvetap, laptopawake ----------
+      // a doodle hand holding a phone from below (thumb up the left side)
+      const HANDSVG = '<svg viewBox="0 0 190 300"><g stroke="#15191c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
+        + '<path d="M60 300 L60 190 C60 150 70 120 96 110 L150 96 C170 92 182 104 176 122 L170 140 L176 160 C180 178 168 186 156 186 L150 210 L150 300 Z" fill="#f2c9a0"/>'
+        + '<path d="M96 110 C84 70 96 30 120 26 C136 24 140 40 132 56 L122 100" fill="#f2c9a0"/><path d="M150 140 L170 140 M150 162 L172 162" fill="none"/></g></svg>';
+      // a doodle index finger pointing down (the tip at its bottom middle, 75 230)
+      const FINGERSVG = '<svg viewBox="0 0 150 230"><g stroke="#15191c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
+        + '<path d="M52 0 L52 120 C40 118 30 130 34 146 L50 196 C56 216 64 226 75 226 C88 226 98 214 98 196 L98 0 Z" fill="#f2c9a0"/>'
+        + '<path d="M62 200 C66 210 84 210 88 200" fill="none"/></g></svg>';
+
+      // phonepeek: a "watch this" cold open; a waiting room (chairs, a wall clock whose hand turns, a now-serving board that
+      // flips its number), a place chip and a wait chip; a phone held in a hand shows a Code session (online dot) whose
+      // activity lines come in one by one under a blinking cursor; the phone nudges as each line lands; then a chip
+      BUILD.phonepeek = (sc, box, t) => {
+        const L = sc.end - t, n = sc.lines.length;
+        box.innerHTML = '<div class="ppk-room"><svg viewBox="0 0 980 330"><g stroke="#15191c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+          + '<circle cx="130" cy="96" r="58" fill="#fff"/><circle cx="130" cy="96" r="6" fill="#15191c" stroke="none"/><path class="ppk-hh" d="M130 96 L156 110" stroke-width="7"/><path class="ppk-mh" d="M130 96 L130 52" stroke-width="5"/>'
+          + '<rect x="300" y="40" width="200" height="130" rx="12" fill="#fff"/><path d="M330 76 L470 76 M330 104 L450 104 M330 132 L420 132" stroke-width="4" opacity=".5"/>'
+          + [60, 250, 440, 630].map((x) => '<g class="ppk-ch"><rect x="' + x + '" y="214" width="150" height="56" rx="14" fill="#0b6e75"/><rect x="' + (x + 10) + '" y="180" width="130" height="44" rx="14" fill="#0b6e75"/><path d="M' + (x + 20) + ' 270 L' + (x + 20) + ' 318 M' + (x + 130) + ' 270 L' + (x + 130) + ' 318"/></g>').join("")
+          + '<path d="M0 318 L980 318" stroke-width="5"/></g></svg><div class="ppk-board"><small>NOW SERVING</small><div class="ppk-num"></div></div></div>'
+          + (sc.place ? '<div class="ppk-place"></div>' : "") + (sc.wait ? '<div class="ppk-wait"></div>' : "")
+          + '<div class="ppk-ph"><div class="ppk-hd"><b>Code</b> · <span></span><i class="ppk-dot"></i></div><div class="ppk-tx"></div></div>'
+          + '<div class="ppk-hand">' + HANDSVG + '</div>' + (sc.chip ? '<div class="ppk-chip"></div>' : "");
+        const room = part(box, "ppk-room"), ph = part(box, "ppk-ph"), tx = part(box, "ppk-tx"), hand = part(box, "ppk-hand");
+        box.querySelector(".ppk-hd span").textContent = sc.session || "home-laptop";
+        tl.fromTo(room, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.05);
+        tl.fromTo(ph, { opacity: 0, y: 160, rotation: 6 }, { opacity: 1, y: 0, rotation: 2, duration: 0.55, ease: "back.out(1.5)" }, t + 0.2);
+        tl.fromTo(hand, { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.5)" }, t + 0.25);
+        tl.fromTo(box.querySelector(".ppk-mh"), { rotation: 0, svgOrigin: "130 96" }, { rotation: 360, svgOrigin: "130 96", duration: Math.max(1, L - 0.2), ease: "none" }, t + 0.1);
+        // the now-serving board flips a number every ~1.8 s
+        const num = box.querySelector(".ppk-num"), flips = Math.max(2, Math.floor(L / 1.8));
+        for (let k = 0; k < flips; k++) {
+          const i = document.createElement("i"); i.textContent = pad2(8 + k); num.appendChild(i);
+          const a = t + 0.4 + k * 1.8;
+          tl.fromTo(i, { opacity: 0, rotationX: -90 }, { opacity: 1, rotationX: 0, duration: 0.3, immediateRender: false }, a);
+          if (k + 1 < flips) tl.to(i, { opacity: 0, duration: 0.1 }, a + 1.75);
+        }
+        if (sc.place) { const c = part(box, "ppk-place"); c.textContent = sc.place; tl.fromTo(c, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35 }, t + 0.6); }
+        if (sc.wait) { const c = part(box, "ppk-wait"); c.textContent = sc.wait; tl.fromTo(c, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35 }, t + (sc.waitAt ?? 0.9));
+          for (let a = t + (sc.waitAt ?? 0.9) + 1; a < sc.end - 0.4; a += 2) tl.fromTo(c, { rotation: 0 }, { rotation: -3, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a); }
+        const cur = document.createElement("span"); cur.className = "ppk-cur";
+        sc.lines.forEach((ln, i) => {
+          const d = el("ppk-l"); d.textContent = itemText(ln); tx.appendChild(d);
+          const a = itemAt(ln, sc, t, i, n, 0.8, 0.8);
+          tl.fromTo(d, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, a);
+          tl.fromTo(ph, { y: 0 }, { y: -8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, a);
+        });
+        tx.appendChild(cur);
+        for (let a = t + 0.8; a < sc.end - 0.3; a += 0.8) tl.fromTo(cur, { opacity: 1 }, { opacity: 0, duration: 0.05, yoyo: true, repeat: 1, repeatDelay: 0.35, ...NO }, a);
+        const dot = box.querySelector(".ppk-dot");
+        for (let a = t + 0.9; a < sc.end - 0.3; a += 1.2) tl.fromTo(dot, { scale: 1 }, { scale: 1.4, duration: 0.25, yoyo: true, repeat: 1, ...NO }, a);
+        if (sc.chip) { const c = part(box, "ppk-chip"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.chipAt ?? L * 0.6)); }
+      };
+
+      // qrbeam: a laptop at home; the command types into its terminal, a hint line, the space key presses, a QR code pops
+      // on the screen; a phone beside it (viewfinder corners) scans it: a dashed beam shoots across, a scan line sweeps
+      // the viewfinder, then "Connected" and the session with an online dot; then a chip
+      BUILD.qrbeam = (sc, box, t) => {
+        const L = sc.end - t, cmd = sc.command;
+        const cells = Array.from({ length: 121 }, (_, k) => {
+          const r = Math.floor(k / 11), c = k % 11;
+          const fin = (rr, cc) => rr < 3 && cc < 3 && (rr === 1 && cc === 1 || rr !== 1 || cc !== 1);
+          const on = fin(r, c) || fin(r, 10 - c) || fin(10 - r, c) || (r > 3 || c > 3) && (r > 3 || c < 7) && (r < 7 || c > 3) && ((r * 7 + c * 13 + r * c) % 3 === 0);
+          return '<i' + (on ? ' class="on"' : "") + "></i>";
+        }).join("");
+        box.innerHTML = '<div class="qrb-lap"><div class="qrb-scr"><div class="qrb-ln"><b>~/app $</b> <span class="qrb-cmd"></span></div><div class="qrb-hint"></div><div class="qrb-qr">' + cells + '</div></div>'
+          + '<div class="qrb-deck"><div class="qrb-key">space</div></div></div>'
+          + '<div class="qrb-beam"></div>'
+          + '<div class="qrb-ph"><div class="qrb-phd">Claude</div><div class="qrb-vf"><svg viewBox="0 0 208 208"><path d="M6 50 V6 H50 M158 6 H202 V50 M202 158 V202 H158 M50 202 H6 V158" fill="none" stroke="#15191c" stroke-width="10" stroke-linecap="round"/></svg></div>'
+          + '<div class="qrb-scan"></div><div class="qrb-ok"><b>✓ Connected</b><span><i></i></span></div></div>'
+          + (sc.chip ? '<div class="qrb-chip"><b></b></div>' : "");
+        const lap = part(box, "qrb-lap"), ph = part(box, "qrb-ph"), cm = part(box, "qrb-cmd");
+        cm.textContent = cmd;
+        tl.fromTo(lap, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, t + 0.05);
+        const typeAt = t + (sc.typeAt ?? 0.5), typeDur = Math.min(2.2, Math.max(1, cmd.length * 0.07));
+        tl.fromTo(cm, { width: 0 }, { width: cmd.length * 15.7, duration: typeDur, ease: "steps(" + cmd.length + ")" }, typeAt);
+        const hint = part(box, "qrb-hint"); hint.textContent = sc.hint || "space → QR code";
+        tl.fromTo(hint, { opacity: 0 }, { opacity: 1, duration: 0.3 }, typeAt + typeDur + 0.2);
+        const space = t + (sc.spaceAt ?? Math.min(L * 0.4, typeDur + 1.6)), qrAt = space + 0.2;
+        const key = part(box, "qrb-key");
+        tl.fromTo(key, { y: 0, boxShadow: "0 6px 0 #15191c", backgroundColor: "#fffdf6" }, { y: 6, boxShadow: "0 0px 0 #15191c", backgroundColor: "#f7d37a", duration: 0.1, yoyo: true, repeat: 1, ...NO }, space);
+        tl.to(hint, { opacity: 0, duration: 0.15 }, qrAt);
+        const qr = part(box, "qrb-qr");
+        tl.fromTo(qr, { opacity: 0, scale: 0.3, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)" }, qrAt);
+        tl.fromTo(ph, { opacity: 0, x: 160, rotation: 8 }, { opacity: 1, x: 0, rotation: 3, duration: 0.5, ease: "back.out(1.5)" }, qrAt + 0.3);
+        const scan = t + (sc.scanAt ?? L * 0.68), beam = part(box, "qrb-beam"), line = part(box, "qrb-scan");
+        tl.fromTo(beam, { opacity: 1, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "power2.out" }, scan - 0.9);
+        tl.fromTo(line, { opacity: 1, y: 0 }, { opacity: 1, y: 196, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, scan - 0.9);
+        tl.to(line, { opacity: 0, duration: 0.1 }, scan);
+        tl.to(beam, { opacity: 0, duration: 0.2 }, scan);
+        tl.fromTo(qr, { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ...NO }, scan - 0.1);
+        const ok = part(box, "qrb-ok"); ok.querySelector("span").append(sc.session || "home-laptop");
+        tl.fromTo(ok, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, scan);
+        tl.fromTo(ph, { y: 0 }, { y: -14, duration: 0.15, yoyo: true, repeat: 1, ...NO }, scan);
+        for (let a = scan + 0.6; a < sc.end - 0.4; a += 1.3) tl.fromTo(ok.querySelector("span i"), { scale: 1 }, { scale: 1.5, duration: 0.25, yoyo: true, repeat: 1, ...NO }, a);
+        if (sc.chip) { const c = box.querySelector(".qrb-chip b"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, t + (sc.chipAt ?? L * 0.8)); }
+      };
+
+      // approvetap: the phone in the Code tab; the dad's message bubble, then a permission card ("Claude wants to") with two
+      // buttons; a finger comes down and taps the second button (allow), which flashes, the card folds into a tick chip,
+      // progress steps tick in, then + is tapped, a screenshot chip attaches in the composer and Send pulses
+      BUILD.approvetap = (sc, box, t) => {
+        const L = sc.end - t;
+        box.innerHTML = '<div class="apt-ph"><div class="apt-hd">‹ <em>Code</em> · <span></span><i></i></div>'
+          + (sc.msg ? '<div class="apt-me"></div>' : "")
+          + '<div class="apt-card"><div class="apt-who">Claude wants to</div><div class="apt-ask"></div><div class="apt-btns"><div class="apt-btn apt-no"></div><div class="apt-btn apt-yes"></div></div></div>'
+          + '<div class="apt-done"></div><div class="apt-steps"></div>'
+          + '<div class="apt-cmp"><div class="apt-plus">+</div><div class="apt-shot"><svg viewBox="0 0 46 40"><rect x="3" y="3" width="40" height="34" rx="6" fill="#9fd3c7" stroke="#15191c" stroke-width="4"/><path d="M8 32 L18 20 L26 28 L32 22 L40 32" fill="none" stroke="#15191c" stroke-width="3"/></svg><span></span></div><div class="apt-sp"></div><div class="apt-go">↑</div></div></div>'
+          + '<div class="apt-thumb">' + FINGERSVG + '</div>';
+        const ph = part(box, "apt-ph"), card = part(box, "apt-card"), yes = part(box, "apt-yes"), finger = part(box, "apt-thumb");
+        box.querySelector(".apt-hd span").textContent = sc.session || "home-laptop";
+        part(box, "apt-ask").textContent = sc.ask;
+        part(box, "apt-no").textContent = sc.deny || "Deny";
+        yes.textContent = sc.allow || "Allow";
+        tl.fromTo(ph, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.05);
+        if (sc.msg) { const m = part(box, "apt-me"); m.textContent = sc.msg; tl.fromTo(m, { opacity: 0, x: 60, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, t + (sc.msgAt ?? 0.6)); }
+        const cardAt = t + (sc.cardAt ?? Math.min(2.2, L * 0.25)), tap = t + (sc.tapAt ?? L * 0.45);
+        tl.fromTo(card, { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, cardAt);
+        for (let a = cardAt + 0.6; a < tap - 0.6; a += 1.1) tl.fromTo(card, { rotation: 0 }, { rotation: 1.2, duration: 0.12, yoyo: true, repeat: 3, ...NO }, a);
+        // finger: comes down onto the allow button (button centre in the scene: phone left 110 + card 32 + ~3/4 width)
+        const fx = 110 + 32 + 470 - 75, fy = 290 + 220 + 196 - 226;
+        tl.fromTo(finger, { opacity: 0, x: fx + 120, y: fy + 260 }, { opacity: 1, x: fx, y: fy, duration: 0.5, ease: "power3.out" }, tap - 0.6);
+        tl.fromTo(finger, { scale: 1 }, { scale: 0.9, duration: 0.08, yoyo: true, repeat: 1, ...NO }, tap);
+        tl.fromTo(yes, { backgroundColor: "#0b6e75", scale: 1 }, { backgroundColor: "#3fae6a", scale: 0.92, duration: 0.1, yoyo: true, repeat: 1, ...NO }, tap);
+        tl.to(finger, { opacity: 0, y: fy + 300, duration: 0.4, ease: "power2.in" }, tap + 0.3);
+        tl.to(card, { opacity: 0, scaleY: 0.2, duration: 0.25, transformOrigin: "50% 0%" }, tap + 0.35);
+        const done = part(box, "apt-done"); done.textContent = "✓ " + (sc.allow || "Allow") + "ed · " + sc.ask.replace(/\?$/, "");
+        tl.fromTo(done, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, tap + 0.5);
+        const steps = sc.steps || [], attachAt = t + (sc.attachAt ?? L * 0.75), sb = part(box, "apt-steps");
+        steps.forEach((s, i) => {
+          const r = el("apt-st", "<b>✓</b><span></span>"); r.querySelector("span").textContent = itemText(s); sb.appendChild(r);
+          const a = s && s.at != null ? t + s.at : tap + 0.9 + (i * Math.max(0.5, attachAt - tap - 1.4)) / Math.max(1, steps.length);
+          tl.fromTo(r, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3 }, a);
+          tl.fromTo(r.querySelector("b"), { backgroundColor: "#ffffff" }, { backgroundColor: "#0b6e75", duration: 0.2 }, a + 0.3);
+        });
+        if (sc.attach) {
+          const plus = part(box, "apt-plus"), shot = part(box, "apt-shot"), go = part(box, "apt-go");
+          shot.querySelector("span").textContent = sc.attach;
+          tl.fromTo(plus, { scale: 1, backgroundColor: "#ffffff" }, { scale: 0.85, backgroundColor: "#f7d37a", duration: 0.1, yoyo: true, repeat: 1, ...NO }, attachAt - 0.4);
+          tl.fromTo(shot, { opacity: 0, y: -80, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, attachAt);
+          for (let a = attachAt + 0.8; a < sc.end - 0.3; a += 1.0) tl.fromTo(go, { scale: 1 }, { scale: 1.15, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a);
+        } else part(box, "apt-shot").remove();
+      };
+
+      // laptopawake: the catch; a house with the laptop on the table, its cord plugged into the wall (a spark), the screen
+      // glows with the running session; a sticky slaps on; a phone outside, linked by a dotted line that dots travel
+      // along both ways; then the rule rows tick in one by one and a plan chip pops
+      BUILD.laptopawake = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rules, n = R.length;
+        box.innerHTML = '<div class="lpa-home"><svg viewBox="0 0 600 480"><g stroke="#15191c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
+          + '<path d="M30 190 L300 20 L570 190" fill="none"/><rect x="60" y="180" width="480" height="290" fill="#fffdf6"/>'
+          + '<rect class="lpa-glow" x="180" y="220" width="230" height="150" rx="14" fill="#f7d37a" stroke="none" opacity="0"/>'
+          + '<rect x="190" y="230" width="210" height="130" rx="10" fill="#15191c"/><path d="M160 372 L430 372 L410 392 L180 392 Z" fill="#cfccc4"/>'
+          + '<path d="M120 392 L470 392 M150 392 L150 460 M440 392 L440 460"/>'
+          + '<path d="M410 385 C460 385 470 430 500 430" fill="none" stroke-width="5"/><rect x="496" y="410" width="34" height="44" rx="6" fill="#fff"/>'
+          + '<path class="lpa-zap" d="M520 360 L506 386 L520 386 L508 410" fill="none" stroke="#e9a23b" stroke-width="6" opacity="0"/></g></svg>'
+          + '<div class="lpa-scr"><i></i><span></span></div><div class="lpa-sticky"></div></div>'
+          + '<div class="lpa-link"><i></i><i></i><i></i></div>'
+          + '<div class="lpa-ph"><svg viewBox="0 0 138 138"><g stroke="#15191c" stroke-width="7" stroke-linejoin="round"><rect x="8" y="8" width="122" height="122" rx="10" fill="#dcebe9"/><path d="M69 8 L69 130 M8 69 L130 69" fill="none"/></g></svg><div class="lpa-phl"></div></div>'
+          + '<div class="lpa-rules"></div>' + (sc.plan ? '<div class="lpa-plan"><b></b></div>' : "");
+        const home = part(box, "lpa-home"), ph = part(box, "lpa-ph"), link = part(box, "lpa-link");
+        box.querySelector(".lpa-scr span").textContent = sc.screen || "claude";
+        part(box, "lpa-phl").textContent = sc.phone || "Window lang";
+        tl.fromTo(home, { opacity: 0, y: 60, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, t + 0.05);
+        tl.fromTo(ph, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, t + 0.4);
+        tl.fromTo(link, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.7);
+        const glow = box.querySelector(".lpa-glow"), zap = box.querySelector(".lpa-zap");
+        for (let a = t + 0.6; a < sc.end - 0.4; a += 1.6) tl.fromTo(glow, { opacity: 0.15 }, { opacity: 0.6, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        for (let a = t + 0.9; a < sc.end - 0.4; a += 2.2) tl.fromTo(zap, { opacity: 0 }, { opacity: 1, duration: 0.08, yoyo: true, repeat: 3, ...NO }, a);
+        const dotEl = box.querySelector(".lpa-scr i");
+        for (let a = t + 0.8; a < sc.end - 0.3; a += 1.1) tl.fromTo(dotEl, { scale: 1 }, { scale: 1.5, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a);
+        link.querySelectorAll("i").forEach((d, k) => {
+          for (let a = t + 0.9 + k * 0.45; a < sc.end - 0.5; a += 1.4) {
+            const out = (Math.round((a - t) / 1.4) + k) % 2 === 0;
+            tl.fromTo(d, { opacity: 1, x: out ? 0 : 212 }, { opacity: 1, x: out ? 212 : 0, duration: 0.9, ease: "none", ...NO }, a);
+            tl.to(d, { opacity: 0, duration: 0.05, ...NO }, a + 0.9);
+          }
+        });
+        if (sc.sticky) { const s = part(box, "lpa-sticky"); s.textContent = sc.sticky; tl.fromTo(s, { opacity: 0, scale: 1.8, rotation: -20 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.35, ease: "back.out(2.2)" }, t + (sc.stickyAt ?? 1)); }
+        const rules = part(box, "lpa-rules");
+        tl.fromTo(rules, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, t + (sc.rulesAt ?? 0.8));
+        R.forEach((r, i) => {
+          const row = el("lpa-row", "<b>✓</b><span></span>"); row.querySelector("span").textContent = itemText(r); rules.appendChild(row);
+          const a = itemAt(r, sc, t, i, n, 1.2, 0.7);
+          tl.fromTo(row, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3 }, a);
+          tl.fromTo(row.querySelector("b"), { backgroundColor: "#ffffff", scale: 1 }, { backgroundColor: "#0b6e75", scale: 1.15, duration: 0.2 }, a + 0.3);
+          tl.to(row.querySelector("b"), { scale: 1, duration: 0.15 }, a + 0.5);
+        });
+        if (sc.plan) { const c = box.querySelector(".lpa-plan b"); c.textContent = sc.plan; tl.fromTo(c, { opacity: 0, scale: 0.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.planAt ?? L * 0.8)); }
       };
 
       // props ("props" on any scene): visuals for stretches where the voice runs over a still screen
