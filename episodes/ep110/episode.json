@@ -1,0 +1,396 @@
+{
+  "number": 110,
+  "title": "AI Dad Hack #10: We both woke up at every cry, so I asked Claude to split the night shift",
+  "series": "adh",
+  "seriesNumber": 10,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Night shift, *split* in _two._",
+    "note": "Claude app · free plan · mic icon"
+  },
+  "caption": "Every cry, both of us got up. Next day, two zombies at work. Last night I tapped the mic in the Claude app and asked it to split the night shift: one long sleep block each, one handoff. Free plan.\n\nPrompt:\n\"Split tonight's night shift with my wife, 9 PM to 7 AM. Give each of us one long sleep block and a handoff time. Make it a short table. My meeting is at 9 AM, her call is at 1 PM.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "shiftq",
+      "ask": "*Sino* ang _gising?_",
+      "time": "3:00 AM",
+      "who": [
+        "Ikaw?",
+        "Si misis?"
+      ],
+      "tie": "😵 Pareho.",
+      "tieAt": "c1",
+      "captions": [
+        {
+          "say": "Sino ang gising mamayang three AM? Ikaw, o si misis?",
+          "show": "*Sino ang gising, 3 AM?* Ikaw o si misis?"
+        },
+        {
+          "say": "[chuckles] Sa amin dati? Pareho.",
+          "show": "Sa amin dati? *Pareho.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "endAt": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "type": "bothup",
+      "transition": "fade",
+      "cries": [
+        {
+          "text": "11:40 PM",
+          "at": "c0+1"
+        },
+        {
+          "text": "2:15 AM",
+          "at": "c1+1"
+        },
+        {
+          "text": "4:30 AM",
+          "at": "c1+2.5"
+        }
+      ],
+      "count": "Both up",
+      "chip": "🧟 Dalawang zombie",
+      "chipAt": "c2",
+      "captions": [
+        {
+          "say": "Iiyak si baby, sabay kaming babangon. Ako, at si misis.",
+          "show": "Iiyak si baby, *sabay kaming babangon.*"
+        },
+        {
+          "say": "Eleven forty, two fifteen, four thirty. Pareho kaming gising.",
+          "show": "*11:40, 2:15, 4:30.* Pareho gising."
+        },
+        {
+          "say": "[sighs] Kinabukasan, dalawang zombie sa trabaho.",
+          "show": "Kinabukasan: *dalawang zombie.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "dictate",
+      "type": "couchmic",
+      "transition": "fade",
+      "chip": "🌙 8:30 PM",
+      "micAt": "c0+2.4",
+      "ask": [
+        {
+          "text": "Split tonight's night shift",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "with my wife, 9 PM to 7 AM.",
+          "at": "c1+2.2"
+        },
+        {
+          "text": "Give each of us one long sleep",
+          "at": "c2+0.3"
+        },
+        {
+          "text": "block and a handoff time.",
+          "at": "c2+2"
+        },
+        {
+          "text": "Make it a short table.",
+          "at": "c2+3.6"
+        }
+      ],
+      "lines": [
+        {
+          "text": "My meeting is at 9 AM,",
+          "at": "c3+0.8"
+        },
+        {
+          "text": "her call is at 1 PM.",
+          "at": "c3+2.2"
+        }
+      ],
+      "sendAt": "c4+1.6",
+      "safe": "🎙️ English lang sa mic",
+      "safeAt": "c4",
+      "captions": [
+        {
+          "say": "Kaya kagabi, after dinner, binuksan ko ang Claude app at tinap ang mic.",
+          "show": "After dinner: *Claude app, tap the mic.*"
+        },
+        {
+          "say": "In English: split tonight's night shift with my wife, nine PM to seven AM.",
+          "show": "*Split tonight's night shift, 9 PM to 7 AM.*"
+        },
+        {
+          "say": "Give each of us one long sleep block and a handoff time. Make it a short table.",
+          "show": "*One long sleep block each. A handoff time.*"
+        },
+        {
+          "say": "Tapos: my meeting is at nine AM, her call is at one PM.",
+          "show": "*My meeting: 9 AM. Her call: 1 PM.*"
+        },
+        {
+          "say": "English lang, kasi walang Tagalog ang dictation.",
+          "show": "*English lang,* walang Tagalog ang dictation."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.5"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+2.5",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+4.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+4.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "type": "shiftbar",
+      "transition": "fade",
+      "title": "Tonight's night shift",
+      "startHour": 21,
+      "hours": 10,
+      "people": [
+        {
+          "name": "You",
+          "look": "man"
+        },
+        {
+          "name": "Wife",
+          "look": "woman"
+        }
+      ],
+      "shifts": [
+        {
+          "who": 0,
+          "from": 0,
+          "to": 5,
+          "label": "👀 You're on",
+          "at": "c0+0.4"
+        },
+        {
+          "who": 1,
+          "from": 5,
+          "to": 10,
+          "label": "👀 She's on",
+          "at": "c0+2.2"
+        }
+      ],
+      "handoff": "🔁 Handoff 2 AM",
+      "handoffAt": "c1",
+      "lines": [
+        {
+          "text": "9PM–2AM: you on, she sleeps",
+          "at": "c1+0.6"
+        },
+        {
+          "text": "2AM–7AM: she's on, you sleep",
+          "at": "c1+1.6"
+        },
+        {
+          "text": "Handoff at 2 AM",
+          "at": "c1+2.6"
+        }
+      ],
+      "note": "✍️ Read it, tweak it together",
+      "noteAt": "c2",
+      "captions": [
+        {
+          "say": "[laughs] Ayun. Ako muna, nine to two. Si misis, two to seven.",
+          "show": "Ako: *9 to 2.* Si misis: *2 to 7.*"
+        },
+        {
+          "say": "Tig-isang mahabang tulog, at may handoff sa two AM.",
+          "show": "*Tig-isang mahabang tulog.* Handoff, 2 AM."
+        },
+        {
+          "say": "Pinakita ko kay misis, inayos namin nang konti. Claude can make mistakes.",
+          "show": "Inayos namin. *Claude can make mistakes.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment who's on night shift at your house."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan. Claude app. Mic icon.",
+          "show": "Free plan. Claude app. *Mic icon.*"
+        },
+        {
+          "say": "Comment: sino ang night shift sa bahay niyo?",
+          "show": "*Comment who's on night shift at your house.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "endAt": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-10",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: tap the microphone icon on the right of the chat input (dictation; English, other languages in beta, no Tagalog), say the request with both schedules, then tap the arrow to send",
+    "sources": [
+      {
+        "title": "Claude help: Use dictation on Claude Mobile (all plans incl. Free; mic icon on the right of the chat input; arrow to send; languages)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude pricing: Free plan (chat on web, iOS, Android and desktop)",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "Claude help: What are some things I can use Claude for? (drafting text in many formats; brainstorming)",
+        "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Dictation works in the Claude iOS and Android apps on every plan, Free included",
+      "You start it with the microphone icon on the right of the chat input; the words appear as text and you send them with the arrow",
+      "Dictation has no Tagalog, so the dictated request is in English",
+      "Given the night window and both parents' next-day times, Claude can write a simple split of the night into two shifts with a handoff time as a short text table: ordinary text output; no sleep, health or baby-sleep claims",
+      "Claude can make mistakes, so read the plan and adjust it together",
+      "Both parents waking at every cry and 'two zombies at work' is the dad's own story, not a claimed result; no claim of more or better sleep",
+      "No paid plan, connector or sponsorship; no medical, feeding or sleep-training advice; ChatGPT not claimed; no speed or accuracy claims"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-10",
+      "result": "CONFIRMED (optional fixes applied). TRUE against support.claude.com 10065434 (dictation on all plans incl. Free, iOS and Android; mic icon on the right side of the chat input; arrow to send; 12 languages, no Tagalog/Filipino; non-English in beta), claude.com/pricing (Free: chat on web, iOS, Android and Desktop), 7996845 (drafting text in many formats; general support for a short text plan/table) and 8525154 (Claude can make mistakes; not a singular source of truth). Both parents waking and 'two zombies' is the dad's story; no claim of more sleep; no medical, feeding or sleep-training advice; no ChatGPT, speed or accuracy claims; caption story 196 chars + Prompt matching the dictated text word for word + hashtag; comment question then 'And follow the diary.'; no tease; mom drawn as a woman. Fixes applied: dropped 'start a new chat' from worksIn; source title notes the supporting lines."
+    }
+  }
+}

@@ -25,7 +25,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "pagestuck", "cribside", "explain3", "quizcard",
                "pathook", "airbelly", "burphold", "burpclock", "bikelegs", "pediaalarm", "tickrefs", "wavebye",
                "aislewin", "listscraps", "doormic", "aislesort",
-               "startlepov", "nightsearch", "moroname", "triggertiles", "fadecurve", "swaddlecheck", "stoplight", "stamprefs", "nightlight"]
+               "startlepov", "nightsearch", "moroname", "triggertiles", "fadecurve", "swaddlecheck", "stoplight", "stamprefs", "nightlight",
+               "shiftq", "bothup", "couchmic", "shiftbar"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -147,6 +148,10 @@ REQUIRED = {
     "listscraps": ["scraps"],
     "doormic": ["ask", "lines"],
     "aislesort": ["groups"],
+    "shiftq": ["ask"],
+    "bothup": ["cries"],
+    "couchmic": ["ask", "lines"],
+    "shiftbar": ["people", "shifts"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -262,6 +267,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "stamprefs.headline": 30, "stamprefs.refs": (1, 6), "stamprefs.name": 24, "stamprefs.chip": 28,
     "nightlight.tag": 20, "nightlight.lines": (1, 3), "nightlight.line": 52,
     "aislesort.title": 26, "aislesort.groups": (2, 5), "aislesort.name": 14, "aislesort.items": (1, 3), "aislesort.item": 14, "aislesort.note": 30,
+    "shiftq.ask": 24, "shiftq.time": 8, "shiftq.who": 10, "shiftq.tie": 22,
+    "bothup.cries": (1, 4), "bothup.cry": 8, "bothup.count": 18, "bothup.chip": 26,
+    "couchmic.app": 20, "couchmic.ask": (1, 5), "couchmic.lines": (1, 4), "couchmic.line": 32, "couchmic.chip": 22, "couchmic.safe": 26,
+    "shiftbar.title": 26, "shiftbar.hours": (4, 12), "shiftbar.name": 10, "shiftbar.shifts": (2, 4), "shiftbar.label": 14, "shiftbar.handoff": 16,
+    "shiftbar.lines": (1, 3), "shiftbar.line": 30, "shiftbar.note": 30,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -1600,6 +1610,86 @@ def check_aislesort(scene, c):
     c.text(scene, "note", "", LIMITS["aislesort.note"], required=False)
 
 
+# ---------- AI Dad Hack #10 (ep110, night-shift split): shiftq, bothup, couchmic, shiftbar ----------
+LOOKS_MW = ("man", "woman")
+
+
+def check_shiftq(scene, c):
+    """A question to the viewer: a moon clock stuck on 3 AM, the question rises, two parent tiles (a man and a woman), a
+    spotlight swings between them, then both light up at once with a tie chip."""
+    c.text(scene, "ask", "", LIMITS["shiftq.ask"])
+    c.text(scene, "time", "", LIMITS["shiftq.time"], required=False)
+    who = scene.get("who")
+    if who is not None:
+        if not isinstance(who, list) or len(who) != 2:
+            c.error("who", "must be two short names, the man first, then the woman")
+        else:
+            for i, w in enumerate(who):
+                if not is_text(w) or len(w) > LIMITS["shiftq.who"]:
+                    c.error(f"who[{i}]", f"must be text up to {LIMITS['shiftq.who']} characters")
+    c.text(scene, "tie", "", LIMITS["shiftq.tie"], required=False)
+
+
+def check_bothup(scene, c):
+    """Both parents in one bed by the crib: at each cry the crib shakes, a cry bubble pops, both pairs of eyes snap open
+    and both heads lift; a clock chip shows the time and a counter climbs; then a chip."""
+    _line_items(c, scene, "cries", LIMITS["bothup.cries"], LIMITS["bothup.cry"])
+    c.text(scene, "count", "", LIMITS["bothup.count"], required=False)
+    c.text(scene, "chip", "", LIMITS["bothup.chip"], required=False)
+
+
+def check_couchmic(scene, c):
+    """Evening dictation on the couch: a living room with a lamp that clicks on, the moon in the window and a wall clock;
+    the phone below: the mic is tapped, a rec dot and timer, the ask (amber) and the dictated lines fill the field, Send."""
+    c.text(scene, "app", "", LIMITS["couchmic.app"], required=False)
+    _line_items(c, scene, "ask", LIMITS["couchmic.ask"], LIMITS["couchmic.line"])
+    _line_items(c, scene, "lines", LIMITS["couchmic.lines"], LIMITS["couchmic.line"])
+    asks = scene.get("ask") if isinstance(scene.get("ask"), list) else []
+    lines = scene.get("lines") if isinstance(scene.get("lines"), list) else []
+    if len(asks) + len(lines) > 7:
+        c.error("lines", "ask plus lines must be 7 or fewer (the phone holds 7)")
+    c.text(scene, "chip", "", LIMITS["couchmic.chip"], required=False)
+    c.text(scene, "safe", "", LIMITS["couchmic.safe"], required=False)
+
+
+def check_shiftbar(scene, c):
+    """The reply as a night timeline: two lanes (a man and a woman), on-duty blocks grow along the hours while the other
+    lane sleeps, a handoff pin drops at each change, then up to three plain lines of the plan and a note."""
+    c.text(scene, "title", "", LIMITS["shiftbar.title"], required=False)
+    start, hours = scene.get("startHour", 21), scene.get("hours", 10)
+    if not isinstance(start, int) or isinstance(start, bool) or not 0 <= start <= 23:
+        c.error("startHour", "must be the first hour, 0 to 23 (21 = 9 PM)")
+    low, high = LIMITS["shiftbar.hours"]
+    if not isinstance(hours, int) or isinstance(hours, bool) or not low <= hours <= high:
+        c.error("hours", f"must be a whole number of hours, {low} to {high}")
+        hours = high
+    people = scene.get("people")
+    if not isinstance(people, list) or len(people) != 2:
+        c.error("people", 'must be two of {"name": "Ako", "look": "man"}')
+    else:
+        for i, p in enumerate(people):
+            if not isinstance(p, dict):
+                c.error(f"people[{i}]", 'must be an object like {"name": "Ako", "look": "man"}')
+                continue
+            c.text(p, "name", f"people[{i}].", LIMITS["shiftbar.name"])
+            if p.get("look") not in LOOKS_MW:
+                c.error(f"people[{i}].look", f"must be one of {list(LOOKS_MW)} (draw every person as who they are)")
+    for i, s in enumerate(c.entries(scene, "shifts", "", LIMITS["shiftbar.shifts"])):
+        if not isinstance(s, dict):
+            c.error(f"shifts[{i}]", 'must be an object like {"who": 0, "from": 0, "to": 5, "at": "c0"}')
+            continue
+        if s.get("who") not in (0, 1):
+            c.error(f"shifts[{i}].who", "must be 0 or 1 (the person on duty)")
+        a, b = s.get("from"), s.get("to")
+        if not (is_number(a) and is_number(b) and 0 <= a < b <= hours):
+            c.error(f"shifts[{i}]", f"from and to must be hours from the start, 0 <= from < to <= {hours}")
+        c.text(s, "label", f"shifts[{i}].", LIMITS["shiftbar.label"], required=False)
+    c.text(scene, "handoff", "", LIMITS["shiftbar.handoff"], required=False)
+    if "lines" in scene:
+        _line_items(c, scene, "lines", LIMITS["shiftbar.lines"], LIMITS["shiftbar.line"])
+    c.text(scene, "note", "", LIMITS["shiftbar.note"], required=False)
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -1626,7 +1716,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "pathook": check_pathook, "airbelly": check_airbelly, "burphold": check_burphold, "burpclock": check_burpclock,
           "bikelegs": check_bikelegs, "pediaalarm": check_pediaalarm, "tickrefs": check_tickrefs, "wavebye": check_wavebye,
           "aislewin": check_aislewin, "listscraps": check_listscraps, "doormic": check_doormic, "aislesort": check_aislesort,
-          "startlepov": check_startlepov, "nightsearch": check_nightsearch, "moroname": check_moroname, "triggertiles": check_triggertiles, "fadecurve": check_fadecurve, "swaddlecheck": check_swaddlecheck, "stoplight": check_stoplight, "stamprefs": check_stamprefs, "nightlight": check_nightlight}
+          "startlepov": check_startlepov, "nightsearch": check_nightsearch, "moroname": check_moroname, "triggertiles": check_triggertiles, "fadecurve": check_fadecurve, "swaddlecheck": check_swaddlecheck, "stoplight": check_stoplight, "stamprefs": check_stamprefs, "nightlight": check_nightlight,
+          "shiftq": check_shiftq, "bothup": check_bothup, "couchmic": check_couchmic, "shiftbar": check_shiftbar}
 
 
 def validate(scene):

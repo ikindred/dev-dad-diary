@@ -530,6 +530,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep107 (#7, one-handed standup) | `onehand`, `armmic`, `standup3`, `callread` |
 | ep108 (#8, page photo → explain + quiz) | `pagestuck`, `cribside`, `explain3`, `quizcard` |
 | ep109 (#9, grocery list by store section) | `aislewin`, `listscraps`, `doormic`, `aislesort` |
+| ep110 (#10, night-shift split) | `shiftq`, `bothup`, `couchmic`, `shiftbar` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1100,6 +1101,70 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "reply", "type": "aislesort", "groups": [{"name": "🥬 Produce", "items": ["Onions", "Tomatoes"], "at": "c0+1"},
  {"name": "🥛 Dairy", "items": ["Milk", "Eggs"], "at": "c0+2"}], "scanAt": "c1", "note": "✍️ Read it before you go",
  "captions": ["Naka-group na by section.", "Isang tingin bawat aisle."]}
+```
+
+#### `shiftq`: a question to the viewer, a night clock near 3 AM, two parent tiles, a "?" hops between them, then both light up
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | The question, up to 24 characters (`*teal*`, `_coral_`). |
+| `time` | Optional time chip under the clock, up to 8 characters. |
+| `who` | Optional two names, up to 10 characters each: the man's tile first, then the woman's (default `Ikaw?`, `Si misis?`). |
+| `tie` | Optional coral chip, up to 22 characters; at `tieAt` both tiles glow and both pairs of eyes open. |
+
+```json
+{"id": "hook", "type": "shiftq", "ask": "*Sino* ang _gising?_", "time": "3:00 AM", "who": ["Ikaw?", "Si misis?"],
+ "tie": "😵 Pareho.", "tieAt": "c1", "captions": ["Sino ang gising mamayang 3 AM?", "Sa amin dati? Pareho."]}
+```
+
+#### `bothup`: both parents in one bed by the crib; at each cry both pairs of eyes snap open, a clock chip and a counter
+
+| Field | Meaning |
+| --- | --- |
+| `cries` | 1 to 4 times, up to 8 characters each (strings or `{"text", "at"}`). At each one the crib shakes, "UWAA!" pops, both heads lift. |
+| `count` | Optional counter label, up to 18 characters (default `Both up`); the number climbs with each cry. |
+| `chip` | Optional amber chip, up to 26 characters; `chipAt` sets when. |
+
+```json
+{"id": "both", "type": "bothup", "cries": [{"text": "11:40 PM", "at": "c0+1"}, {"text": "2:15 AM", "at": "c1"}],
+ "count": "Both up", "chip": "🧟 Dalawang zombie", "chipAt": "c1",
+ "captions": ["Iiyak si baby, sabay kaming babangon.", "Kinabukasan, dalawang zombie."]}
+```
+
+#### `couchmic`: evening dictation on the couch, a lamp clicks on, the mic pulses, the ask and the lines fill the field, Send
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | 1 to 5 lines, up to 32 characters each, in amber (the request). Strings or `{"text", "at"}`. |
+| `lines` | 1 to 4 lines, up to 32 characters each (the details). Dictation has no Tagalog: keep them English. `ask` plus `lines` at most 7. |
+| `micAt`, `sendAt` | When the mic is tapped and when Send is pressed. |
+| `app` | Optional phone title, up to 20 characters (default `Claude`). |
+| `chip` | Optional time chip in the room, up to 22 characters. |
+| `safe` | Optional note card beside the phone, up to 26 characters; `safeAt` sets when. |
+
+```json
+{"id": "dictate", "type": "couchmic", "chip": "🌙 8:30 PM", "micAt": "c0+1.5",
+ "ask": ["Split tonight's night shift", "with my wife, 9 PM to 7 AM."], "lines": [{"text": "My meeting is at 9 AM,", "at": "c1"}],
+ "sendAt": "c2", "safe": "🎙️ English lang sa mic", "captions": ["Tap the mic.", "Sinabi ko lahat.", "Send."]}
+```
+
+#### `shiftbar`: the reply as a night timeline, on-duty blocks grow in two lanes while the other lane sleeps, a handoff pin
+
+| Field | Meaning |
+| --- | --- |
+| `people` | Two `{"name": up to 10, "look": "man" or "woman"}`; each lane gets that face. |
+| `startHour`, `hours` | Optional first hour (0 to 23, default 21 = 9 PM) and span (4 to 12, default 10); hour ticks label the axis. |
+| `shifts` | 2 to 4 `{"who": 0 or 1, "from", "to", "label"?, "at"}`: hours from `start`. The other lane shows the same hours asleep. Label up to 14 characters. |
+| `handoff` | Optional pin label, up to 16 characters, where one shift ends and the next begins; `handoffAt` sets when. |
+| `title` | Optional card title, up to 26 characters. |
+| `lines` | Optional 1 to 3 plain lines of the plan, up to 30 characters each. |
+| `note` | Optional mono note under the card, up to 30 characters; `noteAt` sets when. |
+
+```json
+{"id": "reply", "type": "shiftbar", "people": [{"name": "You", "look": "man"}, {"name": "Wife", "look": "woman"}],
+ "shifts": [{"who": 0, "from": 0, "to": 5, "at": "c0"}, {"who": 1, "from": 5, "to": 10, "at": "c0+1.5"}],
+ "handoff": "🔁 Handoff 2 AM", "lines": ["9PM–2AM: you on, she sleeps"], "note": "✍️ Read it first",
+ "captions": ["Ako muna, 9 to 2.", "Si misis, 2 to 7."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)
