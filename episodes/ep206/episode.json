@@ -1,0 +1,363 @@
+{
+  "number": 206,
+  "title": "Dad Lesson #6: Bakit nagugulat si baby?",
+  "series": "dl",
+  "seriesNumber": 6,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Bakit *nagugulat* si baby?",
+    "note": "Dad research · AAP, MedlinePlus"
+  },
+  "caption": "Bakit biglang nagugulat si baby pag nilapag mo? Moro reflex pala 'yan, at normal sa newborn. Hinanap ko sa AAP, MedlinePlus at sa mga children's hospital. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Newborn Reflexes: https://www.healthychildren.org/English/ages-stages/baby/Pages/Newborn-Reflexes.aspx\n- AAP HealthyChildren.org, Good Night, Sleep Tight (swaddling): https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Good-Night-Sleep-Tight.aspx\n- AAP HealthyChildren.org, Swaddling: Is it Safe?: https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Swaddling-Is-it-Safe.aspx\n- MedlinePlus, Moro reflex: https://medlineplus.gov/ency/article/003293.htm\n- Cleveland Clinic, Moro reflex: https://my.clevelandclinic.org/health/body/moro-reflex\n- Seattle Children's, Newborn Reflexes and Behavior: https://www.seattlechildrens.org/conditions/a-z/newborn-reflexes-and-behavior/\n- AboutKidsHealth (SickKids), Neonatal seizures: https://www.aboutkidshealth.ca/neonatal-seizures\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.09,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [],
+  "verified": {
+    "checked": "2026-12-10",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Newborn Reflexes",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Newborn-Reflexes.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Good Night, Sleep Tight",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Good-Night-Sleep-Tight.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Swaddling: Is it Safe?",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Swaddling-Is-it-Safe.aspx"
+      },
+      {
+        "title": "MedlinePlus: Moro reflex",
+        "url": "https://medlineplus.gov/ency/article/003293.htm"
+      },
+      {
+        "title": "Cleveland Clinic: Moro Reflex",
+        "url": "https://my.clevelandclinic.org/health/body/moro-reflex"
+      },
+      {
+        "title": "Seattle Children's: Newborn Reflexes and Behavior",
+        "url": "https://www.seattlechildrens.org/conditions/a-z/newborn-reflexes-and-behavior/"
+      },
+      {
+        "title": "AboutKidsHealth (SickKids): Neonatal seizures",
+        "url": "https://www.aboutkidshealth.ca/neonatal-seizures"
+      }
+    ],
+    "claims": [
+      "1. Babies can startle themselves awake, often right after being laid down [AAP Good Night, Sleep Tight; Cleveland Clinic]",
+      "2. This is the Moro reflex, also called the startle reflex, and it is normal in newborns [AAP Newborn Reflexes; MedlinePlus]",
+      "3. The arms suddenly open out, then come back toward the body, and the baby may cry [AAP Newborn Reflexes; MedlinePlus; Cleveland Clinic]",
+      "4. Triggers: a sudden shift of the head, a loud sound [AAP Newborn Reflexes], or being laid down on the back [Cleveland Clinic]",
+      "5. It usually peaks in the first month and starts to fade after about two months [AAP Newborn Reflexes]",
+      "6. Every baby is different: the reflex shows in varying degrees, and babies lose it at different times [AAP Newborn Reflexes; MedlinePlus; Seattle Children's; Cleveland Clinic]",
+      "7. AAP says swaddling can help a baby who startles herself awake; it is optional ('pwede') and has to be done safely [AAP Good Night, Sleep Tight; AAP Swaddling: Is it Safe?]",
+      "8. A swaddled baby always sleeps on her back, never on her stomach [AAP Good Night, Sleep Tight; AAP Swaddling: Is it Safe?]",
+      "9. Two to three fingers of room at the chest; loose at the hips so the legs can bend up and out [AAP Good Night, Sleep Tight; AAP Swaddling: Is it Safe?]",
+      "10. Don't let her overheat; never use a weighted swaddle [AAP Good Night, Sleep Tight; AAP Swaddling: Is it Safe?]",
+      "11. Stop swaddling as soon as she shows signs of trying to roll [AAP Good Night, Sleep Tight; AAP Swaddling: Is it Safe?]",
+      "12. Pedia agad: repeated jerking while awake, or jerking that lasts more than 10 seconds (seizure suspected: call the doctor or seek care now) [Seattle Children's]",
+      "13. Movement that does not stop when you hold the arm or leg is more likely a seizure; video it and contact the pedia [AboutKidsHealth (SickKids)]",
+      "14. Kausapin si pedia: the reflex looks different on one side [AAP Newborn Reflexes; MedlinePlus; Cleveland Clinic]",
+      "15. Kausapin si pedia: a weak or absent startle [MedlinePlus; Cleveland Clinic]",
+      "16. Kausapin si pedia: a Moro reflex still present at 4 months [MedlinePlus; Seattle Children's; Cleveland Clinic gives 6 months, the episode uses the more cautious 4]",
+      "17. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-10",
+      "result": "PASS WITH FIXES, fixes applied. A separate agent that did not write the episode checked every claim against AAP HealthyChildren.org (Newborn Reflexes, Good Night Sleep Tight, Swaddling: Is it Safe?) and MedlinePlus, with Cleveland Clinic, Seattle Children's and SickKids as cross-checks. Reflex description, triggers, timing (AAP peak first month, fades after about two months, plus 'iba-iba ang bawat baby') and the pedia flags are supported. Fixed: the seizure flag now says repeated jerking (so the normal startle isn't flagged); SickKids' 'video it, then pedia' step added; swaddling made optional ('pwede'), as AAP frames it; AAP's overheating and no-weighted-swaddle cautions added. Optional fixes adopted: the 'still there' flag uses the most cautious threshold (4 months, MedlinePlus/Seattle Children's) and the source chip spells out Cleveland. A second pass on the trimmed narration confirmed no meaning or safety point was lost."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "startlepov",
+      "tag": "POV · 2 AM",
+      "ask": "Bakit siya *nagugulat?*",
+      "dropAt": "c0+0.6",
+      "jumpAt": "c1",
+      "askAt": "c1+1.2",
+      "captions": [
+        "POV: dahan-dahan mo nang nilapag si baby.",
+        "Tapos biglang, arms up! Gising na naman."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "nightsearch",
+      "name": "Kyra",
+      "query": "bakit nagugulat si baby",
+      "queryAt": "c0+0.6",
+      "result": "Moro reflex",
+      "resultAt": "c1+0.4",
+      "captions": [
+        "Ganyan si Kyra halos gabi-gabi.",
+        "Ano ba 'to? So hinanap ko."
+      ]
+    },
+    {
+      "id": "moro",
+      "type": "moroname",
+      "name": "MORO REFLEX",
+      "aka": "madalas na tawag: nagugulat",
+      "chip": "Normal sa newborn",
+      "chipSrc": "AAP · MedlinePlus",
+      "chipAt": "c0+1.2",
+      "steps": [
+        {
+          "text": "Bubuka ang arms",
+          "at": "c1"
+        },
+        {
+          "text": "Ibabalik sa katawan",
+          "at": "c2"
+        },
+        {
+          "text": "Minsan, iiyak",
+          "at": "c2+1.6"
+        }
+      ],
+      "captions": [
+        "Moro reflex pala, o startle reflex. Normal sa newborn.",
+        "Biglang bubuka ang arms niya,",
+        "tapos babalik sa katawan. Minsan, iiyak pa."
+      ]
+    },
+    {
+      "id": "triggers",
+      "type": "triggertiles",
+      "title": "Ano'ng *trigger?*",
+      "tiles": [
+        {
+          "icon": "head",
+          "text": "Biglang galaw ng ulo",
+          "src": "AAP",
+          "at": "c0+0.7"
+        },
+        {
+          "icon": "sound",
+          "text": "Malakas na tunog",
+          "src": "AAP",
+          "at": "c1"
+        },
+        {
+          "icon": "down",
+          "text": "Paglapag nang nakatihaya",
+          "src": "Cleveland Clinic",
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        "Trigger? Biglang galaw ng ulo,",
+        "malakas na tunog,",
+        "o paglapag sa kanya nang nakatihaya."
+      ]
+    },
+    {
+      "id": "when",
+      "type": "fadecurve",
+      "title": "Hanggang *kailan?*",
+      "pins": [
+        {
+          "month": 1,
+          "label": "Peak: first month",
+          "at": "c0+0.4"
+        },
+        {
+          "month": 2,
+          "label": "Unti-unting nawawala",
+          "at": "c1+0.4"
+        }
+      ],
+      "src": "AAP",
+      "note": "Iba-iba ang bawat baby",
+      "noteAt": "c2",
+      "captions": [
+        "Peak sa first month,",
+        "tapos unti-unting nawawala after mga two months.",
+        "Iba-iba lang ang bawat baby."
+      ]
+    },
+    {
+      "id": "swaddle",
+      "type": "swaddlecheck",
+      "title": "AAP: pwedeng *swaddle*",
+      "wrapAt": "c0+0.6",
+      "rows": [
+        {
+          "text": "Laging nakatihaya",
+          "at": "c1+0.6"
+        },
+        {
+          "text": "2-3 daliri sa dibdib, hips maluwag",
+          "at": "c2"
+        },
+        {
+          "text": "Hindi mainit, walang weighted",
+          "at": "c2+3"
+        },
+        {
+          "text": "Stop pag sinusubukan nang gumulong",
+          "warn": true,
+          "at": "c3"
+        }
+      ],
+      "src": "AAP",
+      "captions": [
+        "Sabi ng AAP, pwedeng makatulong ang swaddle.",
+        "Ligtas dapat: laging nakatihaya, never nakadapa,",
+        {
+          "say": "two to three fingers na luwag sa dibdib, maluwag sa balakang. Huwag mainitan, at bawal ang weighted swaddle.",
+          "show": "2-3 daliri na luwag sa dibdib, maluwag sa balakang. Huwag mainitan, at bawal ang weighted swaddle."
+        },
+        "Stop pag sinusubukan na niyang gumulong."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "stoplight",
+      "title": "Kailan *mag-alala?*",
+      "tiers": [
+        {
+          "tone": "now",
+          "label": "PEDIA AGAD",
+          "src": "Seattle Children's · SickKids",
+          "items": [
+            {
+              "text": "Paulit-ulit na jerk habang gising",
+              "at": "c1"
+            },
+            {
+              "text": "O jerk na lampas 10 seg",
+              "at": "c1+1.4"
+            },
+            {
+              "text": "Hindi tumitigil kahit hawakan",
+              "at": "c2"
+            }
+          ]
+        },
+        {
+          "tone": "talk",
+          "label": "KAUSAPIN SI PEDIA",
+          "src": "AAP · MedlinePlus · Cleveland",
+          "items": [
+            {
+              "text": "Iba ang isang side",
+              "at": "c3"
+            },
+            {
+              "text": "Mahina o walang gulat",
+              "at": "c3+1.4"
+            },
+            {
+              "text": "Meron pa by 4 months",
+              "at": "c3+2.6"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        "Kailan dapat mag-alala?",
+        {
+          "say": "Paulit-ulit na jerking habang gising, o lampas ten seconds?",
+          "show": "Paulit-ulit na jerk habang gising, o lampas 10 segundo?"
+        },
+        {
+          "say": "Hindi tumitigil kahit hawakan ang braso o binti? I-video, tapos pedia agad.",
+          "show": "Hindi tumitigil kahit hawakan? I-video, *pedia agad.*"
+        },
+        {
+          "say": "Iba ang isang side, mahina o walang gulat, o meron pa by four months? Kausapin si pedia.",
+          "show": "Iba ang isang side, mahina o walang gulat, o meron pa by 4 months? Kausapin si pedia."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "stamprefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP · HealthyChildren",
+          "at": "c1"
+        },
+        {
+          "name": "MedlinePlus (NIH)",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "at": "c1+0.8"
+        },
+        {
+          "name": "Seattle Children's",
+          "at": "c1+1.2"
+        },
+        {
+          "name": "AboutKidsHealth",
+          "at": "c1+1.6"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+2.4",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, MedlinePlus, at children's hospitals. Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "nightlight",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

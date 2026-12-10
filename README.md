@@ -535,6 +535,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
 | ep204 (Dad Lesson #4, hiccups) | `hichook`, `threadhead`, `normalnote`, `feedpause`, `sourcescan`, `flagsplit`, `refclip`, `armscard` |
 | ep205 (Dad Lesson #5, burping) | `pathook`, `airbelly`, `burphold`, `burpclock`, `bikelegs`, `pediaalarm`, `tickrefs`, `wavebye` |
+| ep206 (Dad Lesson #6, startle reflex) | `startlepov`, `nightsearch`, `moroname`, `triggertiles`, `fadecurve`, `swaddlecheck`, `stoplight`, `stamprefs`, `nightlight` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -1609,6 +1610,127 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "pedia", "type": "wavebye", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
  "captions": ["Para sigurado, si pedia pa rin ang best na kausap."]}
+```
+
+#### `startlepov`: dad's hands lower the baby into a crib at night; her arms fly out, a "!" burst, the crib shakes, she cries; the ask lands
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional, up to 22 characters (a night pill such as "POV · 2 AM"). |
+| `ask` | Up to 26 characters, `*teal*` markup, at `askAt`. |
+| `dropAt` / `jumpAt` | Optional beats: the baby touches down, then startles (arms out, then back in with a cry). |
+
+```json
+{"id": "hook", "type": "startlepov", "tag": "POV · 2 AM", "ask": "Bakit siya *nagugulat?*", "dropAt": "c0+0.6", "jumpAt": "c1", "askAt": "c1+1.2",
+ "captions": ["POV: dahan-dahan mo nang nilapag si baby.", "Tapos biglang, arms up! Gising na naman."]}
+```
+
+#### `nightsearch`: a night room, the baby (bow, name tag) startles in her crib now and then; dad's phone types a search, a result lights up
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Optional, up to 12 characters, on a tag on the crib. |
+| `query` | Up to 30 characters, typed from `queryAt`. |
+| `result` | Optional, up to 20 characters, highlighted at `resultAt`. |
+| `chip` | Optional thought chip, up to 30 characters, at `chipAt`. |
+
+```json
+{"id": "kyra", "type": "nightsearch", "name": "Kyra", "query": "bakit nagugulat si baby", "queryAt": "c0+0.6", "result": "Moro reflex", "resultAt": "c1+0.4",
+ "captions": ["Ganyan si Kyra halos gabi-gabi.", "Ano ba 'to? So hinanap ko."]}
+```
+
+#### `moroname`: the name on a label tape and an aka line; the baby acts out each step (arms open, arms back, cry); a "normal" chip
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 16 characters. `aka` optional, up to 34. |
+| `steps` | 1 to 3 `{"text": up to 24, "at"}`: step 1 opens her arms, step 2 brings them back in, step 3 makes her cry. |
+| `chip` | Optional green chip, up to 26 characters (`chipSrc` up to 20), at `chipAt`. |
+
+```json
+{"id": "moro", "type": "moroname", "name": "MORO REFLEX", "aka": "madalas na tawag: nagugulat", "chip": "Normal sa newborn", "chipSrc": "AAP · MedlinePlus", "chipAt": "c0+1.2",
+ "steps": [{"text": "Bubuka ang arms", "at": "c1"}, {"text": "Ibabalik sa katawan", "at": "c2"}],
+ "captions": ["Moro reflex pala, o startle reflex. Normal sa newborn.", "Biglang bubuka ang arms niya,", "tapos babalik sa katawan."]}
+```
+
+#### `triggertiles`: trigger tiles flip in, each with a moving icon (head tips back, sound waves, a bundle lowered) and a "!"
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `tiles` | 1 to 3 `{"icon": "head" \| "sound" \| "down", "text": up to 26, "src": up to 18, "at"}`. |
+
+```json
+{"id": "triggers", "type": "triggertiles", "title": "Ano'ng *trigger?*",
+ "tiles": [{"icon": "head", "text": "Biglang galaw ng ulo", "src": "AAP", "at": "c0+0.7"}, {"icon": "sound", "text": "Malakas na tunog", "src": "AAP", "at": "c1"}],
+ "captions": ["Trigger? Biglang galaw ng ulo,", "malakas na tunog."]}
+```
+
+#### `fadecurve`: a month axis (0-6); a curve draws itself, peaks and fades out dashed; pins drop on months; a note chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `pins` | 1 to 3 `{"month": 0-6, "label": up to 22, "at"}`. |
+| `src` | Optional, up to 14 characters. `note` optional, up to 28, at `noteAt`. |
+
+```json
+{"id": "when", "type": "fadecurve", "title": "Hanggang *kailan?*", "pins": [{"month": 1, "label": "Peak: first month", "at": "c0+0.4"}],
+ "src": "AAP", "note": "Iba-iba ang bawat baby", "noteAt": "c1", "captions": ["Peak sa first month,", "iba-iba lang ang bawat baby."]}
+```
+
+#### `swaddlecheck`: the startled baby on a blanket diamond; the corners fold in and she sleeps; checklist rows tick in
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 26 characters. `src` optional, up to 14. |
+| `wrapAt` | Optional beat: the corners start folding. |
+| `rows` | 1 to 4 `{"text": up to 36, "warn": true for a red stop row, "at"}`. |
+
+```json
+{"id": "swaddle", "type": "swaddlecheck", "title": "AAP: pwedeng *swaddle*", "wrapAt": "c0+0.6", "src": "AAP",
+ "rows": [{"text": "Laging nakatihaya", "at": "c1"}, {"text": "Stop pag sinusubukan nang gumulong", "warn": true, "at": "c1+1.5"}],
+ "captions": ["Sabi ng AAP, pwedeng makatulong ang swaddle.", "Laging nakatihaya. Stop pag sinusubukan na niyang gumulong."]}
+```
+
+#### `stoplight`: red flags by a doodle stoplight; the red lamp lights for the "now" tier, the amber lamp for "talk"; rows slide in
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `tiers` | 1 to 2 `{"tone": "now" \| "talk", "label": up to 20, "src": up to 30, "items": 1 to 3 {"text": up to 36, "at"}}`. |
+
+```json
+{"id": "flags", "type": "stoplight", "title": "Kailan *mag-alala?*",
+ "tiers": [{"tone": "now", "label": "PEDIA AGAD", "src": "Seattle Children's", "items": [{"text": "Paulit-ulit na jerk habang gising", "at": "c1"}]},
+           {"tone": "talk", "label": "KAUSAPIN SI PEDIA", "src": "AAP", "items": [{"text": "Iba ang isang side", "at": "c2"}]}],
+ "captions": ["Kailan dapat mag-alala?", "Paulit-ulit na jerking habang gising? Pedia agad.", "Iba ang isang side? Kausapin si pedia."]}
+```
+
+#### `stamprefs`: "Hindi hula." and MGA PINAGBATAYAN on a library card; a rubber stamp thumps a check on each source; a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional, up to 30 characters. |
+| `checked` | The month the sources were checked, like `"12/2026"`. |
+| `refs` | 1 to 6 `{"name": up to 24, "at"}`. `chip` optional, up to 28, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "stamprefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026",
+ "refs": [{"name": "AAP · HealthyChildren", "at": "c1"}, {"name": "MedlinePlus (NIH)", "at": "c1+0.4"}], "chip": "📌 Links nasa description", "chipAt": "c1+1.2",
+ "captions": ["Hindi hula. Research 'to.", "AAP at MedlinePlus. Links nasa description."]}
+```
+
+#### `nightlight`: the closing teal card; under it a swaddled baby asleep in a crib by a glowing night lamp, z's and a heart
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters. |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "nightlight", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
+ "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", "Dad research lang 'to, hindi kapalit ng pedia."]}
 ```
 
 ### Props: visuals for the quiet stretches

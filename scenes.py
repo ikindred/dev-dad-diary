@@ -24,7 +24,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "hichook", "threadhead", "normalnote", "feedpause", "sourcescan", "flagsplit", "refclip", "armscard",
                "pagestuck", "cribside", "explain3", "quizcard",
                "pathook", "airbelly", "burphold", "burpclock", "bikelegs", "pediaalarm", "tickrefs", "wavebye",
-               "aislewin", "listscraps", "doormic", "aislesort"]
+               "aislewin", "listscraps", "doormic", "aislesort",
+               "startlepov", "nightsearch", "moroname", "triggertiles", "fadecurve", "swaddlecheck", "stoplight", "stamprefs", "nightlight"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -146,6 +147,15 @@ REQUIRED = {
     "listscraps": ["scraps"],
     "doormic": ["ask", "lines"],
     "aislesort": ["groups"],
+    "startlepov": ["ask"],
+    "nightsearch": ["query"],
+    "moroname": ["name", "steps"],
+    "triggertiles": ["tiles"],
+    "fadecurve": ["pins"],
+    "swaddlecheck": ["rows"],
+    "stoplight": ["tiers"],
+    "stamprefs": ["refs", "checked"],
+    "nightlight": ["tag", "lines"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
@@ -242,6 +252,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "aislewin.line": 26, "aislewin.sections": (3, 5), "aislewin.section": 14, "aislewin.chip": 22, "aislewin.note": 24,
     "listscraps.scraps": (2, 3), "listscraps.from": 16, "listscraps.items": (1, 3), "listscraps.item": 16, "listscraps.back": 28, "listscraps.chip": 26,
     "doormic.app": 20, "doormic.ask": (1, 4), "doormic.lines": (1, 4), "doormic.line": 32, "doormic.time": 8, "doormic.chip": 22, "doormic.safe": 26,
+    "startlepov.tag": 22, "startlepov.ask": 26,
+    "nightsearch.name": 12, "nightsearch.query": 30, "nightsearch.result": 20, "nightsearch.chip": 30,
+    "moroname.name": 16, "moroname.aka": 34, "moroname.chip": 26, "moroname.chipSrc": 20, "moroname.steps": (1, 3), "moroname.step": 24,
+    "triggertiles.title": 24, "triggertiles.tiles": (1, 3), "triggertiles.text": 26, "triggertiles.src": 18,
+    "fadecurve.title": 24, "fadecurve.pins": (1, 3), "fadecurve.label": 22, "fadecurve.src": 14, "fadecurve.note": 28,
+    "swaddlecheck.title": 26, "swaddlecheck.rows": (1, 4), "swaddlecheck.row": 36, "swaddlecheck.src": 14,
+    "stoplight.title": 24, "stoplight.tiers": (1, 2), "stoplight.label": 20, "stoplight.items": (1, 3), "stoplight.item": 36, "stoplight.src": 30,
+    "stamprefs.headline": 30, "stamprefs.refs": (1, 6), "stamprefs.name": 24, "stamprefs.chip": 28,
+    "nightlight.tag": 20, "nightlight.lines": (1, 3), "nightlight.line": 52,
     "aislesort.title": 26, "aislesort.groups": (2, 5), "aislesort.name": 14, "aislesort.items": (1, 3), "aislesort.item": 14, "aislesort.note": 30,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
@@ -1302,6 +1321,112 @@ def check_wavebye(scene, c):
     _items(scene, c, "lines", LIMITS["wavebye.lines"], LIMITS["wavebye.line"], "*amber* markup")
 
 
+
+# ---------- Dad Lesson #6 (ep206, startle reflex): startlepov, nightsearch, moroname, triggertiles, fadecurve, swaddlecheck, stoplight, stamprefs, nightlight ----------
+TRIGGER_ICONS = ("head", "sound", "down")
+STOPLIGHT_TONES = ("now", "talk")
+
+
+def check_startlepov(scene, c):
+    """Hook: a crib at night; dad's hands lower the baby onto her back; at jumpAt her arms and legs fly out, eyes wide, a
+    "!" burst and the crib shakes; then she cries; the ask lands."""
+    c.text(scene, "tag", "", LIMITS["startlepov.tag"], required=False)
+    c.text(scene, "ask", "", LIMITS["startlepov.ask"])
+
+
+def check_nightsearch(scene, c):
+    """The dad moment: a night room, a crib where the baby (with a bow and a name tag) jolts now and then; a phone
+    search bar types the query, result lines load, one result highlights; a thought chip."""
+    c.text(scene, "name", "", LIMITS["nightsearch.name"], required=False)
+    c.text(scene, "query", "", LIMITS["nightsearch.query"])
+    c.text(scene, "result", "", LIMITS["nightsearch.result"], required=False)
+    c.text(scene, "chip", "", LIMITS["nightsearch.chip"], required=False)
+
+
+def check_moroname(scene, c):
+    """The name of the thing on a label tape, an aka line; a baby on her back acts out each step (arms open, arms back,
+    cry) as its chip lands; a "normal" chip with its source."""
+    c.text(scene, "name", "", LIMITS["moroname.name"])
+    c.text(scene, "aka", "", LIMITS["moroname.aka"], required=False)
+    c.text(scene, "chip", "", LIMITS["moroname.chip"], required=False)
+    c.text(scene, "chipSrc", "", LIMITS["moroname.chipSrc"], required=False)
+    _items(scene, c, "steps", LIMITS["moroname.steps"], LIMITS["moroname.step"], "step 1 opens the arms, 2 brings them back, 3 cries")
+
+
+def check_triggertiles(scene, c):
+    """Trigger tiles flip in, each with a moving icon (head tips back, sound waves, a down arrow onto a mattress) and a
+    "!" flash; each with its source."""
+    c.text(scene, "title", "", LIMITS["triggertiles.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "tiles", "", LIMITS["triggertiles.tiles"])):
+        if not isinstance(it, dict):
+            c.error(f"tiles[{i}]", 'must be an object like {"icon": "sound", "text": "Malakas na tunog", "src": "AAP", "at": "c1"}')
+            continue
+        if it.get("icon") not in TRIGGER_ICONS:
+            c.error(f"tiles[{i}].icon", f"must be one of {', '.join(TRIGGER_ICONS)}")
+        c.text(it, "text", f"tiles[{i}].", LIMITS["triggertiles.text"])
+        c.text(it, "src", f"tiles[{i}].", LIMITS["triggertiles.src"], required=False)
+
+
+def check_fadecurve(scene, c):
+    """A month axis (0-6) and a curve that draws itself, peaks and fades out dashed; pins drop on months; a note chip."""
+    c.text(scene, "title", "", LIMITS["fadecurve.title"], required=False)
+    for i, p in enumerate(c.entries(scene, "pins", "", LIMITS["fadecurve.pins"])):
+        if not isinstance(p, dict):
+            c.error(f"pins[{i}]", 'must be an object like {"month": 1, "label": "Peak: first month", "at": "c0"}')
+            continue
+        if not (is_number(p.get("month")) and 0 <= p["month"] <= 6):
+            c.error(f"pins[{i}].month", "must be a number from 0 to 6")
+        c.text(p, "label", f"pins[{i}].", LIMITS["fadecurve.label"])
+    c.text(scene, "src", "", LIMITS["fadecurve.src"], required=False)
+    c.text(scene, "note", "", LIMITS["fadecurve.note"], required=False)
+
+
+def check_swaddlecheck(scene, c):
+    """A blanket diamond; the baby lies on it and the corners fold in (wrapAt) until she sleeps; checklist rows tick in
+    (warn = red)."""
+    c.text(scene, "title", "", LIMITS["swaddlecheck.title"], required=False)
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS["swaddlecheck.rows"])):
+        if not (isinstance(r, dict) and is_text(r.get("text")) and len(r["text"]) <= LIMITS["swaddlecheck.row"]):
+            c.error(f"rows[{i}]", f'must be like {{"text": up to {LIMITS["swaddlecheck.row"]} characters, "warn": true, "at": "c1"}}')
+        elif "warn" in r and not isinstance(r["warn"], bool):
+            c.error(f"rows[{i}].warn", "must be true or false")
+    c.text(scene, "src", "", LIMITS["swaddlecheck.src"], required=False)
+
+
+def check_stoplight(scene, c):
+    """Red flags by a doodle stoplight: the red lamp lights for the "now" tier, the amber lamp for the "talk" tier; each
+    tier's rows slide in beside it, with its source."""
+    c.text(scene, "title", "", LIMITS["stoplight.title"], required=False)
+    for i, g in enumerate(c.entries(scene, "tiers", "", LIMITS["stoplight.tiers"])):
+        if not isinstance(g, dict):
+            c.error(f"tiers[{i}]", 'must be an object like {"tone": "now", "label": "PEDIA AGAD", "items": [...], "src": "AAP"}')
+            continue
+        if g.get("tone") not in STOPLIGHT_TONES:
+            c.error(f"tiers[{i}].tone", f"must be one of {', '.join(STOPLIGHT_TONES)}")
+        c.text(g, "label", f"tiers[{i}].", LIMITS["stoplight.label"])
+        c.text(g, "src", f"tiers[{i}].", LIMITS["stoplight.src"], required=False)
+        _items(g, c, "items", LIMITS["stoplight.items"], LIMITS["stoplight.item"], f"tiers[{i}] red flag")
+
+
+def check_stamprefs(scene, c):
+    """The sources scene: library cards slide into a numbered references card and a rubber stamp thumps a check on each;
+    a "checked MM/YYYY" date; a chip."""
+    c.text(scene, "headline", "", LIMITS["stamprefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["stamprefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "MedlinePlus (NIH)", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["stamprefs.name"])
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["stamprefs.chip"], required=False)
+
+
+def check_nightlight(scene, c):
+    """The closing teal card; under it a swaddled baby asleep in a crib by a glowing night lamp, z's and a heart."""
+    c.text(scene, "tag", "", LIMITS["nightlight.tag"])
+    _items(scene, c, "lines", LIMITS["nightlight.lines"], LIMITS["nightlight.line"], "*amber* markup")
+
 TIME_IN_TEXT = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?")
 PROP_KINDS = {"clock": "an analog clock whose hands race (time passing); optional label like \"3:00 am\"",
               "source": "a document card naming a source, with a highlighter swipe; stacks with other sources",
@@ -1500,7 +1625,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "pagestuck": check_pagestuck, "cribside": check_cribside, "explain3": check_explain3, "quizcard": check_quizcard,
           "pathook": check_pathook, "airbelly": check_airbelly, "burphold": check_burphold, "burpclock": check_burpclock,
           "bikelegs": check_bikelegs, "pediaalarm": check_pediaalarm, "tickrefs": check_tickrefs, "wavebye": check_wavebye,
-          "aislewin": check_aislewin, "listscraps": check_listscraps, "doormic": check_doormic, "aislesort": check_aislesort}
+          "aislewin": check_aislewin, "listscraps": check_listscraps, "doormic": check_doormic, "aislesort": check_aislesort,
+          "startlepov": check_startlepov, "nightsearch": check_nightsearch, "moroname": check_moroname, "triggertiles": check_triggertiles, "fadecurve": check_fadecurve, "swaddlecheck": check_swaddlecheck, "stoplight": check_stoplight, "stamprefs": check_stamprefs, "nightlight": check_nightlight}
 
 
 def validate(scene):
