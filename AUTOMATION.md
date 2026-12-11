@@ -41,6 +41,10 @@ Every day, weekends included. A run that can't make an episode that really works
    specific comment question, then "And follow the diary." No next-episode tease. Caption: one or two short lines,
    then the prompt. Kyra is a girl (she/her); the mom is drawn as a woman (`"look": "woman"` where a type has it).
    Prices are labeled estimates. Food: food-safety words where cooking or leftovers appear.
+   **Sound effects (every episode):** after the scenes and beats are final, run
+   `python3 scripts/sfx_from_beats.py epNNN --write` (needs the voice takes, so after the first build/voice step). It gives
+   every on-screen beat its own sound, tick-tock in clock scenes, a rattle on rattle cards and a `success` at the end.
+   Never ship the bare whoosh-and-pop track; re-run it whenever scenes or beats change.
 6. **Build fresh components.** Every scene type except `outro` must be one no other AI Dad Hacks episode uses
    (`build.py` enforces it): add 4–5 new types to `scenes.py` (SCENE_TYPES, REQUIRED, LIMITS, check, CHECKS), draw
    them in `template/index.html` (CSS + `BUILD.<type>`), add each to `SELF_PACED` in `build.py`, document each in
@@ -77,6 +81,7 @@ One scheduled Claude run a day at **1:57 PM Manila** makes one Dad Lessons episo
    confusable term) → red flags with source chips → "Hindi hula. Research 'to." references card → "Para sigurado, si
    pedia pa rin ang best na kausap" + comment ask + "Follow the diary." Taglish ~60/40, numbers in English words,
    45–55 s, `"autoPublish": true`.
+   **Sound effects:** run `python3 scripts/sfx_from_beats.py epNNN --write` once the scenes are final (see step 5 above).
 5. **Fresh components**, separate-agent review, tests, `--dry` with no warnings, `scripts/frames.py` and a look at
    every frame — exactly as steps 6–8 above (no Clawd).
 6. Add a line to `state/dl-topics.md`, commit and push to `main`. Report the episode, the parent question it answers
