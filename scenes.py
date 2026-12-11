@@ -27,7 +27,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "aislewin", "listscraps", "doormic", "aislesort",
                "startlepov", "nightsearch", "moroname", "triggertiles", "fadecurve", "swaddlecheck", "stoplight", "stamprefs", "nightlight",
                "shiftq", "bothup", "couchmic", "shiftbar",
-               "phonepeek", "qrbeam", "approvetap", "laptopawake"]
+               "phonepeek", "qrbeam", "approvetap", "laptopawake",
+               "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -157,6 +158,15 @@ REQUIRED = {
     "qrbeam": ["command"],
     "approvetap": ["ask"],
     "laptopawake": ["rules"],
+    "minutedial": ["big", "ask"],
+    "matcry": ["name"],
+    "musclemap": ["parts"],
+    "tummyclock": ["steps"],
+    "trickgrid": ["cards"],
+    "awakerule": ["rows"],
+    "headcheck": ["items"],
+    "matrefs": ["refs", "checked"],
+    "chesthug": ["tag", "lines"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -281,6 +291,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "qrbeam.command": 24, "qrbeam.hint": 24, "qrbeam.session": 20, "qrbeam.chip": 26,
     "approvetap.session": 20, "approvetap.msg": 28, "approvetap.ask": 22, "approvetap.button": 8, "approvetap.steps": (1, 3),
     "approvetap.step": 26, "approvetap.attach": 18,
+    "minutedial.tag": 22, "minutedial.big": 6, "minutedial.unit": 8, "minutedial.ask": 26,
+    "matcry.name": 12, "matcry.chip": 30,
+    "musclemap.title": 24, "musclemap.parts": (1, 3), "musclemap.text": 16, "musclemap.src": 18, "musclemap.chip": 26, "musclemap.chipSrc": 24,
+    "tummyclock.title": 24, "tummyclock.steps": (1, 3), "tummyclock.label": 14, "tummyclock.text": 30, "tummyclock.src": 18,
+    "trickgrid.title": 24, "trickgrid.cards": (1, 4), "trickgrid.text": 26, "trickgrid.src": 16, "trickgrid.note": 28,
+    "awakerule.title": 24, "awakerule.rows": (1, 3), "awakerule.row": 32, "awakerule.src": 18,
+    "headcheck.title": 26, "headcheck.label": 20, "headcheck.items": (1, 3), "headcheck.item": 34, "headcheck.src": 18, "headcheck.stamp": 22,
+    "matrefs.headline": 30, "matrefs.refs": (1, 6), "matrefs.name": 26, "matrefs.chip": 28,
+    "chesthug.tag": 20, "chesthug.lines": (1, 3), "chesthug.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
@@ -1743,6 +1762,108 @@ def check_laptopawake(scene, c):
     c.text(scene, "plan", "", LIMITS["laptopawake.plan"], required=False)
 
 
+# ---------- Dad Lesson #7 (ep207, tummy time): minutedial, matcry, musclemap, tummyclock, trickgrid, awakerule, headcheck, matrefs, chesthug ----------
+MUSCLE_PARTS = ("neck", "shoulder", "arm")
+TRICK_ICONS = ("chest", "towel", "toy", "diaper")
+
+
+def check_minutedial(scene, c):
+    """Hook, a bold number: a stopwatch dial sweeps while a big number and its unit slam in; the ask lands."""
+    c.text(scene, "tag", "", LIMITS["minutedial.tag"], required=False)
+    c.text(scene, "big", "", LIMITS["minutedial.big"])
+    c.text(scene, "unit", "", LIMITS["minutedial.unit"], required=False)
+    c.text(scene, "ask", "", LIMITS["minutedial.ask"])
+
+
+def check_matcry(scene, c):
+    """The dad moment: a play mat seen from the side; the baby (bow, name tag) lies on her tummy, her face drops onto the
+    mat and she cries (cryAt); a dad sits beside her and scratches his head; a thought chip."""
+    c.text(scene, "name", "", LIMITS["matcry.name"])
+    c.text(scene, "chip", "", LIMITS["matcry.chip"], required=False)
+
+
+def check_musclemap(scene, c):
+    """What and why: the tummy baby lifts her head on a mat; each part (neck, shoulder, arm) glows as its label lands;
+    a head-shape chip with its source."""
+    c.text(scene, "title", "", LIMITS["musclemap.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "parts", "", LIMITS["musclemap.parts"])):
+        if not isinstance(it, dict):
+            c.error(f"parts[{i}]", 'must be an object like {"part": "neck", "text": "Leeg", "at": "c1"}')
+            continue
+        if it.get("part") not in MUSCLE_PARTS:
+            c.error(f"parts[{i}].part", f"must be one of {', '.join(MUSCLE_PARTS)}")
+        c.text(it, "text", f"parts[{i}].", LIMITS["musclemap.text"])
+    c.text(scene, "src", "", LIMITS["musclemap.src"], required=False)
+    c.text(scene, "chip", "", LIMITS["musclemap.chip"], required=False)
+    c.text(scene, "chipSrc", "", LIMITS["musclemap.chipSrc"], required=False)
+
+
+def check_tummyclock(scene, c):
+    """How much: bars grow like stairs, one per step, each with a small clock face whose hand sweeps; the label sits on the
+    bar and the text under it; the source."""
+    c.text(scene, "title", "", LIMITS["tummyclock.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "steps", "", LIMITS["tummyclock.steps"])):
+        if not isinstance(it, dict):
+            c.error(f"steps[{i}]", 'must be an object like {"label": "3-5 min", "text": "2-3 beses sa isang araw", "at": "c1"}')
+            continue
+        c.text(it, "label", f"steps[{i}].", LIMITS["tummyclock.label"])
+        c.text(it, "text", f"steps[{i}].", LIMITS["tummyclock.text"])
+    c.text(scene, "src", "", LIMITS["tummyclock.src"], required=False)
+
+
+def check_trickgrid(scene, c):
+    """Tricks for a baby who fusses: cards pop into a 2x2 grid, each with a moving doodle (baby on a chest that rises and
+    falls, a rolling towel, a rattle that shakes, a diaper with sparkles) and its source; a note chip."""
+    c.text(scene, "title", "", LIMITS["trickgrid.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "cards", "", LIMITS["trickgrid.cards"])):
+        if not isinstance(it, dict):
+            c.error(f"cards[{i}]", 'must be an object like {"icon": "toy", "text": "Laruan sa harap", "src": "AAP", "at": "c1"}')
+            continue
+        if it.get("icon") not in TRICK_ICONS:
+            c.error(f"cards[{i}].icon", f"must be one of {', '.join(TRICK_ICONS)}")
+        c.text(it, "text", f"cards[{i}].", LIMITS["trickgrid.text"])
+        c.text(it, "src", f"cards[{i}].", LIMITS["trickgrid.src"], required=False)
+    c.text(scene, "note", "", LIMITS["trickgrid.note"], required=False)
+
+
+def check_awakerule(scene, c):
+    """The rule: the tummy baby on a mat with a watching eye above; at moveAt she yawns, an arrow swings her into a crib
+    where she lies on her back and sleeps; rule rows tick in."""
+    c.text(scene, "title", "", LIMITS["awakerule.title"], required=False)
+    _items(scene, c, "rows", LIMITS["awakerule.rows"], LIMITS["awakerule.row"], "a rule that ticks in")
+    c.text(scene, "src", "", LIMITS["awakerule.src"], required=False)
+
+
+def check_headcheck(scene, c):
+    """When to talk to the pedia: a baby head seen from above that tilts and turns; a teal tier label; flag rows slide in;
+    the source; a stamp (stampAt)."""
+    c.text(scene, "title", "", LIMITS["headcheck.title"], required=False)
+    c.text(scene, "label", "", LIMITS["headcheck.label"], required=False)
+    _items(scene, c, "items", LIMITS["headcheck.items"], LIMITS["headcheck.item"], "a red flag")
+    c.text(scene, "src", "", LIMITS["headcheck.src"], required=False)
+    c.text(scene, "stamp", "", LIMITS["headcheck.stamp"], required=False)
+
+
+def check_matrefs(scene, c):
+    """The sources scene: a play-mat card with coloured squares; each numbered source rolls in on a square and a check
+    pops; a "checked MM/YYYY" date; a chip."""
+    c.text(scene, "headline", "", LIMITS["matrefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["matrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP · HealthyChildren", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["matrefs.name"])
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["matrefs.chip"], required=False)
+
+
+def check_chesthug(scene, c):
+    """The closing teal card; under it a dad lying back with the baby on his chest, his chest rising and falling, a heart."""
+    c.text(scene, "tag", "", LIMITS["chesthug.tag"])
+    _items(scene, c, "lines", LIMITS["chesthug.lines"], LIMITS["chesthug.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -1771,7 +1892,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "aislewin": check_aislewin, "listscraps": check_listscraps, "doormic": check_doormic, "aislesort": check_aislesort,
           "startlepov": check_startlepov, "nightsearch": check_nightsearch, "moroname": check_moroname, "triggertiles": check_triggertiles, "fadecurve": check_fadecurve, "swaddlecheck": check_swaddlecheck, "stoplight": check_stoplight, "stamprefs": check_stamprefs, "nightlight": check_nightlight,
           "shiftq": check_shiftq, "bothup": check_bothup, "couchmic": check_couchmic, "shiftbar": check_shiftbar,
-          "phonepeek": check_phonepeek, "qrbeam": check_qrbeam, "approvetap": check_approvetap, "laptopawake": check_laptopawake}
+          "phonepeek": check_phonepeek, "qrbeam": check_qrbeam, "approvetap": check_approvetap, "laptopawake": check_laptopawake,
+          "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug}
 
 
 def validate(scene):

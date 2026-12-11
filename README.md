@@ -538,6 +538,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep204 (Dad Lesson #4, hiccups) | `hichook`, `threadhead`, `normalnote`, `feedpause`, `sourcescan`, `flagsplit`, `refclip`, `armscard` |
 | ep205 (Dad Lesson #5, burping) | `pathook`, `airbelly`, `burphold`, `burpclock`, `bikelegs`, `pediaalarm`, `tickrefs`, `wavebye` |
 | ep206 (Dad Lesson #6, startle reflex) | `startlepov`, `nightsearch`, `moroname`, `triggertiles`, `fadecurve`, `swaddlecheck`, `stoplight`, `stamprefs`, `nightlight` |
+| ep207 (Dad Lesson #7, tummy time) | `minutedial`, `matcry`, `musclemap`, `tummyclock`, `trickgrid`, `awakerule`, `headcheck`, `matrefs`, `chesthug` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -1859,6 +1860,112 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "pedia", "type": "nightlight", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}],
  "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", "Dad research lang 'to, hindi kapalit ng pedia."]}
+```
+
+#### `minutedial`: a stopwatch dial sweeps while a big number and its unit slam in; the ask lands
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional, up to 22 characters (a coral pill). |
+| `big` / `unit` | Up to 6 and 8 characters (`unit` optional), in the dial. |
+| `ask` | Up to 26 characters, `*teal*` markup, at `askAt`. |
+
+```json
+{"id": "hook", "type": "minutedial", "tag": "TUMMY TIME", "big": "3-5", "unit": "MIN", "ask": "Bakit *ang hirap?*", "askAt": "c1", "captions": [{"say": "Three to five minutes. 'Yan lang ang simula ng tummy time.", "show": "3-5 minutes. 'Yan lang ang simula ng tummy time."}, "Pero bakit ang hirap?"]}
+```
+
+#### `matcry`: a play mat from the side; the tummy baby (bow, name tag) drops her face onto the mat and cries; dad scratches his head; a thought chip
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12 characters, on a tag under the mat. |
+| `cryAt` | Optional beat: her face drops and she cries. |
+| `chip` | Optional thought chip, up to 30 characters, at `chipAt`. |
+
+```json
+{"id": "kyra", "type": "matcry", "name": "Kyra", "cryAt": "c0+0.8", "chip": "Okay lang ba 'to?", "chipAt": "c1", "captions": ["Pag dinadapa ko si Kyra, subsob ang mukha, iyak agad.", "Okay lang ba 'to? So hinanap ko."]}
+```
+
+#### `musclemap`: the tummy baby lifts her head under a watching eye; each part glows as its label lands; a head-shape chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `parts` | 1 to 3 `{"part": "neck" \| "shoulder" \| "arm", "text": up to 16, "at"}`. |
+| `src` | Optional, up to 18. `chip` optional, up to 26 (`chipSrc` up to 24), at `chipAt`. |
+
+```json
+{"id": "why", "type": "musclemap", "title": "Bakit *nakadapa?*", "src": "NIH", "parts": [{"part": "neck", "text": "Leeg", "at": "c1+0.2"}, {"part": "shoulder", "text": "Balikat", "at": "c1+0.9"}, {"part": "arm", "text": "Braso", "at": "c1+1.6"}], "chip": "Iwas flat spot sa ulo", "chipSrc": "AAP · NIH · NHS", "chipAt": "c2", "captions": ["Tummy time: nakadapa si baby habang gising, at may nagbabantay.", "Pinapalakas nito ang leeg, balikat at braso niya,", "at nakakatulong para iwas flat spot sa ulo."]}
+```
+
+#### `tummyclock`: bars grow like stairs, each with a clock whose hand sweeps; the label on the bar, the text under it; the source
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `steps` | 1 to 3 `{"label": up to 14, "text": up to 30, "at"}`; the last bar is coral. |
+| `src` | Optional, up to 18 characters. |
+
+```json
+{"id": "howmuch", "type": "tummyclock", "title": "Gaano *katagal?*", "src": "AAP · NIH", "steps": [{"label": "Day 1", "text": "Pag-uwi galing ospital", "at": "c0+0.6"}, {"label": "3-5 min", "text": "2-3 beses sa isang araw", "at": "c1"}, {"label": "15-30 min", "text": "Bawat araw, by 7 weeks", "at": "c2+0.8"}], "captions": ["Sabi ng AAP, pwede nang simulan pag-uwi galing ospital.", {"say": "Two to three times a day, three to five minutes lang muna.", "show": "2-3 beses sa isang araw, 3-5 minutes lang muna."}, {"say": "Dagdagan nang dahan-dahan, hanggang fifteen to thirty minutes a day by seven weeks.", "show": "Dagdagan nang dahan-dahan, hanggang 15-30 minutes a day by 7 weeks."}]}
+```
+
+#### `trickgrid`: cards pop into a 2x2 grid, each with a moving doodle (baby on a chest, a rolling towel, a shaking rattle, a sparkling diaper); a note chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. `note` optional, up to 28, at `noteAt`. |
+| `cards` | 1 to 4 `{"icon": "chest" \| "towel" \| "toy" \| "diaper", "text": up to 26, "src": up to 16, "at"}`. |
+
+```json
+{"id": "tricks", "type": "trickgrid", "title": "Ayaw *niya?*", "cards": [{"icon": "chest", "text": "Sa dibdib mo, gising ka", "src": "AAP · NHS", "at": "c1"}, {"icon": "towel", "text": "Rolled towel sa arms", "src": "NIH · NHS", "at": "c2"}, {"icon": "toy", "text": "Laruan sa harap niya", "src": "AAP · NIH", "at": "c2+1.4"}, {"icon": "diaper", "text": "After diaper o nap", "src": "AAP · NIH", "at": "c3"}], "note": "May baby na ayaw muna nito", "noteAt": "c0+0.5", "captions": ["Ayaw niya? May mga baby talagang ayaw muna sa simula.", "Subukan sa dibdib mo, basta gising na gising ka.", "Rolled towel sa ilalim ng arms, o laruan sa harap niya.", "Magandang timing: after diaper change o pagkagising."]}
+```
+
+#### `awakerule`: the tummy baby on a mat under a watching eye; at `moveAt` she yawns and an arrow swings her into a crib, on her back, asleep; rows tick in
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. `src` optional, up to 18. |
+| `moveAt` | Optional beat: the move to the crib. |
+| `rows` | 1 to 3 `{"text": up to 32, "at"}`. |
+
+```json
+{"id": "safe", "type": "awakerule", "title": "Ang *rule*", "src": "AAP · NIH · NHS", "moveAt": "c1", "rows": [{"text": "Gising si baby", "at": "c0+0.6"}, {"text": "May nakabantay", "at": "c0+1.4"}, {"text": "Antok na? Crib, nakatihaya", "at": "c1+0.4"}], "captions": ["Ang rule: gising siya, at may nakabantay.", "Inaantok na? Ilipat sa crib, nakatihaya. Kahit short nap lang."]}
+```
+
+#### `headcheck`: a baby head seen from above tilts side to side; a teal tier card, flag rows slide in, the source; a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 26 characters. `label` optional, up to 20. |
+| `items` | 1 to 3 `{"text": up to 34, "at"}`. |
+| `src` | Optional, up to 18. `stamp` optional, up to 22, at `stampAt`. |
+
+```json
+{"id": "flags", "type": "headcheck", "title": "Kailan *kakausapin?*", "label": "KAUSAPIN SI PEDIA", "src": "NHS · CDC", "stamp": "Itanong kay pedia", "stampAt": "c3+2", "items": [{"text": "Laging nakatagilid ang ulo", "at": "c1"}, {"text": "Nag-aalala sa hugis ng ulo", "at": "c2"}, {"text": "Hindi maangat ang ulo by 2 months", "at": "c3"}], "captions": ["Kailan kakausapin si pedia?", "Laging nakatagilid ang ulo, o hirap siyang lumingon?", "Nag-aalala ka sa hugis ng ulo?", {"say": "O hindi pa niya naiaangat ang ulo pag nakadapa by two months? Huwag nang maghintay, kausapin si pedia.", "show": "O hindi pa niya naiaangat ang ulo pag nakadapa by 2 months? Huwag nang maghintay, *kausapin si pedia.*"}]}
+```
+
+#### `matrefs`: "Hindi hula." and MGA PINAGBATAYAN on a play-mat card; each numbered source rolls in on a coloured square and a check pops; a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional, up to 30 characters. |
+| `checked` | The month the sources were checked, like `"12/2026"`. |
+| `refs` | 1 to 6 `{"name": up to 26, "at"}`. `chip` optional, up to 28, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "matrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP · HealthyChildren", "at": "c1"}, {"name": "NIH · Safe to Sleep", "at": "c1+0.4"}, {"name": "CDC · Milestones", "at": "c1+0.8"}, {"name": "NHS", "at": "c1+1.2"}], "chip": "📌 Links nasa description", "chipAt": "c1+2", "captions": ["Hindi hula. Research 'to.", "AAP, NIH, CDC at NHS. Links nasa description."]}
+```
+
+#### `chesthug`: the closing teal card; under it a dad lying back with the baby on his chest, his chest rising and falling, a heart
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters. |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "chesthug", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 
 ### Props: visuals for the quiet stretches

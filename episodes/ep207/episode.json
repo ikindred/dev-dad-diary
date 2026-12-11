@@ -1,0 +1,440 @@
+{
+  "number": 207,
+  "title": "Dad Lesson #7: Tummy time, gaano katagal?",
+  "series": "dl",
+  "seriesNumber": 7,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Tummy time: *gaano katagal?*",
+    "note": "Dad research · AAP, NIH, CDC, NHS"
+  },
+  "caption": "Iyak agad si baby pag dinadapa? Hinanap ko kung bakit kailangan ang tummy time, gaano katagal, at paano gawing mas madali. AAP, NIH, CDC at NHS ang pinagbatayan. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Back to Sleep, Tummy to Play: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Back-to-Sleep-Tummy-to-Play.aspx\n- AAP HealthyChildren.org, A Parent's Guide to Safe Sleep: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx\n- NIH (NICHD) Safe to Sleep, Tummy Time: https://safetosleep.nichd.nih.gov/safesleepbasics/tummytime\n- CDC, Milestones by 2 Months: https://www.cdc.gov/ncbddd/actearly/milestones/milestones-2mo.html\n- NHS, Keep your baby or toddler active (tummy time): https://www.nhs.uk/baby/babys-development/play-and-learning/keep-baby-or-toddler-active/\n- NHS, Flat head syndrome: https://www.nhs.uk/conditions/plagiocephaly-brachycephaly/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "pop",
+      "hook.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "kyra-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "kyra.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "why-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "why.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "howmuch-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "howmuch.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "tricks-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "tricks.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "safe-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "safe.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "flags-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "flags.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "sources-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "sources.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "pedia-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "pedia.c1",
+      0.35
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "ding",
+      "cta.c1",
+      0.35
+    ]
+  ],
+  "verified": {
+    "checked": "2026-12-11",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Back to Sleep, Tummy to Play",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Back-to-Sleep-Tummy-to-Play.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: A Parent's Guide to Safe Sleep",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+      },
+      {
+        "title": "NIH (NICHD) Safe to Sleep: Tummy Time for a Healthy Baby",
+        "url": "https://safetosleep.nichd.nih.gov/safesleepbasics/tummytime"
+      },
+      {
+        "title": "CDC: Important Milestones by 2 Months",
+        "url": "https://www.cdc.gov/ncbddd/actearly/milestones/milestones-2mo.html"
+      },
+      {
+        "title": "NHS: Keep your baby or toddler active (tummy time)",
+        "url": "https://www.nhs.uk/baby/babys-development/play-and-learning/keep-baby-or-toddler-active/"
+      },
+      {
+        "title": "NHS: Flat head syndrome (plagiocephaly and brachycephaly)",
+        "url": "https://www.nhs.uk/conditions/plagiocephaly-brachycephaly/"
+      }
+    ],
+    "claims": [
+      "1. Tummy time means baby on her tummy while awake, with someone watching [NIH Safe to Sleep; AAP Back to Sleep, Tummy to Play; NHS keep baby active]",
+      "2. It strengthens neck, shoulder and arm muscles [NIH Safe to Sleep]",
+      "3. It helps prevent flat spots on the head [NIH Safe to Sleep; AAP Safe Sleep guide; NHS flat head syndrome]",
+      "4. You can start the day baby comes home from the hospital [AAP Back to Sleep, Tummy to Play; NIH: a day or two after birth]",
+      "5. Start with 2-3 sessions a day of 3-5 minutes each [AAP Back to Sleep, Tummy to Play; NIH Safe to Sleep]",
+      "6. Increase gradually to 15-30 minutes a day by 7 weeks [AAP Back to Sleep, Tummy to Play; AAP Safe Sleep guide; NIH says by about 2 months, the episode uses AAP's earlier target]",
+      "7. Some babies don't like tummy time at first ('may mga baby', not 'maraming') [AAP Back to Sleep, Tummy to Play]",
+      "8. Tummy time on the parent's chest, only while the parent is wide awake [AAP Back to Sleep, Tummy to Play; NHS keep baby active]",
+      "9. A rolled towel under the arms helps prop baby up [NIH Safe to Sleep; NHS keep baby active]",
+      "10. A toy in front of or within reach of baby [AAP Back to Sleep, Tummy to Play; NIH Safe to Sleep; NHS keep baby active]",
+      "11. Good times: after a diaper change or after a nap [AAP Back to Sleep, Tummy to Play; NIH Safe to Sleep]",
+      "12. Only while baby is awake and supervised [AAP Back to Sleep, Tummy to Play; AAP Safe Sleep guide; NIH Safe to Sleep; NHS]",
+      "13. If she gets sleepy, move her to her crib on her back, naps too [AAP Safe Sleep guide; AAP Back to Sleep, Tummy to Play]",
+      "14. Kausapin si pedia (non-urgent): head always tilted to one side or hard to turn, or worried about head shape [NHS flat head syndrome]",
+      "15. Holding the head up on the tummy is a 2-month milestone; if it's missing, don't wait, talk to the pedia [CDC Milestones by 2 Months]",
+      "16. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-11",
+      "result": "PASS WITH FIXES, fixes applied. A separate agent that did not write the episode checked every narration line, on-screen label, source chip and the post caption against the six AAP, NIH, CDC and NHS pages. Timing, technique and safety claims match the sources, and the more cautious AAP 7-week target is used. Fixed: 'may mga baby' instead of 'maraming baby' dislike tummy time (AAP says some); the red-flag stamp no longer sounds urgent ('Itanong kay pedia'), since NHS treats head-shape concerns as a non-urgent visit; CDC added to the thumbnail note."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "minutedial",
+      "tag": "TUMMY TIME",
+      "big": "3-5",
+      "unit": "MIN",
+      "ask": "Bakit *ang hirap?*",
+      "askAt": "c1",
+      "captions": [
+        {
+          "say": "Three to five minutes. 'Yan lang ang simula ng tummy time.",
+          "show": "3-5 minutes. 'Yan lang ang simula ng tummy time."
+        },
+        "Pero bakit ang hirap?"
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "matcry",
+      "name": "Kyra",
+      "cryAt": "c0+0.8",
+      "chip": "Okay lang ba 'to?",
+      "chipAt": "c1",
+      "captions": [
+        "Pag dinadapa ko si Kyra, subsob ang mukha, iyak agad.",
+        "Okay lang ba 'to? So hinanap ko."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "musclemap",
+      "title": "Bakit *nakadapa?*",
+      "src": "NIH",
+      "parts": [
+        {
+          "part": "neck",
+          "text": "Leeg",
+          "at": "c1+0.2"
+        },
+        {
+          "part": "shoulder",
+          "text": "Balikat",
+          "at": "c1+0.9"
+        },
+        {
+          "part": "arm",
+          "text": "Braso",
+          "at": "c1+1.6"
+        }
+      ],
+      "chip": "Iwas flat spot sa ulo",
+      "chipSrc": "AAP · NIH · NHS",
+      "chipAt": "c2",
+      "captions": [
+        "Tummy time: nakadapa si baby habang gising, at may nagbabantay.",
+        "Pinapalakas nito ang leeg, balikat at braso niya,",
+        "at nakakatulong para iwas flat spot sa ulo."
+      ]
+    },
+    {
+      "id": "howmuch",
+      "type": "tummyclock",
+      "title": "Gaano *katagal?*",
+      "src": "AAP · NIH",
+      "steps": [
+        {
+          "label": "Day 1",
+          "text": "Pag-uwi galing ospital",
+          "at": "c0+0.6"
+        },
+        {
+          "label": "3-5 min",
+          "text": "2-3 beses sa isang araw",
+          "at": "c1"
+        },
+        {
+          "label": "15-30 min",
+          "text": "Bawat araw, by 7 weeks",
+          "at": "c2+0.8"
+        }
+      ],
+      "captions": [
+        "Sabi ng AAP, pwede nang simulan pag-uwi galing ospital.",
+        {
+          "say": "Two to three times a day, three to five minutes lang muna.",
+          "show": "2-3 beses sa isang araw, 3-5 minutes lang muna."
+        },
+        {
+          "say": "Dagdagan nang dahan-dahan, hanggang fifteen to thirty minutes a day by seven weeks.",
+          "show": "Dagdagan nang dahan-dahan, hanggang 15-30 minutes a day by 7 weeks."
+        }
+      ]
+    },
+    {
+      "id": "tricks",
+      "type": "trickgrid",
+      "title": "Ayaw *niya?*",
+      "cards": [
+        {
+          "icon": "chest",
+          "text": "Sa dibdib mo, gising ka",
+          "src": "AAP · NHS",
+          "at": "c1"
+        },
+        {
+          "icon": "towel",
+          "text": "Rolled towel sa arms",
+          "src": "NIH · NHS",
+          "at": "c2"
+        },
+        {
+          "icon": "toy",
+          "text": "Laruan sa harap niya",
+          "src": "AAP · NIH",
+          "at": "c2+1.4"
+        },
+        {
+          "icon": "diaper",
+          "text": "After diaper o nap",
+          "src": "AAP · NIH",
+          "at": "c3"
+        }
+      ],
+      "note": "May baby na ayaw muna nito",
+      "noteAt": "c0+0.5",
+      "captions": [
+        "Ayaw niya? May mga baby talagang ayaw muna sa simula.",
+        "Subukan sa dibdib mo, basta gising na gising ka.",
+        "Rolled towel sa ilalim ng arms, o laruan sa harap niya.",
+        "Magandang timing: after diaper change o pagkagising."
+      ]
+    },
+    {
+      "id": "safe",
+      "type": "awakerule",
+      "title": "Ang *rule*",
+      "src": "AAP · NIH · NHS",
+      "moveAt": "c1",
+      "rows": [
+        {
+          "text": "Gising si baby",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "May nakabantay",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "Antok na? Crib, nakatihaya",
+          "at": "c1+0.4"
+        }
+      ],
+      "captions": [
+        "Ang rule: gising siya, at may nakabantay.",
+        "Inaantok na? Ilipat sa crib, nakatihaya. Kahit short nap lang."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "headcheck",
+      "title": "Kailan *kakausapin?*",
+      "label": "KAUSAPIN SI PEDIA",
+      "src": "NHS · CDC",
+      "stamp": "Itanong kay pedia",
+      "stampAt": "c3+2",
+      "items": [
+        {
+          "text": "Laging nakatagilid ang ulo",
+          "at": "c1"
+        },
+        {
+          "text": "Nag-aalala sa hugis ng ulo",
+          "at": "c2"
+        },
+        {
+          "text": "Hindi maangat ang ulo by 2 months",
+          "at": "c3"
+        }
+      ],
+      "captions": [
+        "Kailan kakausapin si pedia?",
+        "Laging nakatagilid ang ulo, o hirap siyang lumingon?",
+        "Nag-aalala ka sa hugis ng ulo?",
+        {
+          "say": "O hindi pa niya naiaangat ang ulo pag nakadapa by two months? Huwag nang maghintay, kausapin si pedia.",
+          "show": "O hindi pa niya naiaangat ang ulo pag nakadapa by 2 months? Huwag nang maghintay, *kausapin si pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "matrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP · HealthyChildren",
+          "at": "c1"
+        },
+        {
+          "name": "NIH · Safe to Sleep",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "CDC · Milestones",
+          "at": "c1+0.8"
+        },
+        {
+          "name": "NHS",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NIH, CDC at NHS. Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "chesthug",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}
