@@ -55,7 +55,8 @@ HYPERFRAMES = "hyperframes@0.10.10"  # pinned so re-renders stay identical
 EPISODE_ID = r"ep\d{2,}|_[a-z][a-z0-9]*"  # epNN is published; _name (e.g. _demo) is a local-only scratch episode
 # Play length per SFX cue (seconds), as tuned in the ep01 template; tails past this are cut.
 SFX_DURATION = {"whoosh": 0.39, "key": 0.3, "pop": 0.32, "tick": 0.15, "success": 1.4, "ding": 1.6,
-                "page": 1.11, "scribble": 1.0, "scribble-short": 0.6}
+                "page": 1.11, "scribble": 1.0, "scribble-short": 0.6,
+                "rattle": 0.7, "boing": 0.55, "sparkle": 0.7, "stamp": 0.4, "tock": 0.15}
 # Derived-mode pacing (seconds), taken from how ep01 was cut.
 VOICE_LEAD = 0.2  # scene start -> first word
 SCENE_GAP = 0.25  # end of a take -> next scene start

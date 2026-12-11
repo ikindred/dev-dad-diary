@@ -88,7 +88,7 @@ Top level:
 | `title` | yes | Used as the post text when there is no `caption` or `posts` block, and as the default YouTube title. |
 | `music` | yes | `{"file": "music/lofi-bed.mp3", "volume": 0.09, "fadeIn": 0.6, "fadeOut": 1.5}`; file is under `template/assets/`. |
 | `scenes` | yes | 1 to 16 scenes of the types below. |
-| `sfx` | yes | `[[name, time, volume], ...]`. Names: `whoosh key pop tick success ding page scribble scribble-short`. `time` is absolute seconds or an anchor (below). Use `[]` for none. |
+| `sfx` | yes | `[[name, time, volume], ...]`. Names: `whoosh key pop tick tock success ding page scribble scribble-short rattle boing sparkle stamp` (the last five come from `scripts/gen_sfx_extra.py`). `time` is absolute seconds or an anchor (below). Use `[]` for none. |
 | `duration` | explicit timing only | Film length in seconds. |
 | `caption` | no | One post text for every platform. Falls back to `title`. |
 | `next` | no | Tiny Toes only. What the ending teases: `{"topic": "sleep tracking", "prop": "sleep"}`. The last scene must show that prop, and the next episode's first scene must bring it back (see Visual continuity). AI Dad Hacks episodes never tease the next one. |

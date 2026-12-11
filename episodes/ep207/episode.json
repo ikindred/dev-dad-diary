@@ -16,106 +16,69 @@
     "fadeOut": 1.5
   },
   "sfx": [
-    [
-      "whoosh",
-      0.05,
-      0.3
-    ],
-    [
-      "pop",
-      "hook.c1",
-      0.35
-    ],
-    [
-      "whoosh",
-      "kyra-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "kyra.c1",
-      0.35
-    ],
-    [
-      "whoosh",
-      "why-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "why.c1",
-      0.35
-    ],
-    [
-      "whoosh",
-      "howmuch-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "howmuch.c1",
-      0.35
-    ],
-    [
-      "whoosh",
-      "tricks-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "tricks.c1",
-      0.35
-    ],
-    [
-      "whoosh",
-      "safe-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "safe.c1",
-      0.35
-    ],
-    [
-      "whoosh",
-      "flags-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "flags.c1",
-      0.35
-    ],
-    [
-      "whoosh",
-      "sources-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "sources.c1",
-      0.35
-    ],
-    [
-      "whoosh",
-      "pedia-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "pedia.c1",
-      0.35
-    ],
-    [
-      "whoosh",
-      "cta-0.15",
-      0.3
-    ],
-    [
-      "ding",
-      "cta.c1",
-      0.35
-    ]
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["tick", "hook+0.4", 0.35],
+    ["tock", "hook+1.2", 0.35],
+    ["tick", "hook+2", 0.35],
+    ["tock", "hook+2.8", 0.35],
+    ["tick", "hook+3.6", 0.35],
+    ["tock", "hook+4.4", 0.35],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1+0.2", 0.4],
+    ["pop", "why.c1+0.9", 0.4],
+    ["pop", "why.c1+1.6", 0.4],
+    ["ding", "why.c2", 0.3],
+    ["whoosh", "howmuch-0.15", 0.3],
+    ["pop", "howmuch.c0+0.6", 0.4],
+    ["pop", "howmuch.c1", 0.4],
+    ["pop", "howmuch.c2+0.8", 0.4],
+    ["tick", "howmuch+0.4", 0.35],
+    ["tock", "howmuch+1.2", 0.35],
+    ["tick", "howmuch+2", 0.35],
+    ["tock", "howmuch+2.8", 0.35],
+    ["tick", "howmuch+3.6", 0.35],
+    ["tock", "howmuch+4.4", 0.35],
+    ["tick", "howmuch+5.2", 0.35],
+    ["tock", "howmuch+6", 0.35],
+    ["tick", "howmuch+6.8", 0.35],
+    ["tock", "howmuch+7.6", 0.35],
+    ["tick", "howmuch+8.4", 0.35],
+    ["tock", "howmuch+9.2", 0.35],
+    ["tick", "howmuch+10", 0.35],
+    ["tock", "howmuch+10.8", 0.35],
+    ["tick", "howmuch+11.6", 0.35],
+    ["whoosh", "tricks-0.15", 0.3],
+    ["boing", "tricks.c1", 0.4],
+    ["page", "tricks.c2", 0.3],
+    ["rattle", "tricks.c2+1.4", 0.75],
+    ["rattle", "tricks.c2+2", 0.55],
+    ["sparkle", "tricks.c3", 0.35],
+    ["ding", "tricks.c0+0.5", 0.3],
+    ["whoosh", "safe-0.15", 0.3],
+    ["whoosh", "safe.c1", 0.3],
+    ["pop", "safe.c0+0.6", 0.4],
+    ["pop", "safe.c0+1.4", 0.4],
+    ["pop", "safe.c1+0.4", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["stamp", "flags.c3+2", 0.5],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.4", 0.4],
+    ["pop", "sources.c1+0.8", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["ding", "sources.c1+2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["pop", "pedia.c1", 0.4],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35]
   ],
   "verified": {
     "checked": "2026-12-11",
