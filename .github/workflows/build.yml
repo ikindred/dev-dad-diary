@@ -85,7 +85,7 @@ jobs:
           retention-days: 30
       - name: Send preview to Telegram
         run: |
-          curl -sS --fail -o /dev/null \
+          curl -sS --fail -o /dev/null --retry 4 --retry-all-errors --retry-delay 5 \
             --form-string chat_id="$TELEGRAM_CHAT_ID" \
             --form-string supports_streaming=true \
             --form-string caption="$EP preview. Review text and times below." \
@@ -93,7 +93,7 @@ jobs:
             "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo"
       - name: Send thumbnail to Telegram
         run: |
-          curl -sS --fail -o /dev/null \
+          curl -sS --fail -o /dev/null --retry 4 --retry-all-errors --retry-delay 5 \
             --form-string chat_id="$TELEGRAM_CHAT_ID" \
             --form-string caption="$EP thumbnail: already frame 0 (TikTok/IG cover). Upload to YouTube Studio for the Short." \
             -F document=@"episodes/$EP/out/$EP-thumbnail.jpg" \
@@ -107,7 +107,7 @@ jobs:
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          curl -sS --fail -o /dev/null \
+          curl -sS --fail -o /dev/null --retry 4 --retry-all-errors --retry-delay 5 \
             --form-string chat_id="$TELEGRAM_CHAT_ID" \
             --form-string text="$EP build failed: $RUN_URL" \
             "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage"
