@@ -11,11 +11,22 @@
   "caption": "One month na si baby, and I was already forgetting the small stuff. After she slept, I tapped the mic in the Claude app, said her best moments out loud, and Claude turned them into a letter for her. Free plan.\n\nPrompt:\n\"My [daughter/son] turns [age] today. Moments from this month: [day + moment, day + moment]. Write a short letter from me to my [daughter/son], to read someday. Warm and simple, under 150 words.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "month-0.15", 0.3],
+    ["pop", "month.c1", 0.35],
+    ["whoosh", "dictate-0.15", 0.3],
+    ["pop", "dictate.c1", 0.35],
+    ["whoosh", "letter-0.15", 0.3],
+    ["pop", "letter.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "hook",

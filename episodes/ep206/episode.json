@@ -11,11 +11,32 @@
   "caption": "Bakit biglang nagugulat si baby pag nilapag mo? Moro reflex pala 'yan, at normal sa newborn. Hinanap ko sa AAP, MedlinePlus at sa mga children's hospital. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Newborn Reflexes: https://www.healthychildren.org/English/ages-stages/baby/Pages/Newborn-Reflexes.aspx\n- AAP HealthyChildren.org, Good Night, Sleep Tight (swaddling): https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Good-Night-Sleep-Tight.aspx\n- AAP HealthyChildren.org, Swaddling: Is it Safe?: https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Swaddling-Is-it-Safe.aspx\n- MedlinePlus, Moro reflex: https://medlineplus.gov/ency/article/003293.htm\n- Cleveland Clinic, Moro reflex: https://my.clevelandclinic.org/health/body/moro-reflex\n- Seattle Children's, Newborn Reflexes and Behavior: https://www.seattlechildrens.org/conditions/a-z/newborn-reflexes-and-behavior/\n- AboutKidsHealth (SickKids), Neonatal seizures: https://www.aboutkidshealth.ca/neonatal-seizures\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["pop", "kyra.c1", 0.35],
+    ["whoosh", "moro-0.15", 0.3],
+    ["pop", "moro.c1", 0.35],
+    ["whoosh", "triggers-0.15", 0.3],
+    ["pop", "triggers.c1", 0.35],
+    ["whoosh", "when-0.15", 0.3],
+    ["pop", "when.c1", 0.35],
+    ["whoosh", "swaddle-0.15", 0.3],
+    ["pop", "swaddle.c1", 0.35],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.35],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.35],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "verified": {
     "checked": "2026-12-10",
     "sources": [

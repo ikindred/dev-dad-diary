@@ -10,7 +10,7 @@
   "caption": "Zero sleep, half-empty ref, newborn at home. I snapped the fridge, added the rest by voice, and Claude planned our whole day of meals. Works in Claude or ChatGPT.\n\nPrompt:\n\"Plan our meals for the whole day: breakfast, lunch, merienda, dinner. Use what's in the photo plus rice, garlic and thawed chicken. Protein in every meal. 15 minutes max each, one-hand friendly, cook once for two meals. List what I still need to buy, under ₱500, with estimated prices.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
@@ -353,7 +353,20 @@
       ]
     }
   ],
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "fridge.c1", 0.35],
+    ["whoosh", "tired-0.15", 0.3],
+    ["pop", "tired.c1", 0.35],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask.c1", 0.35],
+    ["whoosh", "plan-0.15", 0.3],
+    ["pop", "plan.c1", 0.35],
+    ["whoosh", "list-0.15", 0.3],
+    ["pop", "list.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "verified": {
     "checked": "2026-12-06",
     "worksIn": "Claude app (iOS/Android/web) or ChatGPT app: photo upload + dictation or typing, free plan included",

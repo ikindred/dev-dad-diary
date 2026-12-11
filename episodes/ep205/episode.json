@@ -11,11 +11,33 @@
   "caption": "3 paraan mag-burp ni baby, plus ano'ng gagawin kung ayaw talaga. Hinanap ko sa AAP, NHS at MedlinePlus, at sinubukan namin sa bahay. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Baby Burping, Hiccups & Spit-Up: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Baby-Burping-Hiccups-and-Spit-Up.aspx\n- NHS, How to burp your baby: https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/bottle-feeding/bottle-feeding-your-baby/how-to-burp-your-baby/\n- NHS, Burping your baby (breastfeeding): https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/how-to-breastfeed/burping-your-baby/\n- NHS, Reflux in babies: https://www.nhs.uk/conditions/reflux-in-babies/\n- MedlinePlus, Baby burping position: https://medlineplus.gov/ency/imagepages/19651.htm\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.35],
+    ["whoosh", "shoulder-0.15", 0.3],
+    ["pop", "shoulder.c1", 0.35],
+    ["whoosh", "lap-0.15", 0.3],
+    ["pop", "lap.c1", 0.35],
+    ["whoosh", "facedown-0.15", 0.3],
+    ["pop", "facedown.c1", 0.35],
+    ["whoosh", "when-0.15", 0.3],
+    ["pop", "when.c1", 0.35],
+    ["whoosh", "noburp-0.15", 0.3],
+    ["pop", "noburp.c1", 0.35],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.35],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.35],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "verified": {
     "checked": "2026-12-09",
     "sources": [

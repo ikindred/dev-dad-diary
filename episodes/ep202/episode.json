@@ -11,11 +11,33 @@
   "caption": "Busog, malinis ang diaper, pero iyak pa rin nang iyak? Here's what I learned about colic, from official health sources. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nKung sobrang pagod ka na: ipakarga muna si baby sa iba, o ihiga siya nang patihaya sa crib at lumabas muna ng ilang minuto. Humingi ng tulong. Never shake a baby.\n\nSources:\n- AAP HealthyChildren.org, Colic Relief Tips for Parents: https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Colic.aspx\n- NHS, Colic: https://www.nhs.uk/conditions/colic/\n- NIH MedlinePlus, Colic and crying (self-care): https://medlineplus.gov/ency/patientinstructions/000753.htm\n- Seattle Children's, Crying baby (before 3 months old): https://www.seattlechildrens.org/conditions/a-z/crying-baby---before-3-months-old/\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "dusk-0.15", 0.3],
+    ["pop", "dusk.c1", 0.35],
+    ["whoosh", "rule-0.15", 0.3],
+    ["pop", "rule.c1", 0.35],
+    ["whoosh", "signs-0.15", 0.3],
+    ["pop", "signs.c1", 0.35],
+    ["whoosh", "months-0.15", 0.3],
+    ["whoosh", "soothe-0.15", 0.3],
+    ["pop", "soothe.c1", 0.35],
+    ["whoosh", "papa-0.15", 0.3],
+    ["pop", "papa.c1", 0.35],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.35],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.35],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "hook",

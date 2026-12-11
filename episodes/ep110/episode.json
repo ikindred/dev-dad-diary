@@ -11,11 +11,22 @@
   "caption": "Every cry, both of us got up. Next day, two zombies at work. Last night I tapped the mic in the Claude app and asked it to split the night shift: one long sleep block each, one handoff. Free plan.\n\nPrompt:\n\"Split tonight's night shift with my wife, 9 PM to 7 AM. Give each of us one long sleep block and a handoff time. Make it a short table. My meeting is at 9 AM, her call is at 1 PM.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "both-0.15", 0.3],
+    ["pop", "both.c1", 0.35],
+    ["whoosh", "dictate-0.15", 0.3],
+    ["pop", "dictate.c1", 0.35],
+    ["whoosh", "reply-0.15", 0.3],
+    ["pop", "reply.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "hook",

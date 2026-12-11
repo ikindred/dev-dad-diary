@@ -11,11 +11,24 @@
   "caption": "Two work-from-home parents, a baby, eight tasks, zero list. Over coffee I talked our whole day out in Claude voice mode, and it split everything between us, around our meetings. Claude app, free plan: tap the sound wave icon.\n\nPrompt:\n\"Here's everything we need to do today: [tasks]. My meetings: [times]. My wife's meetings: [times]. Split it fairly between us around those, and mark what we should do together.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "pile-0.15", 0.3],
+    ["pop", "pile.c1", 0.35],
+    ["whoosh", "talk-0.15", 0.3],
+    ["pop", "talk.c1", 0.35],
+    ["whoosh", "board-0.15", 0.3],
+    ["pop", "board.c1", 0.35],
+    ["whoosh", "send-0.15", 0.3],
+    ["pop", "send.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "hook",

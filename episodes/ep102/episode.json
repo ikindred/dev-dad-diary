@@ -10,7 +10,7 @@
   "caption": "Bedtime again, and I was out of stories. So I asked Claude for one where my daughter is the hero. Works in Claude or ChatGPT.\n\nPrompt:\n\"Write a 2-minute bedtime story. Hero: your kid + their favorite toy. Today: what happened. Lesson: one thing. Tone: gentle, ends sleepy.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
@@ -318,7 +318,20 @@
       ]
     }
   ],
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "count-0.15", 0.3],
+    ["pop", "count.c1", 0.35],
+    ["whoosh", "prompt-0.15", 0.3],
+    ["pop", "prompt.c1", 0.35],
+    ["whoosh", "story-0.15", 0.3],
+    ["pop", "story.c1", 0.35],
+    ["whoosh", "payoff-0.15", 0.3],
+    ["pop", "payoff.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "verified": {
     "checked": "2026-12-06",
     "worksIn": "Claude (any plan) or ChatGPT, plain chat, no setup",

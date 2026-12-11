@@ -11,11 +11,22 @@
   "caption": "Standup in five minutes and my daughter would not let go of my hand. I tapped the mic in the Claude app, said my update out loud, and Claude turned it into three lines I just read on the call. Free plan.\n\nPrompt:\n\"Turn this into a 3-line standup update: Yesterday, Today, Blocker. Short and plain, one line each. Here's my update: [say it out loud]\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "dictate-0.15", 0.3],
+    ["pop", "dictate.c1", 0.35],
+    ["whoosh", "reply-0.15", 0.3],
+    ["pop", "reply.c1", 0.35],
+    ["whoosh", "call-0.15", 0.3],
+    ["pop", "call.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "hook",

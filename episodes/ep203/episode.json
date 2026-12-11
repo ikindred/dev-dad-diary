@@ -11,11 +11,28 @@
   "caption": "Lagi 'tong nasa feed: \"hypnotic light show\" para patahimikin si baby. Bago i-try kay Kyra, hinanap ko muna ang sabi ng WHO at AAP. Walang judgment kung nagamit mo na, ngayon alam na natin. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- WHO, Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age (2019): https://www.who.int/publications/i/item/9789241550536\n- AAP HealthyChildren.org, Where We Stand: Screen Time: https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx\n- AAP, Discussing screen time with parents: https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/discussing-screen-time-with-parents/\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "feed-0.15", 0.3],
+    ["pop", "feed.c1", 0.35],
+    ["whoosh", "rules-0.15", 0.3],
+    ["pop", "rules.c1", 0.35],
+    ["whoosh", "instead-0.15", 0.3],
+    ["pop", "instead.c1", 0.35],
+    ["whoosh", "lola-0.15", 0.3],
+    ["pop", "lola.c1", 0.35],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.35],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "verified": {
     "checked": "2026-12-08",
     "sources": [

@@ -11,11 +11,22 @@
   "caption": "Same book, same page 12, for a whole month. While my daughter slept, I sent Claude a photo of the page. It explained it in three simple points, then quizzed me one question at a time. Free plan.\n\nPrompt:\n\"Explain this page in 3 simple points. Then quiz me with 3 questions, one at a time. Wait for my answer before the next one.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "snap-0.15", 0.3],
+    ["pop", "snap.c1", 0.35],
+    ["whoosh", "explain-0.15", 0.3],
+    ["pop", "explain.c1", 0.35],
+    ["whoosh", "quiz-0.15", 0.3],
+    ["pop", "quiz.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "hook",

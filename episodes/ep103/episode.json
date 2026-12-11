@@ -11,11 +11,22 @@
   "caption": "6:40 a.m., three diapers left, and no idea what's left of the baby budget. I said everything we bought out loud, and Claude did the math. Claude app, free plan, mic icon.\n\nPrompt:\n\"Here's what we spent on the baby this week: [item + price, item + price]. Running low on: [item]. Our baby budget is [amount] a week. Total it by category, tell me what's left and what I can buy today. Show your math.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "dump-0.15", 0.3],
+    ["pop", "dump.c1", 0.35],
+    ["whoosh", "tally-0.15", 0.3],
+    ["pop", "tally.c1", 0.35],
+    ["whoosh", "plan-0.15", 0.3],
+    ["pop", "plan.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "hook",

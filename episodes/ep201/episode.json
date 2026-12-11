@@ -11,11 +11,28 @@
   "caption": "Lungad ba o suka? Hindi sila pareho. Here's what I learned, from official health sources. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Why Babies Spit Up: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Why-Babies-Spit-Up.aspx\n- AAP HealthyChildren.org, Causes of Vomiting in Infants: https://www.healthychildren.org/english/health-issues/conditions/abdominal/pages/infant-vomiting.aspx\n- NIH NIDDK, Acid Reflux (GER & GERD) in Infants: https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-infants/all-content\n- NIH MedlinePlus, Reflux in infants: https://medlineplus.gov/refluxininfants.html\n- NHS, Reflux in babies: https://www.nhs.uk/conditions/reflux-in-babies/\n- Mayo Clinic, Infant reflux: https://www.mayoclinic.org/diseases-conditions/infant-acid-reflux/symptoms-causes/syc-20351408\n- Seattle Children's, Reflux and spitting up: https://www.seattlechildrens.org/conditions/a-z/reflux-spitting-up/\n- NIH NCBI Bookshelf, Clinical Methods: Nausea and Vomiting: https://www.ncbi.nlm.nih.gov/books/NBK410/\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "shirt-0.15", 0.3],
+    ["pop", "shirt.c1", 0.35],
+    ["whoosh", "lesson-0.15", 0.3],
+    ["pop", "lesson.c1", 0.35],
+    ["whoosh", "common-0.15", 0.3],
+    ["pop", "common.c1", 0.35],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.35],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.35],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "hook",

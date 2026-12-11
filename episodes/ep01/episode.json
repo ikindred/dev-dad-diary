@@ -9,7 +9,7 @@
     "cards": [["Feed", "2:58 am"], ["Diaper", "3:10 am"]],
     "note": "Mom & Dad, synced"
   },
-  "music": { "file": "music/lofi-bed.mp3", "volume": 0.09, "fadeIn": 0.6, "fadeOut": 1.5 },
+  "music": { "file": "music/lofi-bed.mp3", "volume": 0.13, "fadeIn": 0.6, "fadeOut": 1.5 },
   "scenes": [
     {
       "id": "hook",

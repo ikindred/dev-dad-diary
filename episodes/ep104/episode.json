@@ -11,11 +11,24 @@
   "caption": "10 p.m., first long trip with our baby tomorrow, nothing packed. I laid the diaper bag out on the bed, took one photo, and Claude told me what was missing. Claude app, free plan: tap +, then Camera.\n\nPrompt:\n\"Tomorrow we're out [time] at [place], by [car/commute], with our [age] baby. This photo is everything in our diaper bag. What's missing? Split it: pack tonight vs. grab in the morning.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "spread-0.15", 0.3],
+    ["pop", "spread.c1", 0.35],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask.c1", 0.35],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c1", 0.35],
+    ["whoosh", "split-0.15", 0.3],
+    ["pop", "split.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "hook",

@@ -12,11 +12,22 @@
   "caption": "Pedia check-up with Kyra, 30-minute wait, and Claude kept working on my laptop at home. Claude Code Remote Control: run the command below in your project, press space, scan the QR with the Claude app, then reply and approve in the Code tab. Claude Pro and up; laptop stays on.\n\nPrompt:\n\"claude remote-control\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "cold.c1", 0.35],
+    ["whoosh", "desk-0.15", 0.3],
+    ["pop", "desk.c1", 0.35],
+    ["whoosh", "steer-0.15", 0.3],
+    ["pop", "steer.c1", 0.35],
+    ["whoosh", "truth-0.15", 0.3],
+    ["pop", "truth.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "scenes": [
     {
       "id": "cold",

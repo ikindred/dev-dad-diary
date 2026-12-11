@@ -11,11 +11,30 @@
   "caption": "Sinok ni baby: normal lang ba? Sinulid sa noo agad, o dapat bang mag-alala? Hinanap ko ang sabi ng AAP, NHS at MedlinePlus. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Baby Burping, Hiccups & Spit-Up: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Baby-Burping-Hiccups-and-Spit-Up.aspx\n- AAP HealthyChildren.org, GERD & Reflux in Infants: https://www.healthychildren.org/English/health-issues/conditions/abdominal/Pages/GERD-Reflux.aspx\n- NHS, Reflux in babies: https://www.nhs.uk/conditions/reflux-in-babies/\n- MedlinePlus, Hiccups: https://medlineplus.gov/ency/article/003068.htm\n- healthdirect, Hiccups: https://www.healthdirect.gov.au/hiccups\n- Seattle Children's, Emergency Symptoms Not to Miss: https://www.seattlechildrens.org/conditions/a-z/emergency-symptoms-not-to-miss/\n- Cleveland Clinic, What to Do When Your Baby Has the Hiccups: https://health.clevelandclinic.org/heres-what-to-do-when-your-baby-has-the-hiccups\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
-    "volume": 0.09,
+    "volume": 0.13,
     "fadeIn": 0.6,
     "fadeOut": 1.5
   },
-  "sfx": [],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.35],
+    ["whoosh", "thread-0.15", 0.3],
+    ["pop", "thread.c1", 0.35],
+    ["whoosh", "normal-0.15", 0.3],
+    ["pop", "normal.c1", 0.35],
+    ["whoosh", "fix-0.15", 0.3],
+    ["pop", "fix.c1", 0.35],
+    ["whoosh", "sinulid-0.15", 0.3],
+    ["pop", "sinulid.c1", 0.35],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.35],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.35],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c1", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["ding", "cta.c1", 0.35]
+  ],
   "verified": {
     "checked": "2026-12-09",
     "sources": [
