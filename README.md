@@ -534,6 +534,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep111 (#11, Remote Control from the waiting room) | `phonepeek`, `qrbeam`, `approvetap`, `laptopawake` |
 | ep112 (#12, price per piece before the 12.12 sale) | `packmyth`, `cartnight`, `shotpick`, `unitrank` |
 | ep113 (#13, Claude Duet messages first) | `nightfeed`, `watchloop`, `firstping`, `okfirst` |
+| ep114 (#14, cloud session with the laptop shut) | `lidshut`, `repopick`, `strollerwalk`, `branchcard` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1355,6 +1356,70 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "approve", "type": "okfirst", "subject": "Reminder: Invoice #0312", "lines": ["Please settle it ASAP 🙂"],
  "edit": {"from": "ASAP", "to": "this week"}, "editAt": "c1", "approveAt": "c1+1.2", "plan": "💳 Claude Pro and up", "planAt": "c2",
  "meter": "⚡ Usage: checks count", "meterAt": "c2+1", "captions": ["Nagpapa-approve muna.", "Edit, send.", "Pro and up."]}
+```
+
+#### `lidshut`: a bold-claim hook, a laptop's lid slams shut while a cloud's gears keep turning, a "still coding" stamp
+
+| Field | Meaning |
+| --- | --- |
+| `claim` | The claim, up to 42 characters (`*teal*` / `_coral_` markup), rising word by word. |
+| `lines` | Optional 1 to 4 code lines on the laptop screen, up to 22 characters each. |
+| `shutAt` | When the lid slams shut (the laptop shakes, z's float up). |
+| `stamp`, `stampAt` | Optional coral stamp over the cloud, up to 18 characters (default `STILL CODING…`; `""` hides it). |
+| `chip`, `chipAt` | Optional amber chip, up to 26 characters. |
+
+```json
+{"id": "hook", "type": "lidshut", "claim": "Sarado ang laptop. *Nagko-code pa rin.*", "lines": ["fix invoice date…"],
+ "shutAt": "c0+1.3", "stampAt": "c0+2.6", "chip": "☁️ Cloud session", "chipAt": "c1", "captions": ["Sarado na.", "Cloud session lang."]}
+```
+
+#### `repopick`: the Code tab on a phone, a repo list, one row picked, the task types into the composer, Send
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional label above the phone, up to 22 characters (default `📱 CLAUDE APP · CODE TAB`). |
+| `repos` | 2 to 4 repository names, up to 22 characters; exactly one is `{"name", "pick": true}`. `pickAt` sets when it is picked. |
+| `branch` | Optional branch chip, up to 12 characters (default `main`). |
+| `prompt` | 1 to 4 task lines, up to 30 characters each. Strings or `{"text", "at"}`. |
+| `mode` | Optional permission-mode chip, up to 16 characters (default `Accept edits`). |
+| `sendAt`, `sent` | When Send is tapped, and the chip that pops after (up to 24, default `☁️ Running in the cloud`). |
+| `chip`, `chipAt` | Optional amber chip under the phone, up to 26 characters. A baby's hand holds the side of the phone. |
+
+```json
+{"id": "task", "type": "repopick", "repos": [{"name": "invoice-app", "pick": true}, "family-site"], "pickAt": "c1",
+ "prompt": ["Fix the date format bug", {"text": "Add a test for it.", "at": "c2"}], "sendAt": "c3",
+ "captions": ["Code tab.", "Pili ng repo.", "Type the task.", "Send."]}
+```
+
+#### `strollerwalk`: a cloud session panel whose steps tick while a dad walks the stroller down a scrolling street
+
+| Field | Meaning |
+| --- | --- |
+| `steps` | 2 to 4 steps in the cloud panel, up to 22 characters each, ticked one by one. Strings or `{"text", "at"}`. |
+| `sky` | Optional label on the street, up to 22 characters (default `☀️ Morning walk`). |
+| `home` | Optional label under the house with the shut laptop, up to 18 characters. |
+| `chip`, `chipAt` | Optional amber chip, up to 26 characters. |
+
+```json
+{"id": "walk", "type": "strollerwalk", "steps": ["Cloning the repo", {"text": "Pushing a branch", "at": "c1"}],
+ "home": "💻 Laptop: sarado", "chip": "📱 Phone sa bulsa", "chipAt": "c0+1", "captions": ["Lakad muna.", "Tuloy sa cloud."]}
+```
+
+#### `branchcard`: back at the desk, the pushed branch, a Changes row counting up, diff lines, Create PR tapped, chips
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional label above the card, up to 22 characters (default `💻 BACK AT THE DESK`). |
+| `branch` | The pushed branch, up to 26 characters. |
+| `added`, `removed` | Optional line counts (0 to 9999) shown on the Changes row. |
+| `diff` | 1 to 4 diff lines, up to 28 characters, each starting with `+` or `-`. Strings or `{"text", "at"}`. |
+| `button`, `tapAt`, `done` | Button label (up to 12, default `Create PR`), when it is tapped, and the chip after (up to 16, default `✓ PR created`). |
+| `chips` | Optional 1 to 3 chips under the card, up to 30 characters (the first is amber). Strings or `{"text", "at"}`. |
+
+```json
+{"id": "back", "type": "branchcard", "branch": "claude/fix-invoice-date", "added": 24, "removed": 3,
+ "diff": ["- return d.toString()", "+ return formatDate(d)"], "tapAt": "c1", "chips": ["💳 Pro, Max, Ultra o Team"],
+ "captions": ["May branch na.", "Create PR."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

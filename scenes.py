@@ -30,6 +30,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "phonepeek", "qrbeam", "approvetap", "laptopawake",
                "packmyth", "cartnight", "shotpick", "unitrank",
                "nightfeed", "watchloop", "firstping", "okfirst",
+               "lidshut", "repopick", "strollerwalk", "branchcard",
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
@@ -168,6 +169,10 @@ REQUIRED = {
     "watchloop": ["prompt", "apps"],
     "firstping": ["banner", "items"],
     "okfirst": ["subject", "lines"],
+    "lidshut": ["claim"],
+    "repopick": ["repos", "prompt"],
+    "strollerwalk": ["steps"],
+    "branchcard": ["branch", "diff"],
     "minutedial": ["big", "ask"],
     "matcry": ["name"],
     "musclemap": ["parts"],
@@ -322,6 +327,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "firstping.sky": 20, "firstping.from": 14, "firstping.banner": 28, "firstping.title": 18, "firstping.items": (2, 4), "firstping.item": 28,
     "okfirst.tag": 26, "okfirst.to": 18, "okfirst.subject": 26, "okfirst.lines": (1, 3), "okfirst.line": 30, "okfirst.word": 12,
     "okfirst.ask": 20, "okfirst.stamp": 10, "okfirst.plan": 24, "okfirst.meter": 22,
+    "lidshut.claim": 42, "lidshut.lines": (1, 4), "lidshut.line": 22, "lidshut.stamp": 18, "lidshut.chip": 26,
+    "repopick.title": 22, "repopick.repos": (2, 4), "repopick.repo": 22, "repopick.branch": 12, "repopick.prompt": (1, 4),
+    "repopick.line": 30, "repopick.mode": 16, "repopick.sent": 24, "repopick.chip": 26,
+    "strollerwalk.sky": 22, "strollerwalk.steps": (2, 4), "strollerwalk.step": 22, "strollerwalk.home": 18, "strollerwalk.chip": 26,
+    "branchcard.title": 22, "branchcard.branch": 26, "branchcard.diff": (1, 4), "branchcard.line": 28, "branchcard.button": 12,
+    "branchcard.done": 16, "branchcard.chips": (1, 3), "branchcard.chip": 30,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -1916,6 +1927,70 @@ def check_okfirst(scene, c):
     c.text(scene, "meter", "", LIMITS["okfirst.meter"], required=False)
 
 
+# ---------- AI Dad Hack #14 (ep114, Claude Code cloud session with the laptop shut): lidshut, repopick, strollerwalk, branchcard ----------
+def check_lidshut(scene, c):
+    """A bold-claim hook: the claim rises word by word; a doodle laptop shows a few code lines, then its lid slams shut
+    (shutAt) and it rests with z's; above it a cloud with two gears keeps turning and a "still coding" stamp slams on
+    (stampAt); an optional chip pops (chipAt)."""
+    c.text(scene, "claim", "", LIMITS["lidshut.claim"])
+    if "lines" in scene:
+        _line_items(c, scene, "lines", LIMITS["lidshut.lines"], LIMITS["lidshut.line"])
+    c.text(scene, "stamp", "", LIMITS["lidshut.stamp"], required=False)
+    c.text(scene, "chip", "", LIMITS["lidshut.chip"], required=False)
+
+
+def check_repopick(scene, c):
+    """Starting a cloud task one-handed: a phone on the Code tab; a repository list drops in and one row is picked
+    (pickAt, the row with "pick": true), a branch chip; the task types into the composer line by line, a mode chip, and
+    Send is tapped (sendAt); a baby's hand holds the other side of the phone frame; optional chip (chipAt)."""
+    c.text(scene, "title", "", LIMITS["repopick.title"], required=False)
+    repos = c.entries(scene, "repos", "", LIMITS["repopick.repos"])
+    picked = 0
+    for i, r in enumerate(repos):
+        name = r.get("name") if isinstance(r, dict) else r
+        if not is_text(name) or len(name) > LIMITS["repopick.repo"]:
+            c.error(f"repos[{i}]", f"must be text up to {LIMITS['repopick.repo']} characters (or {{\"name\": ..., \"pick\": true}})")
+        if isinstance(r, dict) and r.get("pick"):
+            picked += 1
+    if repos and picked != 1:
+        c.error("repos", 'mark exactly one repository with "pick": true')
+    c.text(scene, "branch", "", LIMITS["repopick.branch"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["repopick.prompt"], LIMITS["repopick.line"])
+    c.text(scene, "mode", "", LIMITS["repopick.mode"], required=False)
+    c.text(scene, "sent", "", LIMITS["repopick.sent"], required=False)
+    c.text(scene, "chip", "", LIMITS["repopick.chip"], required=False)
+
+
+def check_strollerwalk(scene, c):
+    """The walk while it runs: a morning street; a dad's arm pushes a stroller (a baby girl with a bow peeks out) that
+    rolls in place while the street scrolls; the phone pokes out of a pocket; above, a cloud VM with turning gears and a
+    step list that ticks one by one; a small house with the laptop shut and z's; optional sky label and chip (chipAt)."""
+    c.text(scene, "sky", "", LIMITS["strollerwalk.sky"], required=False)
+    _line_items(c, scene, "steps", LIMITS["strollerwalk.steps"], LIMITS["strollerwalk.step"])
+    c.text(scene, "home", "", LIMITS["strollerwalk.home"], required=False)
+    c.text(scene, "chip", "", LIMITS["strollerwalk.chip"], required=False)
+
+
+def check_branchcard(scene, c):
+    """Back at the desk: a browser card with the pushed branch, a Changes card whose +/- counts pop in, diff lines
+    (green "+", red "-") slide in, a Create PR button is tapped (tapAt) and a "done" chip pops; then 1 to 3
+    chips (plan, requirement, usage) drop in under the card, the first one amber."""
+    c.text(scene, "title", "", LIMITS["branchcard.title"], required=False)
+    c.text(scene, "branch", "", LIMITS["branchcard.branch"])
+    for i, d in enumerate(c.entries(scene, "diff", "", LIMITS["branchcard.diff"])):
+        text = d.get("text") if isinstance(d, dict) else d
+        if not is_text(text) or len(text) > LIMITS["branchcard.line"] or text[0] not in "+-":
+            c.error(f"diff[{i}]", f"must be text up to {LIMITS['branchcard.line']} characters starting with + or - (or {{\"text\", \"at\"}})")
+    for key in ("added", "removed"):
+        v = scene.get(key)
+        if v is not None and (not isinstance(v, int) or isinstance(v, bool) or not 0 <= v <= 9999):
+            c.error(key, "must be a whole number from 0 to 9999")
+    c.text(scene, "button", "", LIMITS["branchcard.button"], required=False)
+    c.text(scene, "done", "", LIMITS["branchcard.done"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["branchcard.chips"], LIMITS["branchcard.chip"])
+
+
 # ---------- Dad Lesson #7 (ep207, tummy time): minutedial, matcry, musclemap, tummyclock, trickgrid, awakerule, headcheck, matrefs, chesthug ----------
 MUSCLE_PARTS = ("neck", "shoulder", "arm")
 TRICK_ICONS = ("chest", "towel", "toy", "diaper")
@@ -2049,6 +2124,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "phonepeek": check_phonepeek, "qrbeam": check_qrbeam, "approvetap": check_approvetap, "laptopawake": check_laptopawake,
           "packmyth": check_packmyth, "cartnight": check_cartnight, "shotpick": check_shotpick, "unitrank": check_unitrank,
           "nightfeed": check_nightfeed, "watchloop": check_watchloop, "firstping": check_firstping, "okfirst": check_okfirst,
+          "lidshut": check_lidshut, "repopick": check_repopick, "strollerwalk": check_strollerwalk, "branchcard": check_branchcard,
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug}
 
 

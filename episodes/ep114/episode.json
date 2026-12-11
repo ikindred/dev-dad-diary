@@ -1,0 +1,579 @@
+{
+  "number": 114,
+  "title": "AI Dad Hack #14: Laptop shut, Claude still coding (a cloud session from the Claude app)",
+  "series": "adh",
+  "seriesNumber": 14,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Sarado ang laptop. *Nagko-code pa rin.*",
+    "note": "Claude Code cloud session · Pro, Max, Ultra, Team"
+  },
+  "caption": "Laptop shut, Kyra on one arm. In the Claude app's Code tab I picked my GitHub repo, typed one task and went for a walk. It ran in the cloud and pushed a branch for me to review. Claude Pro, Max, Ultra or Team; GitHub connected once at claude.ai/code.\n\nPrompt:\n\"Fix the date format bug on the invoice page. Add a test for it. Push a branch when tests pass.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "stamp",
+      "hook.c0+1.3",
+      0.4
+    ],
+    [
+      "stamp",
+      "hook.c0+2.6",
+      0.5
+    ],
+    [
+      "ding",
+      "hook.c1+0.4",
+      0.3
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c0+2.6",
+      0.4
+    ],
+    [
+      "whoosh",
+      "task-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "task.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "task.c2+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "task.c2+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "task.c2+2.2",
+      0.4
+    ],
+    [
+      "pop",
+      "task.c2+3.1",
+      0.4
+    ],
+    [
+      "pop",
+      "task.c3",
+      0.4
+    ],
+    [
+      "ding",
+      "task.c0+1",
+      0.3
+    ],
+    [
+      "pop",
+      "task+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "task.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "walk-0.15",
+      0.3
+    ],
+    [
+      "ding",
+      "walk.c0+1",
+      0.3
+    ],
+    [
+      "pop",
+      "walk.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "walk.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "walk.c2+1",
+      0.4
+    ],
+    [
+      "pop",
+      "walk.c2+2",
+      0.4
+    ],
+    [
+      "pop",
+      "walk+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "walk.c1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "back-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "back.c0+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "back.c0+1.9",
+      0.4
+    ],
+    [
+      "pop",
+      "back.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "back.c1+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "back.c2+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "back.c2+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "back.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "back+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "back.c2+1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "lidshut",
+      "claim": "Sarado ang laptop. *Nagko-code pa rin.*",
+      "lines": [
+        "fix invoice date…",
+        "add test…",
+        "push branch…"
+      ],
+      "shutAt": "c0+1.3",
+      "stamp": "STILL CODING…",
+      "stampAt": "c0+2.6",
+      "chip": "☁️ Cloud session",
+      "chipAt": "c1+0.4",
+      "captions": [
+        {
+          "say": "Sarado na yung laptop ko. Pero si Claude? Nagko-code pa rin.",
+          "show": "Sarado na ang laptop. *Si Claude? Nagko-code pa rin.*"
+        },
+        {
+          "say": "[chuckles] Hindi magic 'yan. Cloud session lang.",
+          "show": "Hindi magic. *Cloud session lang.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+2.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "task",
+      "type": "repopick",
+      "transition": "fade",
+      "repos": [
+        {
+          "name": "invoice-app",
+          "pick": true
+        },
+        "family-site",
+        "dotfiles"
+      ],
+      "branch": "main",
+      "pickAt": "c1+0.3",
+      "prompt": [
+        {
+          "text": "Fix the date format bug",
+          "at": "c2+0.3"
+        },
+        {
+          "text": "on the invoice page.",
+          "at": "c2+1.2"
+        },
+        {
+          "text": "Add a test for it.",
+          "at": "c2+2.2"
+        },
+        {
+          "text": "Push a branch when tests pass.",
+          "at": "c2+3.1"
+        }
+      ],
+      "mode": "Accept edits",
+      "sendAt": "c3",
+      "sent": "☁️ Running in the cloud",
+      "chip": "🍼 Kyra sa kabilang braso",
+      "chipAt": "c0+1",
+      "captions": [
+        {
+          "say": "Morning, buhat ko si Kyra. Isang kamay lang: Claude app, Code tab.",
+          "show": "Buhat si Kyra. *Claude app, Code tab.*"
+        },
+        {
+          "say": "Pili ng GitHub repo.",
+          "show": "Pili ng *GitHub repo.*"
+        },
+        {
+          "say": "Type ko: fix the date bug sa invoice page, add a test, push a branch.",
+          "show": "*Fix the date bug, add a test, push a branch.*"
+        },
+        {
+          "say": "Send.",
+          "show": "*Send.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c3"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "type": "strollerwalk",
+      "transition": "fade",
+      "sky": "☀️ Morning walk",
+      "home": "💻 Laptop: sarado",
+      "chip": "📱 Phone sa bulsa",
+      "chipAt": "c0+1",
+      "steps": [
+        {
+          "text": "Cloning the repo",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "Fixing the date bug",
+          "at": "c2"
+        },
+        {
+          "text": "Running tests",
+          "at": "c2+1"
+        },
+        {
+          "text": "Pushing a branch",
+          "at": "c2+2"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Tapos, bulsa na ang phone. Lakad muna kami ni Kyra.",
+          "show": "Bulsa ang phone. *Lakad muna kami ni Kyra.*"
+        },
+        {
+          "say": "Sa cloud siya tumatakbo, hindi sa laptop ko. Kaya kahit sarado, tuloy.",
+          "show": "Sa cloud tumatakbo, *hindi sa laptop ko.*"
+        },
+        {
+          "say": "Clone ng repo, ayos ng code, test, tapos push ng branch.",
+          "show": "Clone, ayos, test, *push ng branch.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-wave.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "branchcard",
+      "transition": "fade",
+      "branch": "claude/fix-invoice-date",
+      "added": 24,
+      "removed": 3,
+      "diff": [
+        {
+          "text": "- return d.toString()",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "+ return formatDate(d)",
+          "at": "c0+1.9"
+        },
+        {
+          "text": "+ test: shows Dec 11, 2026",
+          "at": "c1"
+        }
+      ],
+      "tapAt": "c1+1.2",
+      "chips": [
+        {
+          "text": "💳 Pro, Max, Ultra o Team",
+          "at": "c2+1.2"
+        },
+        {
+          "text": "🔗 Repo sa GitHub",
+          "at": "c2+0.2"
+        },
+        {
+          "text": "⚡ Kasama sa usage limits",
+          "at": "c3"
+        }
+      ],
+      "captions": [
+        {
+          "say": "[happy sigh] Pagbalik ko sa laptop, may branch na.",
+          "show": "Pagbalik ko, *may branch na.*"
+        },
+        {
+          "say": "Check ko yung changes, tapos Create PR.",
+          "show": "Check ng changes, *then Create PR.*"
+        },
+        {
+          "say": "Kailangan naka-GitHub yung repo, at Claude Pro, Max, Ultra o Team.",
+          "show": "Repo sa *GitHub,* plan na *Pro, Max, Ultra o Team.*"
+        },
+        {
+          "say": "Kasama sa usage limits mo. Walang hiwalay na bayad sa cloud.",
+          "show": "Kasama sa usage. *Walang extra na bayad sa cloud.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2+1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Setup + prompt in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the task you'd hand off."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Setup is in the caption.",
+          "show": "Setup is *in the caption.*"
+        },
+        {
+          "say": "Anong coding task ang ipapasa mo kay Claude bago mag-lakad? Comment below.",
+          "show": "*Anong task ang ipapasa mo?* Comment below."
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-11",
+    "worksIn": "Claude Code cloud sessions: start from the Code tab in the Claude app (iOS or Android), claude.ai/code, the Desktop app (Cloud) or `claude --cloud`. Pro, Max, Ultra and Team plans, and Enterprise users with a seat that includes Claude Code (not Free). One-time setup: connect GitHub at claude.ai/code (install the Claude GitHub App on private repos); Pro/Max/Ultra get a Default cloud environment automatically. Review the diff and Create PR from the session's Changes card at claude.ai/code",
+    "sources": [
+      {
+        "title": "Claude Code docs: Get started with Claude Code in the cloud (plans, start from the mobile app, select repo and branch, permission modes, push branch, Changes card, Create PR, usage limits)",
+        "url": "https://code.claude.com/docs/en/web-quickstart"
+      },
+      {
+        "title": "Claude Code docs: Use Claude Code in the cloud (keeps running after you close your laptop, start from the Code tab, usage limits, no separate charge for the cloud VM, review changes)",
+        "url": "https://code.claude.com/docs/en/claude-code-on-the-web"
+      },
+      {
+        "title": "Claude Code docs: Claude Code on mobile (Code tab, select repo and branch, describe the task and submit, continues after you put your phone away)",
+        "url": "https://code.claude.com/docs/en/mobile"
+      },
+      {
+        "title": "Claude Code docs: Feature availability (plan table: cloud sessions and Claude Code on mobile on Pro, Max, Ultra, Team, Enterprise; not Free)",
+        "url": "https://code.claude.com/docs/en/feature-availability"
+      }
+    ],
+    "claims": [
+      "A Claude Code cloud session runs on cloud infrastructure (Anthropic-managed by default), not on your laptop",
+      "You can start one from the Code tab in the Claude app on your phone: pick a GitHub repository and branch, type the task, submit",
+      "The session keeps running after you close your laptop and after you put your phone away",
+      "Claude clones the repository into an isolated VM, makes the changes, runs tests and checks its work, then pushes a branch for you to review",
+      "Back at the laptop (claude.ai/code), the session's Changes card shows the added/removed line counts, opens the diff, and Create PR creates the pull request",
+      "Cloud sessions are available on Pro, Max, Ultra and Team plans (and Enterprise users with a seat that includes Claude Code); not Free",
+      "The repository has to be on GitHub, connected once at claude.ai/code (private repos need the Claude GitHub App)",
+      "Cloud sessions count toward your plan's usage limits; there is no separate charge for the cloud VM",
+      "Accept edits is one of the permission modes a cloud session offers",
+      "The repository names, branch name, diff lines and line counts are sample illustrations; no real client or repo; ChatGPT not claimed; no free-plan claim; no notification, speed or accuracy claim"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-11",
+      "result": "CONFIRMED WITH FIXES (fix applied). A separate agent re-read code.claude.com docs/en/web-quickstart (plans Pro, Max, Ultra, Team plus Enterprise seats with Claude Code; start from the Code tab in the Claude mobile app and pick the repo; Claude clones into an isolated VM, changes, runs tests, checks its work and pushes a branch; Accept edits, Plan and Auto modes; Changes card with +/- counts, diff, Create PR; GitHub connected once at claude.ai/code, private repos need the Claude GitHub App; counts toward plan usage limits with no separate charge for the cloud VM), docs/en/claude-code-on-the-web (keeps running after you close your laptop; review at claude.ai/code; push and PR need GitHub), docs/en/mobile (Code tab: select repo and branch, describe and submit; continues after you put your phone away) and docs/en/feature-availability (plan table, Free not listed). Repo, branch, diff and counts are samples; no ChatGPT, Free, notification, speed or accuracy claim. Fix applied: the caption now says GitHub is connected once at claude.ai/code (the outro points to the caption for setup). Pinned comment: private repos need the Claude GitHub App; on Team an Owner turns on the GitHub connector; Enterprise works with a Claude Code seat; tests that need extra installs may need a setup script."
+    }
+  }
+}
