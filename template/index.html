@@ -1419,6 +1419,80 @@
       .lpa-row b { flex: none; width: 46px; height: 46px; border: 4px solid var(--ink); border-radius: 12px; color: #fff; font-size: 30px; line-height: 38px; text-align: center; background: #fff; }
       .lpa-plan { position: absolute; left: 50px; top: 1090px; }
       .lpa-plan b { display: inline-block; padding: 10px 28px; border: 4px solid var(--ink); border-radius: 30px; background: var(--amber); font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      /* ---------- AI Dad Hack #12 (ep112, price per piece before the 12.12 sale): packmyth, cartnight, shotpick, unitrank ---------- */
+      .pkm-ask { position: absolute; left: 50px; right: 50px; top: 300px; text-align: center; font-size: 84px; font-weight: 800; line-height: 1.06; }
+      .pkm-ask .w { display: inline-block; } .pkm-ask .w.ac { color: var(--teal); } .pkm-ask .w.it { color: var(--coral); }
+      .pkm-stage { position: absolute; left: 60px; top: 520px; width: 960px; height: 560px; }
+      .pkm-pk { position: absolute; bottom: 92px; opacity: 0; }
+      .pkm-pk svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+      .pkm-pk.pkm-s { left: 90px; width: 250px; height: 290px; }
+      .pkm-pk.pkm-b { left: 520px; width: 350px; height: 420px; }
+      .pkm-lb { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font-size: 38px; font-weight: 800; white-space: nowrap; }
+      .pkm-pk.pkm-b .pkm-lb { font-size: 48px; bottom: 50px; }
+      .pkm-tag { position: absolute; right: -40px; top: -30px; width: 150px; height: 150px; border: 5px solid var(--ink); border-radius: 50%; background: var(--amber); font-size: 32px; font-weight: 800; line-height: 140px; text-align: center; white-space: nowrap; opacity: 0; }
+      .pkm-beam { position: absolute; left: 40px; bottom: 70px; width: 880px; height: 22px; border: 5px solid var(--ink); border-radius: 12px; background: #cfe6e8; opacity: 0; }
+      .pkm-base { position: absolute; left: 430px; bottom: 0; width: 100px; height: 74px; opacity: 0; }
+      .pkm-stamp { position: absolute; left: 470px; top: 150px; padding: 10px 26px; border: 8px solid var(--coral); border-radius: 18px; background: rgba(255, 253, 246, .92); color: var(--coral); font-size: 60px; font-weight: 800; white-space: nowrap; letter-spacing: .02em; opacity: 0; }
+      .pkm-chip { position: absolute; left: 0; right: 0; top: 1100px; text-align: center; }
+      .pkm-chip b { display: inline-block; padding: 10px 28px; border: 4px solid var(--ink); border-radius: 30px; background: #fff; font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .ctn-sky { position: absolute; left: 50px; top: 290px; width: 980px; height: 170px; border: 5px solid var(--ink); border-radius: 30px; background: #23304f; overflow: hidden; opacity: 0; }
+      .ctn-sky svg { position: absolute; left: 0; top: 0; width: 980px; height: 170px; }
+      .ctn-badge { position: absolute; left: 200px; top: 28px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; background: var(--amber); font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .ctn-cd { position: absolute; left: 216px; top: 104px; font-family: "JetBrains Mono", monospace; font-size: 30px; color: #f7d37a; white-space: nowrap; }
+      .ctn-cdn { position: relative; display: inline-block; width: 160px; height: 40px; vertical-align: top; font-weight: 500; }
+      .ctn-cdn span { position: absolute; left: 0; top: 0; opacity: 0; }
+      .ctn-ph { position: absolute; left: 60px; top: 500px; width: 640px; height: 680px; border: 6px solid var(--ink); border-radius: 48px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .ctn-hd { height: 78px; display: flex; align-items: center; justify-content: center; border-bottom: 4px solid var(--ink); font-size: 34px; font-weight: 800; }
+      .ctn-rows { position: absolute; left: 20px; right: 20px; top: 96px; }
+      .ctn-row { display: flex; align-items: center; gap: 16px; height: 140px; border-bottom: 3px dashed #cfccc4; opacity: 0; }
+      .ctn-row svg { flex: none; width: 84px; height: 100px; }
+      .ctn-ck { flex: none; width: 40px; height: 40px; border: 4px solid var(--ink); border-radius: 10px; background: var(--teal); color: #fff; font-size: 28px; line-height: 32px; text-align: center; }
+      .ctn-nm { flex: 1; min-width: 0; }
+      .ctn-nm b { display: block; font-size: 34px; font-weight: 800; white-space: nowrap; }
+      .ctn-nm small { display: block; font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--muted); white-space: nowrap; }
+      .ctn-pr { flex: none; font-size: 40px; font-weight: 800; color: var(--coral); white-space: nowrap; }
+      .ctn-flash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #fff; opacity: 0; }
+      .ctn-toast { position: absolute; left: 40px; right: 40px; bottom: 30px; padding: 12px 18px; border: 4px solid var(--ink); border-radius: 22px; background: #15191c; color: #fffdf6; font-size: 30px; font-weight: 800; text-align: center; white-space: nowrap; opacity: 0; }
+      .ctn-chip { position: absolute; left: 740px; top: 620px; width: 280px; padding: 16px 14px; border: 4px solid var(--ink); border-radius: 26px; background: #fff; box-shadow: 4px 5px 0 var(--ink); font-size: 36px; font-weight: 800; line-height: 1.15; text-align: center; opacity: 0; }
+      .spk-ph { position: absolute; left: 90px; top: 290px; width: 700px; height: 890px; border: 6px solid var(--ink); border-radius: 52px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .spk-hd { height: 80px; display: flex; align-items: center; justify-content: center; border-bottom: 4px solid var(--ink); font-size: 32px; font-weight: 800; color: var(--coral); }
+      .spk-tx { position: absolute; left: 22px; right: 22px; top: 110px; padding: 14px 18px; border: 4px solid transparent; border-radius: 26px; font-family: "JetBrains Mono", monospace; font-size: 27px; line-height: 1.42; }
+      .spk-l { white-space: nowrap; color: #8a5a10; font-weight: 700; opacity: 0; }
+      .spk-sent { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-family: "Shantell Sans", sans-serif; font-size: 26px; font-weight: 800; color: #0b6e75; opacity: 0; }
+      .spk-grid { position: absolute; left: 30px; right: 30px; top: 110px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; opacity: 0; }
+      .spk-th { position: relative; height: 230px; border: 4px solid var(--ink); border-radius: 16px; overflow: hidden; }
+      .spk-th svg { width: 100%; height: 100%; }
+      .spk-th b { position: absolute; right: 8px; top: 8px; width: 48px; height: 48px; border: 4px solid var(--ink); border-radius: 50%; background: var(--teal); color: #fff; font-size: 30px; line-height: 40px; text-align: center; opacity: 0; }
+      .spk-think { position: absolute; left: 22px; top: 420px; display: flex; align-items: center; gap: 14px; padding: 14px 24px; border: 4px solid var(--ink); border-radius: 26px 26px 26px 6px; background: #fdf3df; font-size: 30px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .spk-think i { width: 14px; height: 14px; border-radius: 50%; background: var(--coral); }
+      .spk-sheet { position: absolute; left: 0; right: 0; bottom: 120px; padding: 14px 24px 18px; border-top: 5px solid var(--ink); border-radius: 34px 34px 0 0; background: #fdf3df; opacity: 0; }
+      .spk-opt { display: flex; align-items: center; gap: 18px; height: 84px; padding: 0 18px; border-radius: 20px; font-size: 36px; font-weight: 800; white-space: nowrap; }
+      .spk-cmp { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 96px; border: 4px solid #cfccc4; border-radius: 30px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: #fff; }
+      .spk-plus { flex: none; width: 66px; height: 66px; border: 4px solid var(--ink); border-radius: 50%; font-size: 46px; font-weight: 800; line-height: 56px; text-align: center; background: #fff; }
+      .spk-file { flex: none; display: flex; align-items: center; gap: 10px; height: 66px; padding: 0 16px; border: 4px solid var(--ink); border-radius: 16px; background: #fdf3df; font-family: "JetBrains Mono", monospace; font-size: 24px; white-space: nowrap; opacity: 0; }
+      .spk-file svg { width: 40px; height: 52px; }
+      .spk-ph-sp { flex: 1; font-size: 26px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+      .spk-go { flex: none; width: 66px; height: 66px; border: 4px solid var(--ink); border-radius: 50%; background: var(--coral); color: #fff; font-size: 42px; font-weight: 800; line-height: 58px; text-align: center; }
+      .spk-fly { position: absolute; left: 0; top: 0; width: 196px; height: 230px; border: 4px solid var(--ink); border-radius: 16px; overflow: hidden; opacity: 0; pointer-events: none; }
+      .spk-fly svg { width: 100%; height: 100%; }
+      .spk-tap { position: absolute; left: 0; top: 0; width: 70px; height: 70px; border: 6px solid var(--coral); border-radius: 50%; opacity: 0; pointer-events: none; }
+      .spk-chip { position: absolute; left: 815px; top: 560px; width: 215px; padding: 14px 12px; border: 4px solid var(--ink); border-radius: 22px; background: var(--amber); box-shadow: 4px 5px 0 var(--ink); font-size: 32px; font-weight: 800; line-height: 1.15; text-align: center; opacity: 0; }
+      .urk-tag { position: absolute; left: 0; right: 0; top: 296px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 32px; color: var(--teal); letter-spacing: .08em; opacity: 0; }
+      .urk-card { position: absolute; left: 50px; right: 50px; top: 360px; border: 5px solid var(--ink); border-radius: 34px; background: #fff; box-shadow: 10px 12px 0 var(--ink); padding: 22px 28px 26px; opacity: 0; }
+      .urk-ti { font-size: 42px; font-weight: 800; margin-bottom: 10px; white-space: nowrap; }
+      .urk-row { position: relative; padding: 16px 18px 18px; margin-top: 12px; border: 4px solid transparent; border-radius: 24px; opacity: 0; }
+      .urk-top { display: flex; align-items: baseline; gap: 16px; }
+      .urk-rk { flex: none; width: 52px; height: 52px; border: 4px solid var(--ink); border-radius: 50%; background: #fff; font-size: 30px; font-weight: 800; line-height: 44px; text-align: center; align-self: center; }
+      .urk-nm { flex: none; font-size: 38px; font-weight: 800; white-space: nowrap; }
+      .urk-mt { flex: 1; font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--muted); white-space: nowrap; }
+      .urk-per { flex: none; font-size: 46px; font-weight: 800; white-space: nowrap; }
+      .urk-per small { font-size: 26px; color: var(--muted); }
+      .urk-trk { position: relative; height: 34px; margin: 12px 0 0 68px; border: 4px solid var(--ink); border-radius: 17px; background: #f4f1ea; overflow: hidden; }
+      .urk-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--amber); transform-origin: left center; }
+      .urk-flag { position: absolute; right: 18px; top: -26px; padding: 2px 16px; border: 4px solid var(--coral); border-radius: 20px; background: #fff; color: var(--coral); font-size: 26px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .urk-best { position: absolute; right: 18px; top: -30px; padding: 4px 18px; border: 4px solid var(--ink); border-radius: 22px; background: #3fae6a; color: #fff; font-size: 30px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .urk-note { position: absolute; left: 60px; right: 60px; top: 1090px; text-align: center; }
+      .urk-note b { display: inline-block; padding: 10px 26px; border: 4px solid var(--ink); border-radius: 30px; background: #fff; font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 500; white-space: nowrap; opacity: 0; }
     </style>
   </head>
   <body>
@@ -4845,6 +4919,195 @@ __AUDIO__
         });
         if (sc.plan) { const c = box.querySelector(".lpa-plan b"); c.textContent = sc.plan; tl.fromTo(c, { opacity: 0, scale: 0.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.planAt ?? L * 0.8)); }
       };
+      // ---------- AI Dad Hack #12 (ep112, price per piece before the 12.12 sale): packmyth, cartnight, shotpick, unitrank ----------
+      // a doodle diaper pack: a soft bag with a crimped top, a handle slot, a baby face on the front and a label band
+      const PACKSVG = (fill) => '<svg viewBox="0 0 250 290" preserveAspectRatio="none"><g stroke="#15191c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
+        + '<path d="M22 40 L40 22 L60 40 L80 22 L100 40 L125 22 L150 40 L170 22 L190 40 L210 22 L228 40 L236 270 Q125 286 14 270 Z" fill="' + fill + '"/>'
+        + '<rect x="95" y="52" width="60" height="18" rx="9" fill="#fffdf6"/>'
+        + '<circle cx="125" cy="132" r="42" fill="#f2c9a0"/><circle cx="111" cy="128" r="5" fill="#15191c" stroke="none"/><circle cx="139" cy="128" r="5" fill="#15191c" stroke="none"/>'
+        + '<path d="M114 148 q11 9 22 0" fill="none" stroke-width="5"/><path d="M118 92 q7 -10 14 0" fill="none" stroke-width="5"/>'
+        + '<rect x="30" y="196" width="190" height="62" rx="14" fill="#fffdf6"/></g></svg>';
+
+      // packmyth: a myth hook; the question rises word by word, a small and a big diaper pack drop onto a balance beam (the
+      // big one with a starburst tag that spins in), the beam tips toward the big pack and the tag wiggles, then a coral
+      // stamp slams across the big pack (stampAt), the beam swings back level, and a chip
+      BUILD.packmyth = (sc, box, t) => {
+        const L = sc.end - t;
+        box.innerHTML = '<div class="pkm-ask"></div><div class="pkm-stage"><div class="pkm-pk pkm-s">' + PACKSVG("#9fd3c7") + '<div class="pkm-lb"></div></div>'
+          + '<div class="pkm-pk pkm-b">' + PACKSVG("#f7d37a") + '<div class="pkm-lb"></div>' + (sc.tag ? '<div class="pkm-tag"></div>' : "") + '</div>'
+          + '<div class="pkm-beam"></div><svg class="pkm-base" viewBox="0 0 100 74"><path d="M50 4 L94 70 L6 70 Z" fill="#e2735a" stroke="#15191c" stroke-width="6" stroke-linejoin="round"/></svg>'
+          + (sc.stamp ? '<div class="pkm-stamp"></div>' : "") + '</div>' + (sc.chip ? '<div class="pkm-chip"><b></b></div>' : "");
+        const words = headline(part(box, "pkm-ask"), sc.ask);
+        words.forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.32, ease: "back.out(2)" }, t + 0.1 + i * 0.09));
+        const [s, b] = box.querySelectorAll(".pkm-pk"), beam = part(box, "pkm-beam"), base = part(box, "pkm-base");
+        s.querySelector(".pkm-lb").textContent = sc.packs[0]; b.querySelector(".pkm-lb").textContent = sc.packs[1];
+        tl.fromTo([beam, base], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, t + 0.3);
+        tl.fromTo(s, { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: 0.45, ease: "bounce.out" }, t + 0.5);
+        tl.fromTo(b, { opacity: 0, y: -320 }, { opacity: 1, y: 0, duration: 0.5, ease: "bounce.out" }, t + 0.85);
+        const stampAt = t + (sc.stampAt ?? L * 0.55), tip = t + 1.4;
+        // the beam (with both packs riding it) tips toward the big pack, rocks, then swings level when the stamp lands
+        [[beam, 0], [s, -1], [b, 1]].forEach(([n, side]) => {
+          if (side === 0) tl.fromTo(n, { rotation: 0 }, { rotation: 5, duration: 0.5, ease: "back.out(2)" }, tip);
+          else tl.fromTo(n, { y: 0 }, { y: side * 38, duration: 0.5, ease: "back.out(2)" }, tip);
+        });
+        for (let a = tip + 0.8; a < stampAt - 0.6; a += 1.4) tl.fromTo(beam, { rotation: 5 }, { rotation: 3.5, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        tl.to(beam, { rotation: 0, duration: 0.5, ease: "back.out(2)" }, stampAt + 0.2);
+        tl.to(s, { y: 0, duration: 0.5, ease: "back.out(2)" }, stampAt + 0.2);
+        tl.to(b, { y: 0, duration: 0.5, ease: "back.out(2)" }, stampAt + 0.2);
+        if (sc.tag) {
+          const tg = part(box, "pkm-tag"); tg.textContent = sc.tag;
+          tl.fromTo(tg, { opacity: 0, scale: 0.2, rotation: -90 }, { opacity: 1, scale: 1, rotation: 12, duration: 0.45, ease: "back.out(2.4)" }, t + 1.2);
+          for (let a = t + 1.9; a < stampAt - 0.3; a += 0.9) tl.fromTo(tg, { rotation: 12, scale: 1 }, { rotation: -6, scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a);
+          tl.to(tg, { opacity: 0.35, duration: 0.2 }, stampAt);
+        }
+        if (sc.stamp) {
+          const st = part(box, "pkm-stamp"); st.textContent = sc.stamp;
+          tl.fromTo(st, { opacity: 0, scale: 2.6, rotation: -24 }, { opacity: 1, scale: 1, rotation: -12, duration: 0.28, ease: "power4.in" }, stampAt - 0.28);
+          tl.fromTo(box.querySelector(".pkm-stage"), { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 3, ...NO }, stampAt);
+        }
+        if (sc.chip) { const c = box.querySelector(".pkm-chip b"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, t + (sc.chipAt ?? L * 0.8)); }
+      };
+
+      // cartnight: the cart the night before a sale; a night strip (moon, twinkling stars) with the sale badge and a
+      // countdown that ticks down; a phone shop cart where each item row (a pack doodle, name, pieces, price) slides in and
+      // its check pops; at snapAt a white screenshot flash, the phone dips, a "saved" toast; a thought chip beside it
+      BUILD.cartnight = (sc, box, t) => {
+        const L = sc.end - t, IT = sc.items, n = IT.length;
+        box.innerHTML = '<div class="ctn-sky"><svg viewBox="0 0 980 170"><g stroke="#15191c" stroke-width="4">'
+          + '<path class="ctn-moon" d="M110 40 a44 44 0 1 0 34 70 a35 35 0 1 1 -34 -70 z" fill="#f7d37a"/>'
+          + [[720, 40], [800, 110], [880, 54], [640, 120], [930, 128]].map(([x, y]) => '<path class="ctn-st" d="M' + x + ' ' + (y - 12) + ' L' + (x + 4) + ' ' + (y - 4) + ' L' + (x + 12) + ' ' + y + ' L' + (x + 4) + ' ' + (y + 4) + ' L' + x + ' ' + (y + 12) + ' L' + (x - 4) + ' ' + (y + 4) + ' L' + (x - 12) + ' ' + y + ' L' + (x - 4) + ' ' + (y - 4) + ' Z" fill="#fffdf6" stroke="none"/>').join("")
+          + '</g></svg><div class="ctn-badge"></div><div class="ctn-cd">⏳ <b class="ctn-cdn"></b></div></div>'
+          + '<div class="ctn-ph"><div class="ctn-hd">🛒 My cart</div><div class="ctn-rows"></div><div class="ctn-flash"></div><div class="ctn-toast">📸 Screenshot saved</div></div>'
+          + (sc.chip ? '<div class="ctn-chip"></div>' : "");
+        part(box, "ctn-badge").textContent = sc.badge || "⏰ Sale bukas";
+        const sky = part(box, "ctn-sky"), ph = part(box, "ctn-ph"), rows = part(box, "ctn-rows");
+        tl.fromTo(sky, { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.05);
+        tl.fromTo(ph, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.3);
+        box.querySelectorAll(".ctn-st").forEach((st, k) => { for (let a = t + 0.4 + k * 0.3; a < sc.end - 0.4; a += 1.5) tl.fromTo(st, { opacity: 1, scale: 1, svgOrigin: "0 0" }, { opacity: 0.25, duration: 0.35, yoyo: true, repeat: 1, ...NO }, a); });
+        tl.fromTo(box.querySelector(".ctn-moon"), { y: 6 }, { y: -6, duration: Math.max(1, L - 0.3), ease: "sine.inOut" }, t + 0.1);
+        // the countdown ticks down one second at a time (3:14:59, 3:14:58...)
+        const secs = Math.max(2, Math.floor(L)), start = 3 * 3600 + 15 * 60;
+        countUp(part(box, "ctn-cdn"), (e) => { const r = start - Math.round(secs * e); return pad2(Math.floor(r / 3600)) + ":" + pad2(Math.floor(r / 60) % 60) + ":" + pad2(r % 60); }, t, t + 0.4, secs, Math.min(60, secs));
+        IT.forEach((it, i) => {
+          const r = el("ctn-row", '<i class="ctn-ck">✓</i>' + PACKSVG(i % 2 ? "#9fd3c7" : "#f7d37a") + '<div class="ctn-nm"><b></b><small></small></div><div class="ctn-pr"></div>');
+          r.querySelector("b").textContent = it.name; r.querySelector("small").textContent = it.pcs; r.querySelector(".ctn-pr").textContent = it.price;
+          rows.appendChild(r);
+          const a = itemAt(it, sc, t, i, n, 0.9, 0.5);
+          tl.fromTo(r, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, a);
+          tl.fromTo(r.querySelector(".ctn-ck"), { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, a + 0.25);
+        });
+        const snap = t + (sc.snapAt ?? L * 0.8);
+        tl.fromTo(part(box, "ctn-flash"), { opacity: 0 }, { opacity: 0.95, duration: 0.08, yoyo: true, repeat: 1, ...NO }, snap);
+        tl.fromTo(ph, { scale: 1 }, { scale: 0.95, duration: 0.12, yoyo: true, repeat: 1, ...NO }, snap);
+        tl.fromTo(part(box, "ctn-toast"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, snap + 0.25);
+        if (sc.chip) { const c = part(box, "ctn-chip"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.chipAt ?? L * 0.6));
+          for (let a = t + (sc.chipAt ?? L * 0.6) + 0.8; a < sc.end - 0.4; a += 1.6) tl.fromTo(c, { y: 0 }, { y: -10, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a); }
+      };
+
+      // a phone screenshot of the cart, small: header bar, three rows with a pack block and a price bar
+      const CARTSHOT = '<svg viewBox="0 0 196 230" preserveAspectRatio="none"><rect width="196" height="230" fill="#fffdf6"/><rect width="196" height="34" fill="#15191c"/>'
+        + [56, 116, 176].map((y, k) => '<rect x="14" y="' + y + '" width="40" height="44" rx="6" fill="' + (k % 2 ? "#9fd3c7" : "#f7d37a") + '" stroke="#15191c" stroke-width="3"/><rect x="64" y="' + (y + 6) + '" width="80" height="10" rx="5" fill="#15191c"/><rect x="64" y="' + (y + 24) + '" width="50" height="8" rx="4" fill="#9b9b9b"/><rect x="150" y="' + (y + 12) + '" width="34" height="14" rx="6" fill="#e2735a"/>').join("") + '</svg>';
+      const GALLERY = ['<svg viewBox="0 0 196 230" preserveAspectRatio="none"><rect width="196" height="230" fill="#cfe6e8"/><circle cx="98" cy="110" r="46" fill="#f2c9a0" stroke="#15191c" stroke-width="5"/><path d="M80 104 h6 M110 104 h6 M86 128 q12 10 24 0" stroke="#15191c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84 60 q14 -12 28 0" fill="#e2735a" stroke="#15191c" stroke-width="4"/></svg>',
+        '<svg viewBox="0 0 196 230" preserveAspectRatio="none"><rect width="196" height="230" fill="#f7d37a"/><circle cx="150" cy="56" r="24" fill="#fffdf6"/><path d="M0 230 L70 120 L120 180 L150 150 L196 230 Z" fill="#3fae6a" stroke="#15191c" stroke-width="5"/></svg>',
+        null,
+        '<svg viewBox="0 0 196 230" preserveAspectRatio="none"><rect width="196" height="230" fill="#fdf3df"/><path d="M56 90 L140 90 L132 180 L64 180 Z" fill="#fff" stroke="#15191c" stroke-width="5"/><path d="M140 106 q26 0 22 26 q-4 20 -26 18" fill="none" stroke="#15191c" stroke-width="5"/></svg>',
+        '<svg viewBox="0 0 196 230" preserveAspectRatio="none"><rect width="196" height="230" fill="#23304f"/><path d="M120 60 a40 40 0 1 0 30 64 a32 32 0 1 1 -30 -64 z" fill="#f7d37a"/></svg>',
+        '<svg viewBox="0 0 196 230" preserveAspectRatio="none"><rect width="196" height="230" fill="#9fd3c7"/><rect x="40" y="70" width="116" height="100" rx="12" fill="#fffdf6" stroke="#15191c" stroke-width="5"/><path d="M60 100 h76 M60 124 h56 M60 148 h66" stroke="#15191c" stroke-width="5"/></svg>'];
+
+      // shotpick: the Claude app; a tap ring hits + (plusAt), a sheet rises with Camera / Photos / Files, Photos lights up
+      // (pickAt), a photo grid opens and the cart screenshot gets a check, the thumbnail flies down into the composer as a
+      // file chip (attachAt), the prompt types in line by line, Send (sendAt) lifts it into a sent bubble; a chip beside
+      BUILD.shotpick = (sc, box, t) => {
+        const L = sc.end - t, P = sc.prompt, n = P.length;
+        box.innerHTML = '<div class="spk-ph"><div class="spk-hd">Claude</div><div class="spk-tx"><div class="spk-sent"></div></div><div class="spk-grid"></div><div class="spk-think">Claude <i></i><i></i><i></i></div>'
+          + '<div class="spk-sheet">' + [["📷", "Camera"], ["🖼️", "Photos"], ["📁", "Files"]].map(([i, w]) => '<div class="spk-opt"><span>' + i + '</span><span>' + w + '</span></div>').join("") + '</div>'
+          + '<div class="spk-cmp"><div class="spk-plus">+</div><div class="spk-file">' + CARTSHOT.replace("<svg ", '<svg class="spk-fic" ') + '<span></span></div><div class="spk-ph-sp">Write a message…</div><div class="spk-go">↑</div></div>'
+          + '<div class="spk-fly">' + CARTSHOT + '</div><div class="spk-tap"></div></div>' + (sc.chip ? '<div class="spk-chip"></div>' : "");
+        const ph = part(box, "spk-ph"), sheet = part(box, "spk-sheet"), grid = part(box, "spk-grid"), tx = part(box, "spk-tx"), tap = part(box, "spk-tap");
+        box.querySelector(".spk-file span").textContent = sc.file || "cart.png";
+        tl.fromTo(ph, { opacity: 0, y: 120, rotation: -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.4)" }, t + 0.05);
+        const plusAt = t + (sc.plusAt ?? 0.8), pickAt = t + (sc.pickAt ?? plusAt - t + 1.2), attachAt = t + (sc.attachAt ?? pickAt - t + 1.4), send = t + (sc.sendAt ?? L * 0.86);
+        // tap ring helper: (x, y) inside the phone
+        const ring = (x, y, at) => tl.fromTo(tap, { opacity: 1, scale: 0.3, x: x - 35, y: y - 35 }, { opacity: 0, scale: 1.4, x: x - 35, y: y - 35, duration: 0.45, ease: "power2.out", ...NO }, at);
+        ring(65, 826, plusAt);
+        tl.fromTo(part(box, "spk-plus"), { rotation: 0, backgroundColor: "#ffffff" }, { rotation: 45, backgroundColor: "#f7d37a", duration: 0.25 }, plusAt);
+        tl.fromTo(sheet, { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, plusAt + 0.1);
+        const photos = sheet.querySelectorAll(".spk-opt")[1];
+        ring(200, 626, pickAt);
+        tl.fromTo(photos, { backgroundColor: "rgba(11,110,117,0)", color: "#15191c" }, { backgroundColor: "rgba(11,110,117,1)", color: "#ffffff", duration: 0.2 }, pickAt);
+        tl.to(sheet, { opacity: 0, y: 200, duration: 0.3, ease: "power2.in" }, pickAt + 0.35);
+        tl.to(part(box, "spk-plus"), { rotation: 0, backgroundColor: "#ffffff", duration: 0.25 }, pickAt + 0.35);
+        GALLERY.forEach((g, k) => {
+          const th = el("spk-th", (g || CARTSHOT) + (g ? "" : "<b>✓</b>")); grid.appendChild(th);
+          tl.fromTo(th, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, pickAt + 0.45 + k * 0.05);
+          if (!g) {
+            ring(560, 225, pickAt + 0.9);
+            tl.fromTo(th, { borderColor: "#15191c" }, { borderColor: "#0b6e75", duration: 0.15 }, pickAt + 0.9);
+            tl.fromTo(th.querySelector("b"), { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, pickAt + 0.9);
+          }
+        });
+        tl.fromTo(grid, { opacity: 0 }, { opacity: 1, duration: 0.2 }, pickAt + 0.4);
+        tl.to(grid, { opacity: 0, duration: 0.2 }, attachAt);
+        // the screenshot flies from its grid cell (x 240, y 110) down to the file chip in the composer
+        const fly = part(box, "spk-fly");
+        tl.fromTo(fly, { opacity: 1, x: 460, y: 110, scale: 1 }, { opacity: 1, x: 42, y: 711, scale: 0.25, duration: 0.45, ease: "power2.in", ...NO }, attachAt);
+        tl.to(fly, { opacity: 0, duration: 0.05, ...NO }, attachAt + 0.45);
+        tl.fromTo(part(box, "spk-file"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, attachAt + 0.4);
+        tl.to(part(box, "spk-ph-sp"), { opacity: 0, duration: 0.2 }, attachAt + 0.6);
+        // after Send the file chip moves into the sent bubble
+        const sent = part(box, "spk-sent"); sent.innerHTML = '🖼️ <span></span>'; sent.querySelector("span").textContent = sc.file || "cart.png";
+        P.forEach((ln, i) => {
+          const d = el("spk-l"); d.textContent = itemText(ln); tx.appendChild(d);
+          tl.fromTo(d, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.28, ease: "power2.out" }, itemAt(ln, sc, t, i, n, attachAt - t + 0.6, 0.6));
+        });
+        const go = part(box, "spk-go");
+        ring(623, 826, send);
+        tl.fromTo(go, { scale: 1, y: 0 }, { scale: 0.85, y: 6, duration: 0.1, yoyo: true, repeat: 1, ...NO }, send);
+        tl.to(part(box, "spk-file"), { opacity: 0, duration: 0.2 }, send + 0.1);
+        tl.fromTo(sent, { opacity: 0 }, { opacity: 1, duration: 0.25 }, send + 0.15);
+        tl.fromTo(tx, { borderColor: "rgba(11,110,117,0)", backgroundColor: "rgba(230,243,241,0)", y: 0 }, { borderColor: "rgba(11,110,117,1)", backgroundColor: "rgba(230,243,241,1)", y: -6, duration: 0.35, ease: "power2.out" }, send + 0.1);
+        const think = part(box, "spk-think");
+        tl.fromTo(think, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, send + 0.3);
+        think.querySelectorAll("i").forEach((d, k) => { for (let a = send + 0.8 + k * 0.15; a < sc.end - 0.3; a += 0.9) tl.fromTo(d, { y: 0 }, { y: -10, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a); });
+        if (sc.chip) { const c = part(box, "spk-chip"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, scale: 0.4, rotation: 8 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.chipAt ?? plusAt - t + 0.3)); }
+      };
+
+      // unitrank: the reply as a price-per-piece race; rank rows slide in (a numbered dot, the name, the math, the price per
+      // piece), each bar grows to its value (shortest = cheapest), a row's coral flag drops in, at bestAt the cheapest row
+      // turns green with a trophy label and sparkles; a note chip
+      BUILD.unitrank = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rows, n = R.length, vals = R.map((r) => r.value), lo = Math.min(...vals), hi = Math.max(...vals);
+        box.innerHTML = '<div class="urk-tag">CLAUDE · REPLY</div><div class="urk-card"><div class="urk-ti"></div></div>' + (sc.note ? '<div class="urk-note"><b></b></div>' : "");
+        tl.fromTo(part(box, "urk-tag"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.1);
+        const card = part(box, "urk-card");
+        part(box, "urk-ti").textContent = "🧮 " + (sc.title || "Price per piece");
+        tl.fromTo(card, { opacity: 0, scale: 0.85, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, t + 0.15);
+        const rowEls = R.map((r, i) => {
+          const row = el("urk-row", '<div class="urk-top"><b class="urk-rk">' + (i + 1) + '</b><span class="urk-nm"></span><span class="urk-mt"></span><span class="urk-per"></span></div><div class="urk-trk"><i class="urk-bar"></i></div>'
+            + (r.tag ? '<div class="urk-flag"></div>' : ""));
+          row.querySelector(".urk-nm").textContent = r.name; row.querySelector(".urk-mt").textContent = r.math || "";
+          row.querySelector(".urk-per").innerHTML = esc(r.per) + "<small>/pc</small>";
+          const w = hi === lo ? 70 : 35 + (65 * (r.value - lo)) / (hi - lo); row.querySelector(".urk-bar").style.width = w + "%";
+          card.appendChild(row);
+          const a = itemAt(r, sc, t, i, n, 0.6, 0.45);
+          tl.fromTo(row, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, a);
+          tl.fromTo(row.querySelector(".urk-bar"), { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out" }, a + 0.2);
+          tl.fromTo(row.querySelector(".urk-per"), { scale: 0.5 }, { scale: 1, duration: 0.3, ease: "back.out(2.6)" }, a + 0.5);
+          if (r.tag) { const f = row.querySelector(".urk-flag"); f.textContent = r.tag; tl.fromTo(f, { opacity: 0, y: -24, rotation: -8 }, { opacity: 1, y: 0, rotation: 2, duration: 0.35, ease: "bounce.out" }, a + 0.9); }
+          return row;
+        });
+        if (sc.bestRow != null) {
+          const row = rowEls[sc.bestRow], at = t + (sc.bestAt ?? L * 0.6);
+          tl.fromTo(row, { borderColor: "rgba(63,174,106,0)", backgroundColor: "rgba(228,244,234,0)" }, { borderColor: "rgba(63,174,106,1)", backgroundColor: "rgba(228,244,234,1)", duration: 0.3 }, at);
+          tl.fromTo(row.querySelector(".urk-bar"), { backgroundColor: "#e9a23b" }, { backgroundColor: "#3fae6a", duration: 0.3 }, at);
+          tl.fromTo(row.querySelector(".urk-rk"), { backgroundColor: "#ffffff", color: "#15191c" }, { backgroundColor: "#3fae6a", color: "#ffffff", duration: 0.3 }, at);
+          const bl = el("urk-best"); bl.textContent = sc.best || "🏆 Cheapest per piece"; row.appendChild(bl);
+          tl.fromTo(bl, { opacity: 0, scale: 0.3, rotation: 10 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, at + 0.1);
+          for (let a = at + 0.9; a < sc.end - 0.4; a += 1.4) tl.fromTo(bl, { scale: 1 }, { scale: 1.07, duration: 0.25, yoyo: true, repeat: 1, ...NO }, a);
+        }
+        if (sc.note) { const nb = box.querySelector(".urk-note b"); nb.textContent = sc.note; tl.fromTo(nb, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, t + (sc.noteAt ?? L * 0.8)); }
+      };
+
 
       // ---------- Dad Lesson #7 (ep207, tummy time): a side-view tummy baby with a bow, and nine scene types ----------
       // The baby lies on her tummy, seen from the side, neck at (0 0): her head turns on that pivot (tm-hd), so it can drop

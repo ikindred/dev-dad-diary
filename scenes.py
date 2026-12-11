@@ -28,6 +28,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "startlepov", "nightsearch", "moroname", "triggertiles", "fadecurve", "swaddlecheck", "stoplight", "stamprefs", "nightlight",
                "shiftq", "bothup", "couchmic", "shiftbar",
                "phonepeek", "qrbeam", "approvetap", "laptopawake",
+               "packmyth", "cartnight", "shotpick", "unitrank",
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
@@ -158,6 +159,10 @@ REQUIRED = {
     "qrbeam": ["command"],
     "approvetap": ["ask"],
     "laptopawake": ["rules"],
+    "packmyth": ["ask", "packs"],
+    "cartnight": ["items"],
+    "shotpick": ["prompt"],
+    "unitrank": ["rows"],
     "minutedial": ["big", "ask"],
     "matcry": ["name"],
     "musclemap": ["parts"],
@@ -301,6 +306,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "matrefs.headline": 30, "matrefs.refs": (1, 6), "matrefs.name": 26, "matrefs.chip": 28,
     "chesthug.tag": 20, "chesthug.lines": (1, 3), "chesthug.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
+    "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
+    "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
+    "shotpick.file": 14, "shotpick.prompt": (1, 5), "shotpick.line": 32, "shotpick.chip": 22,
+    "unitrank.title": 24, "unitrank.rows": (2, 4), "unitrank.name": 14, "unitrank.math": 16, "unitrank.per": 8, "unitrank.tag": 20,
+    "unitrank.best": 22, "unitrank.note": 30,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -1762,6 +1772,69 @@ def check_laptopawake(scene, c):
     c.text(scene, "plan", "", LIMITS["laptopawake.plan"], required=False)
 
 
+# ---------- AI Dad Hack #12 (ep112, price per piece before the 12.12 sale): packmyth, cartnight, shotpick, unitrank ----------
+def check_packmyth(scene, c):
+    """A myth hook: the question rises, a small and a big doodle diaper pack drop in (the big one with a starburst tag),
+    a balance beam under them tips toward the big one, then a coral stamp slams across it (stampAt) and a chip."""
+    c.text(scene, "ask", "", LIMITS["packmyth.ask"])
+    packs = scene.get("packs")
+    if not isinstance(packs, list) or len(packs) != 2:
+        c.error("packs", "must be two short labels, the small pack first, then the big one")
+    else:
+        for i, p in enumerate(packs):
+            if not is_text(p) or len(p) > LIMITS["packmyth.pack"]:
+                c.error(f"packs[{i}]", f"must be text up to {LIMITS['packmyth.pack']} characters")
+    c.text(scene, "tag", "", LIMITS["packmyth.tag"], required=False)
+    c.text(scene, "stamp", "", LIMITS["packmyth.stamp"], required=False)
+    c.text(scene, "chip", "", LIMITS["packmyth.chip"], required=False)
+
+
+def check_cartnight(scene, c):
+    """The cart the night before a sale: a night strip with a countdown badge whose colon blinks; a phone shop cart where
+    item rows (a pack doodle, name, pieces, price) slide in; at snapAt a screenshot flash and a saved toast; a chip."""
+    c.text(scene, "badge", "", LIMITS["cartnight.badge"], required=False)
+    for i, it in enumerate(c.entries(scene, "items", "", LIMITS["cartnight.items"])):
+        if not isinstance(it, dict):
+            c.error(f"items[{i}]", 'must be an object like {"name": "Diapers", "pcs": "40 pcs", "price": "₱599", "at": "c1"}')
+            continue
+        c.text(it, "name", f"items[{i}].", LIMITS["cartnight.name"])
+        c.text(it, "pcs", f"items[{i}].", LIMITS["cartnight.pcs"])
+        c.text(it, "price", f"items[{i}].", LIMITS["cartnight.price"])
+    c.text(scene, "chip", "", LIMITS["cartnight.chip"], required=False)
+
+
+def check_shotpick(scene, c):
+    """The Claude app: + is tapped (plusAt), a sheet offers Camera / Photos / Files, Photos is picked (pickAt), a photo
+    grid opens and the screenshot gets a check, it flies into the composer as a file chip (attachAt), the prompt lines
+    type in, Send (sendAt) lifts it into a sent bubble; a chip."""
+    c.text(scene, "file", "", LIMITS["shotpick.file"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["shotpick.prompt"], LIMITS["shotpick.line"])
+    c.text(scene, "chip", "", LIMITS["shotpick.chip"], required=False)
+
+
+def check_unitrank(scene, c):
+    """The reply as a price-per-piece race: rows (name, the math, the price per piece) slide in, each with a bar whose
+    length follows its value; at bestAt the cheapest row turns green with a trophy and its best label; a row may carry a
+    coral tag; a note chip."""
+    c.text(scene, "title", "", LIMITS["unitrank.title"], required=False)
+    rows = c.entries(scene, "rows", "", LIMITS["unitrank.rows"])
+    for i, r in enumerate(rows):
+        if not isinstance(r, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"name": "64 pcs", "math": "₱999 ÷ 64", "per": "₱15.61", "value": 15.61}')
+            continue
+        c.text(r, "name", f"rows[{i}].", LIMITS["unitrank.name"])
+        c.text(r, "math", f"rows[{i}].", LIMITS["unitrank.math"], required=False)
+        c.text(r, "per", f"rows[{i}].", LIMITS["unitrank.per"])
+        if not (is_number(r.get("value")) and r["value"] > 0):
+            c.error(f"rows[{i}].value", "must be a positive number (the bar length follows it)")
+        c.text(r, "tag", f"rows[{i}].", LIMITS["unitrank.tag"], required=False)
+    best = scene.get("bestRow")
+    if best is not None and not (isinstance(best, int) and not isinstance(best, bool) and 0 <= best < len(rows)):
+        c.error("bestRow", "must be the index of the cheapest row")
+    c.text(scene, "best", "", LIMITS["unitrank.best"], required=False)
+    c.text(scene, "note", "", LIMITS["unitrank.note"], required=False)
+
+
 # ---------- Dad Lesson #7 (ep207, tummy time): minutedial, matcry, musclemap, tummyclock, trickgrid, awakerule, headcheck, matrefs, chesthug ----------
 MUSCLE_PARTS = ("neck", "shoulder", "arm")
 TRICK_ICONS = ("chest", "towel", "toy", "diaper")
@@ -1893,6 +1966,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "startlepov": check_startlepov, "nightsearch": check_nightsearch, "moroname": check_moroname, "triggertiles": check_triggertiles, "fadecurve": check_fadecurve, "swaddlecheck": check_swaddlecheck, "stoplight": check_stoplight, "stamprefs": check_stamprefs, "nightlight": check_nightlight,
           "shiftq": check_shiftq, "bothup": check_bothup, "couchmic": check_couchmic, "shiftbar": check_shiftbar,
           "phonepeek": check_phonepeek, "qrbeam": check_qrbeam, "approvetap": check_approvetap, "laptopawake": check_laptopawake,
+          "packmyth": check_packmyth, "cartnight": check_cartnight, "shotpick": check_shotpick, "unitrank": check_unitrank,
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug}
 
 

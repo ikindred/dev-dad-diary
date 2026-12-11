@@ -1,0 +1,437 @@
+{
+  "number": 112,
+  "title": "AI Dad Hack #12: Bigger diaper pack, cheaper? I asked Claude for the price per piece before the 12.12 sale",
+  "series": "adh",
+  "seriesNumber": 12,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Bigger pack, *cheaper?* _Not always._",
+    "note": "Claude app · free plan · + → Photos"
+  },
+  "caption": "Bukas na ang 12.12 sale, and I always grabbed the biggest diaper pack. Tonight I screenshotted my cart, sent it in the Claude app (+ → Photos) and asked for the price per piece. The biggest single pack wasn't the cheapest. Free plan. Sample prices: check the math.\n\nPrompt:\n\"These are the diaper options in my cart. Work out the price per piece for each and rank them from cheapest. Show the math in a short table.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["stamp", "hook.c1", 0.5],
+    ["ding", "hook.c2", 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["pop", "hook.c2", 0.4],
+    ["whoosh", "cart-0.15", 0.3],
+    ["pop", "cart.c0+2.2", 0.4],
+    ["pop", "cart.c1+1.2", 0.4],
+    ["pop", "cart.c1+2.6", 0.4],
+    ["ding", "cart.c2", 0.3],
+    ["pop", "cart.c2+1.6", 0.4],
+    ["pop", "cart+0.2", 0.4],
+    ["tick", "cart+0.4", 0.35],
+    ["tock", "cart+1.2", 0.35],
+    ["tick", "cart+2", 0.35],
+    ["tock", "cart+2.8", 0.35],
+    ["tick", "cart+3.6", 0.35],
+    ["tock", "cart+4.4", 0.35],
+    ["tick", "cart+5.2", 0.35],
+    ["tock", "cart+6", 0.35],
+    ["tick", "cart+6.8", 0.35],
+    ["tock", "cart+7.6", 0.35],
+    ["tick", "cart+8.4", 0.35],
+    ["tock", "cart+9.2", 0.35],
+    ["tick", "cart+10", 0.35],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask.c0+1.2", 0.4],
+    ["pop", "ask.c0+2.4", 0.4],
+    ["pop", "ask.c1", 0.4],
+    ["pop", "ask.c1+0.6", 0.4],
+    ["pop", "ask.c1+1.8", 0.4],
+    ["pop", "ask.c2+0.3", 0.4],
+    ["pop", "ask.c2+2", 0.4],
+    ["pop", "ask.c3+0.2", 0.4],
+    ["pop", "ask.c3+1.5", 0.4],
+    ["ding", "ask.c0+1.4", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["pop", "ask.c2", 0.4],
+    ["whoosh", "reply-0.15", 0.3],
+    ["pop", "reply.c0+0.3", 0.4],
+    ["pop", "reply.c0+0.9", 0.4],
+    ["pop", "reply.c0+1.5", 0.4],
+    ["sparkle", "reply.c1+0.5", 0.35],
+    ["ding", "reply.c2", 0.3],
+    ["pop", "reply+0.2", 0.4],
+    ["pop", "reply.c1", 0.4],
+    ["pop", "reply.c2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["pop", "cta.c1", 0.4],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "packmyth",
+      "ask": "Mas malaki, *mas sulit?*",
+      "packs": [
+        "40 pcs",
+        "64 pcs"
+      ],
+      "tag": "SULIT!",
+      "stamp": "HINDI PALAGI",
+      "stampAt": "c1",
+      "chip": "🧮 Tingnan ang per piece",
+      "chipAt": "c2",
+      "captions": [
+        {
+          "say": "Mas malaking pack ng diaper, mas sulit?",
+          "show": "Mas malaking pack, *mas sulit?*"
+        },
+        {
+          "say": "[chuckles] Hindi palagi.",
+          "show": "*Hindi palagi.*"
+        },
+        {
+          "say": "Akala ko rin dati, kaya laging pinakamalaki ang binibili ko.",
+          "show": "Akala ko, *pinakamalaki lagi ang sulit.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cart",
+      "type": "cartnight",
+      "transition": "fade",
+      "badge": "⏰ 12.12 sale bukas",
+      "items": [
+        {
+          "name": "Diapers",
+          "pcs": "40 pcs",
+          "price": "₱599",
+          "at": "c0+2.2"
+        },
+        {
+          "name": "Diapers Jumbo",
+          "pcs": "64 pcs",
+          "price": "₱999",
+          "at": "c1+1.2"
+        },
+        {
+          "name": "Diapers 2-pack",
+          "pcs": "2×40 pcs",
+          "price": "₱1,099",
+          "at": "c1+2.6"
+        }
+      ],
+      "chip": "🤔 Alin ang sulit?",
+      "chipAt": "c2",
+      "snapAt": "c2+1.6",
+      "captions": [
+        {
+          "say": "Bukas na ang twelve-twelve sale. Ngayong gabi, puno na ang cart ko.",
+          "show": "*12.12 sale bukas.* Puno na ang cart ko."
+        },
+        {
+          "say": "Forty pieces, sixty-four pieces, at isang bundle na two packs.",
+          "show": "*40 pcs, 64 pcs,* at bundle na 2 packs."
+        },
+        {
+          "say": "Alin ang mas sulit? Screenshot muna.",
+          "show": "Alin ang sulit? *Screenshot muna.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.6"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "shotpick",
+      "transition": "fade",
+      "plusAt": "c0+1.2",
+      "pickAt": "c0+2.4",
+      "attachAt": "c1",
+      "file": "cart.png",
+      "prompt": [
+        {
+          "text": "These are the diaper options",
+          "at": "c1+0.6"
+        },
+        {
+          "text": "in my cart. Work out the",
+          "at": "c1+1.8"
+        },
+        {
+          "text": "price per piece for each and",
+          "at": "c2+0.3"
+        },
+        {
+          "text": "rank them from cheapest.",
+          "at": "c2+2"
+        },
+        {
+          "text": "Show the math in a short table.",
+          "at": "c3+0.2"
+        }
+      ],
+      "sendAt": "c3+1.5",
+      "chip": "🖼️ + → Photos",
+      "chipAt": "c0+1.4",
+      "captions": [
+        {
+          "say": "Sa Claude app, tap plus, tapos Photos, at piliin ang screenshot.",
+          "show": "Claude app: *+, Photos, screenshot.*"
+        },
+        {
+          "say": "Tapos type ko: these are the diaper options in my cart.",
+          "show": "*These are the diaper options in my cart.*"
+        },
+        {
+          "say": "Work out the price per piece for each and rank them from cheapest.",
+          "show": "*Price per piece, cheapest first.*"
+        },
+        {
+          "say": "Show the math in a short table. Send.",
+          "show": "*Show the math in a short table.* Send."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c3+1.5"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c3+1.5",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "type": "unitrank",
+      "transition": "fade",
+      "title": "Price per piece",
+      "rows": [
+        {
+          "name": "2×40 bundle",
+          "math": "₱1,099 ÷ 80",
+          "per": "₱13.74",
+          "value": 13.74,
+          "at": "c0+0.3"
+        },
+        {
+          "name": "40 pcs",
+          "math": "₱599 ÷ 40",
+          "per": "₱14.98",
+          "value": 14.98,
+          "at": "c0+0.9"
+        },
+        {
+          "name": "64 pcs",
+          "math": "₱999 ÷ 64",
+          "per": "₱15.61",
+          "value": 15.61,
+          "tag": "Biggest single pack",
+          "at": "c0+1.5"
+        }
+      ],
+      "bestRow": 0,
+      "best": "🏆 Cheapest per piece",
+      "bestAt": "c1+0.5",
+      "note": "🧮 Sample prices · check math",
+      "noteAt": "c2",
+      "captions": [
+        {
+          "say": "[surprised] Ayun. Yung sixty-four pieces, fifteen sixty-one per piece.",
+          "show": "64 pcs: *₱15.61 per piece.*"
+        },
+        {
+          "say": "Yung bundle, eighty pieces: thirteen seventy-four lang. Pinakamura.",
+          "show": "Bundle, 80 pcs: *₱13.74.* Pinakamura."
+        },
+        {
+          "say": "Sample prices lang 'to. Claude can make mistakes, kaya check ko pa rin ang math bago mag-checkout.",
+          "show": "Sample prices. *Check the math bago checkout.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment what's in your 12.12 cart."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan. Claude app. Plus, Photos.",
+          "show": "Free plan. Claude app. *+ → Photos.*"
+        },
+        {
+          "say": "Comment: ano ang laman ng cart mo para sa twelve-twelve?",
+          "show": "*Comment what's in your 12.12 cart.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-11",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: take a screenshot of your shop cart, then in the Claude app tap + in the chat input, choose Photos, pick the screenshot, type the prompt and tap the send arrow",
+    "sources": [
+      {
+        "title": "Claude help: Upload files to Claude (iOS and Android: tap + and choose Camera, Photos or Files; JPEG/PNG/GIF/WebP; up to 20 files per chat)",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Claude help: Can Claude produce images? (Claude can view and analyze images you upload)",
+        "url": "https://support.claude.com/en/articles/9002504"
+      },
+      {
+        "title": "Claude docs: Vision (keep text in images legible; Claude may make mistakes on low-quality, rotated or very small images)",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+      },
+      {
+        "title": "Claude pricing: Free plan (chat on web, desktop and mobile)",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "In the Claude app on iOS or Android you tap + and choose Photos to attach a saved screenshot to the chat",
+      "The help center lists no plan restriction on image upload, and the Free plan includes chat on iOS and Android, so it works on Free",
+      "Claude can view and analyze an uploaded screenshot and read the item names, piece counts and prices on it; a clear, legible screenshot works best",
+      "Asked to, Claude can divide each price by its piece count, rank the options from cheapest per piece and show the math in a short table (ordinary text output)",
+      "Claude can make mistakes, so check the math (and the price at checkout) before buying",
+      "The cart, items and prices are sample illustrations, labeled 'Sample prices' on screen: 1,099/80 = 13.74, 599/40 = 14.98 (14.975), 999/64 = 15.61 (15.609); 'the biggest single pack was not the cheapest' is true of these sample numbers only, not a general claim",
+      "No paid plan, connector, shop or brand named, no sponsorship; no medical or money advice beyond comparing prices; ChatGPT not claimed; no speed or accuracy claims"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-11",
+      "result": "CONFIRMED. All claims true against support.claude.com 8241126 (iOS and Android: + then Camera, Photos or Files; JPEG/PNG/GIF/WebP; 20 files per chat), 9002504 (Claude can view and analyze images you upload), 8525154 (Claude can make mistakes), claude.com/pricing (Free: chat on web, iOS, Android and Desktop; no plan gate on image upload found in the help center) and the platform Vision doc (keep images legible). Math correct: 1099/80 = 13.74, 599/40 = 14.98, 999/64 = 15.61; ranking and bestRow right; prices labeled as samples in narration, on screen and caption. No brand, shop, ChatGPT, speed, accuracy or medical claims; caption story under 280 + Prompt matching the on-screen lines word for word + hashtag; comment question then 'And follow the diary.'; no tease. Optional fixes applied: 'biggest single pack' in the caption and the row tag (the 2x40 bundle has more pieces), claim 2 reworded as 'no plan restriction listed'; pinned comment notes Free usage limits."
+    }
+  }
+}

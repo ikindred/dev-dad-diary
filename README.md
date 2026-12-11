@@ -532,6 +532,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep109 (#9, grocery list by store section) | `aislewin`, `listscraps`, `doormic`, `aislesort` |
 | ep110 (#10, night-shift split) | `shiftq`, `bothup`, `couchmic`, `shiftbar` |
 | ep111 (#11, Remote Control from the waiting room) | `phonepeek`, `qrbeam`, `approvetap`, `laptopawake` |
+| ep112 (#12, price per piece before the 12.12 sale) | `packmyth`, `cartnight`, `shotpick`, `unitrank` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1229,6 +1230,67 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "truth", "type": "laptopawake", "sticky": "STAY ON", "rules": ["Laptop on, not shut down", "claude still running"],
  "plan": "💳 Claude Pro and up", "captions": ["Isang catch.", "Bintana lang ang phone."]}
+```
+
+#### `packmyth`: a myth hook, two diaper packs on a beam that tips toward the big one, then a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | The question, up to 24 characters (`*teal*` / `_coral_` markup), rising word by word. |
+| `packs` | Two labels, up to 8 characters each: the small pack first, then the big one. |
+| `tag` | Optional starburst on the big pack, up to 10 characters. |
+| `stamp` | Optional coral stamp across the big pack, up to 14 characters; `stampAt` sets when (the beam levels). |
+| `chip` | Optional chip under the beam, up to 26 characters; `chipAt` sets when. |
+
+```json
+{"id": "hook", "type": "packmyth", "ask": "Mas malaki, *mas sulit?*", "packs": ["40 pcs", "64 pcs"], "tag": "SULIT!",
+ "stamp": "HINDI PALAGI", "stampAt": "c1", "chip": "🧮 Tingnan ang per piece", "chipAt": "c1+1",
+ "captions": ["Mas malaking pack, mas sulit?", "Hindi palagi."]}
+```
+
+#### `cartnight`: a night strip with a sale countdown, a phone cart whose rows slide in, a screenshot flash
+
+| Field | Meaning |
+| --- | --- |
+| `badge` | Optional sale badge on the night strip, up to 22 characters; a countdown under it ticks down by the second. |
+| `items` | 2 to 4 `{"name": up to 16, "pcs": up to 8, "price": up to 8, "at"}`: cart rows with a pack doodle and a check. |
+| `snapAt` | When the screenshot flash and the "saved" toast happen (default near the end). |
+| `chip` | Optional thought card beside the phone, up to 24 characters; `chipAt` sets when. |
+
+```json
+{"id": "cart", "type": "cartnight", "badge": "⏰ 12.12 sale bukas",
+ "items": [{"name": "Diapers", "pcs": "40 pcs", "price": "₱599", "at": "c0+1"}, {"name": "Diapers Jumbo", "pcs": "64 pcs", "price": "₱999"}],
+ "chip": "🤔 Alin ang sulit?", "chipAt": "c1", "snapAt": "c1+1", "captions": ["Puno na ang cart ko.", "Screenshot muna."]}
+```
+
+#### `shotpick`: + opens Camera / Photos / Files, a photo grid, the screenshot flies into the composer, the prompt types, Send
+
+| Field | Meaning |
+| --- | --- |
+| `prompt` | 1 to 5 lines, up to 32 characters each, typed in amber after the screenshot attaches. Strings or `{"text", "at"}`. |
+| `plusAt`, `pickAt`, `attachAt`, `sendAt` | When + is tapped, Photos is picked (the grid opens and the screenshot gets a check), the screenshot lands in the composer, and Send is pressed. |
+| `file` | Optional file chip name, up to 14 characters (default `cart.png`). |
+| `chip` | Optional card beside the phone, up to 22 characters; `chipAt` sets when. |
+
+```json
+{"id": "ask", "type": "shotpick", "plusAt": "c0+0.5", "pickAt": "c0+1.5", "attachAt": "c1", "file": "cart.png",
+ "prompt": [{"text": "Price per piece for each,", "at": "c1+0.5"}, "cheapest first."], "sendAt": "c2", "chip": "🖼️ + → Photos",
+ "captions": ["Tap plus, Photos.", "Type the ask.", "Send."]}
+```
+
+#### `unitrank`: the reply as a price-per-piece race, bars grow, a flag drops, the cheapest row turns green with a trophy
+
+| Field | Meaning |
+| --- | --- |
+| `rows` | 2 to 4 `{"name": up to 14, "math": up to 16 (optional), "per": up to 8, "value": number, "tag": up to 20 (optional), "at"}`, in the order the reply ranks them. Bar length follows `value` (shortest = cheapest). |
+| `bestRow`, `best`, `bestAt` | Optional index of the cheapest row, its label (up to 22 characters, default `🏆 Cheapest per piece`) and when it lights up. |
+| `title` | Optional card title, up to 24 characters (default `Price per piece`). |
+| `note` | Optional mono note under the card, up to 30 characters; `noteAt` sets when. Label sample prices here. |
+
+```json
+{"id": "reply", "type": "unitrank", "rows": [{"name": "2×40 bundle", "math": "₱1,099 ÷ 80", "per": "₱13.74", "value": 13.74, "at": "c0"},
+ {"name": "64 pcs", "math": "₱999 ÷ 64", "per": "₱15.61", "value": 15.61, "tag": "Biggest pack", "at": "c0+1"}],
+ "bestRow": 0, "bestAt": "c1", "note": "🧮 Sample prices · check math", "captions": ["Ayun.", "Pinakamura: the bundle."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)
