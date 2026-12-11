@@ -1493,6 +1493,58 @@
       .urk-best { position: absolute; right: 18px; top: -30px; padding: 4px 18px; border: 4px solid var(--ink); border-radius: 22px; background: #3fae6a; color: #fff; font-size: 30px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .urk-note { position: absolute; left: 60px; right: 60px; top: 1090px; text-align: center; }
       .urk-note b { display: inline-block; padding: 10px 26px; border: 4px solid var(--ink); border-radius: 30px; background: #fff; font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 500; white-space: nowrap; opacity: 0; }
+      /* ---------- AI Dad Hack #13 (ep113, Claude Duet messages first): nightfeed, watchloop, firstping, okfirst ---------- */
+      .nf-pov { position: absolute; left: 50px; right: 50px; top: 300px; text-align: center; font-size: 84px; font-weight: 800; line-height: 1.06; }
+      .nf-pov .w { display: inline-block; } .nf-pov .w.ac { color: var(--teal); } .nf-pov .w.it { color: var(--coral); }
+      .nf-room { position: absolute; left: 50px; top: 440px; width: 980px; height: 700px; border: 6px solid var(--ink); border-radius: 40px; background: #23304f; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .nf-room svg.nf-art { position: absolute; left: 0; top: 0; width: 980px; height: 700px; overflow: visible; }
+      .nf-time { position: absolute; left: 760px; top: 226px; width: 200px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 36px; font-weight: 700; color: #f7d37a; white-space: nowrap; }
+      .nf-tag { position: absolute; left: 660px; top: 440px; padding: 6px 20px; border: 4px solid var(--ink); border-radius: 22px; background: #fffdf6; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .nf-chip { position: absolute; left: 36px; top: 606px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; background: var(--amber); font-size: 38px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .wl-ti { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 32px; color: var(--teal); letter-spacing: .06em; white-space: nowrap; opacity: 0; }
+      .wl-msg { position: absolute; left: 50px; right: 50px; top: 345px; padding: 18px 28px 22px; border: 5px solid var(--ink); border-radius: 34px 34px 8px 34px; background: #fdf3df; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .wl-who { font-size: 30px; font-weight: 800; margin-bottom: 6px; white-space: nowrap; }
+      .wl-l { font-family: "JetBrains Mono", monospace; font-size: 31px; line-height: 1.4; color: #8a5a10; font-weight: 700; white-space: nowrap; opacity: 0; }
+      .wl-stage { position: absolute; left: 50px; top: 820px; width: 980px; height: 350px; }
+      .wl-stage svg.wl-art { position: absolute; left: 0; top: 0; width: 980px; height: 350px; overflow: visible; }
+      .wl-app { position: absolute; left: 0; width: 250px; height: 74px; border: 4px solid var(--ink); border-radius: 20px; background: #fff; box-shadow: 4px 5px 0 var(--ink); font-size: 32px; font-weight: 800; line-height: 66px; text-align: center; white-space: nowrap; opacity: 0; }
+      .wl-every { position: absolute; left: 250px; width: 360px; top: 300px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; white-space: nowrap; opacity: 0; }
+      .wl-off { position: absolute; left: 690px; width: 290px; top: 262px; text-align: center; }
+      .wl-off b { display: inline-block; padding: 6px 20px; border: 4px solid var(--ink); border-radius: 22px; background: #15191c; color: #fffdf6; font-size: 30px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .fp-sky { position: absolute; left: 50px; top: 290px; width: 980px; height: 150px; border: 5px solid var(--ink); border-radius: 30px; background: #fbe3a6; overflow: hidden; opacity: 0; }
+      .fp-sky svg { position: absolute; left: 0; top: 0; width: 980px; height: 150px; }
+      .fp-skyt { position: absolute; left: 40px; top: 42px; font-size: 48px; font-weight: 800; white-space: nowrap; }
+      .fp-ph { position: absolute; left: 150px; top: 470px; width: 780px; height: 700px; border: 6px solid var(--ink); border-radius: 52px; background: #2a3a5c; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .fp-lock { position: absolute; left: 0; right: 0; top: 40px; text-align: center; color: #fffdf6; font-size: 40px; font-weight: 800; letter-spacing: .04em; }
+      .fp-lock i { display: block; margin: 0 auto 6px; width: 70px; height: 70px; font-style: normal; font-size: 58px; line-height: 70px; }
+      .fp-bn { position: absolute; left: 28px; right: 28px; top: 170px; padding: 18px 22px 20px; border: 4px solid var(--ink); border-radius: 28px; background: #fffdf6; opacity: 0; }
+      .fp-bh { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+      .fp-ic { flex: none; width: 48px; height: 48px; border: 4px solid var(--ink); border-radius: 12px; background: var(--coral); color: #fff; font-size: 26px; line-height: 40px; text-align: center; }
+      .fp-bt { font-size: 36px; font-weight: 800; margin-top: 8px; white-space: nowrap; }
+      .fp-ti { font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--teal); margin-top: 16px; letter-spacing: .06em; white-space: nowrap; opacity: 0; }
+      .fp-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 10px 16px; border: 4px solid var(--ink); border-left-width: 16px; border-radius: 18px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .fp-row.fp-clash { border-left-color: var(--coral); } .fp-row.fp-invoice { border-left-color: var(--amber); } .fp-row.fp-reply { border-left-color: var(--teal); }
+      .okf-tag { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 32px; color: var(--teal); letter-spacing: .06em; white-space: nowrap; opacity: 0; }
+      .okf-card { position: absolute; left: 50px; right: 50px; top: 350px; padding: 22px 30px 26px; border: 5px solid var(--ink); border-radius: 30px; background: #fff; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .okf-hr { font-size: 30px; white-space: nowrap; color: var(--muted); font-weight: 700; }
+      .okf-hr b { color: var(--ink); font-weight: 800; }
+      .okf-sub { font-size: 38px; font-weight: 800; white-space: nowrap; margin: 6px 0 12px; padding-bottom: 12px; border-bottom: 3px dashed #cfccc4; }
+      .okf-l { font-family: "JetBrains Mono", monospace; font-size: 30px; line-height: 1.5; white-space: nowrap; opacity: 0; }
+      .okf-w { position: relative; display: inline-block; }
+      .okf-x { position: absolute; left: -4px; right: -4px; top: 50%; height: 5px; margin-top: -2px; background: var(--coral); transform-origin: left center; transform: scaleX(0); }
+      .okf-nw { display: none; color: var(--teal); font-weight: 700; }
+      .okf-stamp { position: absolute; right: 40px; top: 40px; padding: 8px 26px; border: 8px solid #3fae6a; border-radius: 18px; background: rgba(255, 253, 246, .92); color: #3fae6a; font-size: 58px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .okf-bar { position: absolute; left: 50px; right: 50px; top: 720px; display: flex; align-items: center; gap: 18px; padding: 16px 22px; border: 5px solid var(--ink); border-radius: 30px; background: #fdf3df; opacity: 0; }
+      .okf-ask { flex: 1; font-size: 36px; font-weight: 800; white-space: nowrap; }
+      .okf-btn { position: relative; flex: none; padding: 10px 26px; border: 4px solid var(--ink); border-radius: 24px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; }
+      .okf-btn.okf-go { background: var(--teal); color: #fff; }
+      .okf-ring { position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border: 6px solid var(--coral); border-radius: 50%; opacity: 0; pointer-events: none; }
+      .okf-plan { position: absolute; left: 50px; top: 870px; }
+      .okf-plan b { display: inline-block; padding: 10px 28px; border: 4px solid var(--ink); border-radius: 30px; background: var(--amber); font-size: 38px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .okf-meter { position: absolute; left: 50px; right: 50px; top: 970px; padding: 14px 22px 18px; border: 4px solid var(--ink); border-radius: 26px; background: #fff; opacity: 0; }
+      .okf-ml { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; white-space: nowrap; margin-bottom: 10px; }
+      .okf-trk { display: flex; gap: 8px; }
+      .okf-n { flex: 1; height: 34px; border: 4px solid var(--ink); border-radius: 10px; background: #f4f1ea; }
     </style>
   </head>
   <body>
@@ -5106,6 +5158,172 @@ __AUDIO__
           for (let a = at + 0.9; a < sc.end - 0.4; a += 1.4) tl.fromTo(bl, { scale: 1 }, { scale: 1.07, duration: 0.25, yoyo: true, repeat: 1, ...NO }, a);
         }
         if (sc.note) { const nb = box.querySelector(".urk-note b"); nb.textContent = sc.note; tl.fromTo(nb, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, t + (sc.noteAt ?? L * 0.8)); }
+      };
+
+
+      // ---------- AI Dad Hack #13 (ep113, Claude Duet messages first): nightfeed, watchloop, firstping, okfirst ----------
+      // the night room: window (moon, stars, a small cloud that glows later), wall clock, dad's arm rocking a swaddled baby
+      // girl with a bow, a side table with a phone lying face-down
+      const NFART = '<g stroke="#15191c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+        + '<rect x="40" y="40" width="320" height="240" rx="18" fill="#1a2440"/><path d="M200 40 V280 M40 160 H360" stroke-width="5"/>'
+        + '<path d="M290 70 a34 34 0 1 0 26 54 a27 27 0 1 1 -26 -54 z" fill="#f7d37a"/>'
+        + '<g class="nf-cl" style="opacity:0"><circle class="nf-ring" cx="120" cy="215" r="44" fill="none" stroke="#f7d37a" stroke-width="5"/>'
+        + '<path d="M86 232 q-20 0 -18 -18 q2 -16 20 -14 q6 -20 28 -16 q18 4 18 22 q18 0 18 14 q0 12 -16 12 z" fill="#fffdf6" stroke-width="5"/></g>'
+        + '<circle cx="860" cy="120" r="82" fill="#fffdf6"/><path d="M860 120 L860 72 M860 120 L894 134" stroke-width="8"/>'
+        + '<path class="nf-sec" d="M860 132 L860 50" stroke="#e2735a" stroke-width="4"/><circle cx="860" cy="120" r="8" fill="#15191c"/>'
+        + '<rect x="620" y="560" width="320" height="26" rx="8" fill="#a0715a"/><path d="M650 586 V700 M910 586 V700" stroke-width="10"/>'
+        + '<rect x="690" y="522" width="190" height="38" rx="12" fill="#15191c"/><circle cx="860" cy="541" r="7" fill="#4b5563" stroke="none"/>'
+        + '<g class="nf-baby"><path d="M120 560 C200 640 470 640 560 520 L590 548 C500 690 170 690 90 590 Z" fill="#f2c9a8"/>'
+        + '<ellipse cx="370" cy="480" rx="190" ry="100" fill="#f6d3df" transform="rotate(-10 370 480)"/>'
+        + '<path d="M300 420 q60 40 150 10 M320 520 q80 20 170 -20" fill="none" stroke-width="4"/>'
+        + '<circle cx="210" cy="430" r="74" fill="#f2c9a8"/><path d="M178 432 q12 10 24 0 M222 426 q12 10 24 0 M200 462 q10 6 20 0" fill="none" stroke-width="5"/>'
+        + '<path d="M176 366 l-30 -24 l6 38 z M176 366 l30 -26 l-4 38 z" fill="#e2735a" stroke-width="5"/><circle cx="176" cy="366" r="9" fill="#e2735a"/></g>'
+        + [[90, 90], [150, 60], [70, 140], [330, 230], [250, 250]].map(([x, y]) => '<path class="nf-st" d="M' + x + ' ' + (y - 10) + ' L' + (x + 3) + ' ' + (y - 3) + ' L' + (x + 10) + ' ' + y + ' L' + (x + 3) + ' ' + (y + 3) + ' L' + x + ' ' + (y + 10) + ' L' + (x - 3) + ' ' + (y + 3) + ' L' + (x - 10) + ' ' + y + ' L' + (x - 3) + ' ' + (y - 3) + ' Z" fill="#fffdf6" stroke="none"/>').join("")
+        + '</g>';
+
+      // nightfeed: a POV hook at night; the POV line rises, the room card slides up, the clock's second hand ticks every
+      // second, the baby rocks in dad's arm, stars twinkle, a muted tag pops over the face-down phone; at chipAt a small
+      // cloud in the window glows with a pulsing ring (someone is watching) and the chip pops
+      BUILD.nightfeed = (sc, box, t) => {
+        const L = sc.end - t, chipAt = t + (sc.chipAt ?? L * 0.6);
+        box.innerHTML = '<div class="nf-pov"></div><div class="nf-room"><svg class="nf-art" viewBox="0 0 980 700">' + NFART + '</svg><div class="nf-time"></div><div class="nf-tag"></div>'
+          + (sc.chip ? '<div class="nf-chip"></div>' : "") + '</div>';
+        headline(part(box, "nf-pov"), sc.pov).forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.32, ease: "back.out(2)" }, t + 0.1 + i * 0.08));
+        tl.fromTo(part(box, "nf-room"), { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.25);
+        part(box, "nf-time").textContent = sc.time || "3:02 AM";
+        const sec = box.querySelector(".nf-sec");
+        for (let k = 0; k <= Math.ceil(L); k++) tl.set(sec, { rotation: k * 6, svgOrigin: "860 120" }, t + k);
+        const baby = box.querySelector(".nf-baby");
+        for (let a = t + 0.6; a < sc.end - 0.5; a += 1.6) tl.fromTo(baby, { rotation: -2.5, svgOrigin: "360 520" }, { rotation: 2.5, svgOrigin: "360 520", duration: 0.8, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        box.querySelectorAll(".nf-st").forEach((st, k) => { for (let a = t + 0.5 + k * 0.35; a < sc.end - 0.4; a += 1.7) tl.fromTo(st, { opacity: 1 }, { opacity: 0.2, duration: 0.35, yoyo: true, repeat: 1, ...NO }, a); });
+        const tag = part(box, "nf-tag"); tag.textContent = sc.phone || "📵 Inbox";
+        tl.fromTo(tag, { opacity: 0, scale: 0.4, rotation: 8 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.4, ease: "back.out(2.6)" }, t + 1.2);
+        const cl = box.querySelector(".nf-cl"), ring = box.querySelector(".nf-ring");
+        tl.fromTo(cl, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, chipAt);
+        for (let a = chipAt + 0.3; a < sc.end - 0.3; a += 1.1) tl.fromTo(ring, { scale: 0.8, opacity: 1, svgOrigin: "120 215" }, { scale: 1.6, opacity: 0, svgOrigin: "120 215", duration: 1, ease: "power1.out", ...NO }, a);
+        if (sc.chip) { const c = part(box, "nf-chip"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, chipAt + 0.2); }
+      };
+
+      // watchloop: handing the watch to an agent; a message card types the instruction line by line; below, a cloud
+      // computer under a turning dashed ring, app cards wired to it with dots running along the wires, an "every" label,
+      // and a phone and a laptop whose screens go dark (offAt) while the cloud keeps turning
+      BUILD.watchloop = (sc, box, t) => {
+        const L = sc.end - t, P = sc.prompt, n = P.length, A = sc.apps, offAt = t + (sc.offAt ?? L * 0.8);
+        const ys = A.length === 2 ? [60, 200] : [20, 130, 240];
+        box.innerHTML = '<div class="wl-ti"></div><div class="wl-msg"><div class="wl-who">💬 Ako → Claude Duet</div></div>'
+          + '<div class="wl-stage"><svg class="wl-art" viewBox="0 0 980 350"><g stroke="#15191c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">'
+          + ys.map((y) => '<path d="M258 ' + (y + 37) + ' C290 ' + (y + 37) + ' 300 150 330 150" fill="none" stroke-dasharray="10 10"/>').join("")
+          + ys.map((y, k) => '<circle class="wl-dot wl-d' + k + '" cx="258" cy="' + (y + 37) + '" r="9" fill="#e2735a" stroke="none"/>').join("")
+          + '<circle class="wl-ring" cx="440" cy="150" r="135" fill="none" stroke="#0b6e75" stroke-width="6" stroke-dasharray="22 16"/>'
+          + '<path d="M340 200 q-46 0 -44 -40 q2 -36 42 -34 q10 -46 62 -42 q40 4 46 40 q14 -26 46 -18 q34 10 26 44 q40 4 38 30 q-2 22 -30 22 z" fill="#fffdf6"/>'
+          + '<rect x="392" y="120" width="104" height="66" rx="8" fill="#23304f"/><path d="M406 138 h40 M406 154 h62 M406 170 h30" stroke="#9fd3c7" stroke-width="5"/>'
+          + '<rect x="700" y="40" width="84" height="160" rx="16" fill="#fffdf6"/><rect class="wl-scr" x="710" y="58" width="64" height="118" rx="6" fill="#cfe6e8"/>'
+          + '<rect x="814" y="86" width="150" height="104" rx="10" fill="#fffdf6"/><rect class="wl-scr" x="826" y="98" width="126" height="80" rx="4" fill="#cfe6e8"/><path d="M796 204 L982 204 L966 222 L812 222 Z" fill="#fffdf6"/>'
+          + '<text class="wl-z" x="742" y="128" font-family="Shantell Sans" font-weight="800" font-size="40" fill="#f7d37a" stroke="none" text-anchor="middle" style="opacity:0">Z</text>'
+          + '<text class="wl-z" x="889" y="150" font-family="Shantell Sans" font-weight="800" font-size="44" fill="#f7d37a" stroke="none" text-anchor="middle" style="opacity:0">Zz</text>'
+          + '</g></svg>' + A.map(() => '<div class="wl-app"></div>').join("") + (sc.every ? '<div class="wl-every"></div>' : "") + (sc.off ? '<div class="wl-off"><b></b></div>' : "") + '</div>';
+        const ti = part(box, "wl-ti"); ti.textContent = sc.title || "🤝 CLAUDE DUET";
+        tl.fromTo(ti, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.05);
+        const msg = part(box, "wl-msg"), stage = part(box, "wl-stage");
+        tl.fromTo(stage, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.2);
+        const ring = box.querySelector(".wl-ring");
+        tl.fromTo(ring, { rotation: 0, svgOrigin: "440 150" }, { rotation: 40 * L, svgOrigin: "440 150", duration: L, ease: "none" }, t);
+        box.querySelectorAll(".wl-app").forEach((ap, k) => {
+          ap.textContent = A[k]; ap.style.top = ys[k] + "px";
+          tl.fromTo(ap, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, t + 0.5 + k * 0.25);
+          const d = box.querySelector(".wl-d" + k), y0 = ys[k] + 37;
+          for (let a = t + 1 + k * 0.5; a < sc.end - 0.6; a += 1.6) tl.fromTo(d, { x: 0, y: 0, opacity: 1 }, { x: 72, y: 150 - y0, opacity: 0.2, duration: 0.7, ease: "power1.in", ...NO }, a);
+        });
+        // the message card types once its first line is due
+        const first = itemAt(P[0], sc, t, 0, n, 1.2, 0.5);
+        tl.fromTo(msg, { opacity: 0, y: -40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, Math.max(t + 0.3, first - 0.5));
+        P.forEach((ln, i) => {
+          const d = el("wl-l"); d.textContent = itemText(ln); msg.appendChild(d);
+          tl.fromTo(d, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.28, ease: "power2.out" }, itemAt(ln, sc, t, i, n, 1.2, 0.5));
+        });
+        if (sc.every) { const e = part(box, "wl-every"); e.textContent = sc.every; tl.fromTo(e, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35 }, offAt + 0.5); }
+        box.querySelectorAll(".wl-scr").forEach((s) => tl.fromTo(s, { fill: "#cfe6e8" }, { fill: "#15191c", duration: 0.3 }, offAt));
+        box.querySelectorAll(".wl-z").forEach((z, k) => { tl.fromTo(z, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, offAt + 0.3 + k * 0.15);
+          for (let a = offAt + 1 + k * 0.3; a < sc.end - 0.3; a += 1.2) tl.fromTo(z, { y: 0 }, { y: -10, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a); });
+        if (sc.off) { const o = box.querySelector(".wl-off b"); o.textContent = sc.off; tl.fromTo(o, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)" }, offAt + 0.2); }
+      };
+
+      // firstping: the agent messages first; a sunrise strip (the sun climbs), a phone lock screen; at pingAt the phone
+      // buzzes and a banner drops, then a brief title and rows pop in, each with its kind's color bar
+      BUILD.firstping = (sc, box, t) => {
+        const L = sc.end - t, IT = sc.items, n = IT.length, ping = t + (sc.pingAt ?? 0.9);
+        box.innerHTML = '<div class="fp-sky"><svg viewBox="0 0 980 150"><g stroke="#15191c" stroke-width="5"><circle class="fp-sun" cx="820" cy="120" r="54" fill="#e9a23b"/>'
+          + '<path d="M0 132 Q240 100 490 128 T980 120 L980 150 L0 150 Z" fill="#9fd3c7"/></g></svg><div class="fp-skyt"></div></div>'
+          + '<div class="fp-ph"><div class="fp-lock"><i>☀️</i>Good morning</div><div class="fp-bn"><div class="fp-bh"><span class="fp-ic">✳</span><span class="fp-fr"></span><span>· now</span></div><div class="fp-bt"></div><div class="fp-ti"></div></div></div>';
+        const sky = part(box, "fp-sky"), ph = part(box, "fp-ph"), bn = part(box, "fp-bn");
+        part(box, "fp-skyt").textContent = sc.sky || "☀️ Pag-gising ko…";
+        tl.fromTo(sky, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, t + 0.05);
+        tl.fromTo(box.querySelector(".fp-sun"), { y: 70 }, { y: 0, duration: Math.min(2.5, L * 0.4), ease: "power2.out" }, t + 0.1);
+        tl.fromTo(ph, { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.25);
+        part(box, "fp-fr").textContent = sc.from || "Claude Duet";
+        part(box, "fp-bt").textContent = sc.banner;
+        tl.fromTo(ph, { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5, ...NO }, ping);
+        tl.fromTo(bn, { opacity: 0, y: -160 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, ping);
+        tl.to(box.querySelector(".fp-lock"), { opacity: 0.35, duration: 0.3 }, ping + 0.6);
+        const ti = part(box, "fp-ti"); ti.textContent = "▸ " + (sc.title || "MORNING BRIEF");
+        const first = itemAt(IT[0], sc, t, 0, n, ping - t + 0.9, 0.55);
+        tl.fromTo(ti, { opacity: 0 }, { opacity: 1, duration: 0.3 }, first - 0.3);
+        IT.forEach((it, i) => {
+          const r = el("fp-row fp-" + it.kind, '<span></span><span></span>'); const sp = r.querySelectorAll("span");
+          sp[0].textContent = it.icon || ({ clash: "📅", invoice: "🧾", reply: "✉️" })[it.kind]; sp[1].textContent = it.text; bn.appendChild(r);
+          const a = itemAt(it, sc, t, i, n, ping - t + 0.9, 0.55);
+          tl.fromTo(r, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, a);
+          tl.fromTo(r, { scale: 1 }, { scale: 1.04, duration: 0.15, yoyo: true, repeat: 1, ...NO }, a + 0.4);
+        });
+      };
+
+      // okfirst: approve before send; a draft email card under a "waiting for you" tag; an approval bar with Edit and
+      // Approve; at editAt a tap on Edit, one word is struck and its new word writes in; at approveAt a tap on Approve and
+      // a SENT stamp slams on the card; then a plan chip (planAt) and a usage meter whose notches fill one by one (meterAt)
+      BUILD.okfirst = (sc, box, t) => {
+        const L = sc.end - t, editAt = t + (sc.editAt ?? L * 0.35), okAt = t + (sc.approveAt ?? L * 0.5);
+        box.innerHTML = '<div class="okf-tag"></div><div class="okf-card"><div class="okf-hr">To: <b></b></div><div class="okf-sub"></div>' + (sc.stamp !== "" ? '<div class="okf-stamp"></div>' : "") + '</div>'
+          + '<div class="okf-bar"><span class="okf-ask"></span><span class="okf-btn">✏️ Edit<i class="okf-ring"></i></span><span class="okf-btn okf-go">Approve ✓<i class="okf-ring"></i></span></div>'
+          + (sc.plan ? '<div class="okf-plan"><b></b></div>' : "") + (sc.meter ? '<div class="okf-meter"><div class="okf-ml"></div><div class="okf-trk">' + '<i class="okf-n"></i>'.repeat(10) + '</div></div>' : "");
+        const tg = part(box, "okf-tag"); tg.textContent = sc.tag || "DRAFT · WAITING FOR YOU";
+        tl.fromTo(tg, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.05);
+        const card = part(box, "okf-card");
+        card.querySelector(".okf-hr b").textContent = sc.to || "Client";
+        part(box, "okf-sub").textContent = sc.subject;
+        tl.fromTo(card, { opacity: 0, y: 60, rotation: -2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.15);
+        const E2 = sc.edit;
+        sc.lines.forEach((ln, i) => {
+          const d = el("okf-l"), txt = itemText(ln);
+          d.innerHTML = txt.split(" ").map((w) => (E2 && w === E2.from ? '<span class="okf-w"><span class="okf-ow">' + esc(w) + '</span><i class="okf-x"></i></span><span class="okf-nw">' + esc(E2.to) + '</span>' : esc(w))).join(" ");
+          card.insertBefore(d, part(box, "okf-stamp"));
+          tl.fromTo(d, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.28 }, itemAt(ln, sc, t, i, sc.lines.length, 0.5, 0.25));
+        });
+        const bar = part(box, "okf-bar"); part(box, "okf-ask").textContent = sc.ask || "Send this email?";
+        tl.fromTo(bar, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.9);
+        const [edBtn, okBtn] = box.querySelectorAll(".okf-btn"), rings = box.querySelectorAll(".okf-ring");
+        const tap = (r, at) => tl.fromTo(r, { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.45, ease: "power2.out", ...NO }, at);
+        if (E2) {
+          tap(rings[0], editAt - 0.3);
+          tl.fromTo(edBtn, { scale: 1 }, { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1, ...NO }, editAt - 0.3);
+          tl.to(box.querySelector(".okf-x"), { scaleX: 1, duration: 0.3, ease: "power2.out" }, editAt);
+          tl.set(box.querySelector(".okf-w"), { display: "none" }, editAt + 0.5);
+          const nw = box.querySelector(".okf-nw");
+          tl.set(nw, { display: "inline-block" }, editAt + 0.5);
+          tl.fromTo(nw, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, editAt + 0.5);
+        }
+        tap(rings[1], okAt);
+        tl.fromTo(okBtn, { scale: 1 }, { scale: 0.88, duration: 0.1, yoyo: true, repeat: 1, ...NO }, okAt);
+        const st = part(box, "okf-stamp");
+        if (st) { st.textContent = sc.stamp || "SENT ✓";
+          tl.fromTo(st, { opacity: 0, scale: 2.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.28, ease: "power4.in" }, okAt + 0.2);
+          tl.fromTo(card, { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 3, ...NO }, okAt + 0.48); }
+        tl.to(bar, { opacity: 0.4, duration: 0.3 }, okAt + 0.6);
+        if (sc.plan) { const p = box.querySelector(".okf-plan b"); p.textContent = sc.plan; tl.fromTo(p, { opacity: 0, scale: 0.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.planAt ?? L * 0.75)); }
+        if (sc.meter) {
+          const m = part(box, "okf-meter"), mAt = t + (sc.meterAt ?? L * 0.8); part(box, "okf-ml").textContent = sc.meter;
+          tl.fromTo(m, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, mAt);
+          box.querySelectorAll(".okf-n").forEach((nn, k) => { if (k < 6) tl.fromTo(nn, { backgroundColor: "#f4f1ea" }, { backgroundColor: k < 4 ? "#0b6e75" : "#e9a23b", duration: 0.15 }, mAt + 0.4 + k * 0.45); });
+        }
       };
 
 

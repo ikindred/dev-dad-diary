@@ -533,6 +533,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep110 (#10, night-shift split) | `shiftq`, `bothup`, `couchmic`, `shiftbar` |
 | ep111 (#11, Remote Control from the waiting room) | `phonepeek`, `qrbeam`, `approvetap`, `laptopawake` |
 | ep112 (#12, price per piece before the 12.12 sale) | `packmyth`, `cartnight`, `shotpick`, `unitrank` |
+| ep113 (#13, Claude Duet messages first) | `nightfeed`, `watchloop`, `firstping`, `okfirst` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1291,6 +1292,69 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "reply", "type": "unitrank", "rows": [{"name": "2×40 bundle", "math": "₱1,099 ÷ 80", "per": "₱13.74", "value": 13.74, "at": "c0"},
  {"name": "64 pcs", "math": "₱999 ÷ 64", "per": "₱15.61", "value": 15.61, "tag": "Biggest pack", "at": "c0+1"}],
  "bestRow": 0, "bestAt": "c1", "note": "🧮 Sample prices · check math", "captions": ["Ayun.", "Pinakamura: the bundle."]}
+```
+
+
+#### `nightfeed`: a POV hook at night, a dark room with a ticking clock, a rocking baby, a face-down phone, a glowing cloud
+
+| Field | Meaning |
+| --- | --- |
+| `pov` | The POV line, up to 26 characters (`*teal*` / `_coral_` markup), rising word by word. |
+| `time` | Optional clock label, up to 8 characters (default `3:02 AM`); the wall clock's second hand ticks every second. |
+| `phone` | Optional tag over the face-down phone, up to 14 characters (default `📵 Inbox`). |
+| `chip` | Optional chip at the bottom of the room, up to 26 characters; at `chipAt` a small cloud in the window glows with a pulsing ring. |
+
+```json
+{"id": "hook", "type": "nightfeed", "pov": "POV: *3 a.m. feeding.*", "time": "3:02 AM", "phone": "📵 Inbox",
+ "chip": "👀 Pero may nagbabantay", "chipAt": "c1", "captions": ["POV: 3 a.m. feeding.", "Pero may nagbabantay."]}
+```
+
+#### `watchloop`: a message card types the instruction, a cloud computer with wired app cards keeps turning while the phone and laptop go dark
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional label above the card, up to 22 characters (default `🤝 CLAUDE DUET`). |
+| `prompt` | 1 to 7 lines, up to 32 characters each, typed in amber. Strings or `{"text", "at"}`. |
+| `apps` | 2 or 3 app word-cards, up to 12 characters each (words only, no logos), wired to the cloud with running dots. |
+| `every` | Optional label under the cloud, up to 20 characters. |
+| `off`, `offAt` | Optional dark pill under the devices, up to 14 characters; at `offAt` the phone and laptop screens go dark with z's. |
+
+```json
+{"id": "watch", "type": "watchloop", "prompt": [{"text": "Watch my client emails", "at": "c1"}, "and calendar."],
+ "apps": ["✉️ Gmail", "📅 Calendar"], "every": "⏱ every few hours", "off": "OFF pero tuloy", "offAt": "c2",
+ "captions": ["Claude Duet.", "Bantayan mo.", "Tuloy siya."]}
+```
+
+#### `firstping`: a sunrise strip, a phone that buzzes, a notification banner that grows into a brief
+
+| Field | Meaning |
+| --- | --- |
+| `sky` | Optional sunrise strip text, up to 20 characters. |
+| `from`, `banner` | Banner sender (up to 14, default `Claude Duet`) and text (up to 28); `pingAt` sets when it drops. |
+| `title` | Optional brief title, up to 18 characters (default `MORNING BRIEF`). |
+| `items` | 2 to 4 `{"kind": "clash" \| "invoice" \| "reply", "text": up to 28, "icon", "at"}` rows with a kind color bar. |
+
+```json
+{"id": "ping", "type": "firstping", "banner": "3 things need you today.", "pingAt": "c0+1",
+ "items": [{"kind": "clash", "text": "2 meetings clash at 10 AM", "at": "c1"}, {"kind": "invoice", "text": "2 invoices overdue"}],
+ "captions": ["Siya ang unang nag-message.", "Isang clash, dalawang invoice."]}
+```
+
+#### `okfirst`: a draft email waiting for approval, one word edited, Approve, a SENT stamp, a plan chip and a usage meter
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional label above the card, up to 26 characters (default `DRAFT · WAITING FOR YOU`). |
+| `to`, `subject` | Recipient (optional, up to 18, default `Client`) and subject (up to 26). |
+| `lines` | 1 to 3 body lines, up to 30 characters each. |
+| `edit`, `editAt` | Optional `{"from", "to"}` (up to 12 each): `from` must be a whole word of a line; at `editAt` it is struck and replaced. |
+| `approveAt`, `stamp` | When Approve is tapped and the stamp (up to 10, default `SENT ✓`) slams on the card. |
+| `plan`, `planAt`, `meter`, `meterAt` | Optional plan chip (up to 24) and usage meter label (up to 22) whose notches fill one by one. |
+
+```json
+{"id": "approve", "type": "okfirst", "subject": "Reminder: Invoice #0312", "lines": ["Please settle it ASAP 🙂"],
+ "edit": {"from": "ASAP", "to": "this week"}, "editAt": "c1", "approveAt": "c1+1.2", "plan": "💳 Claude Pro and up", "planAt": "c2",
+ "meter": "⚡ Usage: checks count", "meterAt": "c2+1", "captions": ["Nagpapa-approve muna.", "Edit, send.", "Pro and up."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

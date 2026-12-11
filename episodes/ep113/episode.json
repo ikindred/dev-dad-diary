@@ -1,0 +1,561 @@
+{
+  "number": 113,
+  "title": "AI Dad Hack #13: Claude Duet messaged me first (while I was on the 3 a.m. feeding)",
+  "series": "adh",
+  "seriesNumber": 13,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Si Claude ang *unang nag-message.* _3 a.m. feeding._",
+    "note": "Claude Duet · Pro, Max, Ultra, Team"
+  },
+  "caption": "3 a.m. feeding, inbox untouched. Claude Duet (a separate Claude app: Pro, Max, Ultra or Team) checks my client emails and calendar every few hours and messages me only when it matters. Morning brief, a clash flagged, invoice reminders drafted. I approve before it sends.\n\nPrompt:\n\"Watch my client emails and calendar. Brief me every morning. Only message me if a client is waiting on me or a meeting clashes. Draft reminders for overdue invoices. Ask me before you send anything.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "ding",
+      "hook.c1",
+      0.3
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1",
+      0.4
+    ],
+    [
+      "tick",
+      "hook+0.4",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+1.2",
+      0.35
+    ],
+    [
+      "tick",
+      "hook+2",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+2.8",
+      0.35
+    ],
+    [
+      "tick",
+      "hook+3.6",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+4.4",
+      0.35
+    ],
+    [
+      "whoosh",
+      "watch-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "watch.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "watch.c1+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "watch.c2+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "watch.c2+1.3",
+      0.4
+    ],
+    [
+      "pop",
+      "watch.c2+2.4",
+      0.4
+    ],
+    [
+      "pop",
+      "watch.c2+3.4",
+      0.4
+    ],
+    [
+      "pop",
+      "watch.c3+0.3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "watch.c3+1",
+      0.3
+    ],
+    [
+      "pop",
+      "watch+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "watch.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "watch.c3+1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "ping-0.15",
+      0.3
+    ],
+    [
+      "ding",
+      "ping.c0+1.6",
+      0.3
+    ],
+    [
+      "pop",
+      "ping.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "ping.c1+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "ping.c1+3",
+      0.4
+    ],
+    [
+      "pop",
+      "ping+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "approve-0.15",
+      0.3
+    ],
+    [
+      "page",
+      "approve.c1+0.3",
+      0.3
+    ],
+    [
+      "stamp",
+      "approve.c1+1.3",
+      0.5
+    ],
+    [
+      "ding",
+      "approve.c2+0.3",
+      0.3
+    ],
+    [
+      "tick",
+      "approve.c2+1.6",
+      0.35
+    ],
+    [
+      "pop",
+      "approve+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "approve.c1+1.3",
+      0.4
+    ],
+    [
+      "pop",
+      "approve.c2+1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "nightfeed",
+      "pov": "POV: *3 a.m. feeding.*",
+      "time": "3:02 AM",
+      "phone": "📵 Inbox",
+      "chip": "👀 Pero may nagbabantay",
+      "chipAt": "c1",
+      "captions": [
+        {
+          "say": "POV: three a.m. feeding. Hawak ko si Kyra, hindi yung inbox.",
+          "show": "POV: *3 a.m. feeding.* Hawak ko si Kyra, hindi ang inbox."
+        },
+        {
+          "say": "[whispers] Pero may nagbabantay.",
+          "show": "*Pero may nagbabantay.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "type": "watchloop",
+      "transition": "fade",
+      "title": "🤝 CLAUDE DUET",
+      "prompt": [
+        {
+          "text": "Watch my client emails",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "and calendar. Brief me",
+          "at": "c1+1.4"
+        },
+        {
+          "text": "every morning. Only message me",
+          "at": "c2+0.2"
+        },
+        {
+          "text": "if a client is waiting on me",
+          "at": "c2+1.3"
+        },
+        {
+          "text": "or a meeting clashes. Draft",
+          "at": "c2+2.4"
+        },
+        {
+          "text": "reminders for overdue invoices.",
+          "at": "c2+3.4"
+        },
+        {
+          "text": "Ask me before you send anything.",
+          "at": "c3+0.3"
+        }
+      ],
+      "apps": [
+        "✉️ Gmail",
+        "📅 Calendar"
+      ],
+      "every": "⏱ every few hours",
+      "off": "OFF pero tuloy",
+      "offAt": "c3+1",
+      "captions": [
+        {
+          "say": "Si Claude Duet. Separate app ni Claude, para sa work.",
+          "show": "*Claude Duet:* separate app ni Claude, para sa work."
+        },
+        {
+          "say": "Isang message lang: bantayan mo yung client emails at calendar ko.",
+          "show": "Isang message: *bantayan ang emails at calendar ko.*"
+        },
+        {
+          "say": "I-message mo lang ako kung may client na naghihintay, o may meeting na nag-clash.",
+          "show": "Message me *only if a client is waiting* or may clash."
+        },
+        {
+          "say": "Kahit naka-off yung phone at laptop ko, tuloy siya. Every few hours, nagche-check.",
+          "show": "Naka-off ang phone at laptop? *Tuloy siya.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c3+1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c3+1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ping",
+      "type": "firstping",
+      "transition": "fade",
+      "sky": "☀️ Pag-gising ko…",
+      "from": "Claude Duet",
+      "banner": "3 things need you today.",
+      "pingAt": "c0+1.6",
+      "title": "MORNING BRIEF",
+      "items": [
+        {
+          "kind": "clash",
+          "text": "2 meetings clash at 10 AM",
+          "at": "c1"
+        },
+        {
+          "kind": "invoice",
+          "text": "2 invoices overdue",
+          "at": "c1+1.6"
+        },
+        {
+          "kind": "reply",
+          "text": "2 reminders drafted",
+          "at": "c1+3"
+        }
+      ],
+      "captions": [
+        {
+          "say": "[chuckles] Pag-gising ko, siya na ang unang nag-message. Morning brief, ready na.",
+          "show": "Pag-gising ko, *siya ang unang nag-message.*"
+        },
+        {
+          "say": "Isang meeting na nag-clash. Dalawang invoice na overdue, may draft reminders na.",
+          "show": "*1 clash. 2 overdue invoices,* may drafts na."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-wave.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "approve",
+      "type": "okfirst",
+      "transition": "fade",
+      "to": "Client",
+      "subject": "Reminder: Invoice #0312",
+      "lines": [
+        "Hi! Friendly reminder that",
+        "invoice #0312 was due Dec 1.",
+        "Please settle it ASAP 🙂"
+      ],
+      "edit": {
+        "from": "ASAP",
+        "to": "this week"
+      },
+      "editAt": "c1+0.3",
+      "approveAt": "c1+1.3",
+      "plan": "💳 Pro, Max, Ultra, Team",
+      "planAt": "c2+0.3",
+      "meter": "⚡ Usage: checks count",
+      "meterAt": "c2+1.6",
+      "captions": [
+        {
+          "say": "Bago mag-send ng email, nagpapa-approve muna siya, lalo na kung sinabi mo sa prompt.",
+          "show": "Bago mag-send, *nagpapa-approve muna* (sabihin mo sa prompt)."
+        },
+        {
+          "say": "Basa, edit ng isang word, send.",
+          "show": "Basa, *edit ng isang word,* send."
+        },
+        {
+          "say": "Catch: paid plan lang, Pro, Max, Ultra o Team. At kumakain ng usage yung background checks.",
+          "show": "Catch: *Pro, Max, Ultra o Team,* at kumakain ng usage."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.3"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c2+1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Setup + prompt in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment what you'd hand off."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Setup is in the caption.",
+          "show": "Setup is *in the caption.*"
+        },
+        {
+          "say": "Anong work task ang ipapabantay mo kay Claude? Comment below.",
+          "show": "*Anong task ang ipapabantay mo?* Comment below."
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-11",
+    "worksIn": "Claude Duet: a separate Claude app on iOS, Android, Mac and the web (claude.ai); Pro, Max, Ultra and Team plans, not in the EEA, the UK or Switzerland. Your Claude connectors carry over (connect Gmail and Google Calendar if you haven't), then send the prompt once in Duet's message thread",
+    "sources": [
+      {
+        "title": "Claude: Introducing Claude Duet (plans, countries, iOS/Android/claude.ai, morning brief, checks connected accounts every few hours, own cloud machine, asks before sending email, usage limits, examples)",
+        "url": "https://www.claude.com/resources/articles/claude-duet"
+      },
+      {
+        "title": "Claude changelog, Dec 10, 2026: Claude Duet is out of research preview, available on Pro, Max, Ultra and Team plans",
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+      },
+      {
+        "title": "Claude help: Get started with Claude Duet (paid plans only; 153 countries by billing country, Philippines listed; works with connected apps such as Gmail and Google Calendar; designed to ask before important actions)",
+        "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+      }
+    ],
+    "claims": [
+      "Claude Duet is a separate Claude app (standalone on iOS, Android, Mac and the web) aimed at work",
+      "It is available on Pro, Max, Ultra and Team plans (not Free; Enterprise not listed), in 153 countries by billing country including the Philippines, except the EEA, the UK and Switzerland; no waitlist since it left research preview on Dec 10, 2026",
+      "It uses the same memory, skills and connected apps as regular Claude, so Gmail and Google Calendar connectors carry over",
+      "You message it once in its ongoing thread; it sends a morning brief across connected apps",
+      "It checks connected accounts every few hours and messages you only when something needs attention",
+      "It runs on its own virtual machine and browser, so your phone and laptop don't need to be on",
+      "It can flag a calendar conflict and draft unpaid-invoice reminders (examples on the product page)",
+      "It is designed to check with you before important actions such as sending an email, but the page says not always (e.g. scheduled tasks); the narration ties approval to the prompt ('lalo na kung sinabi mo sa prompt') and the prompt asks it to ask first",
+      "It shares your plan's usage limits, and its background checks count toward them",
+      "The brief, meetings, invoice number, client and email are sample illustrations with no real names; no sponsorship; ChatGPT not claimed; no free-plan claim"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-11",
+      "result": "CONFIRMED WITH FIXES (fixes applied). Checked against claude.com/resources/articles/claude-duet, claude.com/changelog/claude-duet-out-of-research-preview and support.claude.com 17631495: available with no waitlist on Pro, Max, Ultra and Team (Free excluded) on iOS, Android, Mac and web, except EEA/UK/Switzerland; Philippines on the 153-country list; doesn't need laptop or phone on; checks connected accounts every few hours; morning brief; messages only when something needs attention (may not see something urgent right away); background checks count toward usage limits; Gmail and Google Calendar connectors carry over. Required fix applied: the approval line was absolute ('nagpapa-approve muna siya'), now tied to the prompt since the article says it won't always ask first. Nits applied: Mac added, plans said exactly (Pro, Max, Ultra o Team) instead of 'Pro and up', unverified 'typed or by voice' dropped. Pinned comment: Team plans need Duet turned on for the organization; not available in the EEA, UK or Switzerland. No real names, sponsorship, ChatGPT or Free-plan claims."
+    }
+  }
+}

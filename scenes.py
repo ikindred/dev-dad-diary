@@ -29,6 +29,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "shiftq", "bothup", "couchmic", "shiftbar",
                "phonepeek", "qrbeam", "approvetap", "laptopawake",
                "packmyth", "cartnight", "shotpick", "unitrank",
+               "nightfeed", "watchloop", "firstping", "okfirst",
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
@@ -163,6 +164,10 @@ REQUIRED = {
     "cartnight": ["items"],
     "shotpick": ["prompt"],
     "unitrank": ["rows"],
+    "nightfeed": ["pov"],
+    "watchloop": ["prompt", "apps"],
+    "firstping": ["banner", "items"],
+    "okfirst": ["subject", "lines"],
     "minutedial": ["big", "ask"],
     "matcry": ["name"],
     "musclemap": ["parts"],
@@ -311,6 +316,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "shotpick.file": 14, "shotpick.prompt": (1, 5), "shotpick.line": 32, "shotpick.chip": 22,
     "unitrank.title": 24, "unitrank.rows": (2, 4), "unitrank.name": 14, "unitrank.math": 16, "unitrank.per": 8, "unitrank.tag": 20,
     "unitrank.best": 22, "unitrank.note": 30,
+    "nightfeed.pov": 26, "nightfeed.time": 8, "nightfeed.phone": 14, "nightfeed.chip": 26,
+    "watchloop.title": 22, "watchloop.prompt": (1, 7), "watchloop.line": 32, "watchloop.apps": (2, 3), "watchloop.app": 12,
+    "watchloop.every": 20, "watchloop.off": 14,
+    "firstping.sky": 20, "firstping.from": 14, "firstping.banner": 28, "firstping.title": 18, "firstping.items": (2, 4), "firstping.item": 28,
+    "okfirst.tag": 26, "okfirst.to": 18, "okfirst.subject": 26, "okfirst.lines": (1, 3), "okfirst.line": 30, "okfirst.word": 12,
+    "okfirst.ask": 20, "okfirst.stamp": 10, "okfirst.plan": 24, "okfirst.meter": 22,
     "hook.output": 28, "props": (1, 4), "prop.label": 12, "source.name": 30, "source.detail": 44,
 }
 
@@ -1835,6 +1846,76 @@ def check_unitrank(scene, c):
     c.text(scene, "note", "", LIMITS["unitrank.note"], required=False)
 
 
+# ---------- AI Dad Hack #13 (ep113, Claude Duet messages first): nightfeed, watchloop, firstping, okfirst ----------
+PING_KINDS = ("clash", "invoice", "reply")
+
+
+def check_nightfeed(scene, c):
+    """A POV hook at night: the POV line rises; a dark room card with a window (moon, twinkling stars), a wall clock
+    whose second hand ticks, a dad's arm rocking a swaddled baby girl, a phone face-down on a side table with a muted
+    tag; at chipAt a small cloud in the window glows with a pulsing ring and a chip pops."""
+    c.text(scene, "pov", "", LIMITS["nightfeed.pov"])
+    c.text(scene, "time", "", LIMITS["nightfeed.time"], required=False)
+    c.text(scene, "phone", "", LIMITS["nightfeed.phone"], required=False)
+    c.text(scene, "chip", "", LIMITS["nightfeed.chip"], required=False)
+
+
+def check_watchloop(scene, c):
+    """Handing the watch to an agent: a message card from Papa types the instruction line by line; below, a doodle
+    cloud computer with a sweeping ring, app word-cards wired to it with dots running along the wires, and a phone and
+    a laptop that go dark (offAt) while the cloud keeps turning; an "every" label under the cloud."""
+    c.text(scene, "title", "", LIMITS["watchloop.title"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["watchloop.prompt"], LIMITS["watchloop.line"])
+    apps = c.entries(scene, "apps", "", LIMITS["watchloop.apps"])
+    for i, a in enumerate(apps):
+        if not is_text(a) or len(a) > LIMITS["watchloop.app"]:
+            c.error(f"apps[{i}]", f"must be text up to {LIMITS['watchloop.app']} characters")
+    c.text(scene, "every", "", LIMITS["watchloop.every"], required=False)
+    c.text(scene, "off", "", LIMITS["watchloop.off"], required=False)
+
+
+def check_firstping(scene, c):
+    """The agent messages first: a sunrise strip; a phone lock screen where a notification banner drops (pingAt) and
+    grows into a brief card whose rows pop in, each with a colored kind (clash coral, invoice amber, reply teal)."""
+    c.text(scene, "sky", "", LIMITS["firstping.sky"], required=False)
+    c.text(scene, "from", "", LIMITS["firstping.from"], required=False)
+    c.text(scene, "banner", "", LIMITS["firstping.banner"])
+    c.text(scene, "title", "", LIMITS["firstping.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "items", "", LIMITS["firstping.items"])):
+        if not isinstance(it, dict):
+            c.error(f"items[{i}]", 'must be an object like {"kind": "clash", "icon": "📅", "text": "2 meetings at 10 AM", "at": "c1"}')
+            continue
+        c.text(it, "text", f"items[{i}].", LIMITS["firstping.item"])
+        if it.get("kind") not in PING_KINDS:
+            c.error(f"items[{i}].kind", f"must be one of {', '.join(PING_KINDS)}")
+        c.text(it, "icon", f"items[{i}].", 4, required=False)
+
+
+def check_okfirst(scene, c):
+    """Approve before send: a draft email card (to, subject, body lines) under a "waiting for you" tag; an approval bar
+    with Edit and Approve; at editAt one word in the body is struck and its new word writes in; at approveAt Approve is
+    tapped, the card slides out under a SENT stamp; then a plan chip and a usage meter that ticks up a notch at a time."""
+    c.text(scene, "tag", "", LIMITS["okfirst.tag"], required=False)
+    c.text(scene, "to", "", LIMITS["okfirst.to"], required=False)
+    c.text(scene, "subject", "", LIMITS["okfirst.subject"])
+    lines = scene.get("lines")
+    _line_items(c, scene, "lines", LIMITS["okfirst.lines"], LIMITS["okfirst.line"])
+    edit = scene.get("edit")
+    if edit is not None:
+        if not isinstance(edit, dict):
+            c.error("edit", 'must be an object like {"from": "ASAP", "to": "this week"}')
+        else:
+            c.text(edit, "from", "edit.", LIMITS["okfirst.word"])
+            c.text(edit, "to", "edit.", LIMITS["okfirst.word"])
+            body = " ".join(x.get("text", "") if isinstance(x, dict) else str(x) for x in (lines or []))
+            if is_text(edit.get("from")) and edit["from"] not in body.split():
+                c.error("edit.from", "must be a whole word of one of the lines")
+    c.text(scene, "ask", "", LIMITS["okfirst.ask"], required=False)
+    c.text(scene, "stamp", "", LIMITS["okfirst.stamp"], required=False)
+    c.text(scene, "plan", "", LIMITS["okfirst.plan"], required=False)
+    c.text(scene, "meter", "", LIMITS["okfirst.meter"], required=False)
+
+
 # ---------- Dad Lesson #7 (ep207, tummy time): minutedial, matcry, musclemap, tummyclock, trickgrid, awakerule, headcheck, matrefs, chesthug ----------
 MUSCLE_PARTS = ("neck", "shoulder", "arm")
 TRICK_ICONS = ("chest", "towel", "toy", "diaper")
@@ -1967,6 +2048,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "shiftq": check_shiftq, "bothup": check_bothup, "couchmic": check_couchmic, "shiftbar": check_shiftbar,
           "phonepeek": check_phonepeek, "qrbeam": check_qrbeam, "approvetap": check_approvetap, "laptopawake": check_laptopawake,
           "packmyth": check_packmyth, "cartnight": check_cartnight, "shotpick": check_shotpick, "unitrank": check_unitrank,
+          "nightfeed": check_nightfeed, "watchloop": check_watchloop, "firstping": check_firstping, "okfirst": check_okfirst,
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug}
 
 
