@@ -374,6 +374,10 @@ def episode_warnings(ep, resolved=None):
         warnings.append(f"{tags} audio tags; keep it to {TAGS_PER_EPISODE} or fewer so the voice stays natural")
     for warning in dead_air(resolved):
         warnings.append(warning)
+    scenes = len(ep.get("scenes", []))
+    if ep.get("series") in ("adh", "dl") and len(ep.get("sfx", [])) < 3 * scenes:
+        warnings.append(f"only {len(ep.get('sfx', []))} sound cues for {scenes} scenes: run "
+                        f"python3 scripts/sfx_from_beats.py epNN --write so every beat has a sound")
     if resolved and resolved.get("duration", 0) > LONG_FILM:
         warnings.append(f"film is {resolved['duration']:g}s, over {LONG_FILM}s: YouTube posts it as a regular video, not a Short")
     return warnings
