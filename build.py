@@ -375,7 +375,7 @@ def episode_warnings(ep, resolved=None):
     for warning in dead_air(resolved):
         warnings.append(warning)
     scenes = len(ep.get("scenes", []))
-    if ep.get("series") in ("adh", "dl") and len(ep.get("sfx", [])) < 3 * scenes:
+    if not ep.get("locked") and len(ep.get("sfx", [])) < 3 * scenes:
         warnings.append(f"only {len(ep.get('sfx', []))} sound cues for {scenes} scenes: run "
                         f"python3 scripts/sfx_from_beats.py epNN --write so every beat has a sound")
     if resolved and resolved.get("duration", 0) > LONG_FILM:

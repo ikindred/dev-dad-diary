@@ -1,5 +1,6 @@
 {
   "number": 2,
+  "locked": true,
   "title": "Breast milk has an expiry timer, so I coded it",
   "thumbnail": {
     "headline": "Breast milk has an *expiry* _timer_",
