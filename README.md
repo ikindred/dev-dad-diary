@@ -535,6 +535,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep112 (#12, price per piece before the 12.12 sale) | `packmyth`, `cartnight`, `shotpick`, `unitrank` |
 | ep113 (#13, Claude Duet messages first) | `nightfeed`, `watchloop`, `firstping`, `okfirst` |
 | ep114 (#14, cloud session with the laptop shut) | `lidshut`, `repopick`, `strollerwalk`, `branchcard` |
+| ep115 (#15, a one-page sheet for Lola) | `fridgenote`, `lolabuzz`, `walkmic`, `sitsheet` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1421,6 +1422,70 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "back", "type": "branchcard", "branch": "claude/fix-invoice-date", "added": 24, "removed": 3,
  "diff": ["- return d.toString()", "+ return formatDate(d)"], "tapAt": "c1", "chips": ["💳 Pro, Max, Ultra o Team"],
  "captions": ["May branch na.", "Create PR."]}
+```
+
+#### `fridgenote`: result first, a sheet slides onto a fridge door, a magnet thumps, rows tick, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | The hook line, up to 44 characters, `*teal*` / `_coral_` markup; rises word by word. |
+| `title` | Optional sheet title, up to 18 characters (default `📌 FOR LOLA`). |
+| `rows` | 2 to 4 rows on the sheet, up to 22 characters; each writes in and ticks. Strings or `{"text", "at"}`. |
+| `stamp`, `stampAt` | Optional stamp, up to 14 characters (default `READY ✓`, `""` for none), and when it slams on. |
+| `chip`, `chipAt` | Optional amber chip under the fridge, up to 26 characters. |
+
+```json
+{"id": "hook", "type": "fridgenote", "headline": "Isang page, *para kay Lola.*", "rows": ["Where things are", "Back at 6 PM"],
+ "stampAt": "c1", "captions": ["Naka-dikit sa ref.", "Ready na si Lola."]}
+```
+
+#### `lolabuzz`: a dad in a meeting, the grandma's messages buzz in on the phone, a missed-call badge counts up
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Optional caller name, up to 12 characters (default `Lola`). The caller is drawn as a grandma (grey bun, glasses). |
+| `where` | Optional badge over the dad, up to 20 characters (default `📅 In a meeting`). |
+| `msgs` | 2 to 4 message bubbles, up to 28 characters; each drops in with a buzz. Strings or `{"text", "at"}`. |
+| `missed`, `missedAt` | Optional missed-call count (1 to 9, default the number of messages) and when the badge counts up. |
+| `chip`, `chipAt` | Optional amber chip under the dad, up to 28 characters. |
+
+```json
+{"id": "last", "type": "lolabuzz", "msgs": ["Nasaan ang diapers?", {"text": "Anong oras kayo uuwi?", "at": "c1"}],
+ "missed": 3, "missedAt": "c2", "captions": ["Nasa meeting ako.", "Tanong si Lola.", "3 missed calls."]}
+```
+
+#### `walkmic`: dictation on a walk through the house, spot cards light up with a pin, the field fills, Send
+
+| Field | Meaning |
+| --- | --- |
+| `chip` | Optional time chip top left, up to 18 characters (e.g. `🌙 8:30 PM`). |
+| `app` | Optional phone header, up to 12 characters (default `Claude`). |
+| `spots` | 2 to 4 `{"icon", "name", "at"}` house spots (icon up to 4, name up to 14); each lights up with a pin at its beat. |
+| `ask` | 1 to 4 lines of the request in amber, up to 30 characters. Strings or `{"text", "at"}`. |
+| `lines` | Optional 0 to 6 more dictated lines, up to 30 characters. |
+| `micAt`, `sendAt` | When the mic is tapped (its ring pulses, a rec timer runs) and when the send arrow is tapped. |
+| `safe`, `safeAt` | Optional note card right of the phone, up to 24 characters. |
+
+```json
+{"id": "dictate", "type": "walkmic", "spots": [{"icon": "🗄️", "name": "Blue drawer", "at": "c1"}, {"icon": "👕", "name": "Top shelf", "at": "c2"}],
+ "ask": ["Make a one-page sheet for her"], "lines": ["Diapers: blue drawer."], "micAt": 1, "sendAt": "c2+2",
+ "captions": ["Tap the mic.", "Blue drawer.", "Top shelf. Send."]}
+```
+
+#### `sitsheet`: the reply as a taped one-page sheet, sections drop in and their rows tick, a note, a screenshot flash
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional label above the sheet, up to 18 characters (default `CLAUDE · REPLY`). |
+| `title` | The sheet title, up to 26 characters. |
+| `sections` | 2 or 3 `{"icon", "head", "rows", "at"}`: heading up to 22, icon up to 4, 1 to 3 rows up to 30 characters each. |
+| `note`, `noteAt` | Optional white chip under the sheet, up to 32 characters. |
+| `shot`, `shotAt` | Optional screenshot: a white flash, then an amber chip, up to 28 characters. |
+
+```json
+{"id": "reply", "type": "sitsheet", "title": "For Lola · 8 AM to 6 PM",
+ "sections": [{"icon": "📍", "head": "Where things are", "rows": ["Diapers: blue drawer"]}, {"head": "When we're back", "rows": ["6 PM"], "at": "c1"}],
+ "note": "✍️ Read it, fix it", "shot": "📸 Screenshot → Lola", "shotAt": "c2", "captions": ["Ayun.", "Inayos.", "Screenshot."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

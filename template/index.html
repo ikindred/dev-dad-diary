@@ -1677,6 +1677,65 @@
       .bcd-chips { position: absolute; left: 50px; right: 50px; top: 960px; }
       .bcd-chips b { display: table; margin-bottom: 18px; padding: 8px 26px; border: 4px solid var(--ink); border-radius: 28px; font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .bcd-chips b.bcd-plan { background: var(--amber); } .bcd-chips b.bcd-need { background: #fff; }
+      /* ---------- AI Dad Hack #15 (ep115, a one-page sheet for Lola): fridgenote, lolabuzz, walkmic, sitsheet ---------- */
+      .fgn-hd { position: absolute; left: 50px; right: 50px; top: 290px; text-align: center; font-size: 74px; font-weight: 800; line-height: 1.08; }
+      .fgn-hd .w { display: inline-block; } .fgn-hd .w.ac { color: var(--teal); } .fgn-hd .w.it { color: var(--coral); }
+      .fgn-stage { position: absolute; left: 50px; top: 490px; width: 980px; height: 690px; opacity: 0; }
+      .fgn-stage svg.fgn-art { position: absolute; left: 0; top: 0; width: 980px; height: 690px; overflow: visible; }
+      .fgn-sheet { position: absolute; left: 270px; top: 200px; width: 440px; padding: 16px 22px 18px; border: 4px solid var(--ink); border-radius: 6px; background: #fffdf6; box-shadow: 6px 8px 0 rgba(21, 25, 28, .25); opacity: 0; }
+      .fgn-st { font-size: 36px; font-weight: 800; color: var(--coral); text-align: center; white-space: nowrap; border-bottom: 3px dashed #cfccc4; padding-bottom: 8px; margin-bottom: 8px; }
+      .fgn-r { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; line-height: 1.5; white-space: nowrap; opacity: 0; }
+      .fgn-r i { flex: none; width: 36px; height: 36px; border: 3px solid var(--ink); border-radius: 8px; background: #fff; font-style: normal; font-size: 24px; line-height: 30px; text-align: center; color: #fff; }
+      .fgn-mag { position: absolute; left: 470px; top: 176px; width: 46px; height: 46px; border: 4px solid var(--ink); border-radius: 50%; background: var(--coral); opacity: 0; }
+      .fgn-stamp { position: absolute; left: 600px; top: 120px; padding: 8px 22px; border: 7px solid #3fae6a; border-radius: 18px; background: rgba(255, 253, 246, .94); color: #2f8f55; font-size: 46px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .fgn-chip { position: absolute; left: 0; top: 620px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; background: var(--amber); font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .lbz-where { position: absolute; left: 50px; top: 300px; padding: 6px 20px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .lbz-desk { position: absolute; left: 30px; top: 380px; width: 480px; height: 560px; overflow: visible; opacity: 0; }
+      .lbz-ph { position: absolute; left: 540px; top: 330px; width: 460px; height: 830px; border: 6px solid var(--ink); border-radius: 48px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .lbz-top { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-bottom: 4px solid var(--ink); background: #f4efe4; }
+      .lbz-av { flex: none; width: 84px; height: 84px; border: 4px solid var(--ink); border-radius: 50%; background: #fbe9c2; overflow: hidden; }
+      .lbz-av svg { width: 84px; height: 84px; }
+      .lbz-nm { font-size: 36px; font-weight: 800; white-space: nowrap; }
+      .lbz-st { font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--coral); white-space: nowrap; }
+      .lbz-msgs { padding: 18px 18px 0; }
+      .lbz-b { display: table; max-width: 380px; margin-bottom: 16px; padding: 10px 18px; border: 4px solid var(--ink); border-radius: 22px 22px 22px 6px; background: #fff; font-size: 28px; font-weight: 700; line-height: 1.2; opacity: 0; }
+      .lbz-miss { position: absolute; left: 18px; right: 18px; bottom: 22px; padding: 10px 14px; border: 4px solid var(--ink); border-radius: 20px; background: var(--coral); color: #fff; font-size: 32px; font-weight: 800; text-align: center; white-space: nowrap; opacity: 0; }
+      .lbz-mn { position: relative; display: inline-block; width: 28px; height: 40px; vertical-align: bottom; }
+      .lbz-mn span { position: absolute; left: 0; top: 0; opacity: 0; }
+      .lbz-chip { position: absolute; left: 50px; top: 980px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; background: var(--amber); font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .wkm-chip { position: absolute; left: 812px; top: 900px; padding: 6px 20px; border: 3px solid var(--ink); border-radius: 22px; background: #2d3a5c; color: #fffdf6; font-family: "JetBrains Mono", monospace; font-size: 28px; white-space: nowrap; opacity: 0; }
+      .wkm-spots { position: absolute; left: 50px; right: 50px; top: 360px; display: flex; justify-content: center; gap: 20px; }
+      .wkm-sp { position: relative; width: 225px; height: 150px; border: 4px solid var(--ink); border-radius: 24px; background: #fff; text-align: center; opacity: 0; }
+      .wkm-sp .wkm-ic { display: block; margin-top: 12px; font-size: 60px; line-height: 70px; }
+      .wkm-sp .wkm-nm { display: block; font-size: 27px; font-weight: 800; white-space: nowrap; }
+      .wkm-pin { position: absolute; left: 50%; top: -40px; margin-left: -20px; font-size: 40px; opacity: 0; }
+      .wkm-ph { position: absolute; left: 110px; top: 550px; width: 680px; height: 610px; border: 6px solid var(--ink); border-radius: 48px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .wkm-hd { height: 70px; display: flex; align-items: center; justify-content: center; border-bottom: 4px solid var(--ink); font-size: 32px; font-weight: 800; color: var(--coral); }
+      .wkm-tx { position: absolute; left: 22px; right: 22px; top: 90px; padding: 10px 14px; border: 4px solid transparent; border-radius: 26px; font-family: "JetBrains Mono", monospace; font-size: 26px; line-height: 1.36; }
+      .wkm-l { white-space: nowrap; opacity: 0; }
+      .wkm-l.wkm-ask { color: #8a5a10; font-weight: 700; background: rgba(233, 162, 59, .25); border-radius: 8px; }
+      .wkm-bar { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 88px; display: flex; align-items: center; gap: 14px; }
+      .wkm-rec { flex: 1; height: 72px; border: 3px solid #cfccc4; border-radius: 36px; display: flex; align-items: center; gap: 12px; padding: 0 22px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--muted); }
+      .wkm-dot { width: 22px; height: 22px; border-radius: 50%; background: #e2735a; opacity: 0; }
+      .wkm-tm { position: relative; width: 90px; height: 36px; line-height: 36px; }
+      .wkm-tm span { position: absolute; left: 0; top: 0; opacity: 0; }
+      .wkm-mic { flex: none; position: relative; width: 76px; height: 76px; border: 4px solid var(--ink); border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+      .wkm-mic svg { width: 30px; height: 42px; }
+      .wkm-ring { position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 5px solid var(--coral); border-radius: 50%; opacity: 0; pointer-events: none; }
+      .wkm-go { flex: none; width: 76px; height: 76px; border: 4px solid var(--ink); border-radius: 50%; background: var(--coral); color: #fff; font-size: 44px; font-weight: 800; line-height: 66px; text-align: center; opacity: 0; }
+      .wkm-safe { position: absolute; left: 820px; top: 640px; width: 200px; padding: 12px 14px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; box-shadow: 4px 5px 0 var(--ink); font-size: 30px; font-weight: 800; line-height: 1.15; text-align: center; opacity: 0; }
+      .sts-tag { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 32px; color: var(--teal); letter-spacing: .06em; white-space: nowrap; opacity: 0; }
+      .sts-col { position: absolute; left: 70px; right: 70px; top: 345px; }
+      .sts-card { position: relative; padding: 20px 30px 16px; border: 5px solid var(--ink); border-radius: 10px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .sts-card::before { content: ""; position: absolute; left: 50%; top: -22px; width: 150px; height: 38px; margin-left: -75px; background: rgba(233, 162, 59, .65); transform: rotate(-3deg); }
+      .sts-ti { font-size: 44px; font-weight: 800; text-align: center; white-space: nowrap; color: var(--coral); padding-bottom: 8px; border-bottom: 4px solid var(--ink); }
+      .sts-sec { margin-top: 14px; opacity: 0; }
+      .sts-h { font-size: 36px; font-weight: 800; color: var(--teal); white-space: nowrap; }
+      .sts-r { display: flex; align-items: center; gap: 12px; margin: 6px 0 0 8px; font-size: 30px; font-weight: 700; line-height: 1.3; white-space: nowrap; opacity: 0; }
+      .sts-r i { flex: none; width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 8px; background: #fff; font-style: normal; font-size: 22px; line-height: 28px; text-align: center; color: #fff; }
+      .sts-col b.sts-note, .sts-col b.sts-shot { display: table; margin-top: 26px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .sts-col b.sts-note { background: #fff; } .sts-col b.sts-shot { margin-top: 16px; background: var(--amber); }
+      .sts-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; pointer-events: none; }
     </style>
   </head>
   <body>
@@ -5611,6 +5670,147 @@ __AUDIO__
         const CH = sc.chips || [], cbox = part(box, "bcd-chips");
         CH.forEach((c, i) => { const b = document.createElement("b"); b.className = i ? "bcd-need" : "bcd-plan"; b.textContent = itemText(c); cbox.appendChild(b);
           tl.fromTo(b, { opacity: 0, x: -60, rotation: i ? 0 : -3 }, { opacity: 1, x: 0, rotation: i ? 0 : -1.5, duration: 0.4, ease: "back.out(2.2)" }, itemAt(c, sc, t, i, CH.length, L * 0.65, 0.3)); });
+      };
+
+      // ---------- AI Dad Hack #15 (ep115, a one-page sheet for Lola): fridgenote, lolabuzz, walkmic, sitsheet ----------
+      // a grandma's face: grey hair in a bun, round glasses, a smile (always drawn as a woman)
+      const LOLAFACE = '<svg viewBox="0 0 100 100"><g stroke="#15191c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'
+        + '<circle cx="50" cy="20" r="13" fill="#c9c6c0"/><circle cx="50" cy="56" r="32" fill="#f2c9a0"/>'
+        + '<path d="M18 54 C18 22 82 22 82 54 C72 38 60 34 50 34 C40 34 28 38 18 54 Z" fill="#c9c6c0"/>'
+        + '<circle cx="38" cy="56" r="8" fill="#fff"/><circle cx="62" cy="56" r="8" fill="#fff"/><path d="M46 56 H54" fill="none"/>'
+        + '<circle cx="38" cy="56" r="2.5" fill="#15191c"/><circle cx="62" cy="56" r="2.5" fill="#15191c"/><path d="M40 72 q10 7 20 0" fill="none"/></g></svg>';
+
+      // fridgenote: result first; the headline rises word by word, a doodle fridge, the sheet slides onto its door, a
+      // magnet thumps it in place, the title and rows write in and tick, a stamp slams on (stampAt), a chip (chipAt)
+      BUILD.fridgenote = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rows, n = R.length, stampAt = t + (sc.stampAt ?? L * 0.7);
+        box.innerHTML = '<div class="fgn-hd"></div><div class="fgn-stage"><svg class="fgn-art" viewBox="0 0 980 690"><g stroke="#15191c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+          + '<rect x="220" y="20" width="540" height="660" rx="34" fill="#e8f3f4"/><path d="M220 170 H760" stroke-width="6"/>'
+          + '<g class="fgn-hd1"><rect x="700" y="60" width="22" height="80" rx="10" fill="#fffdf6"/></g><rect x="700" y="220" width="22" height="160" rx="10" fill="#fffdf6"/>'
+          + '<g class="fgn-cold"><path d="M110 140 q20 -20 0 -40 q-20 -20 0 -40" fill="none" stroke="#9fd3c7" stroke-width="7"/><path d="M150 170 q20 -20 0 -40 q-20 -20 0 -40" fill="none" stroke="#9fd3c7" stroke-width="7"/></g>'
+          + '<g class="fgn-bm"><rect x="290" y="60" width="70" height="60" rx="12" fill="#f7d37a"/><path d="M308 90 q8 -14 16 0 q8 -14 16 0" fill="none" stroke-width="4"/></g>'
+          + '<g class="fgn-hm"><path d="M600 112 C590 96 570 100 576 116 L600 136 L624 116 C630 100 610 96 600 112 Z" fill="#e2735a"/></g>'
+          + '</g></svg><div class="fgn-sheet"><div class="fgn-st"></div></div><i class="fgn-mag"></i>'
+          + (sc.stamp !== "" ? '<div class="fgn-stamp"></div>' : "") + (sc.chip ? '<div class="fgn-chip"></div>' : "") + '</div>';
+        headline(part(box, "fgn-hd"), sc.headline).forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.32, ease: "back.out(2)" }, t + 0.08 + i * 0.08));
+        const stage = part(box, "fgn-stage"), sheet = part(box, "fgn-sheet"), mag = part(box, "fgn-mag");
+        tl.fromTo(stage, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.2);
+        for (let a = t + 0.9; a < sc.end - 0.6; a += 1.8) tl.fromTo(box.querySelector(".fgn-cold"), { opacity: 0.3, y: 0 }, { opacity: 1, y: -16, duration: 0.8, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        for (let a = t + 1.4; a < sc.end - 0.5; a += 2.2) tl.fromTo(box.querySelector(".fgn-hm"), { scale: 1, svgOrigin: "600 118" }, { scale: 1.2, svgOrigin: "600 118", duration: 0.18, yoyo: true, repeat: 1, ...NO }, a);
+        part(box, "fgn-st").textContent = sc.title || "📌 FOR LOLA";
+        tl.fromTo(sheet, { opacity: 0, x: -420, rotation: -14 }, { opacity: 1, x: 0, rotation: -2, duration: 0.5, ease: "back.out(1.4)" }, t + 0.55);
+        tl.fromTo(mag, { opacity: 0, y: -120, scale: 1.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power4.in" }, t + 1.05);
+        tl.fromTo(sheet, { y: 0 }, { y: 6, duration: 0.07, yoyo: true, repeat: 1, ...NO }, t + 1.35);
+        R.forEach((r, i) => { const d = el("fgn-r", "<i>✓</i><span></span>"); d.querySelector("span").textContent = itemText(r); sheet.appendChild(d);
+          const a = itemAt(r, sc, t, i, n, 1.5, 0.45);
+          tl.fromTo(d, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25 }, a);
+          tl.fromTo(d.querySelector("i"), { backgroundColor: "#fff" }, { backgroundColor: "#3fae6a", duration: 0.15 }, a + 0.35); });
+        const st = part(box, "fgn-stamp");
+        if (st) { st.textContent = sc.stamp || "READY ✓"; tl.fromTo(st, { opacity: 0, scale: 2.4, rotation: 18 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.28, ease: "power4.in" }, stampAt);
+          tl.fromTo(stage, { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 3, ...NO }, stampAt + 0.28); }
+        if (sc.chip) { const c = part(box, "fgn-chip"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, t + (sc.chipAt ?? L * 0.8)); }
+      };
+
+      // lolabuzz: the last time; a dad at his laptop in a meeting, a headset on; beside him the phone where Lola calls,
+      // each message bubble drops in with a buzz and the dad glances over; a missed-call badge counts up (missedAt)
+      BUILD.lolabuzz = (sc, box, t) => {
+        const L = sc.end - t, M = sc.msgs, n = M.length, miss = sc.missed ?? n, missAt = t + (sc.missedAt ?? L * 0.75);
+        box.innerHTML = '<div class="lbz-where"></div><svg class="lbz-desk" viewBox="0 0 480 560"><g stroke="#15191c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+          + '<g class="lbz-dad"><path d="M120 330 Q240 270 360 330 L370 470 L110 470 Z" fill="#4b6a9b"/><circle cx="240" cy="220" r="70" fill="#d79b74"/>'
+          + '<path d="M172 206 Q180 140 242 144 Q300 148 308 206 Q284 180 242 182 Q200 184 172 206 Z" fill="#15191c"/>'
+          + '<path d="M164 220 Q160 130 240 128 Q320 130 316 220" fill="none" stroke-width="8"/><rect x="152" y="206" width="24" height="44" rx="10" fill="#e2735a"/><rect x="304" y="206" width="24" height="44" rx="10" fill="#e2735a"/>'
+          + '<path d="M176 248 Q200 270 216 262" fill="none" stroke-width="5"/>'
+          + '<g class="lbz-eyes"><circle cx="216" cy="222" r="7" fill="#15191c"/><circle cx="262" cy="222" r="7" fill="#15191c"/></g><path d="M222 256 q18 -8 34 0" fill="none" stroke-width="5"/>'
+          + '<g class="lbz-sw" style="opacity:0"><path d="M318 170 q10 16 0 24 q-10 -8 0 -24 z" fill="#9fd3c7" stroke-width="4"/></g></g>'
+          + '<path d="M60 470 H420 L440 520 H40 Z" fill="#d9d4c7"/><rect x="90" y="300" width="300" height="180" rx="16" fill="#fffdf6"/>'
+          + '<rect x="108" y="316" width="122" height="70" rx="6" fill="#9fd3c7" stroke-width="4"/><rect x="250" y="316" width="122" height="70" rx="6" fill="#f6c4b6" stroke-width="4"/>'
+          + '<rect x="108" y="398" width="122" height="66" rx="6" fill="#f7d37a" stroke-width="4"/><rect x="250" y="398" width="122" height="66" rx="6" fill="#b8c9f0" stroke-width="4"/>'
+          + '<circle class="lbz-rec" cx="370" cy="290" r="10" fill="#e2735a" stroke="none"/></g></svg>'
+          + '<div class="lbz-ph"><div class="lbz-top"><div class="lbz-av">' + LOLAFACE + '</div><div><div class="lbz-nm"></div><div class="lbz-st">calling…</div></div></div>'
+          + '<div class="lbz-msgs"></div><div class="lbz-miss">📞 <span class="lbz-mn"></span> missed calls</div></div>' + (sc.chip ? '<div class="lbz-chip"></div>' : "");
+        const wh = part(box, "lbz-where"); wh.textContent = sc.where || "📅 In a meeting";
+        tl.fromTo(wh, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t + 0.1);
+        const desk = part(box, "lbz-desk"), ph = part(box, "lbz-ph");
+        tl.fromTo(desk, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, t + 0.15);
+        tl.fromTo(ph, { opacity: 0, x: 120, rotation: 4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, t + 0.35);
+        for (let a = t + 0.6; a < sc.end - 0.3; a += 1) tl.fromTo(box.querySelector(".lbz-rec"), { opacity: 1 }, { opacity: 0.2, duration: 0.45, yoyo: true, repeat: 1, ...NO }, a);
+        part(box, "lbz-nm").textContent = sc.name || "Lola";
+        const msgs = part(box, "lbz-msgs"), eyes = box.querySelector(".lbz-eyes"), sw = box.querySelector(".lbz-sw");
+        M.forEach((m, i) => { const b = el("lbz-b"); b.textContent = itemText(m); msgs.appendChild(b);
+          const a = itemAt(m, sc, t, i, n, 0.8, 0.6);
+          tl.fromTo(b, { opacity: 0, y: -30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, a);
+          tl.to(ph, { keyframes: { x: [-10, 10, -6, 6, 0] }, duration: 0.35, ease: "none" }, a + 0.05);
+          tl.fromTo(eyes, { x: 0 }, { x: 10, duration: 0.15, yoyo: true, repeat: 1, repeatDelay: 0.5, ...NO }, a + 0.1); });
+        tl.fromTo(sw, { opacity: 0, y: -6 }, { opacity: 1, y: 8, duration: 0.6, ease: "power1.in" }, itemAt(M[n - 1], sc, t, n - 1, n, 0.8, 0.6) + 0.4);
+        const mb = part(box, "lbz-miss"), mn = part(box, "lbz-mn");
+        tl.fromTo(mb, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, missAt);
+        countUp(mn, (e) => String(Math.max(1, Math.round(miss * e))), missAt, missAt + 0.2, 0.8, Math.max(1, miss));
+        tl.fromTo(mb, { scale: 1 }, { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ...NO }, missAt + 1.05);
+        if (sc.chip) { const c = part(box, "lbz-chip"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, t + (sc.chipAt ?? L * 0.85)); }
+      };
+
+      // walkmic: dictation on a walk through the house; spot cards across the top light up and get a pin at their beat;
+      // below, the phone: the mic is tapped (micAt) and its ring pulses, a rec timer, the ask (amber) and the lines fill
+      // the field, the send arrow (sendAt); a time chip and a safe note (safeAt)
+      BUILD.walkmic = (sc, box, t) => {
+        const L = sc.end - t, SP = sc.spots, A = sc.ask, Ls = sc.lines || [];
+        const lines = [...A.map((x) => [x, true]), ...Ls.map((x) => [x, false])], n = lines.length;
+        box.innerHTML = (sc.chip ? '<div class="wkm-chip"></div>' : "") + '<div class="wkm-spots"></div>'
+          + '<div class="wkm-ph"><div class="wkm-hd"></div><div class="wkm-tx"></div><div class="wkm-bar"><div class="wkm-rec"><i class="wkm-dot"></i><span class="wkm-tm"></span></div>'
+          + '<div class="wkm-mic">' + MICSVG + '<i class="wkm-ring"></i></div><div class="wkm-go">↑</div></div></div>' + (sc.safe ? '<div class="wkm-safe"></div>' : "");
+        if (sc.chip) { const c = part(box, "wkm-chip"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.3 }, t + 0.05); }
+        const row = part(box, "wkm-spots");
+        SP.forEach((s, i) => { const d = el("wkm-sp", '<span class="wkm-ic"></span><span class="wkm-nm"></span><i class="wkm-pin">📍</i>');
+          d.querySelector(".wkm-ic").textContent = s.icon; d.querySelector(".wkm-nm").textContent = s.name; row.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: -40 }, { opacity: 0.55, y: 0, duration: 0.3, ease: "power3.out" }, t + 0.15 + i * 0.1);
+          const a = itemAt(s, sc, t, i, SP.length, L * 0.4, 0.5);
+          tl.fromTo(d, { opacity: 0.55, backgroundColor: "#ffffff", scale: 1 }, { opacity: 1, backgroundColor: "#f7d37a", scale: 1.08, duration: 0.25, ease: "back.out(2.6)" }, a);
+          tl.to(d, { scale: 1, duration: 0.2 }, a + 0.3);
+          tl.fromTo(d.querySelector(".wkm-pin"), { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "bounce.out" }, a + 0.05); });
+        part(box, "wkm-hd").textContent = sc.app || "Claude";
+        const ph = part(box, "wkm-ph"), tx = part(box, "wkm-tx"), mic = part(box, "wkm-mic");
+        tl.fromTo(ph, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t + 0.35);
+        const tap = t + (sc.micAt ?? Math.min(1.2, L * 0.15)), send = t + (sc.sendAt ?? L * 0.86);
+        tl.fromTo(mic, { scale: 1, backgroundColor: "#15191c" }, { scale: 0.82, backgroundColor: "#e2735a", duration: 0.12, yoyo: true, repeat: 1, ...NO }, tap);
+        tl.fromTo(mic, { backgroundColor: "#15191c" }, { backgroundColor: "#e2735a", duration: 0.2 }, tap + 0.25);
+        tl.to(mic, { backgroundColor: "#15191c", duration: 0.2 }, send - 0.3);
+        const ring = part(box, "wkm-ring");
+        for (let a = tap + 0.3; a < send - 0.5; a += 1.1) tl.fromTo(ring, { opacity: 0.9, scale: 0.8 }, { opacity: 0, scale: 1.5, duration: 0.8, ease: "power2.out", ...NO }, a);
+        const dot = part(box, "wkm-dot");
+        for (let a = tap + 0.2; a < send - 0.4; a += 0.9) tl.fromTo(dot, { opacity: 1 }, { opacity: 0.2, duration: 0.4, yoyo: true, repeat: 1, ...NO }, a);
+        tl.to(dot, { opacity: 0, duration: 0.15 }, send - 0.2);
+        const secs = Math.max(1, Math.round(send - tap - 0.3));
+        countUp(part(box, "wkm-tm"), (e) => "0:" + pad2(Math.round(secs * e)), tap + 0.1, tap + 0.2, Math.max(0.5, send - tap - 0.5), Math.min(30, secs));
+        lines.forEach(([ln, ask], i) => { const d = el("wkm-l" + (ask ? " wkm-ask" : "")); d.textContent = itemText(ln); tx.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, itemAt(ln, sc, t, i, n, tap - t + 0.5, 0.78)); });
+        const go = part(box, "wkm-go");
+        tl.fromTo(go, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, send - 0.5);
+        tl.fromTo(go, { scale: 1, y: 0 }, { scale: 0.85, y: 6, duration: 0.1, yoyo: true, repeat: 1, ...NO }, send);
+        tl.fromTo(tx, { borderColor: "rgba(11,110,117,0)", backgroundColor: "rgba(230,243,241,0)", y: 0 }, { borderColor: "rgba(11,110,117,1)", backgroundColor: "rgba(230,243,241,1)", y: -6, duration: 0.35, ease: "power2.out" }, send + 0.1);
+        if (sc.safe) { const s = part(box, "wkm-safe"); s.textContent = sc.safe; tl.fromTo(s, { opacity: 0, scale: 0.4, rotation: 8 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.4, ease: "back.out(2.6)" }, t + (sc.safeAt ?? L * 0.5)); }
+      };
+
+      // sitsheet: the reply as a one-page sheet taped at the top; the title, then each section (icon and heading) drops in
+      // at its beat and its rows write in and tick; a note chip (noteAt); a screenshot flash and a shot chip (shotAt)
+      BUILD.sitsheet = (sc, box, t) => {
+        const L = sc.end - t, S = sc.sections, n = S.length;
+        box.innerHTML = '<div class="sts-tag"></div><div class="sts-col"><div class="sts-card"><div class="sts-ti"></div></div>'
+          + (sc.note ? '<b class="sts-note"></b>' : "") + (sc.shot ? '<b class="sts-shot"></b>' : "") + '</div>' + (sc.shot ? '<div class="sts-flash"></div>' : "");
+        const tg = part(box, "sts-tag"); tg.textContent = sc.tag || "CLAUDE · REPLY";
+        tl.fromTo(tg, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.05);
+        const card = part(box, "sts-card"); part(box, "sts-ti").textContent = sc.title;
+        tl.fromTo(card, { opacity: 0, y: 60, rotation: 2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.15);
+        S.forEach((s, i) => { const sec = el("sts-sec", '<div class="sts-h"></div>'); sec.firstChild.textContent = (s.icon ? s.icon + " " : "") + s.head; card.appendChild(sec);
+          const a = itemAt(s, sc, t, i, n, 0.6, 0.55);
+          tl.fromTo(sec, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, a);
+          s.rows.forEach((r, k) => { const d = el("sts-r", "<i>✓</i><span></span>"); d.querySelector("span").textContent = r; sec.appendChild(d);
+            tl.fromTo(d, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.22 }, a + 0.3 + k * 0.35);
+            tl.fromTo(d.querySelector("i"), { backgroundColor: "#fff" }, { backgroundColor: "#3fae6a", duration: 0.15 }, a + 0.55 + k * 0.35); }); });
+        if (sc.note) { const b = part(box, "sts-note"); b.textContent = sc.note; tl.fromTo(b, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, t + (sc.noteAt ?? L * 0.7)); }
+        if (sc.shot) { const sAt = t + (sc.shotAt ?? L * 0.85), b = part(box, "sts-shot"); b.textContent = sc.shot;
+          tl.fromTo(part(box, "sts-flash"), { opacity: 0 }, { opacity: 0.9, duration: 0.07, yoyo: true, repeat: 1, ease: "none", ...NO }, sAt);
+          tl.fromTo(card, { scale: 1 }, { scale: 0.96, duration: 0.12, yoyo: true, repeat: 1, ...NO }, sAt);
+          tl.fromTo(b, { opacity: 0, scale: 0.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, sAt + 0.2); }
       };
 
 

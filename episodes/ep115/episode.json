@@ -1,0 +1,659 @@
+{
+  "number": 115,
+  "title": "AI Dad Hack #15: Lola babysits tomorrow, so Claude made her a one-page sheet",
+  "series": "adh",
+  "seriesNumber": 15,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Isang page *para kay Lola.*",
+    "note": "Claude app · free plan · mic icon"
+  },
+  "caption": "Last time Lola watched Kyra, she called me three times mid-meeting. Everything was in my head. Last night I tapped the mic in the Claude app, walked around the house and said where everything is. One page for Lola. Free plan.\n\nPrompt:\n\"My mom is watching my baby girl tomorrow, 8 AM to 6 PM. Make a one-page sheet for her with headings. Diapers and wipes are in the blue drawer. Extra onesies are on the top shelf. Bottles are by the sink. She calms down with white noise and slow swaying. We're back at 6 PM.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "fridgenote",
+      "headline": "Isang page, *para kay Lola.*",
+      "title": "📌 FOR LOLA",
+      "rows": [
+        {
+          "text": "Where things are",
+          "at": "c0+1.6"
+        },
+        {
+          "text": "What calms her",
+          "at": "c0+2.3"
+        },
+        {
+          "text": "Back at 6 PM",
+          "at": "c1+0.4"
+        }
+      ],
+      "stamp": "READY ✓",
+      "stampAt": "c1+1.6",
+      "chip": "👵 Bukas: si Lola",
+      "chipAt": "c1",
+      "captions": [
+        {
+          "say": "Naka-dikit sa ref namin ngayong gabi: isang page, para kay Lola.",
+          "show": "Naka-dikit sa ref: *isang page para kay Lola.*"
+        },
+        {
+          "say": "Bukas kasi, si Lola ang bantay kay Kyra. [chuckles] At ready na siya.",
+          "show": "Bukas, *si Lola ang bantay kay Kyra.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "type": "lolabuzz",
+      "transition": "fade",
+      "name": "Lola",
+      "where": "📅 In a meeting",
+      "msgs": [
+        {
+          "text": "Nasaan ang diapers?",
+          "at": "c1"
+        },
+        {
+          "text": "Ang extra na damit?",
+          "at": "c1+1.3"
+        },
+        {
+          "text": "Anong oras kayo uuwi?",
+          "at": "c1+2.6"
+        }
+      ],
+      "missed": 3,
+      "missedAt": "c2",
+      "chip": "🧠 Nasa ulo ko lang lahat",
+      "chipAt": "c2+1.6",
+      "captions": [
+        {
+          "say": "Last time na nag-bantay si Lola, nasa meeting ako.",
+          "show": "Last time: *nasa meeting ako.*"
+        },
+        {
+          "say": "Nasaan ang diapers? Ang extra na damit? Anong oras kayo uuwi?",
+          "show": "*Diapers? Damit? Anong oras uuwi?*"
+        },
+        {
+          "say": "[sighs] Three missed calls. Lahat, nasa ulo ko lang.",
+          "show": "*3 missed calls.* Nasa ulo ko lang lahat."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "dictate",
+      "type": "walkmic",
+      "transition": "fade",
+      "chip": "🌙 8:30 PM",
+      "micAt": "c0+2.2",
+      "spots": [
+        {
+          "icon": "🗄️",
+          "name": "Blue drawer",
+          "at": "c2+1"
+        },
+        {
+          "icon": "👕",
+          "name": "Top shelf",
+          "at": "c2+2.2"
+        },
+        {
+          "icon": "🍼",
+          "name": "By the sink",
+          "at": "c2+3.6"
+        },
+        {
+          "icon": "🎶",
+          "name": "White noise",
+          "at": "c3+0.3"
+        }
+      ],
+      "ask": [
+        {
+          "text": "My mom is watching my baby",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "girl tomorrow, 8 AM to 6 PM.",
+          "at": "c1+1.6"
+        },
+        {
+          "text": "Make a one-page sheet for her",
+          "at": "c1+2.8"
+        },
+        {
+          "text": "with headings.",
+          "at": "c1+4"
+        }
+      ],
+      "lines": [
+        {
+          "text": "Diapers and wipes are in the",
+          "at": "c2+0.3"
+        },
+        {
+          "text": "blue drawer. Extra onesies",
+          "at": "c2+1.3"
+        },
+        {
+          "text": "are on the top shelf. Bottles",
+          "at": "c2+2.3"
+        },
+        {
+          "text": "are by the sink. She calms",
+          "at": "c2+3.4"
+        },
+        {
+          "text": "down with white noise and slow",
+          "at": "c3"
+        },
+        {
+          "text": "swaying. We're back at 6 PM.",
+          "at": "c3+1.3"
+        }
+      ],
+      "sendAt": "c4+1.6",
+      "safe": "🎙️ English lang sa mic",
+      "safeAt": "c4",
+      "captions": [
+        {
+          "say": "Kaya kagabi, after dinner, binuksan ko ang Claude app at tinap ang mic.",
+          "show": "After dinner: *Claude app, tap the mic.*"
+        },
+        {
+          "say": "In English: my mom is watching my baby girl tomorrow. Make a one-page sheet for her with headings.",
+          "show": "*Make a one-page sheet for my mom.*"
+        },
+        {
+          "say": "Tapos, lakad sa bahay: diapers, blue drawer. Onesies, top shelf. Bottles, by the sink.",
+          "show": "*Blue drawer. Top shelf. By the sink.*"
+        },
+        {
+          "say": "White noise and slow swaying. Back at six PM.",
+          "show": "*White noise, slow swaying. Back at 6 PM.*"
+        },
+        {
+          "say": "English lang, walang Tagalog ang dictation. Send.",
+          "show": "*English lang* sa mic. Send."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.8"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+2.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+3.8"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+3.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "type": "sitsheet",
+      "transition": "fade",
+      "title": "For Lola · 8 AM to 6 PM",
+      "sections": [
+        {
+          "icon": "📍",
+          "head": "Where things are",
+          "rows": [
+            "Diapers, wipes: blue drawer",
+            "Onesies: top shelf",
+            "Bottles: by the sink"
+          ],
+          "at": "c0+0.4"
+        },
+        {
+          "icon": "🎶",
+          "head": "What calms her",
+          "rows": [
+            "White noise",
+            "Slow swaying"
+          ],
+          "at": "c0+2.4"
+        },
+        {
+          "icon": "🏠",
+          "head": "When we're back",
+          "rows": [
+            "6 PM"
+          ],
+          "at": "c0+4"
+        }
+      ],
+      "note": "✍️ Read it, fix it",
+      "noteAt": "c1",
+      "shot": "📸 Screenshot → Lola",
+      "shotAt": "c2",
+      "captions": [
+        {
+          "say": "[laughs] Ayun. Nasaan ang gamit, paano siya patahanin, anong oras kami uuwi.",
+          "show": "*Nasaan ang gamit. Pampatahan. Uwi, 6 PM.*"
+        },
+        {
+          "say": "Binasa ko, inayos ko nang konti. Claude can make mistakes.",
+          "show": "Binasa, inayos. *Claude can make mistakes.*"
+        },
+        {
+          "say": "Screenshot, send kay Lola. Tapos print, dikit sa ref.",
+          "show": "*Screenshot, send kay Lola.* Print, dikit sa ref."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment who watches your baby when you're out."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan. Claude app. Mic icon.",
+          "show": "Free plan. Claude app. *Mic icon.*"
+        },
+        {
+          "say": "Comment: sino ang bantay ni baby kapag wala kayo?",
+          "show": "*Comment who watches your baby when you're out.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-12",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: tap the microphone icon on the right of the chat input (dictation; English, other languages in beta, no Tagalog), say the request with where things are, then tap the arrow icon to send your prompt",
+    "sources": [
+      {
+        "title": "Claude help: Use dictation on Claude Mobile (all plans incl. Free; mic icon on the right of the chat input; arrow to send; languages)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude pricing: Free plan (chat on web, iOS, Android and desktop)",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "Claude help: What are some things I can use Claude for? (drafting text in many formats)",
+        "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Dictation works in the Claude iOS and Android apps on every plan, Free included",
+      "You start it with the microphone icon on the right of the chat input and tap the arrow icon to send your prompt",
+      "Dictation has no Tagalog (languages other than English are in beta), so the dictated request is in English",
+      "Given where things are, what calms the baby and the return time, Claude can write a short one-page sheet with headings as plain text: ordinary text output, no childcare, health, sleep or feeding advice",
+      "Claude can make mistakes, so read the sheet and fix it before sending",
+      "Lola's three calls and 'everything was in my head' are the dad's own story, not a claimed result; screenshot, sending and printing are the dad's own phone steps, not Claude features",
+      "No paid plan, connector or sponsorship; no medical, feeding or sleep advice; ChatGPT not claimed; no speed or accuracy claims"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-12",
+      "result": "CONFIRMED (optional nits applied). All claims confirmed against official sources on 2026-12-12. Claude mobile dictation is available on all plans including Free, on iOS and Android, from the mic icon on the right of the chat input, and the prompt is sent with the arrow (support article 10065434). Its language list (English plus beta languages) has no Tagalog, so the English-only dictation is correct. The Free plan includes chat on web, iOS, Android and desktop (claude.com/pricing). Drafting text in any format is a documented use (7996845). 'Claude can make mistakes', read and fix, matches 8525154. The caption prompt matches the on-screen dictation word for word; story 225 characters. Narration ends with a comment question and 'And follow the diary.' Baby is she/her throughout. No ChatGPT claim, no health, feeding or sleep advice, no speed or accuracy claim, no tease. Nits applied: worksIn and claims use the article's wording; beta-language note."
+    }
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "pop",
+      "hook.c0+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c0+2.3",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1+0.4",
+      0.4
+    ],
+    [
+      "stamp",
+      "hook.c1+1.6",
+      0.5
+    ],
+    [
+      "ding",
+      "hook.c1",
+      0.3
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1+1.6",
+      0.4
+    ],
+    [
+      "whoosh",
+      "last-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "last.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "last.c1+1.3",
+      0.4
+    ],
+    [
+      "pop",
+      "last.c1+2.6",
+      0.4
+    ],
+    [
+      "pop",
+      "last.c2",
+      0.4
+    ],
+    [
+      "ding",
+      "last.c2+1.6",
+      0.3
+    ],
+    [
+      "pop",
+      "last+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "dictate-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "dictate.c0+2.2",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c2+1",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c2+2.2",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c2+3.6",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c3+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c1+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c1+2.8",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c1+4",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c2+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c2+1.3",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c2+2.3",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c2+3.4",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c3+1.3",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c4+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c4",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "dictate.c2+3.8",
+      0.4
+    ],
+    [
+      "whoosh",
+      "reply-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "reply.c0+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "reply.c0+2.4",
+      0.4
+    ],
+    [
+      "pop",
+      "reply.c0+4",
+      0.4
+    ],
+    [
+      "ding",
+      "reply.c1",
+      0.3
+    ],
+    [
+      "pop",
+      "reply.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "reply+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "reply.c1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ]
+  ]
+}

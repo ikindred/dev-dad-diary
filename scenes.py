@@ -31,6 +31,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "packmyth", "cartnight", "shotpick", "unitrank",
                "nightfeed", "watchloop", "firstping", "okfirst",
                "lidshut", "repopick", "strollerwalk", "branchcard",
+               "fridgenote", "lolabuzz", "walkmic", "sitsheet",
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug",
                "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -188,6 +189,10 @@ REQUIRED = {
     "sweatpore": ["steps"],
     "rashmap": ["spots"],
     "coolkit": ["rows"],
+    "fridgenote": ["headline", "rows"],
+    "lolabuzz": ["msgs"],
+    "walkmic": ["spots", "ask"],
+    "sitsheet": ["sections"],
     "skipshelf": ["items"],
     "rashtiers": ["tiers"],
     "sampayrefs": ["refs", "checked"],
@@ -329,6 +334,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "balotbaby.name": 12, "balotbaby.chip": 30,
     "sweatpore.title": 24, "sweatpore.steps": (1, 3), "sweatpore.step": 28, "sweatpore.chip": 40, "sweatpore.chipSrc": 20,
     "rashmap.title": 24, "rashmap.spots": (1, 5), "rashmap.text": 14, "rashmap.src": 18, "rashmap.chip": 30, "rashmap.chipSrc": 20,
+    "fridgenote.headline": 44, "fridgenote.title": 18, "fridgenote.rows": (2, 4), "fridgenote.row": 22, "fridgenote.stamp": 14, "fridgenote.chip": 26,
+    "lolabuzz.name": 12, "lolabuzz.where": 20, "lolabuzz.msgs": (2, 4), "lolabuzz.msg": 28, "lolabuzz.chip": 28,
+    "walkmic.chip": 18, "walkmic.app": 12, "walkmic.spots": (2, 4), "walkmic.name": 14, "walkmic.ask": (1, 4), "walkmic.lines": (0, 6),
+    "walkmic.line": 30, "walkmic.safe": 24,
+    "sitsheet.tag": 18, "sitsheet.title": 26, "sitsheet.sections": (2, 3), "sitsheet.head": 22, "sitsheet.rows": (1, 3), "sitsheet.row": 30,
+    "sitsheet.note": 32, "sitsheet.shot": 28,
     "coolkit.title": 24, "coolkit.rows": (1, 3), "coolkit.text": 30, "coolkit.src": 18,
     "skipshelf.title": 24, "skipshelf.items": (1, 3), "skipshelf.text": 28, "skipshelf.why": 30, "skipshelf.whySrc": 20,
     "rashtiers.title": 24, "rashtiers.note": 44, "rashtiers.noteSrc": 16, "rashtiers.tiers": (1, 2), "rashtiers.label": 20,
@@ -2011,6 +2022,71 @@ def check_branchcard(scene, c):
         _line_items(c, scene, "chips", LIMITS["branchcard.chips"], LIMITS["branchcard.chip"])
 
 
+# ---------- AI Dad Hack #15 (ep115, a one-page sheet for Lola): fridgenote, lolabuzz, walkmic, sitsheet ----------
+def check_fridgenote(scene, c):
+    """Result first: the headline rises word by word; a doodle fridge, a paper sheet slides onto its door and a magnet
+    thumps it in place; the sheet's title and 2 to 4 heading rows write in with ticks; a stamp slams on (stampAt); an
+    optional chip pops (chipAt)."""
+    c.text(scene, "headline", "", LIMITS["fridgenote.headline"])
+    c.text(scene, "title", "", LIMITS["fridgenote.title"], required=False)
+    _line_items(c, scene, "rows", LIMITS["fridgenote.rows"], LIMITS["fridgenote.row"])
+    c.text(scene, "stamp", "", LIMITS["fridgenote.stamp"], required=False)
+    c.text(scene, "chip", "", LIMITS["fridgenote.chip"], required=False)
+
+
+def check_lolabuzz(scene, c):
+    """The last time: a dad at his laptop in a meeting (a "where" badge); beside him a phone where the grandma calls
+    (a woman with grey hair in a bun); each message bubble drops in with a buzz; a missed-call badge counts up to
+    `missed` (missedAt); an optional chip (chipAt)."""
+    c.text(scene, "name", "", LIMITS["lolabuzz.name"], required=False)
+    c.text(scene, "where", "", LIMITS["lolabuzz.where"], required=False)
+    _line_items(c, scene, "msgs", LIMITS["lolabuzz.msgs"], LIMITS["lolabuzz.msg"])
+    m = scene.get("missed")
+    if m is not None and (not isinstance(m, int) or isinstance(m, bool) or not 1 <= m <= 9):
+        c.error("missed", "must be a whole number from 1 to 9")
+    c.text(scene, "chip", "", LIMITS["lolabuzz.chip"], required=False)
+
+
+def check_walkmic(scene, c):
+    """Dictation on a walk through the house: 2 to 4 spot cards (icon and name) across the top light up at their beat;
+    a phone below: the mic is tapped (micAt) and pulses, a rec timer runs, the ask (amber) and the lines fill the
+    field, Send (sendAt); optional time chip and a safe note (safeAt)."""
+    c.text(scene, "chip", "", LIMITS["walkmic.chip"], required=False)
+    c.text(scene, "app", "", LIMITS["walkmic.app"], required=False)
+    for i, sp in enumerate(c.entries(scene, "spots", "", LIMITS["walkmic.spots"])):
+        if not isinstance(sp, dict):
+            c.error(f"spots[{i}]", 'must be an object like {"icon": "🗄️", "name": "Blue drawer", "at": "c2"}')
+            continue
+        c.text(sp, "icon", f"spots[{i}].", 4)
+        c.text(sp, "name", f"spots[{i}].", LIMITS["walkmic.name"])
+    _line_items(c, scene, "ask", LIMITS["walkmic.ask"], LIMITS["walkmic.line"])
+    if "lines" in scene:
+        _line_items(c, scene, "lines", LIMITS["walkmic.lines"], LIMITS["walkmic.line"])
+    c.text(scene, "safe", "", LIMITS["walkmic.safe"], required=False)
+
+
+def check_sitsheet(scene, c):
+    """The reply as a one-page sheet: a paper card with a title; 2 or 3 sections (icon and heading) drop in at their
+    beat and their rows write in with ticks; a note chip (noteAt); then a screenshot flash and a shot chip (shotAt)."""
+    c.text(scene, "tag", "", LIMITS["sitsheet.tag"], required=False)
+    c.text(scene, "title", "", LIMITS["sitsheet.title"])
+    for i, sec in enumerate(c.entries(scene, "sections", "", LIMITS["sitsheet.sections"])):
+        if not isinstance(sec, dict):
+            c.error(f"sections[{i}]", 'must be an object like {"icon": "📍", "head": "Where things are", "rows": ["..."], "at": "c0"}')
+            continue
+        c.text(sec, "head", f"sections[{i}].", LIMITS["sitsheet.head"])
+        c.text(sec, "icon", f"sections[{i}].", 4, required=False)
+        rows = sec.get("rows")
+        if not isinstance(rows, list) or not LIMITS["sitsheet.rows"][0] <= len(rows) <= LIMITS["sitsheet.rows"][1]:
+            c.error(f"sections[{i}].rows", "must be a list of 1 to 3 entries")
+        else:
+            for k, r in enumerate(rows):
+                if not is_text(r) or len(r) > LIMITS["sitsheet.row"]:
+                    c.error(f"sections[{i}].rows[{k}]", f"must be text up to {LIMITS['sitsheet.row']} characters")
+    c.text(scene, "note", "", LIMITS["sitsheet.note"], required=False)
+    c.text(scene, "shot", "", LIMITS["sitsheet.shot"], required=False)
+
+
 # ---------- Dad Lesson #7 (ep207, tummy time): minutedial, matcry, musclemap, tummyclock, trickgrid, awakerule, headcheck, matrefs, chesthug ----------
 MUSCLE_PARTS = ("neck", "shoulder", "arm")
 TRICK_ICONS = ("chest", "towel", "toy", "diaper")
@@ -2265,6 +2341,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "packmyth": check_packmyth, "cartnight": check_cartnight, "shotpick": check_shotpick, "unitrank": check_unitrank,
           "nightfeed": check_nightfeed, "watchloop": check_watchloop, "firstping": check_firstping, "okfirst": check_okfirst,
           "lidshut": check_lidshut, "repopick": check_repopick, "strollerwalk": check_strollerwalk, "branchcard": check_branchcard,
+          "fridgenote": check_fridgenote, "lolabuzz": check_lolabuzz, "walkmic": check_walkmic, "sitsheet": check_sitsheet,
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug,
           "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard}
 
