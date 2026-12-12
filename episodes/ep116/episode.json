@@ -1,0 +1,690 @@
+{
+  "number": 116,
+  "title": "AI Dad Hack #16: Kyra was asleep, so Claude wrote my intro and ElevenLabs voiced it",
+  "series": "adh",
+  "seriesNumber": 16,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Hindi ako 'to. *Pero script ko 'to.*",
+    "note": "Claude + ElevenLabs connector"
+  },
+  "caption": "Kyra was asleep next to my desk and my video needed an intro voiceover by 10. I couldn't record. I connected ElevenLabs to Claude once (Connectors → ElevenLabs). Claude wrote the script, ElevenLabs voiced it, same chat. Uses your ElevenLabs credits.\n\nPrompt:\n\"Write a 20-second intro for my video about working from home with a newborn. Keep it warm and simple. Then generate it as speech with a calm ElevenLabs voice.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "whovoice",
+      "ask": "Sino ang *nagsalita* dito?",
+      "file": "🎬 Video intro",
+      "len": "0:20",
+      "answer": "HINDI AKO",
+      "answerAt": "c1",
+      "chips": [
+        {
+          "text": "✍️ Script: Claude",
+          "at": "c1+1.2"
+        },
+        {
+          "text": "🔊 Voice: ElevenLabs",
+          "at": "c1+2.2"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Tanong: sino ang nagsalita sa intro na 'to?",
+          "show": "*Sino ang nagsalita* sa intro na 'to?"
+        },
+        {
+          "say": "[chuckles] Hindi ako. Si Claude ang sumulat, ElevenLabs ang nag-voice.",
+          "show": "Hindi ako. *Claude ang sumulat, ElevenLabs ang nag-voice.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "catch",
+      "type": "napdesk",
+      "transition": "fade",
+      "time": "7:10 AM",
+      "task": "🎬 Intro voiceover",
+      "due": "⏰ Due: 10 AM",
+      "name": "Kyra 💤",
+      "micAt": "c1+1",
+      "chip": "🎙️ Record? Gising siya.",
+      "chipAt": "c1+2.6",
+      "captions": [
+        {
+          "say": "Seven a.m. Kailangan ng intro voiceover yung video ko, due ng ten.",
+          "show": "7 AM. *Intro voiceover, due ng 10.*"
+        },
+        {
+          "say": "Pero tulog si Kyra sa tabi ng desk. [whispers] Kapag nag-record ako, gising siya.",
+          "show": "Tulog si Kyra. *Mag-record ako, gising siya.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1+1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "type": "connplug",
+      "transition": "fade",
+      "title": "🔌 Connectors",
+      "search": "elevenlabs",
+      "rows": [
+        {
+          "name": "ElevenLabs",
+          "pick": true
+        },
+        "Google Drive",
+        "Notion"
+      ],
+      "pickAt": "c0+2.6",
+      "signin": "🔑 Sign in: ElevenLabs",
+      "signinAt": "c1+0.2",
+      "plugAt": "c1+1.8",
+      "chips": [
+        {
+          "text": "✅ Free plan ng Claude: OK",
+          "at": "c2+0.3"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Kaya sa claude.ai, Connectors, hinanap ko ang ElevenLabs connector.",
+          "show": "claude.ai → Connectors → *ElevenLabs*"
+        },
+        {
+          "say": "Connect, tapos sign in sa ElevenLabs account. Isang beses lang.",
+          "show": "Connect, sign in. *Isang beses lang.*"
+        },
+        {
+          "say": "Pwede 'to kahit Free plan ng Claude.",
+          "show": "*Pwede kahit Free plan* ng Claude."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.8"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "type": "scriptvoice",
+      "transition": "fade",
+      "toggle": "🔌 ElevenLabs",
+      "toggleAt": "c0+1.2",
+      "prompt": [
+        {
+          "text": "Write a 20-second intro for",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "my video about working from",
+          "at": "c1+1.0"
+        },
+        {
+          "text": "home with a newborn. Keep it",
+          "at": "c1+1.7"
+        },
+        {
+          "text": "warm and simple. Then generate",
+          "at": "c1+2.4"
+        },
+        {
+          "text": "it as speech with a calm",
+          "at": "c1+3.1"
+        },
+        {
+          "text": "ElevenLabs voice.",
+          "at": "c1+3.8"
+        }
+      ],
+      "script": [
+        {
+          "text": "“Coffee's hot. Baby's asleep.",
+          "at": "c2+0.3"
+        },
+        {
+          "text": "Laptop's open. Welcome to",
+          "at": "c2+1.2"
+        },
+        {
+          "text": "WFH, newborn edition.”",
+          "at": "c2+2"
+        }
+      ],
+      "tool": "🔊 ElevenLabs · speech",
+      "toolAt": "c2+3",
+      "link": "🔗 Audio link · ElevenLabs",
+      "linkAt": "c3+0.2",
+      "captions": [
+        {
+          "say": "Sa phone, plus, Connectors, naka-on.",
+          "show": "Sa phone: *+ → Connectors, on.*"
+        },
+        {
+          "say": "Type: write a twenty-second intro, then generate it as speech with a calm ElevenLabs voice.",
+          "show": "*Write the intro, then generate it as speech.*"
+        },
+        {
+          "say": "Sinulat ni Claude yung script. Tapos ElevenLabs ang gumawa ng audio, sa parehong chat.",
+          "show": "Script ni Claude. *Audio ng ElevenLabs.* Isang chat."
+        },
+        {
+          "say": "May link sa audio sa ElevenLabs. Pakinggan, tapos gamitin sa video.",
+          "show": "*May link sa audio.* Pakinggan mo."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+3"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "hopcut",
+      "transition": "fade",
+      "title": "DATI vs NGAYON",
+      "old": [
+        {
+          "text": "✍️ Sulat",
+          "at": "c0+0.4"
+        },
+        {
+          "text": "📋 Copy",
+          "at": "c0+1"
+        },
+        {
+          "text": "📲 Paste",
+          "at": "c0+1.6"
+        },
+        {
+          "text": "🔊 Generate",
+          "at": "c0+2.3"
+        }
+      ],
+      "cutAt": "c0+3",
+      "new": "💬 1 chat: script + voice",
+      "newAt": "c0+3.6",
+      "notes": [
+        {
+          "text": "🧩 Connectors = MCP",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "📖 Basahin muna ang script",
+          "at": "c2+0.2"
+        },
+        {
+          "text": "💳 Gamit ang ElevenLabs credits",
+          "at": "c2+2.4"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Dati: sulat, copy, paste, generate. Ngayon, isang chat na lang.",
+          "show": "Dati: copy, paste, generate. *Ngayon: isang chat.*"
+        },
+        {
+          "say": "Ito ang connectors, gawa sa MCP: si Claude, naka-connect sa ibang tools mo.",
+          "show": "*Connectors = MCP.* Claude + ibang tools mo."
+        },
+        {
+          "say": "Basahin muna ang script, Claude can make mistakes. At gagamit 'to ng ElevenLabs credits mo.",
+          "show": "Basahin muna. *Gamit ang ElevenLabs credits mo.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the AI tool you'd connect to Claude."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong AI tool ang gusto mong i-connect kay Claude?",
+          "show": "*Comment the AI tool you'd connect to Claude.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-12",
+    "worksIn": "Claude (connect once on claude.ai or Claude Desktop: Connectors (Customize, now called Plugins) → directory → ElevenLabs → Connect → sign in with your ElevenLabs account; then the Claude iOS/Android app), any Claude plan including Free; in a chat, + → Connectors, toggle it on. Speech generation uses your ElevenLabs workspace's credits; the free ElevenLabs plan has no commercial licence (attribution needed), commercial use needs a paid ElevenLabs plan",
+    "sources": [
+      {
+        "title": "Claude directory: ElevenLabs connector (made by ElevenLabs, Add to Claude, sign in with ElevenLabs)",
+        "url": "https://claude.com/marketplace/connectors/elevenlabs"
+      },
+      {
+        "title": "Claude help: Use connectors to extend Claude's capabilities (directory, Connect, available for all users incl. mobile, connected on web available on iOS/Android, + → Connectors toggle per chat)",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Claude help: Get started with custom connectors using remote MCP (connectors are remote MCP servers)",
+        "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+      },
+      {
+        "title": "Claude help: Manage plugins, skills, and connectors from one Plugins page (Customize renamed Plugins)",
+        "url": "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page"
+      },
+      {
+        "title": "ElevenLabs blog: ElevenLabs MCP in Claude (search ElevenLabs in the directory; speech, voices, transcription, agents)",
+        "url": "https://elevenlabs.io/blog/elevenlabs-mcp-in-claude"
+      },
+      {
+        "title": "ElevenLabs docs: Hosted MCP server (OAuth sign-in, no install; generate speech audio from text, returned as a link)",
+        "url": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp"
+      },
+      {
+        "title": "ElevenLabs docs: ElevenCreative MCP (generations use the credits of the workspace you connect)",
+        "url": "https://elevenlabs.io/docs/eleven-creative/mcp"
+      },
+      {
+        "title": "ElevenLabs help: commercial use (free plan has no commercial licence, attribution required)",
+        "url": "https://help.elevenlabs.io/hc/en-us/articles/13313564601361"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "The ElevenLabs connector (made by ElevenLabs) is in Claude's Connectors directory: search, Connect, sign in with an ElevenLabs account (OAuth); done once",
+      "Directory (web) connectors are available to all Claude users, Free included; a service connected on claude.ai or Desktop is available in the iOS/Android app",
+      "In a chat, + → Connectors toggles the connector on for that conversation",
+      "With it on, one prompt can have Claude write a short intro script and then use the ElevenLabs connector to generate it as speech with an ElevenLabs voice, in the same chat",
+      "The speech comes back as a link to the audio in ElevenLabs (shown as 'May link sa audio', no claim about inline playback or how long the link lasts)",
+      "Generating speech uses the viewer's ElevenLabs credits; the free ElevenLabs plan has no commercial licence, so commercial use needs a paid ElevenLabs plan (pinned comment)",
+      "Connectors are built on MCP (remote MCP servers)",
+      "Claude can make mistakes, so read the script first",
+      "Not claimed: voice cloning, Kindred's own voice, speed, quality, ChatGPT, sponsorship; no ElevenLabs logo drawn (name in words only)"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-12",
+      "result": "CONFIRMED WITH FIXES (all applied). Free plan, connected-on-web-works-on-mobile and the + → Connectors toggle confirmed in support article 11176164; connectors = remote MCP in 11175166; speech with a chosen voice in ElevenLabs' hosted MCP and ElevenCreative docs; credits from the connected workspace in the ElevenCreative docs; 'Claude can make mistakes' in 8525154. Fixes applied: the connector is named 'ElevenLabs' as Claude's directory lists it (claude.com/marketplace/connectors/elevenlabs), not 'ElevenCreative'; 'link to an editable Flow' softened to 'a link to the audio' since the directory server returns a download link; commercial-use note (free ElevenLabs plan has no commercial licence) goes in the pinned comment; verified block updated. Rules pass: no ChatGPT, no medical, no cloning or speed/quality claims, comment question then 'And follow the diary.', no tease, caption story under 280 with the exact on-screen prompt."
+    }
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "pop",
+      "hook.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1+2.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "catch-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "catch.c1+1",
+      0.4
+    ],
+    [
+      "ding",
+      "catch.c1+2.6",
+      0.3
+    ],
+    [
+      "pop",
+      "catch+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "connect-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "connect.c0+2.6",
+      0.4
+    ],
+    [
+      "pop",
+      "connect.c1+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "connect.c1+1.8",
+      0.4
+    ],
+    [
+      "pop",
+      "connect.c2+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "connect+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "make-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "make.c0+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+1",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+1.7",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+2.4",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+3.1",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+3.8",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c2+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c2+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c2+2",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c2+3",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c3+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "make+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "why-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "why.c0+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c0+1",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c0+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c0+2.3",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c0+3",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c0+3.6",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c2+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c2+2.4",
+      0.4
+    ],
+    [
+      "pop",
+      "why+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ]
+  ]
+}

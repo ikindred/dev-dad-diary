@@ -32,6 +32,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "nightfeed", "watchloop", "firstping", "okfirst",
                "lidshut", "repopick", "strollerwalk", "branchcard",
                "fridgenote", "lolabuzz", "walkmic", "sitsheet",
+               "whovoice", "napdesk", "connplug", "scriptvoice", "hopcut",
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug",
                "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -193,6 +194,11 @@ REQUIRED = {
     "lolabuzz": ["msgs"],
     "walkmic": ["spots", "ask"],
     "sitsheet": ["sections"],
+    "whovoice": ["ask"],
+    "napdesk": ["task"],
+    "connplug": ["rows"],
+    "scriptvoice": ["prompt", "script"],
+    "hopcut": ["old", "new"],
     "skipshelf": ["items"],
     "rashtiers": ["tiers"],
     "sampayrefs": ["refs", "checked"],
@@ -340,6 +346,13 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "walkmic.line": 30, "walkmic.safe": 24,
     "sitsheet.tag": 18, "sitsheet.title": 26, "sitsheet.sections": (2, 3), "sitsheet.head": 22, "sitsheet.rows": (1, 3), "sitsheet.row": 30,
     "sitsheet.note": 32, "sitsheet.shot": 28,
+    "whovoice.ask": 30, "whovoice.file": 20, "whovoice.len": 6, "whovoice.answer": 14, "whovoice.chips": (1, 2), "whovoice.chip": 28,
+    "napdesk.time": 10, "napdesk.task": 18, "napdesk.due": 20, "napdesk.name": 10, "napdesk.chip": 30,
+    "connplug.title": 20, "connplug.search": 16, "connplug.rows": (2, 4), "connplug.row": 16, "connplug.button": 10,
+    "connplug.signin": 26, "connplug.from": 10, "connplug.done": 16, "connplug.chips": (0, 2), "connplug.chip": 30,
+    "scriptvoice.toggle": 20, "scriptvoice.prompt": (1, 6), "scriptvoice.line": 30, "scriptvoice.script": (1, 3), "scriptvoice.tool": 26,
+    "scriptvoice.link": 26,
+    "hopcut.title": 24, "hopcut.old": (2, 5), "hopcut.step": 10, "hopcut.new": 26, "hopcut.notes": (0, 3), "hopcut.note": 32,
     "coolkit.title": 24, "coolkit.rows": (1, 3), "coolkit.text": 30, "coolkit.src": 18,
     "skipshelf.title": 24, "skipshelf.items": (1, 3), "skipshelf.text": 28, "skipshelf.why": 30, "skipshelf.whySrc": 20,
     "rashtiers.title": 24, "rashtiers.note": 44, "rashtiers.noteSrc": 16, "rashtiers.tiers": (1, 2), "rashtiers.label": 20,
@@ -2087,6 +2100,74 @@ def check_sitsheet(scene, c):
     c.text(scene, "shot", "", LIMITS["sitsheet.shot"], required=False)
 
 
+# ---------- AI Dad Hack #16 (ep116, ElevenLabs voices Claude's script): whovoice, napdesk, connplug, scriptvoice, hopcut ----------
+def check_whovoice(scene, c):
+    """A question to the viewer: the question rises word by word and its "?" wobbles; an audio card plays (a playhead
+    sweeps over waveform bars, a timer runs); an answer stamp slams on the card (answerAt); 1 or 2 chips pop under it."""
+    c.text(scene, "ask", "", LIMITS["whovoice.ask"])
+    c.text(scene, "file", "", LIMITS["whovoice.file"], required=False)
+    c.text(scene, "len", "", LIMITS["whovoice.len"], required=False)
+    c.text(scene, "answer", "", LIMITS["whovoice.answer"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["whovoice.chips"], LIMITS["whovoice.chip"])
+
+
+def check_napdesk(scene, c):
+    """The catch: a desk with a laptop whose screen shows the task, a crib beside it where the baby girl (a bow) sleeps
+    with floating z's, a wall clock chip and a due chip; at micAt a mic pops up and gets a red slash and a "shh";
+    optional chip (chipAt)."""
+    c.text(scene, "time", "", LIMITS["napdesk.time"], required=False)
+    c.text(scene, "task", "", LIMITS["napdesk.task"])
+    c.text(scene, "due", "", LIMITS["napdesk.due"], required=False)
+    c.text(scene, "name", "", LIMITS["napdesk.name"], required=False)
+    c.text(scene, "chip", "", LIMITS["napdesk.chip"], required=False)
+
+
+def check_connplug(scene, c):
+    """Connect once: a Connectors card, the search types in, 2 to 4 rows drop in and the row with "pick": true lights
+    up (pickAt), its button is tapped; a sign-in pill; then a plug row: a Claude block and the picked tool, the cable's
+    plug flies in and snaps (plugAt), a done chip; 0 to 2 chips under it."""
+    c.text(scene, "title", "", LIMITS["connplug.title"], required=False)
+    c.text(scene, "search", "", LIMITS["connplug.search"], required=False)
+    rows = c.entries(scene, "rows", "", LIMITS["connplug.rows"])
+    picked = 0
+    for i, r in enumerate(rows):
+        name = r.get("name") if isinstance(r, dict) else r
+        if not is_text(name) or len(name) > LIMITS["connplug.row"]:
+            c.error(f"rows[{i}]", f"must be text up to {LIMITS['connplug.row']} characters (or {{\"name\": ..., \"pick\": true}})")
+        if isinstance(r, dict) and r.get("pick"):
+            picked += 1
+    if rows and picked != 1:
+        c.error("rows", 'mark exactly one row with "pick": true')
+    c.text(scene, "button", "", LIMITS["connplug.button"], required=False)
+    c.text(scene, "signin", "", LIMITS["connplug.signin"], required=False)
+    c.text(scene, "from", "", LIMITS["connplug.from"], required=False)
+    c.text(scene, "done", "", LIMITS["connplug.done"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["connplug.chips"], LIMITS["connplug.chip"])
+
+
+def check_scriptvoice(scene, c):
+    """One chat, script and voice: a chat card; a connector toggle switches on (toggleAt); the prompt types into a user
+    bubble line by line; Claude's script lines write in as a quote; a tool card runs, its waveform bars grow (toolAt);
+    a link card pops (linkAt)."""
+    c.text(scene, "toggle", "", LIMITS["scriptvoice.toggle"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["scriptvoice.prompt"], LIMITS["scriptvoice.line"])
+    _line_items(c, scene, "script", LIMITS["scriptvoice.script"], LIMITS["scriptvoice.line"])
+    c.text(scene, "tool", "", LIMITS["scriptvoice.tool"], required=False)
+    c.text(scene, "link", "", LIMITS["scriptvoice.link"], required=False)
+
+
+def check_hopcut(scene, c):
+    """Old way vs one chat: 2 to 5 step chips hop in along a zigzag of arrows; at cutAt a red marker strikes them out;
+    the new way pops as one big card with a single arrow (newAt); 0 to 3 note chips pop under it."""
+    c.text(scene, "title", "", LIMITS["hopcut.title"], required=False)
+    _line_items(c, scene, "old", LIMITS["hopcut.old"], LIMITS["hopcut.step"])
+    c.text(scene, "new", "", LIMITS["hopcut.new"])
+    if "notes" in scene:
+        _line_items(c, scene, "notes", LIMITS["hopcut.notes"], LIMITS["hopcut.note"])
+
+
 # ---------- Dad Lesson #7 (ep207, tummy time): minutedial, matcry, musclemap, tummyclock, trickgrid, awakerule, headcheck, matrefs, chesthug ----------
 MUSCLE_PARTS = ("neck", "shoulder", "arm")
 TRICK_ICONS = ("chest", "towel", "toy", "diaper")
@@ -2342,6 +2423,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "nightfeed": check_nightfeed, "watchloop": check_watchloop, "firstping": check_firstping, "okfirst": check_okfirst,
           "lidshut": check_lidshut, "repopick": check_repopick, "strollerwalk": check_strollerwalk, "branchcard": check_branchcard,
           "fridgenote": check_fridgenote, "lolabuzz": check_lolabuzz, "walkmic": check_walkmic, "sitsheet": check_sitsheet,
+          "whovoice": check_whovoice, "napdesk": check_napdesk, "connplug": check_connplug, "scriptvoice": check_scriptvoice, "hopcut": check_hopcut,
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug,
           "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard}
 

@@ -1736,6 +1736,72 @@
       .sts-col b.sts-note, .sts-col b.sts-shot { display: table; margin-top: 26px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .sts-col b.sts-note { background: #fff; } .sts-col b.sts-shot { margin-top: 16px; background: var(--amber); }
       .sts-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; pointer-events: none; }
+      /* ---------- AI Dad Hack #16 (ep116, ElevenLabs voices Claude's script): whovoice, napdesk, connplug, scriptvoice, hopcut ---------- */
+      .whv-q { position: absolute; left: 50px; right: 50px; top: 290px; text-align: center; font-size: 84px; font-weight: 800; line-height: 1.08; }
+      .whv-q .w { display: inline-block; } .whv-q .w.ac { color: var(--teal); } .whv-q .w.it { color: var(--coral); }
+      .whv-card { position: absolute; left: 90px; top: 540px; width: 900px; height: 300px; border: 6px solid var(--ink); border-radius: 36px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .whv-top { display: flex; align-items: center; gap: 18px; padding: 22px 30px 0; }
+      .whv-pl { flex: none; width: 74px; height: 74px; border: 4px solid var(--ink); border-radius: 50%; background: var(--coral); color: #fff; font-size: 34px; line-height: 66px; text-align: center; }
+      .whv-fn { font-size: 38px; font-weight: 800; white-space: nowrap; }
+      .whv-tm { position: relative; margin-left: auto; width: 170px; height: 40px; font-family: "JetBrains Mono", monospace; font-size: 30px; color: var(--muted); text-align: right; }
+      .whv-tm span { position: absolute; right: 0; top: 0; opacity: 0; white-space: nowrap; }
+      .whv-wave { position: absolute; left: 40px; right: 40px; top: 130px; height: 130px; display: flex; align-items: center; justify-content: space-between; }
+      .whv-wave i { width: 16px; border-radius: 8px; background: #b9c3c4; transform-origin: 50% 50%; }
+      .whv-head { position: absolute; left: 40px; top: 118px; width: 6px; height: 154px; border-radius: 3px; background: var(--coral); }
+      .whv-stamp { position: absolute; right: 40px; top: 470px; padding: 8px 24px; border: 7px solid var(--coral); border-radius: 18px; background: rgba(255, 253, 246, .95); color: var(--coral); font-size: 50px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .whv-chips { position: absolute; left: 90px; right: 90px; top: 900px; }
+      .whv-chips b { display: table; margin-bottom: 20px; padding: 8px 26px; border: 4px solid var(--ink); border-radius: 28px; background: #fff; font-size: 38px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .whv-chips b.whv-c0 { background: var(--amber); }
+      .npd-time, .npd-due { position: absolute; top: 300px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .npd-time { left: 50px; background: #fff; font-family: "JetBrains Mono", monospace; } .npd-due { right: 50px; background: var(--coral); color: #fff; }
+      .npd-art { position: absolute; left: 40px; top: 420px; width: 1000px; height: 560px; overflow: visible; opacity: 0; }
+      .npd-scr { position: absolute; left: 120px; top: 520px; width: 300px; height: 170px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 34px; font-weight: 800; line-height: 1.15; opacity: 0; }
+      .npd-nm { position: absolute; left: 640px; top: 900px; width: 300px; text-align: center; font-size: 30px; font-weight: 800; color: var(--muted); white-space: nowrap; opacity: 0; }
+      .npd-mic { position: absolute; left: 545px; top: 420px; width: 150px; height: 150px; border: 6px solid var(--ink); border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .npd-mic svg { width: 54px; height: 76px; }
+      .npd-x { position: absolute; left: 66px; top: -6px; width: 6px; height: 152px; border-radius: 3px; background: var(--coral); transform: rotate(45deg); transform-origin: 50% 50%; opacity: 0; }
+      .npd-sh { position: absolute; left: 715px; top: 450px; font-size: 46px; font-weight: 800; color: var(--teal); white-space: nowrap; opacity: 0; }
+      .npd-chip { position: absolute; left: 50px; top: 1030px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; background: var(--amber); font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .cnp-card { position: absolute; left: 70px; top: 290px; width: 940px; border: 6px solid var(--ink); border-radius: 36px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .cnp-ti { padding: 18px 30px; border-bottom: 4px solid var(--ink); background: #f4efe4; font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .cnp-sr { margin: 18px 26px 6px; height: 66px; border: 4px solid #cfccc4; border-radius: 33px; padding: 0 24px; display: flex; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 30px; white-space: nowrap; overflow: hidden; }
+      .cnp-sr span { opacity: 0; }
+      .cnp-rows { padding: 6px 26px 22px; }
+      .cnp-r { display: flex; align-items: center; gap: 18px; margin-top: 12px; padding: 10px 18px; border: 4px solid var(--ink); border-radius: 20px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .cnp-r i { flex: none; width: 46px; height: 46px; border: 3px solid var(--ink); border-radius: 12px; background: #e6f3f1; font-style: normal; font-size: 26px; line-height: 40px; text-align: center; }
+      .cnp-r em { margin-left: auto; padding: 4px 20px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; font-style: normal; font-size: 28px; opacity: 0; }
+      .cnp-sign { position: absolute; left: 70px; top: 0; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .cnp-plug { position: absolute; left: 70px; top: 0; width: 940px; height: 130px; opacity: 0; }
+      .cnp-plug .cnp-blk { position: absolute; top: 0; width: 330px; height: 120px; border: 5px solid var(--ink); border-radius: 26px; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; white-space: nowrap; }
+      .cnp-plug .cnp-a { left: 0; width: 230px; background: var(--coral); color: #fff; } .cnp-plug .cnp-b { right: 0; background: #e6f3f1; }
+      .cnp-plug svg { position: absolute; left: 230px; top: 0; width: 380px; height: 120px; overflow: visible; }
+      .cnp-done { position: absolute; left: 50%; top: -40px; transform: translateX(-50%); padding: 6px 22px; border: 4px solid var(--ink); border-radius: 26px; background: #3fae6a; color: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .cnp-chips { position: absolute; left: 70px; right: 70px; top: 0; }
+      .cnp-chips b { display: table; margin-bottom: 14px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .cnp-chips b.cnp-c0 { background: var(--amber); }
+      .scv-card { position: absolute; left: 50px; top: 290px; width: 980px; height: 880px; border: 6px solid var(--ink); border-radius: 40px; background: #fff; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .scv-hd { height: 72px; display: flex; align-items: center; justify-content: center; border-bottom: 4px solid var(--ink); font-size: 34px; font-weight: 800; color: var(--coral); }
+      .scv-tg { display: flex; align-items: center; gap: 16px; margin: 16px 26px 0; padding: 8px 18px; border: 3px solid #cfccc4; border-radius: 20px; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .scv-sw { position: relative; margin-left: auto; width: 84px; height: 44px; border: 4px solid var(--ink); border-radius: 22px; background: #d8d6d0; }
+      .scv-sw i { position: absolute; left: 3px; top: 3px; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+      .scv-ub { margin: 18px 26px 0 140px; padding: 14px 20px; border: 4px solid var(--ink); border-radius: 26px 26px 6px 26px; background: #e6f3f1; font-family: "JetBrains Mono", monospace; font-size: 26px; line-height: 1.38; opacity: 0; }
+      .scv-ul { white-space: nowrap; opacity: 0; }
+      .scv-q { margin: 18px 140px 0 26px; padding: 12px 22px; border-left: 8px solid var(--teal); background: #fffdf6; font-family: "Shantell Sans", cursive; font-size: 34px; font-style: italic; line-height: 1.3; opacity: 0; }
+      .scv-ql { white-space: nowrap; opacity: 0; }
+      .scv-tool { display: flex; align-items: center; gap: 18px; margin: 18px 26px 0; padding: 12px 20px; border: 4px solid var(--ink); border-radius: 22px; background: #f4efe4; font-size: 30px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .scv-bars { margin-left: auto; display: flex; align-items: center; gap: 6px; height: 60px; }
+      .scv-bars i { width: 10px; height: 60px; border-radius: 5px; background: var(--teal); transform-origin: 50% 50%; }
+      .scv-link { display: table; margin: 18px 26px 0; padding: 10px 26px; border: 4px solid var(--ink); border-radius: 26px; background: var(--amber); font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .hpc-ti { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 34px; color: var(--teal); letter-spacing: .06em; white-space: nowrap; opacity: 0; }
+      .hpc-old { position: absolute; left: 50px; top: 360px; width: 980px; height: 300px; }
+      .hpc-old svg { position: absolute; left: 0; top: 0; width: 980px; height: 300px; overflow: visible; }
+      .hpc-s { position: absolute; width: 230px; margin-left: -115px; padding: 10px 0; border: 4px solid var(--ink); border-radius: 22px; background: #fff; text-align: center; font-size: 30px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .hpc-lbl { position: absolute; left: 0; top: -6px; padding: 2px 14px; border: 3px solid var(--ink); border-radius: 14px; background: #f4efe4; font-size: 24px; font-weight: 800; opacity: 0; }
+      .hpc-new { position: absolute; left: 90px; top: 690px; width: 900px; padding: 22px 30px; border: 6px solid var(--ink); border-radius: 30px; background: #e6f3f1; box-shadow: 10px 12px 0 var(--ink); font-size: 44px; font-weight: 800; text-align: center; white-space: nowrap; opacity: 0; }
+      .hpc-new small { position: absolute; left: 22px; top: -24px; padding: 2px 14px; border: 3px solid var(--ink); border-radius: 14px; background: var(--teal); color: #fff; font-size: 24px; }
+      .hpc-notes { position: absolute; left: 90px; right: 90px; top: 870px; }
+      .hpc-notes b { display: table; margin-bottom: 16px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .hpc-notes b.hpc-n0 { background: var(--amber); }
     </style>
   </head>
   <body>
@@ -5813,6 +5879,179 @@ __AUDIO__
           tl.fromTo(b, { opacity: 0, scale: 0.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, sAt + 0.2); }
       };
 
+
+      // ---------- AI Dad Hack #16 (ep116, ElevenLabs voices Claude's script): whovoice, napdesk, connplug, scriptvoice, hopcut ----------
+      // whovoice: a question to the viewer; the question rises word by word and its last word wobbles; an audio card plays
+      // (a playhead sweeps the waveform, the bars bounce, a timer runs); an answer stamp slams on (answerAt); 1-2 chips pop
+      BUILD.whovoice = (sc, box, t) => {
+        const L = sc.end - t, CH = sc.chips || [], ansAt = t + (sc.answerAt ?? L * 0.5), NB = 30;
+        box.innerHTML = '<div class="whv-q"></div><div class="whv-card"><div class="whv-top"><div class="whv-pl">▶</div><div class="whv-fn"></div><div class="whv-tm"></div></div>'
+          + '<div class="whv-wave">' + Array.from({ length: NB }, () => "<i></i>").join("") + '</div><i class="whv-head"></i></div>'
+          + (sc.answer !== "" ? '<div class="whv-stamp"></div>' : "") + '<div class="whv-chips"></div>';
+        const ws = headline(part(box, "whv-q"), sc.ask);
+        ws.forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.32, ease: "back.out(2)" }, t + 0.08 + i * 0.08));
+        const last = ws[ws.length - 1], q0 = t + 0.5 + ws.length * 0.08;
+        for (let a = q0; a < sc.end - 0.5; a += 2) tl.fromTo(last, { rotation: 0 }, { keyframes: { rotation: [-9, 9, -5, 0] }, duration: 0.5, ease: "none", ...NO }, a);
+        const card = part(box, "whv-card"), play = t + 0.7, len = sc.len || "0:20";
+        part(box, "whv-fn").textContent = sc.file || "🎬 Video intro";
+        tl.fromTo(card, { opacity: 0, y: 80, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, t + 0.3);
+        const bars = [...box.querySelectorAll(".whv-wave i")], endPlay = sc.end - 0.3;
+        bars.forEach((b, i) => { const h = 30 + Math.round(90 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6))); b.style.height = h + "px";
+          const a = play + (i / NB) * (endPlay - play);
+          tl.fromTo(b, { backgroundColor: "#b9c3c4" }, { backgroundColor: i % 3 ? "#0b6e75" : "#e2735a", duration: 0.15 }, a);
+          tl.fromTo(b, { scaleY: 1 }, { scaleY: 1.35, duration: 0.15, yoyo: true, repeat: 1, ...NO }, a); });
+        tl.fromTo(part(box, "whv-head"), { x: 0 }, { x: 814, duration: endPlay - play, ease: "none" }, play);
+        const secs = parseInt(len.split(":").pop(), 10) || 20;
+        countUp(part(box, "whv-tm"), (e) => "0:" + pad2(Math.round(secs * e)) + " / " + len, t + 0.3, play, endPlay - play, Math.min(20, secs));
+        const st = part(box, "whv-stamp");
+        if (st) { st.textContent = sc.answer || "HINDI AKO"; tl.fromTo(st, { opacity: 0, scale: 2.4, rotation: -18 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.28, ease: "power4.in" }, ansAt);
+          tl.fromTo(card, { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 3, ...NO }, ansAt + 0.28); }
+        const chips = part(box, "whv-chips");
+        CH.forEach((c, i) => { const b = document.createElement("b"); b.className = "whv-c" + i; b.textContent = itemText(c); chips.appendChild(b);
+          tl.fromTo(b, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, itemAt(c, sc, t, i, CH.length, L * 0.6, 0.3)); });
+      };
+
+      // napdesk: the catch; a wall-clock chip and a due chip, a desk whose laptop shows the task, a crib beside it where
+      // the baby girl (a bow) sleeps and z's float up; at micAt a mic pops up, a red slash strikes it, "shh"; a chip
+      BUILD.napdesk = (sc, box, t) => {
+        const L = sc.end - t, micAt = t + (sc.micAt ?? L * 0.55);
+        box.innerHTML = '<div class="npd-time"></div>' + (sc.due ? '<div class="npd-due"></div>' : "")
+          + '<svg class="npd-art" viewBox="0 0 1000 560"><g stroke="#15191c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+          + '<path d="M20 420 H520" stroke-width="8"/><path d="M60 420 V560 M480 420 V560"/>'
+          + '<rect x="70" y="80" width="360" height="230" rx="18" fill="#2d3a5c"/><rect x="88" y="98" width="324" height="194" rx="8" fill="#fffdf6" stroke-width="4"/>'
+          + '<path d="M40 310 H460 L480 340 H20 Z" fill="#d9d4c7"/>'
+          + '<g class="npd-mug"><rect x="380" y="350" width="60" height="66" rx="10" fill="#e9a23b"/><path d="M440 366 q24 0 24 18 q0 18 -24 18" fill="none" stroke-width="5"/></g>'
+          + '<g class="npd-steam"><path d="M398 340 q-10 -16 0 -30 M422 340 q-10 -16 0 -30" fill="none" stroke="#9fd3c7" stroke-width="5"/></g>'
+          + '<rect x="600" y="250" width="380" height="220" rx="20" fill="#f6efe2"/><path d="M600 470 V540 M980 470 V540"/>'
+          + '<path d="M640 250 V470 M690 250 V470 M740 250 V470 M840 250 V470 M890 250 V470 M940 250 V470" stroke-width="4"/>'
+          + '<rect x="640" y="360" width="300" height="80" rx="30" fill="#b8c9f0"/>'
+          + '<g class="npd-baby"><circle cx="720" cy="330" r="48" fill="#f2c9a0"/><path d="M700 334 q8 6 16 0 M730 334 q8 6 16 0" fill="none" stroke-width="4"/>'
+          + '<path d="M716 352 q6 4 12 0" fill="none" stroke-width="4"/><path d="M690 290 l-18 -16 l4 26 z M690 290 l22 -18 l-2 26 z" fill="#e2735a" stroke-width="4"/><circle cx="690" cy="290" r="7" fill="#e2735a" stroke-width="4"/></g>'
+          + '</g>' + [["z", 790, 270, 34], ["z", 820, 230, 44], ["Z", 856, 180, 56]].map(([z, x, y, f]) => '<text class="npd-z" x="' + x + '" y="' + y + '" font-family="Shantell Sans" font-weight="800" font-size="' + f + '" fill="#0b6e75">' + z + "</text>").join("")
+          + '</svg><div class="npd-scr"></div>' + (sc.name ? '<div class="npd-nm"></div>' : "")
+          + '<div class="npd-mic">' + MICSVG + '<i class="npd-x"></i></div><div class="npd-sh">shh…</div>' + (sc.chip ? '<div class="npd-chip"></div>' : "");
+        const tm = part(box, "npd-time"); tm.textContent = sc.time || "7:10 AM";
+        tl.fromTo(tm, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t + 0.05);
+        if (sc.due) { const d = part(box, "npd-due"); d.textContent = sc.due; tl.fromTo(d, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, t + 0.9);
+          for (let a = t + 1.6; a < sc.end - 0.5; a += 2.4) tl.to(d, { keyframes: { rotation: [-4, 4, -2, 0] }, duration: 0.4, ease: "none" }, a); }
+        const art = part(box, "npd-art");
+        tl.fromTo(art, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.15);
+        const scr = part(box, "npd-scr"); scr.textContent = sc.task;
+        tl.fromTo(scr, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.55);
+        if (sc.name) { const nm = part(box, "npd-nm"); nm.textContent = sc.name; tl.fromTo(nm, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.7); }
+        box.querySelectorAll(".npd-z").forEach((z, i) => { for (let a = t + 0.6 + i * 0.4; a < sc.end - 0.6; a += 1.8) tl.fromTo(z, { opacity: 0, y: 10 }, { opacity: 1, y: -16, duration: 0.8, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a); });
+        for (let a = t + 0.8; a < sc.end - 0.6; a += 1.6) tl.fromTo(box.querySelector(".npd-steam"), { opacity: 0.2, y: 0 }, { opacity: 1, y: -10, duration: 0.7, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        for (let a = t + 1; a < sc.end - 0.6; a += 2.4) tl.fromTo(box.querySelector(".npd-baby"), { y: 0 }, { y: 3, duration: 1, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a);
+        const mic = part(box, "npd-mic");
+        tl.fromTo(mic, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, micAt);
+        tl.fromTo(part(box, "npd-x"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.22, ease: "power3.out" }, micAt + 0.5);
+        tl.to(mic, { keyframes: { x: [-8, 8, -5, 5, 0] }, duration: 0.3, ease: "none" }, micAt + 0.72);
+        tl.fromTo(part(box, "npd-sh"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, micAt + 0.8);
+        if (sc.chip) { const c = part(box, "npd-chip"); c.textContent = sc.chip; tl.fromTo(c, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, t + (sc.chipAt ?? L * 0.8)); }
+      };
+
+      // connplug: connect once; a Connectors card, the search types in, rows drop in, the picked row lights up and its
+      // button is tapped (pickAt); a sign-in pill; a plug row: Claude and the tool, the plug flies along the cable and
+      // snaps in (plugAt), a done chip; chips under it
+      BUILD.connplug = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rows, pickAt = t + (sc.pickAt ?? L * 0.3), plugAt = t + (sc.plugAt ?? L * 0.55), CH = sc.chips || [];
+        const pick = R.find((r) => typeof r === "object" && r.pick), pname = pick.name;
+        box.innerHTML = '<div class="cnp-card"><div class="cnp-ti"></div><div class="cnp-sr">🔍&nbsp;</div><div class="cnp-rows"></div></div>'
+          + (sc.signin ? '<div class="cnp-sign"></div>' : "")
+          + '<div class="cnp-plug"><div class="cnp-blk cnp-a"></div><svg viewBox="0 0 380 120"><path class="cnp-cab" d="M0 60 C110 60 110 100 190 100 C270 100 270 60 380 60" fill="none" stroke="#15191c" stroke-width="8" stroke-linecap="round"/>'
+          + '<g class="cnp-pg"><rect x="-34" y="40" width="44" height="40" rx="8" fill="#e9a23b" stroke="#15191c" stroke-width="5"/><path d="M10 50 H24 M10 70 H24" stroke="#15191c" stroke-width="6" stroke-linecap="round"/></g></svg>'
+          + '<div class="cnp-blk cnp-b"></div><div class="cnp-done"></div></div><div class="cnp-chips"></div>';
+        part(box, "cnp-ti").textContent = sc.title || "🔌 Connectors";
+        const card = part(box, "cnp-card");
+        tl.fromTo(card, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.1);
+        const sr = part(box, "cnp-sr"), q = sc.search || pname.toLowerCase();
+        [...q].forEach((ch, i) => { const s = document.createElement("span"); s.textContent = ch; sr.appendChild(s); tl.set(s, { opacity: 1 }, t + 0.5 + i * 0.07); });
+        const rows = part(box, "cnp-rows"); let prow = null;
+        R.forEach((r, i) => { const nm = typeof r === "object" ? r.name : r, d = el("cnp-r", "<i>🔌</i><span></span><em></em>");
+          d.querySelector("span").textContent = nm; rows.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.25 }, t + 0.6 + q.length * 0.07 + i * 0.12);
+          if (typeof r === "object" && r.pick) prow = d; });
+        const btn = prow.querySelector("em"); btn.textContent = sc.button || "Connect";
+        tl.fromTo(prow, { backgroundColor: "#ffffff", scale: 1 }, { backgroundColor: "#f7d37a", scale: 1.03, duration: 0.25, ease: "back.out(2.4)" }, pickAt);
+        tl.fromTo(btn, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, pickAt + 0.2);
+        tl.fromTo(btn, { scale: 1, backgroundColor: "#ffffff" }, { scale: 0.85, backgroundColor: "#3fae6a", duration: 0.12, yoyo: true, repeat: 1, ...NO }, pickAt + 0.8);
+        const below = 290 + 218 + 86 * R.length + 34;  // the card's height from its rows (layout is not measured at build time)
+        let y = below;
+        if (sc.signin) { const s = part(box, "cnp-sign"); s.textContent = sc.signin; s.style.top = y + "px"; y += 100;
+          tl.fromTo(s, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, t + (sc.signinAt ?? (pickAt - t) + 1.2)); }
+        const plug = part(box, "cnp-plug"); plug.style.top = (y + 30) + "px"; y += 190;
+        part(box, "cnp-a").textContent = sc.from || "Claude"; part(box, "cnp-b").textContent = pname;
+        tl.fromTo(plug, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, plugAt - 0.9);
+        const pg = box.querySelector(".cnp-pg");
+        tl.fromTo(pg, { x: 30 }, { x: 364, duration: 0.6, ease: "power2.in" }, plugAt - 0.6);
+        tl.fromTo(plug, { x: 0 }, { x: 6, duration: 0.05, yoyo: true, repeat: 3, ...NO }, plugAt);
+        tl.fromTo(box.querySelector(".cnp-cab"), { stroke: "#15191c" }, { stroke: "#3fae6a", duration: 0.2 }, plugAt);
+        const dn = part(box, "cnp-done"); dn.textContent = sc.done || "✓ Connected";
+        tl.fromTo(dn, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)" }, plugAt + 0.15);
+        const chips = part(box, "cnp-chips"); chips.style.top = y + "px";
+        CH.forEach((c, i) => { const b = document.createElement("b"); b.className = "cnp-c" + i; b.textContent = itemText(c); chips.appendChild(b);
+          tl.fromTo(b, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, itemAt(c, sc, t, i, CH.length, plugAt - t + 1, 0.25)); });
+      };
+
+      // scriptvoice: one chat; a connector toggle switches on (toggleAt), the prompt types into the user bubble, Claude's
+      // script writes in as a quote, a tool card runs and its waveform bars grow (toolAt), a link card pops (linkAt)
+      BUILD.scriptvoice = (sc, box, t) => {
+        const L = sc.end - t, P = sc.prompt, S = sc.script, NB = 14;
+        const tgAt = t + (sc.toggleAt ?? 0.5), toolAt = t + (sc.toolAt ?? L * 0.65), linkAt = t + (sc.linkAt ?? L * 0.82);
+        box.innerHTML = '<div class="scv-card"><div class="scv-hd">Claude</div>' + (sc.toggle ? '<div class="scv-tg"><span></span><b class="scv-sw"><i></i></b></div>' : "")
+          + '<div class="scv-ub"></div><div class="scv-q"></div>'
+          + '<div class="scv-tool"><span></span><span class="scv-bars">' + Array.from({ length: NB }, () => "<i></i>").join("") + '</span></div>'
+          + (sc.link ? '<div class="scv-link"></div>' : "") + '</div>';
+        const card = part(box, "scv-card");
+        tl.fromTo(card, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.1);
+        if (sc.toggle) { const tg = part(box, "scv-tg"); tg.querySelector("span").textContent = sc.toggle;
+          tl.fromTo(tg, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.3 }, t + 0.3);
+          tl.fromTo(tg.querySelector(".scv-sw i"), { x: 0 }, { x: 38, duration: 0.25, ease: "back.out(2)" }, tgAt);
+          tl.fromTo(tg.querySelector(".scv-sw"), { backgroundColor: "#d8d6d0" }, { backgroundColor: "#3fae6a", duration: 0.2 }, tgAt); }
+        const ub = part(box, "scv-ub"), first = itemAt(P[0], sc, t, 0, P.length, 1.2, 0.35);
+        tl.fromTo(ub, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3 }, first - 0.2);
+        P.forEach((ln, i) => { const d = el("scv-ul"); d.textContent = itemText(ln); ub.appendChild(d);
+          tl.fromTo(d, { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.2 }, itemAt(ln, sc, t, i, P.length, 1.2, 0.35)); });
+        const qd = part(box, "scv-q"), q0 = itemAt(S[0], sc, t, 0, S.length, L * 0.42, 0.2);
+        tl.fromTo(qd, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3 }, q0 - 0.2);
+        S.forEach((ln, i) => { const d = el("scv-ql"); d.textContent = itemText(ln); qd.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 }, itemAt(ln, sc, t, i, S.length, L * 0.42, 0.2)); });
+        const tool = part(box, "scv-tool"); tool.querySelector("span").textContent = sc.tool || "⚙️ Generating speech";
+        tl.fromTo(tool, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, toolAt);
+        [...tool.querySelectorAll(".scv-bars i")].forEach((b, i) => {
+          tl.fromTo(b, { scaleY: 0.1 }, { scaleY: 0.3 + 0.7 * Math.abs(Math.sin(i * 1.3)), duration: 0.25, ease: "back.out(2)" }, toolAt + 0.2 + i * 0.06);
+          for (let a = toolAt + 1.2 + (i % 4) * 0.1; a < sc.end - 0.5; a += 1.2) tl.fromTo(b, { scaleY: 0.3 + 0.7 * Math.abs(Math.sin(i * 1.3)) }, { scaleY: 0.25, duration: 0.3, yoyo: true, repeat: 1, ...NO }, a); });
+        if (sc.link) { const lk = part(box, "scv-link"); lk.textContent = sc.link;
+          tl.fromTo(lk, { opacity: 0, scale: 0.4, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.6)" }, linkAt); }
+      };
+
+      // hopcut: the old way vs one chat; step chips hop in along a zigzag of arrows, a red marker strikes them (cutAt),
+      // the new way pops as one big card (newAt), note chips pop under it
+      BUILD.hopcut = (sc, box, t) => {
+        const L = sc.end - t, O = sc.old, n = O.length, cutAt = t + (sc.cutAt ?? L * 0.3), newAt = t + (sc.newAt ?? (cutAt - t) + 0.5), NT = sc.notes || [];
+        const pts = O.map((_, i) => [125 + (i * 730) / Math.max(1, n - 1), i % 2 ? 210 : 80]);
+        box.innerHTML = '<div class="hpc-ti"></div><div class="hpc-old"><svg viewBox="0 0 980 300">'
+          + pts.slice(1).map((p, i) => { const dn = p[1] > pts[i][1]; return '<path class="hpc-ar" d="M' + (pts[i][0] + 50) + " " + (dn ? pts[i][1] + 66 : pts[i][1] - 6) + " L" + (p[0] - 50) + " " + (dn ? p[1] - 6 : p[1] + 66) + '" stroke="#15191c" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 14" fill="none"/>'; }).join("")
+          + '<path class="hpc-cut" d="M10 150 C250 120 520 190 970 140" stroke="#e2735a" stroke-width="18" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>'
+          + '<b class="hpc-lbl">DATI</b></div><div class="hpc-new"><small>NGAYON</small></div><div class="hpc-notes"></div>';
+        const ti = part(box, "hpc-ti"); ti.textContent = sc.title || "DATI vs NGAYON";
+        tl.fromTo(ti, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.05);
+        const old = part(box, "hpc-old"), svg = old.querySelector("svg"), ars = [...box.querySelectorAll(".hpc-ar")];
+        tl.fromTo(part(box, "hpc-lbl"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.2);
+        O.forEach((s, i) => { const d = el("hpc-s"); d.textContent = itemText(s); d.style.left = pts[i][0] + "px"; d.style.top = pts[i][1] + "px"; old.insertBefore(d, svg.nextSibling);
+          const a = itemAt(s, sc, t, i, n, 0.4, 0.28);
+          tl.fromTo(d, { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.35, ease: "bounce.out" }, a);
+          if (i) tl.fromTo(ars[i - 1], { opacity: 0 }, { opacity: 1, duration: 0.2 }, a - 0.15); });
+        const cut = box.querySelector(".hpc-cut");
+        tl.fromTo(cut, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, cutAt);
+        tl.to(box.querySelectorAll(".hpc-s"), { opacity: 0.45, duration: 0.3 }, cutAt + 0.35);
+        const nw = part(box, "hpc-new"); nw.appendChild(document.createTextNode(sc.new));
+        tl.fromTo(nw, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, newAt);
+        for (let a = newAt + 1.5; a < sc.end - 0.6; a += 2.5) tl.fromTo(nw, { scale: 1 }, { scale: 1.04, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a);
+        const notes = part(box, "hpc-notes");
+        NT.forEach((c, i) => { const b = document.createElement("b"); b.className = "hpc-n" + i; b.textContent = itemText(c); notes.appendChild(b);
+          tl.fromTo(b, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, itemAt(c, sc, t, i, NT.length, newAt - t + 1, 0.3)); });
+      };
 
       // ---------- Dad Lesson #7 (ep207, tummy time): a side-view tummy baby with a bow, and nine scene types ----------
       // The baby lies on her tummy, seen from the side, neck at (0 0): her head turns on that pivot (tm-hd), so it can drop

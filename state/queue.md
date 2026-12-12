@@ -18,7 +18,7 @@ afterwards.
 | 1 | W1 | Claude Code Remote Control: keep a local session going from the phone while out (pedia waiting room) | "watch this" cold open | done ep111 |
 | 2 | W3 | Connectors (Gmail, Google Calendar, Notion): one morning prompt → top 3, what's late, draft replies to review | question to the viewer | skipped: too close to ep113 (Claude Duet morning brief, posted 2026-12-11); set back to queued to make it anyway |
 | 3 | W2 | Claude Code cloud sessions from the Claude app Code tab: task runs with the laptop closed, branch ready after | bold claim | done ep114 |
-| 4 | W4 | Other AI tools via MCP: ElevenLabs connector, Claude writes the script and voices it in the same chat | result first | queued |
+| 4 | W4 | Other AI tools via MCP: ElevenLabs connector, Claude writes the script and voices it in the same chat | result first | done ep116 |
 | 5 | W5 | Recap: a WFH dad's workday with Claude (W1–W4 on a clock), no new claims | sweet/funny baby moment | queued |
 
 If the hook in a row matches either of the last two episodes' hooks, pick another style from AUTOMATION.md step 4

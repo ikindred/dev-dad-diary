@@ -536,6 +536,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep113 (#13, Claude Duet messages first) | `nightfeed`, `watchloop`, `firstping`, `okfirst` |
 | ep114 (#14, cloud session with the laptop shut) | `lidshut`, `repopick`, `strollerwalk`, `branchcard` |
 | ep115 (#15, a one-page sheet for Lola) | `fridgenote`, `lolabuzz`, `walkmic`, `sitsheet` |
+| ep116 (#16, ElevenLabs voices Claude's script) | `whovoice`, `napdesk`, `connplug`, `scriptvoice`, `hopcut` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1486,6 +1487,84 @@ Every item below takes an optional `at` beat; without one the items spread acros
 {"id": "reply", "type": "sitsheet", "title": "For Lola · 8 AM to 6 PM",
  "sections": [{"icon": "📍", "head": "Where things are", "rows": ["Diapers: blue drawer"]}, {"head": "When we're back", "rows": ["6 PM"], "at": "c1"}],
  "note": "✍️ Read it, fix it", "shot": "📸 Screenshot → Lola", "shotAt": "c2", "captions": ["Ayun.", "Inayos.", "Screenshot."]}
+```
+
+#### `whovoice`: a question to the viewer, an audio card plays, an answer stamp slams on, chips
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | The question, up to 30 characters (`*teal*` / `_coral_` markup), rising word by word; the last word wobbles. |
+| `file`, `len` | Optional audio card title (up to 20, default `🎬 Video intro`) and length (up to 6, default `0:20`); a playhead sweeps the waveform while a timer runs. |
+| `answer`, `answerAt` | Optional stamp, up to 14 characters (default `HINDI AKO`, `""` for none), and when it slams on. |
+| `chips` | Optional 1 or 2 chips under the card, up to 28 characters (the first is amber). Strings or `{"text", "at"}`. |
+
+```json
+{"id": "hook", "type": "whovoice", "ask": "Sino ang *nagsalita* dito?", "answerAt": "c1",
+ "chips": [{"text": "✍️ Script: Claude", "at": "c1+1"}, "🔊 Voice: ElevenLabs"], "captions": ["Sino ang nagsalita?", "Hindi ako."]}
+```
+
+#### `napdesk`: a desk with the task on the laptop, the baby girl asleep in a crib, a mic that gets struck out
+
+| Field | Meaning |
+| --- | --- |
+| `time` | Optional clock chip top left, up to 10 characters (default `7:10 AM`). |
+| `task` | The text on the laptop screen, up to 18 characters. |
+| `due` | Optional coral chip top right, up to 20 characters; it wiggles. |
+| `name` | Optional label under the crib, up to 10 characters. The baby is a girl (a bow); z's float up. |
+| `micAt` | When a mic pops up, gets a red slash and a "shh". |
+| `chip`, `chipAt` | Optional amber chip, up to 30 characters. |
+
+```json
+{"id": "catch", "type": "napdesk", "task": "🎬 Intro voiceover", "due": "⏰ Due: 10 AM", "name": "Kyra 💤", "micAt": "c1",
+ "chip": "🎙️ Record? Gising siya.", "chipAt": "c1+2", "captions": ["Due ng 10.", "Tulog si Kyra."]}
+```
+
+#### `connplug`: a Connectors card, the search types, a row is picked and Connect tapped, sign-in, a plug snaps in
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional card title, up to 20 characters (default `🔌 Connectors`). |
+| `search` | Optional search text, up to 16 characters (default the picked name in lower case). |
+| `rows` | 2 to 4 connector names (words only, no logos), up to 16 characters; exactly one is `{"name", "pick": true}`, lit at `pickAt`. |
+| `button` | Optional button on the picked row, up to 10 characters (default `Connect`). |
+| `signin`, `signinAt` | Optional sign-in pill, up to 26 characters. |
+| `from`, `done`, `plugAt` | The left block (up to 10, default `Claude`), the chip after the plug snaps in (up to 16, default `✓ Connected`), and when. |
+| `chips` | Optional 0 to 2 chips, up to 30 characters (keep it to one when there is a sign-in pill). Strings or `{"text", "at"}`. |
+
+```json
+{"id": "connect", "type": "connplug", "rows": [{"name": "ElevenLabs", "pick": true}, "Notion"], "pickAt": "c0+2",
+ "signin": "🔑 Sign in: ElevenLabs", "plugAt": "c1+1", "chips": ["✅ Free plan ng Claude: OK"], "captions": ["Connectors.", "Sign in."]}
+```
+
+#### `scriptvoice`: a chat, a connector toggle switches on, the prompt types, the script writes in, a tool card runs, a link
+
+| Field | Meaning |
+| --- | --- |
+| `toggle`, `toggleAt` | Optional connector row with a switch that turns on, up to 20 characters. |
+| `prompt` | 1 to 6 prompt lines, up to 30 characters each, in a user bubble. Strings or `{"text", "at"}`. |
+| `script` | 1 to 3 lines of Claude's reply, up to 30 characters, written in as a quote. |
+| `tool`, `toolAt` | Optional tool card label, up to 26 characters (default `⚙️ Generating speech`); its waveform bars grow and bounce. |
+| `link`, `linkAt` | Optional amber link card, up to 26 characters. |
+
+```json
+{"id": "make", "type": "scriptvoice", "toggle": "🔌 ElevenLabs", "toggleAt": 1, "prompt": ["Write a 20-second intro.", "Then voice it."],
+ "script": ["“Coffee's hot. Baby's asleep.”"], "tool": "🔊 ElevenLabs · speech", "toolAt": "c2", "link": "🔗 Audio link", "linkAt": "c3",
+ "captions": ["Connectors, on.", "Type.", "Script and audio.", "May link."]}
+```
+
+#### `hopcut`: the old way's steps hop in along dashed arrows, a red marker strikes them, the new way pops, notes
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional label at the top, up to 24 characters (default `DATI vs NGAYON`). |
+| `old` | 2 to 5 step chips, up to 10 characters, on a zigzag. Strings or `{"text", "at"}`. |
+| `cutAt` | When the red marker strikes them out (they fade). |
+| `new`, `newAt` | The new way as one big card, up to 26 characters. |
+| `notes` | Optional 0 to 3 chips under it, up to 32 characters (the first is amber). Strings or `{"text", "at"}`. |
+
+```json
+{"id": "why", "type": "hopcut", "old": ["✍️ Sulat", "📋 Copy", "📲 Paste"], "cutAt": "c0+2", "new": "💬 1 chat: script + voice",
+ "notes": ["🧩 Connectors = MCP"], "captions": ["Dati.", "Ngayon."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)
