@@ -542,6 +542,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep205 (Dad Lesson #5, burping) | `pathook`, `airbelly`, `burphold`, `burpclock`, `bikelegs`, `pediaalarm`, `tickrefs`, `wavebye` |
 | ep206 (Dad Lesson #6, startle reflex) | `startlepov`, `nightsearch`, `moroname`, `triggertiles`, `fadecurve`, `swaddlecheck`, `stoplight`, `stamprefs`, `nightlight` |
 | ep207 (Dad Lesson #7, tummy time) | `minutedial`, `matcry`, `musclemap`, `tummyclock`, `trickgrid`, `awakerule`, `headcheck`, `matrefs`, `chesthug` |
+| ep208 (Dad Lesson #8, bungang-araw) | `powdermyth`, `balotbaby`, `sweatpore`, `rashmap`, `coolkit`, `skipshelf`, `rashtiers`, `sampayrefs`, `breezecard` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -2157,6 +2158,114 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "pedia", "type": "chesthug", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+#### `powdermyth`: a powder bottle tilts and puffs clouds over a baby with rash dots; the ask lands; a coral X draws over the bottle and a stamp slams
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional coral pill, up to 22 characters. |
+| `ask` | Up to 24 characters, `*teal*` markup. |
+| `stamp` | Optional, up to 16 characters, at `stampAt` (the X draws then). |
+| `src` | Optional source line, up to 22 characters. |
+
+```json
+{"id": "hook", "type": "powdermyth", "tag": "BUNGANG-ARAW", "ask": "Polbo *agad?*", "stamp": "Hindi pala", "stampAt": "c1+0.4", "src": "NIH · MedlinePlus", "captions": ["Bungang-araw? Polbo agad?", "Sabi ng NIH, hindi nakakatulong ang baby powder dito."]}
+```
+
+#### `balotbaby`: a dad holds the baby (bow, name tag) in his arms in a warm room; heat waves rise and sweat rolls off her neck; a thought chip
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12 characters, on a tag beside her. |
+| `chip` | Optional thought chip, up to 30 characters, at `chipAt`. |
+
+```json
+{"id": "kyra", "type": "balotbaby", "name": "Kyra", "chip": "Paano kung magkaroon siya?", "chipAt": "c1", "captions": ["Pag karga ko si Kyra, pawis na pawis ang leeg niya, kahit December.", "Paano kung magka-bungang-araw siya? So hinanap ko."]}
+```
+
+#### `sweatpore`: a skin cross-section; sweat climbs the duct, hits a plug and pools; a red bump swells; numbered steps land; a cause chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `steps` | 1 to 3 `{"text": up to 28, "at"}`: step 1 plugs the pore, step 2 pools the sweat, step 3 raises the bump. |
+| `chip` / `chipSrc` | Optional, up to 40 and 20 characters, at `chipAt`. |
+
+```json
+{"id": "what", "type": "sweatpore", "title": "Ano ba *'yan?*", "steps": [{"text": "Barado ang sweat glands", "at": "c0+0.6"}, {"text": "Na-trap ang pawis sa skin", "at": "c0+2.2"}, {"text": "Pulang butlig, makati", "at": "c1"}], "chip": "Mainit · maalinsangan · balot na balot", "chipSrc": "AAP · NIH", "chipAt": "c2", "captions": ["Heat rash 'yan: barado ang sweat glands, kaya na-trap ang pawis sa ilalim ng skin.", "Lalabas ang maliliit na pulang butlig, minsan tiny blisters, at pwedeng makati.", "Madalas 'to pag mainit, maalinsangan, o balot na balot si baby."]}
+```
+
+#### `rashmap`: a front-facing baby; at each spot's beat red dots pop there and a tag swings in on a leader line; the source; a chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `spots` | 1 to 5 `{"spot": "neck" \| "chest" \| "back" \| "hairline" \| "diaper", "text": up to 14, "at"}`, each spot once. |
+| `src` | Optional, up to 18 characters. |
+| `chip` / `chipSrc` | Optional, up to 30 and 20 characters, at `chipAt`. |
+
+```json
+{"id": "where", "type": "rashmap", "title": "Saan *lumalabas?*", "src": "AAP", "spots": [{"spot": "neck", "text": "Leeg", "at": "c0+0.6"}, {"spot": "chest", "text": "Dibdib", "at": "c0+1.2"}, {"spot": "diaper", "text": "Diaper", "at": "c0+3.2"}], "chip": "Common sa first few weeks", "chipSrc": "AAP · NHS", "chipAt": "c1", "captions": ["Karaniwan sa leeg, dibdib, at sa may diaper.", "Common 'to sa first few weeks."]}
+```
+
+#### `coolkit`: rows slide in, each with a moving doodle (a loose shirt swaying on a hanger, a far fan blowing a soft breeze at a baby, a damp cloth patting dots away)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters, in a mint box. |
+| `rows` | 1 to 3 `{"icon": "shirt" \| "fan" \| "cloth", "text": up to 30, "src": up to 18 (optional), "at"}`. |
+
+```json
+{"id": "cool", "type": "coolkit", "title": "Palamigin *si baby*", "rows": [{"icon": "shirt", "text": "Manipis, maluwag na cotton", "src": "AAP · NIH", "at": "c1"}, {"icon": "fan", "text": "Fan na malayo, mahina lang", "src": "NIH · AAP", "at": "c1+2.4"}, {"icon": "cloth", "text": "Basang bimpo, tapos patuyuin", "src": "AAP", "at": "c2"}], "captions": ["Ang gagawin: palamigin si baby.", "Manipis, maluwag na cotton. Fan na malayo, mahinang hangin lang.", "Punasan ng presko at basang bimpo, tapos patuyuin nang mabuti."]}
+```
+
+#### `skipshelf`: items drop onto a wooden shelf (powder bottle, cream tube and jar, folded clothes stack); a coral X draws over each and it greys; a why chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `items` | 1 to 3 `{"icon": "powder" \| "cream" \| "layers", "text": up to 28, "at"}`; the X draws 0.6 s after each lands. |
+| `why` / `whySrc` | Optional, up to 30 and 20 characters, at `whyAt`. |
+
+```json
+{"id": "skip", "type": "skipshelf", "title": "Iwasan *muna*", "items": [{"icon": "powder", "text": "Polbo", "at": "c0+0.5"}, {"icon": "cream", "text": "Makapal na cream, ointment", "at": "c0+1.3"}, {"icon": "layers", "text": "Patong-patong na damit", "at": "c1"}], "why": "Ointment: nakakabara sa pores", "whySrc": "NIH · AAP", "whyAt": "c0+2.8", "captions": ["Iwas muna sa polbo, at sa makapal na cream o ointment, kasi lalong nababarahan ang pores.", "At huwag patung-patungin ang damit o kumot."]}
+```
+
+#### `rashtiers`: a "usually clears" note whose day squares lose their dots; then one or two tier cards (coral, teal) with rows and a source; the tier icons pulse
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `note` / `noteSrc` | Optional, up to 44 and 16 characters, at `noteAt`. |
+| `tiers` | 1 or 2 `{"label": up to 20, "tone": "coral" \| "teal", "src": up to 28 (optional), "items": 1 to 4 {"text": up to 38, "at"}}`. |
+
+```json
+{"id": "flags", "type": "rashtiers", "title": "Kailan *si pedia?*", "note": "Kadalasan, kusang gumagaling in a few days", "noteSrc": "NHS", "noteAt": "c0", "tiers": [{"label": "PEDIA AGAD", "tone": "coral", "src": "AAP · Seattle Children's", "items": [{"text": "May lagnat", "at": "c1"}]}, {"label": "KAUSAPIN SI PEDIA", "tone": "teal", "src": "AAP · NHS", "items": [{"text": "Hindi sigurado kung bungang-araw", "at": "c2"}]}], "captions": ["Kadalasan, kusa itong gumagaling in a few days.", "Pero pedia agad pag may lagnat.", "Kausapin si pedia pag hindi ka sigurado."]}
+```
+
+#### `sampayrefs`: "Hindi hula." headline; a checked tag; two clotheslines; each numbered source drops onto a line, pegged with a clothespin, and swings; a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional, up to 30 characters. |
+| `checked` | The month the sources were checked, `"MM/YYYY"`. |
+| `refs` | 1 to 4 `{"name": up to 18, "sub": up to 20 (optional), "at"}`. |
+| `chip` | Optional, up to 28 characters, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "sampayrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NIH", "sub": "MedlinePlus", "at": "c1+0.5"}], "chip": "📌 Links nasa description", "chipAt": "c1+1.4", "captions": ["Hindi hula. Research 'to.", "AAP at NIH. Links nasa description."]}
+```
+
+#### `breezecard`: the closing teal card; under it the baby asleep on her back on a bare crib mattress, a far fan blowing a soft breeze, a heart
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters. |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "breezecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 
 ### Props: visuals for the quiet stretches

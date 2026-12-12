@@ -31,7 +31,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "packmyth", "cartnight", "shotpick", "unitrank",
                "nightfeed", "watchloop", "firstping", "okfirst",
                "lidshut", "repopick", "strollerwalk", "branchcard",
-               "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug"]
+               "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug",
+               "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -182,6 +183,15 @@ REQUIRED = {
     "headcheck": ["items"],
     "matrefs": ["refs", "checked"],
     "chesthug": ["tag", "lines"],
+    "powdermyth": ["ask"],
+    "balotbaby": ["name"],
+    "sweatpore": ["steps"],
+    "rashmap": ["spots"],
+    "coolkit": ["rows"],
+    "skipshelf": ["items"],
+    "rashtiers": ["tiers"],
+    "sampayrefs": ["refs", "checked"],
+    "breezecard": ["tag", "lines"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -315,6 +325,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "headcheck.title": 26, "headcheck.label": 20, "headcheck.items": (1, 3), "headcheck.item": 34, "headcheck.src": 18, "headcheck.stamp": 22,
     "matrefs.headline": 30, "matrefs.refs": (1, 6), "matrefs.name": 26, "matrefs.chip": 28,
     "chesthug.tag": 20, "chesthug.lines": (1, 3), "chesthug.line": 52,
+    "powdermyth.tag": 22, "powdermyth.ask": 24, "powdermyth.stamp": 16, "powdermyth.src": 22,
+    "balotbaby.name": 12, "balotbaby.chip": 30,
+    "sweatpore.title": 24, "sweatpore.steps": (1, 3), "sweatpore.step": 28, "sweatpore.chip": 40, "sweatpore.chipSrc": 20,
+    "rashmap.title": 24, "rashmap.spots": (1, 5), "rashmap.text": 14, "rashmap.src": 18, "rashmap.chip": 30, "rashmap.chipSrc": 20,
+    "coolkit.title": 24, "coolkit.rows": (1, 3), "coolkit.text": 30, "coolkit.src": 18,
+    "skipshelf.title": 24, "skipshelf.items": (1, 3), "skipshelf.text": 28, "skipshelf.why": 30, "skipshelf.whySrc": 20,
+    "rashtiers.title": 24, "rashtiers.note": 44, "rashtiers.noteSrc": 16, "rashtiers.tiers": (1, 2), "rashtiers.label": 20,
+    "rashtiers.src": 28, "rashtiers.items": (1, 4), "rashtiers.item": 38,
+    "sampayrefs.headline": 30, "sampayrefs.refs": (1, 4), "sampayrefs.name": 18, "sampayrefs.sub": 20, "sampayrefs.chip": 28,
+    "breezecard.tag": 20, "breezecard.lines": (1, 3), "breezecard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -2093,6 +2113,126 @@ def check_chesthug(scene, c):
     _items(scene, c, "lines", LIMITS["chesthug.lines"], LIMITS["chesthug.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #8 (ep208, bungang-araw / heat rash): powdermyth, balotbaby, sweatpore, rashmap, coolkit, skipshelf, rashtiers, sampayrefs, breezecard ----------
+RASH_SPOTS = ("neck", "chest", "back", "hairline", "diaper")
+COOL_ICONS = ("shirt", "fan", "cloth")
+SKIP_ICONS = ("powder", "cream", "layers")
+TIER_TONES = ("coral", "teal")
+
+
+def check_powdermyth(scene, c):
+    """Hook, a myth: a powder bottle tilts and puffs clouds over a baby's neck; the ask lands; at stampAt a coral X draws
+    over the bottle and a stamp slams; a source chip."""
+    c.text(scene, "tag", "", LIMITS["powdermyth.tag"], required=False)
+    c.text(scene, "ask", "", LIMITS["powdermyth.ask"])
+    c.text(scene, "stamp", "", LIMITS["powdermyth.stamp"], required=False)
+    c.text(scene, "src", "", LIMITS["powdermyth.src"], required=False)
+
+
+def check_balotbaby(scene, c):
+    """The dad moment: a dad (man) holds the baby (bow, name tag) against his shoulder in a warm room; heat waves rise,
+    sweat drops roll off her neck; a thought chip."""
+    c.text(scene, "name", "", LIMITS["balotbaby.name"])
+    c.text(scene, "chip", "", LIMITS["balotbaby.chip"], required=False)
+
+
+def check_sweatpore(scene, c):
+    """What it is: a skin cross-section; sweat climbs a duct from the coiled gland, hits a plug and pools; a red bump
+    swells on top; numbered steps land; a cause chip with its source."""
+    c.text(scene, "title", "", LIMITS["sweatpore.title"], required=False)
+    _items(scene, c, "steps", LIMITS["sweatpore.steps"], LIMITS["sweatpore.step"], "a numbered step")
+    c.text(scene, "chip", "", LIMITS["sweatpore.chip"], required=False)
+    c.text(scene, "chipSrc", "", LIMITS["sweatpore.chipSrc"], required=False)
+
+
+def check_rashmap(scene, c):
+    """Where it shows: a front-facing baby; at each spot's beat red dots pop at that spot and a label tag swings in on a
+    leader line; the source; a chip."""
+    c.text(scene, "title", "", LIMITS["rashmap.title"], required=False)
+    seen = set()
+    for i, it in enumerate(c.entries(scene, "spots", "", LIMITS["rashmap.spots"])):
+        if not isinstance(it, dict):
+            c.error(f"spots[{i}]", 'must be an object like {"spot": "neck", "text": "Leeg", "at": "c0+0.6"}')
+            continue
+        if it.get("spot") not in RASH_SPOTS:
+            c.error(f"spots[{i}].spot", f"must be one of {', '.join(RASH_SPOTS)}")
+        elif it["spot"] in seen:
+            c.error(f"spots[{i}].spot", "each spot only once")
+        seen.add(it.get("spot"))
+        c.text(it, "text", f"spots[{i}].", LIMITS["rashmap.text"])
+    c.text(scene, "src", "", LIMITS["rashmap.src"], required=False)
+    c.text(scene, "chip", "", LIMITS["rashmap.chip"], required=False)
+    c.text(scene, "chipSrc", "", LIMITS["rashmap.chipSrc"], required=False)
+
+
+def check_coolkit(scene, c):
+    """How to cool her down: rows slide in, each with a moving doodle on the left (a loose shirt swaying on a hanger, a
+    fan far away whose blades spin and blow soft breeze lines, a damp cloth that drips then pats dry) and its source."""
+    c.text(scene, "title", "", LIMITS["coolkit.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "rows", "", LIMITS["coolkit.rows"])):
+        if not isinstance(it, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"icon": "fan", "text": "Fan na malayo", "src": "NIH", "at": "c1"}')
+            continue
+        if it.get("icon") not in COOL_ICONS:
+            c.error(f"rows[{i}].icon", f"must be one of {', '.join(COOL_ICONS)}")
+        c.text(it, "text", f"rows[{i}].", LIMITS["coolkit.text"])
+        c.text(it, "src", f"rows[{i}].", LIMITS["coolkit.src"], required=False)
+
+
+def check_skipshelf(scene, c):
+    """What to skip: items stand on a wooden shelf (a powder bottle, a cream tube and jar, a stack of folded clothes);
+    each lands, then a coral X draws over it and it greys out; a why chip with its source."""
+    c.text(scene, "title", "", LIMITS["skipshelf.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "items", "", LIMITS["skipshelf.items"])):
+        if not isinstance(it, dict):
+            c.error(f"items[{i}]", 'must be an object like {"icon": "powder", "text": "Polbo", "at": "c0+0.5"}')
+            continue
+        if it.get("icon") not in SKIP_ICONS:
+            c.error(f"items[{i}].icon", f"must be one of {', '.join(SKIP_ICONS)}")
+        c.text(it, "text", f"items[{i}].", LIMITS["skipshelf.text"])
+    c.text(scene, "why", "", LIMITS["skipshelf.why"], required=False)
+    c.text(scene, "whySrc", "", LIMITS["skipshelf.whySrc"], required=False)
+
+
+def check_rashtiers(scene, c):
+    """Red flags: a "usually clears" note with three day squares whose dots fade; then one or two tier cards (coral, teal)
+    with a label, rows that slide in and a source chip; each tier card's alert icon pulses."""
+    c.text(scene, "title", "", LIMITS["rashtiers.title"], required=False)
+    c.text(scene, "note", "", LIMITS["rashtiers.note"], required=False)
+    c.text(scene, "noteSrc", "", LIMITS["rashtiers.noteSrc"], required=False)
+    for i, tr in enumerate(c.entries(scene, "tiers", "", LIMITS["rashtiers.tiers"])):
+        if not isinstance(tr, dict):
+            c.error(f"tiers[{i}]", 'must be an object like {"label": "PEDIA AGAD", "tone": "coral", "items": [...]}')
+            continue
+        c.text(tr, "label", f"tiers[{i}].", LIMITS["rashtiers.label"])
+        if tr.get("tone", "coral") not in TIER_TONES:
+            c.error(f"tiers[{i}].tone", f"must be one of {', '.join(TIER_TONES)}")
+        c.text(tr, "src", f"tiers[{i}].", LIMITS["rashtiers.src"], required=False)
+        _items(tr, c, "items", LIMITS["rashtiers.items"], LIMITS["rashtiers.item"], "a red flag")
+
+
+def check_sampayrefs(scene, c):
+    """The sources scene: a "MGA PINAGBATAYAN · checked MM/YYYY" tag; two clotheslines; each numbered source drops onto a
+    line as a hanging card, pegged with a clothespin, and swings; a chip."""
+    c.text(scene, "headline", "", LIMITS["sampayrefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["sampayrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["sampayrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["sampayrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["sampayrefs.chip"], required=False)
+
+
+def check_breezecard(scene, c):
+    """The closing teal card; under it the baby asleep on her back in a light onesie, a fan far off blowing soft breeze
+    lines, a heart."""
+    c.text(scene, "tag", "", LIMITS["breezecard.tag"])
+    _items(scene, c, "lines", LIMITS["breezecard.lines"], LIMITS["breezecard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -2125,7 +2265,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "packmyth": check_packmyth, "cartnight": check_cartnight, "shotpick": check_shotpick, "unitrank": check_unitrank,
           "nightfeed": check_nightfeed, "watchloop": check_watchloop, "firstping": check_firstping, "okfirst": check_okfirst,
           "lidshut": check_lidshut, "repopick": check_repopick, "strollerwalk": check_strollerwalk, "branchcard": check_branchcard,
-          "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug}
+          "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug,
+          "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard}
 
 
 def validate(scene):

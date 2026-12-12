@@ -1,0 +1,399 @@
+{
+  "number": 208,
+  "title": "Dad Lesson #8: Bungang-araw, polbo agad?",
+  "series": "dl",
+  "seriesNumber": 8,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Bungang-araw: *polbo agad?*",
+    "note": "Dad research · AAP, NIH, NHS"
+  },
+  "caption": "Bungang-araw ni baby: polbo agad? Hinanap ko kung ano talaga ang bungang-araw, saan lumalabas, paano palamigin si baby, ano ang iiwasan, at kailan tatawagan si pedia. AAP, NIH, NHS at Seattle Children's ang pinagbatayan. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Heat Rash: https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Heat-Rash.aspx\n- NIH MedlinePlus, Babies and heat rash: https://medlineplus.gov/ency/article/001966.htm\n- NHS, Heat rash (prickly heat): https://www.nhs.uk/conditions/heat-rash-prickly-heat/\n- Seattle Children's, Heat Rash: https://www.seattlechildrens.org/conditions/a-z/heat-rash/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["stamp", "hook.c1+0.4", 0.5],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["whoosh", "what-0.15", 0.3],
+    ["pop", "what.c0+0.6", 0.4],
+    ["pop", "what.c0+2.2", 0.4],
+    ["pop", "what.c1", 0.4],
+    ["ding", "what.c2", 0.3],
+    ["whoosh", "where-0.15", 0.3],
+    ["pop", "where.c0+0.6", 0.4],
+    ["pop", "where.c0+1.2", 0.4],
+    ["pop", "where.c0+1.8", 0.4],
+    ["pop", "where.c0+2.4", 0.4],
+    ["pop", "where.c0+3.2", 0.4],
+    ["ding", "where.c1", 0.3],
+    ["whoosh", "cool-0.15", 0.3],
+    ["pop", "cool.c1", 0.4],
+    ["pop", "cool.c1+2.4", 0.4],
+    ["pop", "cool.c2", 0.4],
+    ["whoosh", "skip-0.15", 0.3],
+    ["pop", "skip.c0+0.5", 0.4],
+    ["pop", "skip.c1", 0.4],
+    ["pop", "skip.c2", 0.4],
+    ["pop", "skip.c1+2", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["ding", "flags.c0", 0.3],
+    ["pop", "flags.c1+0.3", 0.4],
+    ["pop", "flags.c1+1.1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+1.6", 0.4],
+    ["pop", "flags.c3+0.8", 0.4],
+    ["pop", "flags.c3+2.6", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["pop", "sources.c1+1.5", 0.4],
+    ["ding", "sources.c1+2.3", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["pop", "pedia.c1", 0.4],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-12",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Heat Rash",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Heat-Rash.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus: Babies and heat rash",
+        "url": "https://medlineplus.gov/ency/article/001966.htm"
+      },
+      {
+        "title": "NHS: Heat rash (prickly heat)",
+        "url": "https://www.nhs.uk/conditions/heat-rash-prickly-heat/"
+      },
+      {
+        "title": "Seattle Children's: Heat Rash",
+        "url": "https://www.seattlechildrens.org/conditions/a-z/heat-rash/"
+      }
+    ],
+    "claims": [
+      "1. Bungang-araw is heat rash (prickly heat, miliaria): sweat gland pores get blocked and sweat is trapped under the skin [NIH MedlinePlus; AAP; NHS]",
+      "2. It shows as small red bumps, sometimes tiny blisters, and it can sometimes itch ('minsan makati') [NIH MedlinePlus; AAP; NHS]",
+      "3. It is more likely when it is hot and humid [AAP; NIH MedlinePlus], or baby is overdressed or tightly wrapped [AAP]",
+      "4. Common spots: neck (folds), chest, (upper) back, hairline, diaper area [AAP]",
+      "5. It is very common in the first few weeks; babies can't control their temperature as well [AAP; NHS]",
+      "6. Baby powder does not help treat or prevent heat rash [NIH MedlinePlus]",
+      "7. Cool baby down: thin, light cotton clothes ('preskong cotton') [AAP; NIH MedlinePlus; NHS]",
+      "8. A fan (or AC) helps; keep the fan far enough away that it is only a gentle breeze [NIH MedlinePlus; AAP]",
+      "9. Cool damp cloth, then dry the skin completely [AAP; Seattle Children's]",
+      "10. Baby powder doesn't help [NIH MedlinePlus]; thick creams and ointments keep skin warmer and block pores [NIH MedlinePlus; AAP; Seattle Children's]",
+      "11. Avoid extra layers and tightly wrapped blankets [AAP]",
+      "12. It usually gets better on its own in a few days ('kadalasan') [NHS]",
+      "13. Pedia agad: fever; less active or eating less; looks infected (pus, spreading redness); getting worse within 24 hours [AAP call-the-pediatrician list; Seattle Children's: fever with infected rash = seek care now, gets worse = call; the more cautious reading is used for all four]",
+      "14. Kausapin si pedia: not gone after 3 days [AAP; Seattle Children's]; worried about baby's rash [NHS]",
+      "15. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-12",
+      "result": "PASS (after one round of fixes, all applied). A separate agent that did not write the episode fetched all four sources (AAP Heat Rash, NIH MedlinePlus Babies and heat rash, NHS Heat rash, Seattle Children's Heat Rash) and checked every narration line, on-screen label, source chip, claim and the post caption. Fixed: powder now only 'hindi nakakatulong' (NIH), the pore-blocking line covers cream and ointment only; 'lumalala sa loob ng 24 oras' moved to PEDIA AGAD with AAP's other call-the-pediatrician signs (more cautious reading); 'hindi pa nawala after 3 days' (AAP 'not gone') instead of 'walang galing'; 'nag-aalala ka sa rash ni baby' (NHS); 'minsan makati'; 'preskong cotton' (avoids loose clothing that could tangle); claim citations tidied. Second pass: PASS, no remaining issues; no medicines, doses, fever numbers or diagnosing; no safe-sleep conflict."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "powdermyth",
+      "tag": "BUNGANG-ARAW",
+      "ask": "Polbo *agad?*",
+      "stamp": "Hindi pala",
+      "stampAt": "c1+0.4",
+      "src": "NIH · MedlinePlus",
+      "captions": [
+        "Bungang-araw? Polbo agad?",
+        "Sabi ng NIH, hindi nakakatulong ang baby powder dito."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "balotbaby",
+      "name": "Kyra",
+      "chip": "Paano kung magkaroon siya?",
+      "chipAt": "c1",
+      "captions": [
+        "Pag karga ko si Kyra, pawis na pawis ang leeg niya, kahit December.",
+        "Paano kung magka-bungang-araw siya? So hinanap ko."
+      ]
+    },
+    {
+      "id": "what",
+      "type": "sweatpore",
+      "title": "Ano ba *'yan?*",
+      "steps": [
+        {
+          "text": "Barado ang sweat glands",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Na-trap ang pawis sa skin",
+          "at": "c0+2.2"
+        },
+        {
+          "text": "Pulang butlig, minsan makati",
+          "at": "c1"
+        }
+      ],
+      "chip": "Mainit · maalinsangan · balot na balot",
+      "chipSrc": "AAP · NIH",
+      "chipAt": "c2",
+      "captions": [
+        "Heat rash 'yan: barado ang sweat glands, kaya na-trap ang pawis sa ilalim ng skin.",
+        "Lalabas ang maliliit na pulang butlig, minsan tiny blisters, at pwedeng makati.",
+        "Madalas 'to pag mainit, maalinsangan, o balot na balot si baby."
+      ]
+    },
+    {
+      "id": "where",
+      "type": "rashmap",
+      "title": "Saan *lumalabas?*",
+      "src": "AAP",
+      "spots": [
+        {
+          "spot": "neck",
+          "text": "Leeg",
+          "at": "c0+0.6"
+        },
+        {
+          "spot": "chest",
+          "text": "Dibdib",
+          "at": "c0+1.2"
+        },
+        {
+          "spot": "back",
+          "text": "Likod",
+          "at": "c0+1.8"
+        },
+        {
+          "spot": "hairline",
+          "text": "Hairline",
+          "at": "c0+2.4"
+        },
+        {
+          "spot": "diaper",
+          "text": "Diaper",
+          "at": "c0+3.2"
+        }
+      ],
+      "chip": "Common sa first few weeks",
+      "chipSrc": "AAP · NHS",
+      "chipAt": "c1",
+      "captions": [
+        "Karaniwan sa leeg, dibdib, likod, sa hairline, at sa may diaper.",
+        "Common 'to sa first few weeks, kasi hindi pa gamay ng katawan niya ang init."
+      ]
+    },
+    {
+      "id": "cool",
+      "type": "coolkit",
+      "title": "Palamigin *si baby*",
+      "rows": [
+        {
+          "icon": "shirt",
+          "text": "Manipis, preskong cotton",
+          "src": "AAP · NIH",
+          "at": "c1"
+        },
+        {
+          "icon": "fan",
+          "text": "Fan na malayo, mahina lang",
+          "src": "NIH · AAP",
+          "at": "c1+2.4"
+        },
+        {
+          "icon": "cloth",
+          "text": "Basang bimpo, tapos patuyuin",
+          "src": "AAP",
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        "Ang gagawin: palamigin si baby.",
+        "Manipis at preskong cotton. Fan na malayo, mahinang hangin lang.",
+        "Punasan ng presko at basang bimpo, tapos patuyuin nang mabuti."
+      ]
+    },
+    {
+      "id": "skip",
+      "type": "skipshelf",
+      "title": "Iwasan *muna*",
+      "items": [
+        {
+          "icon": "powder",
+          "text": "Polbo",
+          "at": "c0+0.5"
+        },
+        {
+          "icon": "cream",
+          "text": "Makapal na cream, ointment",
+          "at": "c1"
+        },
+        {
+          "icon": "layers",
+          "text": "Patong-patong na damit",
+          "at": "c2"
+        }
+      ],
+      "why": "Ointment: nakakabara sa pores",
+      "whySrc": "NIH · AAP",
+      "whyAt": "c1+2",
+      "captions": [
+        "Iwas muna sa polbo, hindi ito nakakatulong.",
+        "Iwas din sa makapal na cream o ointment, kasi nakakabara ito sa pores.",
+        "At huwag patung-patungin ang damit o kumot."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "rashtiers",
+      "title": "Kailan *si pedia?*",
+      "note": "Kadalasan, kusang gumagaling in a few days",
+      "noteSrc": "NHS",
+      "noteAt": "c0",
+      "tiers": [
+        {
+          "label": "PEDIA AGAD",
+          "tone": "coral",
+          "src": "AAP · Seattle Children's",
+          "items": [
+            {
+              "text": "May lagnat",
+              "at": "c1+0.3"
+            },
+            {
+              "text": "Matamlay o mahina dumede",
+              "at": "c1+1.1"
+            },
+            {
+              "text": "May nana o kumakalat ang pula",
+              "at": "c2"
+            },
+            {
+              "text": "Lumalala sa loob ng 24 oras",
+              "at": "c2+1.6"
+            }
+          ]
+        },
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "teal",
+          "src": "AAP · NHS",
+          "items": [
+            {
+              "text": "Hindi pa nawala after 3 days",
+              "at": "c3+0.8"
+            },
+            {
+              "text": "Nag-aalala ka sa rash ni baby",
+              "at": "c3+2.6"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        "Kadalasan, kusa itong gumagaling in a few days.",
+        "Pero pedia agad pag may lagnat, matamlay, o mahina dumede,",
+        "o may nana, kumakalat ang pula, o lumalala sa loob ng isang araw.",
+        {
+          "say": "Kausapin si pedia pag hindi pa nawawala after three days, o nag-aalala ka sa rash ni baby.",
+          "show": "*Kausapin si pedia* pag hindi pa nawawala after 3 days, o nag-aalala ka sa rash ni baby."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sampayrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH",
+          "sub": "MedlinePlus",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1"
+        },
+        {
+          "name": "Seattle Children's",
+          "sub": "cross-check",
+          "at": "c1+1.5"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+2.3",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NIH, NHS at Seattle Children's. Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "breezecard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}
