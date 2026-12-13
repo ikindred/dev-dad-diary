@@ -537,6 +537,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep114 (#14, cloud session with the laptop shut) | `lidshut`, `repopick`, `strollerwalk`, `branchcard` |
 | ep115 (#15, a one-page sheet for Lola) | `fridgenote`, `lolabuzz`, `walkmic`, `sitsheet` |
 | ep116 (#16, ElevenLabs voices Claude's script) | `whovoice`, `napdesk`, `connplug`, `scriptvoice`, `hopcut` |
+| ep117 (#17, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1566,6 +1567,69 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "why", "type": "hopcut", "old": ["✍️ Sulat", "📋 Copy", "📲 Paste"], "cutAt": "c0+2", "new": "💬 1 chat: script + voice",
  "notes": ["🧩 Connectors = MCP"], "captions": ["Dati.", "Ngayon."]}
+```
+
+#### `hotdraft`: watch this, a snappy text types into a message field, a thumb hovers over send, a WAIT stamp
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | The hook line, up to 44 characters, `*teal*` / `_coral_` markup; rises word by word. |
+| `to` | Optional thread name, up to 14 characters (default `Love`). |
+| `last` | Optional earlier incoming bubble, up to 24 characters. |
+| `draft` | 1 to 3 draft lines (coral), up to 26 characters; each types in. Strings or `{"text", "at"}`. |
+| `stamp`, `stampAt` | Optional stamp, up to 12 characters (default `✋ WAIT`, `""` for none), and when it slams on. |
+| `chip`, `chipAt` | Optional night chip over the phone, up to 22 characters. |
+
+```json
+{"id": "hook", "type": "hotdraft", "headline": "Muntik ko nang i-send *'to.*", "draft": ["Why am I ALWAYS the one", "washing the bottles?!"],
+ "stampAt": "c1", "chip": "🌙 11:04 PM", "captions": ["Muntik ko nang i-send.", "Wait."]}
+```
+
+#### `sinkstack`: baby bottles drop into a sink with a counter, a wall clock ticks, tired meters drain
+
+| Field | Meaning |
+| --- | --- |
+| `bottles` | 2 to 8 bottles; they drop in over the first half of the scene and a `🍼 ×N` badge counts them. |
+| `clock` | Optional clock label, up to 8 characters (default `11:04 PM`). |
+| `meters`, `meterAt` | Optional 1 or 2 `{"name", "level"}` battery meters (name up to 10, level 5 to 60 percent) that drain at `meterAt`. |
+| `title` | Optional small label on top, up to 24 characters. |
+| `chip`, `chipAt` | Optional amber chip, up to 30 characters. |
+
+```json
+{"id": "sink", "type": "sinkstack", "bottles": 6, "meters": [{"name": "Papa", "level": 12}, {"name": "Mama", "level": 10}],
+ "meterAt": "c0+1", "chip": "😤 Puyat + text = away", "chipAt": "c1", "captions": ["Pagod kami.", "Six bottles."]}
+```
+
+#### `pastecalm`: step chips light up, the ask types into the Claude field, the pasted draft drops in as a quote, Send
+
+| Field | Meaning |
+| --- | --- |
+| `steps` | Optional 2 or 3 step chips, up to 14 characters, numbered; each lights up at its beat. |
+| `app` | Optional phone header, up to 12 characters (default `Claude`). |
+| `ask` | 1 to 4 request lines (amber), up to 30 characters; each types in. |
+| `paste`, `pasteAt` | 1 to 3 pasted lines (coral quote block with a `📋 Pasted` tag), up to 30 characters, and when they drop in. |
+| `sendAt` | When the send arrow is tapped; typing dots follow. |
+| `note`, `noteAt` | Optional note card right of the phone, up to 24 characters. |
+
+```json
+{"id": "paste", "type": "pastecalm", "steps": ["Copy draft", "Claude app", "Paste + ask"], "ask": ["Rewrite this text calmly:"],
+ "paste": ["Why am I ALWAYS the one"], "pasteAt": "c1", "sendAt": "c1+1", "captions": ["Copy.", "Paste, send."]}
+```
+
+#### `tonedial`: the old draft is struck out, a tone dial swings from hot to calm, the calm text writes in, a reply
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional label on top, up to 18 characters (default `CLAUDE · REPLY`). |
+| `before`, `dialAt` | The old draft, up to 30 characters (grey bubble), struck out at `dialAt` while the needle swings. |
+| `to` | Optional recipient, up to 14 characters (default `Love`). |
+| `after` | 2 to 4 lines of the calm message (teal bubble), up to 30 characters. Strings or `{"text", "at"}`. |
+| `note`, `noteAt` | Optional white chip, up to 30 characters. |
+| `reply`, `replyAt` | Optional reply bubble from `to`, up to 18 characters, with a beating heart. |
+
+```json
+{"id": "reply", "type": "tonedial", "tag": "EXAMPLE REPLY", "before": "Why am I ALWAYS the one…", "after": ["Love, I'm running on empty.", "Can we take turns on bottles?"],
+ "note": "✍️ My own words, then send", "reply": "Deal, love", "replyAt": "c1", "captions": ["Ayun.", "Deal."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

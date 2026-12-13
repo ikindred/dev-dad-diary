@@ -1,0 +1,567 @@
+{
+  "number": 117,
+  "title": "AI Dad Hack #17: The 11 PM text I almost sent, calmed down by Claude",
+  "series": "adh",
+  "seriesNumber": 17,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Bago mo i-send *'yan...*",
+    "note": "Claude app · free plan · copy, paste"
+  },
+  "caption": "11 PM, six bottles in the sink, and I almost sent my wife a text I'd regret. I pasted it into the Claude app first and asked for a calm version: how I feel, one clear ask, no blame. I read it, fixed it in my own words, then sent it. Free plan.\n\nPrompt:\n\"Rewrite this text to my wife so it sounds calm and kind. Say how I feel, one clear ask, no blame. Keep it short: 'Why am I ALWAYS the one washing the bottles?!'\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hotdraft",
+      "headline": "Muntik ko nang i-send *'to kay misis.*",
+      "to": "Love",
+      "draft": [
+        {
+          "text": "Why am I ALWAYS the one",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "washing the bottles?! 😤",
+          "at": "c1+0.6"
+        }
+      ],
+      "stamp": "✋ WAIT",
+      "stampAt": "c1+2.6",
+      "chip": "🌙 11:04 PM",
+      "chipAt": 0.4,
+      "captions": [
+        {
+          "say": "Eleven PM. Muntik ko nang i-send 'to kay misis.",
+          "show": "11 PM: *muntik ko nang i-send 'to.*"
+        },
+        {
+          "say": "\"Why am I always the one washing the bottles?!\" [sighs] Wait. Huwag muna.",
+          "show": "*Wait. Huwag muna.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.6"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ],
+      "last": "Tulog na si Kyra 💤"
+    },
+    {
+      "id": "sink",
+      "type": "sinkstack",
+      "transition": "fade",
+      "bottles": 6,
+      "clock": "11:04 PM",
+      "meters": [
+        {
+          "name": "Papa",
+          "level": 12
+        },
+        {
+          "name": "Mama",
+          "level": 10
+        }
+      ],
+      "meterAt": "c0+1",
+      "chip": "😤 Puyat + text = away",
+      "chipAt": "c2",
+      "captions": [
+        {
+          "say": "Pagod kaming dalawa. Si Kyra, kakatulog lang.",
+          "show": "Pagod kaming dalawa. *Kakatulog lang ni Kyra.*"
+        },
+        {
+          "say": "Six bottles sa sink, at ako na naman ang naghuhugas.",
+          "show": "*Six bottles.* Ako na naman."
+        },
+        {
+          "say": "Kapag puyat, ang isang text, nagiging away.",
+          "show": "Puyat + text = *away.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "paste",
+      "type": "pastecalm",
+      "transition": "fade",
+      "steps": [
+        {
+          "text": "Copy draft",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Claude app",
+          "at": "c0+2"
+        },
+        {
+          "text": "Paste + ask",
+          "at": "c1"
+        }
+      ],
+      "ask": [
+        {
+          "text": "Rewrite this text to my wife",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "so it sounds calm and kind.",
+          "at": "c1+1.8"
+        },
+        {
+          "text": "Say how I feel, one clear",
+          "at": "c2+0.2"
+        },
+        {
+          "text": "ask, no blame. Keep it short:",
+          "at": "c2+1.6"
+        }
+      ],
+      "paste": [
+        "Why am I ALWAYS the one",
+        "washing the bottles?!"
+      ],
+      "pasteAt": "c3",
+      "sendAt": "c3+0.9",
+      "note": "🆓 Free plan",
+      "noteAt": "c0+3",
+      "captions": [
+        {
+          "say": "Kaya bago i-send, kinopya ko, at binuksan ang Claude app. Free plan.",
+          "show": "*Copy. Claude app.* Free plan."
+        },
+        {
+          "say": "Type ko: rewrite this text to my wife so it sounds calm and kind.",
+          "show": "*Rewrite it calm and kind.*"
+        },
+        {
+          "say": "Say how I feel, one clear ask, no blame. Keep it short.",
+          "show": "*How I feel. One clear ask. No blame.*"
+        },
+        {
+          "say": "Paste ang draft. Send.",
+          "show": "*Paste the draft. Send.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c3"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "type": "tonedial",
+      "transition": "fade",
+      "before": "Why am I ALWAYS the one…",
+      "dialAt": 0.6,
+      "to": "Love",
+      "after": [
+        {
+          "text": "Love, I'm running on empty.",
+          "at": "c0+1.2"
+        },
+        {
+          "text": "Can we take turns on bottles?",
+          "at": "c0+2.8"
+        },
+        {
+          "text": "Me tonight, you tomorrow.",
+          "at": "c0+4.4"
+        },
+        {
+          "text": "Thank you for today ❤️",
+          "at": "c0+5.6"
+        }
+      ],
+      "note": "✍️ My own words, then send",
+      "noteAt": "c1+2",
+      "reply": "Deal, love",
+      "replyAt": "c2+1",
+      "captions": [
+        {
+          "say": "[laughs] Ayun. \"Love, I'm running on empty. Can we take turns on bottles? Me tonight, you tomorrow.\"",
+          "show": "*Can we take turns on bottles?*"
+        },
+        {
+          "say": "Same feelings, walang sisi. Claude can make mistakes, kaya binasa ko at inayos sa sarili kong words.",
+          "show": "Walang sisi. *Inayos ko sa sarili kong words.*"
+        },
+        {
+          "say": "Send. Reply niya: deal, love. With a heart.",
+          "show": "*Reply: Deal, love ❤️*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ],
+      "tag": "EXAMPLE REPLY"
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the description 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the chore you two argue about most."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan. Claude app. Copy, paste, basahin bago i-send.",
+          "show": "Free plan. Claude app. *Read it before you send.*"
+        },
+        {
+          "say": "Comment: anong chore ang pinag-aawayan niyo kapag puyat?",
+          "show": "*Comment the chore you two argue about most.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-13",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: copy your draft text, open a chat in the Claude app, type the request, paste the draft after it and send; then copy the reply back into your messages app",
+    "sources": [
+      {
+        "title": "Claude pricing: Free plan, chat on web, iOS, Android and Desktop",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "Claude help: What are some things I can use Claude for? (draft everything from a text message or an email)",
+        "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude docs: Prompting best practices (be clear and direct; explicit instructions)",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "claims": [
+      "The Claude mobile app (iOS and Android) is available on the Free plan: chat on web, desktop and mobile",
+      "Claude can help draft a text message; given your own draft and plain instructions (calm and kind, say how I feel, one clear ask, no blame, keep it short), it can write a calmer version as ordinary text",
+      "The reply shown is labeled as an example of the kind of text Claude can write, not a fixed output; your result will differ",
+      "Claude can make mistakes, so read the reply and fix it in your own words before sending",
+      "Copying, pasting and sending the text are ordinary phone steps, not Claude features; the wife's 'Deal, love' reply is the dad's own story, not a claimed result",
+      "No paid plan, connector or sponsorship; no relationship, mental-health or medical advice; ChatGPT not claimed; no speed, accuracy or 'it fixes arguments' claims"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-13",
+      "result": "CONFIRMED (optional fixes applied). Separate subagent review 2026-12-13: all claims checked against official sources. claude.com/pricing lists the Free plan with chat on web, iOS, Android and Desktop; support 7996845 says Claude can help draft everything from a text message or an email; the prompting best-practices docs back clear, explicit instructions; support 8525154 backs 'Claude can make mistakes', so read and fix before sending. The reply is framed as an example and the dad edits it in his own words; the wife's reply is his personal story. No medical topic, no next tease, no fairness, speed or accuracy claims, Kyra has no wrong pronoun, ends with a comment question and 'And follow the diary.' Caption prompt matches the screen. Fixes applied: outro line softened to 'read it before you send'; ask ends 'Keep it short:' to match the caption; reply tagged 'EXAMPLE REPLY'; pricing source retitled."
+    }
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "pop",
+      "hook.c0+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1+0.6",
+      0.4
+    ],
+    [
+      "stamp",
+      "hook.c1+2.6",
+      0.5
+    ],
+    [
+      "ding",
+      "hook+0.4",
+      0.3
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1+2.6",
+      0.4
+    ],
+    [
+      "whoosh",
+      "sink-0.15",
+      0.3
+    ],
+    [
+      "tick",
+      "sink.c0+1",
+      0.35
+    ],
+    [
+      "ding",
+      "sink.c2",
+      0.3
+    ],
+    [
+      "pop",
+      "sink+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "sink.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "paste-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "paste.c0+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "paste.c0+2",
+      0.4
+    ],
+    [
+      "pop",
+      "paste.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "paste.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "paste.c1+1.8",
+      0.4
+    ],
+    [
+      "pop",
+      "paste.c2+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "paste.c2+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "paste.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "paste.c3+0.9",
+      0.4
+    ],
+    [
+      "ding",
+      "paste.c0+3",
+      0.3
+    ],
+    [
+      "pop",
+      "paste+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "paste.c1+2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "reply-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "reply+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "reply.c0+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "reply.c0+2.8",
+      0.4
+    ],
+    [
+      "pop",
+      "reply.c0+4.4",
+      0.4
+    ],
+    [
+      "pop",
+      "reply.c0+5.6",
+      0.4
+    ],
+    [
+      "ding",
+      "reply.c1+2",
+      0.3
+    ],
+    [
+      "pop",
+      "reply.c2+1",
+      0.4
+    ],
+    [
+      "pop",
+      "reply+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "reply.c1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ]
+  ]
+}

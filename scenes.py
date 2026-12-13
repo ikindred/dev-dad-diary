@@ -32,6 +32,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "nightfeed", "watchloop", "firstping", "okfirst",
                "lidshut", "repopick", "strollerwalk", "branchcard",
                "fridgenote", "lolabuzz", "walkmic", "sitsheet",
+               "hotdraft", "sinkstack", "pastecalm", "tonedial",
                "whovoice", "napdesk", "connplug", "scriptvoice", "hopcut",
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug",
                "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard",
@@ -192,6 +193,10 @@ REQUIRED = {
     "rashmap": ["spots"],
     "coolkit": ["rows"],
     "fridgenote": ["headline", "rows"],
+    "hotdraft": ["headline", "draft"],
+    "sinkstack": ["bottles"],
+    "pastecalm": ["ask", "paste"],
+    "tonedial": ["before", "after"],
     "lolabuzz": ["msgs"],
     "walkmic": ["spots", "ask"],
     "sitsheet": ["sections"],
@@ -349,6 +354,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "balotbaby.name": 12, "balotbaby.chip": 30,
     "sweatpore.title": 24, "sweatpore.steps": (1, 3), "sweatpore.step": 28, "sweatpore.chip": 40, "sweatpore.chipSrc": 20,
     "rashmap.title": 24, "rashmap.spots": (1, 5), "rashmap.text": 14, "rashmap.src": 18, "rashmap.chip": 30, "rashmap.chipSrc": 20,
+    "hotdraft.headline": 44, "hotdraft.to": 14, "hotdraft.last": 24, "hotdraft.draft": (1, 3), "hotdraft.line": 26, "hotdraft.stamp": 12, "hotdraft.chip": 22,
+    "sinkstack.title": 24, "sinkstack.clock": 8, "sinkstack.meters": (1, 2), "sinkstack.name": 10, "sinkstack.chip": 30,
+    "pastecalm.app": 12, "pastecalm.steps": (2, 3), "pastecalm.step": 14, "pastecalm.ask": (1, 4), "pastecalm.paste": (1, 3),
+    "pastecalm.line": 30, "pastecalm.note": 24,
+    "tonedial.tag": 18, "tonedial.before": 30, "tonedial.to": 14, "tonedial.after": (2, 4), "tonedial.line": 30,
+    "tonedial.note": 30, "tonedial.reply": 18,
     "fridgenote.headline": 44, "fridgenote.title": 18, "fridgenote.rows": (2, 4), "fridgenote.row": 22, "fridgenote.stamp": 14, "fridgenote.chip": 26,
     "lolabuzz.name": 12, "lolabuzz.where": 20, "lolabuzz.msgs": (2, 4), "lolabuzz.msg": 28, "lolabuzz.chip": 28,
     "walkmic.chip": 18, "walkmic.app": 12, "walkmic.spots": (2, 4), "walkmic.name": 14, "walkmic.ask": (1, 4), "walkmic.lines": (0, 6),
@@ -2187,6 +2198,61 @@ def check_hopcut(scene, c):
         _line_items(c, scene, "notes", LIMITS["hopcut.notes"], LIMITS["hopcut.note"])
 
 
+# ---------- AI Dad Hack #17 (ep117, calm the 11 PM text): hotdraft, sinkstack, pastecalm, tonedial ----------
+def check_hotdraft(scene, c):
+    """Watch this, cold open: the headline rises word by word; a phone message thread to `to` with an optional earlier incoming bubble (`last`); the snappy draft (1 to 3
+    lines, coral) types into the field, a thumb hovers over send; a WAIT stamp slams on (stampAt); a time chip (chipAt)."""
+    c.text(scene, "headline", "", LIMITS["hotdraft.headline"])
+    c.text(scene, "to", "", LIMITS["hotdraft.to"], required=False)
+    c.text(scene, "last", "", LIMITS["hotdraft.last"], required=False)
+    _line_items(c, scene, "draft", LIMITS["hotdraft.draft"], LIMITS["hotdraft.line"])
+    c.text(scene, "stamp", "", LIMITS["hotdraft.stamp"], required=False)
+    c.text(scene, "chip", "", LIMITS["hotdraft.chip"], required=False)
+
+
+def check_sinkstack(scene, c):
+    """The problem: a doodle sink where baby bottles drop in one by one (2 to 8, a counter follows), a wall clock shows
+    `clock`; 1 or 2 tired meters (name, level 5 to 60 percent) drain at meterAt; an optional chip (chipAt)."""
+    c.text(scene, "title", "", LIMITS["sinkstack.title"], required=False)
+    b = scene.get("bottles")
+    if not isinstance(b, int) or isinstance(b, bool) or not 2 <= b <= 8:
+        c.error("bottles", "must be a whole number from 2 to 8")
+    c.text(scene, "clock", "", LIMITS["sinkstack.clock"], required=False)
+    if "meters" in scene:
+        for i, m in enumerate(c.entries(scene, "meters", "", LIMITS["sinkstack.meters"])):
+            if not isinstance(m, dict):
+                c.error(f"meters[{i}]", 'must be an object like {"name": "Papa", "level": 15}')
+                continue
+            c.text(m, "name", f"meters[{i}].", LIMITS["sinkstack.name"])
+            lv = m.get("level")
+            if not isinstance(lv, int) or isinstance(lv, bool) or not 5 <= lv <= 60:
+                c.error(f"meters[{i}].level", "must be a whole number from 5 to 60")
+    c.text(scene, "chip", "", LIMITS["sinkstack.chip"], required=False)
+
+
+def check_pastecalm(scene, c):
+    """The hack: 2 or 3 step chips light up across the top; a phone below: the ask (amber) types into the field, then
+    the pasted draft drops in as a coral quote block with a "Pasted" tag (pasteAt), Send (sendAt); a note card (noteAt)."""
+    c.text(scene, "app", "", LIMITS["pastecalm.app"], required=False)
+    if "steps" in scene:
+        _line_items(c, scene, "steps", LIMITS["pastecalm.steps"], LIMITS["pastecalm.step"])
+    _line_items(c, scene, "ask", LIMITS["pastecalm.ask"], LIMITS["pastecalm.line"])
+    _line_items(c, scene, "paste", LIMITS["pastecalm.paste"], LIMITS["pastecalm.line"])
+    c.text(scene, "note", "", LIMITS["pastecalm.note"], required=False)
+
+
+def check_tonedial(scene, c):
+    """The reply: the old draft shrinks to a grey bubble and is struck out; a tone dial's needle swings from hot to calm
+    (dialAt); the calm message (2 to 4 lines, teal bubble) writes in line by line; a note chip (noteAt); the partner's
+    reply bubble pops in with a heart (replyAt)."""
+    c.text(scene, "tag", "", LIMITS["tonedial.tag"], required=False)
+    c.text(scene, "before", "", LIMITS["tonedial.before"])
+    c.text(scene, "to", "", LIMITS["tonedial.to"], required=False)
+    _line_items(c, scene, "after", LIMITS["tonedial.after"], LIMITS["tonedial.line"])
+    c.text(scene, "note", "", LIMITS["tonedial.note"], required=False)
+    c.text(scene, "reply", "", LIMITS["tonedial.reply"], required=False)
+
+
 # ---------- Dad Lesson #7 (ep207, tummy time): minutedial, matcry, musclemap, tummyclock, trickgrid, awakerule, headcheck, matrefs, chesthug ----------
 MUSCLE_PARTS = ("neck", "shoulder", "arm")
 TRICK_ICONS = ("chest", "towel", "toy", "diaper")
@@ -2554,6 +2620,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "nightfeed": check_nightfeed, "watchloop": check_watchloop, "firstping": check_firstping, "okfirst": check_okfirst,
           "lidshut": check_lidshut, "repopick": check_repopick, "strollerwalk": check_strollerwalk, "branchcard": check_branchcard,
           "fridgenote": check_fridgenote, "lolabuzz": check_lolabuzz, "walkmic": check_walkmic, "sitsheet": check_sitsheet,
+          "hotdraft": check_hotdraft, "sinkstack": check_sinkstack, "pastecalm": check_pastecalm, "tonedial": check_tonedial,
           "whovoice": check_whovoice, "napdesk": check_napdesk, "connplug": check_connplug, "scriptvoice": check_scriptvoice, "hopcut": check_hopcut,
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug,
           "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard,
