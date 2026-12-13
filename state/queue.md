@@ -15,6 +15,11 @@ afterwards.
 
 | Order | Pick | Hack | Hook | Status |
 | --- | --- | --- | --- | --- |
+| 0.1 | C1 | ElevenLabs part 2: Claude writes a lullaby with Kyra's name, ElevenLabs composes the music in the same chat (needs the full custom connector `https://api.elevenlabs.io/v1/mcp`: the directory version has no music; uses ElevenLabs credits) | result first (play the lullaby) | queued |
+| 0.2 | C2 | Spotify connector: describe the vibe ("Kyra's 2 PM nap, soft, no lyrics") and Claude builds the playlist in Spotify (Claude Free/Pro/Max; vibe playlists need Spotify Premium) | result first | queued |
+| 0.3 | C3 | Canva connector: Kyra's monthsary card or a birthday invite designed from one chat message and exported (check the plan needed for connectors) | result first | queued |
+| 0.4 | C4 | Built-in skills: Claude makes a real Excel baby-expense tracker with working formulas from a photo of receipts (any plan; Settings > Capabilities > Code execution and file creation) | bold claim | queued |
+| 0.5 | C5 | Notion connector: one chat turns into a shared family page (Kyra's schedule, who does what) that both parents edit | result first | queued |
 | 1 | W1 | Claude Code Remote Control: keep a local session going from the phone while out (pedia waiting room) | "watch this" cold open | done ep111 |
 | 2 | W3 | Connectors (Gmail, Google Calendar, Notion): one morning prompt → top 3, what's late, draft replies to review | question to the viewer | skipped: too close to ep113 (Claude Duet morning brief, posted 2026-12-11); set back to queued to make it anyway |
 | 3 | W2 | Claude Code cloud sessions from the Claude app Code tab: task runs with the laptop closed, branch ready after | bold claim | done ep114 |
@@ -23,6 +28,8 @@ afterwards.
 | 6 | K1 | Palengke run with voice mode: Claude lists ingredients for a typical Filipino ulam, he adds a few items, then at the palengke he says each item as he picks it up (kangkong, dahon ng ampalaya…) and Claude keeps track of what's done and what's still missing (lane: meals & grocery; Kindred's real workflow) | result first | queued |
 | 7 | K2 | Claude for client and dev work: research the Claude skills and plugins (and connectors) that make his freelance client work easier, and show the best ones in use, explaining each Claude feature on the way (lane: work-from-home parent) | bold claim | queued |
 | 8 | K3 | Claude on an Amazon Echo Dot (Alexa) through an open-source GitHub project, connected to his smart appliances, so he can ask Claude for statuses or anything hands-free during chores or while holding Kyra (lane: home logistics). Research the repo first; ship only if the setup is confirmed to work, with the setup and any costs in the caption | "watch this" cold open | queued |
+
+C rows are the "Claude + another app" format that worked best on TikTok (ep116, ElevenLabs): open on the result, show the one-time connect step, then the one prompt, and say the plan or credits needed. Make them before W and K rows. See `briefs/adh-connector-pack.md`.
 
 If the hook in a row matches either of the last two episodes' hooks, pick another style from AUTOMATION.md step 4
 and note it in the brief.
