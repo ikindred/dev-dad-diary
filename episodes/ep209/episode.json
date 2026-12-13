@@ -1,0 +1,340 @@
+{
+  "number": 209,
+  "title": "Dad Lesson #9: Green na pupu, okay lang?",
+  "series": "dl",
+  "seriesNumber": 9,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Green na pupu: *okay lang?*",
+    "note": "Dad research · AAP, NIH, CHOP"
+  },
+  "caption": "Green na pupu ni baby: okay lang ba? Hinanap ko kung anong kulay ang normal sa first few days, sa breastfed at sa formula, at kung aling tatlong kulay ang dapat ipakita agad kay pedia. AAP, NIH, Seattle Children's at CHOP ang pinagbatayan. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, The Many Colors of Poop: https://www.healthychildren.org/English/ages-stages/baby/Pages/The-Many-Colors-of-Poop.aspx\n- AAP HealthyChildren.org, Baby's First Days: Bowel Movements & Urination: https://www.healthychildren.org/English/ages-stages/baby/Pages/Babys-First-Days-Bowel-Movements-and-Urination.aspx\n- NIH MedlinePlus, Stools - pale or clay-colored: https://medlineplus.gov/ency/article/003129.htm\n- Seattle Children's, Stools - Unusual Color: https://www.seattlechildrens.org/conditions/a-z/stools---unusual-color/\n- CHOP, The Scoop on Infant Poop: https://www.chop.edu/news/health-tip/scoop-infant-poop-normal\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c0+0.8", 0.4],
+    ["ding", "hook.c1+0.6", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["whoosh", "days-0.15", 0.3],
+    ["pop", "days.c0+0.6", 0.4],
+    ["pop", "days.c1+0.3", 0.4],
+    ["pop", "days.c1+1.6", 0.4],
+    ["ding", "days.c0+3", 0.3],
+    ["whoosh", "feeds-0.15", 0.3],
+    ["pop", "feeds.c0+0.3", 0.4],
+    ["pop", "feeds.c1+0.3", 0.4],
+    ["whoosh", "normal-0.15", 0.3],
+    ["pop", "normal.c0+0.4", 0.4],
+    ["pop", "normal.c0+1.2", 0.4],
+    ["pop", "normal.c0+2", 0.4],
+    ["ding", "normal.c1", 0.3],
+    ["pop", "normal.c2", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["pop", "sources.c1+1.5", 0.4],
+    ["ding", "sources.c1+2.3", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["pop", "pedia.c1", 0.4],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-13",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: The Many Colors of Poop",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/The-Many-Colors-of-Poop.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Baby's First Days: Bowel Movements & Urination",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Babys-First-Days-Bowel-Movements-and-Urination.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus: Stools - pale or clay-colored",
+        "url": "https://medlineplus.gov/ency/article/003129.htm"
+      },
+      {
+        "title": "Seattle Children's: Stools - Unusual Color",
+        "url": "https://www.seattlechildrens.org/conditions/a-z/stools---unusual-color/"
+      },
+      {
+        "title": "CHOP: The Scoop on Infant Poop: Is That Normal?",
+        "url": "https://www.chop.edu/news/health-tip/scoop-infant-poop-normal"
+      }
+    ],
+    "claims": [
+      "1. In the first few days, a baby's poop is meconium: thick, black or dark green; this is expected [AAP Baby's First Days; AAP Many Colors; CHOP]",
+      "2. After meconium it turns yellow-green, then yellow (within the first few days) [AAP Baby's First Days; CHOP]",
+      "3. Breastfed: mustard yellow, with little seed-like particles ('parang may maliliit na buto') [AAP Many Colors; AAP Baby's First Days; CHOP]",
+      "4. Formula-fed: yellow-tan with hints of green, firmer than breastfed [AAP Many Colors; AAP Baby's First Days]",
+      "5. Yellow, green, brown, or a mix of the three are all normal shades [AAP Many Colors; CHOP; Seattle Children's]",
+      "6. Most dark green stools are from bile ('kadalasan, bile lang') [Seattle Children's]; green is not a cause for alarm [AAP Baby's First Days]",
+      "7. Colors change as baby starts solid foods [AAP Many Colors]",
+      "8. Pedia agad: red or bloody poop; any amount of blood should be evaluated [AAP Many Colors; AAP Baby's First Days; CHOP]",
+      "9. Pedia agad: black poop after the first few (meconium) days [AAP Many Colors; CHOP]",
+      "10. Pedia agad: white or pale poop, like chalk; AAP says bring it to a doctor as soon as possible [AAP Many Colors; CHOP]; pale or clay-colored stools may come from a problem in the biliary system [NIH MedlinePlus, background only, not on the red-flag chip]; Seattle Children's lists light gray or white as a call reason, AAP's sooner timing is used as the more cautious one",
+      "11. Kausapin si pedia: sudden changes [CHOP], or you are worried / have other questions or concerns [Seattle Children's]",
+      "12. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-13",
+      "result": "PASS (after one round of fixes, all applied). A separate agent that did not write the episode fetched all five sources (AAP The Many Colors of Poop, AAP Baby's First Days: Bowel Movements & Urination, NIH MedlinePlus Stools - pale or clay-colored, Seattle Children's Stools - Unusual Color, CHOP The Scoop on Infant Poop) and checked every narration line, on-screen text and source chip, the post caption and all claims. All colour claims are supported; the red, black-after-meconium and white/pale flags use AAP's and CHOP's cautious timing ('pedia agad'). Fixed: the red-flag chip drops NIH (its page is about adults, mentions neither red nor black, and gives 'several days' timing) and now reads AAP · CHOP; the 'kausapin si pedia' chip and claim 11 add Seattle Children's ('other questions or concerns') because CHOP backs only 'sudden changes'; 'buto-buto' became 'maliliit na buto' to match AAP's 'little seeds'. No medicines, doses, fever numbers, treatment, diagnosing or fear-bait."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "diaperpeek",
+      "tag": "PUPU CHECK",
+      "ask": "Green? *Okay lang?*",
+      "openAt": "c0+0.8",
+      "note": "3 kulay ang bantayan",
+      "noteAt": "c1+0.6",
+      "captions": [
+        "Green ang pupu ni baby. Okay lang ba 'yan?",
+        "Kadalasan, oo. Pero may tatlong kulay na dapat bantayan."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "changemat",
+      "name": "Kyra",
+      "chip": "Anong kulay ba dapat?",
+      "chipAt": "c1",
+      "captions": [
+        "Habang pinapalitan ko ng diaper si Kyra, napaisip ako.",
+        "Anong kulay ba dapat? So nag-research ako."
+      ]
+    },
+    {
+      "id": "days",
+      "type": "daystrip",
+      "title": "Unang *mga araw*",
+      "steps": [
+        {
+          "color": "meconium",
+          "label": "First few days",
+          "text": "Meconium: itim o dark green",
+          "at": "c0+0.6"
+        },
+        {
+          "color": "yellowgreen",
+          "label": "Tapos",
+          "text": "Yellow-green",
+          "at": "c1+0.3"
+        },
+        {
+          "color": "yellow",
+          "label": "Pagkatapos",
+          "text": "Yellow",
+          "at": "c1+1.6"
+        }
+      ],
+      "src": "AAP · CHOP",
+      "chip": "Normal 'yan",
+      "chipAt": "c0+3",
+      "captions": [
+        "First few days, meconium muna: makapal, itim o dark green. Normal 'yan.",
+        "Tapos nagiging yellow-green, hanggang maging yellow."
+      ]
+    },
+    {
+      "id": "feeds",
+      "type": "milkpair",
+      "title": "Depende sa *gatas*",
+      "sides": [
+        {
+          "icon": "breast",
+          "label": "Breastfed",
+          "color": "mustard",
+          "lines": [
+            "Mustard yellow",
+            "Parang may maliliit na buto"
+          ],
+          "at": "c0+0.3"
+        },
+        {
+          "icon": "formula",
+          "label": "Formula",
+          "color": "tan",
+          "lines": [
+            "Yellow-tan, konting green",
+            "Mas firm"
+          ],
+          "at": "c1+0.3"
+        }
+      ],
+      "src": "AAP · CHOP",
+      "captions": [
+        "Sa breastfed, mustard yellow, parang may maliliit na buto.",
+        "Sa formula, yellow-tan, minsan may konting green, at mas firm."
+      ]
+    },
+    {
+      "id": "normal",
+      "type": "swatchfan",
+      "title": "Lahat *normal*",
+      "chips": [
+        {
+          "color": "yellow",
+          "text": "Yellow",
+          "at": "c0+0.4"
+        },
+        {
+          "color": "green",
+          "text": "Green",
+          "at": "c0+1.2"
+        },
+        {
+          "color": "brown",
+          "text": "Brown",
+          "at": "c0+2"
+        }
+      ],
+      "src": "AAP · CHOP · Seattle Children's",
+      "note": "Dark green? Kadalasan bile lang",
+      "noteSrc": "Seattle Children's",
+      "noteAt": "c1",
+      "tip": "Nagbabago pag nag-solids na",
+      "tipSrc": "AAP",
+      "tipAt": "c2",
+      "captions": [
+        "Yellow, green, brown, o halo pa ng tatlo: lahat 'yan normal.",
+        "Ang dark green? Kadalasan, bile lang 'yan.",
+        "At nagbabago pa ang kulay pag nag-solids na siya."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "alarmswatch",
+      "title": "Bantayan: *3 kulay*",
+      "label": "PEDIA AGAD",
+      "src": "AAP · CHOP",
+      "swatches": [
+        {
+          "color": "red",
+          "text": "Pula o may dugo",
+          "at": "c1"
+        },
+        {
+          "color": "black",
+          "text": "Itim, after ng first few days",
+          "at": "c2"
+        },
+        {
+          "color": "white",
+          "text": "Puti o maputla, parang chalk",
+          "at": "c3"
+        }
+      ],
+      "talk": "Biglang nagbago, o nag-aalala ka",
+      "talkLabel": "KAUSAPIN SI PEDIA",
+      "talkSrc": "CHOP · Seattle Children's",
+      "talkAt": "c4",
+      "captions": [
+        "Tatlong kulay ang bantayan. Pedia agad:",
+        "pag pula o may dugo,",
+        "pag itim after ng first few days,",
+        "o pag puti o maputla, parang chalk.",
+        "Kausapin si pedia pag biglang nagbago, o nag-aalala ka."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "wipesrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH",
+          "sub": "MedlinePlus",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "Seattle Children's",
+          "sub": "cross-check",
+          "at": "c1+1"
+        },
+        {
+          "name": "CHOP",
+          "sub": "cross-check",
+          "at": "c1+1.5"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+2.3",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NIH, Seattle Children's at CHOP. Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "cleancard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

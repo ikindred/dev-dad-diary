@@ -545,6 +545,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep206 (Dad Lesson #6, startle reflex) | `startlepov`, `nightsearch`, `moroname`, `triggertiles`, `fadecurve`, `swaddlecheck`, `stoplight`, `stamprefs`, `nightlight` |
 | ep207 (Dad Lesson #7, tummy time) | `minutedial`, `matcry`, `musclemap`, `tummyclock`, `trickgrid`, `awakerule`, `headcheck`, `matrefs`, `chesthug` |
 | ep208 (Dad Lesson #8, bungang-araw) | `powdermyth`, `balotbaby`, `sweatpore`, `rashmap`, `coolkit`, `skipshelf`, `rashtiers`, `sampayrefs`, `breezecard` |
+| ep209 (Dad Lesson #9, baby poop colors) | `diaperpeek`, `changemat`, `daystrip`, `milkpair`, `swatchfan`, `alarmswatch`, `wipesrefs`, `cleancard` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -2410,6 +2411,107 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "pedia", "type": "breezecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+#### `diaperpeek`: a diaper on a changing mat wiggles; its front flap folds down on a green smudge, a "?" bounces; the ask; a note chip
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional pill above the ask, up to 22 characters. |
+| `ask` | Up to 22 characters, one line, `*amber*` markup. |
+| `openAt` | When the flap folds open (default about a third in). |
+| `note` | Optional, up to 26 characters, slams in at `noteAt`. |
+
+```json
+{"id": "hook", "type": "diaperpeek", "tag": "PUPU CHECK", "ask": "Green? *Okay lang?*", "openAt": "c0+0.8", "note": "3 kulay ang bantayan", "noteAt": "c1+0.6", "captions": ["Green ang pupu ni baby. Okay lang ba 'yan?", "Kadalasan, oo. Pero may tatlong kulay na dapat bantayan."]}
+```
+
+#### `changemat`: a dad (man) at a changing table, the baby (bow, name tag) kicks; a fresh diaper waits; he scratches his head; a "?" and a thought chip
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The baby's name tag, up to 12 characters. |
+| `chip` | Optional thought chip, up to 30 characters, at `chipAt`. |
+
+```json
+{"id": "kyra", "type": "changemat", "name": "Kyra", "chip": "Anong kulay ba dapat?", "chipAt": "c1", "captions": ["Habang pinapalitan ko ng diaper si Kyra, napaisip ako.", "Anong kulay ba dapat? So nag-research ako."]}
+```
+
+#### `daystrip`: diaper cards joined by arrows; each card's swatch fills with its colour as it lands; a source; a "normal" chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `steps` | 2 or 3 `{"color": "meconium" \| "yellowgreen" \| "yellow", "label": up to 16 (optional), "text": up to 28, "at"}`. |
+| `src` | Optional source line, up to 22 characters. |
+| `chip` | Optional, up to 24 characters, at `chipAt`. |
+
+```json
+{"id": "days", "type": "daystrip", "title": "Unang *mga araw*", "steps": [{"color": "meconium", "label": "First few days", "text": "Meconium: itim o dark green", "at": "c0+0.6"}, {"color": "yellow", "label": "Tapos", "text": "Yellow", "at": "c1"}], "src": "AAP · CHOP", "chip": "Normal 'yan", "chipAt": "c0+3", "captions": ["First few days, meconium muna. Normal 'yan.", "Tapos nagiging yellow."]}
+```
+
+#### `milkpair`: breastfed vs formula cards; a milk drop with a heart drips, a bottle tips; each colour swatch fills; lines land
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `sides` | Exactly 2 `{"icon": "breast" \| "formula", "label": up to 12, "color": "mustard" \| "tan", "lines": 1 or 2 of up to 28, "at"}`. |
+| `src` | Optional, up to 22 characters. |
+
+```json
+{"id": "feeds", "type": "milkpair", "title": "Depende sa *gatas*", "sides": [{"icon": "breast", "label": "Breastfed", "color": "mustard", "lines": ["Mustard yellow"], "at": "c0"}, {"icon": "formula", "label": "Formula", "color": "tan", "lines": ["Yellow-tan", "Mas firm"], "at": "c1"}], "src": "AAP", "captions": ["Sa breastfed, mustard yellow.", "Sa formula, yellow-tan at mas firm."]}
+```
+
+#### `swatchfan`: a paint-swatch fan opens, each colour chip swings out and gets a tick; a source; a note card and a tip chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `chips` | 1 to 3 `{"color": "yellow" \| "green" \| "brown", "text": up to 10, "at"}`. |
+| `src` | Optional, up to 34 characters. |
+| `note` / `noteSrc` | Optional, up to 34 and 20 characters, at `noteAt`. |
+| `tip` / `tipSrc` | Optional, up to 30 and 20 characters, at `tipAt`. |
+
+```json
+{"id": "normal", "type": "swatchfan", "title": "Lahat *normal*", "chips": [{"color": "yellow", "text": "Yellow", "at": "c0+0.4"}, {"color": "green", "text": "Green", "at": "c0+1.2"}, {"color": "brown", "text": "Brown", "at": "c0+2"}], "src": "AAP · CHOP", "note": "Dark green? Kadalasan bile lang", "noteSrc": "Seattle Children's", "noteAt": "c1", "captions": ["Yellow, green, brown: lahat 'yan normal.", "Ang dark green? Kadalasan, bile lang 'yan."]}
+```
+
+#### `alarmswatch`: a coral "PEDIA AGAD" bar with a ringing bell; colour swatches drop in with a "!" and their text; a source; a teal "kausapin si pedia" card
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `label` | Optional bar label, up to 20 characters (default `PEDIA AGAD`). |
+| `src` | Optional, up to 24 characters. |
+| `swatches` | 1 to 3 `{"color": "red" \| "black" \| "white", "text": up to 30, "at"}`. |
+| `talk` / `talkLabel` / `talkSrc` | Optional teal card, up to 34, 20 and 26 characters, at `talkAt`. |
+
+```json
+{"id": "flags", "type": "alarmswatch", "title": "Bantayan: *3 kulay*", "src": "AAP · CHOP", "swatches": [{"color": "red", "text": "Pula o may dugo", "at": "c1"}, {"color": "white", "text": "Puti o maputla", "at": "c2"}], "talk": "Biglang nagbago", "talkSrc": "CHOP", "talkAt": "c3", "captions": ["Pedia agad:", "pag pula o may dugo,", "o puti o maputla.", "Kausapin si pedia pag biglang nagbago."]}
+```
+
+#### `wipesrefs`: "Hindi hula." and MGA PINAGBATAYAN; a wipes pack's lid pops; each numbered source pulls out like a wipe and lands in the list with a tick; a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional, up to 30 characters. |
+| `checked` | The month the sources were checked, `"MM/YYYY"`. |
+| `refs` | 1 to 5 `{"name": up to 18, "sub": up to 20 (optional), "at"}`. |
+| `chip` | Optional, up to 28 characters, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "wipesrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "CHOP", "sub": "cross-check", "at": "c1+0.5"}], "chip": "📌 Links nasa description", "chipAt": "c1+1.4", "captions": ["Hindi hula. Research 'to.", "AAP at CHOP. Links nasa description."]}
+```
+
+#### `cleancard`: the closing teal card; under it the baby on her back in a fresh diaper, kicking happily, sparkles and a heart
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters. |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "cleancard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 
 ### Props: visuals for the quiet stretches

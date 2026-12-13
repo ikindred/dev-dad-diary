@@ -34,7 +34,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "fridgenote", "lolabuzz", "walkmic", "sitsheet",
                "whovoice", "napdesk", "connplug", "scriptvoice", "hopcut",
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug",
-               "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard"]
+               "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard",
+               "diaperpeek", "changemat", "daystrip", "milkpair", "swatchfan", "alarmswatch", "wipesrefs", "cleancard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -203,6 +204,14 @@ REQUIRED = {
     "rashtiers": ["tiers"],
     "sampayrefs": ["refs", "checked"],
     "breezecard": ["tag", "lines"],
+    "diaperpeek": ["ask"],
+    "changemat": ["name"],
+    "daystrip": ["steps"],
+    "milkpair": ["sides"],
+    "swatchfan": ["chips"],
+    "alarmswatch": ["swatches"],
+    "wipesrefs": ["refs", "checked"],
+    "cleancard": ["tag", "lines"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -359,6 +368,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "rashtiers.src": 28, "rashtiers.items": (1, 4), "rashtiers.item": 38,
     "sampayrefs.headline": 30, "sampayrefs.refs": (1, 4), "sampayrefs.name": 18, "sampayrefs.sub": 20, "sampayrefs.chip": 28,
     "breezecard.tag": 20, "breezecard.lines": (1, 3), "breezecard.line": 52,
+    "diaperpeek.tag": 22, "diaperpeek.ask": 22, "diaperpeek.note": 26,
+    "changemat.name": 12, "changemat.chip": 30,
+    "daystrip.title": 24, "daystrip.steps": (2, 3), "daystrip.label": 16, "daystrip.text": 28, "daystrip.src": 22, "daystrip.chip": 24,
+    "milkpair.title": 24, "milkpair.sides": (2, 2), "milkpair.label": 12, "milkpair.lines": (1, 2), "milkpair.line": 28, "milkpair.src": 22,
+    "swatchfan.title": 24, "swatchfan.chips": (1, 3), "swatchfan.text": 10, "swatchfan.src": 34, "swatchfan.note": 34, "swatchfan.noteSrc": 20,
+    "swatchfan.tip": 30, "swatchfan.tipSrc": 20,
+    "alarmswatch.title": 24, "alarmswatch.label": 20, "alarmswatch.src": 24, "alarmswatch.swatches": (1, 3), "alarmswatch.text": 30,
+    "alarmswatch.talk": 34, "alarmswatch.talkLabel": 20, "alarmswatch.talkSrc": 26,
+    "wipesrefs.headline": 30, "wipesrefs.refs": (1, 5), "wipesrefs.name": 18, "wipesrefs.sub": 20, "wipesrefs.chip": 28,
+    "cleancard.tag": 20, "cleancard.lines": (1, 3), "cleancard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -2390,6 +2409,118 @@ def check_breezecard(scene, c):
     _items(scene, c, "lines", LIMITS["breezecard.lines"], LIMITS["breezecard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #9 (ep209, baby poop colors): diaperpeek, changemat, daystrip, milkpair, swatchfan, alarmswatch, wipesrefs, cleancard ----------
+POOP_DAY_COLORS = ("meconium", "yellowgreen", "yellow")
+POOP_FEED_ICONS = ("breast", "formula")
+POOP_FEED_COLORS = ("mustard", "tan")
+POOP_OK_COLORS = ("yellow", "green", "brown")
+POOP_FLAG_COLORS = ("red", "black", "white")
+
+
+def check_diaperpeek(scene, c):
+    """Hook, a question to the viewer: a diaper on a changing mat; at openAt its front flap folds down on a green smudge
+    and a "?" bounces; the ask lands; an optional note chip at noteAt."""
+    c.text(scene, "tag", "", LIMITS["diaperpeek.tag"], required=False)
+    c.text(scene, "ask", "", LIMITS["diaperpeek.ask"])
+    c.text(scene, "note", "", LIMITS["diaperpeek.note"], required=False)
+
+
+def check_changemat(scene, c):
+    """The dad moment: a dad (man) leans over a changing mat where the baby (bow, name tag) kicks her legs; a fresh diaper
+    waits; dad scratches his head; a thought chip."""
+    c.text(scene, "name", "", LIMITS["changemat.name"])
+    c.text(scene, "chip", "", LIMITS["changemat.chip"], required=False)
+
+
+def check_daystrip(scene, c):
+    """The first days: a strip of diaper cards joined by arrows; each card's swatch fills with its colour as it lands,
+    with a small label above and the text under it; a source line; a "normal" chip."""
+    c.text(scene, "title", "", LIMITS["daystrip.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "steps", "", LIMITS["daystrip.steps"])):
+        if not isinstance(it, dict):
+            c.error(f"steps[{i}]", 'must be an object like {"color": "meconium", "label": "First few days", "text": "Meconium", "at": "c0"}')
+            continue
+        if it.get("color") not in POOP_DAY_COLORS:
+            c.error(f"steps[{i}].color", f"must be one of {', '.join(POOP_DAY_COLORS)}")
+        c.text(it, "label", f"steps[{i}].", LIMITS["daystrip.label"], required=False)
+        c.text(it, "text", f"steps[{i}].", LIMITS["daystrip.text"])
+    c.text(scene, "src", "", LIMITS["daystrip.src"], required=False)
+    c.text(scene, "chip", "", LIMITS["daystrip.chip"], required=False)
+
+
+def check_milkpair(scene, c):
+    """Breastfed vs formula: two cards side by side, each with a moving doodle (a milk drop with a heart, a bottle that
+    tips), a colour swatch that fills, and one or two lines; a source line."""
+    c.text(scene, "title", "", LIMITS["milkpair.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "sides", "", LIMITS["milkpair.sides"])):
+        if not isinstance(it, dict):
+            c.error(f"sides[{i}]", 'must be an object like {"icon": "breast", "label": "Breastfed", "color": "mustard", "lines": ["..."], "at": "c0"}')
+            continue
+        if it.get("icon") not in POOP_FEED_ICONS:
+            c.error(f"sides[{i}].icon", f"must be one of {', '.join(POOP_FEED_ICONS)}")
+        if it.get("color") not in POOP_FEED_COLORS:
+            c.error(f"sides[{i}].color", f"must be one of {', '.join(POOP_FEED_COLORS)}")
+        c.text(it, "label", f"sides[{i}].", LIMITS["milkpair.label"])
+        lines = c.entries(it, "lines", f"sides[{i}].", LIMITS["milkpair.lines"])
+        for k, ln in enumerate(lines):
+            if not (is_text(ln) and len(ln) <= LIMITS["milkpair.line"]):
+                c.error(f"sides[{i}].lines[{k}]", f"must be text up to {LIMITS['milkpair.line']} characters")
+    c.text(scene, "src", "", LIMITS["milkpair.src"], required=False)
+
+
+def check_swatchfan(scene, c):
+    """All normal: a paint-swatch fan opens; each colour chip fans out and gets a tick; a source line; an optional note
+    card and tip chip with their sources."""
+    c.text(scene, "title", "", LIMITS["swatchfan.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "chips", "", LIMITS["swatchfan.chips"])):
+        if not isinstance(it, dict):
+            c.error(f"chips[{i}]", 'must be an object like {"color": "green", "text": "Green", "at": "c0+1"}')
+            continue
+        if it.get("color") not in POOP_OK_COLORS:
+            c.error(f"chips[{i}].color", f"must be one of {', '.join(POOP_OK_COLORS)}")
+        c.text(it, "text", f"chips[{i}].", LIMITS["swatchfan.text"])
+    for k in ("src", "note", "noteSrc", "tip", "tipSrc"):
+        c.text(scene, k, "", LIMITS["swatchfan." + k], required=False)
+
+
+def check_alarmswatch(scene, c):
+    """Red flags: a coral "PEDIA AGAD" bar with a ringing bell; big colour swatches (red, black, white) drop in, each with
+    a "!" and its text; a source; then a teal "kausapin si pedia" row at talkAt."""
+    c.text(scene, "title", "", LIMITS["alarmswatch.title"], required=False)
+    c.text(scene, "label", "", LIMITS["alarmswatch.label"], required=False)
+    c.text(scene, "src", "", LIMITS["alarmswatch.src"], required=False)
+    for i, it in enumerate(c.entries(scene, "swatches", "", LIMITS["alarmswatch.swatches"])):
+        if not isinstance(it, dict):
+            c.error(f"swatches[{i}]", 'must be an object like {"color": "red", "text": "Pula o may dugo", "at": "c1"}')
+            continue
+        if it.get("color") not in POOP_FLAG_COLORS:
+            c.error(f"swatches[{i}].color", f"must be one of {', '.join(POOP_FLAG_COLORS)}")
+        c.text(it, "text", f"swatches[{i}].", LIMITS["alarmswatch.text"])
+    for k in ("talk", "talkLabel", "talkSrc"):
+        c.text(scene, k, "", LIMITS["alarmswatch." + k], required=False)
+
+
+def check_wipesrefs(scene, c):
+    """The sources scene: "Hindi hula." headline; a "MGA PINAGBATAYAN · checked MM/YYYY" tag; a baby-wipes pack whose lid
+    pops; each numbered source pulls out of it like a wipe and lands in the list with a tick; a chip."""
+    c.text(scene, "headline", "", LIMITS["wipesrefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["wipesrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["wipesrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["wipesrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["wipesrefs.chip"], required=False)
+
+
+def check_cleancard(scene, c):
+    """The closing teal card; under it the baby on her back in a fresh diaper, kicking happily, sparkles and a heart."""
+    c.text(scene, "tag", "", LIMITS["cleancard.tag"])
+    _items(scene, c, "lines", LIMITS["cleancard.lines"], LIMITS["cleancard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -2425,7 +2556,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "fridgenote": check_fridgenote, "lolabuzz": check_lolabuzz, "walkmic": check_walkmic, "sitsheet": check_sitsheet,
           "whovoice": check_whovoice, "napdesk": check_napdesk, "connplug": check_connplug, "scriptvoice": check_scriptvoice, "hopcut": check_hopcut,
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug,
-          "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard}
+          "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard,
+          "diaperpeek": check_diaperpeek, "changemat": check_changemat, "daystrip": check_daystrip, "milkpair": check_milkpair, "swatchfan": check_swatchfan, "alarmswatch": check_alarmswatch, "wipesrefs": check_wipesrefs, "cleancard": check_cleancard}
 
 
 def validate(scene):
