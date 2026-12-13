@@ -33,6 +33,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "lidshut", "repopick", "strollerwalk", "branchcard",
                "fridgenote", "lolabuzz", "walkmic", "sitsheet",
                "hotdraft", "sinkstack", "pastecalm", "tonedial",
+               "deskpile", "micplan", "searchtabs", "datetrail", "qflip",
                "whovoice", "napdesk", "connplug", "scriptvoice", "hopcut",
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug",
                "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard",
@@ -197,6 +198,11 @@ REQUIRED = {
     "sinkstack": ["bottles"],
     "pastecalm": ["ask", "paste"],
     "tonedial": ["before", "after"],
+    "deskpile": ["headline", "folders"],
+    "searchtabs": ["sites"],
+    "micplan": ["lines"],
+    "datetrail": ["stops"],
+    "qflip": ["cards"],
     "lolabuzz": ["msgs"],
     "walkmic": ["spots", "ask"],
     "sitsheet": ["sections"],
@@ -360,6 +366,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "pastecalm.line": 30, "pastecalm.note": 24,
     "tonedial.tag": 18, "tonedial.before": 30, "tonedial.to": 14, "tonedial.after": (2, 4), "tonedial.line": 30,
     "tonedial.note": 30, "tonedial.reply": 18,
+    "deskpile.headline": 44, "deskpile.folders": (2, 4), "deskpile.name": 12, "deskpile.icon": 4, "deskpile.unit": 12, "deskpile.chip": 30,
+    "searchtabs.tag": 18, "searchtabs.query": 30, "searchtabs.sites": (2, 4), "searchtabs.site": 20, "searchtabs.note": 30,
+    "micplan.app": 12, "micplan.lines": (2, 10), "micplan.line": 30, "micplan.note": 24,
+    "datetrail.tag": 18, "datetrail.stops": (2, 4), "datetrail.time": 8, "datetrail.text": 26, "datetrail.note": 30,
+    "qflip.title": 24, "qflip.cards": (2, 3), "qflip.card": 40, "qflip.note": 30,
     "fridgenote.headline": 44, "fridgenote.title": 18, "fridgenote.rows": (2, 4), "fridgenote.row": 22, "fridgenote.stamp": 14, "fridgenote.chip": 26,
     "lolabuzz.name": 12, "lolabuzz.where": 20, "lolabuzz.msgs": (2, 4), "lolabuzz.msg": 28, "lolabuzz.chip": 28,
     "walkmic.chip": 18, "walkmic.app": 12, "walkmic.spots": (2, 4), "walkmic.name": 14, "walkmic.ask": (1, 4), "walkmic.lines": (0, 6),
@@ -2253,6 +2264,66 @@ def check_tonedial(scene, c):
     c.text(scene, "reply", "", LIMITS["tonedial.reply"], required=False)
 
 
+# ---------- AI Dad Hack #17 (ep117, newborn paperwork run): deskpile, micplan, searchtabs, datetrail, qflip ----------
+def check_deskpile(scene, c):
+    """Bold-claim hook: the headline rises word by word; 2 to 4 folders (icon + name tab) drop onto a growing stack at
+    their beats; a calendar badge counts down from `days` to `daysTo` (whole numbers, 1 to 60) and its ring turns
+    coral; an optional amber chip (chipAt)."""
+    c.text(scene, "headline", "", LIMITS["deskpile.headline"])
+    _icon_items(c, scene, "folders", LIMITS["deskpile.folders"], "name", LIMITS["deskpile.name"], LIMITS["deskpile.icon"])
+    for k in ("days", "daysTo"):
+        if k in scene:
+            v = scene[k]
+            if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= 60:
+                c.error(k, "must be a whole number from 1 to 60")
+    c.text(scene, "unit", "", LIMITS["deskpile.unit"], required=False)
+    c.text(scene, "chip", "", LIMITS["deskpile.chip"], required=False)
+
+
+def check_micplan(scene, c):
+    """The hack by voice: a phone whose mic button pulses with rings while a waveform dances; the dictated lines (2 to
+    10, English) write into the field at their beats; at sendAt the mic becomes the send arrow and is tapped; a note
+    card right of the phone (noteAt)."""
+    c.text(scene, "app", "", LIMITS["micplan.app"], required=False)
+    _line_items(c, scene, "lines", LIMITS["micplan.lines"], LIMITS["micplan.line"])
+    c.text(scene, "note", "", LIMITS["micplan.note"], required=False)
+
+
+def check_searchtabs(scene, c):
+    """Web search with sources: a search bar types the query; a magnifier glides down over 2 to 4 site cards (domain)
+    and each gets a check stamp and a numbered citation bubble at its beat; an optional note chip (noteAt)."""
+    c.text(scene, "tag", "", LIMITS["searchtabs.tag"], required=False)
+    c.text(scene, "query", "", LIMITS["searchtabs.query"], required=False)
+    _line_items(c, scene, "sites", LIMITS["searchtabs.sites"], LIMITS["searchtabs.site"])
+    c.text(scene, "note", "", LIMITS["searchtabs.note"], required=False)
+
+
+def check_datetrail(scene, c):
+    """The plan as a trail: a dotted path runs down the left, a heart marker hops to each of 2 to 4 stops (time badge +
+    text card) at their beats; an optional note chip (noteAt)."""
+    c.text(scene, "tag", "", LIMITS["datetrail.tag"], required=False)
+    for i, st in enumerate(c.entries(scene, "stops", "", LIMITS["datetrail.stops"])):
+        if not isinstance(st, dict):
+            c.error(f"stops[{i}]", 'must be an object like {"time": "9:05", "text": "Mango + crackers", "at": "c0"}')
+            continue
+        c.text(st, "time", f"stops[{i}].", LIMITS["datetrail.time"])
+        c.text(st, "text", f"stops[{i}].", LIMITS["datetrail.text"])
+    c.text(scene, "note", "", LIMITS["datetrail.note"], required=False)
+
+
+def check_qflip(scene, c):
+    """Question cards: 2 or 3 cards flip from a "?" back to their question at their beats; the card at `pick` (index)
+    gets a glow and a heart at pickAt; an optional note chip (noteAt)."""
+    c.text(scene, "title", "", LIMITS["qflip.title"], required=False)
+    cards = scene.get("cards")
+    _line_items(c, scene, "cards", LIMITS["qflip.cards"], LIMITS["qflip.card"])
+    if "pick" in scene:
+        pk = scene["pick"]
+        if not isinstance(pk, int) or isinstance(pk, bool) or not isinstance(cards, list) or not 0 <= pk < len(cards):
+            c.error("pick", "must be the index of one of the cards")
+    c.text(scene, "note", "", LIMITS["qflip.note"], required=False)
+
+
 # ---------- Dad Lesson #7 (ep207, tummy time): minutedial, matcry, musclemap, tummyclock, trickgrid, awakerule, headcheck, matrefs, chesthug ----------
 MUSCLE_PARTS = ("neck", "shoulder", "arm")
 TRICK_ICONS = ("chest", "towel", "toy", "diaper")
@@ -2621,6 +2692,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "lidshut": check_lidshut, "repopick": check_repopick, "strollerwalk": check_strollerwalk, "branchcard": check_branchcard,
           "fridgenote": check_fridgenote, "lolabuzz": check_lolabuzz, "walkmic": check_walkmic, "sitsheet": check_sitsheet,
           "hotdraft": check_hotdraft, "sinkstack": check_sinkstack, "pastecalm": check_pastecalm, "tonedial": check_tonedial,
+          "deskpile": check_deskpile, "micplan": check_micplan, "searchtabs": check_searchtabs, "datetrail": check_datetrail, "qflip": check_qflip,
           "whovoice": check_whovoice, "napdesk": check_napdesk, "connplug": check_connplug, "scriptvoice": check_scriptvoice, "hopcut": check_hopcut,
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug,
           "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard,

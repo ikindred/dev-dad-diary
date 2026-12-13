@@ -1,7 +1,7 @@
 # AI Dad Hacks topic queue (Kindred's picks)
 
 MORNING runs check this file first (AUTOMATION.md step 2). Take the first row with status `queued`, use its section in
-`briefs/adh-work-pack.md` as the brief, and when you ship it set its status to `done epNNN` in the same commit as the
+`briefs/adh-work-pack.md` (W rows) or `briefs/adh-kindred-picks.md` (K rows) as the brief, and when you ship it set its status to `done epNNN` in the same commit as the
 `state/topics.md` line. Evening runs ignore this file. When no row is `queued`, go back to the normal lane rotation.
 
 Queued topics are Kindred-approved exceptions to two step-2 rules only: they may need a paid Claude plan (Pro or
@@ -20,6 +20,9 @@ afterwards.
 | 3 | W2 | Claude Code cloud sessions from the Claude app Code tab: task runs with the laptop closed, branch ready after | bold claim | done ep114 |
 | 4 | W4 | Other AI tools via MCP: ElevenLabs connector, Claude writes the script and voices it in the same chat | result first | done ep116 |
 | 5 | W5 | Recap: a WFH dad's workday with Claude (W1–W4 on a clock), no new claims | sweet/funny baby moment | queued |
+| 6 | K1 | Palengke run with voice mode: Claude lists ingredients for a typical Filipino ulam, he adds a few items, then at the palengke he says each item as he picks it up (kangkong, dahon ng ampalaya…) and Claude keeps track of what's done and what's still missing (lane: meals & grocery; Kindred's real workflow) | result first | queued |
+| 7 | K2 | Claude for client and dev work: research the Claude skills and plugins (and connectors) that make his freelance client work easier, and show the best ones in use, explaining each Claude feature on the way (lane: work-from-home parent) | bold claim | queued |
+| 8 | K3 | Claude on an Amazon Echo Dot (Alexa) through an open-source GitHub project, connected to his smart appliances, so he can ask Claude for statuses or anything hands-free during chores or while holding Kyra (lane: home logistics). Research the repo first; ship only if the setup is confirmed to work, with the setup and any costs in the caption | "watch this" cold open | queued |
 
 If the hook in a row matches either of the last two episodes' hooks, pick another style from AUTOMATION.md step 4
 and note it in the brief.

@@ -537,7 +537,8 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep114 (#14, cloud session with the laptop shut) | `lidshut`, `repopick`, `strollerwalk`, `branchcard` |
 | ep115 (#15, a one-page sheet for Lola) | `fridgenote`, `lolabuzz`, `walkmic`, `sitsheet` |
 | ep116 (#16, ElevenLabs voices Claude's script) | `whovoice`, `napdesk`, `connplug`, `scriptvoice`, `hopcut` |
-| ep117 (#17, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
+| ep117 (#17, newborn paperwork checklist) | `deskpile`, `micplan`, `searchtabs`, `datetrail`, `qflip` |
+| (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
 | ep203 (Dad Lesson #3, light-show videos) | `swirlhook`, `feedscroll`, `agegate`, `swapcards`, `lolacall`, `pinboard`, `stethnote` |
@@ -1630,6 +1631,72 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "reply", "type": "tonedial", "tag": "EXAMPLE REPLY", "before": "Why am I ALWAYS the one…", "after": ["Love, I'm running on empty.", "Can we take turns on bottles?"],
  "note": "✍️ My own words, then send", "reply": "Deal, love", "replyAt": "c1", "captions": ["Ayun.", "Deal."]}
+```
+
+#### `deskpile`: bold-claim hook, folders drop onto a stack, a calendar badge counts down
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 44 characters, rises word by word (`*teal*`, `_coral_`). |
+| `folders` | 2 to 4 `{"icon", "name", "at"}` folders (name up to 12, icon up to 4) that drop onto the stack at their beats. |
+| `days`, `daysTo`, `unit` | The calendar badge counts from `days` to `daysTo` (whole numbers 1 to 60) and turns coral; `unit` up to 12 characters (default `days left`). |
+| `chip`, `chipAt` | Optional amber chip, up to 30 characters. |
+
+```json
+{"id": "hook", "type": "deskpile", "headline": "*3 offices.* 1 newborn.", "folders": [{"icon": "📄", "name": "Birth cert"}, {"icon": "💼", "name": "SSS"}],
+ "days": 30, "daysTo": 23, "captions": ["Three offices.", "Thirty days."]}
+```
+
+#### `micplan`: the mic pulses with rings and a waveform while the dictated lines write in, then the send arrow
+
+| Field | Meaning |
+| --- | --- |
+| `app` | Optional phone header, up to 12 characters (default `Claude`). |
+| `lines` | 2 to 10 dictated lines (English), up to 30 characters. Strings or `{"text", "at"}`. |
+| `sendAt` | When the mic turns into the send arrow and is tapped; typing dots follow. |
+| `note`, `noteAt` | Optional note card right of the phone, up to 24 characters. |
+
+```json
+{"id": "ask", "type": "micplan", "lines": ["Search official government", "sites only."], "sendAt": "c1+2", "note": "🆓 Free plan", "captions": ["Tap the mic.", "Send."]}
+```
+
+#### `searchtabs`: web search with sources, a lens glides over site cards that get a check and a citation number
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional label on top, up to 18 characters (default `🔎 SEARCHING THE WEB`). |
+| `query` | Optional search-bar text, up to 30 characters. |
+| `sites` | 2 to 4 site domains, up to 20 characters; each gets `✓ official` and a numbered citation bubble at its beat. |
+| `note`, `noteAt` | Optional white chip, up to 30 characters. |
+
+```json
+{"id": "search", "type": "searchtabs", "query": "official gov.ph sites only", "sites": ["psa.gov.ph", "sss.gov.ph"], "captions": ["Searched the web.", "Sources."]}
+```
+
+#### `datetrail`: a dotted trail with a heart that hops from stop to stop (time badge + text card)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional label on top, up to 18 characters (default `CLAUDE · PLAN`). |
+| `stops` | 2 to 4 `{"time", "text", "at"}` stops: time badge up to 8, text up to 26 characters. The last one sparkles. |
+| `note`, `noteAt` | Optional white chip, up to 30 characters. |
+
+```json
+{"id": "list", "type": "datetrail", "tag": "EXAMPLE CHECKLIST", "stops": [{"time": "30 days", "text": "Register birth · LCR"}, {"time": "Online", "text": "SSS maternity · My.SSS"}],
+ "captions": ["Birth cert.", "SSS."]}
+```
+
+#### `qflip`: question or tip cards flip from a coral "?" to their text; one gets a glow and a heart
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional title, up to 24 characters. |
+| `cards` | 2 or 3 cards, up to 40 characters. Strings or `{"text", "at"}`; each flips at its beat. |
+| `pick`, `pickAt` | Optional index of the card that glows and gets a beating heart. |
+| `note`, `noteAt` | Optional amber chip, up to 30 characters. |
+
+```json
+{"id": "check", "type": "qflip", "title": "Bago ka pumila 👇", "cards": ["Open every link.", "Call your registrar first."], "pick": 0, "captions": ["Open every link.", "Call first."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

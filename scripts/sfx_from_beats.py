@@ -16,10 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import build  # noqa: E402
 
-CLOCK_TYPES = {"nightfeed", "cartnight", "minutedial", "tummyclock", "burpclock", "povcard", "duskroom", "shiftq", "bothup"}
+CLOCK_TYPES = {"nightfeed", "cartnight", "minutedial", "tummyclock", "burpclock", "povcard", "duskroom", "shiftq", "bothup", "deskpile"}
 ICON_SOUND = {"toy": "rattle", "diaper": "sparkle", "towel": "page", "chest": "boing"}
 KEY_SOUND = {"stampAt": "stamp", "chipAt": "ding", "noteAt": "ding", "askAt": "ding", "moveAt": "whoosh",
-             "timeAt": "pop", "waveAt": "pop", "leftAt": "ding", "snapAt": "pop", "sentAt": "pop", "bestAt": "sparkle", "pingAt": "ding", "offAt": "whoosh", "editAt": "page", "approveAt": "stamp", "planAt": "ding", "meterAt": "tick"}
+             "timeAt": "pop", "waveAt": "pop", "leftAt": "ding", "snapAt": "pop", "sentAt": "pop", "bestAt": "sparkle", "pingAt": "ding", "offAt": "whoosh", "editAt": "page", "approveAt": "stamp", "planAt": "ding", "meterAt": "tick", "pickAt": "sparkle", "sendAt": "pop"}
 VOL = {"pop": 0.4, "ding": 0.3, "stamp": 0.5, "whoosh": 0.3, "rattle": 0.75, "sparkle": 0.35, "page": 0.3,
        "boing": 0.4, "tick": 0.35, "tock": 0.35, "success": 0.35}
 

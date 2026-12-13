@@ -11,6 +11,20 @@ unless Kindred replies `hold epNN` (one episode) or `pause` (everything, until `
 
 Every day, weekends included. A run that can't make an episode that really works pushes nothing and says why.
 
+## Depth bar (every series, every run; Kindred, 2026-12-13)
+
+Kindred held a shallow episode (Claude rewrites a text to the wife) and asked for solid episodes only. Before writing,
+the topic must pass all of these, or pick another:
+- **Real work, real stakes.** Claude does a multi-step job a parent would actually do again next week (paperwork,
+  palengke run, client or dev work, chores, the house), not a one-shot "Claude rewrites / writes a cute thing".
+- **A feature worth learning.** The viewer learns a Claude capability they probably don't use yet: voice mode that
+  keeps state while you work, web search with sources, files and spreadsheets, Projects, connectors and MCP, skills
+  and plugins, Claude Code, smart-home or device setups. Say exactly where it is and on which plan.
+- **Checkable payoff.** The result can be verified (sources, a file, a working setup) and the episode shows how.
+- Prefer Kindred's own workflows (`state/queue.md`, `briefs/adh-kindred-picks.md`) over invented ones.
+Dad Lessons: topics with real confusion or real stakes (what's normal vs a red flag, a decision parents must make),
+never trivia. Tiny Toes: real app features shown with real data. Write one line in the brief: **Why it's deep:**.
+
 ## Steps for one run (follow in order, stop at any failed gate)
 
 1. **Read the rules first:** `CLAUDE.md`, README sections "AI Dad Hacks must really work", "Fresh components",

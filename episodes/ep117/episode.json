@@ -1,14 +1,14 @@
 {
   "number": 117,
-  "title": "AI Dad Hack #17: The 11 PM text I almost sent, calmed down by Claude",
+  "title": "AI Dad Hack #17: Newborn paperwork in one checklist, from official sites",
   "series": "adh",
   "seriesNumber": 17,
   "autoPublish": true,
   "thumbnail": {
-    "headline": "Bago mo i-send *'yan...*",
-    "note": "Claude app · free plan · copy, paste"
+    "headline": "3 offices. *1 checklist.*",
+    "note": "Claude app · web search · free plan"
   },
-  "caption": "11 PM, six bottles in the sink, and I almost sent my wife a text I'd regret. I pasted it into the Claude app first and asked for a calm version: how I feel, one clear ask, no blame. I read it, fixed it in my own words, then sent it. Free plan.\n\nPrompt:\n\"Rewrite this text to my wife so it sounds calm and kind. Say how I feel, one clear ask, no blame. Keep it short: 'Why am I ALWAYS the one washing the bottles?!'\"\n\n#devdaddiaryph",
+  "caption": "Kyra was one week old and the paperwork was already here: birth certificate, PhilHealth, SSS. Every group chat said something different. So I asked the Claude app to search official government sites only and make one checklist with links. Free plan.\n\nPrompt:\n\"Our baby girl was born last week in the Philippines. Search official government sites only. Make one checklist: birth certificate, PhilHealth, SSS maternity. For each: deadline, what to bring, where to file, and the official link.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
     "volume": 0.13,
@@ -18,31 +18,42 @@
   "scenes": [
     {
       "id": "hook",
-      "type": "hotdraft",
-      "headline": "Muntik ko nang i-send *'to kay misis.*",
-      "to": "Love",
-      "draft": [
+      "type": "deskpile",
+      "headline": "*3 offices.* 1 newborn. *1 checklist.*",
+      "folders": [
         {
-          "text": "Why am I ALWAYS the one",
-          "at": "c0+1.4"
+          "icon": "📄",
+          "name": "Birth cert",
+          "at": "c1+1.2"
         },
         {
-          "text": "washing the bottles?! 😤",
-          "at": "c1+0.6"
+          "icon": "🏥",
+          "name": "PhilHealth",
+          "at": "c1+2.4"
+        },
+        {
+          "icon": "💼",
+          "name": "SSS",
+          "at": "c1+3.4"
         }
       ],
-      "stamp": "✋ WAIT",
-      "stampAt": "c1+2.6",
-      "chip": "🌙 11:04 PM",
-      "chipAt": 0.4,
+      "days": 30,
+      "daysTo": 23,
+      "unit": "to register",
+      "chip": "💬 5 group chats, 5 answers",
+      "chipAt": "c2",
       "captions": [
         {
-          "say": "Eleven PM. Muntik ko nang i-send 'to kay misis.",
-          "show": "11 PM: *muntik ko nang i-send 'to.*"
+          "say": "Three offices. One newborn. One checklist.",
+          "show": "*3 offices.* 1 newborn. *1 checklist.*"
         },
         {
-          "say": "\"Why am I always the one washing the bottles?!\" [sighs] Wait. Huwag muna.",
-          "show": "*Wait. Huwag muna.*"
+          "say": "Nung one week old si Kyra, may paperwork na: birth certificate, PhilHealth, SSS. Thirty days lang para i-register ang birth.",
+          "show": "Birth cert: *30 days lang.*"
+        },
+        {
+          "say": "[sighs] At iba-iba ang sagot ng bawat group chat.",
+          "show": "Iba-iba ang *group chat.*"
         }
       ],
       "clips": [
@@ -53,56 +64,11 @@
           "x": 820,
           "y": 1215,
           "w": 200,
-          "endAt": "c1+2.6"
+          "endAt": "c1"
         },
         {
-          "file": "clawd-droop.webm",
-          "at": "c1+2.6",
-          "place": "char-r",
-          "x": 820,
-          "y": 1215,
-          "w": 200
-        }
-      ],
-      "last": "Tulog na si Kyra 💤"
-    },
-    {
-      "id": "sink",
-      "type": "sinkstack",
-      "transition": "fade",
-      "bottles": 6,
-      "clock": "11:04 PM",
-      "meters": [
-        {
-          "name": "Papa",
-          "level": 12
-        },
-        {
-          "name": "Mama",
-          "level": 10
-        }
-      ],
-      "meterAt": "c0+1",
-      "chip": "😤 Puyat + text = away",
-      "chipAt": "c2",
-      "captions": [
-        {
-          "say": "Pagod kaming dalawa. Si Kyra, kakatulog lang.",
-          "show": "Pagod kaming dalawa. *Kakatulog lang ni Kyra.*"
-        },
-        {
-          "say": "Six bottles sa sink, at ako na naman ang naghuhugas.",
-          "show": "*Six bottles.* Ako na naman."
-        },
-        {
-          "say": "Kapag puyat, ang isang text, nagiging away.",
-          "show": "Puyat + text = *away.*"
-        }
-      ],
-      "clips": [
-        {
-          "file": "clawd-sleepy.webm",
-          "at": 0.2,
+          "file": "clawd-read.webm",
+          "at": "c1",
           "place": "char-r",
           "x": 820,
           "y": 1215,
@@ -120,89 +86,86 @@
       ]
     },
     {
-      "id": "paste",
-      "type": "pastecalm",
+      "id": "ask",
+      "type": "micplan",
       "transition": "fade",
-      "steps": [
+      "lines": [
         {
-          "text": "Copy draft",
-          "at": "c0+0.6"
-        },
-        {
-          "text": "Claude app",
-          "at": "c0+2"
-        },
-        {
-          "text": "Paste + ask",
+          "text": "Our baby girl was born last",
           "at": "c1"
-        }
-      ],
-      "ask": [
-        {
-          "text": "Rewrite this text to my wife",
-          "at": "c1+0.4"
         },
         {
-          "text": "so it sounds calm and kind.",
+          "text": "week in the Philippines.",
+          "at": "c1+0.8"
+        },
+        {
+          "text": "Search official government",
           "at": "c1+1.8"
         },
         {
-          "text": "Say how I feel, one clear",
-          "at": "c2+0.2"
+          "text": "sites only. Make one",
+          "at": "c1+2.8"
         },
         {
-          "text": "ask, no blame. Keep it short:",
-          "at": "c2+1.6"
+          "text": "checklist: birth certificate,",
+          "at": "c2"
+        },
+        {
+          "text": "PhilHealth, SSS maternity.",
+          "at": "c2+1.2"
+        },
+        {
+          "text": "For each: deadline, what to",
+          "at": "c2+2.6"
+        },
+        {
+          "text": "bring, where to file, and",
+          "at": "c2+3.8"
+        },
+        {
+          "text": "the official link.",
+          "at": "c2+5"
         }
       ],
-      "paste": [
-        "Why am I ALWAYS the one",
-        "washing the bottles?!"
-      ],
-      "pasteAt": "c3",
-      "sendAt": "c3+0.9",
-      "note": "🆓 Free plan",
-      "noteAt": "c0+3",
+      "sendAt": "c2+6",
+      "note": "🔎 Web search: on",
+      "noteAt": "c0+1.5",
       "captions": [
         {
-          "say": "Kaya bago i-send, kinopya ko, at binuksan ang Claude app. Free plan.",
-          "show": "*Copy. Claude app.* Free plan."
+          "say": "Kaya sa Claude app, web search on, tap the mic:",
+          "show": "Claude app. *Web search on. Tap the mic.*"
         },
         {
-          "say": "Type ko: rewrite this text to my wife so it sounds calm and kind.",
-          "show": "*Rewrite it calm and kind.*"
+          "say": "Baby girl, born last week. Search official government sites only.",
+          "show": "*Official government sites only.*"
         },
         {
-          "say": "Say how I feel, one clear ask, no blame. Keep it short.",
-          "show": "*How I feel. One clear ask. No blame.*"
-        },
-        {
-          "say": "Paste ang draft. Send.",
-          "show": "*Paste the draft. Send.*"
+          "say": "One checklist: birth certificate, PhilHealth, SSS. Deadline, what to bring, where to file, and the link.",
+          "show": "*Deadline. What to bring. Where. Link.*"
         }
       ],
       "clips": [
         {
-          "file": "clawd-read.webm",
+          "file": "clawd-think.webm",
           "at": 0.2,
           "place": "char-r",
           "x": 820,
           "y": 1215,
           "w": 200,
-          "endAt": "c1+2"
+          "endAt": "c2"
         },
         {
-          "file": "clawd-think.webm",
-          "at": "c1+2",
+          "file": "clawd-read.webm",
+          "at": "c2",
           "place": "char-r",
           "x": 820,
           "y": 1215,
           "w": 200,
-          "endAt": "c3"
+          "endAt": "c2+6"
         },
         {
           "file": "clawd-cheer.webm",
-          "at": "c3",
+          "at": "c2+6",
           "place": "char-r",
           "x": 820,
           "y": 1215,
@@ -211,46 +174,35 @@
       ]
     },
     {
-      "id": "reply",
-      "type": "tonedial",
+      "id": "search",
+      "type": "searchtabs",
       "transition": "fade",
-      "before": "Why am I ALWAYS the one…",
-      "dialAt": 0.6,
-      "to": "Love",
-      "after": [
+      "tag": "🔎 EXAMPLE SEARCH",
+      "query": "official gov.ph sites only",
+      "sites": [
         {
-          "text": "Love, I'm running on empty.",
-          "at": "c0+1.2"
+          "text": "psa.gov.ph",
+          "at": "c1"
         },
         {
-          "text": "Can we take turns on bottles?",
-          "at": "c0+2.8"
+          "text": "philhealth.gov.ph",
+          "at": "c1+1"
         },
         {
-          "text": "Me tonight, you tomorrow.",
-          "at": "c0+4.4"
-        },
-        {
-          "text": "Thank you for today ❤️",
-          "at": "c0+5.6"
+          "text": "sss.gov.ph",
+          "at": "c1+2"
         }
       ],
-      "note": "✍️ My own words, then send",
-      "noteAt": "c1+2",
-      "reply": "Deal, love",
-      "replyAt": "c2+1",
+      "note": "🔗 May link bawat sagot",
+      "noteAt": "c0+2",
       "captions": [
         {
-          "say": "[laughs] Ayun. \"Love, I'm running on empty. Can we take turns on bottles? Me tonight, you tomorrow.\"",
-          "show": "*Can we take turns on bottles?*"
+          "say": "Claude searched the web, at may link bawat sagot.",
+          "show": "Searched the web. *May link bawat sagot.*"
         },
         {
-          "say": "Same feelings, walang sisi. Claude can make mistakes, kaya binasa ko at inayos sa sarili kong words.",
-          "show": "Walang sisi. *Inayos ko sa sarili kong words.*"
-        },
-        {
-          "say": "Send. Reply niya: deal, love. With a heart.",
-          "show": "*Reply: Deal, love ❤️*"
+          "say": "Ang pinagkunan: PSA, PhilHealth, at SSS mismo.",
+          "show": "*PSA. PhilHealth. SSS.*"
         }
       ],
       "clips": [
@@ -260,28 +212,133 @@
           "place": "char-r",
           "x": 820,
           "y": 1215,
-          "w": 200,
-          "endAt": "c1"
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "type": "datetrail",
+      "transition": "fade",
+      "tag": "EXAMPLE CHECKLIST",
+      "stops": [
+        {
+          "time": "30 days",
+          "text": "Register birth · LCR",
+          "at": "c0+0.4"
         },
         {
-          "file": "clawd-think.webm",
-          "at": "c1",
+          "time": "Next",
+          "text": "PhilHealth: add baby",
+          "at": "c1"
+        },
+        {
+          "time": "Online",
+          "text": "SSS maternity · My.SSS",
+          "at": "c2"
+        }
+      ],
+      "note": "🔗 Official link sa bawat step",
+      "noteAt": "c2+3",
+      "captions": [
+        {
+          "say": "[chuckles] Isang checklist. Birth certificate: i-register sa Local Civil Registrar within thirty days.",
+          "show": "Birth cert: *within 30 days.*"
+        },
+        {
+          "say": "PhilHealth: idagdag siya as dependent.",
+          "show": "PhilHealth: *add her as dependent.*"
+        },
+        {
+          "say": "SSS maternity benefit: sa My.SSS online. Bawat step, may official link.",
+          "show": "SSS maternity: *My.SSS online.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
           "place": "char-r",
           "x": 820,
           "y": 1215,
           "w": 200,
-          "endAt": "c2+1"
+          "endAt": "c1"
         },
         {
-          "file": "clawd-cheer.webm",
-          "at": "c2+1",
+          "file": "clawd-read.webm",
+          "at": "c1",
           "place": "char-r",
           "x": 820,
           "y": 1215,
           "w": 200
         }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "qflip",
+      "transition": "fade",
+      "title": "Bago ka pumila 👇",
+      "cards": [
+        {
+          "text": "Open every link. Check it on the page.",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "Call your city's civil registrar first.",
+          "at": "c1"
+        },
+        {
+          "text": "Never paste ID numbers into a chat.",
+          "at": "c2"
+        }
       ],
-      "tag": "EXAMPLE REPLY"
+      "pick": 0,
+      "pickAt": "c2+2",
+      "note": "Claude can make mistakes",
+      "noteAt": "c0+3",
+      "captions": [
+        {
+          "say": "Pero bago pumila: buksan ang bawat link. Claude can make mistakes.",
+          "show": "*Open every link.* Check it on the page."
+        },
+        {
+          "say": "Iba-iba per city, kaya tumawag muna sa civil registrar niyo.",
+          "show": "*Call your civil registrar first.*"
+        },
+        {
+          "say": "At huwag mag-paste ng ID numbers sa chat.",
+          "show": "*No ID numbers in the chat.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
     },
     {
       "id": "cta",
@@ -294,17 +351,17 @@
         },
         {
           "tag": "YOUR TURN",
-          "text": "Comment the chore you two argue about most."
+          "text": "Comment the office with the longest line."
         }
       ],
       "captions": [
         {
-          "say": "Free plan. Claude app. Copy, paste, basahin bago i-send.",
-          "show": "Free plan. Claude app. *Read it before you send.*"
+          "say": "Free plan. Claude app. Isang prompt, isang checklist.",
+          "show": "Free plan. *One prompt, one checklist.*"
         },
         {
-          "say": "Comment: anong chore ang pinag-aawayan niyo kapag puyat?",
-          "show": "*Comment the chore you two argue about most.*"
+          "say": "Comment: saang office ang pinakamahabang pila sa inyo?",
+          "show": "*Comment the office with the longest line.*"
         },
         {
           "say": "And follow the diary.",
@@ -334,37 +391,55 @@
   ],
   "verified": {
     "checked": "2026-12-13",
-    "worksIn": "Claude app (iOS or Android), any plan including Free: copy your draft text, open a chat in the Claude app, type the request, paste the draft after it and send; then copy the reply back into your messages app",
+    "worksIn": "Claude app (iOS or Android), any plan including Free: turn on web search (iOS: Settings > Capabilities; Android: + then Web search; on the new Claude experience it searches on its own), tap the microphone icon on the right of the chat input, say the request in English, tap the arrow to send; the reply cites its sources with links",
     "sources": [
       {
-        "title": "Claude pricing: Free plan, chat on web, iOS, Android and Desktop",
-        "url": "https://claude.com/pricing"
+        "title": "Claude help: Enable and use web search (all plans; iOS Settings > Capabilities, Android + > Web search; every response includes citations; free-plan usage limits)",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
       },
       {
-        "title": "Claude help: What are some things I can use Claude for? (draft everything from a text message or an email)",
-        "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+        "title": "Claude blog: web search now available globally on all Claude plans (May 27, 2025 update)",
+        "url": "https://claude.com/blog/web-search"
       },
       {
-        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "title": "Claude help: Use dictation on Claude Mobile (all plans incl. Free; mic on the right of the chat input; arrow to send; no Tagalog)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses (Claude can make mistakes)",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       },
       {
-        "title": "Claude docs: Prompting best practices (be clear and direct; explicit instructions)",
-        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        "title": "PSA: Act No. 3753, Law on Registry of Civil Status (birth declaration sent to the local civil registrar not later than thirty days after the birth)",
+        "url": "https://psa.gov.ph/content/act-no-3753"
+      },
+      {
+        "title": "Quezon City Civil Registry: Registration of Regular and Timely Certificate of Live Birth (within 30 days; city process, online portal)",
+        "url": "https://quezoncity.gov.ph/wp-content/uploads/2024/03/Registration-of-Regular-and-Timely-Certificate-of-Live-Birth.pdf"
+      },
+      {
+        "title": "PhilHealth Citizen's Charter 2024 (Member Management): to add dependents, submit the PMRF",
+        "url": "https://www.philhealth.gov.ph/arta/articles/handbook/external/MemberManagementGroup_ExternalServices_PCC2024Volume7_1stEdition.pdf"
+      },
+      {
+        "title": "SSS: Maternity Benefit (MBA/MBRA filed online through the member's or employer's My.SSS account)",
+        "url": "https://www.sss.gov.ph/maternity-benefit"
       }
     ],
     "claims": [
-      "The Claude mobile app (iOS and Android) is available on the Free plan: chat on web, desktop and mobile",
-      "Claude can help draft a text message; given your own draft and plain instructions (calm and kind, say how I feel, one clear ask, no blame, keep it short), it can write a calmer version as ordinary text",
-      "The reply shown is labeled as an example of the kind of text Claude can write, not a fixed output; your result will differ",
-      "Claude can make mistakes, so read the reply and fix it in your own words before sending",
-      "Copying, pasting and sending the text are ordinary phone steps, not Claude features; the wife's 'Deal, love' reply is the dad's own story, not a claimed result",
-      "No paid plan, connector or sponsorship; no relationship, mental-health or medical advice; ChatGPT not claimed; no speed, accuracy or 'it fixes arguments' claims"
+      "Web search works on every Claude plan, Free included, and in the iOS and Android apps (iOS: Settings > Capabilities; Android: + then Web search); responses include citations with source links",
+      "Dictation works in the Claude iOS and Android apps on every plan, from the mic icon on the right of the chat input; send with the arrow; no Tagalog, so the dictated request is in English",
+      "The searched sites and the checklist shown are labeled as an example (EXAMPLE SEARCH, EXAMPLE CHECKLIST) of the kind of answer Claude can give; your result will differ",
+      "Birth registration with the Local Civil Registrar is due within 30 days of birth (PSA, Act 3753; city civil registry charters)",
+      "A newborn is added as a PhilHealth dependent by updating the member's record with the PMRF (PhilHealth citizen's charter)",
+      "SSS maternity benefit applications are filed online through My.SSS (the member's, or the employer's for employed members)",
+      "Claude can make mistakes, so open every link and check it on the official page; processes differ per city, so call the civil registrar first; never paste ID numbers into a chat (privacy tip)",
+      "Kyra's one-week deadline and the group chats are the dad's own story; no legal, medical or money advice beyond naming where to file; no paid plan, connector or sponsorship; ChatGPT not claimed; no speed or accuracy claims"
     ],
     "review": {
       "by": "subagent",
       "on": "2026-12-13",
-      "result": "CONFIRMED (optional fixes applied). Separate subagent review 2026-12-13: all claims checked against official sources. claude.com/pricing lists the Free plan with chat on web, iOS, Android and Desktop; support 7996845 says Claude can help draft everything from a text message or an email; the prompting best-practices docs back clear, explicit instructions; support 8525154 backs 'Claude can make mistakes', so read and fix before sending. The reply is framed as an example and the dad edits it in his own words; the wife's reply is his personal story. No medical topic, no next tease, no fairness, speed or accuracy claims, Kyra has no wrong pronoun, ends with a comment question and 'And follow the diary.' Caption prompt matches the screen. Fixes applied: outro line softened to 'read it before you send'; ask ends 'Keep it short:' to match the caption; reply tagged 'EXAMPLE REPLY'; pricing source retitled."
+      "result": "CONFIRMED with fixes (applied). Separate subagent review 2026-12-13, every claim checked against official sources. Claude help 10684626: web search works on Free (usage limits apply), turned on in iOS Settings > Capabilities or Android + > Web search, no toggle on the new experience, every response includes citations with source links; claude.com/blog/web-search: on all plans globally since May 27, 2025. Help 10065434: dictation on all plans incl. Free, mic on the right of the input, arrow to send, no Tagalog. Help 8525154: Claude can make mistakes. PSA Act 3753 and the QC civil registry charter: birth registration with the local civil registrar within 30 days. PhilHealth 2024 citizen's charter: add a dependent child with the PMRF plus the child's birth certificate. SSS maternity page: MBA/MBRA filed online through the member's or employer's My.SSS account. Local checks pass: on-screen dictated lines match the caption prompt word for word, story 249 characters, ends with a comment question then 'And follow the diary.', Kyra she/her, checklist and search labeled as examples, no tease, no speed/accuracy claims, no legal/medical/money advice beyond where to file. Fixes applied: the hook no longer implies a 30-day deadline for all three offices (headline/thumbnail now '1 checklist', countdown labeled 'to register', 30 days tied to the birth cert only); 'deadlines' → 'paperwork' in the narration and caption; search tag → 'EXAMPLE SEARCH'."
     }
   },
   "sfx": [
@@ -375,22 +450,22 @@
     ],
     [
       "pop",
-      "hook.c0+1.4",
+      "hook.c1+1.2",
       0.4
     ],
     [
       "pop",
-      "hook.c1+0.6",
+      "hook.c1+2.4",
       0.4
     ],
     [
-      "stamp",
-      "hook.c1+2.6",
-      0.5
+      "pop",
+      "hook.c1+3.4",
+      0.4
     ],
     [
       "ding",
-      "hook+0.4",
+      "hook.c2",
       0.3
     ],
     [
@@ -400,147 +475,252 @@
     ],
     [
       "pop",
-      "hook.c1+2.6",
+      "hook.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c2",
+      0.4
+    ],
+    [
+      "tick",
+      "hook+0.4",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+1.2",
+      0.35
+    ],
+    [
+      "tick",
+      "hook+2",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+2.8",
+      0.35
+    ],
+    [
+      "tick",
+      "hook+3.6",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+4.4",
+      0.35
+    ],
+    [
+      "tick",
+      "hook+5.2",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+6",
+      0.35
+    ],
+    [
+      "tick",
+      "hook+6.8",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+7.6",
+      0.35
+    ],
+    [
+      "tick",
+      "hook+8.4",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+9.2",
+      0.35
+    ],
+    [
+      "tick",
+      "hook+10",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+10.8",
+      0.35
+    ],
+    [
+      "tick",
+      "hook+11.6",
+      0.35
+    ],
+    [
+      "tock",
+      "hook+12.4",
+      0.35
+    ],
+    [
+      "whoosh",
+      "ask-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "ask.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1+0.8",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1+1.8",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1+2.8",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c2+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c2+2.6",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c2+3.8",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c2+5",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c2+6",
+      0.4
+    ],
+    [
+      "ding",
+      "ask.c0+1.5",
+      0.3
+    ],
+    [
+      "pop",
+      "ask+0.2",
       0.4
     ],
     [
       "whoosh",
-      "sink-0.15",
+      "search-0.15",
       0.3
     ],
     [
-      "tick",
-      "sink.c0+1",
+      "pop",
+      "search.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "search.c1+1",
+      0.4
+    ],
+    [
+      "pop",
+      "search.c1+2",
+      0.4
+    ],
+    [
+      "ding",
+      "search.c0+2",
+      0.3
+    ],
+    [
+      "pop",
+      "search+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "list-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "list.c0+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "list.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "list.c2",
+      0.4
+    ],
+    [
+      "ding",
+      "list.c2+3",
+      0.3
+    ],
+    [
+      "pop",
+      "list+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "check-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "check.c0+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "check.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "check.c2",
+      0.4
+    ],
+    [
+      "sparkle",
+      "check.c2+2",
       0.35
     ],
     [
       "ding",
-      "sink.c2",
+      "check.c0+3",
       0.3
     ],
     [
       "pop",
-      "sink+0.2",
-      0.4
-    ],
-    [
-      "pop",
-      "sink.c2",
-      0.4
-    ],
-    [
-      "whoosh",
-      "paste-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "paste.c0+0.6",
-      0.4
-    ],
-    [
-      "pop",
-      "paste.c0+2",
-      0.4
-    ],
-    [
-      "pop",
-      "paste.c1",
-      0.4
-    ],
-    [
-      "pop",
-      "paste.c1+0.4",
-      0.4
-    ],
-    [
-      "pop",
-      "paste.c1+1.8",
-      0.4
-    ],
-    [
-      "pop",
-      "paste.c2+0.2",
-      0.4
-    ],
-    [
-      "pop",
-      "paste.c2+1.6",
-      0.4
-    ],
-    [
-      "pop",
-      "paste.c3",
-      0.4
-    ],
-    [
-      "pop",
-      "paste.c3+0.9",
-      0.4
-    ],
-    [
-      "ding",
-      "paste.c0+3",
-      0.3
-    ],
-    [
-      "pop",
-      "paste+0.2",
-      0.4
-    ],
-    [
-      "pop",
-      "paste.c1+2",
-      0.4
-    ],
-    [
-      "whoosh",
-      "reply-0.15",
-      0.3
-    ],
-    [
-      "pop",
-      "reply+0.6",
-      0.4
-    ],
-    [
-      "pop",
-      "reply.c0+1.2",
-      0.4
-    ],
-    [
-      "pop",
-      "reply.c0+2.8",
-      0.4
-    ],
-    [
-      "pop",
-      "reply.c0+4.4",
-      0.4
-    ],
-    [
-      "pop",
-      "reply.c0+5.6",
-      0.4
-    ],
-    [
-      "ding",
-      "reply.c1+2",
-      0.3
-    ],
-    [
-      "pop",
-      "reply.c2+1",
-      0.4
-    ],
-    [
-      "pop",
-      "reply+0.2",
-      0.4
-    ],
-    [
-      "pop",
-      "reply.c1",
+      "check+0.2",
       0.4
     ],
     [

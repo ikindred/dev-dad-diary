@@ -18,3 +18,4 @@ instructions.
 - Use a separate subagent (Task tool) for the review gate, exactly as AUTOMATION.md says.
 - End with a short report: episode id and title, the topic in one line, sources, the review verdict, or which gate
   stopped the run and why.
+- Apply the "Depth bar" in AUTOMATION.md before choosing any topic: real multi-step work with real stakes, a Claude feature worth learning, a checkable payoff. No shallow one-shot "Claude rewrites a text" episodes; pick another topic instead.
