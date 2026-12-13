@@ -37,7 +37,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "whovoice", "napdesk", "connplug", "scriptvoice", "hopcut",
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug",
                "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard",
-               "diaperpeek", "changemat", "daystrip", "milkpair", "swatchfan", "alarmswatch", "wipesrefs", "cleancard"]
+               "diaperpeek", "changemat", "daystrip", "milkpair", "swatchfan", "alarmswatch", "wipesrefs", "cleancard",
+               "vibelist", "shnscroll", "cablelink", "vibeprompt", "finetags"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -232,8 +233,21 @@ REQUIRED = {
     "stoplight": ["tiers"],
     "stamprefs": ["refs", "checked"],
     "nightlight": ["tag", "lines"],
+    "vibelist": ["title", "rows"],
+    "shnscroll": ["tiles"],
+    "cablelink": ["steps"],
+    "vibeprompt": ["prompt"],
+    "finetags": ["tags"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
+    "vibelist.title": 22, "vibelist.sub": 30, "vibelist.rows": (2, 5), "vibelist.row": 26, "vibelist.stamp": 14,
+    "vibelist.chips": (0, 2), "vibelist.chip": 30,
+    "shnscroll.time": 10, "shnscroll.task": 22, "shnscroll.tiles": (3, 8), "shnscroll.tile": 14, "shnscroll.chip": 30,
+    "cablelink.steps": (2, 4), "cablelink.step": 28, "cablelink.from": 10, "cablelink.to": 10, "cablelink.done": 16,
+    "cablelink.chips": (0, 2), "cablelink.chip": 32,
+    "vibeprompt.toggle": 22, "vibeprompt.prompt": (1, 6), "vibeprompt.line": 30, "vibeprompt.knobs": (0, 3),
+    "vibeprompt.label": 10, "vibeprompt.value": 14, "vibeprompt.tool": 30, "vibeprompt.open": 26,
+    "finetags.title": 24, "finetags.tags": (2, 4), "finetags.tag": 32, "finetags.note": 30,
     "list.items": (2, 5), "list.text": 30, "list.sub": 40,
     "quote.quote": 110, "quote.by": 40, "quote.label": 24,
     "compare.items": (1, 4), "compare.title": 14, "compare.text": 30,
@@ -2324,6 +2338,63 @@ def check_qflip(scene, c):
     c.text(scene, "note", "", LIMITS["qflip.note"], required=False)
 
 
+# ---------- AI Dad Hack #18 (ep118, Spotify connector focus playlist): vibelist, shnscroll, cablelink, vibeprompt, finetags ----------
+def check_vibelist(scene, c):
+    """Result-first hook: a playlist card (cover with a spinning record, title, sub line) whose 2 to 5 track rows drop
+    in; the top row plays (equalizer bars); a stamp slams on (stampAt); 0 to 2 chips pop under the card."""
+    c.text(scene, "title", "", LIMITS["vibelist.title"])
+    c.text(scene, "sub", "", LIMITS["vibelist.sub"], required=False)
+    _line_items(c, scene, "rows", LIMITS["vibelist.rows"], LIMITS["vibelist.row"])
+    c.text(scene, "stamp", "", LIMITS["vibelist.stamp"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["vibelist.chips"], LIMITS["vibelist.chip"])
+
+
+def check_shnscroll(scene, c):
+    """The old way: a time chip and a task chip; a phone whose grid of 3 to 8 playlist tiles scrolls up and loops while
+    a thumb swipes; the scroll speeds up; an amber chip (chipAt)."""
+    c.text(scene, "time", "", LIMITS["shnscroll.time"], required=False)
+    c.text(scene, "task", "", LIMITS["shnscroll.task"], required=False)
+    _line_items(c, scene, "tiles", LIMITS["shnscroll.tiles"], LIMITS["shnscroll.tile"])
+    c.text(scene, "chip", "", LIMITS["shnscroll.chip"], required=False)
+
+
+def check_cablelink(scene, c):
+    """Connect once: 2 to 4 numbered steps tick in at their beats; two round nodes (from, to) and at linkAt a cable
+    draws between them with a pulse running along it and a done badge; 0 to 2 chips pop below."""
+    _line_items(c, scene, "steps", LIMITS["cablelink.steps"], LIMITS["cablelink.step"])
+    c.text(scene, "from", "", LIMITS["cablelink.from"], required=False)
+    c.text(scene, "to", "", LIMITS["cablelink.to"], required=False)
+    c.text(scene, "done", "", LIMITS["cablelink.done"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["cablelink.chips"], LIMITS["cablelink.chip"])
+
+
+def check_vibeprompt(scene, c):
+    """The one message: a chat card; a connector pill switches on (toggleAt); the prompt (1 to 6 lines) types into the
+    user bubble; 0 to 3 vibe sliders (label, value) slide to their spot; a tool card with a spinning disc (toolAt); an
+    open button pops and is tapped (openAt)."""
+    c.text(scene, "toggle", "", LIMITS["vibeprompt.toggle"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["vibeprompt.prompt"], LIMITS["vibeprompt.line"])
+    if "knobs" in scene:
+        for i, k in enumerate(c.entries(scene, "knobs", "", LIMITS["vibeprompt.knobs"])):
+            if not isinstance(k, dict):
+                c.error(f"knobs[{i}]", 'must be an object like {"label": "Lyrics", "value": "none"}')
+                continue
+            c.text(k, "label", f"knobs[{i}].", LIMITS["vibeprompt.label"])
+            c.text(k, "value", f"knobs[{i}].", LIMITS["vibeprompt.value"])
+    c.text(scene, "tool", "", LIMITS["vibeprompt.tool"], required=False)
+    c.text(scene, "open", "", LIMITS["vibeprompt.open"], required=False)
+
+
+def check_finetags(scene, c):
+    """The catch: 2 to 4 hanging tags swing in on strings from a rail at their beats, the first one coral; an optional
+    amber note chip (noteAt)."""
+    c.text(scene, "title", "", LIMITS["finetags.title"], required=False)
+    _line_items(c, scene, "tags", LIMITS["finetags.tags"], LIMITS["finetags.tag"])
+    c.text(scene, "note", "", LIMITS["finetags.note"], required=False)
+
+
 # ---------- Dad Lesson #7 (ep207, tummy time): minutedial, matcry, musclemap, tummyclock, trickgrid, awakerule, headcheck, matrefs, chesthug ----------
 MUSCLE_PARTS = ("neck", "shoulder", "arm")
 TRICK_ICONS = ("chest", "towel", "toy", "diaper")
@@ -2696,7 +2767,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "whovoice": check_whovoice, "napdesk": check_napdesk, "connplug": check_connplug, "scriptvoice": check_scriptvoice, "hopcut": check_hopcut,
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug,
           "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard,
-          "diaperpeek": check_diaperpeek, "changemat": check_changemat, "daystrip": check_daystrip, "milkpair": check_milkpair, "swatchfan": check_swatchfan, "alarmswatch": check_alarmswatch, "wipesrefs": check_wipesrefs, "cleancard": check_cleancard}
+          "diaperpeek": check_diaperpeek, "changemat": check_changemat, "daystrip": check_daystrip, "milkpair": check_milkpair, "swatchfan": check_swatchfan, "alarmswatch": check_alarmswatch, "wipesrefs": check_wipesrefs, "cleancard": check_cleancard,
+          "vibelist": check_vibelist, "shnscroll": check_shnscroll, "cablelink": check_cablelink, "vibeprompt": check_vibeprompt, "finetags": check_finetags}
 
 
 def validate(scene):

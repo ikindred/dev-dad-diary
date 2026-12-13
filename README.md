@@ -538,6 +538,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep115 (#15, a one-page sheet for Lola) | `fridgenote`, `lolabuzz`, `walkmic`, `sitsheet` |
 | ep116 (#16, ElevenLabs voices Claude's script) | `whovoice`, `napdesk`, `connplug`, `scriptvoice`, `hopcut` |
 | ep117 (#17, newborn paperwork checklist) | `deskpile`, `micplan`, `searchtabs`, `datetrail`, `qflip` |
+| ep118 (#18, Spotify connector focus playlist) | `vibelist`, `shnscroll`, `cablelink`, `vibeprompt`, `finetags` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -1697,6 +1698,75 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "check", "type": "qflip", "title": "Bago ka pumila 👇", "cards": ["Open every link.", "Call your registrar first."], "pick": 0, "captions": ["Open every link.", "Call first."]}
+```
+
+#### `vibelist`: a playlist card (spinning record cover, title, sub), track rows drop in, the top row plays, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `title`, `sub` | Playlist title up to 22, optional sub line up to 30 characters (label invented tracks as an example). |
+| `rows` | 2 to 5 rows, up to 26 characters. Strings or `{"text", "at"}`. The first one plays (equalizer bars). |
+| `stamp`, `stampAt` | Optional coral stamp inside the card, up to 14 characters. |
+| `chips` | Optional 0 to 2 chips under the card, up to 30 characters; the first is amber. |
+
+```json
+{"id": "hook", "type": "vibelist", "title": "Focus + Kyra's nap", "sub": "Example · from 1 chat message",
+ "rows": ["Soft piano · no lyrics", "Lo-fi rain · calm"], "stamp": "1 MESSAGE", "captions": ["Isang message lang."]}
+```
+
+#### `shnscroll`: the old way; a phone's grid of playlist tiles scrolls on a loop under a swiping thumb
+
+| Field | Meaning |
+| --- | --- |
+| `time`, `task` | Optional time chip (up to 10) and coral task chip (up to 22). |
+| `tiles` | 3 to 8 tile labels, up to 14 characters. |
+| `chip`, `chipAt` | Optional amber chip, up to 30 characters. |
+
+```json
+{"id": "before", "type": "shnscroll", "time": "8:40 AM", "task": "🎧 Focus block: 9 AM", "tiles": ["Chill", "Lo-fi", "Piano"],
+ "chip": "🤫 Kyra's napping nearby", "captions": ["Scroll nang scroll."]}
+```
+
+#### `cablelink`: numbered setup steps tick in; a cable draws between two round nodes, a pulse runs along it
+
+| Field | Meaning |
+| --- | --- |
+| `steps` | 2 to 4 steps, up to 28 characters. Strings or `{"text", "at"}`. |
+| `from`, `to` | Node names, up to 10 characters (default `Claude`, `Spotify`). Words only, no logos. |
+| `linkAt`, `done` | When the cable draws; the done badge, up to 16 characters (default `✓ Connected`). |
+| `chips` | Optional 0 to 2 chips, up to 32 characters; the first is amber. |
+
+```json
+{"id": "connect", "type": "cablelink", "steps": ["claude.ai → Connectors", "Spotify → Connect"], "to": "Spotify",
+ "chips": ["✅ Claude Free, Pro, Max"], "captions": ["Connect once."]}
+```
+
+#### `vibeprompt`: a chat card; connector toggle, the prompt types in, vibe sliders slide, a tool card spins, an open button
+
+| Field | Meaning |
+| --- | --- |
+| `toggle`, `toggleAt` | Optional connector pill that switches on, up to 22 characters. |
+| `prompt` | 1 to 6 prompt lines, up to 30 characters (English, the exact prompt). |
+| `knobs` | Optional 0 to 3 `{"label", "value", "at"}` sliders: label up to 10, value up to 14 characters. |
+| `tool`, `toolAt` | Tool card text, up to 30 characters, with a spinning disc. |
+| `open`, `openAt` | Optional green button, up to 26 characters, popped then tapped. |
+
+```json
+{"id": "make", "type": "vibeprompt", "toggle": "🎧 Spotify", "prompt": ["Make me a Spotify playlist", "for my 9 AM focus block."],
+ "knobs": [{"label": "Lyrics", "value": "none"}], "tool": "🎵 Spotify · create_playlist", "open": "▶ Open in Spotify", "captions": ["One message."]}
+```
+
+#### `finetags`: the catch; tags swing in on strings from a rail (the first one coral), an amber note
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional title, up to 24 characters. |
+| `tags` | 2 to 4 tags, up to 32 characters. Strings or `{"text", "at"}`. |
+| `note`, `noteAt` | Optional amber chip, up to 30 characters. |
+
+```json
+{"id": "catch", "type": "finetags", "title": "Bago mo i-try 👇", "tags": ["⭐ Vibe playlist = Premium", "👂 Pakinggan muna"],
+ "note": "Claude can make mistakes", "captions": ["Premium.", "Pakinggan muna."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

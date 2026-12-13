@@ -1,0 +1,669 @@
+{
+  "number": 118,
+  "title": "AI Dad Hack #18: One message, and Claude made my focus playlist in Spotify",
+  "series": "adh",
+  "seriesNumber": 18,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "1 message. *Playlist sa Spotify.*",
+    "note": "Claude + Spotify connector"
+  },
+  "caption": "Kyra naps by my desk and my 9 AM focus block needs quiet music. I used to scroll playlists for ages. Now I connect Spotify to Claude once (Connectors → Spotify), send one message, and open the playlist in Spotify. Vibe playlists need Spotify Premium.\n\nPrompt:\n\"Make me a Spotify playlist for my 9 AM focus block. Soft, instrumental, no lyrics. My baby naps nearby, so keep it calm.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "vibelist",
+      "title": "Focus + Kyra's nap",
+      "sub": "Example · from 1 chat message",
+      "rows": [
+        {
+          "text": "Soft piano · no lyrics",
+          "at": 0.6
+        },
+        {
+          "text": "Lo-fi rain · calm",
+          "at": 1.0
+        },
+        {
+          "text": "Acoustic guitar · slow",
+          "at": 1.4
+        },
+        {
+          "text": "Ambient strings · soft",
+          "at": 1.8
+        }
+      ],
+      "stamp": "1 MESSAGE",
+      "stampAt": "c0+1.8",
+      "chips": [
+        {
+          "text": "💬 Claude + 🎧 Spotify",
+          "at": "c1+0.4"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Itong playlist na 'to? Isang message lang kay Claude.",
+          "show": "Itong playlist? *Isang message lang kay Claude.*"
+        },
+        {
+          "say": "Soft, walang lyrics, para sa focus ko habang naka-nap si Kyra sa tabi.",
+          "show": "Soft, *walang lyrics.* Para sa focus ko."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "before",
+      "type": "shnscroll",
+      "transition": "fade",
+      "time": "8:40 AM",
+      "task": "🎧 Focus block: 9 AM",
+      "tiles": [
+        "Chill",
+        "Lo-fi",
+        "Piano",
+        "Rainy day",
+        "Deep focus",
+        "Coffee shop"
+      ],
+      "chip": "🤫 Kyra's napping nearby",
+      "chipAt": "c0+2.4",
+      "captions": [
+        {
+          "say": "Eight forty a.m. May focus block ako ng nine, at naka-nap si Kyra malapit sa desk.",
+          "show": "8:40 AM. *Focus block ng 9.*"
+        },
+        {
+          "say": "[sighs] Dati, scroll lang ako nang scroll sa playlists. Ubos ang oras.",
+          "show": "Dati: *scroll nang scroll.* Ubos ang oras."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "type": "cablelink",
+      "transition": "fade",
+      "steps": [
+        {
+          "text": "claude.ai → Connectors",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "Spotify → Connect",
+          "at": "c0+2.2"
+        },
+        {
+          "text": "Log in to Spotify",
+          "at": "c1+0.3"
+        }
+      ],
+      "from": "Claude",
+      "to": "Spotify",
+      "linkAt": "c1+1.6",
+      "chips": [
+        {
+          "text": "✅ Claude Free, Pro, Max",
+          "at": "c2+0.3"
+        },
+        {
+          "text": "⭐ + Spotify Premium",
+          "at": "c2+1.8"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Kaya sa claude.ai, Connectors, hinanap ko ang Spotify. Gawa mismo ng Spotify.",
+          "show": "claude.ai → Connectors → *Spotify*"
+        },
+        {
+          "say": "Connect, tapos log in sa Spotify. Isang beses lang.",
+          "show": "Connect, log in. *Isang beses lang.*"
+        },
+        {
+          "say": "Pwede 'to sa Claude Free, Pro at Max, sa web, iOS at Android. Kailangan lang ng Spotify Premium.",
+          "show": "*Claude Free, Pro, Max.* + Spotify Premium."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "type": "vibeprompt",
+      "transition": "fade",
+      "toggle": "🎧 Spotify",
+      "toggleAt": "c0+1.2",
+      "prompt": [
+        {
+          "text": "Make me a Spotify playlist",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "for my 9 AM focus block.",
+          "at": "c1+0.9"
+        },
+        {
+          "text": "Soft, instrumental,",
+          "at": "c1+1.6"
+        },
+        {
+          "text": "no lyrics. My baby naps",
+          "at": "c1+2.3"
+        },
+        {
+          "text": "nearby, so keep it calm.",
+          "at": "c1+3.0"
+        }
+      ],
+      "knobs": [
+        {
+          "label": "Mood",
+          "value": "soft",
+          "at": "c1+3.6"
+        },
+        {
+          "label": "Lyrics",
+          "value": "none",
+          "at": "c1+4.1"
+        },
+        {
+          "label": "For",
+          "value": "9 AM focus",
+          "at": "c1+4.6"
+        }
+      ],
+      "tool": "🎵 Spotify · create_playlist",
+      "toolAt": "c2+0.2",
+      "open": "▶ Open in Spotify",
+      "openAt": "c2+2.4",
+      "captions": [
+        {
+          "say": "Sa phone, plus, Connectors, naka-on ang Spotify.",
+          "show": "Sa phone: *+ → Connectors → Spotify, on.*"
+        },
+        {
+          "say": "Type: make me a Spotify playlist for my nine a.m. focus block. Soft, instrumental, no lyrics, keep it calm.",
+          "show": "*Make me a Spotify playlist* for my focus block."
+        },
+        {
+          "say": "Gumawa si Claude ng playlist sa Spotify mismo. Open, tapos play.",
+          "show": "Playlist *para sa Spotify.* Open, play."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+0.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+0.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "catch",
+      "type": "finetags",
+      "transition": "fade",
+      "title": "Bago mo i-try 👇",
+      "tags": [
+        {
+          "text": "⭐ Vibe playlist = Premium",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "🧩 Connector = Claude + app mo",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "👂 Pakinggan muna",
+          "at": "c2+0.2"
+        }
+      ],
+      "note": "Claude can make mistakes",
+      "noteAt": "c2+1.6",
+      "captions": [
+        {
+          "say": "Tandaan: ang vibe playlist na ganito, para sa Spotify Premium lang.",
+          "show": "*Vibe playlist = Spotify Premium* lang."
+        },
+        {
+          "say": "Ito ang connectors: si Claude, gumagana sa loob ng apps mo.",
+          "show": "*Connectors:* Claude, sa loob ng apps mo."
+        },
+        {
+          "say": "Pakinggan muna bago mag-focus, kasi Claude can make mistakes.",
+          "show": "*Pakinggan muna.* Claude can make mistakes."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the playlist you'd make for your mornings."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong playlist ang gagawin mo para sa umaga ninyo?",
+          "show": "*Comment the playlist you'd make for your mornings.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-13",
+    "worksIn": "Claude (connect once on claude.ai or Claude Desktop: Connectors → directory → Spotify → Connect → log in to Spotify; then also in the Claude iOS/Android app), Claude Free, Pro and Max; in a chat, + → Connectors, Spotify on. Playlists from a described vibe or mood need Spotify Premium",
+    "sources": [
+      {
+        "title": "Claude directory: Spotify connector (made by Spotify; tools incl. create_playlist, search; 'Spotify Premium listeners can describe a vibe and get a personalized playlist made to match'; play in Spotify)",
+        "url": "https://claude.com/connectors/spotify"
+      },
+      {
+        "title": "Claude marketplace: Spotify connector listing (Made by Spotify, Anthropic verified; create_playlist; Premium for vibe playlists)",
+        "url": "https://claude.com/marketplace/connectors/spotify"
+      },
+      {
+        "title": "Spotify newsroom, 2026-04-23: Claude integration (available globally for Free, Pro and Max Claude users on web, iOS, Android and desktop; Free and Premium Spotify listeners; Premium can describe a vibe or mood for a tailored playlist)",
+        "url": "https://newsroom.spotify.com/2026-04-23/claude-integration/"
+      },
+      {
+        "title": "Claude help: Use connectors to extend Claude's capabilities (directory connectors for all users incl. Free; connected on web available on iOS/Android; + → Connectors toggle per chat)",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses. What's going on?",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "The Spotify connector (made by Spotify) is in Claude's Connectors directory: Connect, log in to Spotify; done once",
+      "It works for Claude Free, Pro and Max users, on web, iOS and Android (and desktop); the vibe playlist shown needs Spotify Premium (said on the connect screen and again in the catch)",
+      "A service connected on claude.ai is available in the Claude iOS/Android app; in a chat, + → Connectors turns it on",
+      "With it on, one message describing the vibe (soft, instrumental, no lyrics, for a 9 AM focus block) has Claude create a playlist with the connector's create_playlist tool, which you open and play in the Spotify app",
+      "Playlists made from a described vibe need Spotify Premium",
+      "Connectors let Claude work inside your other apps",
+      "Claude can make mistakes, so listen to the playlist first",
+      "Not claimed: any effect on the baby's sleep, specific songs, playlist length, speed, editing existing playlists, ChatGPT, sponsorship; no Spotify logo drawn (name in words only); track rows on screen are labeled an example"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-13",
+      "result": "CONFIRMED WITH FIXES (all applied). Made by Spotify and create_playlist / play in Spotify / Premium for vibe playlists confirmed on claude.com/connectors/spotify and the marketplace listing; Claude Free, Pro, Max on web, iOS, Android from Spotify's 2026-04-23 newsroom post (checked via search snippets, newsroom.spotify.com is blocked from this network); connected-on-web works in the iOS/Android app and + → Connectors toggle from support article 11176164; Spotify login inferred from 'connect your account' (acceptable). Fixes applied: caption says 'open the playlist in Spotify' (not 'shows up'); on-screen 'Playlist para sa Spotify'; Spotify Premium shown on the connect screen and said in the narration next to the Claude plans; CTA card says 'caption' to match the narration; marketplace listing added to sources. Rules pass: no sleep/medical/speed claims, no ChatGPT, no tease, comment question then 'And follow the diary.', caption story under 280 with the exact on-screen prompt."
+    }
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "pop",
+      "hook+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+1",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+1.8",
+      0.4
+    ],
+    [
+      "stamp",
+      "hook.c0+1.8",
+      0.5
+    ],
+    [
+      "pop",
+      "hook.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "before-0.15",
+      0.3
+    ],
+    [
+      "ding",
+      "before.c0+2.4",
+      0.3
+    ],
+    [
+      "pop",
+      "before+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "before.c1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "connect-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "connect.c0+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "connect.c0+2.2",
+      0.4
+    ],
+    [
+      "pop",
+      "connect.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "connect.c1+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "connect.c2+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "connect.c2+1.8",
+      0.4
+    ],
+    [
+      "pop",
+      "connect+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "make-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "make.c0+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+0.9",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+2.3",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+3",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+3.6",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+4.1",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c1+4.6",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c2+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "make.c2+2.4",
+      0.4
+    ],
+    [
+      "pop",
+      "make+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "catch-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "catch.c0+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "catch.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "catch.c2+0.2",
+      0.4
+    ],
+    [
+      "ding",
+      "catch.c2+1.6",
+      0.3
+    ],
+    [
+      "pop",
+      "catch+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "catch.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "catch.c2+1.6",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ]
+  ]
+}

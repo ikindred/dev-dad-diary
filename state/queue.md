@@ -16,7 +16,7 @@ afterwards.
 | Order | Pick | Hack | Hook | Status |
 | --- | --- | --- | --- | --- |
 | 0.1 | C1 | ElevenLabs part 2: Claude writes a lullaby with Kyra's name, ElevenLabs composes the music in the same chat (needs the full custom connector `https://api.elevenlabs.io/v1/mcp`: the directory version has no music; uses ElevenLabs credits) | result first (play the lullaby) | skipped: Kindred, 2026-12-13 |
-| 0.2 | C2 | Spotify connector: describe the vibe ("Kyra's 2 PM nap, soft, no lyrics") and Claude builds the playlist in Spotify (Claude Free/Pro/Max; vibe playlists need Spotify Premium) | result first | queued |
+| 0.2 | C2 | Spotify connector: describe the vibe ("Kyra's 2 PM nap, soft, no lyrics") and Claude builds the playlist in Spotify (Claude Free/Pro/Max; vibe playlists need Spotify Premium) | result first | done ep118 |
 | 0.3 | C3 | Canva connector: Kyra's monthsary card or a birthday invite designed from one chat message and exported (check the plan needed for connectors) | result first | queued |
 | 0.4 | C4 | Built-in skills: Claude makes a real Excel baby-expense tracker with working formulas from a photo of receipts (any plan; Settings > Capabilities > Code execution and file creation) | bold claim | queued |
 | 0.5 | C5 | Notion connector: one chat turns into a shared family page (Kyra's schedule, who does what) that both parents edit | result first | queued |
