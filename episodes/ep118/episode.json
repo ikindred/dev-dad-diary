@@ -150,7 +150,7 @@
           "at": "c2+0.3"
         },
         {
-          "text": "⭐ + Spotify Premium",
+          "text": "⭐ Vibe playlist: Spotify Premium",
           "at": "c2+1.8"
         }
       ],
@@ -164,8 +164,8 @@
           "show": "Connect, log in. *Isang beses lang.*"
         },
         {
-          "say": "Pwede 'to sa Claude Free, Pro at Max, sa web, iOS at Android. Kailangan lang ng Spotify Premium.",
-          "show": "*Claude Free, Pro, Max.* + Spotify Premium."
+          "say": "Pwede 'to sa Claude Free, Pro at Max, sa web, iOS at Android. Spotify Premium para sa vibe playlist.",
+          "show": "*Claude Free, Pro, Max.* Premium: vibe playlist."
         }
       ],
       "clips": [
@@ -431,7 +431,7 @@
     "review": {
       "by": "subagent",
       "on": "2026-12-13",
-      "result": "CONFIRMED WITH FIXES (all applied). Made by Spotify and create_playlist / play in Spotify / Premium for vibe playlists confirmed on claude.com/connectors/spotify and the marketplace listing; Claude Free, Pro, Max on web, iOS, Android from Spotify's 2026-04-23 newsroom post (checked via search snippets, newsroom.spotify.com is blocked from this network); connected-on-web works in the iOS/Android app and + → Connectors toggle from support article 11176164; Spotify login inferred from 'connect your account' (acceptable). Fixes applied: caption says 'open the playlist in Spotify' (not 'shows up'); on-screen 'Playlist para sa Spotify'; Spotify Premium shown on the connect screen and said in the narration next to the Claude plans; CTA card says 'caption' to match the narration; marketplace listing added to sources. Rules pass: no sleep/medical/speed claims, no ChatGPT, no tease, comment question then 'And follow the diary.', caption story under 280 with the exact on-screen prompt."
+      "result": "CONFIRMED WITH FIXES (all applied). Made by Spotify and create_playlist / play in Spotify / Premium for vibe playlists confirmed on claude.com/connectors/spotify and the marketplace listing; Claude Free, Pro, Max on web, iOS, Android from Spotify's 2026-04-23 newsroom post (checked via search snippets, newsroom.spotify.com is blocked from this network); connected-on-web works in the iOS/Android app and + → Connectors toggle from support article 11176164; Spotify login inferred from 'connect your account' (acceptable). Fixes applied: caption says 'open the playlist in Spotify' (not 'shows up'); on-screen 'Playlist para sa Spotify'; 'Spotify Premium para sa vibe playlist' shown and said on the connect screen next to the Claude plans (second pass: earlier 'Kailangan lang ng Spotify Premium' overstated it; fixed, then CONFIRMED); CTA card says 'caption' to match the narration; marketplace listing added to sources. Rules pass: no sleep/medical/speed claims, no ChatGPT, no tease, comment question then 'And follow the diary.', caption story under 280 with the exact on-screen prompt."
     }
   },
   "sfx": [
