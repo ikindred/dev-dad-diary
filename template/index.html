@@ -1338,9 +1338,12 @@
       /* bottom guard: measured on TikTok and Reels (video area ends at the comment bar), their username and post caption
          start at y≈1700, so captions end at y≈1620 and the Dad Lessons footer sits just under them; nothing readable
          goes below y 1660. */
-      .doodle #cap { left: 80px; right: 80px; top: auto; bottom: 300px; height: auto; }
-      .doodle #cap .c { background: none; padding: 0; white-space: normal; text-align: center; font-size: 52px; line-height: 1.25; align-self: end; }
-      .doodle #cap .c span { background: var(--ink); color: var(--bg); padding: 6px 18px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+      /* side guard (2026-12-14, Dad Lesson #10 on Reels): the like / comment / share rail covers x≈940-1060, so caption
+         ink boxes stay inside x 150-930 (text column 170-910, plus the 18px box padding). line-height 1.55 makes each line taller than its ink box (46px Shantell + 4px
+         padding), so stacked lines no longer overlap; bottom 320px leaves a clear gap above the footer. */
+      .doodle #cap { left: 170px; right: 170px; top: auto; bottom: 320px; height: auto; }
+      .doodle #cap .c { background: none; padding: 0; white-space: normal; text-align: center; font-size: 46px; line-height: 1.55; align-self: end; }
+      .doodle #cap .c span { background: var(--ink); color: var(--bg); padding: 4px 18px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
       .doodle #cap b.ac, .doodle #cap b.it { color: var(--amber); }
       /* top safe zone (doodle): TikTok, Reels and Shorts cover the top ~290 px with tabs, search and the status bar.
          The logo and pill sit at y≈290, and every scene (and its clips) is drawn into #safe, a 0.908 scale of the
@@ -1349,7 +1352,7 @@
       .doodle #pill { top: 296px; }
       /* series footer (Dad Lessons): one quiet line on every frame, under the captions and above the bottom guard */
       #foot { display: none; }
-      .doodle #foot.on { display: block; position: absolute; z-index: 3; left: 80px; right: 80px; bottom: 262px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .03em; color: #3d4549; }
+      .doodle #foot.on { display: block; position: absolute; z-index: 3; left: 150px; right: 150px; bottom: 262px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 24px; letter-spacing: .03em; color: #3d4549; }
       /* kinetic (Tiny Toes) branding: the same logo + wordmark and series pill as the doodle look, in the same top safe
          zone (y≈290), drawn over the full-frame sheets; the old bottom "Dev Dad Diary" text gives way to it. */
       .kin #hdr { display: flex; position: absolute; z-index: 3; left: 60px; top: 290px; align-items: center; gap: 18px; font-family: "Shantell Sans", cursive; font-weight: 800; font-size: 40px; }
