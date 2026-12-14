@@ -6550,7 +6550,7 @@ __AUDIO__
         K.forEach((k, i) => { const d = el("nck-r", '<span class="nck-box"><b>✓</b></span><span></span>'); d.querySelector("span:last-child").textContent = itemText(k); pp.appendChild(d);
           const a = itemAt(k, sc, t, i, n, 0.5, 0.6), y = 400 + 60 + 14 + 10 + i * 87;
           tl.fromTo(d, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, a);
-          tl.to(mag, { opacity: 1, left: 800, top: y - 40, duration: 0.45, ease: "power2.inOut" }, a + 0.2);
+          tl.to(mag, { opacity: 1, x: 800, y: y - 40, duration: 0.45, ease: "power2.inOut" }, a + 0.2);
           tl.fromTo(d.querySelector(".nck-box b"), { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, a + 0.7); });
         if (sc.note) { const no = part(box, "nck-note"); no.textContent = sc.note; no.style.top = (400 + 60 + 34 + n * 87 + 70) + "px";
           tl.fromTo(no, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, t + (sc.noteAt ?? L * 0.8)); }
