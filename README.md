@@ -542,6 +542,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep117 (#17, newborn paperwork checklist) | `deskpile`, `micplan`, `searchtabs`, `datetrail`, `qflip` |
 | ep118 (#18, Spotify connector focus playlist) | `vibelist`, `shnscroll`, `cablelink`, `vibeprompt`, `finetags` |
 | ep119 (#19, Todoist connector: tomorrow's tasks, assigned) | `twominds`, `twosetup`, `nightsend`, `assignlist`, `nightcheck` |
+| ep120 (#20, Canva connector: monthsary card) | `mcardq`, `linkonce`, `brewsend`, `optpick`, `exportduo` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -1842,6 +1843,78 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "catch", "type": "nightcheck", "title": "Bago matulog 👇", "checks": ["Full access = can add tasks", "Check times and assignee"],
  "note": "Claude can make mistakes", "captions": ["Full access.", "Check."]}
+```
+
+#### `mcardq`: a question hook; a blank card with a scribbling pencil, a clock chip crossed out, the card fills in, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | 1 or 2 lines up to 24 characters (strings or `{"text", "at"}`); `*word*` is coral. |
+| `card` | The text on the finished card, up to 16 characters (`cardAt`). |
+| `clock`, `crossAt` | Optional clock chip up to 12 characters, crossed out at `crossAt`. |
+| `stamp`, `stampAt` | Optional stamp, up to 14 characters. |
+
+```json
+{"id": "hook", "type": "mcardq", "ask": ["How long did *your*", "monthsary card take?"], "card": "1 month, Kyra!",
+ "clock": "30 min?", "stamp": "1 PROMPT", "captions": ["Question.", "One prompt."]}
+```
+
+#### `linkonce`: connect once; a browser card whose menu steps pop in as pills, a sign-in sheet whose switch flips on, chips
+
+| Field | Meaning |
+| --- | --- |
+| `site` | Address bar text, up to 16 characters. |
+| `steps` | 3 to 6 menu steps up to 14 characters (strings or `{"text", "at"}`). |
+| `signin`, `done`, `signinAt` | Optional sign-in sheet (up to 22 characters) and the label shown when it flips on (up to 18, default "Connected"). |
+| `chips` | Optional, 0 to 2 chips up to 28 characters (the first amber). |
+
+```json
+{"id": "setup", "type": "linkonce", "site": "claude.ai", "steps": ["Customize", "Connectors", "+", "Canva", "Connect"],
+ "signin": "Sign in to Canva", "done": "Connected", "chips": ["✅ Claude Free and up"], "captions": ["Connect.", "Free."]}
+```
+
+#### `brewsend`: the one message in the morning; a sunny window, a steaming mug, a phone, the prompt types, a work chip
+
+| Field | Meaning |
+| --- | --- |
+| `time` | Optional time chip, up to 10 characters. |
+| `toggle`, `toggleAt` | Optional connector pill that switches on, up to 20 characters. |
+| `prompt` | 1 to 6 lines up to 30 characters (strings or `{"text", "at"}`). |
+| `sendAt` | Optional: when Send is tapped. |
+| `work`, `workAt` | Optional work chip (up to 26 characters) with three shimmering placeholders. |
+
+```json
+{"id": "send", "type": "brewsend", "time": "7:10 AM", "toggle": "✅ Canva", "prompt": ["Make a postcard in Canva:", "Show me a few options."],
+ "work": "Canva · making designs", "captions": ["Turn it on.", "Type it."]}
+```
+
+#### `optpick`: the result; 2 or 3 design options drop in, a finger taps one, it grows to the middle, a badge and an edit chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional title, up to 24 characters. |
+| `name`, `sub` | Text on every option card: up to 10 and 14 characters. |
+| `options` | 2 or 3 `{"art", "label", "at"?}`: `art` one of 🐰 ⭐ ☁️ 💗 🌙 🌸, label up to 14 characters. |
+| `pick`, `pickAt` | The index (from 0) of the option tapped. |
+| `badge`, `badgeAt`, `edit`, `editAt` | Optional badge and edit chip, up to 26 characters each. |
+
+```json
+{"id": "result", "type": "optpick", "title": "Example designs 👇", "name": "Kyra", "sub": "1st monthsary",
+ "options": [{"art": "🐰", "label": "Pink bunny"}, {"art": "⭐", "label": "Cream stars"}], "pick": 0,
+ "badge": "✅ Saved in your Canva", "edit": "✏️ Open in Canva → edit", "captions": ["Pick one.", "Edit."]}
+```
+
+#### `exportduo`: export; a small card flies into two format tiles with a bouncing download arrow, note strips below
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional title, up to 24 characters. |
+| `outs` | Exactly 2 `{"fmt", "use", "at"?}`: format up to 5, use up to 18 characters. |
+| `notes` | Optional, 0 to 3 strips up to 30 characters (strings or `{"text", "at"}`; the first amber). |
+
+```json
+{"id": "export", "type": "exportduo", "title": "Export it 👇", "outs": [{"fmt": "PNG", "use": "Family group chat"}, {"fmt": "PDF", "use": "Print it"}],
+ "notes": ["Uses your Canva AI allowance"], "captions": ["PNG or PDF.", "Allowance."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

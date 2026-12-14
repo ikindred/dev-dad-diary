@@ -40,7 +40,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "diaperpeek", "changemat", "daystrip", "milkpair", "swatchfan", "alarmswatch", "wipesrefs", "cleancard",
                "vibelist", "shnscroll", "cablelink", "vibeprompt", "finetags",
                "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard",
-               "twominds", "twosetup", "nightsend", "assignlist", "nightcheck"]
+               "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
+               "mcardq", "linkonce", "brewsend", "optpick", "exportduo"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -239,6 +240,11 @@ REQUIRED = {
     "nightsend": ["prompt"],
     "assignlist": ["rows"],
     "nightcheck": ["checks"],
+    "mcardq": ["ask", "card"],
+    "linkonce": ["site", "steps"],
+    "brewsend": ["prompt"],
+    "optpick": ["options", "pick"],
+    "exportduo": ["outs"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -255,6 +261,14 @@ REQUIRED = {
     "finetags": ["tags"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
+    "mcardq.ask": (1, 2), "mcardq.line": 24, "mcardq.card": 16, "mcardq.clock": 12, "mcardq.stamp": 14,
+    "linkonce.site": 16, "linkonce.steps": (3, 6), "linkonce.step": 14, "linkonce.signin": 22, "linkonce.done": 18,
+    "linkonce.chips": (0, 2), "linkonce.chip": 28,
+    "brewsend.time": 10, "brewsend.toggle": 20, "brewsend.prompt": (1, 6), "brewsend.line": 30, "brewsend.work": 26,
+    "optpick.title": 24, "optpick.name": 10, "optpick.sub": 14, "optpick.options": (2, 3), "optpick.label": 14,
+    "optpick.badge": 26, "optpick.edit": 26,
+    "exportduo.title": 24, "exportduo.outs": (2, 2), "exportduo.fmt": 5, "exportduo.use": 18, "exportduo.notes": (0, 3),
+    "exportduo.note": 30,
     "twominds.pov": 26, "twominds.who": 10, "twominds.items": (2, 4), "twominds.item": 14, "twominds.stamp": 12,
     "twosetup.cols": (2, 2), "twosetup.head": 18, "twosetup.steps": (1, 3), "twosetup.step": 22, "twosetup.chips": (0, 2),
     "twosetup.chip": 30, "twosetup.badge": 20,
@@ -2922,6 +2936,77 @@ def check_nightcheck(scene, c):
     c.text(scene, "note", "", LIMITS["nightcheck.note"], required=False)
 
 
+# ---------- AI Dad Hack #20 (ep120, Canva connector: monthsary card): mcardq, linkonce, brewsend, optpick, exportduo ----------
+OPTPICK_EMOJI = ("🐰", "⭐", "☁️", "💗", "🌙", "🌸")
+
+
+def check_mcardq(scene, c):
+    """A question hook: the question (1 or 2 lines) rises in; a blank card with a pencil scribbling on it and a clock chip
+    (clock) that gets crossed out (crossAt); the card fills in pink with its text (card, cardAt); a stamp (stampAt)."""
+    _line_items(c, scene, "ask", LIMITS["mcardq.ask"], LIMITS["mcardq.line"])
+    c.text(scene, "card", "", LIMITS["mcardq.card"])
+    c.text(scene, "clock", "", LIMITS["mcardq.clock"], required=False)
+    c.text(scene, "stamp", "", LIMITS["mcardq.stamp"], required=False)
+
+
+def check_linkonce(scene, c):
+    """Connect once: a browser card with the site in its address bar; 3 to 6 menu steps pop in as pills with arrows; a
+    sign-in sheet slides up (signin, signinAt) and its switch flips to a done label (done); 0 to 2 chips below."""
+    c.text(scene, "site", "", LIMITS["linkonce.site"])
+    _line_items(c, scene, "steps", LIMITS["linkonce.steps"], LIMITS["linkonce.step"])
+    c.text(scene, "signin", "", LIMITS["linkonce.signin"], required=False)
+    c.text(scene, "done", "", LIMITS["linkonce.done"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["linkonce.chips"], LIMITS["linkonce.chip"])
+
+
+def check_brewsend(scene, c):
+    """The one message in the morning: a sunny window, a steaming mug, a phone; a connector pill switches on (toggleAt),
+    the prompt (1 to 6 lines) types, Send is tapped (sendAt), a work chip (work, workAt) with three shimmering
+    design placeholders."""
+    c.text(scene, "time", "", LIMITS["brewsend.time"], required=False)
+    c.text(scene, "toggle", "", LIMITS["brewsend.toggle"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["brewsend.prompt"], LIMITS["brewsend.line"])
+    c.text(scene, "work", "", LIMITS["brewsend.work"], required=False)
+
+
+def check_optpick(scene, c):
+    """The result: 2 or 3 design options (doodle cards with name and sub, each with an emoji art and a label) drop in;
+    a finger taps one (pick, pickAt), the others fade and it grows to the middle; a badge (badgeAt) and an edit chip
+    (editAt)."""
+    c.text(scene, "title", "", LIMITS["optpick.title"], required=False)
+    c.text(scene, "name", "", LIMITS["optpick.name"], required=False)
+    c.text(scene, "sub", "", LIMITS["optpick.sub"], required=False)
+    opts = c.entries(scene, "options", "", LIMITS["optpick.options"])
+    for i, o in enumerate(opts):
+        if not isinstance(o, dict):
+            c.error(f"options[{i}]", 'must be an object like {"art": "🐰", "label": "Pink bunny"}')
+            continue
+        if o.get("art") not in OPTPICK_EMOJI:
+            c.error(f"options[{i}].art", f"must be one of {' '.join(OPTPICK_EMOJI)}")
+        c.text(o, "label", f"options[{i}].", LIMITS["optpick.label"])
+    pick = scene.get("pick")
+    if not isinstance(pick, int) or isinstance(pick, bool) or not 0 <= pick < max(1, len(opts)):
+        c.error("pick", "must be the index (from 0) of one of the options")
+    c.text(scene, "badge", "", LIMITS["optpick.badge"], required=False)
+    c.text(scene, "edit", "", LIMITS["optpick.edit"], required=False)
+
+
+def check_exportduo(scene, c):
+    """Export: a small card flies into two tiles, each a file format with what it is for (outs: exactly 2 of
+    {"fmt", "use", "at"}), a download arrow bounces in each; 0 to 3 note strips below (strings or {"text", "at"}; the
+    first amber)."""
+    c.text(scene, "title", "", LIMITS["exportduo.title"], required=False)
+    for i, o in enumerate(c.entries(scene, "outs", "", LIMITS["exportduo.outs"])):
+        if not isinstance(o, dict):
+            c.error(f"outs[{i}]", 'must be an object like {"fmt": "PNG", "use": "Family group chat"}')
+            continue
+        c.text(o, "fmt", f"outs[{i}].", LIMITS["exportduo.fmt"])
+        c.text(o, "use", f"outs[{i}].", LIMITS["exportduo.use"])
+    if "notes" in scene:
+        _line_items(c, scene, "notes", LIMITS["exportduo.notes"], LIMITS["exportduo.note"])
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -2962,7 +3047,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard,
           "diaperpeek": check_diaperpeek, "changemat": check_changemat, "daystrip": check_daystrip, "milkpair": check_milkpair, "swatchfan": check_swatchfan, "alarmswatch": check_alarmswatch, "wipesrefs": check_wipesrefs, "cleancard": check_cleancard,
           "vibelist": check_vibelist, "shnscroll": check_shnscroll, "cablelink": check_cablelink, "vibeprompt": check_vibeprompt, "finetags": check_finetags,
-          "twominds": check_twominds, "twosetup": check_twosetup, "nightsend": check_nightsend, "assignlist": check_assignlist, "nightcheck": check_nightcheck}
+          "twominds": check_twominds, "twosetup": check_twosetup, "nightsend": check_nightsend, "assignlist": check_assignlist, "nightcheck": check_nightcheck,
+          "mcardq": check_mcardq, "linkonce": check_linkonce, "brewsend": check_brewsend, "optpick": check_optpick, "exportduo": check_exportduo}
 
 
 def validate(scene):

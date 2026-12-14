@@ -1,0 +1,512 @@
+{
+  "number": 120,
+  "title": "AI Dad Hack #20: Kyra's monthsary card, made in Canva from one message to Claude",
+  "series": "adh",
+  "seriesNumber": 20,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "1 prompt. *Her monthsary card.*",
+    "note": "Claude + Canva connector"
+  },
+  "caption": "Kyra turned one month today and I had a call at 9. One prompt to Claude with the Canva connector, then I picked her card from a few designs, and it's saved in my Canva, editable. Claude Free and Canva Free work.\n\nPrompt:\n\"Make a postcard in Canva: 'Happy 1st monthsary, Kyra!' Soft pink and cream, cute baby doodles, from Papa and Mama. Show me a few options.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "mcardq",
+      "ask": [
+        {
+          "text": "How long did *your*",
+          "at": 0.1
+        },
+        {
+          "text": "monthsary card take?",
+          "at": 0.5
+        }
+      ],
+      "card": "1 month, Kyra!",
+      "cardAt": "c2+0.6",
+      "clock": "30 min?",
+      "crossAt": "c1+1.0",
+      "stamp": "1 PROMPT",
+      "stampAt": "c2+1.6",
+      "captions": [
+        {
+          "say": "[curious] Quick question: gaano katagal mo ginawa ang monthsary card ni baby?",
+          "show": "Gaano katagal ang *monthsary card* ni baby?"
+        },
+        {
+          "say": "Today, one month na si Kyra, and may call ako at nine.",
+          "show": "Kyra turns *one month* today."
+        },
+        {
+          "say": "So isang prompt lang kay Claude para magsimula, and her card was made in Canva.",
+          "show": "One prompt to *Claude.* Card in *Canva.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "linkonce",
+      "transition": "fade",
+      "site": "claude.ai",
+      "steps": [
+        {
+          "text": "Customize",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "Connectors",
+          "at": "c0+2.0"
+        },
+        {
+          "text": "+",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Canva",
+          "at": "c0+3.0"
+        },
+        {
+          "text": "Connect",
+          "at": "c0+3.5"
+        }
+      ],
+      "signin": "Sign in to Canva",
+      "done": "Connected",
+      "signinAt": "c0+4.4",
+      "chips": [
+        {
+          "text": "✅ Claude Free and up",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "✅ Canva Free works",
+          "at": "c1+1.4"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Setup, isang beses lang: sa claude dot ai, Customize, Connectors, plus, Canva, Connect, then sign in to Canva.",
+          "show": "claude.ai → Connectors → *Canva → Connect*"
+        },
+        {
+          "say": "Works on Claude Free and on Canva Free.",
+          "show": "*Claude Free* and *Canva Free* work."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+4.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "type": "brewsend",
+      "transition": "fade",
+      "time": "7:10 AM",
+      "toggle": "✅ Canva",
+      "toggleAt": "c0+1.4",
+      "prompt": [
+        {
+          "text": "Make a postcard in Canva:",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "'Happy 1st monthsary, Kyra!'",
+          "at": "c1+0.7"
+        },
+        {
+          "text": "Soft pink and cream, cute",
+          "at": "c1+1.2"
+        },
+        {
+          "text": "baby doodles, from Papa and",
+          "at": "c1+1.7"
+        },
+        {
+          "text": "Mama. Show me a few options.",
+          "at": "c1+2.2"
+        }
+      ],
+      "sendAt": "c1+2.8",
+      "work": "Canva · making designs",
+      "workAt": "c2+0.1",
+      "captions": [
+        {
+          "say": "Sa phone: plus, Connectors, i-turn on ang Canva.",
+          "show": "Sa phone: *+ → Connectors → Canva, on.*"
+        },
+        {
+          "say": "Type: make a postcard in Canva, happy first monthsary Kyra, soft pink and cream, show me a few options.",
+          "show": "*Make a postcard in Canva.* Show me options."
+        },
+        {
+          "say": "Tip: isama na ang exact text, colors at style sa isang message.",
+          "show": "Tip: *text, colors, style* in one message."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.8"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+2.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "optpick",
+      "transition": "fade",
+      "title": "Example designs 👇",
+      "name": "Kyra",
+      "sub": "1st monthsary",
+      "options": [
+        {
+          "art": "🐰",
+          "label": "Pink bunny",
+          "at": 0.4
+        },
+        {
+          "art": "⭐",
+          "label": "Cream stars",
+          "at": 0.8
+        },
+        {
+          "art": "☁️",
+          "label": "Blue clouds",
+          "at": 1.2
+        }
+      ],
+      "pick": 0,
+      "pickAt": "c0+2.8",
+      "badge": "✅ Saved in your Canva",
+      "badgeAt": "c0+3.8",
+      "edit": "✏️ Open in Canva → edit",
+      "editAt": "c1+0.3",
+      "captions": [
+        {
+          "say": "Claude shows a few designs. Pinili ko 'yung isa, at naging real Canva design siya, saved sa Canva account ko.",
+          "show": "Pick one: *a real design in your Canva.*"
+        },
+        {
+          "say": "Gusto mong palitan ang font o kulay? Open it in Canva and edit.",
+          "show": "Change the font? *Open in Canva, edit.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+2.8"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c0+2.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "type": "exportduo",
+      "transition": "fade",
+      "title": "Export it 👇",
+      "outs": [
+        {
+          "fmt": "PNG",
+          "use": "Family group chat",
+          "at": "c0+0.6"
+        },
+        {
+          "fmt": "PDF",
+          "use": "Print it",
+          "at": "c0+2.6"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Uses your Canva AI allowance",
+          "at": "c1+1.0"
+        },
+        {
+          "text": "Check the name and spelling",
+          "at": "c2+0.4"
+        },
+        {
+          "text": "Claude can make mistakes",
+          "at": "c2+2.0"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Then ask Claude: export as PNG, para sa family group chat. Or PDF kung ipi-print.",
+          "show": "*PNG* for the group chat. *PDF* to print."
+        },
+        {
+          "say": "Tandaan: ang pag-generate ng designs, gumagamit ng Canva AI allowance mo.",
+          "show": "Uses your *Canva AI allowance.*"
+        },
+        {
+          "say": "At i-check ang spelling ng name, kasi Claude can make mistakes.",
+          "show": "Check the name. *Claude can make mistakes.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+2.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+2.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment your baby's next monthsary theme."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong theme ang gusto mo for your baby's next monthsary?",
+          "show": "*Comment your baby's next monthsary theme.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-15",
+    "worksIn": "Claude (Free and up; connect once on claude.ai: Customize → Connectors → + → Canva → Connect → sign in to Canva; then in the Claude iOS/Android app, + → Connectors, Canva on) + Canva (any account incl. Canva Free; generating designs uses the Canva AI allowance)",
+    "sources": [
+      {
+        "title": "Claude help: Use connectors to extend Claude's capabilities (directory connectors for all users incl. Free, on web, desktop and iOS/Android; Customize > Connectors > + > Connect; + → Connectors toggle per chat)",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Claude directory: Canva connector (made by Canva; search, create, autofill and export designs; tools incl. generate-design, export-design, get-export-formats)",
+        "url": "https://claude.com/connectors/canva"
+      },
+      {
+        "title": "Canva help: Connect Canva to an AI assistant (available for all Canva accounts incl. Canva Free; AI actions like generating designs may use the monthly Canva AI allowance)",
+        "url": "https://www.canva.com/help/mcp-agent-setup/"
+      },
+      {
+        "title": "Canva help: Actions you can take in AI assistants connected to Canva (create a design, export as PDF, PNG or MP4)",
+        "url": "https://www.canva.com/help/mcp-canva-usage/"
+      },
+      {
+        "title": "Canva + Claude page (designs Claude makes are editable Canva designs in your account)",
+        "url": "https://www.canva.com/ai-connector/claude/"
+      },
+      {
+        "title": "Canva developers: generate-design tool (design candidates are shown to the user to pick rather than auto-selected; the picked one becomes an editable design)",
+        "url": "https://www.canva.dev/docs/apps/mcp/tools/generate-design/"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "The Canva connector (made by Canva) is in Claude's Connectors directory; connect once on claude.ai: Customize → Connectors → + → Canva → Connect, then sign in to Canva",
+      "Directory connectors work on Claude Free and up; a connector set up on the web is available in the Claude iOS/Android app, turned on per chat with + → Connectors",
+      "The Canva connector works with any Canva account, including Canva Free",
+      "With it on, one typed prompt asks Claude to make a postcard in Canva; Claude shows a few design options to pick from (picking and exporting are follow-up messages)",
+      "The picked option becomes a real, editable design saved in your Canva account; you can open it in Canva and change the font or colors",
+      "Claude can export the design as PNG or PDF",
+      "Generating designs uses your Canva AI allowance",
+      "Claude can make mistakes, so check the name and spelling",
+      "Not claimed: speed, a fixed number of options, that designs match the prompt exactly, print orders, ChatGPT, sponsorship; no Canva logo drawn (name in words only); the option cards are labeled Example"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-15",
+      "result": "CONFIRMED WITH FIXES (applied). Claims confirmed against Claude help 11176164 (directory connectors for all users incl. Free, on web, desktop and iOS/Android; Customize > Connectors > + > Connect; set up on the web, available on mobile; + → Connectors toggle per chat), the claude.com Canva listing (made by Canva; generate-design, get-design-generation-job, export-design, get-export-formats; sign-in required) and Canva help and developer pages via search snippets because canva.com and canva.dev are blocked from this network (Canva Free can connect; creating designs uses the Canva AI allowance; candidates are presented to the user to choose; results are editable designs in your account; export to PDF, PNG or MP4). Fixes applied: 'one message' → 'one prompt' in the hook narration, stamp, thumbnail and caption (picking and exporting are follow-up messages); 'i-on' → 'i-turn on' for the voice; the generate-design source title softened (create-design-from-candidate is not in Claude's tool list; the on-screen claim rests on Canva's page). Noted, not changed: 'postcard' is a natural-language brief (no official design-type list found); older Canva pages listed paid plans only, newer Anthropic and Canva pages say Canva Free works. Script check passes: about 75/25 English-leading Taglish, 'claude dot ai', numbers in words, Kyra she/her, three clear takeaways, comment question then And follow the diary., caption story under 280 characters with the exact on-screen prompt."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.1", 0.4],
+    ["pop", "hook+0.5", 0.4],
+    ["pop", "hook.c2+0.6", 0.4],
+    ["pop", "hook.c1+1", 0.4],
+    ["stamp", "hook.c2+1.6", 0.5],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["pop", "hook.c2+1.6", 0.4],
+    ["whoosh", "setup-0.15", 0.3],
+    ["pop", "setup.c0+1.4", 0.4],
+    ["pop", "setup.c0+2", 0.4],
+    ["pop", "setup.c0+2.6", 0.4],
+    ["pop", "setup.c0+3", 0.4],
+    ["pop", "setup.c0+3.5", 0.4],
+    ["pop", "setup.c0+4.4", 0.4],
+    ["pop", "setup.c1+0.3", 0.4],
+    ["pop", "setup.c1+1.4", 0.4],
+    ["pop", "setup+0.2", 0.4],
+    ["whoosh", "send-0.15", 0.3],
+    ["pop", "send.c0+1.4", 0.4],
+    ["pop", "send.c1+0.2", 0.4],
+    ["pop", "send.c1+0.7", 0.4],
+    ["pop", "send.c1+1.2", 0.4],
+    ["pop", "send.c1+1.7", 0.4],
+    ["pop", "send.c1+2.2", 0.4],
+    ["pop", "send.c1+2.8", 0.4],
+    ["pop", "send.c2+0.1", 0.4],
+    ["pop", "send+0.2", 0.4],
+    ["whoosh", "result-0.15", 0.3],
+    ["pop", "result+0.4", 0.4],
+    ["pop", "result+0.8", 0.4],
+    ["pop", "result+1.2", 0.4],
+    ["sparkle", "result.c0+2.8", 0.35],
+    ["pop", "result.c0+3.8", 0.4],
+    ["page", "result.c1+0.3", 0.3],
+    ["pop", "result+0.2", 0.4],
+    ["pop", "result.c0+2.8", 0.4],
+    ["pop", "result.c1", 0.4],
+    ["whoosh", "export-0.15", 0.3],
+    ["pop", "export.c0+0.6", 0.4],
+    ["pop", "export.c0+2.6", 0.4],
+    ["pop", "export.c1+1", 0.4],
+    ["pop", "export.c2+0.4", 0.4],
+    ["pop", "export.c2+2", 0.4],
+    ["pop", "export+0.2", 0.4],
+    ["pop", "export.c1", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["pop", "cta.c1", 0.4],
+    ["success", "cta.c0+0.3", 0.35]
+  ]
+}
