@@ -6,6 +6,9 @@
 
 Spacing check (every frame): fails when visible scene content overlaps the caption box, or when readable content
 reaches into the bottom guard (y > 1660, covered by the Reels / TikTok / Shorts username, caption and comment bar).
+Caption check (every caption fully up): fails when two caption lines' ink boxes overlap each other, when caption text
+leaves the side guard (x 150-930; the Reels like / comment / share rail sits at x≈940-1060), when a caption wraps to
+more than 3 lines, or when it touches the Dad Lessons footer.
 
 Needs Playwright with Chromium (pip install playwright && python3 -m playwright install chromium) and npm (for a local
 gsap copy, so the page works without the CDN). Media files are stripped from a temp copy: frames show layout only.
@@ -24,6 +27,32 @@ ROOT = Path(__file__).resolve().parent.parent
 
 GUARD_Y = 1660  # below this the platforms draw their own UI (username, post caption)
 SLACK = 6       # px of overlap forgiven (shadows, anti-aliasing)
+SIDE_X = (150, 930)  # caption text stays inside this band (Reels action rail on the right)
+MAX_LINES = 3
+CAPTION_JS = """([sideL, sideR, maxLines, slack]) => {
+  const out = [];
+  const spans = [...document.querySelectorAll("#cap .c")].filter((c) => parseFloat(getComputedStyle(c).opacity) >= 0.05)
+    .flatMap((c) => [...c.querySelectorAll("span")]);
+  for (const sp of spans) {
+    const lines = [...sp.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+    if (!lines.length) continue;
+    const text = '"' + sp.textContent.trim().slice(0, 40) + '"';
+    if (lines.length > maxLines) out.push("caption wraps to " + lines.length + " lines (max " + maxLines + "): " + text);
+    for (let i = 1; i < lines.length; i++) {
+      const h = lines[i - 1].bottom - lines[i].top;
+      if (h > 0) out.push("caption lines overlap by " + Math.round(h) + "px: " + text);
+    }
+    for (const r of lines) {
+      if (r.left < sideL - slack || r.right > sideR + slack) { out.push("caption leaves the side guard (x " + Math.round(r.left) + "-" + Math.round(r.right) + "): " + text); break; }
+    }
+    const foot = document.querySelector("#foot.on");
+    if (foot && getComputedStyle(foot).display !== "none" && foot.textContent.trim()) {
+      const f = foot.getBoundingClientRect(), last = lines[lines.length - 1];
+      if (last.bottom > f.top) out.push("caption touches the footer: " + text);
+    }
+  }
+  return [...new Set(out)];
+}"""
 SPACING_JS = """([guard, slack]) => {
   const shown = (el) => { for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
     const cs = getComputedStyle(n); if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) < 0.05) return false; } return true; };
@@ -83,6 +112,7 @@ async def shoot(page_path, times, out_dir, caption_times=()):
             await page.evaluate(f"void window.__timelines.main.seek({t})")
             await page.wait_for_timeout(80)
             spacing += [f"{name} @ {t:g}s: {msg}" for msg in await page.evaluate(SPACING_JS, [GUARD_Y, SLACK])]
+            spacing += [f"{name} @ {t:g}s: {msg}" for msg in await page.evaluate(CAPTION_JS, [*SIDE_X, MAX_LINES, 0])]
         await page.close()
         await browser.close()
     return shots, errors, list(dict.fromkeys(spacing))
