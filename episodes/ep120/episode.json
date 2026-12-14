@@ -8,7 +8,7 @@
     "headline": "1 prompt. *Her monthsary card.*",
     "note": "Claude + Canva connector"
   },
-  "caption": "Kyra turned one month today and I had a call at 9. One prompt to Claude with the Canva connector, then I picked her card from a few designs, and it's saved in my Canva, editable. Claude Free and Canva Free work.\n\nPrompt:\n\"Make a postcard in Canva: 'Happy 1st monthsary, Kyra!' Soft pink and cream, cute baby doodles, from Papa and Mama. Show me a few options.\"\n\n#devdaddiaryph",
+  "caption": "Kyra turned two months today and I had a call at 9. One prompt to Claude with the Canva connector, then I picked her card from a few designs, and it's saved in my Canva, editable. Claude Free and Canva Free work.\n\nPrompt:\n\"Make a postcard in Canva: 'Happy 2nd monthsary, Kyra!' Soft pink and cream, cute baby doodles, from Papa and Mama. Show me a few options.\"\n\n#devdaddiaryph",
   "music": {
     "file": "music/lofi-bed.mp3",
     "volume": 0.13,
@@ -29,7 +29,7 @@
           "at": 0.5
         }
       ],
-      "card": "1 month, Kyra!",
+      "card": "2 months, Kyra!",
       "cardAt": "c2+0.6",
       "clock": "30 min?",
       "crossAt": "c1+1.0",
@@ -41,8 +41,8 @@
           "show": "Gaano katagal ang *monthsary card* ni baby?"
         },
         {
-          "say": "Today, one month na si Kyra, and may call ako at nine.",
-          "show": "Kyra turns *one month* today."
+          "say": "Today, two months na si Kyra, and may call ako at nine.",
+          "show": "Kyra turns *two months* today."
         },
         {
           "say": "So isang prompt lang kay Claude para magsimula, and her card was made in Canva.",
@@ -161,7 +161,7 @@
           "at": "c1+0.2"
         },
         {
-          "text": "'Happy 1st monthsary, Kyra!'",
+          "text": "'Happy 2nd monthsary, Kyra!'",
           "at": "c1+0.7"
         },
         {
@@ -186,7 +186,7 @@
           "show": "Sa phone: *+ → Connectors → Canva, on.*"
         },
         {
-          "say": "Type: make a postcard in Canva, happy first monthsary Kyra, soft pink and cream, show me a few options.",
+          "say": "Type: make a postcard in Canva, happy second monthsary Kyra, soft pink and cream, show me a few options.",
           "show": "*Make a postcard in Canva.* Show me options."
         },
         {
@@ -229,7 +229,7 @@
       "transition": "fade",
       "title": "Example designs 👇",
       "name": "Kyra",
-      "sub": "1st monthsary",
+      "sub": "2nd monthsary",
       "options": [
         {
           "art": "🐰",
