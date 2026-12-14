@@ -38,7 +38,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug",
                "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard",
                "diaperpeek", "changemat", "daystrip", "milkpair", "swatchfan", "alarmswatch", "wipesrefs", "cleancard",
-               "vibelist", "shnscroll", "cablelink", "vibeprompt", "finetags"]
+               "vibelist", "shnscroll", "cablelink", "vibeprompt", "finetags",
+               "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -224,6 +225,14 @@ REQUIRED = {
     "alarmswatch": ["swatches"],
     "wipesrefs": ["refs", "checked"],
     "cleancard": ["tag", "lines"],
+    "stumphook": ["ask"],
+    "cordworry": ["name"],
+    "airfold": ["rows"],
+    "spongebath": ["tips"],
+    "stumpdays": ["marks"],
+    "navelalarm": ["rows"],
+    "kitrefs": ["refs", "checked"],
+    "navelcard": ["tag", "lines"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -414,6 +423,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "alarmswatch.talk": 34, "alarmswatch.talkLabel": 20, "alarmswatch.talkSrc": 26,
     "wipesrefs.headline": 30, "wipesrefs.refs": (1, 5), "wipesrefs.name": 18, "wipesrefs.sub": 20, "wipesrefs.chip": 28,
     "cleancard.tag": 20, "cleancard.lines": (1, 3), "cleancard.line": 52,
+    "stumphook.tag": 22, "stumphook.ask": 22, "stumphook.stamp": 20, "stumphook.note": 26,
+    "cordworry.name": 12, "cordworry.chip": 30,
+    "airfold.title": 24, "airfold.rows": (1, 3), "airfold.text": 30, "airfold.src": 26,
+    "spongebath.title": 24, "spongebath.tips": (1, 3), "spongebath.text": 32, "spongebath.src": 26,
+    "stumpdays.title": 24, "stumpdays.marks": (2, 3), "stumpdays.label": 10, "stumpdays.text": 22, "stumpdays.src": 26,
+    "stumpdays.note": 34, "stumpdays.noteSrc": 26,
+    "navelalarm.title": 24, "navelalarm.label": 20, "navelalarm.rows": (1, 5), "navelalarm.text": 30, "navelalarm.src": 26,
+    "navelalarm.talk": 40, "navelalarm.talkLabel": 20, "navelalarm.talkSrc": 26,
+    "kitrefs.headline": 30, "kitrefs.refs": (1, 5), "kitrefs.name": 18, "kitrefs.sub": 20, "kitrefs.chip": 28,
+    "navelcard.tag": 20, "navelcard.lines": (1, 3), "navelcard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -2727,6 +2746,98 @@ def check_cleancard(scene, c):
     """The closing teal card; under it the baby on her back in a fresh diaper, kicking happily, sparkles and a heart."""
     c.text(scene, "tag", "", LIMITS["cleancard.tag"])
     _items(scene, c, "lines", LIMITS["cleancard.lines"], LIMITS["cleancard.line"], "*amber* markup")
+
+
+# ---------- Dad Lesson #10 (ep210, umbilical cord care): stumphook, cordworry, airfold, spongebath, stumpdays, navelalarm, kitrefs, navelcard ----------
+CORD_TIP_ICONS = ("basin", "swab", "hand")
+CORD_FLAG_ICONS = ("blood", "red", "smell", "cry", "sleepy")
+
+
+def check_stumphook(scene, c):
+    """Hook, the answer first: a close-up baby tummy with the clamped cord stump; an alcohol bottle and cotton ball lean
+    in, a coral X draws over them at xAt and they slide away, a stamp slams; breeze lines blow over the stump; a note."""
+    for k in ("tag", "stamp", "note"):
+        c.text(scene, k, "", LIMITS["stumphook." + k], required=False)
+    c.text(scene, "ask", "", LIMITS["stumphook.ask"])
+
+
+def check_cordworry(scene, c):
+    """The dad moment: a dad (man) leans over the baby (bow, name tag) on her back, a cotton ball shaking in his hand
+    over her cord stump; a sweat drop, a "?" and a thought chip."""
+    c.text(scene, "name", "", LIMITS["cordworry.name"])
+    c.text(scene, "chip", "", LIMITS["cordworry.chip"], required=False)
+
+
+def _cord_rows(scene, c, key, kind, icons=None):
+    for i, it in enumerate(c.entries(scene, key, "", LIMITS[f"{kind}.{key}"])):
+        if not isinstance(it, dict):
+            c.error(f"{key}[{i}]", 'must be an object like {"text": "...", "at": "c1"}')
+            continue
+        if icons and it.get("icon") not in icons:
+            c.error(f"{key}[{i}].icon", f"must be one of {', '.join(icons)}")
+        c.text(it, "text", f"{key}[{i}].", LIMITS[f"{kind}.text"])
+
+
+def check_airfold(scene, c):
+    """Keep it dry: the baby's tummy and diaper; the diaper's front folds down below the stump and breeze lines blow
+    over it; rows tick in beside it, each with an optional source; a source line."""
+    c.text(scene, "title", "", LIMITS["airfold.title"], required=False)
+    _cord_rows(scene, c, "rows", "airfold")
+    for i, it in enumerate(scene.get("rows") or []):
+        if isinstance(it, dict):
+            c.text(it, "src", f"rows[{i}].", LIMITS["airfold.src"], required=False)
+
+
+def check_spongebath(scene, c):
+    """Cleaning: tip cards drop in, each with a moving doodle (a sponge squeezed over a basin, a cotton swab dabbing,
+    a hand that reaches for the stump and gets a coral X); a source line."""
+    c.text(scene, "title", "", LIMITS["spongebath.title"], required=False)
+    _cord_rows(scene, c, "tips", "spongebath", CORD_TIP_ICONS)
+    c.text(scene, "src", "", LIMITS["spongebath.src"], required=False)
+
+
+def check_stumpdays(scene, c):
+    """Timing: a week ruler draws itself; a marker slides along it while the stump shrinks, then drops off at the last
+    mark; marks land with a label and text; a source; a note card with its source."""
+    c.text(scene, "title", "", LIMITS["stumpdays.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "marks", "", LIMITS["stumpdays.marks"])):
+        if not isinstance(it, dict):
+            c.error(f"marks[{i}]", 'must be an object like {"label": "Week 1", "text": "Natutuyo", "at": "c0"}')
+            continue
+        c.text(it, "label", f"marks[{i}].", LIMITS["stumpdays.label"])
+        c.text(it, "text", f"marks[{i}].", LIMITS["stumpdays.text"])
+    for k in ("src", "note", "noteSrc"):
+        c.text(scene, k, "", LIMITS["stumpdays." + k], required=False)
+
+
+def check_navelalarm(scene, c):
+    """Red flags: a coral "PEDIA AGAD" bar with a flashing siren; rows slide in, each with a moving icon (a blood drop,
+    a red ring, stink lines, a crying face, a sleepy face); a source; a teal "kausapin si pedia" card at talkAt."""
+    for k in ("title", "label", "src", "talk", "talkLabel", "talkSrc"):
+        c.text(scene, k, "", LIMITS["navelalarm." + k], required=False)
+    _cord_rows(scene, c, "rows", "navelalarm", CORD_FLAG_ICONS)
+
+
+def check_kitrefs(scene, c):
+    """The sources scene: "Hindi hula." headline; a "MGA PINAGBATAYAN · checked MM/YYYY" tag; a first-aid kit whose lid
+    swings open; each numbered source rises out of it and lands in the list with a tick; a chip."""
+    c.text(scene, "headline", "", LIMITS["kitrefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["kitrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["kitrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["kitrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["kitrefs.chip"], required=False)
+
+
+def check_navelcard(scene, c):
+    """The closing teal card; under it the baby (bow) on her back on a mat with a healed belly button, kicking softly,
+    a heart beating over her tummy, sparkles."""
+    c.text(scene, "tag", "", LIMITS["navelcard.tag"])
+    _items(scene, c, "lines", LIMITS["navelcard.lines"], LIMITS["navelcard.line"], "*amber* markup")
 
 
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,

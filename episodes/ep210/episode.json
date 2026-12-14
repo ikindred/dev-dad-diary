@@ -1,0 +1,342 @@
+{
+  "number": 210,
+  "title": "Dad Lesson #10: Pusod ni baby, alcohol pa ba?",
+  "series": "dl",
+  "seriesNumber": 10,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Pusod ni baby: *alcohol pa ba?*",
+    "note": "Dad research · AAP, NIH, NHS"
+  },
+  "caption": "Pusod ni baby: kailangan pa ba ng alcohol araw-araw? Hinanap ko kung paano talaga alagaan ang cord stump, kailan siya natatanggal, at kailan dapat tawagan si pedia. AAP, NIH, NHS at Seattle Children's ang pinagbatayan. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Umbilical Cord Care in Newborns: https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Umbilical-Cord-Care.aspx\n- AAP HealthyChildren.org, Bathing Your Baby: https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Bathing-Your-Newborn.aspx\n- NIH MedlinePlus, Umbilical cord care in newborns: https://medlineplus.gov/ency/article/001926.htm\n- NHS, Washing and bathing your baby: https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/\n- Seattle Children's, Umbilical Cord Symptoms: https://www.seattlechildrens.org/conditions/a-z/umbilical-cord-symptoms/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["ding", "hook.c1+1.6", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["whoosh", "dry-0.15", 0.3],
+    ["pop", "dry.c0+0.3", 0.4],
+    ["pop", "dry.c1", 0.4],
+    ["pop", "dry.c2", 0.4],
+    ["whoosh", "clean-0.15", 0.3],
+    ["pop", "clean.c0+0.2", 0.4],
+    ["pop", "clean.c1", 0.4],
+    ["pop", "clean.c2", 0.4],
+    ["whoosh", "days-0.15", 0.3],
+    ["pop", "days.c0+0.3", 0.4],
+    ["pop", "days.c0+1.6", 0.4],
+    ["pop", "days.c1", 0.4],
+    ["ding", "days.c2", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0+0.6", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+1.8", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+1.6", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["pop", "sources.c1+1.5", 0.4],
+    ["ding", "sources.c1+2.3", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["pop", "pedia.c1", 0.4],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-14",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Umbilical Cord Care in Newborns",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Umbilical-Cord-Care.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Bathing Your Baby",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Bathing-Your-Newborn.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus: Umbilical cord care in newborns",
+        "url": "https://medlineplus.gov/ency/article/001926.htm"
+      },
+      {
+        "title": "NHS: Washing and bathing your baby",
+        "url": "https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/"
+      },
+      {
+        "title": "Seattle Children's: Umbilical Cord Symptoms",
+        "url": "https://www.seattlechildrens.org/conditions/a-z/umbilical-cord-symptoms/"
+      }
+    ],
+    "claims": [
+      "1. Daily alcohol on the cord stump is not needed: AAP says 'There is no need to use alcohol on the umbilical cord stump' [AAP Umbilical Cord Care]; Seattle Children's says don't put alcohol or other germ killer on the cord and that AAP and ACOG advise dry cord care [Seattle Children's]. Narration adds 'maliban kung iba ang bilin ng pedia mo' (the more cautious framing, deferring to the baby's own pedia). Seattle Children's notes alcohol care is recommended only in less developed countries with high infection rates; the narration's 'maliban kung iba ang bilin ng pedia mo' and the on-screen 'Kadalasan, hindi na' cover this",
+      "2. The goal is to keep the stump clean and dry as it shrivels and falls off on its own [AAP Umbilical Cord Care; NIH MedlinePlus]",
+      "3. Fold the diaper down below the cord so urine doesn't soak it [AAP Umbilical Cord Care] and so it gets air contact [Seattle Children's]",
+      "4. Sponge baths until the stump falls off, not a tub bath [AAP Bathing Your Baby; NIH MedlinePlus; Seattle Children's]",
+      "5. If the area gets dirty with pee or poo, clean it with water and gently pat dry [NHS Washing and bathing your baby]; clean with a wet cotton swab, then dry [Seattle Children's]; water only [NIH MedlinePlus]",
+      "6. Don't pull the stump off, even if it is hanging by a thread [NIH MedlinePlus]",
+      "7. The stump dries and shrivels, then falls off on its own [AAP; NIH MedlinePlus]; usually within one to three weeks: Seattle Children's normal range 7 to 21 days (average 10 to 14), AAP 'should dry and fall off by the time your baby is 3 weeks old', AAP Bathing Your Baby: stump falls off, which 'usually happens by about one or two weeks of age'; MedlinePlus 5 to 15 days. On-screen week marks are approximate",
+      "8. A few drops of blood around the time the stump falls off is normal [AAP Umbilical Cord Care; Seattle Children's]",
+      "9. Pedia agad: the cord actively bleeds / bleeding keeps going [AAP: 'call your baby's doctor immediately'; Seattle Children's: bleeding won't stop after pressure is a seek-care-now reason; NIH MedlinePlus: call for ongoing bleeding]",
+      "10. Pedia agad: red skin around the base of the cord [AAP infection sign, contact your pediatrician; Seattle Children's: red skin spreading from around the navel is a seek-care-now reason; NIH MedlinePlus: redness around the stump is a sign of infection]. 'Pedia agad' is the more cautious of AAP's 'contact your pediatrician' and Seattle's 'now'",
+      "11. Pedia agad: foul-smelling yellowish discharge from the cord [AAP; NIH MedlinePlus]",
+      "12. Pedia agad: crying when you touch the cord or the skin next to it [AAP; NIH MedlinePlus lists tenderness]",
+      "13. Pedia agad: baby is lethargic (matamlay) or feeds poorly (ayaw dumede) [NIH MedlinePlus: call right away for poor feeding or lethargy]; Seattle Children's: under 1 month old and looks or acts abnormal = seek care now. No fever number is said",
+      "14. Kausapin si pedia: the stump is still there after three weeks [AAP: beyond 3 weeks a doctor's visit is needed; AAP's timing is used as the most cautious of AAP 3 weeks, MedlinePlus 4 weeks, Seattle 6 weeks], or you are worried / have other questions or concerns [Seattle Children's]",
+      "15. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-14",
+      "result": "PASS (after one round of fixes, all applied). A separate agent that did not write the episode fetched AAP HealthyChildren.org Umbilical Cord Care in Newborns and Bathing Your Baby, NIH MedlinePlus Umbilical cord care in newborns, NHS Washing and bathing your baby, and Seattle Children's Umbilical Cord Symptoms, and checked every narration line, all on-screen text and source chips, the post caption and all 15 claims. Supported: no routine alcohol (AAP; Seattle advises dry cord care, alcohol only in high-infection settings, covered by 'maliban kung iba ang bilin ng pedia mo'); clean and dry with the diaper folded below the cord (AAP, Seattle); sponge baths until it falls off (AAP Bathing, NIH, Seattle); water and pat dry if soiled (NHS, NIH, Seattle); don't pull (NIH); falls off by itself in about one to three weeks (Seattle 7-21 days, AAP by 3 weeks, NIH 5-15 days); a few drops of blood normal (AAP, Seattle). 'Pedia agad' flags match or are more cautious than the sources: active bleeding (AAP immediately, NIH, Seattle), red skin, foul yellowish discharge and crying when touched (AAP, Seattle now for spreading redness), lethargy or poor feeding (NIH right away, Seattle under 1 month acting abnormal). 'Kausapin si pedia' if still attached after 3 weeks (AAP, the most cautious of AAP 3, NIH 4, Seattle 6 weeks) or if worried (Seattle). Fixed: narration 'matamlay at ayaw dumede' became 'matamlay o ayaw dumede' (separate red flags in NIH, matching the on-screen row); corrected the AAP Bathing quote in claim 7 and noted Seattle's alcohol caveat in claim 1. No medicines, doses, fever numbers, treatment, diagnosing or fear-bait."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "stumphook",
+      "tag": "PUSOD CHECK",
+      "ask": "Alcohol sa *pusod?*",
+      "xAt": "c1",
+      "stamp": "HINDI NA KAILANGAN",
+      "note": "Tuyo at malinis lang",
+      "noteAt": "c1+1.6",
+      "captions": [
+        "Alcohol sa pusod ni baby, araw-araw?",
+        "Sabi ng AAP, hindi na kailangan. Tuyo at malinis lang."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "cordworry",
+      "name": "Kyra",
+      "chip": "Paano ba 'to aalagaan?",
+      "chipAt": "c1",
+      "captions": [
+        "Noong first week ni Kyra, kinakabahan akong hawakan ang pusod niya.",
+        "Kaya nag-research ako kung paano ba talaga 'to aalagaan."
+      ]
+    },
+    {
+      "id": "dry",
+      "type": "airfold",
+      "title": "Tuyo at *mahanginan*",
+      "rows": [
+        {
+          "text": "Tuyo at malinis lang",
+          "src": "AAP",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "Tiklupin pababa ang diaper",
+          "src": "AAP · Seattle Children's",
+          "at": "c1"
+        },
+        {
+          "text": "Alcohol? Kadalasan, hindi na",
+          "src": "AAP · Seattle Children's",
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        "Ang goal: tuyo at malinis lang, habang natutuyo siya at kusang natatanggal.",
+        "Tiklupin pababa ang diaper, para hindi mabasa ng ihi at mahanginan.",
+        "Alcohol? Kadalasan hindi na kailangan, maliban kung iba ang bilin ng pedia mo."
+      ]
+    },
+    {
+      "id": "clean",
+      "type": "spongebath",
+      "title": "Ligo at *linis*",
+      "tips": [
+        {
+          "icon": "basin",
+          "text": "Sponge bath muna, hindi lublob",
+          "at": "c0+0.2"
+        },
+        {
+          "icon": "swab",
+          "text": "Nadumihan? Tubig, tapos patuyuin",
+          "at": "c1"
+        },
+        {
+          "icon": "hand",
+          "text": "Huwag hilahin, kahit nakabitin na",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · NIH · NHS · Seattle Children's",
+      "captions": [
+        "Sponge bath muna hanggang matanggal, hindi muna lublob sa tubig.",
+        "Pag nadumihan ng ihi o pupu, tubig lang, tapos dahan-dahang patuyuin.",
+        "At huwag hilahin, kahit nakabitin na lang."
+      ]
+    },
+    {
+      "id": "days",
+      "type": "stumpdays",
+      "title": "Kailan *matatanggal?*",
+      "marks": [
+        {
+          "label": "Week 1",
+          "text": "Natutuyo",
+          "at": "c0+0.3"
+        },
+        {
+          "label": "Week 2",
+          "text": "Lumiliit",
+          "at": "c0+1.6"
+        },
+        {
+          "label": "1–3 weeks",
+          "text": "Kusang natatanggal",
+          "at": "c1"
+        }
+      ],
+      "src": "AAP · NIH · Seattle Children's",
+      "note": "Konting patak ng dugo? Normal",
+      "noteSrc": "AAP · Seattle Children's",
+      "noteAt": "c2",
+      "captions": [
+        "Unti-unti siyang natutuyo at lumiliit.",
+        "Kadalasan, kusang natatanggal within one to three weeks.",
+        "Konting patak ng dugo pagkatanggal? Normal 'yan."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "navelalarm",
+      "title": "*Bantayan*",
+      "label": "PEDIA AGAD",
+      "rows": [
+        {
+          "icon": "blood",
+          "text": "Tuloy-tuloy ang dugo",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "red",
+          "text": "Namumula ang balat sa paligid",
+          "at": "c1"
+        },
+        {
+          "icon": "smell",
+          "text": "Mabaho, madilaw na lumalabas",
+          "at": "c1+1.8"
+        },
+        {
+          "icon": "cry",
+          "text": "Umiiyak pag hinahawakan",
+          "at": "c2"
+        },
+        {
+          "icon": "sleepy",
+          "text": "Matamlay o ayaw dumede",
+          "at": "c2+1.6"
+        }
+      ],
+      "src": "AAP · NIH · Seattle Children's",
+      "talk": "Nandiyan pa after 3 weeks, o nag-aalala ka",
+      "talkLabel": "KAUSAPIN SI PEDIA",
+      "talkSrc": "AAP · Seattle Children's",
+      "talkAt": "c3",
+      "captions": [
+        "Pedia agad pag tuloy-tuloy ang dugo,",
+        "pag namumula ang balat sa paligid, o mabaho at madilaw ang lumalabas,",
+        "pag umiiyak siya pag hinahawakan, o matamlay o ayaw dumede.",
+        "Kausapin si pedia pag nandiyan pa after three weeks, o nag-aalala ka."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "kitrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH",
+          "sub": "MedlinePlus",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1"
+        },
+        {
+          "name": "Seattle Children's",
+          "sub": "cross-check",
+          "at": "c1+1.5"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+2.3",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NIH, NHS at Seattle Children's. Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "navelcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

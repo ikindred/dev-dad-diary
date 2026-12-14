@@ -549,6 +549,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep207 (Dad Lesson #7, tummy time) | `minutedial`, `matcry`, `musclemap`, `tummyclock`, `trickgrid`, `awakerule`, `headcheck`, `matrefs`, `chesthug` |
 | ep208 (Dad Lesson #8, bungang-araw) | `powdermyth`, `balotbaby`, `sweatpore`, `rashmap`, `coolkit`, `skipshelf`, `rashtiers`, `sampayrefs`, `breezecard` |
 | ep209 (Dad Lesson #9, baby poop colors) | `diaperpeek`, `changemat`, `daystrip`, `milkpair`, `swatchfan`, `alarmswatch`, `wipesrefs`, `cleancard` |
+| ep210 (Dad Lesson #10, umbilical cord care) | `stumphook`, `cordworry`, `airfold`, `spongebath`, `stumpdays`, `navelalarm`, `kitrefs`, `navelcard` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -2713,6 +2714,105 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "pedia", "type": "cleancard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+#### `stumphook`: the answer first; a tummy with the clamped cord stump, an alcohol bottle leans in, a coral X draws over it and it slides away, a stamp, breeze lines, a note
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional pill above the ask, up to 22 characters. |
+| `ask` | Up to 22 characters, one line, `*amber*` markup. |
+| `xAt` | When the X draws and the stamp slams (default about 40% in). |
+| `stamp` | Optional, up to 20 characters (default `HINDI NA KAILANGAN`). |
+| `note` | Optional, up to 26 characters, slams in at `noteAt`. |
+
+```json
+{"id": "hook", "type": "stumphook", "tag": "PUSOD CHECK", "ask": "Alcohol sa *pusod?*", "xAt": "c1", "note": "Tuyo at malinis lang", "noteAt": "c1+1.6", "captions": ["Alcohol sa pusod ni baby, araw-araw?", "Sabi ng AAP, hindi na kailangan."]}
+```
+
+#### `cordworry`: a dad (man) leans over the baby (bow, name tag) on her back, a cotton ball shaking over her stump; a sweat drop, a "?" and a thought chip
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The baby's name tag, up to 12 characters. |
+| `chip` | Optional thought chip, up to 30 characters, at `chipAt`. |
+
+```json
+{"id": "kyra", "type": "cordworry", "name": "Kyra", "chip": "Paano ba 'to aalagaan?", "chipAt": "c1", "captions": ["Noong first week ni Kyra, kinakabahan ako.", "Kaya nag-research ako."]}
+```
+
+#### `airfold`: the tummy and diaper; the diaper's front folds down below the stump, breeze lines blow; rows tick in, each with its source
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `rows` | 1 to 3 `{"text": up to 30, "src": up to 26 (optional), "at"}`; the diaper folds at the second row. |
+
+```json
+{"id": "dry", "type": "airfold", "title": "Tuyo at *mahanginan*", "rows": [{"text": "Tuyo at malinis lang", "src": "AAP", "at": "c0"}, {"text": "Tiklupin pababa ang diaper", "src": "AAP", "at": "c1"}], "captions": ["Tuyo at malinis lang.", "Tiklupin pababa ang diaper."]}
+```
+
+#### `spongebath`: tip cards drop in with moving doodles (a sponge squeezed over a basin, a swab dabbing, a hand that gets a coral X); a source
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `tips` | 1 to 3 `{"icon": "basin" \| "swab" \| "hand", "text": up to 32, "at"}`. |
+| `src` | Optional, up to 26 characters. |
+
+```json
+{"id": "clean", "type": "spongebath", "title": "Ligo at *linis*", "tips": [{"icon": "basin", "text": "Sponge bath muna", "at": "c0"}, {"icon": "hand", "text": "Huwag hilahin", "at": "c1"}], "src": "AAP · NIH", "captions": ["Sponge bath muna.", "At huwag hilahin."]}
+```
+
+#### `stumpdays`: a ruler draws itself, a little tummy slides from mark to mark while the stump shrinks, then it drops off and a heart pops; a source; a note card
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `marks` | 2 or 3 `{"label": up to 10, "text": up to 22, "at"}`. |
+| `src` | Optional, up to 26 characters. |
+| `note` / `noteSrc` | Optional, up to 34 and 26 characters, at `noteAt`. |
+
+```json
+{"id": "days", "type": "stumpdays", "title": "Kailan *matatanggal?*", "marks": [{"label": "Week 1", "text": "Natutuyo", "at": "c0"}, {"label": "1–3 weeks", "text": "Kusang natatanggal", "at": "c1"}], "src": "AAP", "note": "Konting patak ng dugo? Normal", "noteSrc": "AAP", "noteAt": "c2", "captions": ["Natutuyo siya.", "Kusang natatanggal.", "Konting patak ng dugo? Normal."]}
+```
+
+#### `navelalarm`: a coral "PEDIA AGAD" bar with a flashing siren; rows slide in with moving icons; a source; a teal "kausapin si pedia" card
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `label` | Optional bar label, up to 20 characters (default `PEDIA AGAD`). |
+| `rows` | 1 to 5 `{"icon": "blood" \| "red" \| "smell" \| "cry" \| "sleepy", "text": up to 30, "at"}`. |
+| `src` | Optional, up to 26 characters. |
+| `talk` / `talkLabel` / `talkSrc` | Optional teal card, up to 40, 20 and 26 characters, at `talkAt`. |
+
+```json
+{"id": "flags", "type": "navelalarm", "title": "*Bantayan*", "rows": [{"icon": "blood", "text": "Tuloy-tuloy ang dugo", "at": "c0"}, {"icon": "red", "text": "Namumula ang balat sa paligid", "at": "c1"}], "src": "AAP", "talk": "Nag-aalala ka", "talkSrc": "Seattle Children's", "talkAt": "c2", "captions": ["Pedia agad pag tuloy-tuloy ang dugo,", "o namumula ang balat sa paligid.", "Kausapin si pedia pag nag-aalala ka."]}
+```
+
+#### `kitrefs`: "Hindi hula." and MGA PINAGBATAYAN; a first-aid kit's lid lifts, each numbered source rises out of it into the list with a tick; a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional, up to 30 characters. |
+| `checked` | The month the sources were checked, `"MM/YYYY"`. |
+| `refs` | 1 to 5 `{"name": up to 18, "sub": up to 20 (optional), "at"}`. |
+| `chip` | Optional, up to 28 characters, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "kitrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.5"}], "chip": "📌 Links nasa description", "chipAt": "c1+1.4", "captions": ["Hindi hula. Research 'to.", "AAP at NHS. Links nasa description."]}
+```
+
+#### `navelcard`: the closing teal card; under it the baby (bow) on her back with a healed belly button, kicking softly, a heart and sparkles
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters. |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "navelcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 
 ### Props: visuals for the quiet stretches
