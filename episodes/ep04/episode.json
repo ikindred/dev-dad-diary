@@ -1,0 +1,120 @@
+{
+  "number": 4,
+  "title": "Ilang diaper kahapon? So I'm coding a diaper log",
+  "series": "tt",
+  "seriesNumber": 4,
+  "caption": "Tanong ni pedia: ilang wet diapers si Kyra kahapon? Ako: siguro walo? Hula lang. So I'm building a diaper log into Tiny Toes. One tap pag pee, one tap pag poop, tag kung napalitan, synced kay Mama.\n\nIlang diaper ang nauubos niyo sa isang araw? Comment below.\n\n#devdaddiaryph",
+  "thumbnail": {
+    "headline": "Ilang diaper _kahapon?_",
+    "command": "kyra.diapers.today()",
+    "cards": [["Pee", "1 tap"], ["Poop", "1 tap"], ["Changed", "tagged"]],
+    "note": "Count it, don't guess it"
+  },
+  "music": {"file": "music/lofi-bed.mp3", "volume": 0.13, "fadeIn": 0.6, "fadeOut": 1.5},
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "guess-0.15", 0.3],
+    ["pop", "guess.c1", 0.4],
+    ["pop", "guess.c2", 0.4],
+    ["tick", "guess+0.4", 0.35],
+    ["tock", "guess+1.2", 0.35],
+    ["tick", "guess+2", 0.35],
+    ["tock", "guess+2.8", 0.35],
+    ["whoosh", "build-0.15", 0.3],
+    ["pop", "build.c1", 0.4],
+    ["pop", "build.c2", 0.4],
+    ["pop", "build.c3", 0.4],
+    ["stamp", "build.c4", 0.5],
+    ["whoosh", "count-0.15", 0.3],
+    ["whoosh", "lesson-0.15", 0.3],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta.c0", 0.4],
+    ["pop", "cta.c2", 0.4],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "changemat",
+      "name": "Kyra",
+      "chip": "Pang-ilan na 'to today?",
+      "chipAt": "c1",
+      "captions": [
+        "Diaper change number…",
+        "ewan ko na, actually.",
+        {"say": "[sighs] Tapos sa checkup, tanong ni pedia:", "show": "Tapos sa checkup, tanong ni pedia:"},
+        "Ilang wet diapers siya kahapon?"
+      ]
+    },
+    {
+      "id": "guess",
+      "type": "povcard",
+      "pov": "Tinanong ka ni _pedia_",
+      "time": "9:40 AM",
+      "chips": [{"text": "Sagot ko: siguro walo?", "at": "c1"}, {"text": "Source: puyat memory", "at": "c2"}],
+      "captions": [
+        "Ako, confident:",
+        "Siguro walo?",
+        "Hula lang. Puyat memory 'yan."
+      ]
+    },
+    {
+      "id": "build",
+      "type": "stickies",
+      "notes": [
+        {"head": "PEE", "text": "One tap. Tag kung napalitan.", "at": "c1"},
+        {"head": "POOP", "text": "One tap, photo optional", "at": "c2"},
+        {"head": "SYNCED", "text": "Kita ni Mama kahit ako nag-log", "at": "c3"}
+      ],
+      "stamp": "ONE TAP",
+      "stampAt": "c4",
+      "captions": [
+        "So I'm building a diaper log into Tiny Toes.",
+        "Isang tap pag pee, tag kung napalitan.",
+        "Isang tap pag poop, may photo kung kailangan.",
+        "Synced sa phone ni Mama.",
+        "Wala nang hulaan."
+      ]
+    },
+    {
+      "id": "count",
+      "type": "counter",
+      "label": "WET DIAPERS · KAHAPON",
+      "value": 7,
+      "bubble": "Sagot na, Doc!",
+      "meter": "DIAPER STASH",
+      "captions": [
+        "Next checkup, bukas ko lang ang app.",
+        {"say": "Kahapon: seven na wet,", "show": "Kahapon: 7 na wet,"},
+        {"say": "three na poop.", "show": "3 na poop."},
+        {"say": "[chuckles] At 'yung stash? Paubos na. Again.", "show": "At 'yung stash? *Paubos na. Again.*"}
+      ]
+    },
+    {
+      "id": "lesson",
+      "type": "title",
+      "tag": "DEV LESSON",
+      "lines": ["Count it,", "don't *guess* it.", "_Pati diaper._"],
+      "captions": [
+        "Dev lesson:",
+        "count it, don't guess it.",
+        "Pati diaper."
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "headline": "Follow the _diary_",
+      "sub": "@devdaddiaryph",
+      "small": "Diaper log, coming to Tiny Toes",
+      "captions": [
+        "Ilang diaper ang nauubos niyo sa isang araw?",
+        "Comment below.",
+        "Follow the diary."
+      ],
+      "smallAt": "c0",
+      "subAt": "c2"
+    }
+  ]
+}
