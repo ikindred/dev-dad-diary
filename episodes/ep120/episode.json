@@ -114,7 +114,7 @@
           "at": "c1+0.3"
         },
         {
-          "text": "✅ Canva Free works",
+          "text": "✅ Canva Free, limited AI",
           "at": "c1+1.4"
         }
       ],
@@ -311,7 +311,7 @@
       ],
       "notes": [
         {
-          "text": "Uses your Canva AI allowance",
+          "text": "Free: limited AI uses a month",
           "at": "c1+1.0"
         },
         {
@@ -329,8 +329,8 @@
           "show": "*PNG* for the group chat. *PDF* to print."
         },
         {
-          "say": "Tandaan: ang pag-generate ng designs, gumagamit ng Canva AI allowance mo.",
-          "show": "Uses your *Canva AI allowance.*"
+          "say": "Tandaan: sa Canva Free, limited ang monthly AI uses mo, at bawat design na ma-generate, bawas doon.",
+          "show": "Canva Free: *limited AI uses* per month."
         },
         {
           "say": "At i-check ang spelling ng name, kasi Claude can make mistakes.",
@@ -509,7 +509,7 @@
       "With it on, one typed prompt asks Claude to make a postcard in Canva; Claude shows a few design options to pick from (picking and exporting are follow-up messages)",
       "The picked option becomes a real, editable design saved in your Canva account; you can open it in Canva and change the font or colors",
       "Claude can export the design as PNG or PDF",
-      "Generating designs uses your Canva AI allowance",
+      "Generating designs uses your monthly Canva AI allowance, which is limited on Canva Free (no number claimed: Canva help pages differ, 20 vs 200 uses)",
       "Claude can make mistakes, so check the name and spelling",
       "Not claimed: speed, a fixed number of options, that designs match the prompt exactly, print orders, ChatGPT, sponsorship; no Canva logo drawn (name in words only); the option cards are labeled Example"
     ],
