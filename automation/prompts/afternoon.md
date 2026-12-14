@@ -22,7 +22,7 @@ rejects hosts outside HEALTH_HOSTS. Claim only what the sources say; if two diff
 table in briefs/epNNN.md and "verified" in episode.json ("pediaReview": "none (light-delivery disclaimer rule
 applies)").
 
-Shape (~45–55 s, 9:16, Taglish ~60/40, numbers as English words): HOOK (vary it) → PROBLEM (dad moment with Kyra,
+Shape (~45–55 s, 9:16, English-leading Taglish ~80/20, numbers and web addresses as English words ("dot", never "tuldok")): HOOK (vary it) → PROBLEM (dad moment with Kyra,
 she/her; mom drawn as a woman) → LESSON → RED FLAGS (cards with source chips; "pedia agad") → SOURCES ("Hindi hula.
 Research 'to." + references card + "📌 Links nasa description") → CTA (teal "PARA SIGURADO 💛" pedia card + "Anong baby
 thing ang gusto mong ma-explain next?" + logo). Narration says once "Dad research lang 'to, hindi kapalit ng pedia."

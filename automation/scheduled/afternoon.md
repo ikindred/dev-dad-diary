@@ -38,7 +38,7 @@ rejects hosts outside HEALTH_HOSTS (if hopkinsmedicine.org isn't there, add it a
 drop it). Claim only what the sources say; if two differ, use the more cautious one. Claims table in briefs/epNNN.md
 and "verified" in episode.json ("pediaReview": "none (light-delivery disclaimer rule applies)").
 
-SHAPE (~45–55 s, 9:16, Taglish ~60/40 English-leading, numbers as English words): HOOK (vary it) → PROBLEM (dad moment
+SHAPE (~45–55 s, 9:16, English-leading Taglish ~80/20, numbers and web addresses as English words ("dot", never "tuldok")): HOOK (vary it) → PROBLEM (dad moment
 with Kyra, she/her; mom drawn as a woman) → LESSON → RED FLAGS (short cards with source chips; "pedia agad") → SOURCES
 ("Hindi hula. Research 'to." + numbered "📚 MGA PINAGBATAYAN · checked MM/YYYY" card + "📌 Links nasa description") →
 CTA (teal "PARA SIGURADO 💛 · Si pedia pa rin ang best na kausap. Iba-iba ang bawat baby. Research ang gabay, pedia ang
