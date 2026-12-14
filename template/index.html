@@ -1997,7 +1997,7 @@
       .exd-t1 .exd-fmt { color: var(--coral); }
       .exd-use { margin-top: 6px; font-size: 34px; font-weight: 800; white-space: nowrap; }
       .exd-arw { position: absolute; left: 50%; bottom: 22px; width: 70px; height: 70px; margin-left: -35px; }
-      .exd-mini { position: absolute; top: 760px; width: 120px; height: 160px; border: 5px solid var(--ink); border-radius: 14px; background: #f6c4b6; font-size: 64px; line-height: 150px; text-align: center; opacity: 0; z-index: 3; }
+      .exd-mini { position: absolute; left: 0; top: 0; width: 120px; height: 160px; border: 5px solid var(--ink); border-radius: 14px; background: #f6c4b6; font-size: 64px; line-height: 150px; text-align: center; opacity: 0; z-index: 3; }
       .exd-n { position: absolute; left: 90px; right: 90px; padding: 12px 26px; border: 4px solid var(--ink); border-radius: 26px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .exd-n.exd-n0 { background: var(--amber); }
       /* ---------- AI Dad Hack #19 (ep119, Todoist connector: tomorrow's tasks, assigned): twominds, twosetup, nightsend, assignlist, nightcheck ---------- */
@@ -6499,8 +6499,8 @@ __AUDIO__
           tl.fromTo(d, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, itemAt(x, sc, t, i, A.length, 0.05, 0.12)); });
         const card = part(box, "mcq-card"), pen = part(box, "mcq-pen");
         tl.fromTo(card, { opacity: 0, y: 80, rotation: 4 }, { opacity: 1, y: 0, rotation: -3, duration: 0.5, ease: "back.out(1.6)" }, t + 0.3);
-        tl.fromTo(pen, { opacity: 0, left: 760, top: 560 }, { opacity: 1, duration: 0.25 }, t + 0.6);
-        for (let a = t + 0.8, k = 0; a < cAt - 0.5; a += 0.5, k++) tl.to(pen, { left: k % 2 ? 640 : 460, top: 560 + (k % 4) * 90, duration: 0.45, ease: "sine.inOut" }, a);
+        tl.fromTo(pen, { opacity: 0, x: 760, y: 560 }, { opacity: 1, duration: 0.25 }, t + 0.6);
+        for (let a = t + 0.8, k = 0; a < cAt - 0.5; a += 0.5, k++) tl.to(pen, { x: k % 2 ? 640 : 460, y: 560 + (k % 4) * 90, duration: 0.45, ease: "sine.inOut" }, a);
         tl.to(pen, { opacity: 0, duration: 0.2 }, cAt - 0.2);
         const fill = part(box, "mcq-fill"); fill.querySelector(".mcq-tx").textContent = sc.card;
         tl.fromTo(fill, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, cAt);
@@ -6553,7 +6553,7 @@ __AUDIO__
           + '<div class="brw-fld"><div class="brw-send">➤</div></div>' + (sc.work ? '<div class="brw-work"></div><div class="brw-tiles"><u></u><u></u><u></u></div>' : "") + '</div>';
         const win = part(box, "brw-win");
         tl.fromTo(win, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4 }, t + 0.05);
-        tl.fromTo(win.querySelector(".brw-sun"), { top: 150 }, { top: 40, duration: Math.max(1, L - 0.5), ease: "sine.out" }, t + 0.2);
+        tl.fromTo(win.querySelector(".brw-sun"), { y: 0 }, { y: -110, duration: Math.max(1, L - 0.5), ease: "sine.out" }, t + 0.2);
         if (sc.time) { const d = part(box, "brw-time"); d.textContent = sc.time; tl.fromTo(d, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t + 0.2); }
         const mug = part(box, "brw-mug");
         tl.fromTo(mug, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, t + 0.3);
@@ -6593,12 +6593,12 @@ __AUDIO__
           tl.fromTo(c, { opacity: 0, y: -90, rotation: (i - 1) * 6 }, { opacity: 1, y: 0, rotation: (i - 1) * 2, duration: 0.45, ease: "bounce.out" }, itemAt(o, sc, t, i, n, 0.3, 0.25));
           return c; });
         const pk = cards[sc.pick], tap = part(box, "opk-tap"), px = lefts[sc.pick] + 120;
-        tl.fromTo(tap, { opacity: 0, left: 480, top: 1060 }, { opacity: 1, left: px, top: 700, duration: 0.5, ease: "power2.inOut" }, pAt - 0.6);
+        tl.fromTo(tap, { opacity: 0, x: 480, y: 1060 }, { opacity: 1, x: px, y: 700, duration: 0.5, ease: "power2.inOut" }, pAt - 0.6);
         tl.to(tap, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, pAt - 0.1);
         tl.to(tap, { opacity: 0, duration: 0.2 }, pAt + 0.3);
         cards.forEach((c, i) => { if (i !== sc.pick) tl.to(c, { opacity: 0, scale: 0.8, duration: 0.35 }, pAt + 0.1); });
         tl.to(pk.querySelector(".opk-lb"), { opacity: 0, duration: 0.2 }, pAt + 0.1);
-        tl.to(pk, { left: 395, rotation: 0, scale: 1.25, transformOrigin: "50% 0%", duration: 0.5, ease: "back.out(1.4)" }, pAt + 0.2);
+        tl.to(pk, { x: 395 - lefts[sc.pick], rotation: 0, scale: 1.25, transformOrigin: "50% 0%", duration: 0.5, ease: "back.out(1.4)" }, pAt + 0.2);
         for (let a = pAt + 1.4; a < sc.end - 0.6; a += 2) tl.fromTo(pk.querySelector(".opk-em"), { rotation: 0 }, { keyframes: { rotation: [-8, 8, 0] }, duration: 0.6, ...NO }, a);
         if (sc.badge) { const b = part(box, "opk-badge"); b.textContent = sc.badge; tl.fromTo(b, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.6)" }, bAt); }
         if (sc.edit) { const e = part(box, "opk-edit"); e.textContent = sc.edit; tl.fromTo(e, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, eAt); }
@@ -6612,9 +6612,9 @@ __AUDIO__
         if (sc.title) { const ti = part(box, "exd-ti"); ti.textContent = sc.title; tl.fromTo(ti, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3 }, t + 0.05); }
         O.forEach((o, i) => { const d = el("exd-t exd-t" + i, '<div class="exd-fmt"></div><div class="exd-use"></div><svg class="exd-arw" viewBox="0 0 70 70"><path d="M35 6 L35 48 M18 32 L35 50 L52 32 M12 62 L58 62" fill="none" stroke="#15191c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
           d.querySelector(".exd-fmt").textContent = o.fmt; d.querySelector(".exd-use").textContent = o.use; box.appendChild(d);
-          const a = itemAt(o, sc, t, i, 2, 0.4, 0.35), mini = el("exd-mini", "🐰"); mini.style.left = "480px"; box.appendChild(mini);
+          const a = itemAt(o, sc, t, i, 2, 0.4, 0.35), mini = el("exd-mini", "🐰"); box.appendChild(mini);
           tl.fromTo(d, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, a);
-          tl.fromTo(mini, { opacity: 0, left: 480, top: 760, scale: 1, rotation: 0 }, { opacity: 1, left: i ? 730 : 230, top: 470, scale: 0.4, rotation: i ? 20 : -20, duration: 0.5, ease: "power2.in" }, a + 0.3);
+          tl.fromTo(mini, { opacity: 0, x: 480, y: 760, scale: 1, rotation: 0 }, { opacity: 1, x: i ? 730 : 230, y: 470, scale: 0.4, rotation: i ? 20 : -20, duration: 0.5, ease: "power2.in" }, a + 0.3);
           tl.to(mini, { opacity: 0, duration: 0.15 }, a + 0.8);
           tl.fromTo(d, { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ...NO }, a + 0.8);
           bob(d.querySelector(".exd-arw"), a + 1, sc.end, 1.2, 10); });
