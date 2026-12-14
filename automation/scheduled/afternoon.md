@@ -56,3 +56,5 @@ passed. Then add the topic to state/dl-topics.md, commit, push to main.
 FINAL MESSAGE: episode id and title, the parent question it answers (and where you saw it asked, or "Kindred's
 pick"), the main sources, the review verdict, when it posted (Manila time) or why not, or which gate stopped the run
 and why.
+
+Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~80/20 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.

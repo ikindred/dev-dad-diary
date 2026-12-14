@@ -34,3 +34,5 @@ Gates (all must pass or push nothing): a SEPARATE agent re-checks every claim, c
 against the sources (apply fixes, drop what it can't confirm, fill verified.review); every tests/test_*.py passes;
 `python3 build.py epNNN --dry` has no warnings; `python3 scripts/frames.py epNNN` and look at every frame. Then add
 the topic to state/dl-topics.md, commit, push, start the build.
+
+Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~80/20 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.

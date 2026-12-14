@@ -18,3 +18,5 @@ the separate agent; no medical topics; no next-episode tease; English-leading Ta
 a comment question and "And follow the diary."; on-screen dictated words in English; Kindred's daughter Kyra is a girl
 (she/her), the mom is drawn as a woman; prices are estimates; "fair", speed and accuracy are never claimed as results.
 If any gate fails and you can't fix it, push nothing.
+
+Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~80/20 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.

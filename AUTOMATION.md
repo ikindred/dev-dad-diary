@@ -25,6 +25,20 @@ the topic must pass all of these, or pick another:
 Dad Lessons: topics with real confusion or real stakes (what's normal vs a red flag, a decision parents must make),
 never trivia. Tiny Toes: real app features shown with real data. Write one line in the brief: **Why it's deep:**.
 
+### Educational bar and script double-check (every series, every episode; Kindred, 2026-12-15)
+
+- **Teach, don't just tell a story.** Every episode leaves the viewer with 2–3 concrete takeaways they can use or
+  repeat: the exact steps or prompt, a number or rule with its source, the why behind it, where it is and on which
+  plan. The dad moment is the hook, about 20% of the runtime at most; the rest is the lesson. Tiny Toes episodes
+  teach the real parenting fact or practice behind the feature (sourced like Dad Lessons), not only the app.
+  List the takeaways in the brief as **Takeaways:**.
+- **Double-check the script before any build.** A separate pass (in scheduled runs, the review subagent; in chat,
+  a second read before pushing) reads the full spoken script and captions and fixes: every claim matches its source;
+  each takeaway is stated plainly enough to act on; English-leading Taglish ~80/20 that sounds natural; numbers and
+  web addresses as English words ("claude dot ai", never "tuldok"); words the voice may mispronounce; she/her for
+  Kyra; nothing vague, filler or repeated; comment ask then "Follow the diary". Record it in the brief as
+  **Script check:** with what was changed.
+
 ## Steps for one run (follow in order, stop at any failed gate)
 
 1. **Read the rules first:** `CLAUDE.md`, README sections "AI Dad Hacks must really work", "Fresh components",

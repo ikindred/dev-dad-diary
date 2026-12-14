@@ -20,3 +20,5 @@ the docs don't back. If any gate fails and you can't fix it, push nothing.
 
 Final message: episode id and title, the hack in one line, where it works, the review verdict, when it posted (Manila
 time) or why not, or which gate stopped the run and why.
+
+Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~80/20 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.
