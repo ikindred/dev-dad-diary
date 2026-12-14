@@ -539,6 +539,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep116 (#16, ElevenLabs voices Claude's script) | `whovoice`, `napdesk`, `connplug`, `scriptvoice`, `hopcut` |
 | ep117 (#17, newborn paperwork checklist) | `deskpile`, `micplan`, `searchtabs`, `datetrail`, `qflip` |
 | ep118 (#18, Spotify connector focus playlist) | `vibelist`, `shnscroll`, `cablelink`, `vibeprompt`, `finetags` |
+| ep119 (#19, Todoist connector: tomorrow's tasks, assigned) | `twominds`, `twosetup`, `nightsend`, `assignlist`, `nightcheck` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -1768,6 +1769,77 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "catch", "type": "finetags", "title": "Bago mo i-try 👇", "tags": ["⭐ Vibe playlist = Premium", "👂 Pakinggan muna"],
  "note": "Claude can make mistakes", "captions": ["Premium.", "Pakinggan muna."]}
+```
+
+#### `twominds`: a POV hook at night, two parents under a moon, a thought cloud each, shared chips light up x2, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `pov` | The POV line after a coral "POV:", up to 26 characters. |
+| `left`, `right` | `{"who", "items"}`: the dad (left) and the mom (right, drawn as a woman); `who` up to 10 characters, 2 to 4 `items` up to 14 characters (strings or `{"text", "at"}`). An item both of them hold turns amber and gets an "x2" badge. |
+| `stamp`, `stampAt` | Optional stamp, up to 12 characters. |
+
+```json
+{"id": "hook", "type": "twominds", "pov": "9 PM. Kyra's asleep.", "left": {"who": "Ako", "items": ["Diapers", "Bath 10 AM"]},
+ "right": {"who": "Misis", "items": ["Bottles", "Diapers"]}, "stamp": "SINO?", "stampAt": "c1", "captions": ["POV.", "Sino?"]}
+```
+
+#### `twosetup`: set up once in two apps; two cards whose steps tick in, a dashed link with a badge, chips
+
+| Field | Meaning |
+| --- | --- |
+| `cols` | Exactly 2 `{"head", "steps"}`: `head` up to 18 characters, 1 to 3 `steps` up to 22 characters (strings or `{"text", "at"}`). |
+| `badge`, `badgeAt` | Optional badge on the link, up to 20 characters. |
+| `chips` | Optional, 0 to 2 chips up to 30 characters (the first amber). |
+
+```json
+{"id": "setup", "type": "twosetup", "cols": [{"head": "Todoist (free)", "steps": ["New project: Kyra", "Share → invite misis"]},
+ {"head": "Claude", "steps": ["Connectors → Todoist", "Choose Full access"]}], "badge": "Isang beses lang",
+ "chips": ["✅ Claude Free and up"], "captions": ["Todoist.", "Claude."]}
+```
+
+#### `nightsend`: the one message at night; a dark phone, a connector pill switches on, the prompt types, Send, a tool card ticks
+
+| Field | Meaning |
+| --- | --- |
+| `time` | Optional time chip, up to 10 characters. |
+| `toggle`, `toggleAt` | Optional connector pill that switches on, up to 22 characters. |
+| `prompt` | 1 to 7 lines up to 30 characters (strings or `{"text", "at"}`). |
+| `sendAt` | Optional: when the send arrow is tapped. |
+| `tool`, `toolAt`, `count` | Optional tool card (up to 30 characters) with `count` ticks (1 to 8, default 4) that fill in. |
+| `done`, `doneAt` | Optional green chip, up to 22 characters. |
+
+```json
+{"id": "send", "type": "nightsend", "time": "9:10 PM", "toggle": "✅ Todoist", "prompt": ["Add to my Kyra project", "in Todoist for tomorrow."],
+ "tool": "✅ Todoist · add-tasks", "count": 4, "done": "4 tasks added", "captions": ["Type it.", "Done."]}
+```
+
+#### `assignlist`: the result; a task list whose rows drop in with an assignee chip, then a phone rises and a notification slides down
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Card title, up to 24 characters. |
+| `note` | Optional small tag on the title bar (e.g. "Example"), up to 24 characters. |
+| `rows` | 2 to 5 `{"time", "text", "who", "at"?}`: time up to 6, task up to 16, assignee up to 6 characters (first name teal-blue, second pink). |
+| `ping`, `pingFrom`, `pingAt` | Optional notification on the phone: text up to 30, label up to 18 characters. |
+
+```json
+{"id": "result", "type": "assignlist", "title": "Kyra · Tomorrow", "note": "Example",
+ "rows": [{"time": "10 AM", "text": "Bath", "who": "Ako"}, {"time": "1 PM", "text": "Buy diapers", "who": "Misis"}],
+ "ping": "Assigned to you: Buy diapers", "pingFrom": "🔔 Phone ni misis", "captions": ["Open Todoist.", "Notification."]}
+```
+
+#### `nightcheck`: the catch; a clipboard, a magnifier glides onto each check row and its box ticks, an amber note
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional title, up to 24 characters. |
+| `checks` | 2 to 4 rows, up to 30 characters (strings or `{"text", "at"}`). |
+| `note`, `noteAt` | Optional amber chip, up to 30 characters. |
+
+```json
+{"id": "catch", "type": "nightcheck", "title": "Bago matulog 👇", "checks": ["Full access = can add tasks", "Check times and assignee"],
+ "note": "Claude can make mistakes", "captions": ["Full access.", "Check."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

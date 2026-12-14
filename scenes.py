@@ -39,7 +39,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard",
                "diaperpeek", "changemat", "daystrip", "milkpair", "swatchfan", "alarmswatch", "wipesrefs", "cleancard",
                "vibelist", "shnscroll", "cablelink", "vibeprompt", "finetags",
-               "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard"]
+               "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard",
+               "twominds", "twosetup", "nightsend", "assignlist", "nightcheck"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -233,6 +234,11 @@ REQUIRED = {
     "navelalarm": ["rows"],
     "kitrefs": ["refs", "checked"],
     "navelcard": ["tag", "lines"],
+    "twominds": ["pov", "left", "right"],
+    "twosetup": ["cols"],
+    "nightsend": ["prompt"],
+    "assignlist": ["rows"],
+    "nightcheck": ["checks"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -249,6 +255,14 @@ REQUIRED = {
     "finetags": ["tags"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
+    "twominds.pov": 26, "twominds.who": 10, "twominds.items": (2, 4), "twominds.item": 14, "twominds.stamp": 12,
+    "twosetup.cols": (2, 2), "twosetup.head": 18, "twosetup.steps": (1, 3), "twosetup.step": 22, "twosetup.chips": (0, 2),
+    "twosetup.chip": 30, "twosetup.badge": 20,
+    "nightsend.time": 10, "nightsend.toggle": 22, "nightsend.prompt": (1, 7), "nightsend.line": 30, "nightsend.tool": 30,
+    "nightsend.done": 22,
+    "assignlist.title": 24, "assignlist.rows": (2, 5), "assignlist.time": 6, "assignlist.text": 16, "assignlist.who": 6,
+    "assignlist.ping": 30, "assignlist.pingFrom": 18, "assignlist.note": 24,
+    "nightcheck.title": 24, "nightcheck.checks": (2, 4), "nightcheck.check": 30, "nightcheck.note": 30,
     "vibelist.title": 22, "vibelist.sub": 30, "vibelist.rows": (2, 5), "vibelist.row": 26, "vibelist.stamp": 14,
     "vibelist.chips": (0, 2), "vibelist.chip": 30,
     "shnscroll.time": 10, "shnscroll.task": 22, "shnscroll.tiles": (3, 8), "shnscroll.tile": 14, "shnscroll.chip": 30,
@@ -2840,6 +2854,74 @@ def check_navelcard(scene, c):
     _items(scene, c, "lines", LIMITS["navelcard.lines"], LIMITS["navelcard.line"], "*amber* markup")
 
 
+# ---------- AI Dad Hack #19 (ep119, Todoist connector: tomorrow's tasks, assigned): twominds, twosetup, nightsend, assignlist, nightcheck ----------
+def check_twominds(scene, c):
+    """A POV hook at night: a coral "POV:" line, two parents (left dad, right mom drawn as a woman) under a moon, a
+    thought cloud over each where 2 to 4 task chips pop in; chips both of them hold light up with an "x2" badge; a
+    stamp slams on (stampAt)."""
+    c.text(scene, "pov", "", LIMITS["twominds.pov"])
+    for side in ("left", "right"):
+        node = scene.get(side)
+        if not isinstance(node, dict):
+            c.error(side, 'must be an object like {"who": "Ako", "items": ["Diapers", "Labada"]}')
+            continue
+        c.text(node, "who", f"{side}.", LIMITS["twominds.who"])
+        _line_items(c, node, "items", LIMITS["twominds.items"], LIMITS["twominds.item"])
+    c.text(scene, "stamp", "", LIMITS["twominds.stamp"], required=False)
+
+
+def check_twosetup(scene, c):
+    """Set up once, in two apps: two side-by-side cards (head + 1 to 3 steps that tick in at their beats), a dashed
+    link between them that draws and a badge on it (badgeAt); 0 to 2 chips below."""
+    for i, col in enumerate(c.entries(scene, "cols", "", LIMITS["twosetup.cols"])):
+        if not isinstance(col, dict):
+            c.error(f"cols[{i}]", 'must be an object like {"head": "Todoist", "steps": ["..."]}')
+            continue
+        c.text(col, "head", f"cols[{i}].", LIMITS["twosetup.head"])
+        _line_items(c, col, "steps", LIMITS["twosetup.steps"], LIMITS["twosetup.step"])
+    c.text(scene, "badge", "", LIMITS["twosetup.badge"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["twosetup.chips"], LIMITS["twosetup.chip"])
+
+
+def check_nightsend(scene, c):
+    """The one message at night: a phone with a dim lamp glow and a time chip; a connector pill switches on (toggleAt);
+    the prompt (1 to 7 lines) types into the field; the send arrow is tapped (sendAt); a tool card whose task ticks
+    fill in (toolAt, count ticks); a done chip (doneAt)."""
+    c.text(scene, "time", "", LIMITS["nightsend.time"], required=False)
+    c.text(scene, "toggle", "", LIMITS["nightsend.toggle"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["nightsend.prompt"], LIMITS["nightsend.line"])
+    c.text(scene, "tool", "", LIMITS["nightsend.tool"], required=False)
+    if "count" in scene and (not isinstance(scene["count"], int) or isinstance(scene["count"], bool) or not 1 <= scene["count"] <= 8):
+        c.error("count", "must be a whole number from 1 to 8")
+    c.text(scene, "done", "", LIMITS["nightsend.done"], required=False)
+
+
+def check_assignlist(scene, c):
+    """The result: a task-list card (title) whose 2 to 5 rows drop in at their beats, each with a time, the task and an
+    assignee chip (who; the first distinct name is teal, the second coral) and a round checkbox; then a phone peeks
+    in from the right and a notification slides down on it (ping, pingFrom, pingAt); an optional note chip."""
+    c.text(scene, "title", "", LIMITS["assignlist.title"])
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS["assignlist.rows"])):
+        if not isinstance(r, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"time": "10 AM", "text": "Bath", "who": "Ako"}')
+            continue
+        c.text(r, "time", f"rows[{i}].", LIMITS["assignlist.time"])
+        c.text(r, "text", f"rows[{i}].", LIMITS["assignlist.text"])
+        c.text(r, "who", f"rows[{i}].", LIMITS["assignlist.who"])
+    c.text(scene, "ping", "", LIMITS["assignlist.ping"], required=False)
+    c.text(scene, "pingFrom", "", LIMITS["assignlist.pingFrom"], required=False)
+    c.text(scene, "note", "", LIMITS["assignlist.note"], required=False)
+
+
+def check_nightcheck(scene, c):
+    """The catch: a clipboard under a small desk lamp; 2 to 4 check rows, a magnifier glides onto each at its beat and
+    its box ticks; an optional amber note (noteAt)."""
+    c.text(scene, "title", "", LIMITS["nightcheck.title"], required=False)
+    _line_items(c, scene, "checks", LIMITS["nightcheck.checks"], LIMITS["nightcheck.check"])
+    c.text(scene, "note", "", LIMITS["nightcheck.note"], required=False)
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -2879,7 +2961,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "minutedial": check_minutedial, "matcry": check_matcry, "musclemap": check_musclemap, "tummyclock": check_tummyclock, "trickgrid": check_trickgrid, "awakerule": check_awakerule, "headcheck": check_headcheck, "matrefs": check_matrefs, "chesthug": check_chesthug,
           "powdermyth": check_powdermyth, "balotbaby": check_balotbaby, "sweatpore": check_sweatpore, "rashmap": check_rashmap, "coolkit": check_coolkit, "skipshelf": check_skipshelf, "rashtiers": check_rashtiers, "sampayrefs": check_sampayrefs, "breezecard": check_breezecard,
           "diaperpeek": check_diaperpeek, "changemat": check_changemat, "daystrip": check_daystrip, "milkpair": check_milkpair, "swatchfan": check_swatchfan, "alarmswatch": check_alarmswatch, "wipesrefs": check_wipesrefs, "cleancard": check_cleancard,
-          "vibelist": check_vibelist, "shnscroll": check_shnscroll, "cablelink": check_cablelink, "vibeprompt": check_vibeprompt, "finetags": check_finetags}
+          "vibelist": check_vibelist, "shnscroll": check_shnscroll, "cablelink": check_cablelink, "vibeprompt": check_vibeprompt, "finetags": check_finetags,
+          "twominds": check_twominds, "twosetup": check_twosetup, "nightsend": check_nightsend, "assignlist": check_assignlist, "nightcheck": check_nightcheck}
 
 
 def validate(scene):

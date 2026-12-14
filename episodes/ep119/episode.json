@@ -1,0 +1,536 @@
+{
+  "number": 119,
+  "title": "AI Dad Hack #19: One message, and tomorrow's tasks landed in our shared Todoist",
+  "series": "adh",
+  "seriesNumber": 19,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "1 message. *Tasks for both of us.*",
+    "note": "Claude + Todoist connector"
+  },
+  "caption": "9 PM, Kyra asleep, and tomorrow's to-dos lived in two heads. Now I send Claude one message and the tasks land in our shared Todoist project, each with a time and assigned to me or my wife. Claude Free works; set up once: Connectors → Todoist → Full access.\n\nPrompt:\n\"Add to my Kyra project in Todoist for tomorrow, with times. Assign each to me or my wife (she's in the project): bath 10 AM me, diapers 1 PM wife, laundry 4 PM me, bottles 8 PM wife.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "twominds",
+      "pov": "9 PM. Kyra's asleep.",
+      "left": {
+        "who": "Ako",
+        "items": [
+          {
+            "text": "Diapers",
+            "at": "c0+1.6"
+          },
+          {
+            "text": "Bath 10 AM",
+            "at": "c0+2.2"
+          }
+        ]
+      },
+      "right": {
+        "who": "Misis",
+        "items": [
+          {
+            "text": "Bottles",
+            "at": "c0+2.8"
+          },
+          {
+            "text": "Diapers",
+            "at": "c0+3.4"
+          }
+        ]
+      },
+      "stamp": "SINO?",
+      "stampAt": "c1+1.6",
+      "captions": [
+        {
+          "say": "POV: nine p.m., tulog na si Kyra. Ang tasks bukas? Nasa ulo naming dalawa.",
+          "show": "POV: 9 PM. *Nasa ulo naming dalawa.*"
+        },
+        {
+          "say": "[laughs] Kaya last week, pareho kaming bumili ng diapers, at walang naglaba.",
+          "show": "Dalawang diapers. *Zero labada.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "twosetup",
+      "transition": "fade",
+      "cols": [
+        {
+          "head": "Todoist (free)",
+          "steps": [
+            {
+              "text": "New project: Kyra",
+              "at": "c0+1.2"
+            },
+            {
+              "text": "Share → invite misis",
+              "at": "c0+3.4"
+            }
+          ]
+        },
+        {
+          "head": "Claude",
+          "steps": [
+            {
+              "text": "Connectors → Todoist",
+              "at": "c1+0.4"
+            },
+            {
+              "text": "Connect",
+              "at": "c1+1.8"
+            },
+            {
+              "text": "Choose Full access",
+              "at": "c1+2.8"
+            }
+          ]
+        }
+      ],
+      "badge": "Isang beses lang",
+      "badgeAt": "c2+0.2",
+      "chips": [
+        {
+          "text": "✅ Claude Free and up",
+          "at": "c2+1.0"
+        },
+        {
+          "text": "👥 Both need Todoist",
+          "at": "c2+2.0"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Kaya isang beses, nag-setup ako. Sa Todoist, free plan, gumawa ako ng project na Kyra, tapos in-share ko kay misis.",
+          "show": "Todoist free: *project Kyra, share kay misis.*"
+        },
+        {
+          "say": "Sa claude.ai, Connectors, Todoist, Connect, tapos piliin ang Full access.",
+          "show": "claude.ai → Connectors → *Todoist → Full access*"
+        },
+        {
+          "say": "Pwede 'to kahit Claude Free. Kailangan lang, may Todoist account kayong dalawa.",
+          "show": "*Claude Free* pwede. Todoist account: *kayong dalawa.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.5"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.5",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "type": "nightsend",
+      "transition": "fade",
+      "time": "9:10 PM",
+      "toggle": "✅ Todoist",
+      "toggleAt": "c0+1.6",
+      "prompt": [
+        {
+          "text": "Add to my Kyra project in",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "Todoist for tomorrow, with",
+          "at": "c1+0.7"
+        },
+        {
+          "text": "times. Assign each to me or",
+          "at": "c1+1.2"
+        },
+        {
+          "text": "my wife (she's in the",
+          "at": "c1+1.7"
+        },
+        {
+          "text": "project): bath 10 AM me,",
+          "at": "c1+2.2"
+        },
+        {
+          "text": "diapers 1 PM wife, laundry",
+          "at": "c1+2.7"
+        },
+        {
+          "text": "4 PM me, bottles 8 PM wife.",
+          "at": "c1+3.2"
+        }
+      ],
+      "sendAt": "c1+3.8",
+      "tool": "✅ Todoist · add-tasks",
+      "toolAt": "c2+0.1",
+      "count": 4,
+      "done": "4 tasks added",
+      "doneAt": "c2+2.0",
+      "captions": [
+        {
+          "say": "Ngayon, gabi-gabi: sa phone, plus, Connectors, naka-on ang Todoist.",
+          "show": "Sa phone: *+ → Connectors → Todoist, on.*"
+        },
+        {
+          "say": "Type: add to my Kyra project in Todoist for tomorrow, assign each to me or my wife. Tapos ang listahan, may oras.",
+          "show": "*Add to my Kyra project in Todoist.* Assign each."
+        },
+        {
+          "say": "Si Claude na ang nag-add ng tasks diretso sa Todoist.",
+          "show": "Si Claude ang *nag-add sa Todoist.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.8"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+3.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+2.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+2.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "assignlist",
+      "transition": "fade",
+      "title": "Kyra · Tomorrow",
+      "note": "Example",
+      "rows": [
+        {
+          "time": "10 AM",
+          "text": "Bath",
+          "who": "Ako",
+          "at": "c0+0.8"
+        },
+        {
+          "time": "1 PM",
+          "text": "Buy diapers",
+          "who": "Misis",
+          "at": "c0+2.0"
+        },
+        {
+          "time": "4 PM",
+          "text": "Laundry",
+          "who": "Ako",
+          "at": "c0+3.0"
+        },
+        {
+          "time": "8 PM",
+          "text": "Wash bottles",
+          "who": "Misis",
+          "at": "c0+3.6"
+        }
+      ],
+      "ping": "Assigned to you: Buy diapers",
+      "pingFrom": "🔔 Todoist ni misis",
+      "pingAt": "c1+0.6",
+      "captions": [
+        {
+          "say": "Open ang Todoist: bath, ten a.m., ako. Diapers, one p.m., si misis. May oras lahat.",
+          "show": "Bath 10 AM: *ako.* Diapers 1 PM: *misis.*"
+        },
+        {
+          "say": "At si misis, may Todoist notification na: naka-assign sa kanya.",
+          "show": "May notification si misis: *assigned to her.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.6"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1+0.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "catch",
+      "type": "nightcheck",
+      "transition": "fade",
+      "title": "Bago matulog 👇",
+      "checks": [
+        {
+          "text": "Full access = can add tasks",
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Check times and assignee",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "Open Todoist to confirm",
+          "at": "c1+2.6"
+        }
+      ],
+      "note": "Claude can make mistakes",
+      "noteAt": "c1+4.0",
+      "captions": [
+        {
+          "say": "Tandaan: kailangan ang Full access para makapag-add si Claude.",
+          "show": "*Full access* para makapag-add."
+        },
+        {
+          "say": "Tapos silipin sa Todoist ang oras at kung sino ang naka-assign, kasi Claude can make mistakes.",
+          "show": "Silipin ang oras at assignee. *Claude can make mistakes.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+4.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the task your home always forgets."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong task ang laging nakakalimutan sa bahay ninyo?",
+          "show": "*Comment the task your home always forgets.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c0+1.6", 0.4],
+    ["pop", "hook.c0+2.2", 0.4],
+    ["pop", "hook.c0+2.8", 0.4],
+    ["pop", "hook.c0+3.4", 0.4],
+    ["stamp", "hook.c1+1.6", 0.5],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["whoosh", "setup-0.15", 0.3],
+    ["pop", "setup.c0+1.2", 0.4],
+    ["pop", "setup.c0+3.4", 0.4],
+    ["pop", "setup.c1+0.4", 0.4],
+    ["pop", "setup.c1+1.8", 0.4],
+    ["pop", "setup.c1+2.8", 0.4],
+    ["pop", "setup.c2+0.2", 0.4],
+    ["pop", "setup.c2+1", 0.4],
+    ["pop", "setup.c2+2", 0.4],
+    ["pop", "setup+0.2", 0.4],
+    ["pop", "setup.c1", 0.4],
+    ["pop", "setup.c1+3.5", 0.4],
+    ["whoosh", "send-0.15", 0.3],
+    ["pop", "send.c0+1.6", 0.4],
+    ["pop", "send.c1+0.2", 0.4],
+    ["pop", "send.c1+0.7", 0.4],
+    ["pop", "send.c1+1.2", 0.4],
+    ["pop", "send.c1+1.7", 0.4],
+    ["pop", "send.c1+2.2", 0.4],
+    ["pop", "send.c1+2.7", 0.4],
+    ["pop", "send.c1+3.2", 0.4],
+    ["pop", "send.c1+3.8", 0.4],
+    ["pop", "send.c2+0.1", 0.4],
+    ["pop", "send.c2+2", 0.4],
+    ["pop", "send+0.2", 0.4],
+    ["whoosh", "result-0.15", 0.3],
+    ["pop", "result.c0+0.8", 0.4],
+    ["pop", "result.c0+2", 0.4],
+    ["pop", "result.c0+3", 0.4],
+    ["pop", "result.c0+3.6", 0.4],
+    ["ding", "result.c1+0.6", 0.3],
+    ["pop", "result+0.2", 0.4],
+    ["pop", "result.c1+0.6", 0.4],
+    ["whoosh", "catch-0.15", 0.3],
+    ["pop", "catch.c0+0.4", 0.4],
+    ["pop", "catch.c1+0.3", 0.4],
+    ["pop", "catch.c1+2.6", 0.4],
+    ["ding", "catch.c1+4", 0.3],
+    ["pop", "catch+0.2", 0.4],
+    ["pop", "catch.c1", 0.4],
+    ["pop", "catch.c1+4", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["pop", "cta.c1", 0.4],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-14",
+    "worksIn": "Claude (Free and up; connect once on claude.ai: Connectors → Todoist (made by Doist) → Connect → log in → choose Full access; then in the Claude iOS/Android app, + → Connectors, Todoist on) + Todoist (free Beginner plan is enough): a personal project shared with your partner, who has their own Todoist account",
+    "sources": [
+      {
+        "title": "Claude help: Use connectors to extend Claude's capabilities (directory connectors for all users incl. Free, on web, desktop and mobile; connected on the web available in iOS/Android; + → Connectors toggle per chat)",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Claude directory: Todoist connector (made by Doist; tools incl. add-tasks, find-project-collaborators, manage-assignments)",
+        "url": "https://claude.com/connectors/todoist"
+      },
+      {
+        "title": "Doist/todoist-ai (the connector's source): add-tasks takes a natural-language dueString and responsibleUser ('me', a name or email; must be a collaborator on the project); assigning notifies the assignee",
+        "url": "https://github.com/Doist/todoist-ai/blob/main/src/tools/add-tasks.ts"
+      },
+      {
+        "title": "Todoist help: Use Todoist in Claude (connect from Claude's directory; Full access vs read-only chosen on the allow screen; read-only can't add tasks; assigning tasks in shared projects supported; review changes)",
+        "url": "https://www.todoist.com/help/articles/use-claude-with-todoist-connector-ANlg7v13q"
+      },
+      {
+        "title": "Todoist help: Collaborate with friends or family (Share → invite by email, invitee can sign up free; one assignee per task; assignees are notified by email or push)",
+        "url": "https://www.todoist.com/help/articles/collaborate-with-friends-or-family-in-todoist-tzkGUy"
+      },
+      {
+        "title": "Todoist help: Usage limits (Beginner plan: up to 5 people in a shared personal project)",
+        "url": "https://www.todoist.com/help/articles/usage-limits-in-todoist-e5rcSY"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Todoist's free plan lets you make a project and share it with your partner (invite by email; they need their own Todoist account, free sign-up)",
+      "The Todoist connector (made by Doist) is in Claude's Connectors directory; Connect, log in, and choose Full access; done once on claude.ai",
+      "Directory connectors work on Claude Free and up; a connector set up on the web is available in the Claude iOS/Android app, turned on per chat with + → Connectors",
+      "With it on, one typed message has Claude add the tasks to the shared Todoist project (add-tasks), each with a time (natural-language due date) and assigned to you or your partner, who must be in the project",
+      "The partner gets a Todoist notification for a task assigned to them (email or push, per their Todoist settings)",
+      "Read-only access can't add tasks; Full access is needed",
+      "Claude can make mistakes, so check the times and assignees in Todoist",
+      "Not claimed: speed, that Claude always gets names right, recurring tasks, reminders on the free plan, ChatGPT, sponsorship; no Todoist logo drawn (name in words only); task rows are labeled Example"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-14",
+      "result": "CONFIRMED WITH FIXES (all applied). All claims true per Claude help 11176164 (directory connectors for all users incl. Free, web to iOS/Android, + → Connectors), the claude.com Todoist listing (made by Doist; add-tasks, find-project-collaborators), the Doist/todoist-ai source (natural-language dueString; responsibleUser must be a project collaborator; assigning notifies the assignee; in a two-person project the other collaborator is the wife, an inference the on-screen check covers) and Todoist help (Full access vs read-only; free sharing by email with free sign-up; Beginner up to 5 people per personal project; assignees notified by email or push), checked through search snippets because todoist.com is blocked from this network. Fixes applied: narration says 'may Todoist notification' instead of promising a push on her phone; the ping label reads 'Todoist ni misis'. Rules pass: Claude named, no ChatGPT, no medical, no tease, comment question then And follow the diary., caption story 256 chars with the exact on-screen prompt, no speed or accuracy claims."
+    }
+  }
+}
