@@ -543,6 +543,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep118 (#18, Spotify connector focus playlist) | `vibelist`, `shnscroll`, `cablelink`, `vibeprompt`, `finetags` |
 | ep119 (#19, Todoist connector: tomorrow's tasks, assigned) | `twominds`, `twosetup`, `nightsend`, `assignlist`, `nightcheck` |
 | ep120 (#20, Canva connector: monthsary card) | `mcardq`, `linkonce`, `brewsend`, `optpick`, `exportduo` |
+| ep121 (#21, baby book PDF from an interview) | `printpage`, `capswitch`, `bookprompt`, `qaloop`, `pdfdrop` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -1916,6 +1917,76 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "export", "type": "exportduo", "title": "Export it 👇", "outs": [{"fmt": "PNG", "use": "Family group chat"}, {"fmt": "PDF", "use": "Print it"}],
  "notes": ["Uses your Canva AI allowance"], "captions": ["PNG or PDF.", "Allowance."]}
+```
+
+#### `printpage`: result first; a printer prints a page whose rows tick in, a dusty blank baby book with a cobweb, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `title` | The printed page's title, up to 18 characters. |
+| `rows` | 2 to 4 rows up to 22 characters (strings or `{"text", "at"}`), each with a green tick. |
+| `book`, `bookAt` | Optional blank book label (up to 14 characters, "0 pages filled" under it); dust puffs at `bookAt`. |
+| `stamp`, `stampAt` | Optional stamp, up to 12 characters. |
+
+```json
+{"id": "hook", "type": "printpage", "title": "Kyra · Months 1–2", "rows": ["First smile", "First visitor"],
+ "book": "Baby Book", "stamp": "1 CHAT", "captions": ["Printed.", "Still blank."]}
+```
+
+#### `capswitch`: turn it on; a phone settings screen, path rows light up, a toggle row's switch is tapped on, chips
+
+| Field | Meaning |
+| --- | --- |
+| `path` | 2 to 4 menu steps up to 14 characters (strings or `{"text", "at"}`). |
+| `toggle`, `onAt` | The toggle row label (up to 34 characters, wraps to 2 lines) and when a finger flips it on. |
+| `chips` | Optional, 0 to 2 chips up to 32 characters (the first amber). |
+
+```json
+{"id": "setup", "type": "capswitch", "path": ["☰ Menu", "Settings", "Capabilities"],
+ "toggle": "Code execution and file creation", "chips": ["✅ Free plan, iOS and Android"], "captions": ["Settings.", "Free."]}
+```
+
+#### `bookprompt`: the ask at night; a moonlit window, a crib with z's, a phone whose mic pulses, the prompt writes in, a highlighter, Send
+
+| Field | Meaning |
+| --- | --- |
+| `time` | Optional time chip, up to 10 characters. |
+| `micAt` | Optional: when the mic is tapped (it pulses until Send). |
+| `prompt` | 2 to 7 lines up to 30 characters (strings or `{"text", "at"}`). |
+| `mark`, `markAt` | Optional: one of the prompt lines, swept by a yellow highlighter. |
+| `sendAt` | Optional: when Send is tapped. |
+
+```json
+{"id": "ask", "type": "bookprompt", "time": "9:40 PM", "prompt": ["Interview me for my baby's", "baby book.", "Ask one question at a time,"],
+ "mark": "Ask one question at a time,", "captions": ["Tap the mic.", "Say this.", "Tip."]}
+```
+
+#### `qaloop`: the interview; Claude's question bubbles, a mic pulses, the dictated answer lands, progress dots fill, a done chip
+
+| Field | Meaning |
+| --- | --- |
+| `pairs` | 2 or 3 `{"q", "a", "at"?, "answerAt"?}`: question and answer up to 28 characters each. |
+| `total` | Optional number of dots, 2 to 9 (default: the number of pairs); the rest fill at `doneAt`. |
+| `done`, `doneAt` | Optional done chip, up to 24 characters. |
+
+```json
+{"id": "interview", "type": "qaloop", "total": 5, "pairs": [{"q": "What was her first smile?", "a": "Week six, during my song"},
+ {"q": "Who visited her first?", "a": "Lola, with a pink blanket"}], "done": "✅ 5 of 5 answered", "captions": ["Ask.", "Done."]}
+```
+
+#### `pdfdrop`: the file; a PDF card drops into the chat, Download is tapped, the page unfolds (sections, a photo box), pills and notes
+
+| Field | Meaning |
+| --- | --- |
+| `file` | The file name, up to 26 characters. `downloadAt`: when Download is tapped. |
+| `title`, `photo` | Optional page title (up to 18) and photo-box label (up to 14, default "photo here"). |
+| `sections` | 2 to 4 section headings up to 16 characters (strings or `{"text", "at"}`). |
+| `outs` | Optional, 0 to 2 action pills up to 14 characters. |
+| `notes` | Optional, 0 to 2 strips up to 30 characters (the first amber). |
+
+```json
+{"id": "pdf", "type": "pdfdrop", "file": "kyra-months-1-2.pdf", "title": "Kyra · Months 1–2", "sections": ["First smile", "First visitor"],
+ "outs": ["🖨 Print", "📁 Save"], "notes": ["Check names and dates"], "captions": ["Download.", "Check."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

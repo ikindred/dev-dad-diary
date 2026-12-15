@@ -1,0 +1,517 @@
+{
+  "number": 121,
+  "title": "AI Dad Hack #21: The blank baby book, filled in one chat. Claude interviews you, then makes the PDF",
+  "series": "adh",
+  "seriesNumber": 21,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Blank baby book? *1 chat.*",
+    "note": "Claude Free · PDF file"
+  },
+  "caption": "Two months in, Kyra's baby book from the shower was still blank. After she slept, Claude interviewed me one question at a time, then made a one-page PDF I could print. Free plan, on my phone.\n\nPrompt:\n\"Interview me for my baby's baby book. Ask one question at a time, five questions in total. Then make a one-page PDF of my answers, with a box for a photo.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "printpage",
+      "title": "Kyra · Months 1–2",
+      "rows": [
+        {
+          "text": "First smile",
+          "at": 1.6
+        },
+        {
+          "text": "First visitor",
+          "at": 2.1
+        },
+        {
+          "text": "Calming sound",
+          "at": 2.6
+        }
+      ],
+      "book": "Baby Book",
+      "bookAt": "c1",
+      "stamp": "1 CHAT",
+      "stampAt": "c2+0.8",
+      "captions": [
+        {
+          "say": "[warm] Ito ang baby book page ni Kyra, months one and two, printed tonight.",
+          "show": "Kyra's baby book page, *printed tonight.*"
+        },
+        {
+          "say": "'Yung baby book from the shower? Blank pa rin.",
+          "show": "The shower baby book? *Still blank.*"
+        },
+        {
+          "say": "So I let Claude interview me, then it made the PDF.",
+          "show": "*Claude interviewed me.* Then made the PDF."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+0.8"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+0.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "capswitch",
+      "transition": "fade",
+      "path": [
+        {
+          "text": "☰ Menu",
+          "at": "c0+0.8"
+        },
+        {
+          "text": "Settings",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "Capabilities",
+          "at": "c0+2.0"
+        }
+      ],
+      "toggle": "Code execution and file creation",
+      "onAt": "c0+3.6",
+      "chips": [
+        {
+          "text": "New look: Create and edit files",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "✅ Free plan, iOS and Android",
+          "at": "c1+1.6"
+        }
+      ],
+      "captions": [
+        {
+          "say": "First, sa Claude app: Settings, Capabilities, then Code execution and file creation, on.",
+          "show": "Settings → Capabilities → *file creation, on.*"
+        },
+        {
+          "say": "On by default na 'to, and it works on the free plan.",
+          "show": "On by default. *Free plan, on your phone.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "bookprompt",
+      "transition": "fade",
+      "time": "9:40 PM",
+      "micAt": "c0+1.0",
+      "prompt": [
+        {
+          "text": "Interview me for my baby's",
+          "at": "c1+0.1"
+        },
+        {
+          "text": "baby book.",
+          "at": "c1+1.0"
+        },
+        {
+          "text": "Ask one question at a time,",
+          "at": "c1+1.6"
+        },
+        {
+          "text": "five questions in total.",
+          "at": "c1+2.6"
+        },
+        {
+          "text": "Then make a one-page PDF",
+          "at": "c1+3.6"
+        },
+        {
+          "text": "of my answers, with a box",
+          "at": "c1+4.6"
+        },
+        {
+          "text": "for a photo.",
+          "at": "c1+5.4"
+        }
+      ],
+      "mark": "Ask one question at a time,",
+      "markAt": "c2+0.3",
+      "sendAt": "c2+2.4",
+      "captions": [
+        {
+          "say": "Pagkatulog niya, tap the mic and say this.",
+          "show": "After she sleeps: *tap the mic.*"
+        },
+        {
+          "say": "Interview me for my baby's baby book. Ask one question at a time, five questions in total. Then make a one-page PDF with a box for a photo.",
+          "show": "*Interview me.* Five questions, *one at a time.*"
+        },
+        {
+          "say": "Tip: one question at a time, para kwento ang sagot mo, hindi listahan.",
+          "show": "Tip: *one at a time* gets real stories."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.0"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+2.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "type": "qaloop",
+      "transition": "fade",
+      "total": 5,
+      "pairs": [
+        {
+          "q": "What was her first smile?",
+          "a": "Week six, during my song",
+          "at": 0.5,
+          "answerAt": "c0+2.6"
+        },
+        {
+          "q": "Who visited her first?",
+          "a": "Lola, with a pink blanket",
+          "at": "c0+3.6",
+          "answerAt": "c0+5.0"
+        },
+        {
+          "q": "What sound calms her?",
+          "a": "The electric fan, really",
+          "at": "c1+0.1",
+          "answerAt": "c1+1.2"
+        }
+      ],
+      "done": "✅ 5 of 5 answered",
+      "doneAt": "c1+2.2",
+      "captions": [
+        {
+          "say": "Claude asks: what was her first smile? Tap the mic and answer in English, like you're telling a friend.",
+          "show": "Answer by mic, *in English.*"
+        },
+        {
+          "say": "Five answers later, tapos na ang interview.",
+          "show": "Five answers. *Interview done.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+2.6"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "pdf",
+      "type": "pdfdrop",
+      "transition": "fade",
+      "file": "kyra-months-1-2.pdf",
+      "title": "Kyra · Months 1–2",
+      "sections": [
+        {
+          "text": "First smile",
+          "at": "c0+2.0"
+        },
+        {
+          "text": "First visitor",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Calming sound",
+          "at": "c0+3.2"
+        }
+      ],
+      "photo": "photo here",
+      "downloadAt": "c0+1.2",
+      "outs": [
+        {
+          "text": "🖨 Print",
+          "at": "c0+4.4"
+        },
+        {
+          "text": "📁 Save",
+          "at": "c0+5.0"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Check names and dates",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "Uses more of your limit",
+          "at": "c1+3.0"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Then a PDF lands in the chat. Tap Download, it opens in your phone's preview to print or save.",
+          "show": "Tap *Download* → print or save it."
+        },
+        {
+          "say": "Check names and dates, kasi Claude can make mistakes. File creation also uses more of your usage limit.",
+          "show": "*Check names and dates.* Uses more of your limit."
+        },
+        {
+          "say": "One page every monthsary, and by her first birthday, twelve pages na.",
+          "show": "One page a month = *twelve by her first birthday.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment your baby's best first so far."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: ano ang best first ng baby mo so far?",
+          "show": "*Comment your baby's best first so far.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+1.6", 0.4],
+    ["pop", "hook+2.1", 0.4],
+    ["pop", "hook+2.6", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c2+0.8", 0.5],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook.c2+0.8", 0.4],
+    ["whoosh", "setup-0.15", 0.3],
+    ["pop", "setup.c0+0.8", 0.4],
+    ["pop", "setup.c0+1.4", 0.4],
+    ["pop", "setup.c0+2", 0.4],
+    ["pop", "setup.c0+3.6", 0.4],
+    ["pop", "setup.c1+0.2", 0.4],
+    ["pop", "setup.c1+1.6", 0.4],
+    ["pop", "setup+0.2", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask.c0+1", 0.4],
+    ["pop", "ask.c1+0.1", 0.4],
+    ["pop", "ask.c1+1", 0.4],
+    ["pop", "ask.c1+1.6", 0.4],
+    ["pop", "ask.c1+2.6", 0.4],
+    ["pop", "ask.c1+3.6", 0.4],
+    ["pop", "ask.c1+4.6", 0.4],
+    ["pop", "ask.c1+5.4", 0.4],
+    ["pop", "ask.c2+0.3", 0.4],
+    ["pop", "ask.c2+2.4", 0.4],
+    ["pop", "ask+0.2", 0.4],
+    ["pop", "ask.c1+2", 0.4],
+    ["pop", "ask.c2", 0.4],
+    ["whoosh", "interview-0.15", 0.3],
+    ["pop", "interview+0.5", 0.4],
+    ["pop", "interview.c0+2.6", 0.4],
+    ["pop", "interview.c0+3.6", 0.4],
+    ["pop", "interview.c0+5", 0.4],
+    ["pop", "interview.c1+0.1", 0.4],
+    ["pop", "interview.c1+1.2", 0.4],
+    ["pop", "interview.c1+2.2", 0.4],
+    ["pop", "interview+0.2", 0.4],
+    ["whoosh", "pdf-0.15", 0.3],
+    ["pop", "pdf.c0+2", 0.4],
+    ["pop", "pdf.c0+2.6", 0.4],
+    ["pop", "pdf.c0+3.2", 0.4],
+    ["pop", "pdf.c0+1.2", 0.4],
+    ["pop", "pdf.c0+4.4", 0.4],
+    ["pop", "pdf.c0+5", 0.4],
+    ["pop", "pdf.c1+0.3", 0.4],
+    ["pop", "pdf.c1+3", 0.4],
+    ["pop", "pdf+0.2", 0.4],
+    ["pop", "pdf.c1", 0.4],
+    ["pop", "pdf.c2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["pop", "cta.c1", 0.4],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-15",
+    "worksIn": "Claude app on iOS or Android (Free and up) with Code execution and file creation on (Settings → Capabilities; on by default; newer layout calls it Create and edit files); dictation with the mic; the PDF downloads in the chat",
+    "sources": [
+      {
+        "title": "Claude help: Create and edit files with Claude (Free, Pro, Max, Ultra, Team, Enterprise; web, desktop and mobile; Settings > Capabilities toggle, on by default; .xlsx, .pptx, .docx and PDF; Download opens the system preview on mobile; uses more of your usage limits)",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "Claude help: Use dictation on Claude Mobile (all plans incl. Free; mic on the right of the chat input; no Tagalog)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Code execution and file creation works on the Claude Free plan and up, on web, desktop and the iOS/Android app",
+      "On the phone it is in the side menu → Settings → Capabilities; the toggle is Code execution and file creation (Create and edit files in the newer layout), and it is on by default",
+      "Claude can create PDF files (also Word, Excel, PowerPoint) and the file appears in the chat",
+      "On mobile, tapping Download opens the file in the phone's system preview or another app; printing or saving is done from there with the phone's own options",
+      "File creation uses more of your plan's usage limits than regular chats",
+      "The mic in the Claude app is dictation, on all plans including Free (mic on the right of the chat input); dictation has no Tagalog, so the video says to answer in English and shows English on screen",
+      "Claude can be asked to interview you one question at a time and to put the answers in a one-page PDF with an empty box for a photo (ordinary instructions in the prompt)",
+      "Claude can make mistakes, so check names and dates",
+      "Not claimed: that Claude places your photos in the PDF, print services, a fixed layout, speed, ChatGPT; one page a month gives twelve pages by the first birthday is simple counting"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-15",
+      "result": "CONFIRMED WITH FIXES (applied). A separate agent fetched Claude help 12111783 (.md): file creation is available to all users incl. Free on web, desktop and Claude Mobile; enabled by default for Free, Pro, Max, Ultra; mobile path: side menu → gear → Settings → Capabilities → Code execution and file creation (called Create and edit files in the updated layout); Claude can create .xlsx, .pptx, .docx and PDF, downloaded from the conversation; on Claude Mobile, Download opens the file in the system preview or a separate app; file creation uses more of your limit. Claude help 10065434: dictation on all plans, mic on the right of the chat input, Tagalog not supported. Claude help 8525154: Claude can make mistakes. Interview one question at a time, one-page layout and an empty photo box are ordinary prompt instructions; nothing claims Claude places photos. Fixes applied: comment line reworded to match the on-screen ask ('ano ang best first ng baby mo so far?'); setup line shortened ('On by default na 'to, and it works on the free plan.'); 'ready to print or save' → 'opens in your phone's preview to print or save'; added 'answer in English' (dictation has no Tagalog). Script check: three clear takeaways, ~80/20 English-leading Taglish, no digits or bare URLs in the spoken text, Kyra she/her, comment ask then And follow the diary., caption story 191 characters with the exact on-screen prompt."
+    }
+  }
+}

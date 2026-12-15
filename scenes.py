@@ -42,7 +42,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard",
                "toothmyth", "droolbib", "toothtime", "nocause", "gumsigns", "coolring", "toothalarm", "toothrefs", "smilecard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
-               "mcardq", "linkonce", "brewsend", "optpick", "exportduo"]
+               "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
+               "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -255,6 +256,11 @@ REQUIRED = {
     "brewsend": ["prompt"],
     "optpick": ["options", "pick"],
     "exportduo": ["outs"],
+    "printpage": ["title", "rows"],
+    "capswitch": ["path", "toggle"],
+    "bookprompt": ["prompt"],
+    "qaloop": ["pairs"],
+    "pdfdrop": ["file", "sections"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -279,6 +285,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "optpick.badge": 26, "optpick.edit": 26,
     "exportduo.title": 24, "exportduo.outs": (2, 2), "exportduo.fmt": 5, "exportduo.use": 18, "exportduo.notes": (0, 3),
     "exportduo.note": 30,
+    "printpage.title": 18, "printpage.rows": (2, 4), "printpage.row": 22, "printpage.book": 14, "printpage.stamp": 12,
+    "capswitch.path": (2, 4), "capswitch.step": 14, "capswitch.toggle": 34, "capswitch.chips": (0, 2), "capswitch.chip": 32,
+    "bookprompt.time": 10, "bookprompt.prompt": (2, 7), "bookprompt.line": 30, "bookprompt.mark": 30,
+    "qaloop.pairs": (2, 3), "qaloop.q": 28, "qaloop.a": 28, "qaloop.total": 9, "qaloop.done": 24,
+    "pdfdrop.file": 26, "pdfdrop.title": 18, "pdfdrop.sections": (2, 4), "pdfdrop.section": 16, "pdfdrop.photo": 14,
+    "pdfdrop.outs": (0, 2), "pdfdrop.out": 14, "pdfdrop.notes": (0, 2), "pdfdrop.note": 30,
     "twominds.pov": 26, "twominds.who": 10, "twominds.items": (2, 4), "twominds.item": 14, "twominds.stamp": 12,
     "twosetup.cols": (2, 2), "twosetup.head": 18, "twosetup.steps": (1, 3), "twosetup.step": 22, "twosetup.chips": (0, 2),
     "twosetup.chip": 30, "twosetup.badge": 20,
@@ -3127,6 +3139,65 @@ def check_smilecard(scene, c):
     _items(scene, c, "lines", LIMITS["smilecard.lines"], LIMITS["smilecard.line"], "*amber* markup")
 
 
+# ---------- AI Dad Hack #21 (ep121, baby book PDF from an interview): printpage, capswitch, bookprompt, qaloop, pdfdrop ----------
+def check_printpage(scene, c):
+    """Result first: a doodle printer prints a page (title, 2 to 4 rows tick in), the page slides out; a dusty, blank
+    baby book (book, bookAt) sits beside it with cobwebs; an optional stamp (stampAt)."""
+    c.text(scene, "title", "", LIMITS["printpage.title"])
+    _line_items(c, scene, "rows", LIMITS["printpage.rows"], LIMITS["printpage.row"])
+    c.text(scene, "book", "", LIMITS["printpage.book"], required=False)
+    c.text(scene, "stamp", "", LIMITS["printpage.stamp"], required=False)
+
+
+def check_capswitch(scene, c):
+    """Turn it on: a phone settings screen; the menu path (2 to 4 steps) lights row by row, then a big toggle row
+    (toggle) slides in and its switch flips on (onAt); 0 to 2 chips below (the first amber)."""
+    _line_items(c, scene, "path", LIMITS["capswitch.path"], LIMITS["capswitch.step"])
+    c.text(scene, "toggle", "", LIMITS["capswitch.toggle"])
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["capswitch.chips"], LIMITS["capswitch.chip"])
+
+
+def check_bookprompt(scene, c):
+    """The ask at night: a dark window with a moon and twinkling stars, a phone whose mic is tapped (micAt) and pulses;
+    the prompt (2 to 7 lines) writes in, a highlighter sweeps the key line (mark, markAt), Send (sendAt)."""
+    c.text(scene, "time", "", LIMITS["bookprompt.time"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["bookprompt.prompt"], LIMITS["bookprompt.line"])
+    c.text(scene, "mark", "", LIMITS["bookprompt.mark"], required=False)
+    mark = scene.get("mark")
+    lines = [x.get("text") if isinstance(x, dict) else x for x in scene.get("prompt") or []]
+    if is_text(mark) and mark not in lines:
+        c.error("mark", "must be one of the prompt lines (it is the line the highlighter sweeps)")
+
+
+def check_qaloop(scene, c):
+    """The interview: 2 or 3 question bubbles from Claude, each answered by a dictated bubble (a mic pulses first);
+    progress dots fill toward total (e.g. 5); an optional done chip (done, doneAt)."""
+    for i, p in enumerate(c.entries(scene, "pairs", "", LIMITS["qaloop.pairs"])):
+        if not isinstance(p, dict):
+            c.error(f"pairs[{i}]", "must be an object with q and a")
+            continue
+        c.text(p, "q", f"pairs[{i}].", LIMITS["qaloop.q"])
+        c.text(p, "a", f"pairs[{i}].", LIMITS["qaloop.a"])
+    total = scene.get("total")
+    if total is not None and not (isinstance(total, int) and not isinstance(total, bool) and 2 <= total <= LIMITS["qaloop.total"]):
+        c.error("total", f"must be a whole number from 2 to {LIMITS['qaloop.total']}")
+    c.text(scene, "done", "", LIMITS["qaloop.done"], required=False)
+
+
+def check_pdfdrop(scene, c):
+    """The file: a PDF file card drops into the chat (file), Download is tapped (downloadAt) and the page unfolds into a
+    preview (title, 2 to 4 section bars, a dashed photo box); 0 to 2 action pills (outs); 0 to 2 note strips (notes)."""
+    c.text(scene, "file", "", LIMITS["pdfdrop.file"])
+    c.text(scene, "title", "", LIMITS["pdfdrop.title"], required=False)
+    _line_items(c, scene, "sections", LIMITS["pdfdrop.sections"], LIMITS["pdfdrop.section"])
+    c.text(scene, "photo", "", LIMITS["pdfdrop.photo"], required=False)
+    if "outs" in scene:
+        _line_items(c, scene, "outs", LIMITS["pdfdrop.outs"], LIMITS["pdfdrop.out"])
+    if "notes" in scene:
+        _line_items(c, scene, "notes", LIMITS["pdfdrop.notes"], LIMITS["pdfdrop.note"])
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -3169,6 +3240,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "vibelist": check_vibelist, "shnscroll": check_shnscroll, "cablelink": check_cablelink, "vibeprompt": check_vibeprompt, "finetags": check_finetags,
           "twominds": check_twominds, "twosetup": check_twosetup, "nightsend": check_nightsend, "assignlist": check_assignlist, "nightcheck": check_nightcheck,
           "mcardq": check_mcardq, "linkonce": check_linkonce, "brewsend": check_brewsend, "optpick": check_optpick, "exportduo": check_exportduo,
+          "printpage": check_printpage, "capswitch": check_capswitch, "bookprompt": check_bookprompt, "qaloop": check_qaloop, "pdfdrop": check_pdfdrop,
           "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard}
 
 
