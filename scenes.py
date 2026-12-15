@@ -43,7 +43,8 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "toothmyth", "droolbib", "toothtime", "nocause", "gumsigns", "coolring", "toothalarm", "toothrefs", "smilecard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
-               "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop"]
+               "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
+               "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
 # Optional on every scene. Unset ones are filled by build.assign_looks so no two scenes of an episode share one
@@ -70,6 +71,7 @@ BGS = {  # light decoration on the dotted paper, drifting slowly
 
 # Keys every scene of a type must have. The four original types are only checked for presence.
 REQUIRED = {
+    "triblame": ["ask", "who", "says"], "tapgrid": ["title", "btns"], "triphone": ["phones", "events"],
     "hook": ["headline", "command", "termAt", "typeAt"],
     "day": ["headline", "lanes", "sleep"],
     "app": ["headline", "name", "sub", "buttons", "taps", "parents", "parentsAt", "bubble"],
@@ -277,6 +279,10 @@ REQUIRED = {
     "finetags": ["tags"],
 }
 LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowed entry counts
+    "triblame.ask": 30, "triblame.name": 8, "triblame.say": 22, "triblame.stamp": 14,
+    "tapgrid.title": 22, "tapgrid.btns": (2, 4), "tapgrid.icon": 2, "tapgrid.label": 10, "tapgrid.log": 22, "tapgrid.stamp": 10,
+    "triphone.hub": 10, "triphone.name": 8, "triphone.events": (1, 4), "triphone.icon": 2, "triphone.text": 12, "triphone.time": 8,
+    "triphone.stamp": 22,
     "mcardq.ask": (1, 2), "mcardq.line": 24, "mcardq.card": 16, "mcardq.clock": 12, "mcardq.stamp": 14,
     "linkonce.site": 16, "linkonce.steps": (3, 6), "linkonce.step": 14, "linkonce.signin": 22, "linkonce.done": 18,
     "linkonce.chips": (0, 2), "linkonce.chip": 28,
@@ -3198,6 +3204,71 @@ def check_pdfdrop(scene, c):
         _line_items(c, scene, "notes", LIMITS["pdfdrop.notes"], LIMITS["pdfdrop.note"])
 
 
+# ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
+FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
+
+
+def _family(c, scene, key, limit):
+    """Exactly three {"name", "look"} people (look: man, woman, lola or lolo)."""
+    who = scene.get(key)
+    if not isinstance(who, list) or len(who) != 3:
+        c.error(key, 'must be exactly three people like {"name": "Papa", "look": "man"}')
+        return
+    for i, w in enumerate(who):
+        if not isinstance(w, dict):
+            c.error(f"{key}[{i}]", 'must be an object like {"name": "Lola", "look": "lola"}')
+            continue
+        c.text(w, "name", f"{key}[{i}].", limit)
+        if w.get("look") not in FAMILY_LOOKS:
+            c.error(f"{key}[{i}].look", f"must be one of {list(FAMILY_LOOKS)}")
+
+
+def check_triblame(scene, c):
+    """A three-way blame hook: the question rises, three family tiles (dad, mom, grandma) land, each one's line pops as a
+    speech bubble under them (says[i] belongs to who[i]) while a pointing hand flies to the next tile, then a stamp."""
+    c.text(scene, "ask", "", LIMITS["triblame.ask"])
+    _family(c, scene, "who", LIMITS["triblame.name"])
+    says = scene.get("says")
+    if not isinstance(says, list) or len(says) != 3:
+        c.error("says", "must be exactly three lines, one per person in who")
+    else:
+        _line_items(c, scene, "says", (3, 3), LIMITS["triblame.say"])
+    c.text(scene, "stamp", "", LIMITS["triblame.stamp"], required=False)
+
+
+def check_tapgrid(scene, c):
+    """One-tap logging: a phone with a 2x2 grid of big buttons; at each button's beat a finger taps it, it squishes and
+    fills, a ripple rings out and its log row drops into the list under the grid; an optional stamp."""
+    c.text(scene, "title", "", LIMITS["tapgrid.title"])
+    for i, b in enumerate(c.entries(scene, "btns", "", LIMITS["tapgrid.btns"])):
+        if not isinstance(b, dict):
+            c.error(f"btns[{i}]", 'must be an object like {"icon": "💧", "label": "Pee", "at": "c1"}')
+            continue
+        c.text(b, "icon", f"btns[{i}].", LIMITS["tapgrid.icon"])
+        c.text(b, "label", f"btns[{i}].", LIMITS["tapgrid.label"])
+        c.text(b, "log", f"btns[{i}].", LIMITS["tapgrid.log"], required=False)
+    c.text(scene, "who", "", LIMITS["triphone.name"], required=False)
+    c.text(scene, "stamp", "", LIMITS["tapgrid.stamp"], required=False)
+
+
+def check_triphone(scene, c):
+    """Live sync: a database hub on top, wired to three family phones; at each event's beat the sender's phone logs the
+    row, a data packet zips up its wire to the hub, the hub pulses, two packets fan out to the other phones and the row
+    lands on both with the sender's name and time; an optional stamp."""
+    c.text(scene, "hub", "", LIMITS["triphone.hub"], required=False)
+    _family(c, scene, "phones", LIMITS["triphone.name"])
+    for i, e in enumerate(c.entries(scene, "events", "", LIMITS["triphone.events"])):
+        if not isinstance(e, dict):
+            c.error(f"events[{i}]", 'must be an object like {"from": 2, "icon": "💩", "text": "Poop", "time": "2:14 PM"}')
+            continue
+        if e.get("from") not in (0, 1, 2):
+            c.error(f"events[{i}].from", "must be 0, 1 or 2 (which phone sends it)")
+        c.text(e, "icon", f"events[{i}].", LIMITS["triphone.icon"])
+        c.text(e, "text", f"events[{i}].", LIMITS["triphone.text"])
+        c.text(e, "time", f"events[{i}].", LIMITS["triphone.time"])
+    c.text(scene, "stamp", "", LIMITS["triphone.stamp"], required=False)
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -3241,7 +3312,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "twominds": check_twominds, "twosetup": check_twosetup, "nightsend": check_nightsend, "assignlist": check_assignlist, "nightcheck": check_nightcheck,
           "mcardq": check_mcardq, "linkonce": check_linkonce, "brewsend": check_brewsend, "optpick": check_optpick, "exportduo": check_exportduo,
           "printpage": check_printpage, "capswitch": check_capswitch, "bookprompt": check_bookprompt, "qaloop": check_qaloop, "pdfdrop": check_pdfdrop,
-          "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard}
+          "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard,
+          "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 
 def validate(scene):

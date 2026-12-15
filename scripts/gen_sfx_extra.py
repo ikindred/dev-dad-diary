@@ -1,4 +1,4 @@
-"""Synthesizes the extra sound effects (rattle, boing, sparkle, stamp, tock) into template/assets/sfx/.
+"""Synthesizes the extra sound effects (rattle, boing, sparkle, stamp, tock, zip, blip) into template/assets/sfx/.
 Deterministic (fixed seed). Run: python3 scripts/gen_sfx_extra.py"""
 import wave
 from pathlib import Path
@@ -77,7 +77,29 @@ def tock():  # lower, woody partner to `tick`, so a clock reads tick-tock
     return (np.sin(2 * np.pi * 620 * t) + 0.4 * np.sin(2 * np.pi * 1180 * t)) * env(len(t), 0.0008, 0.018)
 
 
+def zip_():  # a data packet leaving: a fast rising digital chirp with a soft airy tail
+    t = t_(0.35)
+    f = 500 + 2600 * (t / 0.35) ** 1.6
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = (np.sin(ph) + 0.3 * np.sign(np.sin(ph * 0.5))) * env(len(t), 0.003, 0.11)
+    air = bandpass(np.random.default_rng(31).standard_normal(len(t)), 3000, 9000) * env(len(t), 0.02, 0.08) * 0.25
+    return tone + air
+
+
+def blip():  # a data packet landing: two quick bright tones, like a soft notification
+    buf = np.zeros(int(SR * 0.4))
+    for at, hz in [(0.0, 1046.5), (0.08, 1568)]:
+        t = t_(0.28)
+        place(buf, (np.sin(2 * np.pi * hz * t) + 0.25 * np.sin(2 * np.pi * hz * 2 * t)) * env(len(t), 0.002, 0.06), at)
+    return buf
+
+
+EXTRA = [("zip", zip_), ("blip", blip)]  # separate generator, so adding them never changes the older files
+
 if __name__ == "__main__":
     for name, fn in [("rattle", rattle), ("boing", boing), ("sparkle", sparkle), ("stamp", stamp), ("tock", tock)]:
+        save(name, fn())
+        print("wrote", name)
+    for name, fn in EXTRA:
         save(name, fn())
         print("wrote", name)

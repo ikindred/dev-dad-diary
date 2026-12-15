@@ -1,0 +1,346 @@
+{
+  "number": 5,
+  "title": "Sino'ng huling nagpalit? So I'm syncing the whole family",
+  "series": "tt",
+  "seriesNumber": 5,
+  "caption": "Papa, Mama, Lola. Iisang baby, tatlong taga-bantay, walang alam kung sino'ng huling nagpalit. AAP: breastfed newborns feed 8 to 12 times a day, and by the end of week one, 6+ wet diapers. Kaya sa Tiny Toes, one tap per feed, pee, poop or diaper change, and it syncs live to the whole family with the name and time. Lola joins with one email invite.\n\nHealthy newborns. Questions about feeds or diapers? Ask your pedia.\n\nSa inyo, sino ang taga-palit ng diaper? Comment below.\n\n#devdaddiaryph",
+  "thumbnail": {
+    "headline": "Sino'ng huling _nagpalit?_",
+    "command": "db.listen(kyra)",
+    "cards": [
+      [
+        "Papa",
+        "synced"
+      ],
+      [
+        "Mama",
+        "synced"
+      ],
+      [
+        "Lola",
+        "synced"
+      ]
+    ],
+    "note": "One tap, everyone sees it"
+  },
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["boing", "hook.c1+0.4", 0.4],
+    ["pop", "hook.c2", 0.4],
+    ["boing", "hook.c2+0.4", 0.4],
+    ["pop", "hook.c3", 0.4],
+    ["boing", "hook.c3+0.4", 0.4],
+    ["stamp", "hook.c4", 0.5],
+    ["whoosh", "fact-0.15", 0.3],
+    ["ding", "fact.c0", 0.3],
+    ["pop", "fact.c1", 0.4],
+    ["pop", "fact.c2", 0.4],
+    ["pop", "fact.c4", 0.4],
+    ["whoosh", "tap-0.15", 0.3],
+    ["key", "tap.c1", 0.45],
+    ["pop", "tap.c1+0.18", 0.4],
+    ["key", "tap.c1+0.7", 0.45],
+    ["pop", "tap.c1+0.88", 0.4],
+    ["key", "tap.c1+1.4", 0.45],
+    ["pop", "tap.c1+1.58", 0.4],
+    ["key", "tap.c2", 0.45],
+    ["pop", "tap.c2+0.18", 0.4],
+    ["stamp", "tap.c3+0.6", 0.5],
+    ["whoosh", "sync-0.15", 0.3],
+    ["key", "sync.c1", 0.45],
+    ["zip", "sync.c1+0.1", 0.4],
+    ["sparkle", "sync.c1+0.55", 0.35],
+    ["zip", "sync.c1+0.65", 0.4],
+    ["blip", "sync.c1+1.1", 0.45],
+    ["ding", "sync.c1+1.15", 0.2],
+    ["key", "sync.c3", 0.45],
+    ["zip", "sync.c3+0.1", 0.4],
+    ["sparkle", "sync.c3+0.55", 0.35],
+    ["zip", "sync.c3+0.65", 0.4],
+    ["blip", "sync.c3+1.1", 0.45],
+    ["ding", "sync.c3+1.15", 0.2],
+    ["key", "sync.c4", 0.45],
+    ["zip", "sync.c4+0.1", 0.4],
+    ["sparkle", "sync.c4+0.55", 0.35],
+    ["zip", "sync.c4+0.65", 0.4],
+    ["blip", "sync.c4+1.1", 0.45],
+    ["ding", "sync.c4+1.15", 0.2],
+    ["stamp", "sync.c5", 0.5],
+    ["whoosh", "invite-0.15", 0.3],
+    ["pop", "invite.c1", 0.4],
+    ["pop", "invite.c2", 0.4],
+    ["whoosh", "dev-0.15", 0.3],
+    ["pop", "dev.c0+0.3", 0.4],
+    ["pop", "dev.c0+0.6", 0.4],
+    ["pop", "dev.c1", 0.4],
+    ["pop", "dev.c2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "triblame",
+      "ask": "Sino'ng huling *nagpalit?*",
+      "who": [
+        {
+          "name": "Papa",
+          "look": "man"
+        },
+        {
+          "name": "Mama",
+          "look": "woman"
+        },
+        {
+          "name": "Lola",
+          "look": "lola"
+        }
+      ],
+      "says": [
+        {
+          "text": "Akala ko ikaw?",
+          "at": "c1"
+        },
+        {
+          "text": "Ako? Si Lola yata.",
+          "at": "c2"
+        },
+        {
+          "text": "Kanina pa 'yan, iho.",
+          "at": "c3"
+        }
+      ],
+      "stamp": "Walang alam 🤷",
+      "stampAt": "c4",
+      "captions": [
+        {
+          "say": "[chuckles] Sino'ng huling nagpalit ng diaper?",
+          "show": "Sino'ng huling nagpalit ng diaper?"
+        },
+        "Ako: akala ko ikaw?",
+        "Mama: ako? Si Lola yata.",
+        "Lola: kanina pa 'yan, iho.",
+        "Three people, one baby, *zero idea.*"
+      ]
+    },
+    {
+      "id": "fact",
+      "type": "ruleof3",
+      "title": "ISANG ARAW",
+      "note": "Healthy newborn, AAP numbers",
+      "noteAt": "c0",
+      "tiles": [
+        {
+          "big": "8+",
+          "label": "FEEDS",
+          "at": "c1"
+        },
+        {
+          "big": "6+",
+          "label": "WET DIAPERS",
+          "at": "c2"
+        },
+        {
+          "big": "3",
+          "label": "TAGA-BANTAY",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP",
+      "srcAt": "c1",
+      "captions": [
+        "Here's why it matters.",
+        {"say": "Per the A-A-P, breastfed newborns feed eight to twelve times a day.", "show": "Per the AAP, breastfed newborns feed 8 to 12 times a day."},
+        {"say": "By the end of week one, six or more wet diapers.", "show": "By the end of week one, 6+ wet diapers."},
+        "Diapers are one sign she's getting enough milk.",
+        "That's a lot to remember, *split across three people.*"
+      ]
+    },
+    {
+      "id": "tap",
+      "type": "tapgrid",
+      "title": "One *tap* each",
+      "who": "Papa",
+      "btns": [
+        {
+          "icon": "💧",
+          "label": "Pee",
+          "at": "c1"
+        },
+        {
+          "icon": "💩",
+          "label": "Poop",
+          "at": "c1+0.7"
+        },
+        {
+          "icon": "🧷",
+          "label": "Diaper",
+          "log": "Diaper changed",
+          "at": "c1+1.4"
+        },
+        {
+          "icon": "🍼",
+          "label": "Feed",
+          "log": "Fridge milk · 2h left",
+          "at": "c2"
+        }
+      ],
+      "stamp": "1 TAP",
+      "stampAt": "c3+0.6",
+      "captions": [
+        "So in Tiny Toes, everything is one tap.",
+        "Pee, poop, diaper change.",
+        "Feeding? Pick the bottle from the fridge,",
+        "and the milk timer keeps running."
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "triphone",
+      "hub": "Database",
+      "phones": [
+        {
+          "name": "Papa",
+          "look": "man"
+        },
+        {
+          "name": "Mama",
+          "look": "woman"
+        },
+        {
+          "name": "Lola",
+          "look": "lola"
+        }
+      ],
+      "events": [
+        {
+          "from": 2,
+          "icon": "💩",
+          "text": "Poop",
+          "time": "2:14 PM",
+          "at": "c1"
+        },
+        {
+          "from": 1,
+          "icon": "🍼",
+          "text": "Warmed milk",
+          "time": "2:40 PM",
+          "at": "c3"
+        },
+        {
+          "from": 0,
+          "icon": "🧷",
+          "text": "Diaper ✓",
+          "time": "3:05 PM",
+          "at": "c4"
+        }
+      ],
+      "stamp": "No more \"akala ko\"",
+      "stampAt": "c5",
+      "captions": [
+        "Now the best part: everyone sees it, live.",
+        "Lola taps poop at two fourteen p.m.,",
+        "and it lands on my phone and Mama's, with her name.",
+        "Mama warms a bottle? We all see the timer.",
+        "I change her diaper? Synced to both.",
+        "Log it right away, so *the next person knows.*"
+      ]
+    },
+    {
+      "id": "invite",
+      "type": "linkonce",
+      "site": "tinytoes.life",
+      "steps": [
+        "Kyra",
+        "Family",
+        "+ Invite",
+        {
+          "text": "Grandmother",
+          "at": "c1"
+        }
+      ],
+      "signin": "Join Kyra's diary",
+      "done": "Lola joined",
+      "signinAt": "c2",
+      "chips": [
+        "✉️ One email invite",
+        "👵 Role: Grandmother"
+      ],
+      "captions": [
+        "Quick dev bit. Inviting is one email.",
+        "Pick her role: Grandmother.",
+        "Lola taps the link, and she's in."
+      ]
+    },
+    {
+      "id": "dev",
+      "type": "code",
+      "headline": "Append, then *listen*",
+      "file": "sync.ts",
+      "lines": [
+        "// every tap is a new row",
+        "await events.insert({",
+        "  type: 'poop', by: 'Lola', at: now()",
+        "});",
+        "",
+        "// every phone listens live",
+        "db.listen(babyId, (e) =>",
+        "  timeline.prepend(e));"
+      ],
+      "linesAt": "c0+0.3",
+      "highlights": [
+        {
+          "line": 1,
+          "at": "c0+0.6"
+        },
+        {
+          "line": 6,
+          "at": "c1"
+        },
+        {
+          "line": 2,
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        "Every tap is a new event, never an edit.",
+        "Then every phone listens to the database live.",
+        "Two people tap at the same time? No clash.",
+        "Both get logged."
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "PARA SIGURADO",
+          "text": "Questions? Ask your pedia 💛"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Sino ang taga-palit sa inyo? 👇"
+        }
+      ],
+      "captions": [
+        {"say": "For healthy newborns lang 'to. Questions? Ask your pedia.", "show": "Healthy newborns. *Ask your pedia.*"},
+        {
+          "say": "Sa inyo, sino ang taga-palit ng diaper? Comment below.",
+          "show": "*Sino ang taga-palit sa inyo?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

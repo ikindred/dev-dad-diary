@@ -20,8 +20,13 @@ CLOCK_TYPES = {"nightfeed", "cartnight", "minutedial", "tummyclock", "burpclock"
 ICON_SOUND = {"toy": "rattle", "diaper": "sparkle", "towel": "page", "chest": "boing"}
 KEY_SOUND = {"stampAt": "stamp", "chipAt": "ding", "noteAt": "ding", "askAt": "ding", "moveAt": "whoosh",
              "timeAt": "pop", "waveAt": "pop", "leftAt": "ding", "snapAt": "pop", "sentAt": "pop", "bestAt": "sparkle", "pingAt": "ding", "offAt": "whoosh", "editAt": "page", "approveAt": "stamp", "planAt": "ding", "meterAt": "tick", "pickAt": "sparkle", "sendAt": "pop"}
+# Per-type beat sounds for components whose items do more than appear (offsets in seconds from the item's beat).
+# triphone: the tap, the packet zipping up to the hub, the hub's sparkle, the fan-out zip, the landing blip.
+ITEM_SOUNDS = {"triphone": [("key", 0), ("zip", 0.1), ("sparkle", 0.55), ("zip", 0.65), ("blip", 1.1), ("ding", 1.15)],
+               "tapgrid": [("key", 0), ("pop", 0.18)],
+               "triblame": [("pop", 0), ("boing", 0.4)]}
 VOL = {"pop": 0.4, "ding": 0.3, "stamp": 0.5, "whoosh": 0.3, "rattle": 0.75, "sparkle": 0.35, "page": 0.3,
-       "boing": 0.4, "tick": 0.35, "tock": 0.35, "success": 0.35}
+       "boing": 0.4, "tick": 0.35, "tock": 0.35, "success": 0.35, "key": 0.45, "zip": 0.4, "blip": 0.45}
 
 
 def anchor(scene_id, ref, plus=0.0):
@@ -57,6 +62,11 @@ def cues_for(source, starts):
         seen = set()
         for key, ref, entry in beats(scene):
             if key == "cryAt":
+                continue
+            if key == "at" and scene["type"] in ITEM_SOUNDS:
+                for name, off in ITEM_SOUNDS[scene["type"]]:
+                    vol = 0.2 if name == "ding" else VOL[name]
+                    cues.append([name, anchor(sid, ref, off), vol])
                 continue
             name = ICON_SOUND.get(entry.get("icon")) if key == "at" and isinstance(entry, dict) else None
             name = name or KEY_SOUND.get(key) or ("pop" if key == "at" else "pop")

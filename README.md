@@ -90,7 +90,7 @@ Top level:
 | `title` | yes | Used as the post text when there is no `caption` or `posts` block, and as the default YouTube title. |
 | `music` | yes | `{"file": "music/lofi-bed.mp3", "volume": 0.09, "fadeIn": 0.6, "fadeOut": 1.5}`; file is under `template/assets/`. |
 | `scenes` | yes | 1 to 16 scenes of the types below. |
-| `sfx` | yes | `[[name, time, volume], ...]`. Names: `whoosh key pop tick tock success ding page scribble scribble-short rattle boing sparkle stamp` (the last five come from `scripts/gen_sfx_extra.py`). `time` is absolute seconds or an anchor (below). Use `[]` for none. |
+| `sfx` | yes | `[[name, time, volume], ...]`. Names: `whoosh key pop tick tock success ding page scribble scribble-short rattle boing sparkle stamp zip blip` (the last seven come from `scripts/gen_sfx_extra.py`; `zip` is a data packet leaving, `blip` one landing). `time` is absolute seconds or an anchor (below). Use `[]` for none. |
 | `duration` | explicit timing only | Film length in seconds. |
 | `caption` | no | One post text for every platform. Falls back to `title`. |
 | `next` | no | Tiny Toes only. What the ending teases: `{"topic": "sleep tracking", "prop": "sleep"}`. The last scene must show that prop, and the next episode's first scene must bring it back (see Visual continuity). AI Dad Hacks episodes never tease the next one. |
@@ -556,6 +556,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep209 (Dad Lesson #9, baby poop colors) | `diaperpeek`, `changemat`, `daystrip`, `milkpair`, `swatchfan`, `alarmswatch`, `wipesrefs`, `cleancard` |
 | ep210 (Dad Lesson #10, umbilical cord care) | `stumphook`, `cordworry`, `airfold`, `spongebath`, `stumpdays`, `navelalarm`, `kitrefs`, `navelcard` |
 | ep211 (Dad Lesson #11, teething myths) | `toothmyth`, `droolbib`, `toothtime`, `nocause`, `gumsigns`, `coolring`, `toothalarm`, `toothrefs`, `smilecard` |
+| ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -3172,6 +3173,53 @@ TikTok, Instagram Reels and YouTube Shorts draw their tabs, search and the statu
 doodle look the logo and series pill sit at y≈290, and every scene and clip is drawn into `#safe`, a 0.908 scale of
 the 1080x1920 design (design y 250 lands on 370, the bottom stays at 1560). Captions are unchanged. Scene types
 still design on the full frame.
+
+#### `triblame`: a three-way blame hook; three family tiles, each line pops as a bubble and a pointing hand flies to the next person, then a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | The question, up to 30 characters (`*teal*`, `_coral_`). |
+| `who` | Exactly 3 `{"name": up to 8, "look": "man" \| "woman" \| "lola" \| "lolo"}`, left to right. |
+| `says` | Exactly 3 lines up to 22 characters (strings or `{"text", "at"}`); line i is said by `who[i]`, and the hand then points at the next person, whose tile shakes. |
+| `stamp`, `stampAt` | Optional coral stamp over the tiles, up to 14 characters; the three tiles shrug as it lands. |
+
+```json
+{"id": "hook", "type": "triblame", "ask": "Sino'ng huling *nagpalit?*",
+ "who": [{"name": "Papa", "look": "man"}, {"name": "Mama", "look": "woman"}, {"name": "Lola", "look": "lola"}],
+ "says": [{"text": "Akala ko ikaw?", "at": "c1"}, {"text": "Ako? Si Lola yata.", "at": "c2"}, {"text": "Kanina pa 'yan, iho.", "at": "c3"}],
+ "stamp": "Walang alam 🤷", "stampAt": "c4", "captions": ["…", "…", "…", "…", "…"]}
+```
+
+#### `tapgrid`: one-tap logging; a phone with a 2x2 button grid, a finger taps each, it fills and ripples, its row drops into TODAY
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Headline, up to 22 characters. |
+| `btns` | 2 to 4 `{"icon", "label": up to 10, "log": optional row text up to 22, "at"}`. |
+| `who` | Optional name on the phone header and each row, up to 8 characters. |
+| `stamp`, `stampAt` | Optional amber stamp on the phone's corner, up to 10 characters. |
+
+```json
+{"id": "tap", "type": "tapgrid", "title": "One *tap* each", "who": "Papa",
+ "btns": [{"icon": "💧", "label": "Pee", "at": "c1"}, {"icon": "🍼", "label": "Feed", "log": "Fridge milk · 2h left", "at": "c2"}],
+ "stamp": "1 TAP", "captions": ["One tap.", "Feeding?", "…"]}
+```
+
+#### `triphone`: live sync; a database hub wired to three family phones, data packets zip up to the hub and fan out, rows land with a bell
+
+| Field | Meaning |
+| --- | --- |
+| `hub` | Optional hub label, up to 10 characters (default `Database`). Never a vendor name. |
+| `phones` | Exactly 3 `{"name": up to 8, "look"}` (same looks as `triblame`). |
+| `events` | 1 to 4 `{"from": 0 \| 1 \| 2, "icon", "text": up to 12, "time": up to 8, "at"}`. At its beat the sender's phone logs the row (teal), a packet zips up its cable, the hub pulses, two packets fan out and the row lands on the other phones with the sender's name and time. |
+| `stamp`, `stampAt` | Optional coral stamp under the phones, up to 22 characters. |
+
+`scripts/sfx_from_beats.py` gives each event the full transfer sound: `key` (tap), `zip` (up), `sparkle` (hub), `zip` (fan-out), `blip` + a soft `ding` (landing).
+
+```json
+{"id": "sync", "type": "triphone", "phones": [{"name": "Papa", "look": "man"}, {"name": "Mama", "look": "woman"}, {"name": "Lola", "look": "lola"}],
+ "events": [{"from": 2, "icon": "💩", "text": "Poop", "time": "2:14 PM", "at": "c1"}], "stamp": "No more \"akala ko\"", "captions": ["…", "…"]}
+```
 
 ### Visual continuity
 
