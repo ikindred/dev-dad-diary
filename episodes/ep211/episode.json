@@ -1,0 +1,356 @@
+{
+  "number": 211,
+  "title": "Dad Lesson #11: Lagnat kasi nagngingipin?",
+  "series": "dl",
+  "seriesNumber": 11,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Lagnat kasi *nagngingipin?*",
+    "note": "Dad research · AAP, NIH, NHS"
+  },
+  "caption": "Lagnat kasi nagngingipin? Hinanap ko kung ano talaga ang sinasabi ng AAP, NIH at NHS: kailan lumalabas ang first tooth, ano ang totoong signs, paano tutulungan si baby, at kailan tatawagan si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Teething Pain: https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-Pain.aspx\n- NIH MedlinePlus, Teething: https://medlineplus.gov/ency/article/002045.htm\n- NHS, Baby teething symptoms: https://www.nhs.uk/baby/babys-development/teething/baby-teething-symptoms/\n- NHS, Tips for helping your teething baby: https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c0+1.4", 0.4],
+    ["ding", "hook.c1+0.8", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["whoosh", "when-0.15", 0.3],
+    ["pop", "when.c0+0.3", 0.4],
+    ["pop", "when.c1", 0.4],
+    ["pop", "when.c2", 0.4],
+    ["whoosh", "myth-0.15", 0.3],
+    ["pop", "myth.c0+0.4", 0.4],
+    ["pop", "myth.c0+1.6", 0.4],
+    ["ding", "myth.c1", 0.3],
+    ["whoosh", "signs-0.15", 0.3],
+    ["pop", "signs.c0+0.3", 0.4],
+    ["pop", "signs.c0+1.6", 0.4],
+    ["pop", "signs.c1", 0.4],
+    ["pop", "signs.c1+1.3", 0.4],
+    ["pop", "signs.c1+2.3", 0.4],
+    ["whoosh", "help-0.15", 0.3],
+    ["pop", "help.c0+0.3", 0.4],
+    ["pop", "help.c1", 0.4],
+    ["pop", "help.c2", 0.4],
+    ["pop", "help.c3", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0+0.5", 0.4],
+    ["pop", "flags.c0+1.5", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c1+1.8", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["pop", "pedia.c1", 0.4],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["stamp", "hook.c0+1.9", 0.5],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-15",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Teething Pain",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-Pain.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus: Teething",
+        "url": "https://medlineplus.gov/ency/article/002045.htm"
+      },
+      {
+        "title": "NHS: Baby teething symptoms",
+        "url": "https://www.nhs.uk/baby/babys-development/teething/baby-teething-symptoms/"
+      },
+      {
+        "title": "NHS: Tips for helping your teething baby",
+        "url": "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/"
+      }
+    ],
+    "claims": [
+      "1. Teething does not cause fever or diarrhea [AAP Teething Pain: 'teething does not cause fever, diarrhea or excess crying'; NIH MedlinePlus: 'Teething does not cause fever or diarrhea'; NHS: no evidence that teething causes diarrhoea]. NHS lists a slightly raised temperature as possible; no temperature number is said, and the narration only repeats the AAP/NIH wording",
+      "2. Drooling can start before teething begins [NIH MedlinePlus: 'Drooling, which may often begin before teething starts']; AAP: teething discomfort possibly as early as 3 months. The Kyra beat (two months old, drooling) only says Lola thinks she is teething and dad looked it up; nothing is claimed about Kyra's teeth",
+      "3. Most babies get their first tooth around six months, and it varies: earlier or later [NHS: most start around 6 months, some before 4 months, some after 12; AAP: first teeth typically between 6 and 10 months; NIH MedlinePlus: teething generally begins between 6 and 8 months]",
+      "4. Real teething signs: more drooling, chewing or biting on things, swollen and tender gums, fussiness or irritability, trouble sleeping [NIH MedlinePlus signs list; NHS symptoms list; AAP: fussiness, drooling, chewing]",
+      "5. Wash your hands, then gently rub the gums with a clean finger [AAP: 'Wash your hands first, then simply massage the sore spots... with your fingertip or knuckle'; NHS: 'Gently rubbing their gums with a clean finger may also help'; NIH MedlinePlus: a clean finger]",
+      "6. A firm rubber teething ring, cooled in the fridge, never frozen [NIH MedlinePlus: 'a firm rubber teething ring' and 'Do not place anything frozen against your child's gums'; NHS: 'Some teething rings can be cooled first in the fridge' and 'Never put a teething ring in the freezer'; AAP: don't let baby chew directly on anything frozen solid]. AAP also mentions a frozen washcloth; the more cautious 'never frozen' (NHS, NIH) is used",
+      "7. Wipe the drool to prevent a rash [NIH MedlinePlus: 'Wipe your child's face with a cloth to remove the drool and prevent a rash']",
+      "8. Skip teething necklaces: choking and strangulation risk [AAP: 'Teething necklaces made of amber, wood, marble or silicone pose serious risks for choking and strangulation'; NIH MedlinePlus: 'Do not tie a teething ring or any other object around your child's neck']",
+      "9. Pedia agad if she has a fever or diarrhea [AAP: teething does not cause fever, diarrhea or excess crying; 'If you see these symptoms, call your child's doctor'; diarrhea lasting more than a day = call your pediatrician; NIH MedlinePlus: contact the provider for fever or diarrhea if worried]. 'Pedia agad' is the more cautious framing; no fever number is said",
+      "10. Pedia agad if she is crying more, and more often, than usual [AAP: teething discomfort is generally not severe enough to make baby cry more than usual; 'consult your pediatrician if you're seeing more crying, more often']",
+      "11. Kausapin si pedia about any symptom that worries you [NHS: 'Get medical advice if they have any symptoms that are causing you concern'; NIH MedlinePlus: contact the provider if worried]",
+      "12. Left out on purpose: teething gels, numbing medicines and pain relievers (no medicines or doses), frozen washcloths, and any temperature number",
+      "13. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-15",
+      "result": "PASS (after one round of fixes, all applied). A separate agent that did not write the episode fetched AAP HealthyChildren.org Teething Pain, NIH MedlinePlus Teething (002045), NHS Baby teething symptoms and NHS Tips for helping your teething baby, and checked every narration line, all on-screen text and source chips, the post caption and all 13 claims. Confirmed: teething does not cause fever, diarrhea or excess crying, and these mean calling the doctor (AAP, NIH); drooling may begin before teething (NIH); most babies start teething around 6 months with a wide normal range (NHS around 6, some before 4 and some after 12; AAP 6-10; NIH 6-8); the signs list (NIH, NHS, AAP); wash hands and rub gums with a clean finger (AAP, NHS, NIH); a firm rubber teething ring cooled in the fridge, never frozen (NIH, NHS); wipe drool to prevent a rash (NIH); teething necklaces are a choking and strangulation risk (AAP, NIH); more crying, more often means calling the pediatrician (AAP); any worrying symptom means getting advice (NHS). The more cautious wording is used where sources differ (no frozen washcloth, no temperature number). Fixed: the myth line no longer repeats the hook ('Second, the rule: fever and diarrhea are not teething signs.'), and 'a clean finger' matches NHS and NIH. Kyra's age was flagged against an older AUTOMATION.md note and kept at two months per Kindred's ep120 correction. No medicines, doses, fever numbers, treatments, diagnosing or fear-bait; the pedia is named warmly and red flags say 'pedia agad'."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "toothmyth",
+      "tag": "TEETHING CHECK",
+      "ask": "Ngipin = *lagnat?*",
+      "xAt": "c0+1.4",
+      "stamp": "MYTH",
+      "note": "Ayon sa AAP at NIH",
+      "noteAt": "c1+0.8",
+      "captions": [
+        "Lagnat kasi nagngingipin? That's a myth.",
+        "AAP and NIH both say: teething does not cause fever or diarrhea."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "droolbib",
+      "name": "Kyra",
+      "chip": "Lola: \"Teething na 'yan!\"",
+      "chipAt": "c1",
+      "captions": [
+        "Kyra is two months old, and she's drooling nonstop.",
+        "Sabi ni Lola, teething na raw. So I looked it up."
+      ]
+    },
+    {
+      "id": "when",
+      "type": "toothtime",
+      "title": "*First tooth*: kailan?",
+      "marks": [
+        {
+          "label": "Bago pa",
+          "text": "Puwedeng mauna ang laway",
+          "at": "c0+0.3"
+        },
+        {
+          "label": "~6 months",
+          "text": "Kadalasan, first tooth",
+          "at": "c1"
+        },
+        {
+          "label": "Iba-iba",
+          "text": "May maaga, may late",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · NIH · NHS",
+      "captions": [
+        "First: drooling can start even before teething begins.",
+        "Most babies get their first tooth around six months.",
+        "Pero iba-iba: some get it earlier, some later."
+      ]
+    },
+    {
+      "id": "myth",
+      "type": "nocause",
+      "title": "Ang *myth*",
+      "items": [
+        {
+          "icon": "fever",
+          "text": "Lagnat",
+          "at": "c0+0.4"
+        },
+        {
+          "icon": "diarrhea",
+          "text": "Pagtatae",
+          "at": "c0+1.6"
+        }
+      ],
+      "src": "AAP · NIH",
+      "note": "May lagnat? Huwag isisi sa ngipin",
+      "noteAt": "c1",
+      "captions": [
+        "Second, the rule: fever and diarrhea are not teething signs.",
+        "So kung meron, huwag isisi agad sa ngipin."
+      ]
+    },
+    {
+      "id": "signs",
+      "type": "gumsigns",
+      "title": "Totoong *signs*",
+      "signs": [
+        {
+          "text": "Laway nang laway",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "Ngatngat sa kahit ano",
+          "at": "c0+1.6"
+        },
+        {
+          "text": "Namamagang gilagid",
+          "at": "c1"
+        },
+        {
+          "text": "Iritable",
+          "at": "c1+1.3"
+        },
+        {
+          "text": "Hirap matulog",
+          "at": "c1+2.3"
+        }
+      ],
+      "src": "AAP · NIH · NHS",
+      "captions": [
+        "The real signs: more drool, and chewing on everything.",
+        "Swollen, tender gums, more fussy, and some trouble sleeping."
+      ]
+    },
+    {
+      "id": "help",
+      "type": "coolring",
+      "title": "Paano *tulungan?*",
+      "tips": [
+        {
+          "icon": "finger",
+          "text": "Hugas-kamay, hilutin ang gilagid",
+          "at": "c0+0.3"
+        },
+        {
+          "icon": "ring",
+          "text": "Ring: pinalamig, hindi frozen",
+          "at": "c1"
+        },
+        {
+          "icon": "cloth",
+          "text": "Punasan ang laway",
+          "at": "c2"
+        },
+        {
+          "icon": "necklace",
+          "text": "Teething necklace? Huwag",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · NIH · NHS",
+      "captions": [
+        "Third: wash your hands, then gently rub her gums with a clean finger.",
+        "Give a firm rubber teething ring, cooled in the fridge, never frozen.",
+        "Wipe the drool para iwas rash.",
+        "And skip teething necklaces: choking and strangulation risk."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "toothalarm",
+      "title": "*Bantayan*",
+      "label": "PEDIA AGAD",
+      "rows": [
+        {
+          "icon": "fever",
+          "text": "May lagnat",
+          "at": "c0+0.5"
+        },
+        {
+          "icon": "diarrhea",
+          "text": "May pagtatae",
+          "at": "c0+1.5"
+        },
+        {
+          "icon": "cry",
+          "text": "Iyak nang iyak, higit sa dati",
+          "at": "c1"
+        }
+      ],
+      "src": "AAP · NIH",
+      "talk": "Sintomas na ikinababahala mo",
+      "talkLabel": "KAUSAPIN SI PEDIA",
+      "talkSrc": "NHS · NIH",
+      "talkAt": "c2",
+      "captions": [
+        "Pedia agad if she has a fever or diarrhea,",
+        "or she's crying more, and more often, than usual.",
+        "And kausapin si pedia about any symptom that worries you."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "toothrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH",
+          "sub": "MedlinePlus",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+1.8",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NIH and NHS. Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "smilecard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

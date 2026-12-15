@@ -40,6 +40,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "diaperpeek", "changemat", "daystrip", "milkpair", "swatchfan", "alarmswatch", "wipesrefs", "cleancard",
                "vibelist", "shnscroll", "cablelink", "vibeprompt", "finetags",
                "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard",
+               "toothmyth", "droolbib", "toothtime", "nocause", "gumsigns", "coolring", "toothalarm", "toothrefs", "smilecard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -235,6 +236,15 @@ REQUIRED = {
     "navelalarm": ["rows"],
     "kitrefs": ["refs", "checked"],
     "navelcard": ["tag", "lines"],
+    "toothmyth": ["ask"],
+    "droolbib": ["name"],
+    "toothtime": ["marks"],
+    "nocause": ["items"],
+    "gumsigns": ["signs"],
+    "coolring": ["tips"],
+    "toothalarm": ["rows"],
+    "toothrefs": ["refs", "checked"],
+    "smilecard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -461,6 +471,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "navelalarm.talk": 40, "navelalarm.talkLabel": 20, "navelalarm.talkSrc": 26,
     "kitrefs.headline": 30, "kitrefs.refs": (1, 5), "kitrefs.name": 18, "kitrefs.sub": 20, "kitrefs.chip": 28,
     "navelcard.tag": 20, "navelcard.lines": (1, 3), "navelcard.line": 52,
+    "toothmyth.tag": 22, "toothmyth.ask": 24, "toothmyth.stamp": 14, "toothmyth.note": 30,
+    "droolbib.name": 12, "droolbib.chip": 32,
+    "toothtime.title": 24, "toothtime.marks": (2, 3), "toothtime.label": 12, "toothtime.text": 26, "toothtime.src": 26,
+    "nocause.title": 24, "nocause.items": (1, 2), "nocause.text": 14, "nocause.src": 26, "nocause.note": 34,
+    "gumsigns.title": 24, "gumsigns.signs": (2, 5), "gumsigns.text": 22, "gumsigns.src": 26,
+    "coolring.title": 24, "coolring.tips": (1, 4), "coolring.text": 32, "coolring.src": 26,
+    "toothalarm.title": 24, "toothalarm.label": 20, "toothalarm.rows": (1, 4), "toothalarm.text": 30, "toothalarm.src": 26,
+    "toothalarm.talk": 40, "toothalarm.talkLabel": 20, "toothalarm.talkSrc": 26,
+    "toothrefs.headline": 30, "toothrefs.refs": (1, 5), "toothrefs.name": 18, "toothrefs.sub": 20, "toothrefs.chip": 28,
+    "smilecard.tag": 20, "smilecard.lines": (1, 3), "smilecard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -3007,6 +3027,106 @@ def check_exportduo(scene, c):
         _line_items(c, scene, "notes", LIMITS["exportduo.notes"], LIMITS["exportduo.note"])
 
 
+# ---------- Dad Lesson #11 (ep211, teething myths): toothmyth, droolbib, toothtime, nocause, gumsigns, coolring, toothalarm, toothrefs, smilecard ----------
+TEETH_NO_ICONS = ("fever", "diarrhea")
+TEETH_TIP_ICONS = ("finger", "ring", "cloth", "necklace")
+TEETH_FLAG_ICONS = ("fever", "diarrhea", "cry")
+
+
+def _tq_rows(scene, c, key, kind, icons=None, src=False):
+    for i, it in enumerate(c.entries(scene, key, "", LIMITS[f"{kind}.{key}"])):
+        if not isinstance(it, dict):
+            c.error(f"{key}[{i}]", 'must be an object like {"text": "...", "at": "c1"}')
+            continue
+        if icons and it.get("icon") not in icons:
+            c.error(f"{key}[{i}].icon", f"must be one of {', '.join(icons)}")
+        c.text(it, "text", f"{key}[{i}].", LIMITS[f"{kind}.text"])
+        if src:
+            c.text(it, "src", f"{key}[{i}].", LIMITS[f"{kind}.src"], required=False)
+
+
+def check_toothmyth(scene, c):
+    """Myth hook: a baby face (bow) with a thermometer sticking out of her mouth and a little tooth chip; a coral X draws
+    over the thermometer at xAt and it drops away, a MYTH stamp slams, drool drips; a note."""
+    for k in ("tag", "stamp", "note"):
+        c.text(scene, k, "", LIMITS["toothmyth." + k], required=False)
+    c.text(scene, "ask", "", LIMITS["toothmyth.ask"])
+
+
+def check_droolbib(scene, c):
+    """The dad moment: a dad (man) holds the baby (bow, name tag, bib) upright; drool drops fall onto her bib, which
+    darkens; a Lola speech chip at chipAt."""
+    c.text(scene, "name", "", LIMITS["droolbib.name"])
+    c.text(scene, "chip", "", LIMITS["droolbib.chip"], required=False)
+
+
+def check_toothtime(scene, c):
+    """Timing: a gum arch; drool drips at the first mark, the first tooth pushes up through the gum at the second, a
+    question mark wobbles at the third; mark cards (label + text) stack in beside it; a source line."""
+    c.text(scene, "title", "", LIMITS["toothtime.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "marks", "", LIMITS["toothtime.marks"])):
+        if not isinstance(it, dict):
+            c.error(f"marks[{i}]", 'must be an object like {"label": "6 months", "text": "First tooth", "at": "c1"}')
+            continue
+        c.text(it, "label", f"marks[{i}].", LIMITS["toothtime.label"])
+        c.text(it, "text", f"marks[{i}].", LIMITS["toothtime.text"])
+    c.text(scene, "src", "", LIMITS["toothtime.src"], required=False)
+
+
+def check_nocause(scene, c):
+    """Myth bust: a tooth with an arrow to one or two cards (a thermometer, a diaper); the arrow snaps and a coral X
+    draws over each card; a source line; a note card at noteAt."""
+    c.text(scene, "title", "", LIMITS["nocause.title"], required=False)
+    _tq_rows(scene, c, "items", "nocause", TEETH_NO_ICONS)
+    for k in ("src", "note"):
+        c.text(scene, k, "", LIMITS["nocause." + k], required=False)
+
+
+def check_gumsigns(scene, c):
+    """The real signs: a big baby face (bow) chewing on her fist, drool dripping; sign chips pop in around her one by
+    one; a source line."""
+    c.text(scene, "title", "", LIMITS["gumsigns.title"], required=False)
+    _tq_rows(scene, c, "signs", "gumsigns")
+    c.text(scene, "src", "", LIMITS["gumsigns.src"], required=False)
+
+
+def check_coolring(scene, c):
+    """How to help: tip rows drop in, each with a moving doodle (a clean finger rubbing a gum, a teething ring going
+    into a fridge with a crossed-out freezer, a cloth wiping drool, a necklace that gets a coral X); a source line."""
+    c.text(scene, "title", "", LIMITS["coolring.title"], required=False)
+    _tq_rows(scene, c, "tips", "coolring", TEETH_TIP_ICONS)
+    c.text(scene, "src", "", LIMITS["coolring.src"], required=False)
+
+
+def check_toothalarm(scene, c):
+    """Red flags: a coral "PEDIA AGAD" bar with a ringing phone; rows slide in, each with a moving icon (a thermometer
+    whose level climbs, a diaper with wavy lines, a crying face with tears); a source; a teal "kausapin si pedia" card."""
+    for k in ("title", "label", "src", "talk", "talkLabel", "talkSrc"):
+        c.text(scene, k, "", LIMITS["toothalarm." + k], required=False)
+    _tq_rows(scene, c, "rows", "toothalarm", TEETH_FLAG_ICONS)
+
+
+def check_toothrefs(scene, c):
+    """The sources scene: "Hindi hula." headline; a "MGA PINAGBATAYAN · checked MM/YYYY" tag; a toothbrush cup whose
+    brush pops up as each numbered source slides into the list with a tick; a chip."""
+    c.text(scene, "headline", "", LIMITS["toothrefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["toothrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["toothrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["toothrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["toothrefs.chip"], required=False)
+
+
+def check_smilecard(scene, c):
+    """The closing teal card; under it the baby (bow) gives a big gummy smile, her cheeks glow, hearts float up."""
+    c.text(scene, "tag", "", LIMITS["smilecard.tag"])
+    _items(scene, c, "lines", LIMITS["smilecard.lines"], LIMITS["smilecard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -3048,7 +3168,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "diaperpeek": check_diaperpeek, "changemat": check_changemat, "daystrip": check_daystrip, "milkpair": check_milkpair, "swatchfan": check_swatchfan, "alarmswatch": check_alarmswatch, "wipesrefs": check_wipesrefs, "cleancard": check_cleancard,
           "vibelist": check_vibelist, "shnscroll": check_shnscroll, "cablelink": check_cablelink, "vibeprompt": check_vibeprompt, "finetags": check_finetags,
           "twominds": check_twominds, "twosetup": check_twosetup, "nightsend": check_nightsend, "assignlist": check_assignlist, "nightcheck": check_nightcheck,
-          "mcardq": check_mcardq, "linkonce": check_linkonce, "brewsend": check_brewsend, "optpick": check_optpick, "exportduo": check_exportduo}
+          "mcardq": check_mcardq, "linkonce": check_linkonce, "brewsend": check_brewsend, "optpick": check_optpick, "exportduo": check_exportduo,
+          "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard}
 
 
 def validate(scene):

@@ -554,6 +554,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep208 (Dad Lesson #8, bungang-araw) | `powdermyth`, `balotbaby`, `sweatpore`, `rashmap`, `coolkit`, `skipshelf`, `rashtiers`, `sampayrefs`, `breezecard` |
 | ep209 (Dad Lesson #9, baby poop colors) | `diaperpeek`, `changemat`, `daystrip`, `milkpair`, `swatchfan`, `alarmswatch`, `wipesrefs`, `cleancard` |
 | ep210 (Dad Lesson #10, umbilical cord care) | `stumphook`, `cordworry`, `airfold`, `spongebath`, `stumpdays`, `navelalarm`, `kitrefs`, `navelcard` |
+| ep211 (Dad Lesson #11, teething myths) | `toothmyth`, `droolbib`, `toothtime`, `nocause`, `gumsigns`, `coolring`, `toothalarm`, `toothrefs`, `smilecard` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
 
@@ -2960,6 +2961,118 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "pedia", "type": "navelcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+#### `toothmyth`: the myth hook: a baby face with a thermometer in her mouth and a tooth with a "?"; a coral X, the thermometer drops, a stamp slams, a note
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional, up to 22 characters. |
+| `ask` | Up to 24 characters, `*amber*` markup. |
+| `xAt` | When the X draws over the thermometer. |
+| `stamp` | Optional, up to 14 characters (default MYTH). |
+| `note` | Optional, up to 30 characters, at `noteAt`. |
+
+```json
+{"id": "hook", "type": "toothmyth", "tag": "TEETHING CHECK", "ask": "Ngipin = *lagnat?*", "xAt": "c0+1.4", "stamp": "MYTH", "note": "Ayon sa AAP at NIH", "noteAt": "c1+0.8", "captions": ["Lagnat kasi nagngingipin? That's a myth.", "AAP and NIH both say: teething does not cause fever or diarrhea."]}
+```
+
+#### `droolbib`: a dad (man) holds the baby (bow, name tag, bib) upright; drool drops fall onto her bib, a wet spot grows, a Lola chip
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12 characters, on the baby's name tag. |
+| `chip` | Optional, up to 32 characters, at `chipAt` (prefixed 👵). |
+
+```json
+{"id": "kyra", "type": "droolbib", "name": "Kyra", "chip": "Lola: \"Teething na 'yan!\"", "chipAt": "c1", "captions": ["Kyra is two months old, and she's drooling nonstop.", "Sabi ni Lola, teething na raw. So I looked it up."]}
+```
+
+#### `toothtime`: a baby face over a gum close-up; drool drips, the first tooth pushes up with a sparkle, a "?" wobbles; mark cards stack in
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `marks` | 2 or 3 `{"label": up to 12, "text": up to 26, "at"}`. |
+| `src` | Optional source line, up to 26 characters. |
+
+```json
+{"id": "when", "type": "toothtime", "title": "*First tooth*: kailan?", "marks": [{"label": "Bago pa", "text": "Puwedeng mauna ang laway", "at": "c0+0.3"}, {"label": "~6 months", "text": "Kadalasan, first tooth", "at": "c1"}, {"label": "Iba-iba", "text": "May maaga, may late", "at": "c2"}], "src": "AAP · NIH · NHS", "captions": ["First: drooling can start even before teething begins.", "Most babies get their first tooth around six months.", "Pero iba-iba: some get it earlier, some later."]}
+```
+
+#### `nocause`: a tooth with a dashed arrow to each card (thermometer, diaper); the arrow snaps and a coral X draws; labels, a source, a note
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `items` | 1 or 2 `{"icon": fever or diarrhea, "text": up to 14, "at"}`. |
+| `src` | Optional, up to 26 characters. |
+| `note` | Optional, up to 34 characters, at `noteAt`. |
+
+```json
+{"id": "myth", "type": "nocause", "title": "Ang *myth*", "items": [{"icon": "fever", "text": "Lagnat", "at": "c0+0.4"}, {"icon": "diarrhea", "text": "Pagtatae", "at": "c0+1.6"}], "src": "AAP · NIH", "note": "May lagnat? Huwag isisi sa ngipin", "noteAt": "c1", "captions": ["Second, the rule: fever and diarrhea are not teething signs.", "So kung meron, huwag isisi agad sa ngipin."]}
+```
+
+#### `gumsigns`: a big baby face chewing her fist, drool dripping, cheeks glowing; sign chips pop in under her
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `signs` | 2 to 5 `{"text": up to 22, "at"}`. |
+| `src` | Optional, up to 26 characters. |
+
+```json
+{"id": "signs", "type": "gumsigns", "title": "Totoong *signs*", "signs": [{"text": "Laway nang laway", "at": "c0+0.3"}, {"text": "Ngatngat sa kahit ano", "at": "c0+1.6"}, {"text": "Namamagang gilagid", "at": "c1"}, {"text": "Iritable", "at": "c1+1.3"}, {"text": "Hirap matulog", "at": "c1+2.3"}], "src": "AAP · NIH · NHS", "captions": ["The real signs: more drool, and chewing on everything.", "Swollen, tender gums, more fussy, and some trouble sleeping."]}
+```
+
+#### `coolring`: tip cards drop in with moving doodles: a clean finger on a gum, a teething ring into the fridge, a cloth wiping drool, a necklace crossed out
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `tips` | 1 to 4 `{"icon": finger, ring, cloth or necklace, "text": up to 32, "at"}`. |
+| `src` | Optional, up to 26 characters. |
+
+```json
+{"id": "help", "type": "coolring", "title": "Paano *tulungan?*", "tips": [{"icon": "finger", "text": "Hugas-kamay, hilutin ang gilagid", "at": "c0+0.3"}, {"icon": "ring", "text": "Ring: pinalamig, hindi frozen", "at": "c1"}, {"icon": "cloth", "text": "Punasan ang laway", "at": "c2"}, {"icon": "necklace", "text": "Teething necklace? Huwag", "at": "c3"}], "src": "AAP · NIH · NHS", "captions": ["Third: wash your hands, then gently rub her gums with a clean finger.", "Give a firm rubber teething ring, cooled in the fridge, never frozen.", "Wipe the drool para iwas rash.", "And skip teething necklaces: choking and strangulation risk."]}
+```
+
+#### `toothalarm`: a coral PEDIA AGAD bar with a ringing phone; rows with moving icons (thermometer, diaper, crying face); a teal kausapin si pedia card
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional, up to 24 characters. |
+| `label` | Optional, up to 20 characters (default PEDIA AGAD). |
+| `rows` | 1 to 4 `{"icon": fever, diarrhea or cry, "text": up to 30, "at"}`. |
+| `src` | Optional, up to 26 characters. |
+| `talk`, `talkLabel`, `talkSrc` | Optional teal card: up to 40, 20 and 26 characters, at `talkAt`. |
+
+```json
+{"id": "flags", "type": "toothalarm", "title": "*Bantayan*", "label": "PEDIA AGAD", "rows": [{"icon": "fever", "text": "May lagnat", "at": "c0+0.5"}, {"icon": "diarrhea", "text": "May pagtatae", "at": "c0+1.5"}, {"icon": "cry", "text": "Iyak nang iyak, higit sa dati", "at": "c1"}], "src": "AAP · NIH", "talk": "Sintomas na ikinababahala mo", "talkLabel": "KAUSAPIN SI PEDIA", "talkSrc": "NHS · NIH", "talkAt": "c2", "captions": ["Pedia agad if she has a fever or diarrhea,", "or she's crying more, and more often, than usual.", "And kausapin si pedia about any symptom that worries you."]}
+```
+
+#### `toothrefs`: "Hindi hula." and MGA PINAGBATAYAN; a toothbrush cup whose brushes pop up as each numbered source slides in with a tick; a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Optional, up to 30 characters. |
+| `checked` | The month the sources were checked, `"MM/YYYY"`. |
+| `refs` | 1 to 5 `{"name": up to 18, "sub": up to 20 (optional), "at"}`. |
+| `chip` | Optional, up to 28 characters, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "toothrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NIH", "sub": "MedlinePlus", "at": "c1+0.5"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+1"}], "chip": "📌 Links nasa description", "chipAt": "c1+1.8", "captions": ["Hindi hula. Research 'to.", "AAP, NIH and NHS. Links nasa description."]}
+```
+
+#### `smilecard`: the closing teal card; under it the baby gives a big gummy smile, cheeks glow, hearts float up
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters. |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "smilecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 
 ### Props: visuals for the quiet stretches
