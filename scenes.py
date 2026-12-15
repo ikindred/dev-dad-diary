@@ -44,6 +44,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
+               "rcptfan", "snapstack", "sheetask", "cellgrid", "weekloop",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
@@ -263,6 +264,11 @@ REQUIRED = {
     "bookprompt": ["prompt"],
     "qaloop": ["pairs"],
     "pdfdrop": ["file", "sections"],
+    "rcptfan": ["claim", "receipts", "file"],
+    "snapstack": ["photos"],
+    "sheetask": ["prompt"],
+    "cellgrid": ["file", "rows", "totals"],
+    "weekloop": ["checks", "ask", "file2"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -297,6 +303,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "qaloop.pairs": (2, 3), "qaloop.q": 28, "qaloop.a": 28, "qaloop.total": 9, "qaloop.done": 24,
     "pdfdrop.file": 26, "pdfdrop.title": 18, "pdfdrop.sections": (2, 4), "pdfdrop.section": 16, "pdfdrop.photo": 14,
     "pdfdrop.outs": (0, 2), "pdfdrop.out": 14, "pdfdrop.notes": (0, 2), "pdfdrop.note": 30,
+    "rcptfan.claim": 22, "rcptfan.receipts": (2, 6), "rcptfan.receipt": 12, "rcptfan.file": 22, "rcptfan.stamp": 12,
+    "snapstack.photos": (2, 6), "snapstack.photo": 10, "snapstack.pick": 8, "snapstack.chips": (0, 2), "snapstack.chip": 32,
+    "sheetask.prompt": (2, 7), "sheetask.line": 32, "sheetask.mark": 32, "sheetask.why": 32, "sheetask.label": 12,
+    "sheetask.demo": (2, 3), "sheetask.amount": 99999,
+    "cellgrid.file": 24, "cellgrid.rows": (2, 5), "cellgrid.date": 6, "cellgrid.item": 13, "cellgrid.cat": 9,
+    "cellgrid.amount": 99999, "cellgrid.totals": (1, 2), "cellgrid.label": 12, "cellgrid.formula": 30, "cellgrid.note": 22,
+    "weekloop.checks": (1, 3), "weekloop.check": 18, "weekloop.tag": 12, "weekloop.attach": (1, 3), "weekloop.chip": 14,
+    "weekloop.ask": 28, "weekloop.file2": 24, "weekloop.notes": (0, 2), "weekloop.note": 30,
     "twominds.pov": 26, "twominds.who": 10, "twominds.items": (2, 4), "twominds.item": 14, "twominds.stamp": 12,
     "twosetup.cols": (2, 2), "twosetup.head": 18, "twosetup.steps": (1, 3), "twosetup.step": 22, "twosetup.chips": (0, 2),
     "twosetup.chip": 30, "twosetup.badge": 20,
@@ -3204,6 +3218,95 @@ def check_pdfdrop(scene, c):
         _line_items(c, scene, "notes", LIMITS["pdfdrop.notes"], LIMITS["pdfdrop.note"])
 
 
+# ---------- AI Dad Hack #22 (ep122, Excel baby-expense tracker from receipt photos): rcptfan, snapstack, sheetask, cellgrid, weekloop ----------
+def _amount(c, node, key, path, limit):
+    v = node.get(key) if isinstance(node, dict) else None
+    if not (isinstance(v, int) and not isinstance(v, bool) and 0 < v <= limit):
+        c.error(f"{path}{key}", f"must be a whole number from 1 to {limit} (pesos, no symbol)")
+
+
+def check_rcptfan(scene, c):
+    """Bold claim: the claim line on top, paper receipts (2 to 6 labels) drop into a fan one by one, then fly into a
+    green Excel file tile (file, fileAt) whose row counter ticks up; an optional stamp (stampAt)."""
+    c.text(scene, "claim", "", LIMITS["rcptfan.claim"])
+    _line_items(c, scene, "receipts", LIMITS["rcptfan.receipts"], LIMITS["rcptfan.receipt"])
+    c.text(scene, "file", "", LIMITS["rcptfan.file"])
+    c.text(scene, "stamp", "", LIMITS["rcptfan.stamp"], required=False)
+
+
+def check_snapstack(scene, c):
+    """Attach the photos: a phone chat screen; + is tapped, a menu (Camera, Photos, Files) opens and one item (pick,
+    default Photos) is tapped (menuAt); photo thumbnails (2 to 6) land in the attach tray with a counter; chips below."""
+    _line_items(c, scene, "photos", LIMITS["snapstack.photos"], LIMITS["snapstack.photo"])
+    c.text(scene, "pick", "", LIMITS["snapstack.pick"], required=False)
+    if scene.get("pick") is not None and scene.get("pick") not in ("Camera", "Photos", "Files"):
+        c.error("pick", "must be Camera, Photos or Files")
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["snapstack.chips"], LIMITS["snapstack.chip"])
+
+
+def check_sheetask(scene, c):
+    """The prompt: a message card where the prompt (2 to 7 lines) types in, one line gets a green underline (mark,
+    markAt), Send (sendAt); an optional why card (why, whyAt) with a mini column of amounts (demo) whose first cell
+    changes to bump and whose total recalculates."""
+    _line_items(c, scene, "prompt", LIMITS["sheetask.prompt"], LIMITS["sheetask.line"])
+    c.text(scene, "mark", "", LIMITS["sheetask.mark"], required=False)
+    lines = [x.get("text") if isinstance(x, dict) else x for x in scene.get("prompt") or []]
+    if is_text(scene.get("mark")) and scene["mark"] not in lines:
+        c.error("mark", "must be one of the prompt lines")
+    if "why" in scene:
+        c.text(scene, "why", "", LIMITS["sheetask.why"])
+        c.text(scene, "label", "", LIMITS["sheetask.label"], required=False)
+        demo = c.entries(scene, "demo", "", LIMITS["sheetask.demo"])
+        for i, v in enumerate(demo):
+            if not (isinstance(v, int) and not isinstance(v, bool) and 0 < v <= LIMITS["sheetask.amount"]):
+                c.error(f"demo[{i}]", "must be a whole number of pesos")
+        _amount(c, scene, "bump", "", LIMITS["sheetask.amount"])
+
+
+def check_cellgrid(scene, c):
+    """The file: an Excel file card (file) lands, Download is tapped (downloadAt), a spreadsheet unrolls with 2 to 5
+    rows {date, item, cat, amount} filling in, then 1 or 2 total rows ({label, cat?, formula}; the amount is summed
+    from the rows, all rows when cat is left out); a finger taps the first total (tapAt) and the formula bar shows it;
+    an optional note chip."""
+    c.text(scene, "file", "", LIMITS["cellgrid.file"])
+    cats = set()
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS["cellgrid.rows"])):
+        if not isinstance(r, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"date": "12/14", "item": "Diapers", "cat": "Baby", "amount": 899}')
+            continue
+        c.text(r, "date", f"rows[{i}].", LIMITS["cellgrid.date"])
+        c.text(r, "item", f"rows[{i}].", LIMITS["cellgrid.item"])
+        c.text(r, "cat", f"rows[{i}].", LIMITS["cellgrid.cat"])
+        _amount(c, r, "amount", f"rows[{i}].", LIMITS["cellgrid.amount"])
+        cats.add(r.get("cat"))
+    for i, x in enumerate(c.entries(scene, "totals", "", LIMITS["cellgrid.totals"])):
+        if not isinstance(x, dict):
+            c.error(f"totals[{i}]", 'must be an object like {"label": "Baby total", "cat": "Baby", "formula": "=SUMIF(...)"}')
+            continue
+        c.text(x, "label", f"totals[{i}].", LIMITS["cellgrid.label"])
+        c.text(x, "formula", f"totals[{i}].", LIMITS["cellgrid.formula"])
+        if not str(x.get("formula", "")).startswith("="):
+            c.error(f"totals[{i}].formula", "must start with =")
+        if x.get("cat") is not None and x.get("cat") not in cats:
+            c.error(f"totals[{i}].cat", "must be one of the rows' categories")
+    c.text(scene, "note", "", LIMITS["cellgrid.note"], required=False)
+
+
+def check_weekloop(scene, c):
+    """Check, then repeat: a receipt and the matching sheet row side by side, a magnifier hops between them and each
+    check (1 to 3) ticks; then a "next week" tag, a message bubble with attachment chips (attach) and the ask (askAt),
+    and a new file card (file2, fileAt) drops in; 0 to 2 note strips (the first amber)."""
+    _line_items(c, scene, "checks", LIMITS["weekloop.checks"], LIMITS["weekloop.check"])
+    c.text(scene, "tag", "", LIMITS["weekloop.tag"], required=False)
+    if "attach" in scene:
+        _line_items(c, scene, "attach", LIMITS["weekloop.attach"], LIMITS["weekloop.chip"])
+    c.text(scene, "ask", "", LIMITS["weekloop.ask"])
+    c.text(scene, "file2", "", LIMITS["weekloop.file2"])
+    if "notes" in scene:
+        _line_items(c, scene, "notes", LIMITS["weekloop.notes"], LIMITS["weekloop.note"])
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -3312,6 +3415,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "twominds": check_twominds, "twosetup": check_twosetup, "nightsend": check_nightsend, "assignlist": check_assignlist, "nightcheck": check_nightcheck,
           "mcardq": check_mcardq, "linkonce": check_linkonce, "brewsend": check_brewsend, "optpick": check_optpick, "exportduo": check_exportduo,
           "printpage": check_printpage, "capswitch": check_capswitch, "bookprompt": check_bookprompt, "qaloop": check_qaloop, "pdfdrop": check_pdfdrop,
+          "rcptfan": check_rcptfan, "snapstack": check_snapstack, "sheetask": check_sheetask, "cellgrid": check_cellgrid, "weekloop": check_weekloop,
           "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 

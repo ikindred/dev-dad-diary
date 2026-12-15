@@ -544,6 +544,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep119 (#19, Todoist connector: tomorrow's tasks, assigned) | `twominds`, `twosetup`, `nightsend`, `assignlist`, `nightcheck` |
 | ep120 (#20, Canva connector: monthsary card) | `mcardq`, `linkonce`, `brewsend`, `optpick`, `exportduo` |
 | ep121 (#21, baby book PDF from an interview) | `printpage`, `capswitch`, `bookprompt`, `qaloop`, `pdfdrop` |
+| ep122 (#22, Excel baby-expense tracker from receipt photos) | `rcptfan`, `snapstack`, `sheetask`, `cellgrid`, `weekloop` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -1988,6 +1989,78 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "pdf", "type": "pdfdrop", "file": "kyra-months-1-2.pdf", "title": "Kyra · Months 1–2", "sections": ["First smile", "First visitor"],
  "outs": ["🖨 Print", "📁 Save"], "notes": ["Check names and dates"], "captions": ["Download.", "Check."]}
+```
+
+#### `rcptfan`: a bold claim; paper receipts drop into a fan, then fly into a green Excel file tile whose row counter ticks up, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `claim` | The claim line, up to 22 characters; the part after `→` is green. |
+| `receipts` | 2 to 6 receipt labels up to 12 characters (strings or `{"text", "at"}`). |
+| `file`, `fileAt` | The file name under the tile (up to 22) and when the receipts fly into it. |
+| `stamp`, `stampAt` | Optional stamp, up to 12 characters. |
+
+```json
+{"id": "hook", "type": "rcptfan", "claim": "5 receipts → 1 Excel", "receipts": ["Diapers", "Wipes", "Onesies"],
+ "file": "kyra-week.xlsx", "stamp": "FORMULAS ✓", "captions": ["Five receipts.", "Free plan."]}
+```
+
+#### `snapstack`: attach the photos; a phone chat, + is tapped, the Camera/Photos/Files menu opens, thumbnails land in the tray with a counter
+
+| Field | Meaning |
+| --- | --- |
+| `photos` | 2 to 6 thumbnail labels up to 10 characters (strings or `{"text", "at"}`). |
+| `pick`, `menuAt` | Optional: the menu item tapped (`Camera`, `Photos` or `Files`, default `Photos`) and when. |
+| `chips` | Optional, 0 to 2 chips up to 32 characters below the phone (the first amber). |
+
+```json
+{"id": "attach", "type": "snapstack", "photos": ["Diapers", "Wipes", "Onesies"], "chips": ["Up to 20 files per chat"],
+ "captions": ["Tap plus, then Photos."]}
+```
+
+#### `sheetask`: the prompt types in line by line, a green underline, Send; a why card where one amount changes and the total updates
+
+| Field | Meaning |
+| --- | --- |
+| `prompt` | 2 to 7 lines up to 32 characters (strings or `{"text", "at"}`). |
+| `mark`, `markAt` | Optional: one of the prompt lines, underlined in green. `sendAt`: optional Send tap. |
+| `why`, `whyAt` | Optional why card text, up to 32 characters (needs `demo` and `bump`). |
+| `label`, `demo`, `bump` | The mini column: label (up to 12), 2 or 3 peso amounts, and the new first amount; the total is summed for you. |
+
+```json
+{"id": "ask", "type": "sheetask", "prompt": ["Make an Excel file from these", "receipts."], "mark": "receipts.",
+ "why": "Formulas = totals that update", "label": "Baby total", "demo": [899, 189], "bump": 949, "captions": ["Type this.", "Why formulas."]}
+```
+
+#### `cellgrid`: an Excel file card, Download, the sheet unrolls row by row, totals land, the first total is tapped and the formula bar shows it
+
+| Field | Meaning |
+| --- | --- |
+| `file`, `downloadAt` | The file name (up to 24) and when Download is tapped. |
+| `rows` | 2 to 5 `{"date", "item", "cat", "amount", "at"?}`: date up to 6, item up to 13, category up to 9, amount whole pesos. |
+| `totals` | 1 or 2 `{"label", "cat"?, "formula", "at"?}`: the amount is summed from the rows of `cat` (all rows without it); formula starts with `=`, up to 30. |
+| `tapAt` | Optional: when the first total is tapped and its formula shows. |
+| `note`, `noteAt` | Optional amber chip, up to 22 characters. |
+
+```json
+{"id": "file", "type": "cellgrid", "file": "kyra-week.xlsx",
+ "rows": [{"date": "12/14", "item": "Diapers", "cat": "Baby", "amount": 899}, {"date": "12/15", "item": "Onesies", "cat": "Clothes", "amount": 450}],
+ "totals": [{"label": "Baby total", "cat": "Baby", "formula": "=SUMIF(D2:D3,\"Baby\",E2:E3)"}], "note": "Sample prices only", "captions": ["Download.", "Tap a total."]}
+```
+
+#### `weekloop`: check, then repeat; a receipt beside the sheet rows, a magnifier ticks each row, notes, then a NEXT WEEK ask with attachments and the updated file
+
+| Field | Meaning |
+| --- | --- |
+| `checks` | 1 to 3 lines up to 18 characters, shown on the receipt and as rows that tick (strings or `{"text", "at"}`). |
+| `notes` | Optional, 0 to 2 strips up to 30 characters (the first amber). |
+| `tag` | Optional tag, up to 12 characters (default `NEXT WEEK`). |
+| `attach`, `ask`, `askAt` | Optional 1 to 3 attachment chips (up to 14) and the message (up to 28). |
+| `file2`, `fileAt` | The updated file card, up to 24 characters. |
+
+```json
+{"id": "loop", "type": "weekloop", "checks": ["Diapers  ₱899"], "notes": ["Check each amount"], "attach": ["📎 kyra-week"],
+ "ask": "Add these to my tracker.", "file2": "kyra-week.xlsx", "captions": ["Check.", "Next week."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

@@ -1,0 +1,569 @@
+{
+  "number": 122,
+  "title": "AI Dad Hack #22: Five receipts, one real Excel file. Claude builds the baby-expense tracker with formulas",
+  "series": "adh",
+  "seriesNumber": 22,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Receipts → *real Excel.*",
+    "note": "Claude Free · with formulas"
+  },
+  "caption": "Five receipts from Kyra's week. I sent the photos to Claude and got back a real Excel file with formulas: a total per category and for the week. Free plan, on my phone.\n\nPrompt:\n\"Make an Excel file from these receipts. One row per item: date, store, item, category, amount. Use formulas for each category's total and the week's total.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "rcptfan",
+      "claim": "5 receipts → 1 Excel",
+      "receipts": [
+        {
+          "text": "Diapers",
+          "at": 0.6
+        },
+        {
+          "text": "Wipes",
+          "at": 1.0
+        },
+        {
+          "text": "Onesies",
+          "at": 1.4
+        },
+        {
+          "text": "Bottle brush",
+          "at": 1.8
+        },
+        {
+          "text": "Laundry",
+          "at": 2.2
+        }
+      ],
+      "file": "kyra-week.xlsx",
+      "fileAt": "c0+3.2",
+      "stamp": "FORMULAS ✓",
+      "stampAt": "c1",
+      "captions": [
+        {
+          "say": "[excited] Five receipts from Kyra's week, and Claude made a real Excel file, with working formulas.",
+          "show": "5 receipts → *1 real Excel file.*"
+        },
+        {
+          "say": "Free plan, sa phone lang. Here's how.",
+          "show": "*Free plan.* On your phone."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+3.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "attach",
+      "type": "snapstack",
+      "transition": "fade",
+      "pick": "Photos",
+      "menuAt": "c0+1.6",
+      "photos": [
+        {
+          "text": "Diapers",
+          "at": "c0+2.4"
+        },
+        {
+          "text": "Wipes",
+          "at": "c0+2.8"
+        },
+        {
+          "text": "Onesies",
+          "at": "c0+3.2"
+        },
+        {
+          "text": "Brush",
+          "at": "c0+3.6"
+        },
+        {
+          "text": "Laundry",
+          "at": "c0+4.0"
+        }
+      ],
+      "chips": [
+        {
+          "text": "Up to 20 files per chat",
+          "at": "c0+4.6"
+        },
+        {
+          "text": "⚙ File creation: on by default",
+          "at": "c1+0.4"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Sa Claude app, tap plus, then Photos, and pick every receipt. Up to twenty files per chat.",
+          "show": "Tap *+ → Photos.* Pick every receipt."
+        },
+        {
+          "say": "File creation must be on, sa Settings, Capabilities. On by default 'yan.",
+          "show": "Settings → Capabilities: *on by default.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+4.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "sheetask",
+      "transition": "fade",
+      "prompt": [
+        {
+          "text": "Make an Excel file from these",
+          "at": "c0+1.0"
+        },
+        {
+          "text": "receipts. One row per item:",
+          "at": "c0+2.0"
+        },
+        {
+          "text": "date, store, item, category,",
+          "at": "c0+3.4"
+        },
+        {
+          "text": "amount.",
+          "at": "c0+4.6"
+        },
+        {
+          "text": "Use formulas for each category's",
+          "at": "c1+0.1"
+        },
+        {
+          "text": "total and the week's total.",
+          "at": "c1+1.2"
+        }
+      ],
+      "mark": "Use formulas for each category's",
+      "markAt": "c1+2.4",
+      "sendAt": "c1+3.2",
+      "why": "Formulas = totals that update",
+      "label": "Baby total",
+      "demo": [
+        899,
+        189,
+        120
+      ],
+      "bump": 949,
+      "whyAt": "c2",
+      "captions": [
+        {
+          "say": "Then type this: make an Excel file from these receipts. One row per item: date, store, item, category, amount.",
+          "show": "*Make an Excel file* from these receipts."
+        },
+        {
+          "say": "Use formulas for each category's total and the week's total.",
+          "show": "Ask for *formulas*, not just numbers."
+        },
+        {
+          "say": "Bakit formulas? Change one amount, and the totals update by themselves.",
+          "show": "Change one amount → *totals update.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+1.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "file",
+      "type": "cellgrid",
+      "transition": "fade",
+      "file": "kyra-week.xlsx",
+      "downloadAt": "c0+1.6",
+      "rows": [
+        {
+          "date": "12/14",
+          "item": "Diapers",
+          "cat": "Baby",
+          "amount": 899,
+          "at": "c1+0.1"
+        },
+        {
+          "date": "12/14",
+          "item": "Wipes",
+          "cat": "Baby",
+          "amount": 189,
+          "at": "c1+0.5"
+        },
+        {
+          "date": "12/15",
+          "item": "Onesies",
+          "cat": "Clothes",
+          "amount": 450,
+          "at": "c1+0.9"
+        },
+        {
+          "date": "12/16",
+          "item": "Bottle brush",
+          "cat": "Baby",
+          "amount": 120,
+          "at": "c1+1.3"
+        },
+        {
+          "date": "12/17",
+          "item": "Laundry soap",
+          "cat": "House",
+          "amount": 235,
+          "at": "c1+1.7"
+        }
+      ],
+      "totals": [
+        {
+          "label": "Baby total",
+          "cat": "Baby",
+          "formula": "=SUMIF(D2:D6,\"Baby\",E2:E6)",
+          "at": "c1+2.4"
+        },
+        {
+          "label": "Week total",
+          "formula": "=SUM(E2:E6)",
+          "at": "c1+2.8"
+        }
+      ],
+      "tapAt": "c2+0.8",
+      "note": "Sample prices only",
+      "noteAt": "c1+3.4",
+      "captions": [
+        {
+          "say": "Claude replies with an Excel file. Tap Download, it opens in your phone's preview or another app.",
+          "show": "Tap *Download* → open it."
+        },
+        {
+          "say": "One row per item, may category, plus totals. Sample prices lang 'to.",
+          "show": "One row per item. *Sample prices.*"
+        },
+        {
+          "say": "Sa spreadsheet app, tap a total: formula 'yan, hindi typed number.",
+          "show": "In a spreadsheet app: *totals are formulas.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "type": "weekloop",
+      "transition": "fade",
+      "checks": [
+        {
+          "text": "Diapers  ₱899",
+          "at": "c0+1.2"
+        },
+        {
+          "text": "Wipes    ₱189",
+          "at": "c0+2.2"
+        },
+        {
+          "text": "Onesies  ₱450",
+          "at": "c0+3.2"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Sample prices · check amounts",
+          "at": "c0+3.8"
+        },
+        {
+          "text": "Uses more of your limit",
+          "at": "c0+5.4"
+        }
+      ],
+      "tag": "NEXT WEEK",
+      "attach": [
+        {
+          "text": "📎 kyra-week",
+          "at": "c1+0.6"
+        },
+        {
+          "text": "🧾 ×3",
+          "at": "c1+1.0"
+        }
+      ],
+      "ask": "Add these to my tracker.",
+      "askAt": "c1+3.2",
+      "file2": "kyra-week.xlsx",
+      "fileAt": "c2+0.4",
+      "captions": [
+        {
+          "say": "Check every amount against the receipt, kasi Claude can make mistakes. File creation also uses more of your limit.",
+          "show": "*Check each amount* vs the receipt."
+        },
+        {
+          "say": "Next week, attach the file plus the new receipts, and say: add these to my tracker.",
+          "show": "Next week: *file + new receipts.*"
+        },
+        {
+          "say": "Isang file lang para sa gastos ni Kyra.",
+          "show": "*One file* for Kyra's expenses."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment your biggest baby expense."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: ano ang pinakamalaking gastos ninyo kay baby?",
+          "show": "*Comment your biggest baby expense.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.6", 0.4],
+    ["pop", "hook+1", 0.4],
+    ["pop", "hook+1.4", 0.4],
+    ["pop", "hook+1.8", 0.4],
+    ["pop", "hook+2.2", 0.4],
+    ["pop", "hook.c0+3.2", 0.4],
+    ["stamp", "hook.c1", 0.5],
+    ["pop", "hook+0.2", 0.4],
+    ["whoosh", "attach-0.15", 0.3],
+    ["pop", "attach.c0+1.6", 0.4],
+    ["pop", "attach.c0+2.4", 0.4],
+    ["pop", "attach.c0+2.8", 0.4],
+    ["pop", "attach.c0+3.2", 0.4],
+    ["pop", "attach.c0+3.6", 0.4],
+    ["pop", "attach.c0+4", 0.4],
+    ["pop", "attach.c0+4.6", 0.4],
+    ["pop", "attach.c1+0.4", 0.4],
+    ["pop", "attach+0.2", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask.c0+1", 0.4],
+    ["pop", "ask.c0+2", 0.4],
+    ["pop", "ask.c0+3.4", 0.4],
+    ["pop", "ask.c0+4.6", 0.4],
+    ["pop", "ask.c1+0.1", 0.4],
+    ["pop", "ask.c1+1.2", 0.4],
+    ["pop", "ask.c1+2.4", 0.4],
+    ["pop", "ask.c1+3.2", 0.4],
+    ["pop", "ask.c2", 0.4],
+    ["pop", "ask+0.2", 0.4],
+    ["pop", "ask.c1", 0.4],
+    ["pop", "ask.c2+1.4", 0.4],
+    ["whoosh", "file-0.15", 0.3],
+    ["pop", "file.c0+1.6", 0.4],
+    ["pop", "file.c1+0.1", 0.4],
+    ["pop", "file.c1+0.5", 0.4],
+    ["pop", "file.c1+0.9", 0.4],
+    ["pop", "file.c1+1.3", 0.4],
+    ["pop", "file.c1+1.7", 0.4],
+    ["pop", "file.c1+2.4", 0.4],
+    ["pop", "file.c1+2.8", 0.4],
+    ["pop", "file.c2+0.8", 0.4],
+    ["ding", "file.c1+3.4", 0.3],
+    ["pop", "file+0.2", 0.4],
+    ["pop", "file.c1", 0.4],
+    ["pop", "file.c2", 0.4],
+    ["whoosh", "loop-0.15", 0.3],
+    ["pop", "loop.c0+1.2", 0.4],
+    ["pop", "loop.c0+2.2", 0.4],
+    ["pop", "loop.c0+3.2", 0.4],
+    ["pop", "loop.c0+3.8", 0.4],
+    ["pop", "loop.c0+5.4", 0.4],
+    ["pop", "loop.c1+0.6", 0.4],
+    ["pop", "loop.c1+1", 0.4],
+    ["ding", "loop.c1+3.2", 0.3],
+    ["pop", "loop.c2+0.4", 0.4],
+    ["pop", "loop+0.2", 0.4],
+    ["pop", "loop.c1", 0.4],
+    ["pop", "loop.c2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["pop", "cta.c1", 0.4],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-15",
+    "worksIn": "Claude app on iOS or Android (Free and up) with Code execution and file creation on (Settings → Capabilities; on by default; newer layout calls it Create and edit files); receipt photos attached with + → Photos; the .xlsx file downloads from the chat",
+    "sources": [
+      {
+        "title": "Claude help: Create and edit files with Claude (Free, Pro, Max, Ultra, Team, Enterprise; web, desktop and mobile; on by default; Excel with working formulas; 'Create an Excel spreadsheet to track monthly expenses'; Download on mobile opens the system preview or a separate app; uses more of your usage limits)",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "Claude help: Upload files to Claude (images JPEG/PNG/GIF/WebP; iOS and Android: + → Camera, Photos or Files; up to 20 files per chat; XLSX upload needs code execution and file creation on)",
+        "url": "https://support.claude.com/en/articles/8241126-uploading-files-to-claude"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Code execution and file creation works on the Claude Free plan and up, on web, desktop and the iOS/Android app, and is on by default (Settings → Capabilities)",
+      "In the Claude app on iOS and Android you attach photos with + → Photos (or Camera, Files); up to 20 files per chat",
+      "Claude can read the receipt photos (images) and create an Excel (.xlsx) file in the chat",
+      "Claude's Excel files can use working formulas (the docs: 'financial models in Excel with working formulas', 'proper formulas'); the prompt asks for a total per category and a week total as formulas",
+      "On mobile, tapping Download opens the file in the system preview or a separate app (formulas are visible in a spreadsheet app; the preview may not show them)",
+      "In a spreadsheet, a total made with a formula recalculates when an amount it sums changes (how formulas work)",
+      "File creation uses more of your plan's usage limits than regular chats",
+      "Claude can make mistakes, so check every amount against its receipt",
+      "Next week you can attach the .xlsx file (upload needs file creation on) plus new receipt photos and ask Claude to add them to the tracker",
+      "Not claimed: a specific spreadsheet app, speed, perfect reading of every receipt, ChatGPT; prices on screen are samples"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-15",
+      "result": "CONFIRMED WITH FIXES (applied). A separate agent fetched Claude help 12111783, 8241126 and 8525154 (.md). Confirmed: file creation on Free and up on web, desktop and Claude Mobile, on by default for Free/Pro/Max/Ultra; mobile path side menu → gear → Settings → Capabilities → Code execution and file creation; iOS/Android + → Camera, Photos or Files; up to 20 files per chat; Excel files with working/proper formulas (doc example: 'Create an Excel spreadsheet to track monthly expenses'); Download on mobile opens the system preview or a separate app; file creation uses more of your limit; Claude can make mistakes; XLSX upload is supported with file creation on, so next week's file + new receipts works (Claude returns an updated file). Receipt photos → xlsx is inferred from image upload + file creation; the video says to check each amount. Fixes applied: 'or a spreadsheet app' → 'or another app' (docs say a separate app); the tap-a-total line now says 'Sa spreadsheet app' and the caption 'In a spreadsheet app: totals are formulas.' (the preview may not show formulas); claim 5 notes the preview caveat; loop note now says 'Sample prices · check amounts'. Script check: English-leading Taglish ~80/20, natural; no digits, symbols or URLs in spoken text; Excel said instead of xlsx; Kyra has no pronouns (nothing breaks she/her); three concrete takeaways; comment question then And follow the diary.; no tease, no medical content; caption story 168 characters with the exact on-screen prompt."
+    }
+  }
+}
