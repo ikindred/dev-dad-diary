@@ -41,6 +41,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "vibelist", "shnscroll", "cablelink", "vibeprompt", "finetags",
                "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard",
                "toothmyth", "droolbib", "toothtime", "nocause", "gumsigns", "coolring", "toothalarm", "toothrefs", "smilecard",
+               "zerodrop", "lolacup", "milkfill", "eggtummy", "scoopcheck", "sunswitch", "cupday", "wetalarm", "jugrefs", "bottlecard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
@@ -249,6 +250,16 @@ REQUIRED = {
     "toothalarm": ["rows"],
     "toothrefs": ["refs", "checked"],
     "smilecard": ["tag", "lines"],
+    "zerodrop": ["ask", "big"],
+    "lolacup": ["name"],
+    "milkfill": ["pct"],
+    "eggtummy": ["egg"],
+    "scoopcheck": ["rules"],
+    "sunswitch": ["cards"],
+    "cupday": ["month", "steps"],
+    "wetalarm": ["rows"],
+    "jugrefs": ["refs", "checked"],
+    "bottlecard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -513,6 +524,17 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "toothalarm.talk": 40, "toothalarm.talkLabel": 20, "toothalarm.talkSrc": 26,
     "toothrefs.headline": 30, "toothrefs.refs": (1, 5), "toothrefs.name": 18, "toothrefs.sub": 20, "toothrefs.chip": 28,
     "smilecard.tag": 20, "smilecard.lines": (1, 3), "smilecard.line": 52,
+    "zerodrop.tag": 22, "zerodrop.ask": 24, "zerodrop.big": 4, "zerodrop.label": 32, "zerodrop.note": 30,
+    "lolacup.name": 12, "lolacup.chip": 32, "lolacup.stop": 28,
+    "milkfill.title": 26, "milkfill.pct": 6, "milkfill.pctLabel": 26, "milkfill.nos": (1, 3), "milkfill.text": 10, "milkfill.src": 40,
+    "eggtummy.title": 24, "eggtummy.egg": 32, "eggtummy.fill": 34, "eggtummy.warn": 36, "eggtummy.src": 30,
+    "scoopcheck.title": 24, "scoopcheck.rules": (1, 3), "scoopcheck.text": 30, "scoopcheck.src": 26,
+    "sunswitch.title": 24, "sunswitch.cards": (2, 2), "sunswitch.label": 14, "sunswitch.text": 48, "sunswitch.src": 16,
+    "cupday.title": 24, "cupday.month": 12, "cupday.steps": (1, 3), "cupday.text": 26, "cupday.src": 30,
+    "wetalarm.title": 26, "wetalarm.label": 20, "wetalarm.rows": (1, 4), "wetalarm.text": 30, "wetalarm.src": 26,
+    "wetalarm.er": 48, "wetalarm.erLabel": 20, "wetalarm.erSrc": 26,
+    "jugrefs.headline": 30, "jugrefs.refs": (1, 5), "jugrefs.name": 18, "jugrefs.sub": 20, "jugrefs.chip": 28,
+    "bottlecard.tag": 20, "bottlecard.lines": (1, 3), "bottlecard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -3372,6 +3394,110 @@ def check_triphone(scene, c):
     c.text(scene, "stamp", "", LIMITS["triphone.stamp"], required=False)
 
 
+# ---------- Dad Lesson #12 (ep212, water before six months): zerodrop, lolacup, milkfill, eggtummy, scoopcheck, sunswitch, cupday, wetalarm, jugrefs, bottlecard ----------
+WATER_NO_ICONS = ("water", "juice", "tea")
+WATER_FLAG_ICONS = ("diaper", "tears", "head")
+
+
+def check_zerodrop(scene, c):
+    """Bold-number hook: a tag, the ask, a water glass that drains to empty while a big number lands beside it at bigAt
+    with its label; a note chip."""
+    for k in ("tag", "label", "note"):
+        c.text(scene, k, "", LIMITS["zerodrop." + k], required=False)
+    c.text(scene, "ask", "", LIMITS["zerodrop.ask"])
+    c.text(scene, "big", "", LIMITS["zerodrop.big"])
+
+
+def check_lolacup(scene, c):
+    """The dad moment: a hot window with a sun and heat lines, a Lola (woman, grey bun) holds out a little cup toward the
+    baby (bow, name tag) in a dad's (man) arms; a Lola chip at chipAt, then the dad's raised hand and a stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["lolacup.name"])
+    for k in ("chip", "stop"):
+        c.text(scene, k, "", LIMITS["lolacup." + k], required=False)
+
+
+def check_milkfill(scene, c):
+    """Milk already has water: a big milk drop fills with blue up to a line while the percent pops in (pct, pctLabel);
+    drink cards (a glass of water, a juice box, a tea cup) pop in and get a coral X one by one; a source line."""
+    c.text(scene, "title", "", LIMITS["milkfill.title"], required=False)
+    c.text(scene, "pct", "", LIMITS["milkfill.pct"])
+    c.text(scene, "pctLabel", "", LIMITS["milkfill.pctLabel"], required=False)
+    _tq_rows(scene, c, "nos", "milkfill", WATER_NO_ICONS)
+    c.text(scene, "src", "", LIMITS["milkfill.src"], required=False)
+
+
+def check_eggtummy(scene, c):
+    """The why: an egg beside a tiny tummy outline at eggAt (egg label); water pours in and fills it, milk drops bounce
+    off at fillAt (fill label); a coral warning chip at warnAt; a source line."""
+    for k in ("title", "fill", "warn", "src"):
+        c.text(scene, k, "", LIMITS["eggtummy." + k], required=False)
+    c.text(scene, "egg", "", LIMITS["eggtummy.egg"])
+
+
+def check_scoopcheck(scene, c):
+    """Formula: a formula tin, a level scoop dipping into a bottle with a fill line; an extra water jug tips toward it and
+    gets a coral X; rule rows (ok true = green tick, ok false = coral no) drop in; a source line."""
+    c.text(scene, "title", "", LIMITS["scoopcheck.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "rules", "", LIMITS["scoopcheck.rules"])):
+        if not isinstance(it, dict):
+            c.error(f"rules[{i}]", 'must be an object like {"text": "...", "ok": true, "at": "c1"}')
+            continue
+        c.text(it, "text", f"rules[{i}].", LIMITS["scoopcheck.text"])
+        if not isinstance(it.get("ok"), bool):
+            c.error(f"rules[{i}].ok", "must be true (do) or false (don't)")
+    c.text(scene, "src", "", LIMITS["scoopcheck.src"], required=False)
+
+
+def check_sunswitch(scene, c):
+    """Hot days: a big sun spins its rays over heat lines; two cards flip in under it (a milk drop with hearts for the
+    first, a bottle with a speech bubble to a stethoscope for the second), each with a label, a line and a source."""
+    c.text(scene, "title", "", LIMITS["sunswitch.title"], required=False)
+    for i, it in enumerate(c.entries(scene, "cards", "", LIMITS["sunswitch.cards"])):
+        if not isinstance(it, dict):
+            c.error(f"cards[{i}]", 'must be an object like {"label": "BREASTFED", "text": "...", "src": "NHS", "at": "c1"}')
+            continue
+        c.text(it, "label", f"cards[{i}].", LIMITS["sunswitch.label"])
+        c.text(it, "text", f"cards[{i}].", LIMITS["sunswitch.text"])
+        c.text(it, "src", f"cards[{i}].", LIMITS["sunswitch.src"], required=False)
+
+
+def check_cupday(scene, c):
+    """When water can start: a calendar page flips up to the month badge, a bowl and a little open cup that tips for a
+    sip; step chips tick in; a source line."""
+    c.text(scene, "title", "", LIMITS["cupday.title"], required=False)
+    c.text(scene, "month", "", LIMITS["cupday.month"])
+    _tq_rows(scene, c, "steps", "cupday")
+    c.text(scene, "src", "", LIMITS["cupday.src"], required=False)
+
+
+def check_wetalarm(scene, c):
+    """Red flags: a coral "PEDIA AGAD" bar with a blinking water drop; rows slide in, each with a moving icon (a dry
+    diaper, a crying eye with one small tear, a baby head with a dipping soft spot); a source; a red "emergency agad" card."""
+    for k in ("title", "label", "src", "er", "erLabel", "erSrc"):
+        c.text(scene, k, "", LIMITS["wetalarm." + k], required=False)
+    _tq_rows(scene, c, "rows", "wetalarm", WATER_FLAG_ICONS)
+
+
+def check_jugrefs(scene, c):
+    """The sources scene: "Hindi hula." headline; a "MGA PINAGBATAYAN · checked MM/YYYY" tag; a water jug whose level
+    rises as each numbered source slides into the list with a tick; a chip."""
+    c.text(scene, "headline", "", LIMITS["jugrefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["jugrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "WHO", "sub": "who.int", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["jugrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["jugrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["jugrefs.chip"], required=False)
+
+
+def check_bottlecard(scene, c):
+    """The closing teal card; under it the baby (bow) holds a milk bottle, her feet kick, hearts rise."""
+    c.text(scene, "tag", "", LIMITS["bottlecard.tag"])
+    _items(scene, c, "lines", LIMITS["bottlecard.lines"], LIMITS["bottlecard.line"], "*amber* markup")
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -3417,6 +3543,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "printpage": check_printpage, "capswitch": check_capswitch, "bookprompt": check_bookprompt, "qaloop": check_qaloop, "pdfdrop": check_pdfdrop,
           "rcptfan": check_rcptfan, "snapstack": check_snapstack, "sheetask": check_sheetask, "cellgrid": check_cellgrid, "weekloop": check_weekloop,
           "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard,
+          "zerodrop": check_zerodrop, "lolacup": check_lolacup, "milkfill": check_milkfill, "eggtummy": check_eggtummy, "scoopcheck": check_scoopcheck, "sunswitch": check_sunswitch, "cupday": check_cupday, "wetalarm": check_wetalarm, "jugrefs": check_jugrefs, "bottlecard": check_bottlecard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 

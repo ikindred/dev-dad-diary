@@ -1,0 +1,377 @@
+{
+  "number": 212,
+  "title": "Dad Lesson #12: Tubig kay baby bago 6 months?",
+  "series": "dl",
+  "seriesNumber": 12,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Tubig kay baby *bago 6 months?*",
+    "note": "Dad research · WHO, AAP, NHS"
+  },
+  "caption": "Mainit, kaya painumin ng tubig si baby? Hinanap ko kung ano talaga ang sinasabi ng WHO, AAP at NHS: bakit gatas lang muna bago mag-six months, bakit hindi dinadagdagan ng tubig ang formula, ano ang gagawin kapag mainit, at kailan tatawagan si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- WHO, Breastfeeding: https://www.who.int/health-topics/breastfeeding\n- AAP HealthyChildren.org, How to Safely Prepare Formula with Water: https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/How-to-Safely-Prepare-Formula-with-Water.aspx\n- NHS, Drinks and cups for babies and young children: https://www.nhs.uk/baby/weaning-and-feeding/drinks-and-cups-for-babies-and-young-children/\n- NHS, Safety in the sun: https://www.nhs.uk/baby/first-aid-and-safety/safety/safety-in-the-sun/\n- NHS, Dehydration: https://www.nhs.uk/conditions/dehydration/\n- Cleveland Clinic, When can babies have water: https://health.clevelandclinic.org/when-can-babies-have-water\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c0", 0.4],
+    ["ding", "hook.c1+0.4", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c0+1", 0.3],
+    ["pop", "kyra.c1+1", 0.4],
+    ["whoosh", "milk-0.15", 0.3],
+    ["pop", "milk.c0+1", 0.4],
+    ["pop", "milk.c1", 0.4],
+    ["pop", "milk.c1+0.8", 0.4],
+    ["pop", "milk.c1+1.6", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.6", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["whoosh", "formula-0.15", 0.3],
+    ["pop", "formula.c0+0.4", 0.4],
+    ["pop", "formula.c1", 0.4],
+    ["whoosh", "hot-0.15", 0.3],
+    ["pop", "hot.c1", 0.4],
+    ["pop", "hot.c2", 0.4],
+    ["whoosh", "six-0.15", 0.3],
+    ["pop", "six.c0+0.6", 0.4],
+    ["pop", "six.c1", 0.4],
+    ["pop", "six.c1+1.4", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["sparkle", "flags.c0+1.2", 0.35],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+1.8", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["pop", "sources.c1+1.5", 0.4],
+    ["ding", "sources.c1+2.3", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["pop", "pedia.c1", 0.4],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-16",
+    "sources": [
+      {
+        "title": "WHO: Breastfeeding",
+        "url": "https://www.who.int/health-topics/breastfeeding"
+      },
+      {
+        "title": "AAP HealthyChildren.org: How to Safely Prepare Formula with Water",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/How-to-Safely-Prepare-Formula-with-Water.aspx"
+      },
+      {
+        "title": "NHS: Drinks and cups for babies and young children",
+        "url": "https://www.nhs.uk/baby/weaning-and-feeding/drinks-and-cups-for-babies-and-young-children/"
+      },
+      {
+        "title": "NHS: Safety in the sun (babies in hot weather)",
+        "url": "https://www.nhs.uk/baby/first-aid-and-safety/safety/safety-in-the-sun/"
+      },
+      {
+        "title": "NHS: Dehydration",
+        "url": "https://www.nhs.uk/conditions/dehydration/"
+      },
+      {
+        "title": "NIH PMC: Human Milk Composition (review, 87% water)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4882692/"
+      },
+      {
+        "title": "Cleveland Clinic: When can babies have water (cross-check)",
+        "url": "https://health.clevelandclinic.org/when-can-babies-have-water"
+      }
+    ],
+    "claims": [
+      "1. Babies under six months need no extra water: breast milk or formula only [WHO Breastfeeding: exclusive breastfeeding for the first six months means 'no other foods or liquids are provided, including water'; AAP How to Safely Prepare Formula with Water: 'Babies in the first 6 months after birth do not need water or other liquids such as juices in addition to formula or breast milk, unless a pediatrician specifically advises you otherwise'; NHS Drinks and cups: 'Fully breastfed babies do not need any water until they've started eating solid foods']. The hook says 'usually' zero extra water (AAP allows water on a pediatrician's advice; NHS allows cooled boiled water sips for formula-fed babies in hot weather), and the screen says 'kadalasan'",
+      "2. Breast milk is about 87 percent water, so milk already hydrates [Cleveland Clinic (cross-check): breast milk is about 87% water, formula about 85%; NIH-hosted review PMC4882692: 'a general composition of 87% water'; AAP and WHO: no extra water needed]. Shown as '~87%' and said 'about eighty-seven percent'",
+      "3. No water, no juice, no tea before six months [AAP: no water or other liquids such as juices; NHS Drinks and cups: 'Tea and coffee are not suitable for babies or young children'; 'herbal drinks ... not recommended'; WHO: no other liquids]",
+      "4. A one-month-old's tummy is about the size of an egg, and water fills it up, so less milk and fewer nutrients [Cleveland Clinic: 'a 1-month-old's stomach is about the size of an egg'; water takes up space milk should fill and dilutes calorie intake; AAP: extra water or juices reduce the nutrients baby receives]",
+      "5. Too much water can cause water intoxication, which is dangerous [AAP: feeding water in addition to breast milk or formula 'can lead to a dangerous condition called water intoxication'; Cleveland Clinic: water can dilute blood sodium (hyponatremia, 'water intoxication')]. No symptoms or amounts are given",
+      "6. Formula-fed: follow the label exactly; don't add extra water to stretch formula [AAP: 'be sure to follow directions closely'; 'Formula that is diluted with too much water ... can cause serious health and development problems'; parents diluting formula to save money can lead to water intoxication]",
+      "7. Hot days, breastfed: babies may just want to breastfeed more often [NHS Drinks and cups and NHS Safety in the sun: 'During hot weather they may want to breastfeed more than usual'; no water needed until solids]",
+      "8. Hot days, formula-fed: ask the pedia before giving any water [AAP: no water under 6 months 'unless a pediatrician specifically advises you otherwise'; NHS allows small sips of cooled boiled water for formula-fed babies in hot weather]. The sources differ, so the episode uses the more cautious 'tanungin muna si pedia'",
+      "9. Around six months, when solids start, small sips of water from a cup with meals [NHS Drinks and cups: 'Once your baby has started to eat solid foods (from around 6 months) you can offer them sips of water from a cup or beaker with meals'; Cleveland Clinic: around 6 months, small amounts, a cup at meals]. No amounts are given",
+      "10. Pedia agad for signs of dehydration: fewer wet diapers than usual, few or no tears when crying, a sunken soft spot [NHS Dehydration: signs in babies, and 'Ask for an urgent GP appointment or get help from NHS 111' for fewer wet nappies, few or no tears, a sunken fontanelle]. 'Pedia agad' maps NHS's urgent GP / 111",
+      "11. Emergency agad if there are signs of dehydration and she is sleepier than usual or hard to wake [NHS Dehydration: 'Call 999 or go to A&E if ... signs of dehydration and ... are sleepier than normal or difficult to wake']. NHS's exact bar is used, not 'very sleepy'",
+      "12. Left out on purpose: water amounts after six months, oral rehydration or any treatment, fever numbers, water-intoxication symptoms, am (rice water) and herbal remedies by name; the Kyra beat only says Lola wanted to give water on a hot day and dad stopped to check, nothing about Kyra's health",
+      "13. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-16",
+      "result": "PASS after two fixes, both applied. A separate agent that did not write the episode fetched WHO Breastfeeding, AAP HealthyChildren.org How to Safely Prepare Formula with Water, NHS Drinks and cups, NHS Safety in the sun, NHS Dehydration and Cleveland Clinic When can babies have water, and checked every narration line, all on-screen text and source chips, the post caption and all 13 claims. Fixed: the hook now says 'usually' zero extra water (AAP allows water on a pediatrician's advice and NHS allows cooled boiled water sips for formula-fed babies in hot weather), with 'kadalasan' on screen; the emergency trigger now uses NHS's exact 'sleepier than usual or hard to wake'. Confirmed: no water or other liquids in the first six months (WHO, AAP, NHS); no juice (AAP) and no tea (NHS; herbal drinks not recommended); breast milk about 87% water (Cleveland Clinic, cross-checked with the NIH-hosted review PMC4882692); egg-size stomach at one month and water displacing milk (Cleveland Clinic, plus AAP that extra water reduces nutrients); water intoxication, follow the formula label and never dilute it (AAP); hot weather: breastfed babies may want to feed more (NHS), formula-fed: the cautious AAP 'ask the pedia first' over NHS's cooled boiled water; from around six months, sips from a cup with meals (NHS, Cleveland Clinic); fewer wet nappies, few or no tears and a sunken fontanelle mapped to 'pedia agad' from NHS's urgent GP/111 list, and signs plus sleepier than normal or difficult to wake mapped to 'emergency agad' from NHS's 999/A&E list. No medicines, doses, fever numbers, treatments or symptom lists; numbers spoken as English words, no spoken web addresses, she/her for Kyra, disclaimer said once, ends with the comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "zerodrop",
+      "tag": "WATER CHECK",
+      "ask": "Tubig bago *6 months?*",
+      "big": "0",
+      "label": "dagdag na tubig, kadalasan",
+      "bigAt": "c0",
+      "note": "Ayon sa WHO at AAP",
+      "noteAt": "c1+0.4",
+      "captions": [
+        "Zero. That's usually how much extra water a baby under six months needs.",
+        "WHO and AAP: gatas lang muna."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "lolacup",
+      "name": "Kyra",
+      "chip": "Lola: \"Painumin mo, mainit!\"",
+      "chipAt": "c0+1",
+      "stop": "Wait lang, check ko muna",
+      "stopAt": "c1+1",
+      "captions": [
+        "Mainit, so Lola wanted to give two-month-old Kyra some water.",
+        "Sabi ko, wait lang, check ko muna."
+      ]
+    },
+    {
+      "id": "milk",
+      "type": "milkfill",
+      "title": "May *tubig* na ang gatas",
+      "pct": "~87%",
+      "pctLabel": "tubig ang breast milk",
+      "pctAt": "c0+1",
+      "nos": [
+        {
+          "icon": "water",
+          "text": "Tubig",
+          "at": "c1"
+        },
+        {
+          "icon": "juice",
+          "text": "Juice",
+          "at": "c1+0.8"
+        },
+        {
+          "icon": "tea",
+          "text": "Tea",
+          "at": "c1+1.6"
+        }
+      ],
+      "src": "WHO · AAP · NHS · Cleveland Clinic",
+      "captions": [
+        "First: may tubig na ang gatas. Breast milk is about eighty-seven percent water.",
+        "So no water, juice or tea before six months."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "eggtummy",
+      "title": "Bakit *hindi* puwede?",
+      "egg": "Tiyan ng 1-month-old ≈ itlog",
+      "eggAt": "c0+0.6",
+      "fill": "Busog sa tubig = kulang sa gatas",
+      "fillAt": "c1",
+      "warn": "Sobra = water intoxication",
+      "warnAt": "c2",
+      "src": "AAP · Cleveland Clinic",
+      "captions": [
+        "Why? A one-month-old's tummy is about the size of an egg.",
+        "Water fills it up, so less milk, fewer nutrients.",
+        "Too much water can even cause water intoxication."
+      ]
+    },
+    {
+      "id": "formula",
+      "type": "scoopcheck",
+      "title": "Formula-fed?",
+      "rules": [
+        {
+          "text": "Sundin ang label, eksakto",
+          "ok": true,
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Walang dagdag na tubig",
+          "ok": false,
+          "at": "c1"
+        }
+      ],
+      "src": "AAP",
+      "captions": [
+        "Formula-fed? Follow the label exactly.",
+        "Never add extra water para tumipid."
+      ]
+    },
+    {
+      "id": "hot",
+      "type": "sunswitch",
+      "title": "Paano kung *mainit?*",
+      "cards": [
+        {
+          "label": "BREASTFED",
+          "text": "Mas madalas na dede",
+          "src": "NHS",
+          "at": "c1"
+        },
+        {
+          "label": "FORMULA-FED",
+          "text": "Pedia muna bago magbigay ng tubig",
+          "src": "AAP · NHS",
+          "at": "c2"
+        }
+      ],
+      "captions": [
+        "Second: paano kung mainit?",
+        "Breastfed babies may just want to dede more often.",
+        "Formula-fed? Ask your pedia first bago magbigay ng tubig."
+      ]
+    },
+    {
+      "id": "six",
+      "type": "cupday",
+      "title": "Kailan *puwede?*",
+      "month": "~6 months",
+      "steps": [
+        {
+          "text": "Kasabay ng solids",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Konting sips mula sa cup",
+          "at": "c1"
+        },
+        {
+          "text": "With meals",
+          "at": "c1+1.4"
+        }
+      ],
+      "src": "NHS · Cleveland Clinic",
+      "captions": [
+        "Third: around six months, kapag nag-solids na siya,",
+        "konting sips of water from a cup, with meals."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "wetalarm",
+      "title": "Worried na *dehydrated?*",
+      "label": "PEDIA AGAD",
+      "rows": [
+        {
+          "icon": "diaper",
+          "text": "Mas kaunting basang diaper",
+          "at": "c0+1.2"
+        },
+        {
+          "icon": "tears",
+          "text": "Konti o walang luha",
+          "at": "c1"
+        },
+        {
+          "icon": "head",
+          "text": "Lubog na bunbunan",
+          "at": "c1+1.8"
+        }
+      ],
+      "src": "NHS",
+      "er": "May signs + mas antukin o mahirap gisingin",
+      "erLabel": "EMERGENCY AGAD",
+      "erSrc": "NHS",
+      "erAt": "c2",
+      "captions": [
+        "Worried na dehydrated? Pedia agad if fewer wet diapers than usual,",
+        "few or no tears, or a sunken soft spot sa ulo.",
+        "If she's also sleepier than usual or hard to wake, emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "jugrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "WHO",
+          "sub": "who.int",
+          "at": "c1"
+        },
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+1.5"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+2.3",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "WHO, AAP, NHS, and Cleveland Clinic. Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "bottlecard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

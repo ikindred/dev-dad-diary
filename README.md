@@ -557,6 +557,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep209 (Dad Lesson #9, baby poop colors) | `diaperpeek`, `changemat`, `daystrip`, `milkpair`, `swatchfan`, `alarmswatch`, `wipesrefs`, `cleancard` |
 | ep210 (Dad Lesson #10, umbilical cord care) | `stumphook`, `cordworry`, `airfold`, `spongebath`, `stumpdays`, `navelalarm`, `kitrefs`, `navelcard` |
 | ep211 (Dad Lesson #11, teething myths) | `toothmyth`, `droolbib`, `toothtime`, `nocause`, `gumsigns`, `coolring`, `toothalarm`, `toothrefs`, `smilecard` |
+| ep212 (Dad Lesson #12, water before six months) | `zerodrop`, `lolacup`, `milkfill`, `eggtummy`, `scoopcheck`, `sunswitch`, `cupday`, `wetalarm`, `jugrefs`, `bottlecard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -3218,6 +3219,134 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 ```json
 {"id": "pedia", "type": "smilecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+#### `zerodrop`: bold-number hook: a water glass drains to empty, a big number slams in with its label, a note
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters, optional. |
+| `ask` | Up to 24 characters, `*teal*` markup. |
+| `big` | The number, up to 4 characters; lands at `bigAt`. |
+| `label` | Up to 32, optional. |
+| `note` | Up to 30, optional; slams at `noteAt`. |
+
+```json
+{"id": "hook", "type": "zerodrop", "tag": "WATER CHECK", "ask": "Tubig bago *6 months?*", "big": "0", "label": "dagdag na tubig, kadalasan", "bigAt": "c0", "note": "Ayon sa WHO at AAP", "noteAt": "c1+0.4", "captions": ["Zero. That's usually how much extra water a baby under six months needs.", "WHO and AAP: gatas lang muna."]}
+```
+
+#### `lolacup`: a hot room, a Lola (woman) holds out a cup to the baby in a dad's (man) arms, then the dad's hand says stop
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The baby's name tag, up to 12. |
+| `chip` | Lola's line, up to 32, at `chipAt`. |
+| `stop` | The dad's stop chip, up to 28, at `stopAt`. |
+
+```json
+{"id": "kyra", "type": "lolacup", "name": "Kyra", "chip": "Lola: \"Painumin mo, mainit!\"", "chipAt": "c0+1", "stop": "Wait lang, check ko muna", "stopAt": "c1+1", "captions": ["Mainit, so Lola wanted to give two-month-old Kyra some water.", "Sabi ko, wait lang, check ko muna."]}
+```
+
+#### `milkfill`: a milk drop fills with blue to a line, the percent slams in, drink cards get a coral X
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `pct` | Up to 6, at `pctAt`. |
+| `pctLabel` | Up to 26, optional. |
+| `nos` | 1 to 3 `{"icon": water|juice|tea, "text": up to 10, "at"}`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "milk", "type": "milkfill", "title": "May *tubig* na ang gatas", "pct": "~87%", "pctLabel": "tubig ang breast milk", "pctAt": "c0+1", "nos": [{"icon": "water", "text": "Tubig", "at": "c1"}, {"icon": "juice", "text": "Juice", "at": "c1+0.8"}, {"icon": "tea", "text": "Tea", "at": "c1+1.6"}], "src": "WHO · AAP · NHS · Cleveland Clinic", "captions": ["First: may tubig na ang gatas. Breast milk is about eighty-seven percent water.", "So no water, juice or tea before six months."]}
+```
+
+#### `eggtummy`: an egg next to a tiny tummy, water pours in and fills it, milk drops bounce off, a coral warning
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `egg` | Up to 32, at `eggAt`. |
+| `fill` | Up to 34, at `fillAt`, optional. |
+| `warn` | Up to 36, at `warnAt`, optional. |
+| `src` | Up to 30, optional. |
+
+```json
+{"id": "why", "type": "eggtummy", "title": "Bakit *hindi* puwede?", "egg": "Tiyan ng 1-month-old ≈ itlog", "eggAt": "c0+0.6", "fill": "Busog sa tubig = kulang sa gatas", "fillAt": "c1", "warn": "Sobra = water intoxication", "warnAt": "c2", "src": "AAP · Cleveland Clinic", "captions": ["Why? A one-month-old's tummy is about the size of an egg.", "Water fills it up, so less milk, fewer nutrients.", "Too much water can even cause water intoxication."]}
+```
+
+#### `scoopcheck`: a formula tin, a level scoop into a bottle, an extra water jug gets a coral X, do / don't rows
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rules` | 1 to 3 `{"text": up to 30, "ok": true|false, "at"}`. |
+| `src` | Up to 26, optional. |
+
+```json
+{"id": "formula", "type": "scoopcheck", "title": "Formula-fed?", "rules": [{"text": "Sundin ang label, eksakto", "ok": true, "at": "c0+0.4"}, {"text": "Walang dagdag na tubig", "ok": false, "at": "c1"}], "src": "AAP", "captions": ["Formula-fed? Follow the label exactly.", "Never add extra water para tumipid."]}
+```
+
+#### `sunswitch`: a spinning sun over heat lines, two cards flip in with their own doodles
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `cards` | Exactly 2 `{"label": up to 14, "text": up to 48, "src": up to 16, "at"}`. |
+
+```json
+{"id": "hot", "type": "sunswitch", "title": "Paano kung *mainit?*", "cards": [{"label": "BREASTFED", "text": "Mas madalas na dede", "src": "NHS", "at": "c1"}, {"label": "FORMULA-FED", "text": "Pedia muna bago magbigay ng tubig", "src": "AAP · NHS", "at": "c2"}], "captions": ["Second: paano kung mainit?", "Breastfed babies may just want to dede more often.", "Formula-fed? Ask your pedia first bago magbigay ng tubig."]}
+```
+
+#### `cupday`: a calendar flips up to the month, a bowl and a little cup that tips for a sip, step chips
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `month` | Up to 12. |
+| `steps` | 1 to 3 `{"text": up to 26, "at"}`. |
+| `src` | Up to 30, optional. |
+
+```json
+{"id": "six", "type": "cupday", "title": "Kailan *puwede?*", "month": "~6 months", "steps": [{"text": "Kasabay ng solids", "at": "c0+0.6"}, {"text": "Konting sips mula sa cup", "at": "c1"}, {"text": "With meals", "at": "c1+1.4"}], "src": "NHS · Cleveland Clinic", "captions": ["Third: around six months, kapag nag-solids na siya,", "konting sips of water from a cup, with meals."]}
+```
+
+#### `wetalarm`: red flags: a PEDIA AGAD bar with a blinking drop, icon rows, a red emergency card
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `label` | Up to 20, optional. |
+| `rows` | 1 to 4 `{"icon": diaper|tears|head, "text": up to 30, "at"}`. |
+| `src` | Up to 26, optional. |
+| `er` / `erLabel` / `erSrc` | The emergency card: up to 48 / 20 / 26, at `erAt`. |
+
+```json
+{"id": "flags", "type": "wetalarm", "title": "Worried na *dehydrated?*", "label": "PEDIA AGAD", "rows": [{"icon": "diaper", "text": "Mas kaunting basang diaper", "at": "c0+1.2"}, {"icon": "tears", "text": "Konti o walang luha", "at": "c1"}, {"icon": "head", "text": "Lubog na bunbunan", "at": "c1+1.8"}], "src": "NHS", "er": "May signs + mas antukin o mahirap gisingin", "erLabel": "EMERGENCY AGAD", "erSrc": "NHS", "erAt": "c2", "captions": ["Worried na dehydrated? Pedia agad if fewer wet diapers than usual,", "few or no tears, or a sunken soft spot sa ulo.", "If she's also sleepier than usual or hard to wake, emergency agad."]}
+```
+
+#### `jugrefs`: the sources scene: a water jug fills a step per numbered source
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 5 `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` | Up to 28, at `chipAt`, optional. |
+
+```json
+{"id": "sources", "type": "jugrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "WHO", "sub": "who.int", "at": "c1"}, {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1+0.5"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+1"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+1.5"}], "chip": "📌 Links nasa description", "chipAt": "c1+2.3", "captions": ["Hindi hula. Research 'to.", "WHO, AAP, NHS, and Cleveland Clinic. Links nasa description."]}
+```
+
+#### `bottlecard`: the closing teal card; under it the baby holds a milk bottle, feet kick, hearts rise
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20 characters. |
+| `lines` | 1 to 3 `{"text": up to 52, "at"}` with `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "bottlecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 
 ### Props: visuals for the quiet stretches
