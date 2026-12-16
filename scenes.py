@@ -47,6 +47,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
                "rcptfan", "snapstack", "sheetask", "cellgrid", "weekloop",
                "billq", "billprompt", "boardbuild", "pinhome", "wgtcatch",
+               "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
@@ -286,6 +287,9 @@ REQUIRED = {
     "boardbuild": ["title", "rows"],
     "pinhome": ["steps"],
     "wgtcatch": ["line", "facts"],
+    "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
+    "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
+    "usagejar": ["jar", "chips"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -334,6 +338,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "boardbuild.ask": 30,
     "pinhome.steps": (3, 7), "pinhome.step": 18, "pinhome.widget": 12, "pinhome.android": 40,
     "wgtcatch.line": 26, "wgtcatch.alt": 30, "wgtcatch.facts": (2, 4), "wgtcatch.fact": 34,
+    "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
+    "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
+    "sheetsnap.title": 22, "sheetsnap.rows": (3, 5), "sheetsnap.name": 12, "sheetsnap.due": 8,
+    "calslide.day": 10, "calslide.text": 14, "calslide.time": 8,
+    "circlehint.app": 18, "circlehint.menu": (3, 5), "circlehint.item": 12, "circlehint.sticker": 18,
+    "holdup.card": 18, "holdup.toast": 20, "holdup.keys": (1, 3), "holdup.key": 6, "holdup.count": 9,
+    "usagejar.jar": 16, "usagejar.mic": 16, "usagejar.chips": (2, 4), "usagejar.chip": 26,
+    "guide.stops": (1, 4),
     "twominds.pov": 26, "twominds.who": 10, "twominds.items": (2, 4), "twominds.item": 14, "twominds.stamp": 12,
     "twosetup.cols": (2, 2), "twosetup.head": 18, "twosetup.steps": (1, 3), "twosetup.step": 22, "twosetup.chips": (0, 2),
     "twosetup.chip": 30, "twosetup.badge": 20,
@@ -3410,6 +3422,120 @@ def check_wgtcatch(scene, c):
     _line_items(c, scene, "facts", LIMITS["wgtcatch.facts"], LIMITS["wgtcatch.fact"])
 
 
+
+# ---------- AI Dad Hack #24 (ep124, ChatGPT Skydive, a ChatGPT-feature episode): soloclick, talkwave, sheetsnap, calslide,
+# circlehint, holdup, usagejar; plus the optional "guide" on any scene (the parachute cursor) ----------
+GUIDE_MOTIONS = ("glide", "swoop", "land", "drift", "spiral", "wiggle", "hop", "peek")
+
+
+def check_guide(scene, c):
+    """Optional on every type: the episode's own guide character (an original doodle cursor under a parachute), for
+    episodes without Clawd. {"motion": one of GUIDE_MOTIONS, "at"?, "stops"?: [{"x", "y", "at"}]}: it comes in with its
+    motion and, with stops, floats down onto each point (design px of the 1080x1920 frame) at its beat."""
+    if "guide" not in scene:
+        return
+    g = scene["guide"]
+    if not isinstance(g, dict) or g.get("motion") not in GUIDE_MOTIONS:
+        return c.error("guide", f"must be an object with \"motion\" one of {list(GUIDE_MOTIONS)}")
+    extra = set(g) - {"motion", "at", "stops"}
+    if extra:
+        c.error("guide", f"has unknown keys {sorted(extra)}")
+    if "stops" in g:
+        for i, st in enumerate(c.entries(g, "stops", "guide.", LIMITS["guide.stops"])):
+            if not (isinstance(st, dict) and is_number(st.get("x")) and is_number(st.get("y")) and 0 <= st["x"] <= 960
+                    and 250 <= st["y"] <= 1200 and "at" in st):
+                c.error(f"guide.stops[{i}]", 'must be {"x": 0-960, "y": 250-1200, "at": beat}')
+
+
+def check_soloclick(scene, c):
+    """A "watch this" cold open: a doodle laptop with a spreadsheet where a cursor zooms from cell to cell by itself
+    (clicks: 2 to 6 beats), beside papa's arms holding a sleeping baby with floating z's; the line on top."""
+    c.text(scene, "line", "", LIMITS["soloclick.line"])
+    c.text(scene, "sheet", "", LIMITS["soloclick.sheet"], required=False)
+    for i, k in enumerate(c.entries(scene, "clicks", "", LIMITS["soloclick.clicks"])):
+        if not (isinstance(k, dict) and "at" in k):
+            c.error(f"clicks[{i}]", 'must be {"at": beat}')
+
+
+def check_talkwave(scene, c):
+    """Talk to it: the name pill wiggles beside the scene's logo spot; keycaps press (keysAt); a voice waveform pill
+    pulses (waveAt); spoken words (2 to 4) float up from the waveform and turn into ticked action chips."""
+    c.text(scene, "name", "", LIMITS["talkwave.name"])
+    for i, k in enumerate(c.entries(scene, "keys", "", LIMITS["talkwave.keys"])):
+        if not is_text(k) or len(k) > LIMITS["talkwave.key"]:
+            c.error(f"keys[{i}]", f"must be text up to {LIMITS['talkwave.key']} characters")
+    for i, w in enumerate(c.entries(scene, "words", "", LIMITS["talkwave.words"])):
+        if not isinstance(w, dict):
+            c.error(f"words[{i}]", 'must be an object like {"text": "bold the header", "action": "Bold", "at": "c2"}')
+            continue
+        c.text(w, "text", f"words[{i}].", LIMITS["talkwave.word"])
+        c.text(w, "action", f"words[{i}].", LIMITS["talkwave.action"])
+
+
+def check_sheetsnap(scene, c):
+    """The spreadsheet changes: a doodle sheet (title tab) with 3 to 5 rows {name, due, sort, late?}; the header goes
+    bold (boldAt), rows slide into sort order (sortAt), late rows' due cells flash red with a LATE tag (redAt)."""
+    c.text(scene, "title", "", LIMITS["sheetsnap.title"])
+    rows = c.entries(scene, "rows", "", LIMITS["sheetsnap.rows"])
+    for i, r in enumerate(rows):
+        if not isinstance(r, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"name": "Client A", "due": "Dec 18", "sort": 2}')
+            continue
+        c.text(r, "name", f"rows[{i}].", LIMITS["sheetsnap.name"])
+        c.text(r, "due", f"rows[{i}].", LIMITS["sheetsnap.due"])
+        if not (isinstance(r.get("sort"), int) and not isinstance(r.get("sort"), bool)):
+            c.error(f"rows[{i}].sort", "must be a whole number (its place after sorting by due date)")
+        if "late" in r and not isinstance(r["late"], bool):
+            c.error(f"rows[{i}].late", "must be true or false")
+    sorts = [r["sort"] for r in rows if isinstance(r, dict) and isinstance(r.get("sort"), int)]
+    if len(sorts) == len(rows) and sorted(sorts) != list(range(1, len(rows) + 1)):
+        c.error("rows", "sort must number the rows 1 to N, each once")
+
+
+def check_calslide(scene, c):
+    """The calendar: two day columns (days); the call block (call, callTime) slides from the first day to the second
+    (moveAt); a new block (block, blockTime) drops into the first day (blockAt)."""
+    days = scene.get("days")
+    if not (isinstance(days, list) and len(days) == 2 and all(is_text(d) and len(d) <= LIMITS["calslide.day"] for d in days)):
+        c.error("days", f"must be two day labels up to {LIMITS['calslide.day']} characters")
+    for k in ("call", "block"):
+        c.text(scene, k, "", LIMITS["calslide.text"])
+    for k in ("callTime", "blockTime"):
+        c.text(scene, k, "", LIMITS["calslide.time"], required=False)
+
+
+def check_circlehint(scene, c):
+    """Show me where: a doodle app window (app) with a menu of 3 to 5 items; a hand-drawn circle loops around the
+    target item and an arrow points at it (circleAt); an optional sticker (sticker, stickerAt)."""
+    c.text(scene, "app", "", LIMITS["circlehint.app"])
+    _line_items(c, scene, "menu", LIMITS["circlehint.menu"], LIMITS["circlehint.item"])
+    names = [m.get("text") if isinstance(m, dict) else m for m in scene.get("menu") or []]
+    if scene.get("target") not in names:
+        c.error("target", "must be one of the menu items")
+    c.text(scene, "sticker", "", LIMITS["circlehint.sticker"], required=False)
+
+
+def check_holdup(scene, c):
+    """It pauses first: a confirm card (card) with a countdown ring from count (countAt); a tiny baby hand bumps the
+    trackpad and a toast pops (toast, toastAt); optional keycaps press (keys, keysAt)."""
+    c.text(scene, "card", "", LIMITS["holdup.card"])
+    c.text(scene, "toast", "", LIMITS["holdup.toast"])
+    v = scene.get("count", 3)
+    if not (isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= LIMITS["holdup.count"]):
+        c.error("count", f"must be a whole number from 1 to {LIMITS['holdup.count']}")
+    if "keys" in scene:
+        for i, k in enumerate(c.entries(scene, "keys", "", LIMITS["holdup.keys"])):
+            if not is_text(k) or len(k) > LIMITS["holdup.key"]:
+                c.error(f"keys[{i}]", f"must be text up to {LIMITS['holdup.key']} characters")
+
+
+def check_usagejar(scene, c):
+    """The catch: a jar (jar label) fills while a mic listens in silence (mic label); 2 to 4 chips pop in."""
+    c.text(scene, "jar", "", LIMITS["usagejar.jar"])
+    c.text(scene, "mic", "", LIMITS["usagejar.mic"], required=False)
+    _line_items(c, scene, "chips", LIMITS["usagejar.chips"], LIMITS["usagejar.chip"])
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -3624,6 +3750,8 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "printpage": check_printpage, "capswitch": check_capswitch, "bookprompt": check_bookprompt, "qaloop": check_qaloop, "pdfdrop": check_pdfdrop,
           "rcptfan": check_rcptfan, "snapstack": check_snapstack, "sheetask": check_sheetask, "cellgrid": check_cellgrid, "weekloop": check_weekloop,
           "billq": check_billq, "billprompt": check_billprompt, "boardbuild": check_boardbuild, "pinhome": check_pinhome, "wgtcatch": check_wgtcatch,
+          "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
+          "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,
           "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard,
           "zerodrop": check_zerodrop, "lolacup": check_lolacup, "milkfill": check_milkfill, "eggtummy": check_eggtummy, "scoopcheck": check_scoopcheck, "sunswitch": check_sunswitch, "cupday": check_cupday, "wetalarm": check_wetalarm, "jugrefs": check_jugrefs, "bottlecard": check_bottlecard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
@@ -3642,5 +3770,6 @@ def validate(scene):
     check_clips(scene, c)
     check_looks(scene, c)
     check_props(scene, c)
+    check_guide(scene, c)
     check_every_beat({k: v for k, v in scene.items() if k != "captions"}, c)
     return c.errors

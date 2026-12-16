@@ -256,7 +256,10 @@ def check_shape(ep):
             fail(f"scene {s.get('id', '?')}: type must be one of {scene_types.SCENE_TYPES}, got {s.get('type')!r}")
     if not isinstance(ep.get("number"), int) or not ep.get("title"):
         fail("episode needs an integer 'number' and a 'title'")
-    errors = check_look(ep) + check_verified(ep) + check_adh_caption(ep) + check_dl(ep)
+    errors = check_look(ep) + check_verified(ep) + check_adh_caption(ep) + check_dl(ep) + check_ai_tool(ep)
+    guides = [s["guide"].get("motion") for s in scenes if isinstance(s.get("guide"), dict)]
+    if len(guides) != len(set(guides)):
+        errors.append("the guide character never moves the same way twice: give each scene's guide its own motion")
     for s in scenes:
         if "hold" in s and not (isinstance(s["hold"], (int, float)) and not isinstance(s["hold"], bool) and 0 < s["hold"] <= 30):
             errors.append(f"scene {s.get('id', '?')}: hold must be seconds, above 0 and at most 30")
@@ -334,7 +337,7 @@ def _beats(node):
 
 
 # These types spread their own animation across the scene's length (typing, lines, counters), so they have no beats.
-SELF_PACED = {"chat", "title", "counter", "storybook", "payoff", "outro", "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote", "fridge", "battery", "photochat", "mealboard", "receipt", "budgetbar", "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard", "povcard", "bagspread", "snapask", "packcheck", "nightmorning", "seesaw", "taskpile", "voicecup", "dutyboard", "sendshot", "memjar", "monthcal", "nightmic", "letterfold", "onehand", "armmic", "standup3", "callread", "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote", "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote", "hichook", "threadhead", "normalnote", "feedpause", "sourcescan", "flagsplit", "refclip", "armscard", "pagestuck", "cribside", "explain3", "quizcard", "pathook", "airbelly", "burphold", "burpclock", "bikelegs", "pediaalarm", "tickrefs", "wavebye", "aislewin", "listscraps", "doormic", "aislesort", "startlepov", "nightsearch", "moroname", "triggertiles", "fadecurve", "swaddlecheck", "stoplight", "stamprefs", "nightlight", "shiftq", "bothup", "couchmic", "shiftbar", "phonepeek", "qrbeam", "approvetap", "laptopawake", "packmyth", "cartnight", "shotpick", "unitrank", "nightfeed", "watchloop", "firstping", "okfirst", "lidshut", "repopick", "strollerwalk", "branchcard", "fridgenote", "lolabuzz", "walkmic", "sitsheet", "hotdraft", "sinkstack", "pastecalm", "tonedial", "deskpile", "micplan", "searchtabs", "datetrail", "qflip", "whovoice", "napdesk", "connplug", "scriptvoice", "hopcut", "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug", "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard", "diaperpeek", "changemat", "daystrip", "milkpair", "swatchfan", "alarmswatch", "wipesrefs", "cleancard", "vibelist", "shnscroll", "cablelink", "vibeprompt", "finetags", "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard", "twominds", "twosetup", "nightsend", "assignlist", "nightcheck", "mcardq", "linkonce", "brewsend", "optpick", "exportduo", "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop", "rcptfan", "snapstack", "sheetask", "cellgrid", "weekloop", "billq", "billprompt", "boardbuild", "pinhome", "wgtcatch", "toothmyth", "droolbib", "toothtime", "nocause", "gumsigns", "coolring", "toothalarm", "toothrefs", "smilecard", "triblame", "tapgrid", "triphone", "zerodrop", "lolacup", "milkfill", "eggtummy", "scoopcheck", "sunswitch", "cupday", "wetalarm", "jugrefs", "bottlecard"}
+SELF_PACED = {"chat", "title", "counter", "storybook", "payoff", "outro", "lockscreen", "nightlog", "toolrun", "stickies", "call", "voicenote", "fridge", "battery", "photochat", "mealboard", "receipt", "budgetbar", "askcard", "shirtspot", "splitflow", "facegrid", "flagstack", "refcard", "pediacard", "povcard", "bagspread", "snapask", "packcheck", "nightmorning", "seesaw", "taskpile", "voicecup", "dutyboard", "sendshot", "memjar", "monthcal", "nightmic", "letterfold", "onehand", "armmic", "standup3", "callread", "checkcry", "duskroom", "ruleof3", "cuebaby", "monthpath", "soothekit", "breakcard", "alertladder", "shelfrefs", "heartnote", "swirlhook", "feedscroll", "agegate", "swapcards", "lolacall", "pinboard", "stethnote", "hichook", "threadhead", "normalnote", "feedpause", "sourcescan", "flagsplit", "refclip", "armscard", "pagestuck", "cribside", "explain3", "quizcard", "pathook", "airbelly", "burphold", "burpclock", "bikelegs", "pediaalarm", "tickrefs", "wavebye", "aislewin", "listscraps", "doormic", "aislesort", "startlepov", "nightsearch", "moroname", "triggertiles", "fadecurve", "swaddlecheck", "stoplight", "stamprefs", "nightlight", "shiftq", "bothup", "couchmic", "shiftbar", "phonepeek", "qrbeam", "approvetap", "laptopawake", "packmyth", "cartnight", "shotpick", "unitrank", "nightfeed", "watchloop", "firstping", "okfirst", "lidshut", "repopick", "strollerwalk", "branchcard", "fridgenote", "lolabuzz", "walkmic", "sitsheet", "hotdraft", "sinkstack", "pastecalm", "tonedial", "deskpile", "micplan", "searchtabs", "datetrail", "qflip", "whovoice", "napdesk", "connplug", "scriptvoice", "hopcut", "minutedial", "matcry", "musclemap", "tummyclock", "trickgrid", "awakerule", "headcheck", "matrefs", "chesthug", "powdermyth", "balotbaby", "sweatpore", "rashmap", "coolkit", "skipshelf", "rashtiers", "sampayrefs", "breezecard", "diaperpeek", "changemat", "daystrip", "milkpair", "swatchfan", "alarmswatch", "wipesrefs", "cleancard", "vibelist", "shnscroll", "cablelink", "vibeprompt", "finetags", "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard", "twominds", "twosetup", "nightsend", "assignlist", "nightcheck", "mcardq", "linkonce", "brewsend", "optpick", "exportduo", "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop", "rcptfan", "snapstack", "sheetask", "cellgrid", "weekloop", "billq", "billprompt", "boardbuild", "pinhome", "wgtcatch", "toothmyth", "droolbib", "toothtime", "nocause", "gumsigns", "coolring", "toothalarm", "toothrefs", "smilecard", "triblame", "tapgrid", "triphone", "zerodrop", "lolacup", "milkfill", "eggtummy", "scoopcheck", "sunswitch", "cupday", "wetalarm", "jugrefs", "bottlecard", "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar"}
 
 
 def dead_air(resolved):
@@ -408,7 +411,11 @@ def check_look(ep):
         errors.append(f"theme must be one of {list(THEMES)}, got {ep.get('theme')!r}")
     if ep.get("series", DEFAULT_SERIES) not in SERIES:
         errors.append(f"series must be one of {list(SERIES)} ({', '.join(v['label'] for v in SERIES.values())}), got {ep.get('series')!r}")
-    if ep.get("series") == "adh" and not any("claude" in caption_text(s).lower() for s in ep.get("scenes", [])):
+    said = " ".join(caption_text(s) for s in ep.get("scenes", [])).lower()
+    if ep.get("series") == "adh" and ep.get("aiTool") == "chatgpt":
+        if "chatgpt" not in said:
+            errors.append('a ChatGPT-feature episode ("aiTool": "chatgpt") must name ChatGPT in its narration')
+    elif ep.get("series") == "adh" and "claude" not in said:
         errors.append("an AI Dad Hacks episode must name Claude in its narration (Claude alone, or Claude and ChatGPT)")
     sn = ep.get("seriesNumber")
     if sn is not None and not (isinstance(sn, int) and not isinstance(sn, bool) and sn >= 1):
@@ -740,6 +747,112 @@ def check_adh_caption(ep):
     return []
 
 
+# ChatGPT-feature episodes (opt-in per episode, Kindred 2026-12-16): an AI Dad Hacks episode about a ChatGPT feature may
+# drop Clawd ("mascot": "none") and show the official ChatGPT logo once ("extLogo"), untouched. Without these keys
+# nothing changes: the narration names Claude, Clawd acts are allowed, and no third-party logo is drawn.
+AI_TOOLS = {"chatgpt"}
+EXT_LOGO_KEYS = {"file", "scene", "motion"}
+EXT_LOGO_MOTIONS = ("none", "fade", "bounce-float")
+EXT_LOGO_HINT = "Add the official ChatGPT logo from openai.com/brand at assets/ext/chatgpt-logo.png"
+CHATGPT_TRADEMARK = "Not sponsored. ChatGPT is a trademark of OpenAI."
+# The logo layer may only move (translateY), fade and scale uniformly. Anything that bends, recolors, masks or
+# outlines it fails the lint, in the template's .xlogo CSS and in the JS between "// xlogo:begin" and "// xlogo:end".
+XLOGO_FORBIDDEN_JS = re.compile(r"rotat|skew|scaleX|scaleY|filter|blend|mask|clip|rough|stroke|hue|saturat|invert|sepia|"
+                                r"brightness|contrast|grayscale|background|shadow|outline|border|color|objectFit|objectPosition|"
+                                r"matrix|width|height|aspect|scale\s*\(|\bx\s*:", re.I)
+XLOGO_ALLOWED_CSS = {"position", "left", "top", "height", "width", "z-index", "opacity", "pointer-events", "display"}
+
+
+def is_clawd_clip(name):
+    return name.startswith("clawd") or (ACTS_DIR / name).is_file()
+
+
+def lint_ext_logo(html):
+    """-> errors if the template's logo layer (.xlogo) could be bent, recolored, masked, cropped or drawn over, sits on
+    anything but plain paper, or renders taller than the Dev Dad Diary header logo."""
+    errors = []
+    rules = re.findall(r"([^{}]*\.xlogo[^{}]*)\{([^}]*)\}", html)
+    if not rules:
+        errors.append("template/index.html has no .xlogo CSS rule for the logo layer")
+    heights = []
+    for selector, body in rules:
+        for decl in filter(None, (d.strip() for d in body.split(";"))):
+            prop, _, value = (p.strip() for p in decl.partition(":"))
+            if prop not in XLOGO_ALLOWED_CSS:
+                errors.append(f"the logo layer ({selector.strip()}) may not set {prop!r}: no transforms, filters, blend "
+                              "modes, masks, crops, outlines or card art on the official logo")
+            elif prop == "width" and value != "auto":
+                errors.append("the logo layer's width must be auto (the height sets a uniform size, never squashed)")
+            elif prop == "height":
+                m = re.fullmatch(r"(\d+(?:\.\d+)?)px", value)
+                heights.append(float(m[1]) if m else None)
+                if not m:
+                    errors.append("the logo layer's height must be in px")
+    if rules and len(heights) != 1:
+        errors.append("the logo layer needs exactly one height (in px) across its .xlogo rules, so its size is known")
+    height = heights[0] if len(heights) == 1 else None
+    block = re.search(r"// xlogo:begin(.*?)// xlogo:end", html, re.S)
+    if not block:
+        errors.append('template/index.html must draw the logo between "// xlogo:begin" and "// xlogo:end"')
+    else:
+        bad = sorted({m.group(0) for m in XLOGO_FORBIDDEN_JS.finditer(block[1])})
+        if bad:
+            errors.append(f"the logo layer's animation uses {bad}; only y (translateY), opacity and uniform scale are allowed")
+        outside = html[:block.start()] + html[block.end():]
+        script_outside = "".join(re.findall(r"<script\b[^>]*>(.*?)</script>", outside, re.S))
+        if "xlogo" in script_outside:
+            errors.append("only the xlogo block may touch the logo layer")
+    header = re.search(r'<div id="hdr"><svg width="\d+" height="(\d+)"', html)
+    safe = re.search(r"#safe \{[^}]*scale\(([\d.]+)\)", html)
+    if not (header and safe):
+        errors.append('the logo size check needs the header logo (<div id="hdr"><svg ... height=...>) and #safe scale() in '
+                      "template/index.html")
+    elif height is not None and height * float(safe[1]) > float(header[1]) + 0.5:
+        errors.append(f"the logo renders {height * float(safe[1]):.0f}px tall; keep it at or under the header logo "
+                      f"({header[1]}px)")
+    return errors
+
+
+def check_ai_tool(ep, template_html=None):
+    """-> errors for the opt-in ChatGPT-feature keys: "aiTool", "mascot" and "extLogo" (README 'ChatGPT-feature episodes')."""
+    tool, mascot, logo = ep.get("aiTool"), ep.get("mascot"), ep.get("extLogo")
+    if tool is None and mascot is None and logo is None:
+        return []
+    errors = []
+    if tool is not None and tool not in AI_TOOLS:
+        errors.append(f"aiTool must be one of {sorted(AI_TOOLS)}, got {tool!r}")
+    if mascot is not None:
+        if mascot != "none":
+            errors.append(f'mascot may only be "none" (drop Clawd), got {mascot!r}')
+        elif tool != "chatgpt":
+            errors.append("mascot override only for ChatGPT-feature episodes")
+        else:
+            for s in ep.get("scenes", []):
+                clawd = [c.get("file") for c in s.get("clips") or [] if isinstance(c, dict) and is_clawd_clip(str(c.get("file", "")))]
+                if clawd:
+                    errors.append(f'scene {s.get("id", "?")}: "mascot": "none" means no Clawd, but it plays {clawd}')
+    if logo is not None:
+        if tool != "chatgpt":
+            errors.append("extLogo only for ChatGPT-feature episodes")
+        elif not isinstance(logo, dict) or set(logo) != EXT_LOGO_KEYS:
+            errors.append(f"extLogo must be {{{', '.join(sorted(EXT_LOGO_KEYS))}}}")
+        else:
+            matches = [s for s in ep.get("scenes", []) if s.get("id") == logo["scene"]]
+            if len(matches) != 1:
+                errors.append(f"extLogo.scene must name exactly one scene, got {logo['scene']!r}")
+            elif matches[0].get("bg", "plain") != "plain":
+                errors.append(f'scene {logo["scene"]}: the logo sits on plain dotted paper; remove its "bg"')
+            if logo["motion"] not in EXT_LOGO_MOTIONS:
+                errors.append(f"extLogo.motion must be one of {list(EXT_LOGO_MOTIONS)}, got {logo['motion']!r}")
+            path = TEMPLATE / str(logo["file"])
+            if logo["file"] != "assets/ext/chatgpt-logo.png" or not path.is_file():
+                errors.append(EXT_LOGO_HINT)
+            errors += lint_ext_logo(template_html if template_html is not None else (TEMPLATE / "index.html").read_text(encoding="utf-8"))
+    if tool == "chatgpt" and CHATGPT_TRADEMARK not in str(ep.get("caption", "")):
+        errors.append(f'a ChatGPT-feature caption must contain "{CHATGPT_TRADEMARK}"')
+    return errors
+
+
 # AI Dad Hacks episodes each get their own components: a scene type one episode uses is off limits to every other.
 # The outro (brand lockup), props (continuity) and Clawd clips are shared on purpose.
 SHARED_TYPES = {"outro"}
@@ -843,7 +956,7 @@ def clip_tags(ep):
 
 
 def render_html(ep, voice_durations):
-    data = {**{k: ep[k] for k in ("number", "title", "duration", "scenes")}, **look(ep)}
+    data = {**{k: ep[k] for k in ("number", "title", "duration", "scenes")}, **look(ep), **({"extLogo": ep["extLogo"]} if "extLogo" in ep else {})}
     # "</" must not appear raw inside <script>, or a caption could close the tag
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = (TEMPLATE / "index.html").read_text(encoding="utf-8")

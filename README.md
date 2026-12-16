@@ -389,6 +389,32 @@ an episode is rebuilt more than a month after `checked`: products change.
   #devdaddiaryph
   ```
 
+#### ChatGPT-feature episodes (opt-in, per episode)
+
+A one-off AI Dad Hacks episode about a ChatGPT feature may opt out of two series rules. Every episode without these
+keys keeps the rules above (names Claude, Clawd acts, no third-party logo).
+
+```json
+"aiTool": "chatgpt",
+"mascot": "none",
+"extLogo": {"file": "assets/ext/chatgpt-logo.png", "scene": "talk", "motion": "bounce-float"}
+```
+
+`build.py` (`check_ai_tool`, `lint_ext_logo`) enforces:
+- `"mascot": "none"` only with `"aiTool": "chatgpt"`; then no scene may play a Clawd clip (`clawd/acts/`, no mixing).
+  The episode brings its own original guide character instead.
+- `extLogo` only with `"aiTool": "chatgpt"`, in exactly one scene, on plain dotted paper (no `bg` on that scene).
+  The file is the official ChatGPT logo from openai.com/brand at `template/assets/ext/chatgpt-logo.png`, used as is.
+- `extLogo.motion` is `none`, `fade` or `bounce-float` (drops in 120 px with two decaying bounces in ~0.5 s, scale
+  0.9 → 1, then bobs ±6 px on a 1.2 s sine; a `boing` on the landing).
+- The logo is one untouched image layer (`.xlogo`, drawn between `// xlogo:begin` and `// xlogo:end` in
+  `template/index.html`): only translateY, opacity and uniform scale. No rotate, skew, squash or stretch, filters,
+  blend modes, recolor, masks, crops or doodle strokes, and nothing else in the template may touch it. It renders no
+  taller than the Dev Dad Diary header logo.
+- The caption contains `Not sponsored. ChatGPT is a trademark of OpenAI.`
+- The narration names ChatGPT at least once (instead of Claude). Fresh components, the caption shape and the
+  separate review still apply.
+
 #### `title`: a small tag and big lines that rise in
 
 | Field | Meaning |
@@ -546,6 +572,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep121 (#21, baby book PDF from an interview) | `printpage`, `capswitch`, `bookprompt`, `qaloop`, `pdfdrop` |
 | ep122 (#22, Excel baby-expense tracker from receipt photos) | `rcptfan`, `snapstack`, `sheetask`, `cellgrid`, `weekloop` |
 | ep123 (#23, Claude Home Screen widget: bills board) | `billq`, `billprompt`, `boardbuild`, `pinhome`, `wgtcatch` |
+| ep124 (#24, ChatGPT Skydive; a ChatGPT-feature episode, no Clawd) | `soloclick`, `talkwave`, `sheetsnap`, `calslide`, `circlehint`, `holdup`, `usagejar` (+ the optional `guide` on any scene) |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2133,6 +2160,119 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "catch", "type": "wgtcatch", "line": "A widget, not an alarm", "alt": "For a ping: phone reminders",
  "facts": ["Refreshes about every 15–60 min", "iOS 26.4+ or Android 12+"], "captions": ["One catch.", "Limits."]}
+```
+
+#### `guide` (optional on any scene): the parachute cursor, a guide character for episodes without Clawd
+
+An original doodle cursor under an amber and teal parachute (no brand marks), drawn where Clawd used to stand
+(design x 830, y 1120). `"motion"` is one of `glide`, `swoop`, `land`, `drift`, `spiral`, `wiggle`, `hop`, `peek`
+(each a different entrance and idle); `build.py` refuses an episode whose guide moves the same way twice. Optional
+`"at"` (when it comes in) and `"stops"`: 1 to 4 `{"x", "y", "at"}` points (design px, x 0–960, y 250–1200; the guide's
+top-left, the cursor tip is 64, 114 px in) it floats down onto, with a click, at each beat.
+
+```json
+"guide": {"motion": "land", "at": 0.1, "stops": [{"x": 236, "y": 306, "at": "c0+1.0"}]}
+```
+
+#### `soloclick`: a "watch this" cold open, a laptop sheet whose cells a cursor clicks by itself, papa's arms holding a sleeping baby
+
+| Field | Meaning |
+| --- | --- |
+| `line` | Up to 30 characters on top; the last word is coral. |
+| `sheet` | Optional tab name on the laptop sheet, up to 18 characters. |
+| `clicks` | 2 to 6 `{"at"}` beats: the cursor zooms to a cell and it lights up amber. |
+
+```json
+{"id": "cold", "type": "soloclick", "line": "No hands. Still clicking.", "clicks": [{"at": "c0+0.6"}, {"at": "c0+1.6"}],
+ "captions": ["Watch this."]}
+```
+
+#### `talkwave`: talk to it; the name pill beside the logo spot, keycaps press, a waveform pulses, words turn into ticked actions
+
+The pill sits at design x 310, y 500, next to the `extLogo` spot of a ChatGPT-feature episode (`.xlogo`, x 196).
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The pill, up to 18 characters; it wiggles now and then. |
+| `keys`, `keysAt` | 1 to 3 keycaps (up to 10 characters) joined by "+", pressed at `keysAt`. |
+| `waveAt` | When the voice waveform pill appears and starts pulsing. |
+| `words` | 2 to 4 `{"text", "action", "at"}`: the spoken words land as an italic chip, then turn into a teal "action ✓" chip. |
+
+```json
+{"id": "talk", "type": "talkwave", "name": "ChatGPT Skydive", "keys": ["control", "space"], "keysAt": "c0+0.2",
+ "words": [{"text": "bold the header", "action": "Bold", "at": "c1"}, {"text": "sort by due date", "action": "Sort", "at": "c1+1"}],
+ "captions": ["Control plus Space.", "Then talk."]}
+```
+
+#### `sheetsnap`: the spreadsheet changes; the header goes bold, rows sort by due date, late cells flash red
+
+| Field | Meaning |
+| --- | --- |
+| `title` | The sheet tab, up to 22 characters. |
+| `rows` | 3 to 5 `{"name", "due", "sort", "late"?}` in their starting order; `sort` numbers the rows 1 to N in due-date order. |
+| `boldAt`, `sortAt`, `redAt` | Header goes bold with an amber underline; rows slide into order; late due cells turn red with a LATE tag. |
+
+```json
+{"id": "sheet", "type": "sheetsnap", "title": "Client tracker",
+ "rows": [{"name": "Client C", "due": "Dec 22", "sort": 3}, {"name": "Client A", "due": "Dec 12", "sort": 1, "late": true},
+          {"name": "Client B", "due": "Dec 15", "sort": 2}], "captions": ["Bold, sorted, red."]}
+```
+
+#### `calslide`: the calendar; a call block slides to the next day, a new block drops in
+
+Two day columns over fixed 1 PM to 5 PM rows: the call sits on the 3 PM row of the first day and slides to the second
+day; the new block spans the 2 PM to 4 PM rows of the first day.
+
+| Field | Meaning |
+| --- | --- |
+| `days` | Two day labels, up to 10 characters each. |
+| `call`, `callTime`, `moveAt` | The call block (up to 14 characters; time up to 8) and when it moves. |
+| `block`, `blockTime`, `blockAt` | The new block and when it drops in. |
+
+```json
+{"id": "cal", "type": "calslide", "days": ["Today", "Tomorrow"], "call": "Client call", "callTime": "3 PM",
+ "block": "Pedia", "blockTime": "2–4 PM", "captions": ["Move the call."]}
+```
+
+#### `circlehint`: show me where; a hand-drawn circle loops around a menu item, an arrow and a sticker
+
+| Field | Meaning |
+| --- | --- |
+| `app` | The window title, up to 18 characters. |
+| `menu`, `target` | 3 to 5 menu items (up to 12 characters); `target` is the one that gets circled. |
+| `circleAt` | When the circle draws itself (the arrow follows). |
+| `sticker`, `stickerAt` | Optional coral sticker that slams on, up to 18 characters. |
+
+```json
+{"id": "teach", "type": "circlehint", "app": "New work app", "menu": ["Open", "Share", "Export"], "target": "Export",
+ "sticker": "show me where", "captions": ["Show me where.", "It circles it."]}
+```
+
+#### `holdup`: it pauses first; a confirm card with a draining ring, a baby hand bumps the trackpad, a toast, keycaps
+
+| Field | Meaning |
+| --- | --- |
+| `card` | The card's line, up to 18 characters, over a "Paused" chip (a pause, not an approval dialog). |
+| `count`, `countAt` | Seconds the ring takes to drain (1 to 9, default 3); the ring shows a pause sign, not a number. |
+| `toast`, `toastAt` | The teal toast (up to 20 characters) after the hand bumps the trackpad. |
+| `keys`, `keysAt` | Optional 1 to 3 keycaps (up to 6 characters) pressed one after another. |
+
+```json
+{"id": "safety", "type": "holdup", "card": "Send message?", "toast": "You're in control", "keys": ["esc", "esc"],
+ "captions": ["It pauses first.", "You take over."]}
+```
+
+#### `usagejar`: the catch; a jar fills while a mic listens in silence, chips pop in
+
+| Field | Meaning |
+| --- | --- |
+| `jar` | Label under the jar, up to 16 characters; the amber level rises the whole scene. |
+| `mic` | Optional label by the mic, up to 16 characters (default "listening…"). |
+| `chips` | 2 to 4 chips up to 26 characters (the first amber). |
+
+```json
+{"id": "catch", "type": "usagejar", "jar": "Weekly usage", "chips": ["Mac only", "Silence still counts"],
+ "captions": ["One catch."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

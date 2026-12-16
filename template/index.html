@@ -2649,6 +2649,95 @@
       .tph-pk { position: absolute; left: 0; top: 0; width: 70px; height: 70px; margin: -35px 0 0 -35px; border: 5px solid var(--ink); border-radius: 50%; background: var(--amber); font-size: 36px; line-height: 60px; text-align: center; box-shadow: 0 0 0 8px rgba(233, 162, 59, .35); opacity: 0; }
       .tph-stamp { position: absolute; left: 0; right: 0; top: 1176px; text-align: center; }
       .tph-stamp b { display: inline-block; padding: 12px 36px; border: 7px solid var(--coral); border-radius: 20px; background: #fff; color: var(--coral); font-size: 54px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      /* ---------- AI Dad Hack #24 (ep124, ChatGPT Skydive): soloclick, talkwave, sheetsnap, calslide, circlehint, holdup, usagejar, guide ---------- */
+      /* guide: the parachute cursor, an original doodle (amber/teal canopy, white arrow); sits where Clawd used to stand */
+      .gd-g { position: absolute; left: 830px; top: 1120px; width: 150px; height: 190px; opacity: 0; z-index: 3; }
+      .gd-g svg { width: 150px; height: 190px; overflow: visible; }
+      .sk-line { position: absolute; left: 30px; right: 30px; top: 300px; text-align: center; font-size: 66px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .sk-line b { color: var(--coral); }
+      .sk-lap { position: absolute; left: 50px; top: 450px; width: 640px; height: 470px; opacity: 0; }
+      .sk-scr { position: absolute; left: 30px; top: 0; width: 580px; height: 400px; border: 7px solid var(--ink); border-radius: 22px; background: #fffdf6; overflow: hidden; }
+      .sk-tab { height: 52px; padding: 0 20px; border-bottom: 4px solid var(--ink); background: #dcebe9; font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 50px; white-space: nowrap; }
+      .sk-grid { position: absolute; left: 14px; top: 66px; display: grid; grid-template-columns: repeat(4, 130px); grid-auto-rows: 52px; gap: 6px; }
+      .sk-cell { border: 3px solid #c9c4b8; border-radius: 6px; background: #fff; }
+      .sk-cell i { display: block; margin: 18px 12px 0; height: 10px; border-radius: 5px; background: #d9d3c6; }
+      .sk-base { position: absolute; left: 0; top: 400px; width: 640px; height: 34px; border: 7px solid var(--ink); border-radius: 0 0 26px 26px; background: #e9e3d6; }
+      .sk-cur { position: absolute; left: 0; top: 0; width: 44px; height: 60px; }
+      .sk-cur svg { width: 44px; height: 60px; overflow: visible; }
+      .sk-baby { position: absolute; left: 700px; top: 520px; width: 340px; height: 420px; opacity: 0; }
+      .sk-baby svg { width: 340px; height: 420px; overflow: visible; }
+      .sk-z { position: absolute; font-size: 44px; font-weight: 800; color: var(--teal); opacity: 0; }
+      .tw-name { position: absolute; left: 310px; top: 500px; height: 84px; padding: 0 30px; border: 5px solid var(--ink); border-radius: 44px; background: var(--amber); font-size: 44px; font-weight: 800; line-height: 74px; white-space: nowrap; opacity: 0; }
+      .tw-keys { position: absolute; left: 196px; top: 640px; display: flex; gap: 22px; align-items: center; }
+      .tw-key { padding: 0 30px; height: 96px; border: 5px solid var(--ink); border-radius: 18px; background: #fffdf6; box-shadow: 0 10px 0 var(--ink); font-family: "JetBrains Mono", monospace; font-size: 38px; line-height: 86px; white-space: nowrap; opacity: 0; }
+      .tw-plus { font-size: 54px; font-weight: 800; opacity: 0; }
+      .tw-wave { position: absolute; left: 196px; top: 800px; width: 690px; height: 120px; border: 6px solid var(--ink); border-radius: 60px; background: var(--tint); box-shadow: 6px 8px 0 var(--ink); opacity: 0; }
+      .tw-mic { position: absolute; left: 18px; top: 14px; width: 80px; height: 80px; border: 4px solid var(--ink); border-radius: 50%; background: var(--teal); color: #fff; font-size: 40px; line-height: 72px; text-align: center; }
+      .tw-bars { position: absolute; left: 120px; top: 22px; right: 30px; height: 64px; display: flex; gap: 12px; align-items: center; }
+      .tw-bars i { flex: 1; height: 64px; border-radius: 8px; background: var(--ink); transform: scaleY(0.2); }
+      .tw-slot { position: absolute; box-sizing: border-box; width: 400px; text-align: center; height: 84px; padding: 0 18px; border: 5px solid var(--ink); border-radius: 42px; background: #fffdf6; font-size: 32px; font-weight: 800; line-height: 74px; white-space: nowrap; opacity: 0; }
+      .tw-slot .tw-said { font-style: italic; font-weight: 500; }
+      .tw-slot .tw-act { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 38px; background: var(--teal); color: #fff; text-align: center; opacity: 0; }
+      .ss-card { position: absolute; left: 60px; top: 300px; width: 900px; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .ss-tab { height: 72px; padding: 0 30px; border-bottom: 5px solid var(--ink); background: var(--tint); font-family: "JetBrains Mono", monospace; font-size: 30px; line-height: 70px; white-space: nowrap; }
+      .ss-head { position: relative; height: 92px; border-bottom: 5px solid var(--ink); background: #f4efe4; }
+      .ss-head span { position: absolute; left: 30px; top: 0; right: 30px; display: flex; justify-content: space-between; font-size: 38px; line-height: 92px; }
+      .ss-head .ss-hb { font-weight: 800; opacity: 0; } .ss-head .ss-hl { font-weight: 400; color: var(--muted); }
+      .ss-head u { position: absolute; left: 24px; right: 24px; bottom: 14px; height: 6px; border-radius: 3px; background: var(--amber); transform: scaleX(0); transform-origin: 0 50%; }
+      .ss-body { position: relative; }
+      .ss-row { position: absolute; left: 0; right: 0; height: 96px; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; border-bottom: 3px solid var(--line); font-size: 38px; font-weight: 800; white-space: nowrap; }
+      .ss-due { position: relative; padding: 4px 18px; border-radius: 14px; font-family: "JetBrains Mono", monospace; font-size: 32px; font-weight: 500; }
+      .ss-late { position: absolute; right: 190px; padding: 2px 14px; border: 4px solid var(--coral); border-radius: 12px; background: #fff; color: var(--coral); font-size: 26px; font-weight: 800; opacity: 0; }
+      .cs-cal { position: absolute; left: 60px; top: 300px; width: 900px; height: 790px; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .cs-days { height: 90px; display: flex; border-bottom: 5px solid var(--ink); background: var(--tint); padding-left: 150px; }
+      .cs-days b { flex: 1; text-align: center; font-size: 40px; font-weight: 800; line-height: 86px; }
+      .cs-days b + b { border-left: 4px solid var(--ink); }
+      .cs-hr { position: absolute; left: 0; right: 0; height: 136px; border-bottom: 3px dashed var(--line); }
+      .cs-hr span { position: absolute; left: 20px; top: 14px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--muted); }
+      .cs-col { position: absolute; top: 90px; bottom: 0; left: 516px; border-left: 4px solid var(--ink); }
+      .cs-blk { position: absolute; width: 330px; padding: 14px 20px; border: 5px solid var(--ink); border-radius: 18px; font-size: 34px; font-weight: 800; line-height: 1.15; white-space: nowrap; box-shadow: 5px 6px 0 var(--ink); opacity: 0; }
+      .cs-blk small { display: block; font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 500; }
+      .cs-call { background: var(--coral); color: #fff; } .cs-new { background: var(--teal); color: #fff; }
+      .ch-win { position: absolute; left: 60px; top: 300px; width: 900px; height: 760px; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .ch-bar { height: 76px; display: flex; align-items: center; gap: 14px; padding: 0 26px; border-bottom: 5px solid var(--ink); background: #f4efe4; border-radius: 24px 24px 0 0; font-size: 34px; font-weight: 800; white-space: nowrap; }
+      .ch-bar i { width: 24px; height: 24px; border: 3px solid var(--ink); border-radius: 50%; background: #fff; }
+      .ch-menu { position: absolute; left: 60px; top: 130px; width: 360px; border: 5px solid var(--ink); border-radius: 18px; background: #fff; box-shadow: 6px 8px 0 var(--ink); }
+      .ch-it { height: 88px; padding: 0 28px; border-bottom: 3px solid var(--line); font-size: 38px; font-weight: 800; line-height: 86px; white-space: nowrap; opacity: 0; }
+      .ch-it:last-child { border-bottom: none; }
+      .ch-art { position: absolute; left: 470px; top: 130px; width: 380px; height: 420px; border: 4px dashed #c9c4b8; border-radius: 18px; }
+      .ch-art i { position: absolute; border: 4px solid var(--ink); border-radius: 12px; background: var(--tint); }
+      .ch-ring { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+      .ch-ring svg { position: absolute; overflow: visible; }
+      .ch-stk { position: absolute; left: 520px; top: 900px; padding: 12px 30px; border: 6px solid var(--coral); border-radius: 22px; background: #fff; color: var(--coral); font-size: 44px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .hu-card { position: absolute; left: 110px; top: 320px; width: 860px; height: 300px; border: 7px solid var(--ink); border-radius: 34px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .hu-tt { position: absolute; left: 50px; top: 60px; font-size: 58px; font-weight: 800; white-space: nowrap; }
+      .hu-btns { position: absolute; left: 50px; top: 170px; display: flex; gap: 20px; }
+      .hu-btns b { padding: 10px 30px; border: 4px solid var(--ink); border-radius: 26px; background: #fff; font-size: 32px; font-weight: 800; }
+      .hu-btns b + b { background: var(--teal); color: #fff; }
+      .hu-ring { position: absolute; right: 50px; top: 50px; width: 200px; height: 200px; }
+      .hu-ring svg { width: 200px; height: 200px; overflow: visible; }
+      .hu-num { position: absolute; left: 0; right: 0; top: 0; height: 200px; font-family: "JetBrains Mono", monospace; font-size: 96px; font-weight: 800; line-height: 200px; text-align: center; }
+      .hu-num span { font-size: inherit; }
+      .hu-pad { position: absolute; left: 110px; top: 690px; width: 470px; height: 300px; border: 7px solid var(--ink); border-radius: 30px; background: #e9e3d6; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .hu-hand { position: absolute; left: 380px; top: 860px; width: 200px; height: 200px; opacity: 0; }
+      .hu-hand svg { width: 200px; height: 200px; overflow: visible; }
+      .hu-keys { position: absolute; left: 640px; top: 760px; display: flex; gap: 22px; }
+      .hu-key { width: 140px; height: 120px; border: 5px solid var(--ink); border-radius: 20px; background: #fffdf6; box-shadow: 0 10px 0 var(--ink); font-family: "JetBrains Mono", monospace; font-size: 40px; line-height: 110px; text-align: center; opacity: 0; }
+      .hu-toast { position: absolute; left: 0; right: 0; top: 1060px; margin: 0 auto; width: max-content; padding: 16px 40px; border: 6px solid var(--ink); border-radius: 40px; background: var(--teal); color: #fff; font-size: 46px; font-weight: 800; white-space: nowrap; box-shadow: 6px 8px 0 var(--ink); opacity: 0; }
+      .uj-jar { position: absolute; left: 90px; top: 330px; width: 400px; height: 600px; opacity: 0; }
+      .uj-jar svg { width: 400px; height: 600px; overflow: visible; }
+      .uj-lbl { position: absolute; left: 90px; top: 950px; width: 400px; text-align: center; font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .uj-mic { position: absolute; left: 560px; top: 360px; width: 400px; height: 220px; opacity: 0; }
+      .uj-mc { position: absolute; left: 0; top: 20px; width: 150px; height: 150px; border: 6px solid var(--ink); border-radius: 50%; background: var(--teal); color: #fff; font-size: 70px; line-height: 138px; text-align: center; }
+      .uj-rg { position: absolute; left: 0; top: 20px; width: 150px; height: 150px; border: 5px solid var(--teal); border-radius: 50%; opacity: 0; }
+      .uj-ml { position: absolute; left: 175px; top: 50px; font-size: 36px; font-weight: 800; white-space: nowrap; }
+      .uj-dots { position: absolute; left: 175px; top: 104px; font-size: 54px; font-weight: 800; color: var(--muted); letter-spacing: 8px; }
+      .uj-chips { position: absolute; left: 545px; top: 640px; }
+      .uj-chips b { display: table; margin-bottom: 22px; padding: 12px 28px; border: 5px solid var(--ink); border-radius: 30px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; box-shadow: 5px 6px 0 var(--ink); opacity: 0; }
+      .uj-chips b.uj-k0 { background: var(--amber); }
+      /* ChatGPT-feature episodes (build.py check_ai_tool): the official logo as one untouched image layer on plain paper.
+         Only position, size (height, width auto = uniform) and opacity here; build.py lint_ext_logo fails on anything else. */
+      .xlogo { position: absolute; left: 196px; top: 500px; height: 84px; width: auto; opacity: 0; }
     </style>
   </head>
   <body>
@@ -2963,7 +3052,7 @@ __AUDIO__
             const at = t + sc.steps[i].at;
             enter(row, at, i);
             if (i > 0) {
-              tl.to(rows[i - 1].querySelector(".rail"), { scaleY: 1, duration: 0.4, ease: "power2.inOut" }, at - 0.3);
+              tl.fromTo(rows[i - 1].querySelector(".rail"), { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.inOut" }, at - 0.3);
               tl.to(rows[i - 1].querySelector(".dot b"), { opacity: 1, duration: 0.25 }, at - 0.3);
             }
           });
@@ -2982,7 +3071,7 @@ __AUDIO__
             col.querySelector(".bb").style.height = Math.max(10, Math.round(520 * b.value / max)) + "px";
             part(box, "chart").appendChild(col);
             const at = t + b.at, bounce = mo === MOTION.pop || mo === MOTION.drop;
-            tl.to(col.querySelector(".bb"), { scaleY: 1, duration: 0.7, ease: bounce ? "back.out(1.6)" : "power3.out" }, at);
+            tl.fromTo(col.querySelector(".bb"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: bounce ? "back.out(1.6)" : "power3.out" }, at);
             tl.fromTo(col.querySelector(".bv"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, at + 0.45);
           });
         },
@@ -9957,6 +10046,266 @@ __AUDIO__
         document.querySelectorAll("video.vclip").forEach((v) => STAGE.appendChild(v));
       } else STAGE = { appendChild: (n) => $("root").insertBefore(n, $("bar")) };
       const LIFT = new Set(["day", "app", "list", "quote", "compare", "stat", "code", "steps", "chart"]);  // original types with high headlines; a top clock/moon prop lifts any scene too
+      // ---------- AI Dad Hack #24 (ep124, ChatGPT Skydive): soloclick, talkwave, sheetsnap, calslide, circlehint, holdup, usagejar, guide ----------
+      // guide: an original doodle cursor under an amber/teal parachute, the episode's own character when there is no Clawd.
+      // Each motion is a different entrance and idle; with stops it floats down onto each point (design px) at its beat.
+      const GUIDE_HOME = { x: 830, y: 1120 };
+      const GUIDE_SVG = '<svg viewBox="0 0 150 190"><path d="M8 72 C10 18 140 18 142 72 C126 62 112 62 97 72 C88 62 62 62 53 72 C38 62 24 62 8 72 Z" fill="#e9a23b" stroke="#15191c" stroke-width="6" stroke-linejoin="round"/>'
+        + '<path d="M53 72 C56 36 94 36 97 72" fill="#0b6e75" stroke="#15191c" stroke-width="5"/>'
+        + '<path d="M12 72 L68 118 M75 70 L75 116 M138 72 L82 118" stroke="#15191c" stroke-width="4" stroke-linecap="round"/>'
+        + '<path class="gd-cur" d="M64 114 L64 176 L79 163 L89 185 L100 180 L90 158 L110 158 Z" fill="#fff" stroke="#15191c" stroke-width="6" stroke-linejoin="round"/></svg>';
+      const GUIDE = (box, sc) => {
+        const g = el("gd-g", GUIDE_SVG); box.appendChild(g);
+        const G = sc.guide, a = sc.start + (G.at ?? 0.3), end = sc.end, stops = G.stops || [];
+        const enter = {
+          glide: [{ x: -760, y: -680, rotation: -14, opacity: 0 }, 1.6, "sine.out"],
+          swoop: [{ x: 320, y: -260, rotation: 18, opacity: 0 }, 1.1, "power2.out"],
+          land: [{ x: 0, y: -860, rotation: 0, opacity: 0 }, 1.3, "power1.out"],
+          drift: [{ x: -900, y: -40, rotation: 8, opacity: 0 }, 2.0, "sine.inOut"],
+          spiral: [{ x: -220, y: -560, rotation: -20, opacity: 0 }, 2.0, "power1.out"],
+          wiggle: [{ x: 0, y: 0, rotation: 0, opacity: 0, scale: 0.2 }, 0.45, "back.out(2.4)"],
+          hop: [{ x: 0, y: 60, rotation: 0, opacity: 0 }, 0.5, "back.out(2)"],
+          peek: [{ x: 0, y: 320, rotation: 0, opacity: 0 }, 0.7, "back.out(1.6)"],
+        }[G.motion];
+        const [from, dur, ease] = enter;
+        const to = { x: 0, y: 0, rotation: 0, opacity: 1, ...(from.scale != null ? { scale: 1 } : {}) };
+        if (G.motion === "swoop") tl.fromTo(g, from, { keyframes: { x: [320, -260, 0], y: [-260, 140, 0], rotation: [18, -16, 0], opacity: [0, 1, 1] }, duration: dur, ease: "sine.inOut", ...NO }, a);
+        else if (G.motion === "spiral") tl.fromTo(g, from, { keyframes: { x: [-220, 170, -110, 60, 0], y: [-560, -400, -240, -100, 0], rotation: [-20, 16, -10, 6, 0], opacity: [0, 1, 1, 1, 1] }, duration: dur, ease: "none", ...NO }, a);
+        else tl.fromTo(g, from, { ...to, duration: dur, ease, ...NO }, a);
+        const cur = g.querySelector(".gd-cur");
+        const click = (at) => tl.fromTo(cur, { scale: 1, svgOrigin: "75 150" }, { scale: 0.8, svgOrigin: "75 150", duration: 0.1, yoyo: true, repeat: 1, ...NO }, at);
+        if (G.motion === "land") tl.fromTo(g, { scaleY: 1 }, { keyframes: { scaleY: [1, 0.86, 1.04, 1] }, duration: 0.4, ease: "none", ...NO }, a + dur);
+        let last = a + dur, px = 0, py = 0;
+        stops.forEach((st) => {
+          const at = sc.start + resolveAt(st.at), nx = st.x - GUIDE_HOME.x, ny = st.y - GUIDE_HOME.y;
+          const s0 = Math.max(last, at - 0.55);
+          tl.fromTo(g, { x: px, y: py }, { x: nx, y: ny, duration: Math.max(0.2, at - s0), ease: "sine.inOut", ...NO }, s0);
+          click(at); px = nx; py = ny; last = at + 0.2;
+        });
+        // after the last click it floats back home so it never parks on the content it pointed at
+        if (stops.length) { tl.fromTo(g, { x: px, y: py }, { x: 0, y: 0, duration: 0.6, ease: "sine.inOut", ...NO }, Math.min(last + 0.4, end - 0.7)); return; }
+        const idle = {
+          glide: [1.6, (t0) => tl.fromTo(g, { rotation: 0 }, { keyframes: { rotation: [0, 6, -6, 0] }, duration: 1.6, ease: "sine.inOut", ...NO }, t0)],
+          swoop: [1.4, (t0) => tl.fromTo(g, { y: 0 }, { keyframes: { y: [0, -14, 0] }, duration: 1.4, ease: "sine.inOut", ...NO }, t0)],
+          land: [1.8, (t0) => click(t0 + 0.4)],
+          drift: [3.0, (t0) => tl.fromTo(g, { x: 0 }, { keyframes: { x: [0, -40, 0] }, duration: 3.0, ease: "sine.inOut", ...NO }, t0)],
+          spiral: [2.0, (t0) => tl.fromTo(g, { rotation: 0 }, { keyframes: { rotation: [0, -8, 8, 0] }, duration: 2.0, ease: "sine.inOut", ...NO }, t0)],
+          wiggle: [1.8, (t0) => tl.fromTo(g, { rotation: 0 }, { keyframes: { rotation: [0, -14, 14, -10, 10, 0] }, duration: 0.8, ease: "none", ...NO }, t0)],
+          hop: [1.0, (t0) => tl.fromTo(g, { y: 0 }, { keyframes: { y: [0, -40, 0] }, duration: 0.5, ease: "power1.inOut", ...NO }, t0)],
+          peek: [2.2, (t0) => tl.fromTo(g, { rotation: 0 }, { keyframes: { rotation: [0, -10, 10, 0] }, duration: 0.9, ease: "sine.inOut", ...NO }, t0)],
+        }[G.motion];
+        for (let t0 = last + 0.2; t0 + idle[0] <= end - 0.2; t0 += idle[0]) idle[1](t0);
+      };
+      // a guide stop's beat in seconds from the scene start (resolved by build.py, so already a number here)
+      const resolveAt = (v) => (typeof v === "number" ? v : 0);
+
+      // soloclick: "watch this"; the line on top (last word coral), a doodle laptop whose spreadsheet cells light up as a
+      // cursor zooms between them by itself (clicks), beside papa's arms holding a sleeping baby (bow) with z's floating up
+      BUILD.soloclick = (sc, box, t) => {
+        box.innerHTML = '<div class="sk-line"></div><div class="sk-lap"><div class="sk-scr"><div class="sk-tab"></div><div class="sk-grid"></div><div class="sk-cur">'
+          + '<svg viewBox="0 0 44 60"><path d="M4 4 L4 50 L16 40 L24 58 L32 54 L24 37 L40 37 Z" fill="#fff" stroke="#15191c" stroke-width="5" stroke-linejoin="round"/></svg></div></div><div class="sk-base"></div></div>'
+          + '<div class="sk-baby"><svg viewBox="0 0 340 420">'
+          + '<path d="M20 250 C40 360 300 360 320 250" fill="#f1c7a0" stroke="#15191c" stroke-width="7" stroke-linecap="round"/>'
+          + '<ellipse cx="170" cy="230" rx="128" ry="86" fill="#dcebe9" stroke="#15191c" stroke-width="7"/>'
+          + '<path d="M70 210 C120 250 220 250 270 210" fill="none" stroke="#0b6e75" stroke-width="6" stroke-linecap="round"/>'
+          + '<circle cx="110" cy="160" r="62" fill="#f6d5b8" stroke="#15191c" stroke-width="7"/>'
+          + '<path d="M84 162 q10 8 20 0 M120 162 q10 8 20 0" fill="none" stroke="#15191c" stroke-width="5" stroke-linecap="round"/>'
+          + '<path d="M104 186 q8 5 14 0" fill="none" stroke="#15191c" stroke-width="4" stroke-linecap="round"/>'
+          + '<path d="M96 104 l-22 -16 l2 30 z M96 104 l22 -16 l-2 30 z" fill="#e2735a" stroke="#15191c" stroke-width="4" stroke-linejoin="round"/>'
+          + '<path d="M10 260 C60 300 120 300 160 290 M330 260 C280 300 220 300 180 290" fill="none" stroke="#15191c" stroke-width="7" stroke-linecap="round"/>'
+          + "</svg></div>";
+        const line = part(box, "sk-line"), w = sc.line.trim().split(" "), lw = w.pop();
+        line.textContent = w.join(" ") + " "; const lb = document.createElement("b"); lb.textContent = lw; line.appendChild(lb);
+        tl.fromTo(line, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        const lap = part(box, "sk-lap"), grid = part(box, "sk-grid"), cur = part(box, "sk-cur"), baby = part(box, "sk-baby");
+        part(box, "sk-tab").textContent = sc.sheet || "Client report.xlsx";
+        const cells = Array.from({ length: 24 }, () => { const d = el("sk-cell", "<i></i>"); grid.appendChild(d); return d; });
+        tl.fromTo(lap, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.15);
+        tl.fromTo(baby, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.5, ease: "back.out(1.6)" }, t + 0.35);
+        const spots = [5, 14, 19, 2, 22, 11];
+        let px = 470, py = 330;
+        sc.clicks.forEach((k, i) => {
+          const at = t + k.at, idx = spots[i % spots.length], cx = 14 + (idx % 4) * 136 + 80, cy = 66 + Math.floor(idx / 4) * 58 + 20;
+          tl.fromTo(cur, { x: px, y: py }, { x: cx, y: cy, duration: 0.28, ease: "power3.inOut", ...NO }, at - 0.28);
+          tl.fromTo(cells[idx], { backgroundColor: "#ffffff" }, { backgroundColor: "#e9a23b", duration: 0.12, ...NO }, at);
+          tl.fromTo(cur, { scale: 1 }, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ...NO }, at);
+          px = cx; py = cy;
+        });
+        for (let a = t + 0.9, k = 0; a < sc.end - 0.6; a += 1.1, k++) {
+          const z = el("sk-z", "z"); z.style.left = (900 + (k % 2) * 40) + "px"; z.style.top = "520px"; box.appendChild(z);
+          tl.fromTo(z, { opacity: 0, y: 0, x: 0 }, { keyframes: { opacity: [0, 1, 0], y: [0, -60, -120], x: [0, 14, -6] }, duration: 1.6, ease: "none", ...NO }, a);
+        }
+      };
+
+      // talkwave: talk to it; the name pill wiggles beside the logo spot, keycaps press (keysAt), a voice waveform pulses
+      // (waveAt), spoken words land as italic chips under it and each turns into a ticked teal action chip
+      BUILD.talkwave = (sc, box, t) => {
+        const L = sc.end - t, kAt = t + (sc.keysAt ?? 0.9), wAt = t + (sc.waveAt ?? L * 0.4);
+        box.innerHTML = '<div class="tw-name"></div><div class="tw-keys"></div><div class="tw-wave"><div class="tw-mic">🎙</div><div class="tw-bars"></div></div>';
+        const name = part(box, "tw-name"); name.textContent = sc.name;
+        tl.fromTo(name, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.6);
+        for (let a = t + 1.4; a < sc.end - 0.5; a += 2.0) tl.fromTo(name, { rotation: 0 }, { keyframes: { rotation: [0, -4, 4, -2, 0] }, duration: 0.6, ease: "none", ...NO }, a);
+        const keys = part(box, "tw-keys");
+        sc.keys.forEach((k, i) => {
+          if (i) { const p = el("tw-plus", "+"); keys.appendChild(p); tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.2, ...NO }, kAt - 0.3); }
+          const d = el("tw-key"); d.textContent = k; keys.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, kAt - 0.4 + i * 0.1);
+          tl.fromTo(d, { y: 0, boxShadow: "0 10px 0 #15191c" }, { y: 8, boxShadow: "0 2px 0 #15191c", duration: 0.12, yoyo: true, repeat: 1, ...NO }, kAt + i * 0.08);
+        });
+        const wave = part(box, "tw-wave"), bars = part(box, "tw-bars");
+        tl.fromTo(wave, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, wAt - 0.2);
+        const B = Array.from({ length: 16 }, () => { const i = document.createElement("i"); bars.appendChild(i); return i; });
+        B.forEach((b, i) => { for (let a = wAt + (i % 4) * 0.07; a < sc.end - 0.3; a += 0.56) tl.fromTo(b, { scaleY: 0.2 }, { scaleY: 0.35 + ((i * 7) % 10) / 14, duration: 0.28, yoyo: true, repeat: 1, ease: "sine.inOut", ...NO }, a); });
+        const W = sc.words, slots = [[140, 940], [560, 940], [140, 1030], [560, 1030]];
+        W.forEach((wd, i) => {
+          const at = itemAt(wd, sc, t, i, W.length, L * 0.5, 0.4), s = el("tw-slot", '<span class="tw-said"></span><div class="tw-act"></div>');
+          s.style.left = slots[i][0] + "px"; s.style.top = slots[i][1] + "px";
+          s.querySelector(".tw-said").textContent = "“" + wd.text + "”"; s.querySelector(".tw-act").textContent = wd.action + " ✓";
+          box.appendChild(s);
+          tl.fromTo(s, { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, at);
+          tl.fromTo(s.querySelector(".tw-act"), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)", ...NO }, at + 0.7);
+        });
+      };
+
+      // sheetsnap: the spreadsheet changes; a sheet card (title tab), the header goes bold with an amber underline (boldAt),
+      // rows slide into due-date order (sortAt), late rows' due cells flash red with a LATE tag (redAt)
+      BUILD.sheetsnap = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rows, H = 96, bAt = t + (sc.boldAt ?? L * 0.15), sAt = t + (sc.sortAt ?? L * 0.4), rAt = t + (sc.redAt ?? L * 0.65);
+        box.innerHTML = '<div class="ss-card"><div class="ss-tab"></div><div class="ss-head"><span class="ss-hl"><i>Client</i><i>Due</i></span><span class="ss-hb"><i>Client</i><i>Due</i></span><u></u></div><div class="ss-body"></div></div>';
+        part(box, "ss-tab").textContent = sc.title;
+        const card = part(box, "ss-card"), body = part(box, "ss-body"); body.style.height = (R.length * H) + "px";
+        tl.fromTo(card, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.05);
+        tl.fromTo(part(box, "ss-hb"), { opacity: 0 }, { opacity: 1, duration: 0.2, ...NO }, bAt);
+        tl.fromTo(part(box, "ss-hl"), { opacity: 1 }, { opacity: 0, duration: 0.2, ...NO }, bAt);
+        tl.fromTo(box.querySelector(".ss-head u"), { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out", ...NO }, bAt + 0.1);
+        R.forEach((r, i) => {
+          const row = el("ss-row", "<span></span><b class=\"ss-due\"></b>" + (r.late ? '<b class="ss-late">LATE</b>' : ""));
+          row.querySelector("span").textContent = r.name; row.querySelector(".ss-due").textContent = r.due;
+          row.style.top = "0px"; body.appendChild(row);
+          tl.fromTo(row, { y: i * H, opacity: 0 }, { y: i * H, opacity: 1, duration: 0.25, ...NO }, t + 0.3 + i * 0.12);
+          tl.fromTo(row, { y: i * H }, { y: (r.sort - 1) * H, duration: 0.55, ease: "power3.inOut", ...NO }, sAt + i * 0.05);
+          if (r.late) {
+            const due = row.querySelector(".ss-due");
+            tl.fromTo(due, { backgroundColor: "rgba(226,115,90,0)", color: "#15191c" }, { backgroundColor: "rgba(226,115,90,1)", color: "#ffffff", duration: 0.15, ...NO }, rAt);
+            tl.fromTo(due, { scale: 1 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 3, ...NO }, rAt + 0.15);
+            tl.fromTo(row.querySelector(".ss-late"), { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.in", ...NO }, rAt + 0.2);
+          }
+        });
+      };
+
+      // calslide: the calendar; two day columns over 1 PM to 5 PM rows; the call block (3 PM row) slides from the first
+      // day to the second (moveAt); a new block spanning 2 PM to 4 PM drops into the first day (blockAt)
+      BUILD.calslide = (sc, box, t) => {
+        const L = sc.end - t, mAt = t + (sc.moveAt ?? L * 0.3), nAt = t + (sc.blockAt ?? L * 0.6), RH = 136, top0 = 90;
+        box.innerHTML = '<div class="cs-cal"><div class="cs-days"><b></b><b></b></div><div class="cs-col"></div></div>';
+        const cal = part(box, "cs-cal"), days = cal.querySelectorAll(".cs-days b");
+        days[0].textContent = sc.days[0]; days[1].textContent = sc.days[1];
+        ["1 PM", "2 PM", "3 PM", "4 PM", "5 PM"].forEach((h, k) => { const r = el("cs-hr", "<span></span>"); r.querySelector("span").textContent = h; r.style.top = (top0 + k * RH) + "px"; cal.appendChild(r); });
+        tl.fromTo(cal, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.05);
+        const call = el("cs-blk cs-call", "<span></span><small></small>"); call.querySelector("span").textContent = sc.call; call.querySelector("small").textContent = sc.callTime || "3 PM";
+        call.style.left = "168px"; call.style.top = (top0 + 2 * RH + 12) + "px"; cal.appendChild(call);
+        tl.fromTo(call, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.35);
+        tl.fromTo(call, { x: 0, rotation: 0 }, { keyframes: { x: [0, 190, 368], rotation: [0, 4, 0] }, duration: 0.6, ease: "power2.inOut", ...NO }, mAt);
+        const blk = el("cs-blk cs-new", "<span></span><small></small>"); blk.querySelector("span").textContent = sc.block; blk.querySelector("small").textContent = sc.blockTime || "2–4 PM";
+        blk.style.left = "168px"; blk.style.top = (top0 + RH + 12) + "px"; blk.style.height = (2 * RH - 24) + "px"; cal.appendChild(blk);
+        tl.fromTo(blk, { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: 0.5, ease: "bounce.out" }, nAt);
+      };
+
+      // circlehint: show me where; a doodle app window (app) with an open menu, a hand-drawn circle loops around the target
+      // item while an arrow points at it (circleAt), then the sticker slams (stickerAt)
+      BUILD.circlehint = (sc, box, t) => {
+        const L = sc.end - t, cAt = t + (sc.circleAt ?? L * 0.45), kAt = t + (sc.stickerAt ?? L * 0.7);
+        box.innerHTML = '<div class="ch-win"><div class="ch-bar"><i></i><i></i><i></i><span></span></div><div class="ch-menu"></div><div class="ch-art"></div></div>' + (sc.sticker ? '<div class="ch-stk"></div>' : "");
+        const win = part(box, "ch-win"), menu = part(box, "ch-menu"), art = part(box, "ch-art");
+        win.querySelector(".ch-bar span").textContent = sc.app;
+        [[30, 30, 150, 110], [200, 50, 140, 160], [40, 180, 120, 200], [190, 250, 160, 130]].forEach(([x, y, w, h]) => { const i = document.createElement("i"); Object.assign(i.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); art.appendChild(i); });
+        tl.fromTo(win, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, t + 0.05);
+        let ti = 0;
+        sc.menu.forEach((m, i) => { const d = el("ch-it"); d.textContent = itemText(m); menu.appendChild(d); if (itemText(m) === sc.target) ti = i;
+          tl.fromTo(d, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, t + 0.4 + i * 0.12); });
+        const ring = el("ch-ring", '<svg width="460" height="150" viewBox="0 0 460 150" style="left:-50px;top:-30px"><path class="ch-c" pathLength="100" d="M40 80 C40 20 420 10 425 70 C430 130 60 140 30 90 C20 70 60 40 110 34" fill="none" stroke="#e2735a" stroke-width="9" stroke-linecap="round"/>'
+          + '<path class="ch-a" pathLength="100" d="M560 -40 C520 0 500 30 470 60 M470 60 l8 -34 M470 60 l34 -6" fill="none" stroke="#e2735a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        ring.style.left = (60 + 60) + "px"; ring.style.top = (300 + 130 + ti * 88) + "px"; box.appendChild(ring);
+        const c = ring.querySelector(".ch-c"), ar = ring.querySelector(".ch-a");
+        [c, ar].forEach((p) => { p.style.strokeDasharray = "100"; p.style.strokeDashoffset = "100"; });
+        tl.fromTo(c, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut", ...NO }, cAt);
+        tl.fromTo(ar, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.4, ease: "power1.out", ...NO }, cAt + 0.6);
+        const it = menu.children[ti];
+        tl.fromTo(it, { backgroundColor: "rgba(233,162,59,0)" }, { backgroundColor: "rgba(233,162,59,0.45)", duration: 0.2, ...NO }, cAt + 0.5);
+        if (sc.sticker) { const st = part(box, "ch-stk"); st.textContent = sc.sticker; slam(st, kAt, -5); }
+      };
+
+      // holdup: it pauses first; a confirm card with a countdown ring from count (countAt); a tiny baby hand bumps the
+      // trackpad and the toast pops (toastAt); keycaps press one after the other (keysAt)
+      BUILD.holdup = (sc, box, t) => {
+        const L = sc.end - t, n = sc.count ?? 3, cAt = t + (sc.countAt ?? 0.6), tAt = t + (sc.toastAt ?? L * 0.5), kAt = t + (sc.keysAt ?? L * 0.8), K = sc.keys || [];
+        box.innerHTML = '<div class="hu-card"><div class="hu-tt"></div><div class="hu-btns"><b>Paused</b></div><div class="hu-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="#fff" stroke="#e4e2dc" stroke-width="16"/>'
+          + '<circle class="hu-arc" cx="100" cy="100" r="84" fill="none" stroke="#e9a23b" stroke-width="16" stroke-linecap="round" pathLength="100" transform="rotate(-90 100 100)"/></svg><div class="hu-num"></div></div></div>'
+          + '<div class="hu-pad"></div><div class="hu-hand"><svg viewBox="0 0 200 200"><path d="M60 190 C50 150 40 120 54 100 C64 86 80 92 84 108 L86 70 C86 56 104 56 106 70 L108 96 L112 62 C114 48 132 50 132 64 L130 100 L138 76 C142 64 158 68 156 82 L148 130 C144 170 120 190 100 196 Z" fill="#f6d5b8" stroke="#15191c" stroke-width="7" stroke-linejoin="round"/></svg></div>'
+          + '<div class="hu-keys"></div><div class="hu-toast"></div>';
+        part(box, "hu-tt").textContent = sc.card;
+        const card = part(box, "hu-card"), arc = box.querySelector(".hu-arc"), num = part(box, "hu-num");
+        arc.style.strokeDasharray = "100";
+        tl.fromTo(card, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.05);
+        tl.fromTo(arc, { strokeDashoffset: 0 }, { strokeDashoffset: 100, duration: n, ease: "none", ...NO }, cAt);
+        num.textContent = "\u23f8";  // a pause sign, not a number: the docs say "a few seconds" without a count
+        const pad = part(box, "hu-pad"), hand = part(box, "hu-hand"), toast = part(box, "hu-toast");
+        tl.fromTo(pad, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, t + 0.4);
+        tl.fromTo(hand, { opacity: 0, x: 120, y: 120 }, { opacity: 1, x: 0, y: 0, duration: 0.35, ease: "back.out(2)" }, tAt - 0.55);
+        tl.fromTo(hand, { rotation: 0 }, { keyframes: { rotation: [0, -12, 6, 0] }, duration: 0.3, ease: "none", ...NO }, tAt - 0.2);
+        buzz(pad, tAt - 0.15);
+        toast.textContent = sc.toast + " ✓";
+        tl.fromTo(toast, { opacity: 0, y: 40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, tAt);
+        const keys = part(box, "hu-keys");
+        K.forEach((k, i) => { const d = el("hu-key"); d.textContent = k; keys.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, kAt - 0.5);
+          tl.fromTo(d, { y: 0, boxShadow: "0 10px 0 #15191c" }, { y: 8, boxShadow: "0 2px 0 #15191c", duration: 0.1, yoyo: true, repeat: 1, ...NO }, kAt + i * 0.3); });
+      };
+
+      // usagejar: the catch; a jar whose amber level rises the whole scene while a mic listens in silence (rings, grey
+      // dots), then chips pop in beside it
+      BUILD.usagejar = (sc, box, t) => {
+        const L = sc.end - t, CH = sc.chips;
+        box.innerHTML = '<div class="uj-jar"><svg viewBox="0 0 400 600"><defs><clipPath id="ujc"><path d="M70 120 L70 540 C70 570 330 570 330 540 L330 120 Z"/></clipPath></defs>'
+          + '<g clip-path="url(#ujc)"><rect class="uj-liq" x="60" y="120" width="280" height="460" fill="#e9a23b"/></g>'
+          + '<path d="M70 120 L70 540 C70 570 330 570 330 540 L330 120" fill="none" stroke="#15191c" stroke-width="9" stroke-linejoin="round"/>'
+          + '<rect x="50" y="70" width="300" height="56" rx="14" fill="#0b6e75" stroke="#15191c" stroke-width="8"/>'
+          + '<path d="M110 200 L110 440" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/></svg></div>'
+          + '<div class="uj-lbl"></div><div class="uj-mic"><div class="uj-rg"></div><div class="uj-rg"></div><div class="uj-mc">🎙</div><div class="uj-ml"></div><div class="uj-dots">· · ·</div></div><div class="uj-chips"></div>';
+        const jar = part(box, "uj-jar"), liq = box.querySelector(".uj-liq"), lbl = part(box, "uj-lbl"), mic = part(box, "uj-mic");
+        lbl.textContent = sc.jar; mic.querySelector(".uj-ml").textContent = sc.mic || "listening…";
+        tl.fromTo(jar, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.05);
+        tl.fromTo(lbl, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.3);
+        tl.fromTo(liq, { y: 400 }, { y: 120, duration: Math.max(1, L - 0.6), ease: "none", ...NO }, t + 0.3);
+        tl.fromTo(mic, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.4);
+        mic.querySelectorAll(".uj-rg").forEach((r, k) => { for (let a = t + 0.8 + k * 0.6; a < sc.end - 0.4; a += 1.2) tl.fromTo(r, { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.7, duration: 1.1, ease: "power1.out", ...NO }, a); });
+        const chips = part(box, "uj-chips");
+        CH.forEach((c, i) => { const b = document.createElement("b"); b.className = "uj-k" + i; b.textContent = itemText(c); chips.appendChild(b);
+          tl.fromTo(b, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, itemAt(c, sc, t, i, CH.length, 0.8, 0.7)); });
+      };
+
+      // xlogo:begin  the official logo of a ChatGPT-feature episode (extLogo), drawn as is: it only moves up and down,
+      // fades and scales uniformly. bounce-float: drops 120px in with two decaying bounces (~0.5s, scale 0.9 -> 1),
+      // then bobs ±6px on a 1.2s sine until the scene leaves with its normal transition.
+      const LOGO_AT = 0.35;  // seconds after the scene starts; scripts/sfx_from_beats.py puts the boing on the landing
+      const drawExtLogo = (box, sc, x) => {
+        const img = document.createElement("img"); img.className = "xlogo"; img.src = x.file; img.alt = "";
+        box.appendChild(img);
+        const a = sc.start + LOGO_AT;
+        if (x.motion === "none") { tl.set(img, { opacity: 1 }, sc.start); return; }
+        tl.fromTo(img, { opacity: 0 }, { opacity: 1, duration: x.motion === "fade" ? 0.4 : 0.08, ease: "none", ...NO }, a);
+        if (x.motion === "fade") return;
+        tl.fromTo(img, { scale: 0.9 }, { scale: 1, duration: 0.5, ease: "power2.out", ...NO }, a);
+        const drop = [[-120, 0, 0.22, "power2.in"], [0, -28, 0.09, "power2.out"], [-28, 0, 0.09, "power2.in"],
+                      [0, -9, 0.05, "power2.out"], [-9, 0, 0.05, "power2.in"]];
+        let at = a;
+        drop.forEach(([y0, y1, d, ease]) => { tl.fromTo(img, { y: y0 }, { y: y1, duration: d, ease, ...NO }, at); at += d; });
+        const bob = [[0, -6, 0.3, "sine.out"], [-6, 6, 0.6, "sine.inOut"], [6, 0, 0.3, "sine.in"]];
+        for (let c = at; c + 1.2 <= sc.end; c += 1.2) {
+          let k = c; bob.forEach(([y0, y1, d, ease]) => { tl.fromTo(img, { y: y0 }, { y: y1, duration: d, ease, ...NO }, k); k += d; });
+        }
+      };
+      // xlogo:end
       const boxes = [];
       SC.forEach((sc, i) => {
         const box = el("scene"); box.id = "s" + (i + 1);
@@ -9971,6 +10320,8 @@ __AUDIO__
         sc.end = i + 1 < N ? SC[i + 1].start : E.duration;
         BUILD[sc.type](sc, inner, sc.start);
         PROPS(sc, inner, sc.start);
+        if (E.extLogo && E.extLogo.scene === sc.id) drawExtLogo(box, sc, E.extLogo);
+        if (sc.guide) GUIDE(box, sc);
         // a clock or moon prop at the top pushes a doodle title or outro down so it never covers the tag or the cards
         if ((sc.props || []).some((p) => (p.kind === "clock" || p.kind === "sleep") && p.place !== "center")) inner.classList.add("ptop");
         boxes.push(box);
