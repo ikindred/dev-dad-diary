@@ -3052,7 +3052,7 @@ __AUDIO__
             const at = t + sc.steps[i].at;
             enter(row, at, i);
             if (i > 0) {
-              tl.to(rows[i - 1].querySelector(".rail"), { scaleY: 1, duration: 0.4, ease: "power2.inOut" }, at - 0.3);
+              tl.fromTo(rows[i - 1].querySelector(".rail"), { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.inOut" }, at - 0.3);
               tl.to(rows[i - 1].querySelector(".dot b"), { opacity: 1, duration: 0.25 }, at - 0.3);
             }
           });
@@ -3071,7 +3071,7 @@ __AUDIO__
             col.querySelector(".bb").style.height = Math.max(10, Math.round(520 * b.value / max)) + "px";
             part(box, "chart").appendChild(col);
             const at = t + b.at, bounce = mo === MOTION.pop || mo === MOTION.drop;
-            tl.to(col.querySelector(".bb"), { scaleY: 1, duration: 0.7, ease: bounce ? "back.out(1.6)" : "power3.out" }, at);
+            tl.fromTo(col.querySelector(".bb"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: bounce ? "back.out(1.6)" : "power3.out" }, at);
             tl.fromTo(col.querySelector(".bv"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, at + 0.45);
           });
         },
