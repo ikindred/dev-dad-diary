@@ -1,0 +1,427 @@
+{
+  "number": 124,
+  "title": "AI Dad Hack #24: Hawak ko si Kyra. ChatGPT ang may hawak ng mouse.",
+  "series": "adh",
+  "seriesNumber": 24,
+  "autoPublish": false,
+  "aiTool": "chatgpt",
+  "mascot": "none",
+  "extLogo": {
+    "file": "assets/ext/chatgpt-logo.png",
+    "scene": "talk",
+    "motion": "bounce-float"
+  },
+  "thumbnail": {
+    "headline": "Hands off. *ChatGPT clicks.*",
+    "note": "ChatGPT Skydive · Mac · Pro or Business Premium"
+  },
+  "caption": "Kyra asleep on my arm, client report due. I talked, ChatGPT Skydive clicked. Mac app (macOS 26+). ChatGPT Pro (not in the EEA, UK or Switzerland) or Business Premium. Full setup in the pinned comment.\n\nPrompt:\n\"Open my client tracker. Bold the header, sort by due date, and highlight anything overdue in red.\"\n\n#devdaddiaryph\n\nNot sponsored. ChatGPT is a trademark of OpenAI.",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "cold",
+      "type": "soloclick",
+      "line": "No hands. Still clicking.",
+      "sheet": "Client report.xlsx",
+      "clicks": [
+        {
+          "at": "c0+0.6"
+        },
+        {
+          "at": "c0+1.6"
+        },
+        {
+          "at": "c0+2.8"
+        },
+        {
+          "at": "c1+0.3"
+        },
+        {
+          "at": "c1+1.0"
+        },
+        {
+          "at": "c1+1.7"
+        }
+      ],
+      "guide": {
+        "motion": "glide",
+        "at": 0.4
+      },
+      "captions": [
+        {
+          "say": "Watch this. Hindi ko hinahawakan yung mouse. Hawak ko si Kyra, tulog.",
+          "show": "Watch this. *Hands off the mouse.*"
+        },
+        {
+          "say": "Pero yung client report ko? Gumagalaw. [whispers] ChatGPT Skydive.",
+          "show": "The report is *moving.* ChatGPT Skydive."
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "type": "talkwave",
+      "transition": "fade",
+      "name": "ChatGPT Skydive",
+      "keys": [
+        "control",
+        "space"
+      ],
+      "keysAt": "c1+0.2",
+      "waveAt": "c1+1.4",
+      "words": [
+        {
+          "text": "open my tracker",
+          "action": "Open",
+          "at": "c2"
+        },
+        {
+          "text": "bold the header",
+          "action": "Bold",
+          "at": "c2+1.0"
+        },
+        {
+          "text": "sort by due date",
+          "action": "Sort",
+          "at": "c2+2.0"
+        },
+        {
+          "text": "overdue in red",
+          "action": "Red",
+          "at": "c2+3.2"
+        }
+      ],
+      "guide": {
+        "motion": "swoop",
+        "at": 1.2
+      },
+      "captions": [
+        {
+          "say": "New feature sa ChatGPT Mac app. Sasabihin mo lang, siya ang magki-click.",
+          "show": "New in the *ChatGPT Mac app.* You talk, it clicks."
+        },
+        {
+          "say": "Control plus Space, then I just talk:",
+          "show": "*Control + Space.* Then just talk."
+        },
+        {
+          "say": "open my tracker, bold the header, sort by due date, highlight overdue in red.",
+          "show": "“Bold the header, sort by due date, *overdue in red.*”"
+        }
+      ]
+    },
+    {
+      "id": "sheet",
+      "type": "sheetsnap",
+      "transition": "zoom",
+      "title": "Client tracker",
+      "rows": [
+        {
+          "name": "Client C",
+          "due": "Dec 22",
+          "sort": 3
+        },
+        {
+          "name": "Client A",
+          "due": "Dec 12",
+          "sort": 1,
+          "late": true
+        },
+        {
+          "name": "Client D",
+          "due": "Dec 28",
+          "sort": 4
+        },
+        {
+          "name": "Client B",
+          "due": "Dec 15",
+          "sort": 2,
+          "late": true
+        }
+      ],
+      "boldAt": "c0+1.0",
+      "sortAt": "c1+0.8",
+      "redAt": "c1+2.2",
+      "guide": {
+        "motion": "land",
+        "at": 0.1,
+        "stops": [
+          {
+            "x": 236,
+            "y": 306,
+            "at": "c0+1.0"
+          },
+          {
+            "x": 436,
+            "y": 486,
+            "at": "c1+0.8"
+          },
+          {
+            "x": 736,
+            "y": 406,
+            "at": "c1+2.2"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "say": "[chuckles] Nag-start na siya habang nagsasalita pa ako.",
+          "show": "It started *while I was still talking.*"
+        },
+        {
+          "say": "Bold header. Sorted by due date. Overdue, red.",
+          "show": "Bold. *Sorted.* Overdue in red."
+        }
+      ]
+    },
+    {
+      "id": "cal",
+      "type": "calslide",
+      "transition": "push-up",
+      "days": [
+        "Today",
+        "Tomorrow"
+      ],
+      "call": "Client call",
+      "callTime": "3 PM",
+      "block": "Pedia",
+      "blockTime": "2–4 PM",
+      "moveAt": "c0+1.6",
+      "blockAt": "c0+3.6",
+      "guide": {
+        "motion": "drift",
+        "at": 0.3
+      },
+      "captions": [
+        {
+          "say": "Next: move my three p.m. call to tomorrow, block two to four for the pedia.",
+          "show": "Move the *3 PM call* to tomorrow. Block *2–4* for the pedia."
+        }
+      ]
+    },
+    {
+      "id": "teach",
+      "type": "circlehint",
+      "transition": "rise",
+      "app": "New work app",
+      "menu": [
+        "Open",
+        "Share",
+        "Export",
+        "Settings"
+      ],
+      "target": "Export",
+      "circleAt": "c1+0.1",
+      "sticker": "show me where",
+      "stickerAt": "c0+2.2",
+      "guide": {
+        "motion": "spiral",
+        "at": 0.3
+      },
+      "captions": [
+        {
+          "say": "May bagong app sa work? Sabihin mo, show me where to click.",
+          "show": "New app at work? *“Show me where to click.”*"
+        },
+        {
+          "say": "Bibilugan niya on screen.",
+          "show": "It *circles it* on screen."
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "type": "holdup",
+      "transition": "zoom-out",
+      "card": "Sending message…",
+      "count": 3,
+      "countAt": "c0+1.5",
+      "toast": "You're in control",
+      "toastAt": "c1+1.4",
+      "keys": [
+        "esc",
+        "esc"
+      ],
+      "keysAt": "c2+0.4",
+      "guide": {
+        "motion": "wiggle",
+        "at": "c1+1.2"
+      },
+      "captions": [
+        {
+          "say": "Before actions like sending a message or permanently deleting files, it pauses a few seconds so you can check.",
+          "show": "Sending or deleting for good? *It pauses first.*"
+        },
+        {
+          "say": "And if Kyra grabs the trackpad? Ikaw ulit ang in control.",
+          "show": "Move the mouse: *you're back in control.*"
+        },
+        {
+          "say": "Escape twice, within a second, to stop.",
+          "show": "*Esc Esc*, fast, to stop."
+        }
+      ]
+    },
+    {
+      "id": "catch",
+      "type": "usagejar",
+      "transition": "sweep",
+      "jar": "Weekly usage",
+      "mic": "listening…",
+      "chips": [
+        {
+          "text": "Mac only · macOS 26+",
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Pro or Business Premium",
+          "at": "c0+1.6"
+        },
+        {
+          "text": "Pro: not in EEA, UK, CH",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Silence still counts",
+          "at": "c1+1.2"
+        }
+      ],
+      "guide": {
+        "motion": "hop",
+        "at": 0.4
+      },
+      "captions": [
+        {
+          "say": "Catch: Mac only, ChatGPT Pro or Business Premium.",
+          "show": "*Mac only.* ChatGPT Pro or Business Premium."
+        },
+        {
+          "say": "And listening time counts toward your usage, kahit tahimik ka.",
+          "show": "Listening time *counts*, even in silence."
+        },
+        {
+          "say": "Full setup is in the pinned comment.",
+          "show": "Full setup: *pinned comment* 📌"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Setup is in the pinned comment 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Which work task would you hand off?"
+        }
+      ],
+      "guide": {
+        "motion": "peek",
+        "at": 0.4
+      },
+      "captions": [
+        {
+          "say": "Anong work task ang ipapagawa mo habang buhat ang baby? Comment below.",
+          "show": "*Comment:* which work task would you hand off?"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "cold.c0+0.6", 0.4],
+    ["pop", "cold.c0+1.6", 0.4],
+    ["pop", "cold.c0+2.8", 0.4],
+    ["pop", "cold.c1+0.3", 0.4],
+    ["pop", "cold.c1+1", 0.4],
+    ["pop", "cold.c1+1.7", 0.4],
+    ["pop", "cold+0.4", 0.4],
+    ["whoosh", "talk-0.15", 0.3],
+    ["key", "talk.c1+0.2", 0.45],
+    ["pop", "talk.c1+1.4", 0.4],
+    ["pop", "talk.c2", 0.4],
+    ["tick", "talk.c2+0.7", 0.35],
+    ["pop", "talk.c2+1", 0.4],
+    ["tick", "talk.c2+1.7", 0.35],
+    ["pop", "talk.c2+2", 0.4],
+    ["tick", "talk.c2+2.7", 0.35],
+    ["pop", "talk.c2+3.2", 0.4],
+    ["tick", "talk.c2+3.9", 0.35],
+    ["pop", "talk+1.2", 0.4],
+    ["tick", "talk+1.9", 0.35],
+    ["boing", "talk+0.57", 0.3],
+    ["whoosh", "sheet-0.15", 0.3],
+    ["key", "sheet.c0+1", 0.45],
+    ["whoosh", "sheet.c1+0.8", 0.3],
+    ["ding", "sheet.c1+2.2", 0.3],
+    ["pop", "sheet+0.1", 0.4],
+    ["pop", "sheet.c0+1", 0.4],
+    ["pop", "sheet.c1+0.8", 0.4],
+    ["pop", "sheet.c1+2.2", 0.4],
+    ["whoosh", "cal-0.15", 0.3],
+    ["whoosh", "cal.c0+1.6", 0.3],
+    ["boing", "cal.c0+3.6", 0.4],
+    ["pop", "cal+0.3", 0.4],
+    ["whoosh", "teach-0.15", 0.3],
+    ["scribble", "teach.c1+0.1", 0.35],
+    ["stamp", "teach.c0+2.2", 0.5],
+    ["pop", "teach+0.3", 0.4],
+    ["whoosh", "safety-0.15", 0.3],
+    ["tock", "safety.c0+1.5", 0.35],
+    ["ding", "safety.c1+1.4", 0.3],
+    ["key", "safety.c2+0.4", 0.45],
+    ["pop", "safety.c1+1.2", 0.4],
+    ["whoosh", "catch-0.15", 0.3],
+    ["ding", "catch.c0+0.4", 0.2],
+    ["ding", "catch.c0+1.6", 0.2],
+    ["ding", "catch.c0+2.6", 0.2],
+    ["ding", "catch.c1+1.2", 0.2],
+    ["ding", "catch+0.4", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.4", 0.4],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-16",
+    "worksIn": "ChatGPT desktop app for macOS (macOS 26+); ChatGPT Pro outside EEA/UK/Switzerland, or Business Premium",
+    "sources": [
+      {
+        "title": "OpenAI: Meet Skydive (Dec 14, 2026)",
+        "url": "https://openai.com/index/meet-skydive/"
+      },
+      {
+        "title": "ChatGPT Learn: Skydive",
+        "url": "https://learn.chatgpt.com/docs/features/skydive"
+      }
+    ],
+    "claims": [
+      "Skydive is in the ChatGPT desktop app for macOS and needs macOS 26 or later",
+      "Plans: ChatGPT Pro (outside the EEA, UK and Switzerland) and Business Premium",
+      "It opens with Control + Space, the Dock icon, or the in-app Skydive icon",
+      "You can talk or type, and it can start working before you finish speaking",
+      "It clicks, types and scrolls across apps on your Mac (formatting a spreadsheet and organizing your calendar are the docs' examples)",
+      "It can annotate the screen and circle where to click",
+      "It pauses for a few seconds for review before actions like sending a message or permanently deleting files",
+      "Moving the mouse takes control back; pressing Esc twice stops it",
+      "Time spent listening counts toward usage even when you are silent"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-16",
+      "result": "All 9 claims confirmed against both sources (pause detail from the OpenAI blog only); fixes applied: first launch via the Skydive button next to the profile, then Control + Space (pinned comment); mic permission (pinned comment); pause wording now 'actions like' sending or permanently deleting, shown as a pause, not a confirm dialog; Esc twice within a second; setup moved to the pinned comment; pinned comment says 'the Dock icon', not a Skydive icon in the Dock."
+    }
+  }
+}
