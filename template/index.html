@@ -2301,6 +2301,93 @@
       .wkl-f2 i { flex: none; width: 60px; height: 70px; border: 4px solid var(--ink); border-radius: 8px; background: #1f7a45; color: #fff; font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 18px; font-weight: 800; line-height: 62px; text-align: center; }
       .wkl-f2 span { flex: 1; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; white-space: nowrap; overflow: hidden; }
       .wkl-f2 b { flex: none; padding: 4px 16px; border: 3px solid var(--ink); border-radius: 18px; background: #3fae6a; color: #fff; font-size: 26px; font-weight: 800; }
+      /* ---------- AI Dad Hack #25 (ep125, Notion connector: a shared family page): askloop, nlinkset, famprompt, pagebuild, shareedit ---------- */
+      .alp-pov { position: absolute; left: 20px; right: 20px; top: 290px; text-align: center; font-size: 48px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .alp-pov b { color: var(--coral); margin-right: 14px; }
+      .alp-bub { position: absolute; max-width: 760px; padding: 20px 30px; border: 5px solid var(--ink); border-radius: 34px; background: #fff; box-shadow: 6px 7px 0 var(--ink); font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .alp-bub.alp-l { left: 60px; border-bottom-left-radius: 8px; }
+      .alp-bub.alp-r { right: 60px; border-bottom-right-radius: 8px; background: var(--tint); }
+      .alp-cnt { position: absolute; right: 60px; top: 1060px; padding: 6px 22px; border: 5px solid var(--ink); border-radius: 26px; background: var(--amber); font-family: "JetBrains Mono", monospace; font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .alp-pg { position: absolute; left: 200px; top: 470px; width: 680px; height: 500px; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; z-index: 3; }
+      .alp-pg .alp-ic { position: absolute; left: 40px; top: 36px; font-size: 80px; line-height: 1; }
+      .alp-pg .alp-tt { position: absolute; left: 40px; right: 30px; top: 140px; font-size: 52px; font-weight: 800; white-space: nowrap; }
+      .alp-pg i { position: absolute; left: 40px; height: 22px; border-radius: 11px; background: #e3ded3; }
+      .alp-pg u { position: absolute; left: 40px; width: 34px; height: 34px; border: 4px solid var(--ink); border-radius: 8px; background: #fff; }
+      .alp-st { position: absolute; left: 0; right: 0; top: 1040px; margin: 0 auto; width: max-content; padding: 6px 30px; border: 8px solid var(--teal); border-radius: 20px; background: rgba(255, 253, 246, .95); color: var(--teal); font-size: 64px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 4; }
+      .nls-t { position: absolute; top: 300px; width: 300px; height: 220px; border: 7px solid var(--ink); border-radius: 40px; box-shadow: 8px 10px 0 var(--ink); text-align: center; opacity: 0; }
+      .nls-t.nls-a { left: 90px; background: var(--coral); color: #fff; }
+      .nls-t.nls-b { left: 690px; background: #fff; }
+      .nls-t i { display: block; margin-top: 30px; font-style: normal; font-size: 90px; line-height: 1; }
+      .nls-t b { display: block; margin-top: 10px; font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .nls-gap { position: absolute; left: 390px; top: 360px; width: 300px; height: 100px; }
+      .nls-sp { position: absolute; left: 500px; top: 350px; font-size: 80px; line-height: 1; opacity: 0; }
+      .nls-col { position: absolute; left: 60px; top: 580px; width: 960px; }
+      .nls-br { border: 6px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .nls-bar { height: 76px; display: flex; align-items: center; padding: 0 24px; border-bottom: 5px solid var(--ink); background: #f4efe4; }
+      .nls-url { padding: 4px 20px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; white-space: nowrap; }
+      .nls-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 8px; padding: 24px; }
+      .nls-c { padding: 8px 20px; border: 4px dashed #b9b4a9; border-radius: 22px; background: #fff; color: #8d877b; font-size: 34px; font-weight: 800; white-space: nowrap; }
+      .nls-ar { font-size: 38px; font-weight: 800; color: #b9b4a9; }
+      .nls-btn { display: table; margin: 28px auto 0; padding: 16px 40px; border: 6px solid var(--ink); border-radius: 34px; background: #fff; box-shadow: 6px 7px 0 var(--ink); font-size: 38px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .nls-chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+      .nls-chips b { padding: 8px 22px; border: 4px solid var(--ink); border-radius: 28px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .nls-chips b.nls-k0 { background: var(--amber); }
+      .fmp-ph { position: absolute; left: 140px; top: 290px; width: 800px; height: 860px; border: 8px solid var(--ink); border-radius: 60px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .fmp-hd { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; border-bottom: 5px solid var(--ink); background: #f4efe4; font-size: 34px; font-weight: 800; }
+      .fmp-hd span { font-family: "JetBrains Mono", monospace; font-size: 28px; }
+      .fmp-hd b { color: var(--coral); }
+      .fmp-on { display: table; margin: 22px 30px 0; padding: 6px 18px; border: 4px solid var(--ink); border-radius: 20px; background: #dcebe9; font-size: 28px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .fmp-fld { position: relative; margin: 16px 30px 0; padding: 16px 20px 22px; border: 5px solid var(--ink); border-radius: 26px; background: #fff; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.36; min-height: 80px; }
+      .fmp-ln { white-space: nowrap; }
+      .fmp-send { position: absolute; right: 16px; bottom: -36px; width: 68px; height: 68px; border: 4px solid var(--ink); border-radius: 50%; background: var(--coral); color: #fff; font-size: 34px; line-height: 60px; text-align: center; opacity: 0; }
+      .fmp-wk { display: flex; align-items: center; gap: 16px; margin: 56px 30px 0; padding: 12px 24px; width: max-content; border: 4px solid var(--ink); border-radius: 26px; background: var(--tint); font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .fmp-wk i { display: block; width: 30px; height: 30px; border: 5px solid var(--ink); border-top-color: transparent; border-radius: 50%; box-sizing: border-box; }
+      .fmp-tip { position: absolute; left: 30px; right: 30px; bottom: 30px; padding: 14px 24px; border: 5px solid var(--ink); border-radius: 26px; background: var(--amber); font-size: 34px; font-weight: 800; white-space: nowrap; text-align: center; opacity: 0; }
+      .fmp-sh { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; border-top: 6px solid var(--ink); border-radius: 40px 40px 0 0; background: #fff; opacity: 0; }
+      .fmp-sh > b { display: block; margin: 30px 34px 0; font-size: 34px; font-weight: 800; color: #6f6a60; }
+      .fmp-row { display: flex; align-items: center; gap: 18px; margin: 20px 30px 0; padding: 14px 22px; border: 4px solid var(--ink); border-radius: 24px; font-size: 36px; font-weight: 800; white-space: nowrap; }
+      .fmp-row.fmp-dim { border-style: dashed; color: #8d877b; border-color: #b9b4a9; }
+      .fmp-sw { position: relative; margin-left: auto; width: 86px; height: 46px; border: 4px solid var(--ink); border-radius: 23px; background: #cfccc4; }
+      .fmp-sw u { position: absolute; left: 3px; top: 3px; width: 32px; height: 32px; border-radius: 50%; background: #fff; }
+      .pgb-doc { position: absolute; left: 60px; top: 290px; width: 960px; padding: 30px 40px 60px; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 36px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .pgb-tg { position: absolute; right: 30px; top: 30px; padding: 4px 16px; border: 3px dashed #8d877b; border-radius: 14px; color: #6f6a60; font-size: 24px; font-weight: 800; white-space: nowrap; }
+      .pgb-ic { font-size: 76px; line-height: 1; }
+      .pgb-tt { margin-top: 8px; font-size: 54px; font-weight: 800; white-space: nowrap; }
+      .pgb-h { margin-top: 26px; font-size: 34px; font-weight: 800; color: var(--teal); opacity: 0; }
+      .pgb-tb { margin-top: 10px; border: 4px solid var(--ink); border-radius: 16px; overflow: hidden; }
+      .pgb-tr { display: flex; height: 68px; align-items: center; border-top: 3px solid #e3ded3; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .pgb-tr:first-child { border-top: 0; }
+      .pgb-tr.pgb-th { background: #f4efe4; color: #6f6a60; font-size: 26px; height: 54px; }
+      .pgb-tr span { padding: 0 20px; box-sizing: border-box; }
+      .pgb-tr .pgb-c1 { width: 210px; font-family: "JetBrains Mono", monospace; font-size: 28px; }
+      .pgb-tr .pgb-c2 { flex: 1; }
+      .pgb-tr .pgb-c3 { width: 180px; }
+      .pgb-who { display: inline-block; padding: 2px 16px; border: 3px solid var(--ink); border-radius: 16px; background: var(--amber); font-size: 26px; font-weight: 800; }
+      .pgb-who.pgb-papa { background: #bfe3dd; }
+      .pgb-who.pgb-mama { background: #f6c4b6; }
+      .pgb-ck { display: flex; align-items: center; gap: 20px; height: 66px; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .pgb-ck u { flex: none; width: 40px; height: 40px; border: 4px solid var(--ink); border-radius: 9px; background: #fff; box-sizing: border-box; }
+      .pgb-bd { position: absolute; left: 100px; padding: 10px 26px; border: 5px solid var(--ink); border-radius: 28px; background: #c9e7c8; font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 3; }
+      .pgb-nt { position: absolute; right: 90px; width: 300px; padding: 22px 20px; box-sizing: border-box; border: 4px solid var(--ink); background: #f7d37a; box-shadow: 5px 6px 0 var(--ink); font-size: 32px; font-weight: 800; line-height: 1.2; text-align: center; opacity: 0; z-index: 3; }
+      .shr-card { position: absolute; left: 60px; top: 290px; width: 960px; padding-bottom: 28px; border: 7px solid var(--ink); border-radius: 36px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .shr-hd { height: 70px; display: flex; align-items: center; padding: 0 30px; border-bottom: 4px solid var(--ink); background: #f4efe4; border-radius: 30px 30px 0 0; font-size: 34px; font-weight: 800; }
+      .shr-em { margin: 22px 30px 0; height: 76px; padding: 0 22px; border: 4px solid var(--ink); border-radius: 20px; background: #fff; font-family: "JetBrains Mono", monospace; font-size: 32px; line-height: 68px; white-space: nowrap; }
+      .shr-em span { display: inline-block; }
+      .shr-rw { display: flex; align-items: center; margin: 20px 30px 0; }
+      .shr-pm { padding: 10px 24px; border: 4px solid var(--ink); border-radius: 24px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; }
+      .shr-inv { margin-left: auto; padding: 12px 34px; border: 4px solid var(--ink); border-radius: 26px; background: var(--teal); color: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; }
+      .shr-chip { position: absolute; left: 0; right: 0; top: 620px; margin: 0 auto; width: max-content; padding: 8px 26px; border: 4px solid var(--ink); border-radius: 28px; background: var(--amber); font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .shr-ph { position: absolute; top: 700px; width: 410px; height: 300px; border: 7px solid var(--ink); border-radius: 40px; background: #fff; box-shadow: 8px 9px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .shr-ph.shr-pa { left: 80px; }
+      .shr-ph.shr-ma { left: 590px; }
+      .shr-ph > b { display: flex; align-items: center; gap: 12px; height: 70px; padding: 0 22px; border-bottom: 4px solid var(--ink); background: #f4efe4; font-size: 32px; font-weight: 800; white-space: nowrap; }
+      .shr-ph > b i { font-style: normal; font-size: 40px; }
+      .shr-it { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 22px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+      .shr-it u { flex: none; position: relative; width: 36px; height: 36px; border: 4px solid var(--ink); border-radius: 8px; background: #fff; box-sizing: border-box; }
+      .shr-it u::after { content: "✓"; position: absolute; left: 2px; top: -10px; font-size: 34px; color: #fff; text-decoration: none; }
+      .shr-it.shr-new { background: #fbe9c4; opacity: 0; }
+      .shr-sync { position: absolute; left: 500px; top: 820px; width: 80px; text-align: center; font-size: 56px; font-weight: 800; color: var(--teal); opacity: 0; }
+      .shr-ask { position: absolute; left: 60px; top: 1040px; padding: 12px 28px; border: 5px solid var(--ink); border-radius: 30px 30px 30px 8px; background: var(--tint); font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 3; }
       /* ---------- AI Dad Hack #23 (ep123, Claude Home Screen widget: bills board): billq, billprompt, boardbuild, pinhome, wgtcatch ---------- */
       .blq-q { position: absolute; left: 30px; right: 30px; top: 290px; text-align: center; font-size: 64px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .blq-q b { color: var(--coral); }
@@ -7438,6 +7525,186 @@ __AUDIO__
         tl.fromTo(ask, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, aAt);
         tl.fromTo(f2, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.45, ease: "bounce.out" }, fAt);
         tl.fromTo(f2.querySelector("b"), { scale: 0.4 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, fAt + 0.4);
+      };
+
+      // ---------- AI Dad Hack #25 (ep125, Notion connector: a shared family page): askloop, nlinkset, famprompt, pagebuild, shareedit ----------
+      // askloop: a POV hook; "POV:" and the line on top, question bubbles pop in left and right while an amber "×N" counter
+      // ticks; at pageAt the bubbles fly off and one page card springs in (title, lines, checkboxes); a stamp (stampAt)
+      BUILD.askloop = (sc, box, t) => {
+        const L = sc.end - t, A = sc.asks, n = A.length, pAt = t + (sc.pageAt ?? L * 0.6), sAt = t + (sc.stampAt ?? L * 0.82);
+        box.innerHTML = '<div class="alp-pov"><b>POV:</b><span></span></div><div class="alp-cnt"></div>'
+          + '<div class="alp-pg"><div class="alp-ic">📄</div><div class="alp-tt"></div><i style="top:240px;width:520px"></i><i style="top:290px;width:420px"></i>'
+          + '<u style="top:350px"></u><i style="top:356px;left:96px;width:360px"></i><u style="top:410px"></u><i style="top:416px;left:96px;width:300px"></i></div>'
+          + (sc.stamp ? '<div class="alp-st"></div>' : "");
+        const pov = part(box, "alp-pov"); pov.querySelector("span").textContent = sc.pov;
+        tl.fromTo(pov, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        const cnt = part(box, "alp-cnt"), bubs = [];
+        const ats = A.map((x, i) => { const d = el("alp-bub " + (i % 2 ? "alp-r" : "alp-l")); d.textContent = itemText(x); d.style.top = (420 + i * 150) + "px"; box.appendChild(d); bubs.push(d);
+          const a = Math.min(itemAt(x, sc, t, i, n, 0.5, 0.5), pAt - 0.4);
+          tl.fromTo(d, { opacity: 0, scale: 0.5, rotation: i % 2 ? 6 : -6 }, { opacity: 1, scale: 1, rotation: i % 2 ? 2 : -2, duration: 0.35, ease: "back.out(2.4)" }, a);
+          return a; });
+        tl.fromTo(cnt, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, ats[0]);
+        swapText(cnt, ats.map((_, i) => "×" + (i + 1)), [0, ...ats.slice(1)]);
+        ats.forEach((a) => tl.fromTo(cnt, { scale: 1 }, { scale: 1.15, duration: 0.1, yoyo: true, repeat: 1, ...NO }, a + 0.05));
+        // the bubbles wobble while they wait, then fly off sideways as the page lands
+        for (let a = ats[n - 1] + 0.6; a < pAt - 0.4; a += 1.2) bubs.forEach((d, i) => tl.fromTo(d, { rotation: i % 2 ? 2 : -2 }, { keyframes: { rotation: [i % 2 ? 4 : -4, i % 2 ? 0 : 0, i % 2 ? 2 : -2] }, duration: 0.5, ...NO }, a + i * 0.05));
+        bubs.forEach((d, i) => tl.to(d, { x: i % 2 ? 700 : -700, opacity: 0, duration: 0.4, ease: "power2.in" }, pAt - 0.2 + i * 0.04));
+        tl.to(cnt, { opacity: 0, duration: 0.3 }, pAt);
+        const pg = part(box, "alp-pg"); pg.querySelector(".alp-tt").textContent = sc.page;
+        tl.fromTo(pg, { opacity: 0, scale: 0.5, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.5, ease: "back.out(1.8)" }, pAt + 0.1);
+        for (let a = pAt + 1.2; a < sc.end - 0.6; a += 2) tl.fromTo(pg.querySelector(".alp-ic"), { rotation: 0 }, { keyframes: { rotation: [-10, 10, 0] }, duration: 0.5, ...NO }, a);
+        if (sc.stamp) { const st = part(box, "alp-st"); st.textContent = sc.stamp; slam(st, Math.max(sAt, pAt + 0.7), -4); }
+      };
+
+      // nlinkset: connect once; two app tiles (names in words, no logos) with a dashed gap, a browser bar with a breadcrumb
+      // of menu steps that light up in turn, a sign-in button tapped (allowAt), a cable draws across the gap (linkAt) with
+      // a spark; chips below
+      BUILD.nlinkset = (sc, box, t) => {
+        const L = sc.end - t, S = sc.steps, CH = sc.chips || [], aAt = t + (sc.allowAt ?? L * 0.55), kAt = t + (sc.linkAt ?? L * 0.62);
+        box.innerHTML = '<div class="nls-t nls-a"><i>✳</i><b></b></div><div class="nls-t nls-b"><i>📄</i><b></b></div>'
+          + '<svg class="nls-gap" viewBox="0 0 300 100"><path d="M10 50 L290 50" stroke="#b9b4a9" stroke-width="8" stroke-dasharray="14 14" stroke-linecap="round"/><path class="nls-cab" d="M10 50 C80 0 220 100 290 50" fill="none" stroke="#15191c" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>'
+          + '<div class="nls-sp">⚡</div><div class="nls-col"><div class="nls-br"><div class="nls-bar"><span class="nls-url"></span></div><div class="nls-crumbs"></div></div>'
+          + (sc.allow ? '<div class="nls-btn"></div>' : "") + '<div class="nls-chips"></div></div>';
+        const ta = part(box, "nls-a"), tb = part(box, "nls-b");
+        ta.querySelector("b").textContent = sc.from; tb.querySelector("b").textContent = sc.to;
+        tl.fromTo(ta, { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.8)" }, t + 0.05);
+        tl.fromTo(tb, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.8)" }, t + 0.2);
+        const br = part(box, "nls-br"), cr = part(box, "nls-crumbs"); br.querySelector(".nls-url").textContent = sc.site;
+        tl.fromTo(br, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.4);
+        let prev = null;
+        S.forEach((s, i) => { if (i) { const ar = document.createElement("span"); ar.className = "nls-ar"; ar.textContent = "›"; cr.appendChild(ar); }
+          const d = document.createElement("span"); d.className = "nls-c"; d.textContent = itemText(s); cr.appendChild(d);
+          const a = itemAt(s, sc, t, i, S.length, 0.8, 0.45);
+          tl.to(d, { backgroundColor: "#f7d37a", color: "#15191c", borderColor: "#15191c", borderStyle: "solid", duration: 0.2 }, a);
+          tl.fromTo(d, { scale: 1 }, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, ...NO }, a);
+          if (prev) tl.to(prev, { backgroundColor: "#dcebe9", duration: 0.2 }, a);
+          if (i) tl.to(d.previousSibling, { color: "#2b8a84", duration: 0.2 }, a);
+          prev = d; });
+        if (prev) tl.to(prev, { backgroundColor: "#dcebe9", duration: 0.2 }, aAt);
+        if (sc.allow) { const bt = part(box, "nls-btn"); bt.textContent = "🔑 " + sc.allow;
+          tl.fromTo(bt, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, aAt - 0.6);
+          tl.to(bt, { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 }, aAt);
+          tl.to(bt, { backgroundColor: "#3fae6a", color: "#ffffff", duration: 0.2 }, aAt + 0.15);
+          swapText(bt, ["🔑 " + sc.allow, "✓ Connected"], [0, kAt]); }
+        tl.to(box.querySelector(".nls-cab"), { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, kAt);
+        const sp = part(box, "nls-sp");
+        tl.fromTo(sp, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.2, duration: 0.3, ease: "back.out(3)" }, kAt + 0.45);
+        tl.to(sp, { opacity: 0, scale: 0.6, duration: 0.3 }, kAt + 1.1);
+        [ta, tb].forEach((x, i) => tl.fromTo(x, { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ...NO }, kAt + 0.5 + i * 0.1));
+        for (let a = kAt + 1.6; a < sc.end - 0.6; a += 2.2) tl.fromTo(box.querySelector(".nls-gap"), { y: 0 }, { keyframes: { y: [-6, 6, 0] }, duration: 0.6, ...NO }, a);
+        const chips = part(box, "nls-chips");
+        CH.forEach((c, i) => { const b = document.createElement("b"); b.className = "nls-k" + i; b.textContent = itemText(c); chips.appendChild(b);
+          tl.fromTo(b, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, itemAt(c, sc, t, i, CH.length, kAt - t + 0.8, 0.25)); });
+      };
+
+      // famprompt: the prompt from the phone; the + sheet slides up, the connector's switch flips on (toggleAt) and the
+      // sheet slides away leaving an "on" pill; the prompt types into the box, Send (sendAt); a work chip with a spinner
+      // (workAt); a tip strip at the phone's foot (tipAt)
+      BUILD.famprompt = (sc, box, t) => {
+        const L = sc.end - t, P = sc.prompt, gAt = t + (sc.toggleAt ?? 1.2);
+        box.innerHTML = '<div class="fmp-ph"><div class="fmp-hd"><span></span><b>Claude</b><span>🔋</span></div><div class="fmp-on"></div><div class="fmp-fld"><div class="fmp-send">➤</div></div>'
+          + (sc.work ? '<div class="fmp-wk"><i></i><span></span></div>' : "") + (sc.tip ? '<div class="fmp-tip"></div>' : "")
+          + '<div class="fmp-sh"><b>+ · Connectors</b><div class="fmp-row fmp-dim">🔎 Web search</div><div class="fmp-row fmp-x"><span></span><b class="fmp-sw"><u></u></b></div></div></div>';
+        const ph = part(box, "fmp-ph"), hd = part(box, "fmp-hd");
+        hd.querySelector("span").textContent = sc.time || "";
+        tl.fromTo(ph, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.05);
+        const sh = part(box, "fmp-sh"), row = part(box, "fmp-x");
+        row.querySelector("span").textContent = "📄 " + sc.toggle;
+        tl.fromTo(sh, { opacity: 0, y: 340 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, Math.max(t + 0.3, gAt - 0.7));
+        tl.fromTo(row.querySelector(".fmp-sw u"), { x: 0 }, { x: 40, duration: 0.25, ease: "back.out(2)" }, gAt);
+        tl.fromTo(row.querySelector(".fmp-sw"), { backgroundColor: "#cfccc4" }, { backgroundColor: "#3fae6a", duration: 0.2 }, gAt);
+        tl.fromTo(row, { scale: 1 }, { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ...NO }, gAt);
+        tl.to(sh, { opacity: 0, y: 340, duration: 0.35, ease: "power2.in" }, gAt + 0.9);
+        const on = part(box, "fmp-on"); on.textContent = "✅ " + sc.toggle + " on";
+        tl.fromTo(on, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, gAt + 1.1);
+        const fld = part(box, "fmp-fld"), snd = part(box, "fmp-send");
+        let last = gAt + 1.3;
+        P.forEach((ln, i) => { const d = el("fmp-ln"); d.textContent = itemText(ln); fld.insertBefore(d, snd);
+          const a = Math.max(gAt + 1.3, itemAt(ln, sc, t, i, P.length, gAt - t + 1.3, 0.45)), dur = Math.min(0.55, 0.02 * itemText(ln).length); last = Math.max(last, a + dur);
+          tl.fromTo(d, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: dur, ease: "none" }, a); });
+        const sAt = Math.max(last + 0.1, t + (sc.sendAt ?? last - t + 0.4));
+        tl.fromTo(snd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, sAt - 0.4);
+        tl.fromTo(snd, { scale: 1 }, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, sAt);
+        tl.to(fld, { borderColor: "#3fae6a", duration: 0.2 }, sAt);
+        if (sc.work) { const w = part(box, "fmp-wk"), wAt = Math.max(sAt + 0.3, t + (sc.workAt ?? sAt - t + 0.6)); w.querySelector("span").textContent = sc.work;
+          tl.fromTo(w, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, wAt);
+          tl.fromTo(w.querySelector("i"), { rotation: 0 }, { rotation: 360 * Math.max(1, Math.round(sc.end - wAt)), duration: Math.max(0.5, sc.end - wAt), ease: "none" }, wAt); }
+        if (sc.tip) { const tp = part(box, "fmp-tip"); tp.textContent = "💡 " + sc.tip;
+          tl.fromTo(tp, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, t + (sc.tipAt ?? L * 0.8)); }
+      };
+
+      // pagebuild: the page Claude made; a doc card with an icon and title (Sample tag), a table head and rows that drop in
+      // with name tags (Papa teal, Mama coral), a checklist with boxes, a green badge (badgeAt), a sticky note (noteAt)
+      BUILD.pagebuild = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rows, C = sc.chores, bAt = t + (sc.badgeAt ?? L * 0.55), nAt = t + (sc.noteAt ?? L * 0.75);
+        const who = (w) => { const s = document.createElement("span"); s.className = "pgb-who" + (/^papa$/i.test(w) ? " pgb-papa" : /^mama$/i.test(w) ? " pgb-mama" : ""); s.textContent = w; return s; };
+        box.innerHTML = '<div class="pgb-doc">' + (sc.sample ? '<div class="pgb-tg"></div>' : "") + '<div class="pgb-ic"></div><div class="pgb-tt"></div>'
+          + '<div class="pgb-h pgb-h1"></div><div class="pgb-tb"><div class="pgb-tr pgb-th"><span class="pgb-c1">Time</span><span class="pgb-c2">Task</span><span class="pgb-c3">Who</span></div></div>'
+          + '<div class="pgb-h pgb-h2"></div><div class="pgb-cl"></div></div>' + (sc.badge ? '<div class="pgb-bd"></div>' : "") + (sc.note ? '<div class="pgb-nt"></div>' : "");
+        const doc = part(box, "pgb-doc");
+        if (sc.sample) part(box, "pgb-tg").textContent = sc.sample;
+        part(box, "pgb-ic").textContent = sc.icon || "📄"; part(box, "pgb-tt").textContent = sc.title;
+        const h1 = part(box, "pgb-h1"), h2 = part(box, "pgb-h2"), tb = part(box, "pgb-tb"), cl = part(box, "pgb-cl");
+        h1.textContent = sc.tableHead || "Schedule"; h2.textContent = sc.listHead || "Chores";
+        tl.fromTo(doc, { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, t + 0.05);
+        tl.fromTo(part(box, "pgb-ic"), { scale: 0.3, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.6)" }, t + 0.3);
+        tl.fromTo(h1, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3 }, t + 0.5);
+        tl.fromTo(tb.querySelector(".pgb-th"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.6);
+        R.forEach((r, i) => { const d = el("pgb-tr", '<span class="pgb-c1"></span><span class="pgb-c2"></span><span class="pgb-c3"></span>');
+          d.querySelector(".pgb-c1").textContent = r.time; d.querySelector(".pgb-c2").textContent = r.task; d.querySelector(".pgb-c3").appendChild(who(r.who)); tb.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, itemAt(r, sc, t, i, R.length, 0.8, 0.25)); });
+        const c0 = itemAt(C[0], sc, t, 0, C.length, 1.8, 0.25);
+        tl.fromTo(h2, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3 }, c0 - 0.3);
+        C.forEach((r, i) => { const d = el("pgb-ck", "<u></u><span></span>"); d.querySelector("span").textContent = r.text; d.appendChild(who(r.who)); cl.appendChild(d);
+          tl.fromTo(d, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, itemAt(r, sc, t, i, C.length, 1.8, 0.25)); });
+        // doc height: padding 30 + icon 76 + title 8+65 + 2 heads (26+41) + table (54 + rows*68 + 8) + chores*66 + 60
+        const docH = 30 + 76 + 73 + 2 * 67 + 62 + R.length * 71 + C.length * 66 + 60 + 14;
+        if (sc.badge) { const bd = part(box, "pgb-bd"); bd.textContent = sc.badge; bd.style.top = (290 + docH - 30) + "px";
+          tl.fromTo(bd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.6)" }, bAt); }
+        if (sc.note) { const nt = part(box, "pgb-nt"); nt.textContent = "⚠️ " + sc.note; nt.style.top = (290 + docH - 50) + "px";
+          tl.fromTo(nt, { opacity: 0, scale: 0.5, rotation: 12 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.4, ease: "back.out(2)" }, nAt); }
+        for (let a = Math.max(bAt, t + 3) + 1.2; a < sc.end - 0.6; a += 2.4) tl.fromTo(part(box, "pgb-ic"), { rotation: 0 }, { keyframes: { rotation: [-12, 12, 0] }, duration: 0.5, ...NO }, a);
+      };
+
+      // shareedit: share it; the email types in (emailAt), the permission pill flips (permAt), Invite tapped (inviteAt); a
+      // chip; Papa's and Mama's phones (Mama drawn as a woman) show the same checklist, Mama ticks one item (tickAt) and it
+      // ticks on Papa's phone too with a sync arrow; an ask bubble to Claude (askAt) and a new row lands on both (addedAt)
+      BUILD.shareedit = (sc, box, t) => {
+        const L = sc.end - t, I = sc.items, eAt = t + (sc.emailAt ?? 0.8), mAt = t + (sc.permAt ?? L * 0.25), vAt = t + (sc.inviteAt ?? L * 0.32);
+        const kAt = t + (sc.tickAt ?? L * 0.55), qAt = t + (sc.askAt ?? L * 0.72), dAt = t + (sc.addedAt ?? L * 0.85);
+        const phone = (cls, av, name) => '<div class="shr-ph ' + cls + '"><b><i>' + av + '</i>' + name + '</b></div>';
+        box.innerHTML = '<div class="shr-card"><div class="shr-hd">🔗 Share</div><div class="shr-em"><span></span></div><div class="shr-rw"><span class="shr-pm"></span><span class="shr-inv">Invite</span></div></div>'
+          + (sc.chip ? '<div class="shr-chip"></div>' : "") + phone("shr-pa", "👨", "Papa") + phone("shr-ma", "👩", "Mama") + '<div class="shr-sync">⇄</div>' + (sc.ask ? '<div class="shr-ask"></div>' : "");
+        const card = part(box, "shr-card"), em = card.querySelector(".shr-em span"), pm = part(box, "shr-pm"), inv = part(box, "shr-inv");
+        em.textContent = sc.email;
+        tl.fromTo(card, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.05);
+        tl.fromTo(em, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: Math.min(1.2, 0.06 * sc.email.length), ease: "none" }, eAt);
+        swapText(pm, ["Can view ▾", sc.perm + " ▾"], [0, mAt]);
+        tl.to(pm, { backgroundColor: "#f7d37a", duration: 0.2 }, mAt);
+        tl.fromTo(pm, { scale: 1 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ...NO }, mAt);
+        tl.to(inv, { scale: 0.88, duration: 0.1, yoyo: true, repeat: 1 }, vAt);
+        swapText(inv, ["Invite", "Invited ✓"], [0, vAt + 0.1]);
+        tl.to(inv, { backgroundColor: "#3fae6a", duration: 0.2 }, vAt + 0.1);
+        if (sc.chip) { const ch = part(box, "shr-chip"); ch.textContent = sc.chip;
+          tl.fromTo(ch, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, t + (sc.chipAt ?? L * 0.4)); }
+        const phs = [part(box, "shr-pa"), part(box, "shr-ma")];
+        phs.forEach((p, k) => { I.forEach((x) => { const d = el("shr-it", "<u></u><span></span>"); d.querySelector("span").textContent = itemText(x); d.dataset.tx = itemText(x); p.appendChild(d); });
+          if (sc.added) { const d = el("shr-it shr-new", "<span></span>"); d.querySelector("span").textContent = "📅 " + sc.added; p.appendChild(d); }
+          tl.fromTo(p, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, vAt + 0.3 + k * 0.15); });
+        const sync = part(box, "shr-sync");
+        if (sc.tick) { const rows = phs.map((p) => [...p.querySelectorAll(".shr-it")].find((d) => d.dataset.tx === sc.tick));
+          rows.forEach((d, k) => { const a = kAt + (k ? 0 : 0.6); // Mama (k=1) ticks first, Papa's phone follows
+            tl.to(d.querySelector("u"), { backgroundColor: "#3fae6a", duration: 0.2 }, a);
+            tl.fromTo(d.querySelector("u"), { scale: 1 }, { scale: 1.3, duration: 0.12, yoyo: true, repeat: 1, ...NO }, a);
+            tl.to(d.querySelector("span"), { color: "#8d877b", duration: 0.2 }, a + 0.1); });
+          tl.fromTo(sync, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.2, duration: 0.3, ease: "back.out(3)" }, kAt + 0.2);
+          tl.to(sync, { opacity: 0.35, scale: 1, duration: 0.3 }, kAt + 1.2); }
+        if (sc.ask) { const q = part(box, "shr-ask"); q.textContent = "✳ Claude: " + sc.ask;
+          tl.fromTo(q, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, qAt); }
+        if (sc.added) { phs.forEach((p, k) => { const d = p.querySelector(".shr-new");
+            tl.fromTo(d, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, dAt + k * 0.15); });
+          tl.fromTo(sync, { opacity: 0.35, scale: 1 }, { opacity: 1, scale: 1.2, duration: 0.25, yoyo: true, repeat: 1, ...NO }, dAt); }
+        for (let a = vAt + 1.5; a < sc.end - 0.6; a += 2.6) phs.forEach((p, k) => tl.fromTo(p, { y: 0 }, { keyframes: { y: [-6, 0] }, duration: 0.4, ...NO }, a + k * 0.2));
       };
 
       // ---------- AI Dad Hack #23 (ep123, Claude Home Screen widget: bills board): billq, billprompt, boardbuild, pinhome, wgtcatch ----------

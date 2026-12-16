@@ -47,6 +47,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
                "rcptfan", "snapstack", "sheetask", "cellgrid", "weekloop",
                "billq", "billprompt", "boardbuild", "pinhome", "wgtcatch",
+               "askloop", "nlinkset", "famprompt", "pagebuild", "shareedit",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -287,6 +288,11 @@ REQUIRED = {
     "boardbuild": ["title", "rows"],
     "pinhome": ["steps"],
     "wgtcatch": ["line", "facts"],
+    "askloop": ["pov", "asks", "page"],
+    "nlinkset": ["site", "steps", "from", "to"],
+    "famprompt": ["toggle", "prompt"],
+    "pagebuild": ["title", "rows", "chores"],
+    "shareedit": ["email", "perm", "items"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -338,6 +344,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "boardbuild.ask": 30,
     "pinhome.steps": (3, 7), "pinhome.step": 18, "pinhome.widget": 12, "pinhome.android": 40,
     "wgtcatch.line": 26, "wgtcatch.alt": 30, "wgtcatch.facts": (2, 4), "wgtcatch.fact": 34,
+    "askloop.pov": 30, "askloop.asks": (2, 5), "askloop.ask": 28, "askloop.page": 22, "askloop.stamp": 12,
+    "nlinkset.site": 20, "nlinkset.steps": (3, 6), "nlinkset.step": 12, "nlinkset.from": 10, "nlinkset.to": 10,
+    "nlinkset.allow": 22, "nlinkset.chips": (0, 2), "nlinkset.chip": 28,
+    "famprompt.time": 10, "famprompt.toggle": 12, "famprompt.prompt": (2, 7), "famprompt.line": 34, "famprompt.work": 26,
+    "famprompt.tip": 34,
+    "pagebuild.icon": 4, "pagebuild.title": 22, "pagebuild.sample": 10, "pagebuild.head": 12, "pagebuild.rows": (2, 3),
+    "pagebuild.time": 8, "pagebuild.task": 14, "pagebuild.who": 6, "pagebuild.chores": (2, 3), "pagebuild.chore": 16,
+    "pagebuild.badge": 22, "pagebuild.note": 22,
+    "shareedit.email": 24, "shareedit.items": (1, 3), "shareedit.item": 16, "shareedit.perm": 12, "shareedit.chip": 30, "shareedit.tick": 16, "shareedit.ask": 30,
+    "shareedit.added": 18,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
     "sheetsnap.title": 22, "sheetsnap.rows": (3, 5), "sheetsnap.name": 12, "sheetsnap.due": 8,
@@ -3536,6 +3552,82 @@ def check_usagejar(scene, c):
     _line_items(c, scene, "chips", LIMITS["usagejar.chips"], LIMITS["usagejar.chip"])
 
 
+# ---------- AI Dad Hack #25 (ep125, Notion connector: a shared family page): askloop, nlinkset, famprompt, pagebuild, shareedit ----------
+def check_askloop(scene, c):
+    """A POV hook: "POV:" and the line on top; 2 to 5 repeated question bubbles pop in left and right with a growing
+    "x2", "x3" badge; at pageAt they get swept aside by one page card (page title); an optional stamp (stampAt)."""
+    c.text(scene, "pov", "", LIMITS["askloop.pov"])
+    _line_items(c, scene, "asks", LIMITS["askloop.asks"], LIMITS["askloop.ask"])
+    c.text(scene, "page", "", LIMITS["askloop.page"])
+    c.text(scene, "stamp", "", LIMITS["askloop.stamp"], required=False)
+
+
+def check_nlinkset(scene, c):
+    """Connect once: two app tiles (from, to; names in words, no logos) with a dashed gap; under them a browser bar
+    (site) and a breadcrumb of 3 to 6 menu steps that light up in turn; a sign-in button gets tapped (allow, allowAt)
+    and a cable draws across the gap (linkAt) with a spark; 0 to 2 chips (the first amber)."""
+    for k in ("site", "from", "to"):
+        c.text(scene, k, "", LIMITS["nlinkset." + k])
+    _line_items(c, scene, "steps", LIMITS["nlinkset.steps"], LIMITS["nlinkset.step"])
+    c.text(scene, "allow", "", LIMITS["nlinkset.allow"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["nlinkset.chips"], LIMITS["nlinkset.chip"])
+
+
+def check_famprompt(scene, c):
+    """The prompt from the phone: a tall phone; the + menu sheet slides up with a Connectors row whose switch flips on
+    for the connector (toggle, toggleAt) and slides away; the prompt (2 to 7 lines) types into the message box, Send
+    (sendAt); a work chip with a spinner (work, workAt); a tip strip at the phone's foot (tip, tipAt); a time tag."""
+    c.text(scene, "time", "", LIMITS["famprompt.time"], required=False)
+    c.text(scene, "toggle", "", LIMITS["famprompt.toggle"])
+    _line_items(c, scene, "prompt", LIMITS["famprompt.prompt"], LIMITS["famprompt.line"])
+    c.text(scene, "work", "", LIMITS["famprompt.work"], required=False)
+    c.text(scene, "tip", "", LIMITS["famprompt.tip"], required=False)
+
+
+def check_pagebuild(scene, c):
+    """The page Claude made: a doc card with an icon and title (a Sample tag), a table head and 2 to 3 rows {time,
+    task, who} that drop in, a checklist head and 2 to 3 chores {text, who} with checkboxes; who is a name tag
+    (Papa teal, Mama coral, else amber); a badge (badge, badgeAt) and a sticky note (note, noteAt)."""
+    c.text(scene, "icon", "", LIMITS["pagebuild.icon"], required=False)
+    c.text(scene, "title", "", LIMITS["pagebuild.title"])
+    c.text(scene, "sample", "", LIMITS["pagebuild.sample"], required=False)
+    for k in ("tableHead", "listHead"):
+        c.text(scene, k, "", LIMITS["pagebuild.head"], required=False)
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS["pagebuild.rows"])):
+        if not isinstance(r, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"time": "7:00 AM", "task": "Bath", "who": "Mama"}')
+            continue
+        for k in ("time", "task", "who"):
+            c.text(r, k, f"rows[{i}].", LIMITS["pagebuild." + k])
+    for i, r in enumerate(c.entries(scene, "chores", "", LIMITS["pagebuild.chores"])):
+        if not isinstance(r, dict):
+            c.error(f"chores[{i}]", 'must be an object like {"text": "Wash bottles", "who": "Papa"}')
+            continue
+        c.text(r, "text", f"chores[{i}].", LIMITS["pagebuild.chore"])
+        c.text(r, "who", f"chores[{i}].", LIMITS["pagebuild.who"])
+    c.text(scene, "badge", "", LIMITS["pagebuild.badge"], required=False)
+    c.text(scene, "note", "", LIMITS["pagebuild.note"], required=False)
+
+
+def check_shareedit(scene, c):
+    """Share it: a share card where the email types in (emailAt), the permission pill flips to perm (permAt) and Invite
+    is tapped (inviteAt); a chip (chip, chipAt); two phones, Papa's and Mama's (drawn as a woman), show the same
+    checklist (items, 1 to 3); Mama ticks one item (tick, tickAt) and it ticks on Papa's phone too; then an ask bubble to Claude (ask,
+    askAt) and a new row (added, addedAt) slides into both phones."""
+    c.text(scene, "email", "", LIMITS["shareedit.email"])
+    c.text(scene, "perm", "", LIMITS["shareedit.perm"])
+    c.text(scene, "chip", "", LIMITS["shareedit.chip"], required=False)
+    _line_items(c, scene, "items", LIMITS["shareedit.items"], LIMITS["shareedit.item"])
+    c.text(scene, "tick", "", LIMITS["shareedit.tick"], required=False)
+    if "tick" in scene and scene["tick"] not in [x.get("text") if isinstance(x, dict) else x for x in scene.get("items") or []]:
+        c.error("tick", "must be one of items (the row Mama ticks)")
+    c.text(scene, "ask", "", LIMITS["shareedit.ask"], required=False)
+    c.text(scene, "added", "", LIMITS["shareedit.added"], required=False)
+    if "added" in scene and "ask" not in scene:
+        c.error("added", "needs an ask (the new row comes from asking Claude)")
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -3750,6 +3842,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "printpage": check_printpage, "capswitch": check_capswitch, "bookprompt": check_bookprompt, "qaloop": check_qaloop, "pdfdrop": check_pdfdrop,
           "rcptfan": check_rcptfan, "snapstack": check_snapstack, "sheetask": check_sheetask, "cellgrid": check_cellgrid, "weekloop": check_weekloop,
           "billq": check_billq, "billprompt": check_billprompt, "boardbuild": check_boardbuild, "pinhome": check_pinhome, "wgtcatch": check_wgtcatch,
+          "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,
           "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard,

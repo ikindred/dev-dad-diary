@@ -573,6 +573,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep122 (#22, Excel baby-expense tracker from receipt photos) | `rcptfan`, `snapstack`, `sheetask`, `cellgrid`, `weekloop` |
 | ep123 (#23, Claude Home Screen widget: bills board) | `billq`, `billprompt`, `boardbuild`, `pinhome`, `wgtcatch` |
 | ep124 (#24, ChatGPT Skydive; a ChatGPT-feature episode, no Clawd) | `soloclick`, `talkwave`, `sheetsnap`, `calslide`, `circlehint`, `holdup`, `usagejar` (+ the optional `guide` on any scene) |
+| ep125 (#25, Notion connector: a shared family page) | `askloop`, `nlinkset`, `famprompt`, `pagebuild`, `shareedit` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2273,6 +2274,85 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 ```json
 {"id": "catch", "type": "usagejar", "jar": "Weekly usage", "chips": ["Mac only", "Silence still counts"],
  "captions": ["One catch."]}
+```
+
+#### `askloop`: a POV hook; question bubbles pile up left and right while a "×N" counter ticks, then fly off as one page card lands; a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `pov` | Up to 30 characters, after a coral "POV:". |
+| `asks` | 2 to 5 question bubbles up to 28 characters (strings or `{"text", "at"}`). |
+| `page`, `pageAt` | The page card's title (up to 22) and when the bubbles fly off and it lands. |
+| `stamp`, `stampAt` | Optional stamp, up to 12 characters. |
+
+```json
+{"id": "hook", "type": "askloop", "pov": "Same question, every morning", "asks": ["Anong oras bath ni Kyra?", "Bumili ka na ng diapers?"],
+ "page": "Kyra's family page", "stamp": "1 PAGE", "captions": ["Same questions.", "One page."]}
+```
+
+#### `nlinkset`: connect once; two app tiles (names in words, no logos), a browser breadcrumb that lights up step by step, a sign-in button, a cable draws across; chips
+
+| Field | Meaning |
+| --- | --- |
+| `site` | The address bar, up to 20 characters. |
+| `from`, `to` | The two tiles' names, up to 10 each (Claude's tile is coral, the other white with a page emoji). |
+| `steps` | 3 to 6 menu steps up to 12 characters (strings or `{"text", "at"}`). |
+| `allow`, `allowAt` | Optional sign-in button (up to 22) and when it is tapped; it reads "✓ Connected" at `linkAt`. |
+| `linkAt` | When the cable draws across the gap. |
+| `chips` | Optional 0 to 2 chips up to 28 characters (the first amber). |
+
+```json
+{"id": "setup", "type": "nlinkset", "site": "claude.ai", "from": "Claude", "to": "Notion", "steps": ["Customize", "Connectors", "+", "Notion", "Connect"],
+ "allow": "Sign in to Notion", "chips": ["✅ Claude Free and up"], "captions": ["Connect once."]}
+```
+
+#### `famprompt`: the prompt from the phone; the + sheet slides up and the connector's switch flips on, the prompt types, Send, a work chip with a spinner, a tip strip
+
+| Field | Meaning |
+| --- | --- |
+| `time` | Optional status-bar time, up to 10 characters. |
+| `toggle`, `toggleAt` | The connector's name in the Connectors sheet (up to 12) and when its switch flips on. |
+| `prompt` | 2 to 7 prompt lines up to 34 characters (strings or `{"text", "at"}`). |
+| `sendAt` | Optional: when Send is tapped. |
+| `work`, `workAt` | Optional work chip, up to 26 characters. |
+| `tip`, `tipAt` | Optional amber tip at the phone's foot, up to 34 characters. |
+
+```json
+{"id": "send", "type": "famprompt", "time": "7:05 AM", "toggle": "Notion", "prompt": ["Make a Notion page called", "'Kyra's family page'."],
+ "work": "Notion · creating page", "tip": "No place given? A private page.", "captions": ["Turn it on.", "Type."]}
+```
+
+#### `pagebuild`: the page Claude made; a doc card with an icon and title, a schedule table whose rows drop in with name tags, a chores checklist, a badge and a sticky note
+
+| Field | Meaning |
+| --- | --- |
+| `icon`, `title`, `sample` | Optional emoji, the page title (up to 22) and an optional dashed tag (up to 10, e.g. `Sample`). |
+| `tableHead`, `listHead` | Optional section heads, up to 12 (default `Schedule`, `Chores`). |
+| `rows` | 2 to 3 `{"time", "task", "who", "at"?}`: time up to 8, task up to 14, who up to 6 (`Papa` teal, `Mama` coral, else amber). |
+| `chores` | 2 to 3 `{"text", "who", "at"?}`: text up to 16, who up to 6. |
+| `badge`, `badgeAt`, `note`, `noteAt` | Optional green badge and sticky note, up to 22 each. |
+
+```json
+{"id": "result", "type": "pagebuild", "icon": "🍼", "title": "Kyra's family page", "sample": "Sample",
+ "rows": [{"time": "7:00 AM", "task": "Bath", "who": "Mama"}, {"time": "9:00 AM", "task": "Stroller walk", "who": "Papa"}],
+ "chores": [{"text": "Wash bottles", "who": "Papa"}, {"text": "Buy diapers", "who": "Mama"}], "badge": "✅ In your Notion", "note": "Check the times",
+ "captions": ["A real page.", "Check it."]}
+```
+
+#### `shareedit`: share it; the email types in, the permission flips, Invite; Papa's and Mama's phones (Mama drawn as a woman) tick the same item; ask Claude and a new row lands on both
+
+| Field | Meaning |
+| --- | --- |
+| `email`, `emailAt` | The invited email, up to 24 characters (use a placeholder). |
+| `perm`, `permAt`, `inviteAt` | The permission the pill flips to (up to 12) and when; when Invite is tapped. |
+| `chip`, `chipAt` | Optional amber chip, up to 30. |
+| `items` | 1 to 3 checklist rows on both phones, up to 16. |
+| `tick`, `tickAt` | Optional: one of `items` that Mama ticks; it ticks on Papa's phone too. |
+| `ask`, `askAt`, `added`, `addedAt` | Optional ask bubble to Claude (up to 30) and the row it adds to both phones (up to 18; needs `ask`). |
+
+```json
+{"id": "share", "type": "shareedit", "email": "misis@email.com", "perm": "Can edit", "items": ["Wash bottles", "Buy diapers"], "tick": "Buy diapers",
+ "ask": "Add Friday's pedia visit", "added": "Fri · Pedia visit", "captions": ["Share.", "Guests.", "Ask Claude."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

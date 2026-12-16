@@ -1,0 +1,542 @@
+{
+  "number": 125,
+  "title": "AI Dad Hack #25: Kyra's family page in Notion, made by Claude, edited by both of us",
+  "series": "adh",
+  "seriesNumber": 25,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "1 prompt. *Our family page.*",
+    "note": "Claude + Notion connector"
+  },
+  "caption": "Every morning, the same questions: what time is Kyra's bath, who's on bottles? One prompt to Claude with the Notion connector made our family page, and misis and I both edit it in Notion. Claude Free works.\n\nPrompt:\n\"Make a Notion page called 'Kyra's family page' with a schedule table (time, task, who) and a chores checklist split between Papa and Mama. Our day: bath 7 AM Mama, walk 9 AM Papa, bottles Papa, diapers Mama.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "askloop",
+      "pov": "Same question, every morning",
+      "asks": [
+        {
+          "text": "Anong oras bath ni Kyra?",
+          "at": 0.6
+        },
+        {
+          "text": "Sino maghuhugas ng bottles?",
+          "at": 1.4
+        },
+        {
+          "text": "Anong oras ulit bath niya?",
+          "at": 2.2
+        },
+        {
+          "text": "Bumili ka na ng diapers?",
+          "at": 3.0
+        }
+      ],
+      "page": "Kyra's family page",
+      "pageAt": "c1+0.4",
+      "stamp": "1 PAGE",
+      "stampAt": "c1+1.8",
+      "captions": [
+        {
+          "say": "[sighs] POV: every morning, pareho ang tanong. Anong oras ang bath ni Kyra?",
+          "show": "POV: *same questions,* every morning."
+        },
+        {
+          "say": "So one prompt to Claude, and now we have one family page in Notion that we both edit.",
+          "show": "One prompt. *One Notion page.* Both edit."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.8"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "nlinkset",
+      "transition": "fade",
+      "site": "claude.ai",
+      "from": "Claude",
+      "to": "Notion",
+      "steps": [
+        {
+          "text": "Customize",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "Connectors",
+          "at": "c0+2.0"
+        },
+        {
+          "text": "+",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Notion",
+          "at": "c0+3.0"
+        },
+        {
+          "text": "Connect",
+          "at": "c0+3.5"
+        }
+      ],
+      "linkAt": "c0+4.6",
+      "allow": "Sign in to Notion",
+      "allowAt": "c0+4.2",
+      "chips": [
+        {
+          "text": "✅ Claude Free and up",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "✅ Every Notion plan",
+          "at": "c1+1.6"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Setup, isang beses lang: sa claude dot ai, Customize, Connectors, plus, Notion, Connect, then sign in to Notion.",
+          "show": "claude.ai → Connectors → *Notion → Connect*"
+        },
+        {
+          "say": "Works on Claude Free and on every Notion plan.",
+          "show": "*Claude Free* works. *Every Notion plan.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+4.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "type": "famprompt",
+      "transition": "fade",
+      "time": "7:05 AM",
+      "toggle": "Notion",
+      "toggleAt": "c0+1.2",
+      "prompt": [
+        {
+          "text": "Make a Notion page called",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "'Kyra's family page' with a",
+          "at": "c1+0.8"
+        },
+        {
+          "text": "schedule table (time, task, who)",
+          "at": "c1+1.4"
+        },
+        {
+          "text": "and a chores checklist split",
+          "at": "c1+2.0"
+        },
+        {
+          "text": "between Papa and Mama. Our day:",
+          "at": "c1+2.6"
+        },
+        {
+          "text": "bath 7 AM Mama, walk 9 AM Papa,",
+          "at": "c1+3.2"
+        },
+        {
+          "text": "bottles Papa, diapers Mama.",
+          "at": "c1+3.8"
+        }
+      ],
+      "sendAt": "c1+4.6",
+      "work": "Notion · creating page",
+      "workAt": "c2+0.1",
+      "tip": "No place given? A private page.",
+      "tipAt": "c2+1.0",
+      "captions": [
+        {
+          "say": "Sa phone: plus, Connectors, i-turn on ang Notion.",
+          "show": "Sa phone: *+ → Connectors → Notion, on.*"
+        },
+        {
+          "say": "Type: make Kyra's family page in Notion, with a schedule table and a chores checklist for Papa and Mama, plus your times.",
+          "show": "*Schedule table* + *chores checklist.*"
+        },
+        {
+          "say": "Tip: sabihin mo kung saan ilalagay. Kung wala, gagawa si Claude ng private page.",
+          "show": "No place given? *A private page.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.6"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+4.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "pagebuild",
+      "transition": "fade",
+      "icon": "🍼",
+      "title": "Kyra's family page",
+      "sample": "Sample",
+      "tableHead": "Schedule",
+      "rows": [
+        {
+          "time": "7:00 AM",
+          "task": "Bath",
+          "who": "Mama",
+          "at": 0.8
+        },
+        {
+          "time": "9:00 AM",
+          "task": "Stroller walk",
+          "who": "Papa",
+          "at": 1.3
+        }
+      ],
+      "listHead": "Chores",
+      "chores": [
+        {
+          "text": "Wash bottles",
+          "who": "Papa",
+          "at": 2.0
+        },
+        {
+          "text": "Buy diapers",
+          "who": "Mama",
+          "at": 2.5
+        }
+      ],
+      "badge": "✅ In your Notion",
+      "badgeAt": "c0+3.4",
+      "note": "Check the times",
+      "noteAt": "c1+0.6",
+      "captions": [
+        {
+          "say": "Claude creates the page right in your Notion, with a table and checkboxes, at lahat editable.",
+          "show": "A real page in *your Notion.* Editable."
+        },
+        {
+          "say": "I-check ang times bago i-share, kasi Claude can make mistakes.",
+          "show": "Check the times. *Claude can make mistakes.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.4"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c0+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "type": "shareedit",
+      "transition": "fade",
+      "email": "misis@email.com",
+      "items": [
+        "Wash bottles",
+        "Buy diapers"
+      ],
+      "emailAt": "c0+1.6",
+      "perm": "Can edit",
+      "permAt": "c0+3.0",
+      "inviteAt": "c0+3.8",
+      "chip": "Add as guest · Free: up to 10",
+      "chipAt": "c1+0.3",
+      "tick": "Buy diapers",
+      "tickAt": "c1+2.2",
+      "ask": "Add Friday's pedia visit",
+      "askAt": "c2+0.8",
+      "added": "Fri · Pedia visit",
+      "addedAt": "c2+2.6",
+      "captions": [
+        {
+          "say": "Para kay misis: sa Notion, tap Share, type her email, pick Can edit, then Invite. If Notion asks, add her as a guest.",
+          "show": "Notion: *Share → her email → Can edit.*"
+        },
+        {
+          "say": "Sa Notion Free, up to ten guests, at kailangan niya ng sariling Notion account.",
+          "show": "Add as *guest.* She needs a Notion account."
+        },
+        {
+          "say": "Next time, sabihin mo lang kay Claude: add Friday's pedia visit to Kyra's family page.",
+          "show": "*Add Friday's pedia visit* → page updated."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+2.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the question you hear every day."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: what question do you hear every morning sa bahay ninyo?",
+          "show": "*Comment the question you hear every day.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.6", 0.4],
+    ["pop", "hook+1.4", 0.4],
+    ["pop", "hook+2.2", 0.4],
+    ["pop", "hook+3", 0.4],
+    ["pop", "hook.c1+0.4", 0.4],
+    ["stamp", "hook.c1+1.8", 0.5],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["pop", "hook.c1+1.8", 0.4],
+    ["whoosh", "setup-0.15", 0.3],
+    ["pop", "setup.c0+1.4", 0.4],
+    ["pop", "setup.c0+2", 0.4],
+    ["pop", "setup.c0+2.6", 0.4],
+    ["pop", "setup.c0+3", 0.4],
+    ["pop", "setup.c0+3.5", 0.4],
+    ["pop", "setup.c0+4.6", 0.4],
+    ["pop", "setup.c0+4.2", 0.4],
+    ["pop", "setup.c1+0.3", 0.4],
+    ["pop", "setup.c1+1.6", 0.4],
+    ["pop", "setup+0.2", 0.4],
+    ["whoosh", "send-0.15", 0.3],
+    ["pop", "send.c0+1.2", 0.4],
+    ["pop", "send.c1+0.2", 0.4],
+    ["pop", "send.c1+0.8", 0.4],
+    ["pop", "send.c1+1.4", 0.4],
+    ["pop", "send.c1+2", 0.4],
+    ["pop", "send.c1+2.6", 0.4],
+    ["pop", "send.c1+3.2", 0.4],
+    ["pop", "send.c1+3.8", 0.4],
+    ["pop", "send.c1+4.6", 0.4],
+    ["pop", "send.c2+0.1", 0.4],
+    ["pop", "send.c2+1", 0.4],
+    ["pop", "send+0.2", 0.4],
+    ["pop", "send.c2", 0.4],
+    ["whoosh", "result-0.15", 0.3],
+    ["pop", "result+0.8", 0.4],
+    ["pop", "result+1.3", 0.4],
+    ["pop", "result+2", 0.4],
+    ["pop", "result+2.5", 0.4],
+    ["pop", "result.c0+3.4", 0.4],
+    ["ding", "result.c1+0.6", 0.3],
+    ["pop", "result+0.2", 0.4],
+    ["pop", "result.c1", 0.4],
+    ["whoosh", "share-0.15", 0.3],
+    ["pop", "share.c0+1.6", 0.4],
+    ["pop", "share.c0+3", 0.4],
+    ["pop", "share.c0+3.8", 0.4],
+    ["ding", "share.c1+0.3", 0.3],
+    ["pop", "share.c1+2.2", 0.4],
+    ["ding", "share.c2+0.8", 0.3],
+    ["pop", "share.c2+2.6", 0.4],
+    ["pop", "share+0.2", 0.4],
+    ["pop", "share.c1", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["pop", "cta.c1", 0.4],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-17",
+    "worksIn": "Claude (Free and up; connect once on claude.ai: Customize → Connectors → + → Notion → Connect → sign in to Notion; then in the Claude iOS/Android app, + → Connectors, Notion on) + Notion (any plan; Notion's own MCP connector; sharing as a guest with Can edit, Notion Free allows up to 10 guests, the guest needs a Notion account)",
+    "sources": [
+      {
+        "title": "Claude help: Use connectors to extend Claude's capabilities (directory connectors for all users incl. Free, on web, desktop and iOS/Android; add from the connectors page with +; connected on the web, available in the mobile app; toggle per chat from + → Connectors)",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Claude directory: Notion connector (made by Notion, verified; search, create and update pages and databases; tools incl. notion-create-pages, notion-update-page, notion-create-database; sign-in required)",
+        "url": "https://claude.com/connectors/notion"
+      },
+      {
+        "title": "Notion developers: Connect Notion to your AI assistant with MCP (Notion MCP works on every plan; some features are Business/Enterprise)",
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp"
+      },
+      {
+        "title": "Notion developers: page tools reference (notion-create-pages: without a parent, a private page is created; tell the assistant where to save)",
+        "url": "https://developers.notion.com/guides/mcp/tools-pages-reference"
+      },
+      {
+        "title": "Notion help: Sharing & permissions (Share → enter an email to invite a guest; Can edit lets them edit; guests need a Notion account)",
+        "url": "https://www.notion.com/help/sharing-and-permissions"
+      },
+      {
+        "title": "Notion pricing (Free plan: up to 10 guests)",
+        "url": "https://www.notion.com/pricing"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "The Notion connector (made by Notion) is in Claude's Connectors directory; connect once on claude.ai: Customize → Connectors → + → Notion → Connect, then sign in to Notion",
+      "Directory connectors work on Claude Free and up; a connector connected on the web is available in the Claude iOS/Android app, turned on per chat with + → Connectors",
+      "Notion's MCP connector works on every Notion plan (some extra features are Business/Enterprise; none are used here)",
+      "With it on, one typed prompt asks Claude to make a Notion page with a schedule table (time, task, who) and a chores checklist; Claude creates the page in your Notion (notion-create-pages), editable there",
+      "If you don't say where to put it, the page is created as a private page",
+      "Claude can make mistakes, so check the times before sharing",
+      "In Notion, Share → her email → Can edit → Invite shares the page with your partner as a guest; Notion Free allows up to 10 guests; she needs her own Notion account; both of you can edit the page",
+      "Later, asking Claude to add an item to the page updates it (notion-update-page)",
+      "Not claimed: speed, the exact layout Claude makes, live notifications, ChatGPT, sponsorship; no Notion logo drawn (name in words only, a generic page emoji); the page content is labeled Sample"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-17",
+      "result": "CONFIRMED WITH FIXES (applied). Claims confirmed against Claude help 11176164 (directory connectors for all users on web, desktop and iOS/Android; the connectors page at claude.ai/customize/connectors with +; connected on the web, available in the mobile app; + → Connectors toggle per chat), the claude.com Notion listing (made by Notion, verified; create and update pages; notion-create-pages, notion-update-page) and Notion developer, help and pricing pages via search snippets because notion.com and developers.notion.com are blocked from this network (Notion MCP works on every plan, extras on Business/Enterprise not used; no parent → private page; Share → email → Can edit; guests need an account; Free allows 10 guests; the 1,000-block limit applies to Free workspaces with 2+ members, not guests). Fixes applied: say to add misis as a guest (narration, chip and on-screen caption: a member would make a 2+ member Free workspace with a block limit); two lines moved toward ~80/20 English-leading Taglish (result, comment question). Dates are Manila (2026-12-17). Script check passes: no digits or URLs spoken ('claude dot ai', 'ten'), Kyra named only, misis she/her, three clear takeaways, comment question then And follow the diary., caption story 206 characters with the exact on-screen prompt."
+    }
+  }
+}
