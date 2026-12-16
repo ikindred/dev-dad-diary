@@ -19,14 +19,21 @@ import build  # noqa: E402
 CLOCK_TYPES = {"nightfeed", "cartnight", "minutedial", "tummyclock", "burpclock", "povcard", "duskroom", "shiftq", "bothup", "deskpile"}
 ICON_SOUND = {"toy": "rattle", "diaper": "sparkle", "towel": "page", "chest": "boing"}
 KEY_SOUND = {"stampAt": "stamp", "chipAt": "ding", "noteAt": "ding", "askAt": "ding", "moveAt": "whoosh",
-             "timeAt": "pop", "waveAt": "pop", "leftAt": "ding", "snapAt": "pop", "sentAt": "pop", "bestAt": "sparkle", "pingAt": "ding", "offAt": "whoosh", "editAt": "page", "approveAt": "stamp", "planAt": "ding", "meterAt": "tick", "pickAt": "sparkle", "sendAt": "pop"}
+             "timeAt": "pop", "waveAt": "pop", "leftAt": "ding", "snapAt": "pop", "sentAt": "pop", "bestAt": "sparkle", "pingAt": "ding", "offAt": "whoosh", "editAt": "page", "approveAt": "stamp", "planAt": "ding", "meterAt": "tick", "pickAt": "sparkle", "sendAt": "pop",
+             "keysAt": "key", "boldAt": "key", "sortAt": "whoosh", "redAt": "ding", "blockAt": "boing", "circleAt": "scribble",
+             "stickerAt": "stamp", "countAt": "tock", "toastAt": "ding"}
 # Per-type beat sounds for components whose items do more than appear (offsets in seconds from the item's beat).
 # triphone: the tap, the packet zipping up to the hub, the hub's sparkle, the fan-out zip, the landing blip.
 ITEM_SOUNDS = {"triphone": [("key", 0), ("zip", 0.1), ("sparkle", 0.55), ("zip", 0.65), ("blip", 1.1), ("ding", 1.15)],
                "tapgrid": [("key", 0), ("pop", 0.18)],
-               "triblame": [("pop", 0), ("boing", 0.4)]}
+               "triblame": [("pop", 0), ("boing", 0.4)],
+               "talkwave": [("pop", 0), ("tick", 0.7)],   # the spoken words land, then turn into a ticked action
+               "usagejar": [("ding", 0)]}
+# extLogo "bounce-float" (ChatGPT-feature episodes): template/index.html drops the logo in at LOGO_AT 0.35 s after the
+# scene starts and it first lands 0.22 s later; a soft boing goes on that landing.
+LOGO_LANDING = 0.57
 VOL = {"pop": 0.4, "ding": 0.3, "stamp": 0.5, "whoosh": 0.3, "rattle": 0.75, "sparkle": 0.35, "page": 0.3,
-       "boing": 0.4, "tick": 0.35, "tock": 0.35, "success": 0.35, "key": 0.45, "zip": 0.4, "blip": 0.45}
+       "boing": 0.4, "tick": 0.35, "tock": 0.35, "success": 0.35, "key": 0.45, "zip": 0.4, "blip": 0.45, "scribble": 0.35}
 
 
 def anchor(scene_id, ref, plus=0.0):
@@ -77,6 +84,9 @@ def cues_for(source, starts):
             cues.append([name, when, VOL[name]])
             if name == "rattle":  # a second shake
                 cues.append(["rattle", anchor(sid, ref, 0.6), 0.55])
+        logo = source.get("extLogo") or {}
+        if logo.get("scene") == sid and logo.get("motion") == "bounce-float":
+            cues.append(["boing", f"{sid}+{LOGO_LANDING:g}", 0.3])
         if scene["type"] in CLOCK_TYPES:
             length = (starts[i + 1] if i + 1 < len(starts) else starts[-1] + 3) - starts[i]
             t, n = 0.4, 0

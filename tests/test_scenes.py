@@ -193,6 +193,12 @@ def test_battery_people_must_say_how_they_are_drawn():
     assert mentions(errors(scene, people=[{"name": "MOM", "look": "mom"}]), "people[0].look")
 
 
+def test_sheetsnap_reports_a_bad_sort_instead_of_crashing():
+    rows = [{"name": "A", "due": "Dec 1", "sort": 1}, {"name": "B", "due": "Dec 2"}, {"name": "C", "due": "Dec 3", "sort": "2"}]
+    found = scenes.validate({"id": "s", "type": "sheetsnap", "captions": ["a"], "title": "Tracker", "rows": rows})
+    assert mentions(found, "rows[1].sort") and mentions(found, "rows[2].sort")
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

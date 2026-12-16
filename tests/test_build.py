@@ -520,6 +520,120 @@ def test_no_component_borrows_a_hidden_top_level_class():
     assert not borrowed, f"{borrowed} reuse a top-level class that starts hidden; give the component its own class name"
 
 
+
+# ---------- ChatGPT-feature episodes (opt-in: aiTool, mascot, extLogo) ----------
+TEMPLATE_HTML = (ROOT / "template/index.html").read_text(encoding="utf-8")
+
+
+def chatgpt_ep():
+    return {"series": "adh", "aiTool": "chatgpt", "mascot": "none",
+            "extLogo": {"file": "assets/ext/chatgpt-logo.png", "scene": "talk", "motion": "bounce-float"},
+            "caption": "Story.\n\nPrompt:\n\"Do it.\"\n\n#devdaddiaryph\n\nNot sponsored. ChatGPT is a trademark of OpenAI.",
+            "scenes": [{"id": "cold", "type": "outro", "captions": ["Watch this."]},
+                       {"id": "talk", "type": "outro", "captions": ["ChatGPT Skydive."], "clips": [{"file": "cursor.webm"}]}]}
+
+
+def with_logo_file(check, logo=True):
+    """Runs check with build.TEMPLATE pointing at a scratch folder that has (or lacks) the logo file."""
+    import tempfile
+    saved = build.TEMPLATE
+    with tempfile.TemporaryDirectory() as tmp:
+        if logo:
+            (Path(tmp) / "assets/ext").mkdir(parents=True)
+            (Path(tmp) / "assets/ext/chatgpt-logo.png").write_bytes(b"png")
+        build.TEMPLATE = Path(tmp)
+        try:
+            return check()
+        finally:
+            build.TEMPLATE = saved
+
+
+def test_chatgpt_feature_episode_passes():
+    assert with_logo_file(lambda: build.check_ai_tool(chatgpt_ep(), TEMPLATE_HTML)) == []
+    assert build.check_look(chatgpt_ep()) == []                      # names ChatGPT, no Claude needed
+
+
+def test_without_the_keys_nothing_changes():
+    plain = {"series": "adh", "scenes": [{"id": "a", "captions": ["Claude did it."], "clips": [{"file": "clawd-wave.webm"}]}]}
+    assert build.check_ai_tool(plain) == []
+    assert build.check_look(plain) == []
+    no_claude = {"series": "adh", "scenes": [{"id": "a", "captions": ["ChatGPT did it."]}]}
+    assert build.check_look(no_claude)                                # default rule still wants Claude
+
+
+def test_mascot_none_needs_a_chatgpt_feature_episode():
+    ep = chatgpt_ep(); del ep["aiTool"]; del ep["extLogo"]
+    assert any("mascot override only for ChatGPT-feature episodes" in e for e in build.check_ai_tool(ep))
+    ep = chatgpt_ep(); ep["mascot"] = "dog"
+    assert with_logo_file(lambda: build.check_ai_tool(ep, TEMPLATE_HTML))
+
+
+def test_mascot_none_refuses_a_clawd_clip():
+    ep = chatgpt_ep(); ep["scenes"][1]["clips"].append({"file": "clawd-cheer.webm", "place": "char-r"})
+    errors = with_logo_file(lambda: build.check_ai_tool(ep, TEMPLATE_HTML))
+    assert any("no Clawd" in e for e in errors)
+
+
+def test_ext_logo_rules():
+    ep = chatgpt_ep(); ep["extLogo"]["motion"] = "spin"
+    assert any("extLogo.motion" in e for e in with_logo_file(lambda: build.check_ai_tool(ep, TEMPLATE_HTML)))
+    ep = chatgpt_ep(); ep["extLogo"]["scene"] = "nope"
+    assert any("exactly one scene" in e for e in with_logo_file(lambda: build.check_ai_tool(ep, TEMPLATE_HTML)))
+    ep = chatgpt_ep(); ep["scenes"][1]["bg"] = "rings"
+    assert any("plain dotted paper" in e for e in with_logo_file(lambda: build.check_ai_tool(ep, TEMPLATE_HTML)))
+    ep = chatgpt_ep(); del ep["aiTool"]; del ep["mascot"]
+    assert any("extLogo only for ChatGPT-feature episodes" in e for e in build.check_ai_tool(ep))
+
+
+def test_missing_logo_file_names_where_to_get_it():
+    assert build.EXT_LOGO_HINT in with_logo_file(lambda: build.check_ai_tool(chatgpt_ep(), TEMPLATE_HTML), logo=False)
+
+
+def test_chatgpt_caption_needs_the_trademark_line():
+    ep = chatgpt_ep(); ep["caption"] = ep["caption"].replace(build.CHATGPT_TRADEMARK, "")
+    assert any("trademark" in e for e in with_logo_file(lambda: build.check_ai_tool(ep, TEMPLATE_HTML)))
+
+
+def test_chatgpt_narration_must_name_chatgpt():
+    ep = chatgpt_ep()
+    for s in ep["scenes"]:
+        s["captions"] = ["Watch this."]
+    assert build.check_look(ep)
+
+
+def test_logo_lint_fails_on_bending_or_recoloring():
+    assert build.lint_ext_logo(TEMPLATE_HTML) == []
+    block = TEMPLATE_HTML.index("// xlogo:end")
+    for bad in ("tl.to(img, { rotation: 5 });", "tl.to(img, { skewX: 4 });", "tl.to(img, { scaleY: 0.8 });",
+                "img.style.filter = 'hue-rotate(90deg)';", "img.style.mixBlendMode = 'multiply';", "tl.to(img, { clipPath: 'inset(0)' });"):
+        assert build.lint_ext_logo(TEMPLATE_HTML[:block] + bad + "\n" + TEMPLATE_HTML[block:]), bad
+    for bad_css in ("transform: rotate(4deg)", "filter: drop-shadow(0 0 2px red)", "mix-blend-mode: multiply",
+                    "mask: url(#m)", "width: 300px", "background: #fff", "height: 200px"):
+        html = TEMPLATE_HTML.replace(".xlogo { position: absolute;", ".xlogo { " + bad_css + "; position: absolute;", 1)
+        if bad_css == "height: 200px":
+            html = TEMPLATE_HTML.replace("height: 84px; width: auto", "height: 200px; width: auto", 1)
+        assert build.lint_ext_logo(html), bad_css
+    elsewhere = TEMPLATE_HTML.replace("const D = 0.45,", 'document.querySelector(".xlogo"); const D = 0.45,', 1)
+    assert build.lint_ext_logo(elsewhere)                             # nothing outside the block may touch it
+    for bad in ("tl.to(img, { x: 40 });", "img.style.width = '300px';", "tl.to(img, { transform: 'matrix(1,0.2,0,1,0,0)' });",
+                "img.style.outline = '2px solid red';", "img.style.transform = 'scale(1, 0.8)';"):
+        assert build.lint_ext_logo(TEMPLATE_HTML[:block] + bad + "\n" + TEMPLATE_HTML[block:]), bad
+
+
+def test_logo_lint_fails_closed_when_the_size_is_unknown():
+    no_height = TEMPLATE_HTML.replace("height: 84px; width: auto", "width: auto", 1)
+    assert any("exactly one height" in e for e in build.lint_ext_logo(no_height))
+    two = TEMPLATE_HTML.replace(".xlogo { position: absolute;", "#hdr .xlogo { height: 400px; }\n      .xlogo { position: absolute;", 1)
+    assert any("exactly one height" in e for e in build.lint_ext_logo(two))
+    no_header = TEMPLATE_HTML.replace('<div id="hdr"><svg', '<div id="hdr"><svg data-x="1"', 1)
+    assert any("size check needs" in e for e in build.lint_ext_logo(no_header))
+
+
+def test_mascot_none_survives_null_clips():
+    ep = chatgpt_ep(); ep["scenes"][1]["clips"] = None
+    with_logo_file(lambda: build.check_ai_tool(ep, TEMPLATE_HTML))   # must not raise
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):
@@ -596,3 +710,4 @@ def test_tiny_toes_is_doodle_from_ep03_and_only_warns_on_reused_components(tmp_p
     (tmp_path / "ep02" / "episode.json").write_text(json.dumps({"series": "tt", "scenes": [{"type": "app"}]}))
     build.check_fresh({"series": "tt", "scenes": [{"type": "app"}]}, tmp_path / "ep03")   # no failure, just a nudge
     assert "fresher" in capsys.readouterr().out
+
