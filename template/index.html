@@ -2301,6 +2301,69 @@
       .wkl-f2 i { flex: none; width: 60px; height: 70px; border: 4px solid var(--ink); border-radius: 8px; background: #1f7a45; color: #fff; font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 18px; font-weight: 800; line-height: 62px; text-align: center; }
       .wkl-f2 span { flex: 1; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; white-space: nowrap; overflow: hidden; }
       .wkl-f2 b { flex: none; padding: 4px 16px; border: 3px solid var(--ink); border-radius: 18px; background: #3fae6a; color: #fff; font-size: 26px; font-weight: 800; }
+      /* ---------- AI Dad Hack #23 (ep123, Claude Home Screen widget: bills board): billq, billprompt, boardbuild, pinhome, wgtcatch ---------- */
+      .blq-q { position: absolute; left: 30px; right: 30px; top: 290px; text-align: center; font-size: 64px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .blq-q b { color: var(--coral); }
+      .blq-grid { position: absolute; left: 60px; top: 420px; width: 640px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 18px; }
+      .blq-env { position: relative; height: 150px; border: 5px solid var(--ink); border-radius: 12px; background: #fffdf6; box-shadow: 5px 6px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .blq-env::before { content: ""; position: absolute; left: -5px; right: -5px; top: -60px; height: 120px; border: 5px solid var(--ink); background: #f4efe4; transform: rotate(45deg) scale(.72); transform-origin: 50% 50%; }
+      .blq-env b { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 24px; font-weight: 800; white-space: nowrap; }
+      .blq-env i { position: absolute; right: 10px; top: 10px; width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 6px; background: var(--coral); }
+      .blq-cnt { position: absolute; left: 730px; top: 470px; width: 300px; height: 300px; border: 7px solid var(--ink); border-radius: 50%; background: var(--amber); box-shadow: 8px 10px 0 var(--ink); text-align: center; opacity: 0; }
+      .blq-cnt .blq-num { display: block; margin-top: 50px; height: 150px; font-family: "JetBrains Mono", monospace; font-size: 140px; font-weight: 800; line-height: 150px; }
+      .blq-cnt .blq-num span { font-size: inherit; }
+      .blq-cnt .blq-unit { display: block; font-size: 40px; font-weight: 800; }
+      .blq-st { position: absolute; left: 0; right: 0; top: 1060px; margin: 0 auto; width: max-content; padding: 6px 30px; border: 8px solid var(--coral); border-radius: 20px; background: rgba(255, 253, 246, .95); color: var(--coral); font-size: 58px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 4; }
+      .blp-ex { position: absolute; left: 60px; top: 290px; width: 960px; height: 220px; border: 6px solid var(--ink); border-radius: 34px; background: var(--tint); box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .blp-ph { position: absolute; left: 30px; top: 18px; width: 150px; height: 172px; border: 5px solid var(--ink); border-radius: 22px; background: #fffdf6; }
+      .blp-ap { position: absolute; width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 9px; background: #e9e3d6; }
+      .blp-wg { position: absolute; left: 12px; top: 12px; width: 116px; height: 64px; border: 4px solid var(--ink); border-radius: 12px; background: var(--coral); opacity: 0; }
+      .blp-wg i { display: block; margin: 9px 10px 0; height: 8px; border-radius: 4px; background: #fff; }
+      .blp-et { position: absolute; left: 220px; top: 30px; right: 24px; font-size: 52px; font-weight: 800; line-height: 1.2; }
+      .blp-et b { color: var(--coral); }
+      .blp-card { position: absolute; left: 60px; top: 560px; width: 960px; border: 7px solid var(--ink); border-radius: 40px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); padding-bottom: 40px; opacity: 0; }
+      .blp-hd { height: 72px; display: flex; align-items: center; padding: 0 34px; border-bottom: 4px solid var(--ink); background: #f4efe4; border-radius: 34px 34px 0 0; font-size: 32px; font-weight: 800; color: var(--coral); }
+      .blp-ln { width: max-content; margin: 12px 34px 0; font-family: "JetBrains Mono", monospace; font-size: 30px; line-height: 1.3; white-space: nowrap; }
+      .blp-send { position: absolute; right: 26px; bottom: -36px; width: 72px; height: 72px; border: 4px solid var(--ink); border-radius: 50%; background: var(--coral); color: #fff; font-size: 38px; line-height: 64px; text-align: center; opacity: 0; }
+      .blp-chips { position: absolute; left: 60px; }
+      .blp-chips b { display: table; margin-bottom: 14px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 28px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .blp-chips b.blp-k0 { background: var(--amber); }
+      .bbd-w { position: absolute; left: 60px; top: 290px; width: 960px; border: 7px solid var(--ink); border-radius: 46px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .bbd-hd { height: 96px; display: flex; align-items: center; gap: 18px; padding: 0 34px; border-bottom: 5px solid var(--ink); background: var(--coral); color: #fff; font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .bbd-body { position: relative; }
+      .bbd-r { position: absolute; left: 0; right: 0; height: 96px; display: flex; align-items: center; gap: 18px; padding: 0 30px; box-sizing: border-box; border-bottom: 3px solid #e3ded3; background: #fffdf6; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .bbd-r .bbd-n { width: 300px; font-size: 38px; transform-origin: 0 50%; }
+      .bbd-r .bbd-d { flex: 1; font-family: "JetBrains Mono", monospace; font-size: 30px; color: #6f6a60; }
+      .bbd-r .bbd-b { flex: none; min-width: 170px; padding: 8px 18px; box-sizing: border-box; border: 4px solid var(--ink); border-radius: 24px; background: #fff; font-size: 28px; text-align: center; }
+      .bbd-r .bbd-b.bbd-auto { background: #dcebe9; color: var(--teal); border-style: dashed; }
+      .bbd-r.bbd-late { background: #fbe1da; }
+      .bbd-r.bbd-late .bbd-d { color: #c0392b; }
+      .bbd-lt { flex: none; padding: 2px 12px; border: 3px solid #c0392b; border-radius: 12px; background: #c0392b; color: #fff; font-size: 24px; }
+      .bbd-tap { position: absolute; left: 0; top: 0; font-size: 100px; line-height: 1; opacity: 0; z-index: 5; }
+      .bbd-ask { position: absolute; right: 60px; padding: 18px 30px; border: 5px solid var(--ink); border-radius: 30px 30px 8px 30px; background: var(--tint); font-size: 38px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .pnh-ph { position: absolute; left: 70px; top: 290px; width: 450px; height: 820px; border: 7px solid var(--ink); border-radius: 60px; background: #2d3a5c; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .pnh-ic { position: absolute; width: 80px; height: 80px; border: 4px solid var(--ink); border-radius: 22px; background: #e9e3d6; }
+      .pnh-ic.pnh-cl { background: var(--coral); }
+      .pnh-ic.pnh-cl::after { content: "✳"; position: absolute; left: 0; right: 0; top: 6px; text-align: center; font-size: 50px; color: #fff; }
+      .pnh-wg { position: absolute; left: 40px; top: 60px; width: 356px; height: 230px; border: 5px solid var(--ink); border-radius: 30px; background: #fffdf6; overflow: hidden; opacity: 0; }
+      .pnh-wg > b { display: block; height: 52px; background: var(--coral); color: #fff; font-size: 26px; line-height: 52px; padding-left: 18px; white-space: nowrap; }
+      .pnh-wg i { display: block; margin: 16px 18px 0; height: 18px; border-radius: 9px; background: #e3ded3; }
+      .pnh-wg i.pnh-red { background: #f0a493; }
+      .pnh-sh { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 250px; border: 5px solid var(--ink); border-radius: 34px; background: #fffdf6; opacity: 0; }
+      .pnh-sh b { position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-size: 30px; font-weight: 800; }
+      .pnh-sh span { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); padding: 10px 28px; border: 4px solid var(--ink); border-radius: 26px; background: var(--teal); color: #fff; font-size: 28px; font-weight: 800; white-space: nowrap; }
+      .pnh-tap { position: absolute; left: 0; top: 0; font-size: 100px; line-height: 1; opacity: 0; z-index: 5; }
+      .pnh-steps { position: absolute; left: 570px; top: 300px; width: 450px; }
+      .pnh-s { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding: 10px 16px; border: 4px solid var(--ink); border-radius: 24px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .pnh-s i { flex: none; width: 50px; height: 50px; border: 4px solid var(--ink); border-radius: 50%; background: #fff; font-style: normal; font-size: 26px; line-height: 42px; text-align: center; }
+      .pnh-and { position: absolute; left: 570px; width: 450px; box-sizing: border-box; padding: 12px 24px; border: 4px solid var(--ink); border-radius: 28px; background: #c9e7c8; font-size: 32px; font-weight: 800; line-height: 1.25; opacity: 0; }
+      .wgc-card { position: absolute; left: 60px; top: 290px; width: 960px; height: 330px; border: 7px solid var(--ink); border-radius: 40px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .wgc-bell { position: absolute; left: 40px; top: 40px; width: 240px; height: 240px; }
+      .wgc-ln { position: absolute; left: 310px; top: 60px; right: 30px; font-size: 54px; font-weight: 800; line-height: 1.15; }
+      .wgc-alt { position: absolute; left: 310px; top: 220px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 26px; background: var(--amber); font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .wgc-facts { position: absolute; left: 60px; top: 680px; width: 960px; }
+      .wgc-f { display: flex; align-items: center; gap: 20px; height: 92px; margin-bottom: 18px; padding: 0 26px; box-sizing: border-box; border: 5px solid var(--ink); border-radius: 26px; background: #fff; box-shadow: 6px 7px 0 var(--ink); font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .wgc-f b { flex: none; width: 56px; height: 56px; border: 4px solid var(--ink); border-radius: 12px; background: #fff; color: #fff; font-size: 34px; line-height: 50px; text-align: center; }
       /* ---------- AI Dad Hack #19 (ep119, Todoist connector: tomorrow's tasks, assigned): twominds, twosetup, nightsend, assignlist, nightcheck ---------- */
       .twm-pov { position: absolute; left: 40px; right: 40px; top: 290px; text-align: center; font-size: 62px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .twm-pov b { color: var(--coral); }
@@ -7286,6 +7349,159 @@ __AUDIO__
         tl.fromTo(ask, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, aAt);
         tl.fromTo(f2, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.45, ease: "bounce.out" }, fAt);
         tl.fromTo(f2.querySelector("b"), { scale: 0.4 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, fAt + 0.4);
+      };
+
+      // ---------- AI Dad Hack #23 (ep123, Claude Home Screen widget: bills board): billq, billprompt, boardbuild, pinhome, wgtcatch ----------
+      // billq: a question hook; the question (its last word coral) on top, bill envelopes pop into a grid one by one while a
+      // big amber counter ticks up to count; an optional stamp (stampAt)
+      BUILD.billq = (sc, box, t) => {
+        const L = sc.end - t, B = sc.bills, n = B.length, sAt = t + (sc.stampAt ?? L * 0.75);
+        box.innerHTML = '<div class="blq-q"></div><div class="blq-grid"></div><div class="blq-cnt"><div class="blq-num"></div><div class="blq-unit"></div></div>' + (sc.stamp ? '<div class="blq-st"></div>' : "");
+        const q = part(box, "blq-q"), words0 = sc.question.trim().split(" "), lastW = words0.pop();
+        q.textContent = words0.join(" ") + " "; const qb = document.createElement("b"); qb.textContent = lastW; q.appendChild(qb);
+        tl.fromTo(q, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        const grid = part(box, "blq-grid"), cnt = part(box, "blq-cnt");
+        cnt.querySelector(".blq-unit").textContent = sc.unit || "bills";
+        tl.fromTo(cnt, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t + 0.4);
+        const ats = B.map((b, i) => { const d = el("blq-env", "<i></i><b></b>"); d.querySelector("b").textContent = itemText(b); grid.appendChild(d);
+          const a = itemAt(b, sc, t, i, n, 0.6, 0.55);
+          tl.fromTo(d, { opacity: 0, y: -200, rotation: i % 2 ? 14 : -14 }, { opacity: 1, y: 0, rotation: i % 2 ? 2 : -2, duration: 0.45, ease: "bounce.out" }, a);
+          return a; });
+        // the counter runs 0 → count across the envelopes (the last envelope lands on count)
+        const steps = B.map((_, i) => Math.round(sc.count * (i + 1) / n));
+        swapText(cnt.querySelector(".blq-num"), ["0", ...steps.map(String)], [0, ...ats.map((a) => a + 0.25)]);
+        ats.forEach((a) => tl.fromTo(cnt, { scale: 1 }, { scale: 1.08, duration: 0.1, yoyo: true, repeat: 1, ...NO }, a + 0.25));
+        for (let a = ats[n - 1] + 1.2; a < sc.end - 0.6; a += 2.2) tl.fromTo(grid, { rotation: 0 }, { keyframes: { rotation: [-1.5, 1.5, 0] }, duration: 0.5, ...NO }, a);
+        if (sc.stamp) { const st = part(box, "blq-st"); st.textContent = sc.stamp; slam(st, sAt, -4); }
+      };
+
+      // billprompt: what a widget is, then the prompt; a tint strip with a mini Home Screen where a live coral widget tile
+      // pops in among the app icons (explainAt) and the explain line; a message card where the prompt lines type in and
+      // Send is tapped (sendAt); chips below
+      BUILD.billprompt = (sc, box, t) => {
+        const L = sc.end - t, P = sc.prompt, CH = sc.chips || [], xAt = t + (sc.explainAt ?? 0.6);
+        box.innerHTML = '<div class="blp-ex"><div class="blp-ph"><div class="blp-wg"><i></i><i></i><i></i></div></div><div class="blp-et"></div></div>'
+          + '<div class="blp-card"><div class="blp-hd">Message Claude</div><div class="blp-send">➤</div></div><div class="blp-chips"></div>';
+        const ex = part(box, "blp-ex"), ph = part(box, "blp-ph"), wg = part(box, "blp-wg"), et = part(box, "blp-et");
+        for (let r = 0; r < 2; r++) for (let k = 0; k < 3; k++) { const a = el("blp-ap"); a.style.left = (12 + k * 44) + "px"; a.style.top = (92 + r * 40) + "px"; ph.appendChild(a); }
+        const k = sc.explain.indexOf("=");
+        if (k >= 0) { et.textContent = sc.explain.slice(0, k + 1) + " "; const b = document.createElement("b"); b.textContent = sc.explain.slice(k + 1).trim(); et.appendChild(b); } else et.textContent = sc.explain;
+        tl.fromTo(ex, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, t + 0.05);
+        tl.fromTo(wg, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.6)" }, xAt);
+        for (let a = xAt + 1.2; a < sc.end - 0.6; a += 2.4) tl.fromTo(wg, { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ...NO }, a);
+        const card = part(box, "blp-card"), snd = part(box, "blp-send");
+        const lead = Math.min(L * 0.25, Math.max(0.9, xAt - t + 0.8));
+        tl.fromTo(card, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + lead - 0.5);
+        let last = t + lead;
+        P.forEach((ln, i) => { const d = el("blp-ln"); d.textContent = itemText(ln); card.insertBefore(d, snd);
+          const a = itemAt(ln, sc, t, i, P.length, lead, 0.45), dur = Math.min(0.9, 0.025 * itemText(ln).length); last = Math.max(last, a + dur);
+          tl.fromTo(d, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: dur, ease: "none" }, a); });
+        const sAt = t + (sc.sendAt ?? Math.min(last - t + 0.5, L * 0.75));
+        tl.fromTo(snd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, Math.min(last, sAt - 0.3));
+        tl.fromTo(snd, { scale: 1 }, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, sAt);
+        tl.to(card, { borderColor: "#3fae6a", duration: 0.2 }, sAt);
+        const chips = part(box, "blp-chips"); chips.style.top = (560 + 72 + 4 + P.length * 51 + 40 + 14 + 60) + "px";
+        CH.forEach((c, i) => { const b = document.createElement("b"); b.className = "blp-k" + i; b.textContent = itemText(c); chips.appendChild(b);
+          tl.fromTo(b, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, itemAt(c, sc, t, i, CH.length, L * 0.7, 0.2)); });
+      };
+
+      // boardbuild: the widget Claude builds; a coral-headed widget card, rows drop in sorted by days left, late rows (red,
+      // LATE tag) slide in from the bottom to the top while the others make room (lateAt); manual rows carry a Paid button,
+      // auto rows an AUTO tag; a finger taps Paid on one row (paidAt) and it greys out with paidNote; an ask bubble (askAt)
+      // after which the row names grow
+      BUILD.boardbuild = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rows, n = R.length, H = 96, nl = R.filter((r) => r.late).length;
+        const lAt = t + (sc.lateAt ?? L * 0.3), pAt = t + (sc.paidAt ?? L * 0.55), aAt = t + (sc.askAt ?? L * 0.8);
+        box.innerHTML = '<div class="bbd-w"><div class="bbd-hd">🧾 <span></span></div><div class="bbd-body"></div></div><div class="bbd-tap">👆</div>' + (sc.ask ? '<div class="bbd-ask"></div>' : "");
+        const w = part(box, "bbd-w"), body = part(box, "bbd-body"), tap = part(box, "bbd-tap");
+        part(box, "bbd-hd").querySelector("span").textContent = sc.title;
+        body.style.height = (n * H) + "px";
+        tl.fromTo(w, { opacity: 0, scale: 0.85, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, t + 0.05);
+        const others = R.filter((r) => !r.late);
+        const nodes = R.map((r, i) => { const d = el("bbd-r" + (r.late ? " bbd-late" : ""), '<span class="bbd-n"></span><span class="bbd-d"></span><span class="bbd-b"></span>');
+          d.querySelector(".bbd-n").textContent = r.name; d.querySelector(".bbd-d").textContent = r.days;
+          const b = d.querySelector(".bbd-b");
+          if (r.mode === "auto") { b.classList.add("bbd-auto"); b.textContent = "AUTO"; } else b.textContent = "Paid";
+          if (r.late) { const lt = el("bbd-lt"); lt.textContent = "LATE"; d.insertBefore(lt, d.querySelector(".bbd-d")); }
+          d.style.top = (i * H) + "px"; body.appendChild(d); return d; });
+        others.forEach((r, j) => { const d = nodes[R.indexOf(r)], a = itemAt(r, sc, t, j, others.length, 0.6, Math.max(0.1, (lAt - t - 0.9) / Math.max(L, 0.1)));
+          tl.fromTo(d, { opacity: 0, y: -nl * H - 40 }, { opacity: 1, y: -nl * H, duration: 0.35, ease: "back.out(2)" }, Math.min(a, lAt - 0.5));
+          if (nl) tl.to(d, { y: 0, duration: 0.45, ease: "power2.inOut" }, lAt); });
+        R.forEach((r, i) => { if (!r.late) return; const d = nodes[i], startY = (n - nl) * H; // its free bottom slot, relative to its own top
+          tl.fromTo(d, { opacity: 0, y: startY + 60 }, { opacity: 1, y: startY, duration: 0.3, ease: "back.out(2)" }, lAt - 0.45);
+          tl.to(d, { y: 0, duration: 0.45, ease: "power2.inOut" }, lAt);
+          tl.fromTo(d, { x: 0 }, { keyframes: { x: [-10, 10, -6, 0] }, duration: 0.4, ...NO }, lAt + 0.5); });
+        if (sc.paid) { const i = R.findIndex((r) => r.name === sc.paid && r.mode === "manual"), d = nodes[i], b = d.querySelector(".bbd-b");
+          const ty = 290 + 7 + 96 + 5 + i * H;
+          tl.fromTo(tap, { opacity: 0, x: 1000, y: ty + 300 }, { opacity: 1, x: 900, y: ty + 30, duration: 0.45, ease: "power2.inOut" }, pAt - 0.5);
+          tl.to(tap, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, pAt - 0.05);
+          tl.to(tap, { opacity: 0, duration: 0.2 }, pAt + 0.5);
+          tl.to(b, { backgroundColor: "#3fae6a", color: "#ffffff", duration: 0.2 }, pAt);
+          swapText(b, ["Paid", "Paid ✓"], [0, pAt]);
+          if (sc.paidNote) swapText(d.querySelector(".bbd-d"), [R[i].days, sc.paidNote], [0, pAt + 0.2]);
+          tl.to(d, { backgroundColor: "#ecebe6", duration: 0.3 }, pAt + 0.2);
+          tl.to(d.querySelector(".bbd-n"), { color: "#8d877b", duration: 0.3 }, pAt + 0.2); }
+        if (sc.ask) { const a = part(box, "bbd-ask"); a.textContent = sc.ask; a.style.top = (290 + 14 + 96 + 5 + n * H + 50) + "px";
+          tl.fromTo(a, { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, aAt);
+          nodes.forEach((d, i) => tl.to(d.querySelector(".bbd-n"), { scale: 1.15, duration: 0.35, ease: "back.out(2)" }, aAt + 0.8 + i * 0.06)); }
+        for (let a = Math.max(lAt, pAt) + 1.4; a < sc.end - 0.6; a += 2.4) tl.fromTo(part(box, "bbd-hd"), { scale: 1 }, { scale: 1.02, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a);
+      };
+
+      // pinhome: put it on the Home Screen; a doodle phone with app icons (Claude's coral), a numbered step list where each
+      // step lights up as the finger taps the phone, the Add Widget sheet slides up, the mini board lands on page one
+      // (landAt); an Android strip under the steps (androidAt)
+      BUILD.pinhome = (sc, box, t) => {
+        const L = sc.end - t, S = sc.steps, n = S.length, lnAt = t + (sc.landAt ?? L * 0.7);
+        box.innerHTML = '<div class="pnh-ph"><div class="pnh-wg"><b></b><i class="pnh-red"></i><i></i><i></i><i></i></div><div class="pnh-sh"><b>Claude · Widgets</b><span>Add Widget</span></div></div>'
+          + '<div class="pnh-tap">👆</div><div class="pnh-steps"></div>' + (sc.android ? '<div class="pnh-and"></div>' : "");
+        const ph = part(box, "pnh-ph"), wg = part(box, "pnh-wg"), sh = part(box, "pnh-sh"), tap = part(box, "pnh-tap"), st = part(box, "pnh-steps");
+        wg.querySelector("b").textContent = sc.widget || "Bills";
+        const icons = [];
+        for (let r = 2; r < 5; r++) for (let k = 0; k < 4; k++) { const ic = el("pnh-ic" + (r === 3 && k === 1 ? " pnh-cl" : "")); ic.style.left = (28 + k * 100) + "px"; ic.style.top = (330 + r * 96) + "px"; ph.insertBefore(ic, sh); icons.push(ic); }
+        tl.fromTo(ph, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.05);
+        const ats = S.map((s, i) => itemAt(s, sc, t, i, n, 0.7, 0.6));
+        // jiggle (edit mode) from the first step until the widget lands
+        for (let a = ats[0] + 0.3; a < lnAt - 0.3; a += 0.6) icons.forEach((ic, j) => tl.fromTo(ic, { rotation: 0 }, { keyframes: { rotation: [j % 2 ? -4 : 4, j % 2 ? 4 : -4, 0] }, duration: 0.5, ...NO }, a));
+        const tapXY = (i) => { const f = i / Math.max(n - 1, 1); return i === n - 1 ? [270, 1000] : i >= n - 3 ? [270, 1000] : [170 + (i % 2) * 140, 520 + f * 300]; };
+        tl.fromTo(tap, { opacity: 0, x: 600, y: 1300 }, { opacity: 1, x: tapXY(0)[0], y: tapXY(0)[1], duration: 0.4, ease: "power2.inOut" }, ats[0] - 0.45);
+        S.forEach((s, i) => { const d = el("pnh-s", "<i>" + (i + 1) + "</i><span></span>"); d.querySelector("span").textContent = itemText(s); st.appendChild(d);
+          const a = ats[i];
+          if (i) tl.to(tap, { x: tapXY(i)[0], y: tapXY(i)[1], duration: 0.3, ease: "power2.inOut" }, a - 0.35);
+          tl.to(tap, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, a - 0.05);
+          tl.fromTo(d, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, a - 0.1);
+          tl.to(d, { backgroundColor: "#f7d37a", duration: 0.2 }, a);
+          tl.to(d.querySelector("i"), { backgroundColor: "#3fae6a", color: "#ffffff", duration: 0.2 }, a + 0.1);
+          if (i) tl.to(st.children[i - 1], { backgroundColor: "#ffffff", duration: 0.2 }, a); });
+        const shAt = ats[Math.max(0, n - 3)];
+        tl.fromTo(sh, { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, shAt + 0.1);
+        tl.to(sh, { opacity: 0, y: 260, duration: 0.35 }, lnAt - 0.3);
+        tl.to(tap, { opacity: 0, duration: 0.2 }, lnAt - 0.2);
+        tl.to(st.children[n - 1], { backgroundColor: "#ffffff", duration: 0.2 }, lnAt);
+        tl.fromTo(wg, { opacity: 0, scale: 0.4, y: 300 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, lnAt);
+        for (let a = lnAt + 1; a < sc.end - 0.6; a += 2) tl.fromTo(wg, { scale: 1 }, { scale: 1.04, duration: 0.2, yoyo: true, repeat: 1, ...NO }, a);
+        if (sc.android) { const an = part(box, "pnh-and"); an.textContent = sc.android; an.style.top = (300 + n * 90 + 30) + "px";
+          tl.fromTo(an, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, t + (sc.androidAt ?? L * 0.85)); }
+      };
+
+      // wgtcatch: the honest limits; a card with a bell that gets slashed and the line, an arrow-led alt chip (altAt); then
+      // fact rows tick in (the icon box turns green)
+      BUILD.wgtcatch = (sc, box, t) => {
+        const L = sc.end - t, F = sc.facts, aAt = t + (sc.altAt ?? L * 0.25);
+        box.innerHTML = '<div class="wgc-card"><svg class="wgc-bell" viewBox="0 0 240 240"><path d="M120 30 C70 30 60 80 60 120 L60 160 L40 185 L200 185 L180 160 L180 120 C180 80 170 30 120 30 Z" fill="#f7d37a" stroke="#15191c" stroke-width="10" stroke-linejoin="round"/><circle cx="120" cy="205" r="18" fill="#f7d37a" stroke="#15191c" stroke-width="10"/><path class="wgc-x" d="M35 35 L205 205" stroke="#e5654b" stroke-width="20" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div class="wgc-ln"></div>'
+          + (sc.alt ? '<div class="wgc-alt"></div>' : "") + '</div><div class="wgc-facts"></div>';
+        const card = part(box, "wgc-card"), bell = part(box, "wgc-bell");
+        part(box, "wgc-ln").textContent = sc.line;
+        tl.fromTo(card, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.05);
+        tl.fromTo(bell, { rotation: 0 }, { keyframes: { rotation: [-14, 12, -8, 0] }, duration: 0.6, ...NO }, t + 0.5);
+        tl.to(bell.querySelector(".wgc-x"), { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, t + 1.1);
+        if (sc.alt) { const a = part(box, "wgc-alt"); a.textContent = "→ " + sc.alt;
+          tl.fromTo(a, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, aAt); }
+        const fx = part(box, "wgc-facts");
+        F.forEach((f, i) => { const d = el("wgc-f", "<b>✓</b><span></span>"); d.querySelector("span").textContent = itemText(f); fx.appendChild(d);
+          const a = itemAt(f, sc, t, i, F.length, L * 0.35, 0.5);
+          tl.fromTo(d, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, a);
+          tl.to(d.querySelector("b"), { backgroundColor: "#3fae6a", duration: 0.2 }, a + 0.35); });
+        for (let a = t + 3; a < sc.end - 0.6; a += 2.6) tl.fromTo(bell, { rotation: 0 }, { keyframes: { rotation: [-6, 6, 0] }, duration: 0.5, ...NO }, a);
       };
 
       // ---------- AI Dad Hack #19 (ep119, Todoist connector: tomorrow's tasks, assigned): twominds, twosetup, nightsend, assignlist, nightcheck ----------

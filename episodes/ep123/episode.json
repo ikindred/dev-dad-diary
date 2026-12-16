@@ -1,0 +1,591 @@
+{
+  "number": 123,
+  "title": "AI Dad Hack #23: Nine bills, one Home Screen widget. Claude builds a bills board you see every unlock",
+  "series": "adh",
+  "seriesNumber": 23,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Bills → *Home Screen.*",
+    "note": "Claude widget · Pro and up (beta)"
+  },
+  "caption": "Nine bills a month, and we kept forgetting one. I asked Claude for a Home Screen widget: every bill sorted by days left, late ones on top. Beta on Claude Pro and up (iOS 26.4+ or Android 12+).\n\nPrompt:\n\"Make me a Home Screen widget for our monthly bills: rent (5th), amortization (10th, auto-debit), car loan (15th, auto-debit), internet (18th), Meralco (20th), water (22nd), credit cards (25th and 28th), subscriptions (1st, auto-debit). The rest are manual. Sort by what's due next with days left. Late ones on top, in red, marked late. Manual bills get a Paid button that resets next month. No amounts.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "billq",
+      "question": "How many bills every month?",
+      "bills": [
+        {
+          "text": "Rent",
+          "at": "c0+1.6"
+        },
+        {
+          "text": "Amortization",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "Car loan",
+          "at": "c1+1.0"
+        },
+        {
+          "text": "Meralco",
+          "at": "c1+1.8"
+        },
+        {
+          "text": "Water",
+          "at": "c1+2.4"
+        },
+        {
+          "text": "Internet",
+          "at": "c1+3.0"
+        },
+        {
+          "text": "Card 1",
+          "at": "c1+3.8"
+        },
+        {
+          "text": "Card 2",
+          "at": "c1+4.2"
+        },
+        {
+          "text": "Subs",
+          "at": "c1+4.8"
+        }
+      ],
+      "count": 9,
+      "unit": "bills",
+      "stamp": "EVERY MONTH",
+      "stampAt": "c1+5.8",
+      "captions": [
+        {
+          "say": "[curious] How many bills do you pay every month? Kami, nine.",
+          "show": "How many bills *every month?*"
+        },
+        {
+          "say": "Rent, amortization, car loan, Meralco, water, internet, two credit cards, subscriptions. Lagi may nakakalimutan.",
+          "show": "*Nine bills.* One always slips."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+5.6"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1+5.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "billprompt",
+      "transition": "fade",
+      "explain": "Widget = a live card on your Home Screen",
+      "explainAt": "c0+1.8",
+      "prompt": [
+        {
+          "text": "Make me a Home Screen widget for",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "our monthly bills: rent (5th),",
+          "at": "c1+1.0"
+        },
+        {
+          "text": "car loan (15th, auto-debit),",
+          "at": "c1+1.8"
+        },
+        {
+          "text": "Meralco, cards (25th, 28th)...",
+          "at": "c1+2.6"
+        },
+        {
+          "text": "Sort by days left. Late on top.",
+          "at": "c1+3.4"
+        },
+        {
+          "text": "Paid button on manual bills.",
+          "at": "c1+4.2"
+        },
+        {
+          "text": "No amounts.",
+          "at": "c1+4.8"
+        }
+      ],
+      "sendAt": "c2",
+      "chips": [
+        {
+          "text": "Beta · Claude Pro and up",
+          "at": "c2+0.4"
+        },
+        {
+          "text": "No card numbers, ever",
+          "at": "c2+1.6"
+        }
+      ],
+      "captions": [
+        {
+          "say": "So I asked Claude for a widget: a small live card sa Home Screen mo.",
+          "show": "A widget = *a live card* on your Home Screen."
+        },
+        {
+          "say": "Sa Claude app, list each bill, its due day, and if it's auto-debit or manual.",
+          "show": "Bill · *due day* · manual or auto-debit."
+        },
+        {
+          "say": "Beta, on Claude Pro and up. No amounts, no card numbers.",
+          "show": "*Beta:* Claude Pro and up."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "type": "boardbuild",
+      "transition": "fade",
+      "title": "Bills · 3 due this week",
+      "rows": [
+        {
+          "name": "Internet",
+          "days": "1 day late",
+          "mode": "manual",
+          "late": true
+        },
+        {
+          "name": "Meralco",
+          "days": "1 day",
+          "mode": "manual",
+          "at": "c0+0.4"
+        },
+        {
+          "name": "Water",
+          "days": "3 days",
+          "mode": "manual",
+          "at": "c0+0.9"
+        },
+        {
+          "name": "Card 1",
+          "days": "6 days",
+          "mode": "manual",
+          "at": "c0+1.4"
+        },
+        {
+          "name": "Card 2",
+          "days": "9 days",
+          "mode": "manual",
+          "at": "c0+1.9"
+        },
+        {
+          "name": "Subs",
+          "days": "13 days",
+          "mode": "auto",
+          "at": "c0+2.4"
+        }
+      ],
+      "lateAt": "c0+3.2",
+      "paid": "Meralco",
+      "paidAt": "c1+1.0",
+      "paidNote": "next month",
+      "ask": "Bigger text, please",
+      "askAt": "c2+1.6",
+      "captions": [
+        {
+          "say": "Claude builds it: sorted by days left, late bills on top, in red.",
+          "show": "Sorted by *days left.* Late on top."
+        },
+        {
+          "say": "Bayad na ang Meralco? Tap Paid. What you tap is saved on that phone only.",
+          "show": "Tap *Paid.* Saved on that phone only."
+        },
+        {
+          "say": "Not right? Beta pa, so just ask Claude to change it.",
+          "show": "Not right? *Just ask Claude.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "type": "pinhome",
+      "transition": "fade",
+      "steps": [
+        {
+          "text": "Hold Home Screen",
+          "at": "c0+1.6"
+        },
+        {
+          "text": "Edit",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Add Widget",
+          "at": "c0+3.2"
+        },
+        {
+          "text": "Claude",
+          "at": "c0+3.9"
+        },
+        {
+          "text": "Swipe to Widgets",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "Add Widget",
+          "at": "c1+1.2"
+        },
+        {
+          "text": "Choose → yours",
+          "at": "c1+2.0"
+        }
+      ],
+      "widget": "Bills",
+      "landAt": "c1+3.0",
+      "android": "Android: Add to home screen, in the chat",
+      "androidAt": "c2",
+      "captions": [
+        {
+          "say": "On iPhone: open the Claude app once, hold the Home Screen, tap Edit, Add Widget, Claude.",
+          "show": "Hold → *Edit → Add Widget → Claude*"
+        },
+        {
+          "say": "Swipe to Widgets, tap Add Widget, then Choose, and pick yours.",
+          "show": "*Add Widget → Choose* → pick yours."
+        },
+        {
+          "say": "Sa Android, pick a size, then tap Add to home screen in the chat.",
+          "show": "Android: *Add to home screen* in the chat."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "catch",
+      "type": "wgtcatch",
+      "transition": "fade",
+      "line": "A widget, not an alarm",
+      "alt": "For a ping: phone reminders",
+      "altAt": "c0+2.2",
+      "facts": [
+        {
+          "text": "On your Home Screen, every unlock",
+          "at": "c0+4.0"
+        },
+        {
+          "text": "Refreshes about every 15–60 min",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "Making it counts toward your usage",
+          "at": "c1+3.0"
+        },
+        {
+          "text": "iOS 26.4+ or Android 12+",
+          "at": "c2+0.2"
+        }
+      ],
+      "captions": [
+        {
+          "say": "One catch: widget ito, hindi alarm. For alerts, set a reminder sa phone mo. Pero kita ko siya every unlock.",
+          "show": "A widget, *not an alarm.*"
+        },
+        {
+          "say": "It refreshes about every fifteen to sixty minutes, and making it counts toward your Claude usage.",
+          "show": "Refreshes *every 15–60 min.*"
+        },
+        {
+          "say": "Needs iOS twenty-six point four, or Android twelve and up.",
+          "show": "*iOS 26.4+* or *Android 12+*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+2.6"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the bill you always forget."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong bill ang lagi ninyong nakakalimutan?",
+          "show": "*Comment the bill you always forget.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c0+1.6", 0.4],
+    ["pop", "hook.c1+0.2", 0.4],
+    ["pop", "hook.c1+1", 0.4],
+    ["pop", "hook.c1+1.8", 0.4],
+    ["pop", "hook.c1+2.4", 0.4],
+    ["pop", "hook.c1+3", 0.4],
+    ["pop", "hook.c1+3.8", 0.4],
+    ["pop", "hook.c1+4.2", 0.4],
+    ["pop", "hook.c1+4.8", 0.4],
+    ["stamp", "hook.c1+5.8", 0.5],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["pop", "hook.c1+5.6", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask.c0+1.8", 0.4],
+    ["pop", "ask.c1+0.2", 0.4],
+    ["pop", "ask.c1+1", 0.4],
+    ["pop", "ask.c1+1.8", 0.4],
+    ["pop", "ask.c1+2.6", 0.4],
+    ["pop", "ask.c1+3.4", 0.4],
+    ["pop", "ask.c1+4.2", 0.4],
+    ["pop", "ask.c1+4.8", 0.4],
+    ["pop", "ask.c2", 0.4],
+    ["pop", "ask.c2+0.4", 0.4],
+    ["pop", "ask.c2+1.6", 0.4],
+    ["pop", "ask+0.2", 0.4],
+    ["pop", "ask.c1", 0.4],
+    ["whoosh", "board-0.15", 0.3],
+    ["pop", "board.c0+0.4", 0.4],
+    ["pop", "board.c0+0.9", 0.4],
+    ["pop", "board.c0+1.4", 0.4],
+    ["pop", "board.c0+1.9", 0.4],
+    ["pop", "board.c0+2.4", 0.4],
+    ["pop", "board.c0+3.2", 0.4],
+    ["pop", "board.c1+1", 0.4],
+    ["ding", "board.c2+1.6", 0.3],
+    ["pop", "board+0.2", 0.4],
+    ["pop", "board.c1", 0.4],
+    ["pop", "board.c2", 0.4],
+    ["whoosh", "place-0.15", 0.3],
+    ["pop", "place.c0+1.6", 0.4],
+    ["pop", "place.c0+2.6", 0.4],
+    ["pop", "place.c0+3.2", 0.4],
+    ["pop", "place.c0+3.9", 0.4],
+    ["pop", "place.c1+0.2", 0.4],
+    ["pop", "place.c1+1.2", 0.4],
+    ["pop", "place.c1+2", 0.4],
+    ["pop", "place.c1+3", 0.4],
+    ["pop", "place.c2", 0.4],
+    ["pop", "place+0.2", 0.4],
+    ["pop", "place.c1", 0.4],
+    ["whoosh", "catch-0.15", 0.3],
+    ["pop", "catch.c0+2.2", 0.4],
+    ["pop", "catch.c0+4", 0.4],
+    ["pop", "catch.c1+0.4", 0.4],
+    ["pop", "catch.c1+3", 0.4],
+    ["pop", "catch.c2+0.2", 0.4],
+    ["pop", "catch+0.2", 0.4],
+    ["pop", "catch.c0+2.6", 0.4],
+    ["pop", "catch.c1+2.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["pop", "cta.c1", 0.4],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-16",
+    "worksIn": "Claude app on iPhone/iPad (iOS or iPadOS 26.4+) or Android 12+ (with Android System WebView 140+), custom Home Screen widgets in beta on Claude Pro, Max and Ultra; made by asking Claude in a normal (not incognito) chat; no connector needed (bills are typed in)",
+    "sources": [
+      {
+        "title": "Claude: Make your own phone widgets with Claude (beta on Pro, Max, Ultra; iOS 26.4+ or Android 12+; iPhone steps; refresh every 15 to 60 minutes; counts toward usage limits; may not get it right on the first try; most health and finance connectors not supported)",
+        "url": "https://claude.com/resources/articles/make-widgets"
+      },
+      {
+        "title": "Claude help: Make your own Home Screen widget with Claude for iOS (add steps; open the app once; buttons; things you enter saved on that device only; 30 Claude requests a day per widget; not in incognito chats; change it by asking)",
+        "url": "https://support.claude.com/en/articles/18999074"
+      },
+      {
+        "title": "Claude help: Make your own home screen widget with Claude for Android (Android 12+, WebView 140+; from the chat: Allow, choose a size, Add to home screen; entries saved on that device)",
+        "url": "https://support.claude.com/en/articles/18999073"
+      },
+      {
+        "title": "Claude changelog: Ask Claude for a Home Screen widget (Dec 14, 2026, beta)",
+        "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+      }
+    ],
+    "claims": [
+      "Custom Home Screen widgets are in beta on Claude Pro, Max and Ultra (said as 'Claude Pro and up')",
+      "They need iOS/iPadOS 26.4 or later, or Android 12 or later",
+      "You make one by asking Claude in a chat, in the Claude app, describing what it shows (here: each bill, its due day, manual or auto-debit, sorted by days left, late on top in red, a Paid button on manual bills, no amounts)",
+      "A widget is a small live card on the phone's Home Screen that keeps updating while the app is closed",
+      "Widgets can have buttons, and things you enter (counts, lists) are saved only on the device where you entered them (so a Paid tap stays on that phone)",
+      "Beta: Claude may not get it right on the first try; you change it by asking Claude in the same chat",
+      "iPhone: open the Claude app once, touch and hold the Home Screen, Edit, Add Widget, Claude, swipe to Widgets, Add Widget, Choose, pick yours",
+      "Android: from the chat, Add to home screen (after Allow and choosing a size)",
+      "It refreshes usually every 15 to 60 minutes; making it (and any Claude requests a widget makes) counts toward your Claude usage limits",
+      "It's a widget, not an alarm: the Android Help Center says timers and reminders on a widget don't ring or send notifications; for an alert the video points to a reminder in the phone's own reminders app",
+      "Not claimed: reading bills from a bank or finance app (most finance connectors aren't supported; the bills are typed in), exact sorting results, speed, ChatGPT; no amounts, banks or card numbers shown"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-16",
+      "result": "CONFIRMED WITH FIXES (applied). A separate agent fetched claude.com/resources/articles/make-widgets, Claude help 18999074 (iOS) and 18999073 (Android), and the 2026-12-14 changelog. Confirmed: beta on Pro, Max and Ultra ('Claude Pro and up'); iOS/iPadOS 26.4+ or Android 12+ (WebView 140+); made by asking in a chat; iPhone steps (open the app once, touch and hold, Edit, Add Widget, Claude, swipe to Widgets, Add Widget, Choose); Android from the chat (Allow, pick a size, Add to home screen); widgets have buttons and entered data (counts, streaks, lists) is saved only on that device, so a Paid tap stays on that phone; refresh usually every 15 to 60 minutes; Claude may not get it right the first try, change it by asking; most finance connectors unsupported, nothing implies reading a bank (bills typed in, no amounts). Fixes applied: the not-an-alarm line now points to a reminder on the phone itself (Android help: timers and reminders on a widget don't ring or send notifications) and says 'ito' not ''to'; usage line narrowed to 'making it counts toward your Claude usage' (a typed-in board needn't keep asking Claude); on-screen prompt line shows cards (25th, 28th); the late row reads '1 day late'; Android line adds 'pick a size'; the notification claim cites the Android help. Script check: three takeaways stated plainly; English-leading Taglish ~80/20, natural; no digits or URLs in spoken text; Claude only; comment question then And follow the diary.; no tease; caption story 192 characters then the full prompt."
+    }
+  }
+}

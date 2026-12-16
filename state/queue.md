@@ -15,7 +15,7 @@ afterwards.
 
 | Order | Pick | Hack | Hook | Status |
 | --- | --- | --- | --- | --- |
-| 0.05 | B1 | Claude custom Home Screen widget (beta, Pro/Max/Ultra, iOS 26.4+ / Android 12+): one prompt → a bills board (rent, amortization, car, Meralco, water, internet, credit cards, subscriptions) sorted by days left, manual vs auto-debit, Paid button; starter explainer of how widgets work. Brief: `briefs/adh-widget-bills.md` (lane: money & budget) | bold number | queued |
+| 0.05 | B1 | Claude custom Home Screen widget (beta, Pro/Max/Ultra, iOS 26.4+ / Android 12+): one prompt → a bills board (rent, amortization, car, Meralco, water, internet, credit cards, subscriptions) sorted by days left, manual vs auto-debit, Paid button; starter explainer of how widgets work. Brief: `briefs/adh-widget-bills.md` (lane: money & budget) | bold number | done ep123 |
 | 0.1 | C1 | ElevenLabs part 2: Claude writes a lullaby with Kyra's name, ElevenLabs composes the music in the same chat (needs the full custom connector `https://api.elevenlabs.io/v1/mcp`: the directory version has no music; uses ElevenLabs credits) | result first (play the lullaby) | skipped: Kindred, 2026-12-13 |
 | 0.2 | C2 | Spotify connector: describe the vibe ("Kyra's 2 PM nap, soft, no lyrics") and Claude builds the playlist in Spotify (Claude Free/Pro/Max; vibe playlists need Spotify Premium) | result first | done ep118 |
 | 0.3 | C3 | Canva connector: Kyra's monthsary card or a birthday invite designed from one chat message and exported (check the plan needed for connectors) | result first | done ep120 |

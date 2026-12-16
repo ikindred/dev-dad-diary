@@ -545,6 +545,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep120 (#20, Canva connector: monthsary card) | `mcardq`, `linkonce`, `brewsend`, `optpick`, `exportduo` |
 | ep121 (#21, baby book PDF from an interview) | `printpage`, `capswitch`, `bookprompt`, `qaloop`, `pdfdrop` |
 | ep122 (#22, Excel baby-expense tracker from receipt photos) | `rcptfan`, `snapstack`, `sheetask`, `cellgrid`, `weekloop` |
+| ep123 (#23, Claude Home Screen widget: bills board) | `billq`, `billprompt`, `boardbuild`, `pinhome`, `wgtcatch` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2062,6 +2063,76 @@ Every item below takes an optional `at` beat; without one the items spread acros
 ```json
 {"id": "loop", "type": "weekloop", "checks": ["Diapers  ₱899"], "notes": ["Check each amount"], "attach": ["📎 kyra-week"],
  "ask": "Add these to my tracker.", "file2": "kyra-week.xlsx", "captions": ["Check.", "Next week."]}
+```
+
+#### `billq`: a question hook; the question on top, bill envelopes pop into a grid while a big counter ticks up, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `question` | Up to 30 characters; the last word is coral. |
+| `bills` | 3 to 9 envelope labels up to 12 characters (strings or `{"text", "at"}`). |
+| `count`, `unit` | The number the counter reaches as the last envelope lands (1 to 99) and its unit (up to 10, default `bills`). |
+| `stamp`, `stampAt` | Optional stamp, up to 14 characters. |
+
+```json
+{"id": "hook", "type": "billq", "question": "How many bills every month?", "bills": ["Rent", "Meralco", "Water"], "count": 3,
+ "stamp": "EVERY MONTH", "captions": ["How many bills do you pay?"]}
+```
+
+#### `billprompt`: what a widget is (a mini Home Screen where a live tile pops in), then the prompt types in and is sent; chips
+
+| Field | Meaning |
+| --- | --- |
+| `explain`, `explainAt` | The explainer line, up to 46 characters (wraps to two lines; the part after `=` is coral) and when the widget tile pops in. |
+| `prompt` | 2 to 7 prompt lines up to 34 characters (strings or `{"text", "at"}`). |
+| `sendAt` | Optional: when Send is tapped. |
+| `chips` | Optional 0 to 2 chips up to 28 characters (the first amber). |
+
+```json
+{"id": "ask", "type": "billprompt", "explain": "Widget = a live card on your Home Screen", "prompt": ["Make me a Home Screen widget", "for our monthly bills."],
+ "chips": ["Beta · Claude Pro and up"], "captions": ["A widget is a live card.", "Type the prompt."]}
+```
+
+#### `boardbuild`: the widget Claude builds; rows sorted by days left, late rows slide to the top in red with a LATE tag, Paid is tapped, an ask bubble
+
+| Field | Meaning |
+| --- | --- |
+| `title` | The widget header, up to 26 characters. |
+| `rows` | 3 to 6 `{"name", "days", "mode", "late"?, "at"?}`: name up to 12, days up to 12, mode `manual` (Paid button) or `auto` (AUTO tag); late rows first. |
+| `lateAt` | When the late rows slide up from the bottom. |
+| `paid`, `paidAt`, `paidNote` | Optional: a manual row's name whose Paid button is tapped; its days text becomes `paidNote` (up to 14). |
+| `ask`, `askAt` | Optional bubble, up to 30 characters; the row names grow after it. |
+
+```json
+{"id": "board", "type": "boardbuild", "title": "Bills · 2 due this week",
+ "rows": [{"name": "Internet", "days": "1 day late", "mode": "manual", "late": true}, {"name": "Meralco", "days": "1 day", "mode": "manual"}, {"name": "Subs", "days": "13 days", "mode": "auto"}],
+ "paid": "Meralco", "paidNote": "next month", "ask": "Bigger text, please", "captions": ["Sorted.", "Tap Paid."]}
+```
+
+#### `pinhome`: put it on the Home Screen; a doodle phone beside numbered steps that light up as the finger taps, the Add Widget sheet, the widget lands; an Android strip
+
+| Field | Meaning |
+| --- | --- |
+| `steps` | 3 to 7 steps up to 18 characters (strings or `{"text", "at"}`); the sheet slides up at the third-from-last step. |
+| `widget`, `landAt` | The landed widget's label (up to 12, default `Bills`) and when it lands. |
+| `android`, `androidAt` | Optional strip under the steps, up to 40 characters (wraps). |
+
+```json
+{"id": "place", "type": "pinhome", "steps": ["Hold Home Screen", "Edit", "Add Widget", "Claude"], "android": "Android: Add to home screen, in the chat",
+ "captions": ["On iPhone.", "On Android."]}
+```
+
+#### `wgtcatch`: the honest limits; a bell gets slashed beside the line, an alt chip, then fact rows tick in
+
+| Field | Meaning |
+| --- | --- |
+| `line` | Up to 26 characters (wraps to two lines). |
+| `alt`, `altAt` | Optional amber chip after an arrow, up to 30 characters. |
+| `facts` | 2 to 4 rows up to 34 characters (strings or `{"text", "at"}`). |
+
+```json
+{"id": "catch", "type": "wgtcatch", "line": "A widget, not an alarm", "alt": "For a ping: phone reminders",
+ "facts": ["Refreshes about every 15–60 min", "iOS 26.4+ or Android 12+"], "captions": ["One catch.", "Limits."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

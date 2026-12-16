@@ -46,6 +46,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
                "rcptfan", "snapstack", "sheetask", "cellgrid", "weekloop",
+               "billq", "billprompt", "boardbuild", "pinhome", "wgtcatch",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
 
@@ -280,6 +281,11 @@ REQUIRED = {
     "sheetask": ["prompt"],
     "cellgrid": ["file", "rows", "totals"],
     "weekloop": ["checks", "ask", "file2"],
+    "billq": ["question", "bills", "count"],
+    "billprompt": ["explain", "prompt"],
+    "boardbuild": ["title", "rows"],
+    "pinhome": ["steps"],
+    "wgtcatch": ["line", "facts"],
     "startlepov": ["ask"],
     "nightsearch": ["query"],
     "moroname": ["name", "steps"],
@@ -322,6 +328,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "cellgrid.amount": 99999, "cellgrid.totals": (1, 2), "cellgrid.label": 12, "cellgrid.formula": 30, "cellgrid.note": 22,
     "weekloop.checks": (1, 3), "weekloop.check": 18, "weekloop.tag": 12, "weekloop.attach": (1, 3), "weekloop.chip": 14,
     "weekloop.ask": 28, "weekloop.file2": 24, "weekloop.notes": (0, 2), "weekloop.note": 30,
+    "billq.question": 30, "billq.bills": (3, 9), "billq.bill": 12, "billq.count": 99, "billq.unit": 10, "billq.stamp": 14,
+    "billprompt.explain": 46, "billprompt.prompt": (2, 7), "billprompt.line": 34, "billprompt.chips": (0, 2), "billprompt.chip": 28,
+    "boardbuild.title": 26, "boardbuild.rows": (3, 6), "boardbuild.name": 12, "boardbuild.days": 12, "boardbuild.paidNote": 14,
+    "boardbuild.ask": 30,
+    "pinhome.steps": (3, 7), "pinhome.step": 18, "pinhome.widget": 12, "pinhome.android": 40,
+    "wgtcatch.line": 26, "wgtcatch.alt": 30, "wgtcatch.facts": (2, 4), "wgtcatch.fact": 34,
     "twominds.pov": 26, "twominds.who": 10, "twominds.items": (2, 4), "twominds.item": 14, "twominds.stamp": 12,
     "twosetup.cols": (2, 2), "twosetup.head": 18, "twosetup.steps": (1, 3), "twosetup.step": 22, "twosetup.chips": (0, 2),
     "twosetup.chip": 30, "twosetup.badge": 20,
@@ -3329,6 +3341,75 @@ def check_weekloop(scene, c):
         _line_items(c, scene, "notes", LIMITS["weekloop.notes"], LIMITS["weekloop.note"])
 
 
+# ---------- AI Dad Hack #23 (ep123, Claude Home Screen widget: bills board): billq, billprompt, boardbuild, pinhome, wgtcatch ----------
+def check_billq(scene, c):
+    """A question hook: the question on top, paper bill envelopes (3 to 9 labels) pop into a grid one by one while a big
+    counter ticks up to count (with unit, e.g. "bills"); an optional stamp (stampAt)."""
+    c.text(scene, "question", "", LIMITS["billq.question"])
+    _line_items(c, scene, "bills", LIMITS["billq.bills"], LIMITS["billq.bill"])
+    v = scene.get("count")
+    if not (isinstance(v, int) and not isinstance(v, bool) and 0 < v <= LIMITS["billq.count"]):
+        c.error("count", f"must be a whole number from 1 to {LIMITS['billq.count']}")
+    c.text(scene, "unit", "", LIMITS["billq.unit"], required=False)
+    c.text(scene, "stamp", "", LIMITS["billq.stamp"], required=False)
+
+
+def check_billprompt(scene, c):
+    """What a widget is, then the prompt: an explainer strip (a mini Home Screen where a live widget tile pops in among
+    the app icons, explainAt) beside the explain line; below it a message card where the prompt (2 to 7 lines) types in
+    and Send is tapped (sendAt); 0 to 2 chips (the first amber)."""
+    c.text(scene, "explain", "", LIMITS["billprompt.explain"])
+    _line_items(c, scene, "prompt", LIMITS["billprompt.prompt"], LIMITS["billprompt.line"])
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["billprompt.chips"], LIMITS["billprompt.chip"])
+
+
+def check_boardbuild(scene, c):
+    """The widget Claude builds: a widget card with a title; 3 to 6 rows {name, days, mode: manual|auto, late?} drop in
+    sorted by days left; late rows (red with a LATE tag, not color alone) slide in from the bottom to the top (lateAt);
+    manual rows carry a Paid button, auto rows an AUTO tag; a finger taps Paid on one manual row (paid, paidAt) and that
+    row greys out with paidNote; an optional ask bubble (ask, askAt) after which the row text grows."""
+    c.text(scene, "title", "", LIMITS["boardbuild.title"])
+    names = []
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS["boardbuild.rows"])):
+        if not isinstance(r, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"name": "Meralco", "days": "4 days", "mode": "manual"}')
+            continue
+        c.text(r, "name", f"rows[{i}].", LIMITS["boardbuild.name"])
+        c.text(r, "days", f"rows[{i}].", LIMITS["boardbuild.days"])
+        if r.get("mode") not in ("manual", "auto"):
+            c.error(f"rows[{i}].mode", "must be manual or auto")
+        if "late" in r and not isinstance(r["late"], bool):
+            c.error(f"rows[{i}].late", "must be true or false")
+        names.append((r.get("name"), r.get("mode")))
+    rows = [r for r in scene.get("rows") or [] if isinstance(r, dict)]
+    late = [r.get("late") is True for r in rows]
+    if late and any(late[i] and not all(late[:i]) for i in range(len(late))):
+        c.error("rows", "late rows must come first (the board is sorted: late on top)")
+    if "paid" in scene:
+        if (scene["paid"], "manual") not in names:
+            c.error("paid", "must be the name of a manual row")
+        c.text(scene, "paidNote", "", LIMITS["boardbuild.paidNote"], required=False)
+    c.text(scene, "ask", "", LIMITS["boardbuild.ask"], required=False)
+
+
+def check_pinhome(scene, c):
+    """Put it on the Home Screen: a doodle phone (app icons) beside a numbered step list (3 to 7 steps) where each step
+    lights up as the finger taps on the phone; the widget (widget label) lands on the phone's first page (landAt); an
+    optional Android strip below (android, androidAt)."""
+    _line_items(c, scene, "steps", LIMITS["pinhome.steps"], LIMITS["pinhome.step"])
+    c.text(scene, "widget", "", LIMITS["pinhome.widget"], required=False)
+    c.text(scene, "android", "", LIMITS["pinhome.android"], required=False)
+
+
+def check_wgtcatch(scene, c):
+    """The honest limits: a bell with a slash and the line (e.g. "A widget, not an alarm"), an arrow to the alt chip
+    (alt, altAt); then 2 to 4 fact rows with an icon each (facts) tick in."""
+    c.text(scene, "line", "", LIMITS["wgtcatch.line"])
+    c.text(scene, "alt", "", LIMITS["wgtcatch.alt"], required=False)
+    _line_items(c, scene, "facts", LIMITS["wgtcatch.facts"], LIMITS["wgtcatch.fact"])
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -3542,6 +3623,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "mcardq": check_mcardq, "linkonce": check_linkonce, "brewsend": check_brewsend, "optpick": check_optpick, "exportduo": check_exportduo,
           "printpage": check_printpage, "capswitch": check_capswitch, "bookprompt": check_bookprompt, "qaloop": check_qaloop, "pdfdrop": check_pdfdrop,
           "rcptfan": check_rcptfan, "snapstack": check_snapstack, "sheetask": check_sheetask, "cellgrid": check_cellgrid, "weekloop": check_weekloop,
+          "billq": check_billq, "billprompt": check_billprompt, "boardbuild": check_boardbuild, "pinhome": check_pinhome, "wgtcatch": check_wgtcatch,
           "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard,
           "zerodrop": check_zerodrop, "lolacup": check_lolacup, "milkfill": check_milkfill, "eggtummy": check_eggtummy, "scoopcheck": check_scoopcheck, "sunswitch": check_sunswitch, "cupday": check_cupday, "wetalarm": check_wetalarm, "jugrefs": check_jugrefs, "bottlecard": check_bottlecard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
