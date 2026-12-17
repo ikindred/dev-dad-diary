@@ -15,7 +15,7 @@ import re
 PLATFORMS = ("facebook", "instagram", "tiktok")
 KNOWN = PLATFORMS + ("youtube",)
 TIKTOK_LIMIT = 2200
-YOUTUBE_TITLE_LIMIT = 100  # Upload-Post answers HTTP 400 past this; publish.py trims at a word
+YOUTUBE_TITLE_LIMIT = 100  # Upload-Post answers HTTP 400 past this; publish.py cuts at a natural break
 INSTAGRAM_HASHTAG_LIMIT = 30
 HASHTAG = re.compile(r"#\w+")
 
@@ -86,7 +86,8 @@ def youtube_title_warnings(ep):
         return []
     where = "posts.youtube.title" if block(ep, "youtube") else "the title (YouTube's fallback)"
     return [f"{where} is {len(title)} characters, over YouTube's {YOUTUBE_TITLE_LIMIT}: "
-            "publish.py cuts it at a word and adds \"…\"; shorten it to choose the words yourself"]
+            "publish.py ends it at the last natural break and puts the full title atop the description; "
+            "shorten it to choose the words yourself"]
 
 
 def check_platform(name, entry):

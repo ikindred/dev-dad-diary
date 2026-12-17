@@ -616,19 +616,47 @@ def test_upload_post_fields_per_network():
     assert plain["privacyStatus"] == "public" and "thumbnail_url" not in plain and "youtube_description" not in plain
 
 
-def test_youtube_title_is_cut_at_a_word_under_100_characters():
-    prefix = "AI Dad Hack #26: "
-    long = prefix + "Ten minutes a night, Claude voice mode is my tutor and it quietly fixed our whole bedtime routine too"
-    cut = publish.youtube_title(long)
-    assert len(long) > 100 and len(cut) <= 100 and cut.endswith("…") and cut.startswith(prefix)
-    assert long.startswith(cut[:-1]) and long[len(cut) - 1] == " "  # ends on a whole word
-    assert publish.youtube_title("x" * 100) == "x" * 100 and "…" not in publish.youtube_title(prefix + "short")
-    giant = prefix + "y" * 120  # no word break after the prefix: cut mid-word, prefix kept
-    assert publish.youtube_title(giant) == giant[:99] + "…"
-    plain = "z" * 98 + " tail-end-word"  # no prefix
-    assert publish.youtube_title(plain) == "z" * 98 + "…"
-    fields = publish.upload_post_fields("youtube", {"title": long}, SETTINGS, None)
-    assert fields["title"] == fields["youtube_title"] == cut
+REAL_LONG_TITLES = {  # ep106-ep123 titles that YouTube refused (over 100 characters), and where they now end
+    "AI Dad Hack #6: One month na si baby, so I said her best moments out loud and Claude wrote her a letter":
+        "AI Dad Hack #6: One month na si baby",
+    "AI Dad Hack #7: Standup in five minutes, baby on one arm, so I said my update out loud and Claude made it three lines":
+        "AI Dad Hack #7: Standup in five minutes, baby on one arm",
+    "AI Dad Hack #8: Stuck on page 12 for a month, so I sent Claude a photo of the page and it quizzed me while she slept":
+        "AI Dad Hack #8: Stuck on page 12 for a month",
+    "AI Dad Hack #9: Our grocery list was everywhere, so I said it out loud and Claude sorted it by store section":
+        "AI Dad Hack #9: Our grocery list was everywhere",
+    "AI Dad Hack #12: Bigger diaper pack, cheaper? I asked Claude for the price per piece before the 12.12 sale":
+        "AI Dad Hack #12: Bigger diaper pack, cheaper?",
+    "AI Dad Hack #22: Five receipts, one real Excel file. Claude builds the baby-expense tracker with formulas":
+        "AI Dad Hack #22: Five receipts, one real Excel file.",
+    "AI Dad Hack #23: Nine bills, one Home Screen widget. Claude builds a bills board you see every unlock":
+        "AI Dad Hack #23: Nine bills, one Home Screen widget.",
+}
+
+
+def test_long_youtube_titles_end_at_the_last_natural_break():
+    for full, short in REAL_LONG_TITLES.items():
+        assert len(full) > 100 and publish.youtube_title(full) == short
+    assert publish.youtube_title("x" * 100) == "x" * 100
+    lesson = "Dad Lesson #3: Fever at night: what the pedia told us, and the one number to watch before you call " + "x" * 9
+    assert publish.youtube_title(lesson) == "Dad Lesson #3: Fever at night"  # ": " after the prefix, the prefix kept
+    commas = "AI Dad Hack #4: " + "one, " * 20  # only ", " breaks: the last one that fits
+    cut = publish.youtube_title(commas)
+    assert len(cut) <= 100 and cut.endswith("one") and commas.startswith(cut + ", ")
+    words = "AI Dad Hack #5: " + "word " * 30  # no break at all: ends on a whole word
+    cut = publish.youtube_title(words)
+    assert len(cut) <= 100 and cut.endswith("word") and words.startswith(cut + " ")
+
+
+def test_cut_youtube_title_puts_the_full_title_atop_the_description():
+    full, short = next(iter(REAL_LONG_TITLES.items()))
+    fields = publish.upload_post_fields("youtube", {"title": full, "caption": "Cap"}, SETTINGS, None)
+    assert fields["title"] == fields["youtube_title"] == short
+    assert fields["youtube_description"] == f"{full}\n\nCap"
+    alone = publish.upload_post_fields("youtube", {"title": full}, SETTINGS, None)
+    assert alone["youtube_description"] == full
+    kept = publish.upload_post_fields("youtube", {"title": "Short title", "caption": "Cap"}, SETTINGS, None)
+    assert kept["title"] == "Short title" and kept["youtube_description"] == "Cap"
 
 
 def test_scheduled_upload_post_stores_job_ids_per_network_and_names_the_publisher():
