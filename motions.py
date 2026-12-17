@@ -157,6 +157,29 @@ def _dictation(s, L):
     return num(s, "micAt", min(1.2, L * 0.15)), num(s, "sendAt", L * 0.86)
 
 
+def _clamped_lines(lines, L, floor, lead, share, per=0.02, cap=0.55):
+    """Prompt lines that wipe in no earlier than `floor` (recapflip, famprompt): max(floor, itemAt) for min(cap, per*len) s.
+    -> ((start, end, chars), last) or ([], floor) when there are no lines."""
+    if not lines:
+        return [], floor
+    ats = [max(floor, item_at(x, L, i, len(lines), lead, share)) for i, x in enumerate(lines)]
+    last = max(floor, max(a + min(cap, per * len(text_of(x))) for a, x in zip(ats, lines)))
+    return (min(ats), last, sum(len(text_of(x)) for x in lines)), last
+
+
+def _famprompt(s, L):
+    """famprompt (template 7904): the prompt's typing window and the work spinner's start (wAt)."""
+    g = num(s, "toggleAt", 1.2)
+    window, last = _clamped_lines(items(s, "prompt"), L, g + 1.3, g + 1.3, 0.45)
+    send = max(last + 0.1, num(s, "sendAt", last + 0.4))
+    return window, max(send + 0.3, num(s, "workAt", send + 0.6))
+
+
+def _tutorsay_said(s, L):
+    """tutorsay (template 7732): the spoken lines wipe in at itemAt(0.5, 0.4) for min(0.6, 0.025*len) s."""
+    return _lines_typed(items(s, "say"), L, 0.5, 0.4, lambda x: min(0.6, 0.025 * len(x)))
+
+
 # ---- per-component timing helpers (template formulas) ----
 
 def _voicenote_rec(s, L):
@@ -878,4 +901,61 @@ SOUND_MOTIONS = {
     "jugrefs": [M("fill", "jug", lambda s, L: [(a, a + 0.4) for a, _ in _beats(s, L, "refs", 0.8, 0.6)])],
     # bottlecard: four hearts float up on 1.4 s loops (9835)
     "bottlecard": [M("float", "hearts", lambda s, L: (1.0, L - 0.5, 1.4))],
+    # ---- ep124 (ChatGPT Skydive): soloclick, talkwave, sheetsnap, calslide, circlehint, holdup, usagejar ----
+    # soloclick: the cursor zooms 0.28 s to each click (10937); z's float up every 1.1 s (10942)
+    "soloclick": [M("scroll", "cursor", lambda s, L: [(c["at"] - 0.28, c["at"]) for c in items(s, "clicks")
+                                                      if isinstance(c, dict) and isinstance(c.get("at"), (int, float))]),
+                  M("float", "zs", lambda s, L: _loop(0.9, L - 0.6, 1.1))],
+    # talkwave: the voice waveform pulses from waveAt to the end (10966)
+    "talkwave": [M("wave", "bars", lambda s, L: _loop(num(s, "waveAt", L * 0.4), L - 0.3, 1.0))],
+    "sheetsnap": [],
+    "calslide": [],
+    # circlehint: the circle draws 0.7 s at circleAt, the arrow 0.4 s from +0.6 (11039-11040)
+    "circlehint": [M("draw", "circle", lambda s, L: (num(s, "circleAt", L * 0.45), num(s, "circleAt", L * 0.45) + 0.7)),
+                   M("draw", "arrow", lambda s, L: (num(s, "circleAt", L * 0.45) + 0.6, num(s, "circleAt", L * 0.45) + 1.0))],
+    # holdup: the countdown ring empties over `count` s from countAt (11058); the keycaps press 0.3 s apart (11070)
+    "holdup": [M("timer", "ring", lambda s, L: (num(s, "countAt", 0.6), num(s, "countAt", 0.6) + num(s, "count", 3), 1.0)),
+               M("typing", "keys", lambda s, L: (num(s, "keysAt", L * 0.8), num(s, "keysAt", L * 0.8) + 0.3 * len(items(s, "keys")),
+                                                 2 * len(items(s, "keys"))) if items(s, "keys") else [])],
+    # usagejar: the jar's level rises the whole scene (11087); the mic "listens in silence", so its rings stay quiet
+    "usagejar": [M("fill", "jar", lambda s, L: (0.3, 0.3 + max(1, L - 0.6)))],
+    # ---- ep125 (Notion family page): askloop, nlinkset, famprompt, pagebuild, shareedit ----
+    # askloop: the bubbles fly off sideways as the page lands (7852)
+    "askloop": [M("scroll", "bubbles", lambda s, L: (num(s, "pageAt", L * 0.6) - 0.2, num(s, "pageAt", L * 0.6) + 0.2) if items(s, "asks") else [])],
+    # nlinkset: the cable draws across the gap for 0.5 s at linkAt (7890)
+    "nlinkset": [M("draw", "cable", lambda s, L: (num(s, "linkAt", L * 0.62), num(s, "linkAt", L * 0.62) + 0.5))],
+    # famprompt: the prompt wipes in after the toggle (7924); the work spinner turns until the scene ends (7932)
+    "famprompt": [M("typing", "prompt", lambda s, L: _famprompt(s, L)[0]),
+                  M("timer", "spinner", lambda s, L: (_famprompt(s, L)[1], L, 1.0) if s.get("work") else [])],
+    "pagebuild": [],
+    # shareedit: the email types in over min(1.2, 0.06*len) s at emailAt (7982)
+    "shareedit": [M("typing", "email", lambda s, L: (num(s, "emailAt", 0.8), num(s, "emailAt", 0.8) + min(1.2, 0.06 * len(str(s.get("email", "")))),
+                                                     len(str(s.get("email", "")))) if s.get("email") else [])],
+    # ---- ep126 (voice mode tutor): learnq, waveicon, tutorsay, hushmode, recapflip ----
+    # learnq: the books drop onto the shelf (bounce.out) at their beats (7690)
+    "learnq": [M("drop", "books", lambda s, L: _drops(items(s, "books"), L, 0.7, 0.45))],
+    # waveicon: the sound-wave bars pulse every 0.8 s from waveAt + 0.6 (7720)
+    "waveicon": [M("wave", "bars", lambda s, L: _loop(num(s, "waveAt", L * 0.3) + 0.6, L - 0.4, 0.8))],
+    # tutorsay: the spoken lines wipe into the bubble (7743); the voice wave pulses until the last line is in (7744)
+    "tutorsay": [M("typing", "said", _tutorsay_said),
+                 M("wave", "voice", lambda s, L: _loop(0.4, max(0.5, _tutorsay_said(s, L)[1]) if items(s, "say") else 0.5, 0.5))],
+    # hushmode: z's float up every 2 s (7773); the voice bars run while the button is held (7786); the gear's speed
+    # slider slides 0.6 s at gearAt + 0.8 (7793)
+    "hushmode": [M("float", "zs", lambda s, L: _loop(0.6, L - 0.6, 2.0)),
+                 M("wave", "bars", lambda s, L: (num(s, "holdAt", L * 0.4) + 0.1, num(s, "holdAt", L * 0.4) + 1.8, 0.4)),
+                 M("scroll", "slider", lambda s, L: (num(s, "gearAt", L * 0.65) + 0.8, num(s, "gearAt", L * 0.65) + 1.4) if len(items(s, "gear")) > 1 else [])],
+    # recapflip: the recap prompt wipes into the text box after the flip (7813)
+    "recapflip": [M("typing", "prompt", lambda s, L: _clamped_lines(items(s, "prompt"), L, num(s, "flipAt", 1.0) + 0.4, num(s, "flipAt", 1.0) + 0.5, 0.35)[0])],
+    # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
+    # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
+    "eyeq": [],
+    "crossnap": [],
+    # eyelearn: the month ruler fills until the last step's beat (10581)
+    "eyelearn": [M("fill", "ruler", lambda s, L: (0.4, 0.4 + max(0.6, max(_item_ats(s, L, "steps", 0.8, 0.6) or [0]) - 0.4)))],
+    "foldpeek": [],
+    # whycheck: the hourglass sand drains until the last row's beat (10649)
+    "whycheck": [M("drain", "sand", lambda s, L: (0.3, 0.3 + max(0.5, max(_item_ats(s, L, "rows", 0.8, 0.6) or [0]))))],
+    "eyealarm": [],
+    "eyerefs": [],
+    "peekcard": [],
 }

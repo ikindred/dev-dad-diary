@@ -9,7 +9,7 @@ and it ticks a hardcoded `CLOCK_TYPES` list of 10 scene types. **Continuous moti
 numbers counting up, progress/budget bars filling, meters draining, typing, timers running, waveforms and mic pulses,
 doodles drawing themselves, phones ringing, feeds scrolling, bottles filling, hearts floating up.
 There are 191 scene types in `scenes.SCENE_TYPES`, and most of them have at least one of these motions.
-*Corrected 2026-12-17:* there are 228 (`len(scenes.SCENE_TYPES)` at 2634c20).
+*Corrected 2026-12-17:* there are 228 (`len(scenes.SCENE_TYPES)` at 2634c20), 253 after the rebase onto 95aaa17 (ep124, ep125, ep126 and ep213 added 25).
 
 ## Goal
 Every motion of every component has its own sound, and that is **enforced**, so a new component can't ship silent.
