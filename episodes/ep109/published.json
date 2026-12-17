@@ -14,7 +14,8 @@
     }
   },
   "storage_path": "ep109/ep109.mp4",
-  "uploaded_at": "2026-12-09T22:27:00+00:00",
-  "deleted_at": "2026-12-13T19:52:57+00:00",
-  "delete_after": "2026-12-12T22:27:28Z"
+  "uploaded_at": "2026-12-17T16:36:56+00:00",
+  "deleted_at": null,
+  "delete_after": "2026-12-12T22:27:28Z",
+  "thumbnail_path": "ep109/ep109-thumbnail.jpg"
 }
