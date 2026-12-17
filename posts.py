@@ -15,6 +15,7 @@ import re
 PLATFORMS = ("facebook", "instagram", "tiktok")
 KNOWN = PLATFORMS + ("youtube",)
 TIKTOK_LIMIT = 2200
+YOUTUBE_TITLE_LIMIT = 100  # Upload-Post answers HTTP 400 past this; publish.py trims at a word
 INSTAGRAM_HASHTAG_LIMIT = 30
 HASHTAG = re.compile(r"#\w+")
 
@@ -54,7 +55,7 @@ def validate(ep):
     """-> (errors, warnings). Errors stop the build; warnings are shown and never block."""
     posts = ep.get("posts")
     if posts is None:
-        return [], []
+        return [], youtube_title_warnings(ep)
     if not isinstance(posts, dict):
         return ["posts must be an object keyed by platform"], []
     errors, warnings = [], []
@@ -74,7 +75,18 @@ def validate(ep):
         count = len(HASHTAG.findall(platform_text(ep, "instagram")))
         if count > INSTAGRAM_HASHTAG_LIMIT:
             warnings.append(f"instagram has {count} hashtags, over the {INSTAGRAM_HASHTAG_LIMIT} limit")
-    return errors, warnings
+    return errors, warnings + youtube_title_warnings(ep)
+
+
+def youtube_title_warnings(ep):
+    if not block(ep, "youtube") and not isinstance(ep.get("title"), str):
+        return []
+    title = youtube(ep)[0]
+    if len(title) <= YOUTUBE_TITLE_LIMIT:
+        return []
+    where = "posts.youtube.title" if block(ep, "youtube") else "the title (YouTube's fallback)"
+    return [f"{where} is {len(title)} characters, over YouTube's {YOUTUBE_TITLE_LIMIT}: "
+            "publish.py cuts it at a word and adds \"…\"; shorten it to choose the words yourself"]
 
 
 def check_platform(name, entry):

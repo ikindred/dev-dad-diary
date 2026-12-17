@@ -70,6 +70,9 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
    specific comment question, then "And follow the diary." No next-episode tease. Caption: one or two short lines,
    then the prompt. Kyra is a girl (she/her); the mom is drawn as a woman (`"look": "woman"` where a type has it).
    Prices are labeled estimates. Food: food-safety words where cooking or leftovers appear.
+   **YouTube title:** keep `posts.youtube.title` (or `title`, when there is no youtube block) under 100 characters.
+   YouTube rejects longer titles (Upload-Post HTTP 400). `build.py` warns past 100, and `publish.py` cuts at a word
+   with "…" (keeping "AI Dad Hack #N:" whole) only as a safety net.
    **Sound effects (every episode):** after the scenes and beats are final, run
    `python3 scripts/sfx_from_beats.py epNNN --write` (needs the voice takes, so after the first build/voice step). It gives
    every on-screen beat its own sound, every motion in `motions.SOUND_MOTIONS` a cue train (count blips, typing keys,
