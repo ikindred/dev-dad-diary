@@ -297,9 +297,12 @@ def upload_post_headers(settings, content_type=None):
 
 def upload_post_json(raw):
     try:
-        return json.loads(raw)
+        reply = json.loads(raw)
     except ValueError:
-        raise RuntimeError("upload-post: unreadable reply") from None
+        reply = None
+    if not isinstance(reply, dict):
+        raise RuntimeError("upload-post: unreadable reply")
+    return reply
 
 
 def upload_post_fields(service, episode, settings, thumb_url):
@@ -327,6 +330,8 @@ def upload_post(service, ep, episode, video_url, thumb_url, when, settings):
     body = {"user": settings["user"], "platform": [service], "video": video_url, "external_id": f"{ep}-{service}",
             **upload_post_fields(service, episode, settings, thumb_url), **timing}
     headers = upload_post_headers(settings, "application/json")
+    if when != NOW:  # a retried request (timeout, crash before state is saved) replays the first job, not a new one
+        headers = {**headers, "Idempotency-Key": f"{ep}-{service}-{timing['scheduled_date']}"}
     _, raw = http("POST", f"{UPLOAD_POST_API}/upload", headers, json.dumps(body, ensure_ascii=False).encode(), 120)
     reply = upload_post_json(raw)
     job = reply.get("job_id") if when != NOW else reply.get("request_id")
@@ -352,7 +357,8 @@ def wait_for_upload(service, request_id, settings):
             continue
         if reply.get("status") not in UPLOAD_POST_DONE:
             continue
-        result = next((r for r in reply.get("results") or [] if r.get("platform") == service), {})
+        results = reply.get("results") if isinstance(reply.get("results"), list) else []
+        result = next((r for r in results if isinstance(r, dict) and r.get("platform") == service), {})
         if reply["status"] == "failed" or result.get("success") is False:
             raise RuntimeError(f"upload-post: {result.get('message') or reply['status']}")
         return True
@@ -497,7 +503,10 @@ def publish(ep, video, when=None):
     to_buffer, problems = prepare_buffer(ep, url, buffer_services) if buffer_services else (None, {})
     thumb_url = None
     if routes.get("youtube") == "upload-post" and "youtube" in plan:
-        state, thumb_url = upload_thumbnail(ep, video, state)
+        try:
+            state, thumb_url = upload_thumbnail(ep, video, state)
+        except RuntimeError:  # the Short still posts, with YouTube's own cover
+            notes = [*notes, "YouTube cover not set (thumbnail upload failed)"]
 
     def post_to(service, moment):
         if routes[service] == "buffer":

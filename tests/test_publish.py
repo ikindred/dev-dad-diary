@@ -46,6 +46,7 @@ class World:
         self.bucket_exists, self.moment = bucket_exists, NOW
         self.asset_replies = list(asset_replies or [(200, {"id": "asset-1", "status": "ready"})])
         self.status_replies = list(status_replies or [])
+        self.upload_post_headers, self.upload_post_raw, self.fail_thumbnail = [], None, False
         self.env = dict(env or {})
         os.environ.update(self.env)
         self.tmp = tempfile.TemporaryDirectory()
@@ -75,6 +76,9 @@ class World:
 
     def upload_post_http(self, method, url, headers, body):
         assert headers["Authorization"] == "Apikey UP-KEY"
+        self.upload_post_headers.append(headers)
+        if self.upload_post_raw is not None and method == "POST":
+            return 200, self.upload_post_raw
         if method == "GET":  # status poll: ?request_id=req-<service>
             service = url.rsplit("req-", 1)[1]
             reply = self.status_replies.pop(0) if self.status_replies else {"status": "completed"}
@@ -97,6 +101,8 @@ class World:
             self.bucket_exists = True
             return 200, b"{}"
         if "/storage/v1/object/" in url:
+            if self.fail_thumbnail and url.endswith("-thumbnail.jpg"):
+                raise RuntimeError("POST proj.supabase.co: HTTP 500 boom")
             if not self.bucket_exists:
                 raise RuntimeError('POST proj.supabase.co: HTTP 400 {"error":"Bucket not found","code":"NoSuchBucket"}')
             return 200, b"{}"
@@ -712,6 +718,41 @@ def test_switching_routes_never_reposts_a_network_already_published():
         world.close()
     assert list(uploads) == ["youtube"] and set(posts) == {"facebook", "instagram", "tiktok", "youtube"}
     assert posts["facebook"]["via"] == "buffer"
+
+
+def test_scheduled_requests_carry_an_idempotency_key_and_now_requests_do_not():
+    world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP})
+    try:
+        publish.publish("ep01", world.video)
+        scheduled = world.upload_post_headers[0]
+        world.add_episode("ep02")
+        publish.publish("ep02", world.video, publish.NOW)
+        now_post = world.upload_post_headers[1]
+    finally:
+        world.close()
+    assert scheduled["Idempotency-Key"] == "ep01-youtube-2026-12-04T10:00:00Z" and "Idempotency-Key" not in now_post
+
+
+def test_an_unexpected_upload_post_reply_is_that_networks_failure_not_a_crash():
+    for raw in (b"[]", b"null", b"<html>"):
+        world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP})
+        try:
+            world.upload_post_raw = raw
+            code, sent = publish.publish("ep01", world.video), world.sent[0]
+        finally:
+            world.close()
+        assert code == 1 and "Failed youtube: upload-post: unreadable reply" in sent, raw
+
+
+def test_a_failed_thumbnail_upload_still_posts_the_short_with_a_note():
+    world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP})
+    try:
+        (world.root / "ep01-thumbnail.jpg").write_bytes(b"jpg")
+        world.fail_thumbnail = True
+        code, body, sent = publish.publish("ep01", world.video), world.uploads()["youtube"], world.sent[0]
+    finally:
+        world.close()
+    assert code == 0 and "thumbnail_url" not in body and "YouTube cover not set" in sent
 
 
 def test_legacy_posts_without_via_are_listed_as_buffer():

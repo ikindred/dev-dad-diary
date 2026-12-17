@@ -75,6 +75,9 @@ Add the new names to `.env.example`, `publish.yml` env, and the README secrets l
 - **One request per network**, not one multi-platform request: every network has its own slot (schedule.json) and its
   own text, and per-network state keeps reruns idempotent. Set `external_id = f"{ep}-{service}"` as a label for
   tracing (it does not dedupe; see Corrected above). `published.json` stays the double-post guard, as with Buffer.
+  Scheduled requests also send `Idempotency-Key: {ep}-{service}-{scheduled_date}`, so a request retried after a timeout
+  or a crash before `published.json` is saved replays the first job. "Now" requests send none: a replayed failed job
+  would block a retry for 24 hours.
 - `when == "now"` → no `scheduled_date`, `async_upload=true`, then poll the status. `dueAt` = now.
   **Added 2026-12-17:** a status call that errors is retried, and a job still unfinished after the last poll is
   recorded with `"status": "processing"` (summary: `(upload-post, still processing)`) instead of failing: it was
