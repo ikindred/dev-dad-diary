@@ -587,6 +587,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep210 (Dad Lesson #10, umbilical cord care) | `stumphook`, `cordworry`, `airfold`, `spongebath`, `stumpdays`, `navelalarm`, `kitrefs`, `navelcard` |
 | ep211 (Dad Lesson #11, teething myths) | `toothmyth`, `droolbib`, `toothtime`, `nocause`, `gumsigns`, `coolring`, `toothalarm`, `toothrefs`, `smilecard` |
 | ep212 (Dad Lesson #12, water before six months) | `zerodrop`, `lolacup`, `milkfill`, `eggtummy`, `scoopcheck`, `sunswitch`, `cupday`, `wetalarm`, `jugrefs`, `bottlecard` |
+| ep213 (Dad Lesson #13, crossed eyes / duling) | `eyeq`, `crossnap`, `eyelearn`, `foldpeek`, `whycheck`, `eyealarm`, `eyerefs`, `peekcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -3510,6 +3511,107 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 
 ```json
 {"id": "pedia", "type": "smilecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+#### `eyeq`: question hook: a tag, the ask, big googly eyes drift into a cross and back, a "?" bobs, a label, a note
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters, optional. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `label` | Up to 30, optional. |
+| `note` | Up to 32, optional; slams at `noteAt`. |
+
+```json
+{"id": "hook", "type": "eyeq", "tag": "EYE CHECK", "ask": "Duling ba *si baby?*", "label": "Madalas na tawag: duling", "note": "Kadalasan, normal sa simula", "noteAt": "c1", "captions": ["Napansin mo bang nagdu-duling minsan ang newborn mo?", "Kadalasan, normal 'yan. Pero alamin ang three things."]}
+```
+
+#### `crossnap`: a living room by a lamp, a mom (woman) with a "?" bubble beside a dad (man) holding the baby whose eyes cross for a moment, a magnifier
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The baby's name tag, up to 12. |
+| `chip` | Mom's line, up to 32, at `chipAt`. |
+| `stop` | The dad's chip, up to 28, at `stopAt`. |
+
+```json
+{"id": "kyra", "type": "crossnap", "name": "Kyra", "chip": "Mommy: \"Duling ba siya?\"", "chipAt": "c1", "stop": "Teka, research muna", "stopAt": "c1+1.6", "captions": ["Karga ko si Kyra, biglang nag-cross ang eyes niya.", "Tanong ni misis, duling ba siya? So nag-research ako."]}
+```
+
+#### `eyelearn`: two eyes wobble out of line over a month ruler that fills, then line up on a star; step chips tick in
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `steps` | 1 to 3 `{"text", "at"}`, text up to 30. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "normal", "type": "eyelearn", "title": "Normal sa *simula*", "steps": [{"text": "Paminsan-minsang nagku-cross", "at": "c0+1"}, {"text": "Natututo pang sabay ang mata", "at": "c1"}, {"text": "Dapat kumokonti by 2–3 months", "at": "c2"}], "src": "AAP · AboutKidsHealth · NHS", "captions": ["First: sa first few months, normal ang paminsan-minsang pag-cross ng eyes.", "Natututo pa si baby gamitin ang dalawang mata nang sabay.", "AAP says dapat nawawala na 'yan by two to three months."]}
+```
+
+#### `foldpeek`: a baby face with a wide nose bridge and skin folds looks cross-eyed; a magnifier lifts the folds to show straight eyes
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `look` | The before tag, up to 20. |
+| `real` | The after tag, up to 20, at `realAt`. |
+| `why` | Up to 34, optional, at `whyAt`. |
+| `src` | Up to 44, optional. |
+
+```json
+{"id": "folds", "type": "foldpeek", "title": "Minsan, *mukha* lang", "look": "Mukhang duling", "real": "Diretso pala", "realAt": "c1", "why": "Malapad na ilong + skin folds", "whyAt": "c1+1.6", "src": "AAP · AboutKidsHealth · Cleveland Clinic", "captions": ["Second: minsan, mukhang duling lang.", "Wide nose bridge o skin folds can make straight eyes look crossed.", "Habang lumalaki si baby, karaniwang nawawala 'yan."]}
+```
+
+#### `whycheck`: two eyes send signals to a doodle brain, one turns and its signal fades; an hourglass gets an X; numbered rows flip in
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `rows` | 1 to 3 `{"text", "at"}`, text up to 40. |
+| `src` | Up to 30, optional. |
+
+```json
+{"id": "why", "type": "whycheck", "title": "Bakit *hindi* hintayin?", "rows": [{"text": "Totoong duling: malabong kusang mawala", "at": "c0+1"}, {"text": "Puwedeng mag-lazy eye", "at": "c1"}, {"text": "Mas maaga ma-check, mas maganda", "at": "c2"}], "src": "NHS · MedlinePlus · AAP", "captions": ["Third: ang totoong duling, unlikely mawala nang kusa.", "Puwedeng i-ignore ng brain ang isang mata. Tawag diyan, lazy eye.", "Mas maaga, mas maganda. Chine-check ni pedia ito sa well-baby visits."]}
+```
+
+#### `eyealarm`: red flags: a teal bar with a blinking eye, rows with moving icons (`cal`, `eyes`, `toy`), a source, a red card
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `label` | The bar, up to 20 (default KAUSAPIN SI PEDIA). |
+| `rows` | 1 to 3 `{"icon", "text", "at"}`, text up to 36. |
+| `src` | Up to 26, optional. |
+| `er / erLabel / erSrc` | The red card, up to 40 / 20 / 26, at `erAt`. |
+
+```json
+{"id": "flags", "type": "eyealarm", "title": "Kailan *si pedia?*", "label": "KAUSAPIN SI PEDIA", "rows": [{"icon": "cal", "text": "Duling pa rin after 3 months", "at": "c0+1"}, {"icon": "eyes", "text": "Laging duling, kahit anong edad", "at": "c1"}, {"icon": "toy", "text": "3 months, 'di sinusundan ang laruan", "at": "c1+1.8"}], "src": "NHS · AAP", "er": "Puti o grayish na kulay sa pupil", "erLabel": "PEDIA AGAD", "erSrc": "AAP · AboutKidsHealth", "erAt": "c2", "captions": ["Kausapin si pedia: duling after three months, kahit paminsan-minsan,", "laging duling, o by three months, 'di sumusunod sa gumagalaw na laruan.", "White or grayish na kulay sa pupil? Pedia agad."]}
+```
+
+#### `eyerefs`: sources: an eye chart whose rows light up as each numbered source slides in with a tick, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 5 `{"name", "sub", "at"}`, name up to 18, sub up to 20. |
+| `chip` | Up to 28, optional, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "eyerefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.5"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+1"}, {"name": "AboutKidsHealth", "sub": "cross-check", "at": "c1+1.5"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+2"}], "chip": "📌 Links nasa description", "chipAt": "c1+2.6", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, MedlinePlus, plus two hospital cross-checks. Links nasa description."]}
+```
+
+#### `peekcard`: the closing teal card; the baby peeks over a blanket, her eyes follow a little star together, she blinks
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "peekcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 
 #### `zerodrop`: bold-number hook: a water glass drains to empty, a big number slams in with its label, a note

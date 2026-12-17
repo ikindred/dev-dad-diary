@@ -1,0 +1,321 @@
+{
+  "number": 213,
+  "title": "Dad Lesson #13: Duling ba si baby?",
+  "series": "dl",
+  "seriesNumber": 13,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Duling ba *si baby?*",
+    "note": "Dad research · AAP, NHS"
+  },
+  "caption": "Napansin mong nagdu-duling minsan si baby? Hinanap ko ang sinasabi ng AAP, NHS at iba pang health sources: kailan normal, bakit minsan mukhang duling lang, at kailan dapat kausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Infant Vision Development: https://www.healthychildren.org/English/ages-stages/baby/Pages/Babys-Vision-Development.aspx\n- AAP HealthyChildren.org, Warning Signs of Vision Problems: https://www.healthychildren.org/English/health-issues/conditions/eyes/Pages/Warning-Signs-of-Vison-Problems-in-Children.aspx\n- AAP HealthyChildren.org, Eye Problems in Children: https://www.healthychildren.org/English/health-issues/conditions/eyes/pages/Specific-Eye-Problems.aspx\n- NHS, Squint: https://www.nhs.uk/conditions/squint/\n- MedlinePlus, Strabismus: https://medlineplus.gov/ency/article/001004.htm\n- AboutKidsHealth (SickKids), Eye conditions in your baby: https://www.aboutkidshealth.ca/eye-conditions-in-your-baby\n- Cleveland Clinic, Newborn cross-eyed: https://health.clevelandclinic.org/newborn-cross-eyed\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c1+1.6", 0.4],
+    ["whoosh", "normal-0.15", 0.3],
+    ["pop", "normal.c0+1", 0.4],
+    ["pop", "normal.c1", 0.4],
+    ["pop", "normal.c2", 0.4],
+    ["whoosh", "folds-0.15", 0.3],
+    ["pop", "folds.c1", 0.4],
+    ["pop", "folds.c1+1.6", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+1", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0+1", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["rattle", "flags.c1+1.8", 0.75],
+    ["rattle", "flags.c1+2.4", 0.55],
+    ["pop", "flags.c2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["pop", "sources.c1+1.5", 0.4],
+    ["pop", "sources.c1+2", 0.4],
+    ["ding", "sources.c1+2.6", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["pop", "pedia.c1", 0.4],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-17",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Infant Vision Development",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Babys-Vision-Development.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Warning Signs of Vision Problems in Infants & Children",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/eyes/Pages/Warning-Signs-of-Vison-Problems-in-Children.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Eye Problems in Children & How They're Treated",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/eyes/pages/Specific-Eye-Problems.aspx"
+      },
+      {
+        "title": "NHS: Squint",
+        "url": "https://www.nhs.uk/conditions/squint/"
+      },
+      {
+        "title": "NIH MedlinePlus: Strabismus",
+        "url": "https://medlineplus.gov/ency/article/001004.htm"
+      },
+      {
+        "title": "AboutKidsHealth (SickKids): Eye conditions in your baby (cross-check)",
+        "url": "https://www.aboutkidshealth.ca/eye-conditions-in-your-baby"
+      },
+      {
+        "title": "Cleveland Clinic: Is it normal for a newborn to be cross-eyed? (cross-check)",
+        "url": "https://health.clevelandclinic.org/newborn-cross-eyed"
+      }
+    ],
+    "claims": [
+      "1. In the first months, a newborn's eyes may sometimes wander or cross, and that is normal [AAP Infant Vision Development: \"a newborn's eyes may occasionally 'wander,' cross or move randomly\"; AboutKidsHealth: eyes \"may move independently of each other, and this is perfectly normal\"; NHS Squint: in babies under 3 months, squints that come and go are common]",
+      "2. Baby is still learning to use both eyes together [AAP Infant Vision Development: \"It can take a little time for babies to learn how to use both eyes together\"; Cleveland Clinic: eyes learning to focus, muscles not yet coordinated]",
+      "3. It should be fading by two to three months [AAP Infant Vision Development: \"This random movement should be going away by 2 to 3 months of age\"; AboutKidsHealth: should resolve by three months]",
+      "4. A wide nose bridge or skin folds at the inner corners can make straight eyes look crossed, and this fades as baby grows [AAP Eye Problems (pseudostrabismus): \"Caused by a wide nasal bridge or extra folds of skin between the nose and eye. The eyes only appear cross-eyed\"; AboutKidsHealth: \"As the baby grows, the folds will retract and the eyes will look more even\"; Cleveland Clinic: skin folds become less prominent as baby grows]",
+      "5. A true squint is unlikely to go away on its own [NHS Squint: \"unlikely to get better on its own\"]",
+      "6. The brain can start to ignore one eye: lazy eye [NHS Squint: lazy eye, where the brain ignores signals from the affected eye; MedlinePlus: amblyopia; AAP Eye Problems: lazy eye often caused by misaligned eyes]",
+      "7. Checking early is better; eyes are checked at well-baby visits [AAP Eye Problems: \"Early detection and treatment is so important\"; AAP recommends eye exams from the newborn period and at all well-child visits; MedlinePlus: \"Strabismus should be evaluated promptly\"]",
+      "8. Kausapin si pedia if still crossing after three months, even now and then [NHS Squint: get advice if your child is older than 3 months and has a squint that comes and goes; AboutKidsHealth: persistent problems after three months to the provider; AAP Warning Signs: after 4 months regular crossing not normal]. The more cautious three months is used",
+      "9. Kausapin si pedia if crossing all the time [NHS Squint: get advice if a squint is there all the time; Cleveland Clinic: crossing lasting more than a few seconds at a time]",
+      "10. Kausapin si pedia if by three months she doesn't follow a moving toy [AAP Warning Signs: by 3 months babies should follow a moving toy with their eyes]",
+      "11. Pedia agad for a white or grayish color in the pupil [AAP Warning Signs: \"White or grayish white color in the pupil\"; AboutKidsHealth: any baby with a white pupil or white glow should see an ophthalmologist]",
+      "12. Left out on purpose: treatments (glasses, patches, surgery), home tests, causes and myths; the Kyra beat claims nothing about her eyes beyond one moment",
+      "13. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-17",
+      "result": "PASS after three fixes, all applied. A separate agent that did not write the episode fetched AAP HealthyChildren.org (Infant Vision Development, Warning Signs of Vision Problems, Eye Problems in Children), NHS Squint, MedlinePlus Strabismus, AboutKidsHealth 'Eye conditions in your baby' and Cleveland Clinic 'newborn cross-eyed', and checked every narration line, all on-screen text and source chips, the post caption and all 13 claims. Fixed on screen: 'malabong kusang mawala' (NHS: 'unlikely to get better on its own', not 'never'), 'Laging duling, kahit anong edad' (NHS 'a squint all the time'; 'kahit kailan' could read as every brief crossing), 'Dapat nawawala na by 2-3 months' (AAP: 'should be going away'). Confirmed: occasional crossing in the first months is normal and fades by two to three months (AAP, AboutKidsHealth, NHS); the cautious three-month line (NHS, AboutKidsHealth) over AAP's four months and Cleveland Clinic's six; pseudostrabismus from a wide nasal bridge or skin folds that fade as baby grows (AAP, AboutKidsHealth, Cleveland Clinic); brain suppression and lazy eye (NHS, MedlinePlus); eye checks at every well-child visit (AAP); not following a moving toy by three months (AAP); a white or grayish pupil (AAP Warning Signs, AboutKidsHealth: see an ophthalmologist) as 'pedia agad'. No treatments, doses, home tests or diagnosis; numbers spoken as English words; she/her for Kyra; disclaimer said once; ends with the comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "eyeq",
+      "tag": "EYE CHECK",
+      "ask": "Duling ba *si baby?*",
+      "label": "Madalas na tawag: duling",
+      "note": "Kadalasan, normal sa simula",
+      "noteAt": "c1",
+      "captions": [
+        "Napansin mo bang nagdu-duling minsan ang newborn mo?",
+        "Kadalasan, normal 'yan. Pero alamin ang three things."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "crossnap",
+      "name": "Kyra",
+      "chip": "Mommy: \"Duling ba siya?\"",
+      "chipAt": "c1",
+      "stop": "Teka, research muna",
+      "stopAt": "c1+1.6",
+      "captions": [
+        "Karga ko si Kyra, biglang nag-cross ang eyes niya.",
+        "Tanong ni misis, duling ba siya? So nag-research ako."
+      ]
+    },
+    {
+      "id": "normal",
+      "type": "eyelearn",
+      "title": "Normal sa *simula*",
+      "steps": [
+        {
+          "text": "Paminsan-minsang nagku-cross",
+          "at": "c0+1"
+        },
+        {
+          "text": "Natututo pang sabay ang mata",
+          "at": "c1"
+        },
+        {
+          "text": "Dapat kumokonti by 2–3 months",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · AboutKidsHealth · NHS",
+      "captions": [
+        "First: sa first few months, normal ang paminsan-minsang pag-cross ng eyes.",
+        "Natututo pa si baby gamitin ang dalawang mata nang sabay.",
+        "AAP says dapat nawawala na 'yan by two to three months."
+      ]
+    },
+    {
+      "id": "folds",
+      "type": "foldpeek",
+      "title": "Minsan, *mukha* lang",
+      "look": "Mukhang duling",
+      "real": "Diretso pala",
+      "realAt": "c1",
+      "why": "Malapad na ilong + skin folds",
+      "whyAt": "c1+1.6",
+      "src": "AAP · AboutKidsHealth · Cleveland Clinic",
+      "captions": [
+        "Second: minsan, mukhang duling lang.",
+        "Wide nose bridge o skin folds can make straight eyes look crossed.",
+        "Habang lumalaki si baby, karaniwang nawawala 'yan."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "whycheck",
+      "title": "Bakit *hindi* hintayin?",
+      "rows": [
+        {
+          "text": "Totoong duling: malabong kusang mawala",
+          "at": "c0+1"
+        },
+        {
+          "text": "Puwedeng mag-lazy eye",
+          "at": "c1"
+        },
+        {
+          "text": "Mas maaga ma-check, mas maganda",
+          "at": "c2"
+        }
+      ],
+      "src": "NHS · MedlinePlus · AAP",
+      "captions": [
+        "Third: ang totoong duling, unlikely mawala nang kusa.",
+        "Puwedeng i-ignore ng brain ang isang mata. Tawag diyan, lazy eye.",
+        "Mas maaga, mas maganda. Chine-check ni pedia ito sa well-baby visits."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "eyealarm",
+      "title": "Kailan *si pedia?*",
+      "label": "KAUSAPIN SI PEDIA",
+      "rows": [
+        {
+          "icon": "cal",
+          "text": "Duling pa rin after 3 months",
+          "at": "c0+1"
+        },
+        {
+          "icon": "eyes",
+          "text": "Laging duling, kahit anong edad",
+          "at": "c1"
+        },
+        {
+          "icon": "toy",
+          "text": "3 months, 'di sinusundan ang laruan",
+          "at": "c1+1.8"
+        }
+      ],
+      "src": "NHS · AAP",
+      "er": "Puti o grayish na kulay sa pupil",
+      "erLabel": "PEDIA AGAD",
+      "erSrc": "AAP · AboutKidsHealth",
+      "erAt": "c2",
+      "captions": [
+        "Kausapin si pedia: duling after three months, kahit paminsan-minsan,",
+        "laging duling, o by three months, 'di sumusunod sa gumagalaw na laruan.",
+        "White or grayish na kulay sa pupil? Pedia agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "eyerefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+1"
+        },
+        {
+          "name": "AboutKidsHealth",
+          "sub": "cross-check",
+          "at": "c1+1.5"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c1+2.6",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, MedlinePlus, plus two hospital cross-checks. Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "peekcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

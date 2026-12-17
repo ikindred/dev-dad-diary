@@ -42,6 +42,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "stumphook", "cordworry", "airfold", "spongebath", "stumpdays", "navelalarm", "kitrefs", "navelcard",
                "toothmyth", "droolbib", "toothtime", "nocause", "gumsigns", "coolring", "toothalarm", "toothrefs", "smilecard",
                "zerodrop", "lolacup", "milkfill", "eggtummy", "scoopcheck", "sunswitch", "cupday", "wetalarm", "jugrefs", "bottlecard",
+               "eyeq", "crossnap", "eyelearn", "foldpeek", "whycheck", "eyealarm", "eyerefs", "peekcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
@@ -263,6 +264,14 @@ REQUIRED = {
     "wetalarm": ["rows"],
     "jugrefs": ["refs", "checked"],
     "bottlecard": ["tag", "lines"],
+    "eyeq": ["ask"],
+    "crossnap": ["name"],
+    "eyelearn": ["steps"],
+    "foldpeek": ["look", "real"],
+    "whycheck": ["rows"],
+    "eyealarm": ["rows"],
+    "eyerefs": ["refs", "checked"],
+    "peekcard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -575,6 +584,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "wetalarm.er": 48, "wetalarm.erLabel": 20, "wetalarm.erSrc": 26,
     "jugrefs.headline": 30, "jugrefs.refs": (1, 5), "jugrefs.name": 18, "jugrefs.sub": 20, "jugrefs.chip": 28,
     "bottlecard.tag": 20, "bottlecard.lines": (1, 3), "bottlecard.line": 52,
+    "eyeq.tag": 22, "eyeq.ask": 24, "eyeq.label": 30, "eyeq.note": 32,
+    "crossnap.name": 12, "crossnap.chip": 32, "crossnap.stop": 28,
+    "eyelearn.title": 24, "eyelearn.steps": (1, 3), "eyelearn.text": 30, "eyelearn.src": 40,
+    "foldpeek.title": 24, "foldpeek.look": 20, "foldpeek.real": 20, "foldpeek.why": 34, "foldpeek.src": 44,
+    "whycheck.title": 26, "whycheck.rows": (1, 3), "whycheck.text": 40, "whycheck.src": 30,
+    "eyealarm.title": 30, "eyealarm.label": 20, "eyealarm.rows": (1, 3), "eyealarm.text": 36, "eyealarm.src": 26,
+    "eyealarm.er": 40, "eyealarm.erLabel": 20, "eyealarm.erSrc": 26,
+    "eyerefs.headline": 30, "eyerefs.refs": (1, 5), "eyerefs.name": 18, "eyerefs.sub": 20, "eyerefs.chip": 28,
+    "peekcard.tag": 20, "peekcard.lines": (1, 3), "peekcard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -3797,6 +3815,81 @@ def check_bottlecard(scene, c):
     c.text(scene, "tag", "", LIMITS["bottlecard.tag"])
     _items(scene, c, "lines", LIMITS["bottlecard.lines"], LIMITS["bottlecard.line"], "*amber* markup")
 
+
+# ---------- Dad Lesson #13 (ep213, crossed eyes / duling): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----------
+EYE_FLAG_ICONS = ("cal", "eyes", "toy")
+
+
+def check_eyeq(scene, c):
+    """Question hook: a tag, the ask, a big pair of googly eyes that drift in and out of a cross while a "?" bobs; a
+    label and a note chip at noteAt."""
+    for k in ("tag", "label", "note"):
+        c.text(scene, k, "", LIMITS["eyeq." + k], required=False)
+    c.text(scene, "ask", "", LIMITS["eyeq.ask"])
+
+
+def check_crossnap(scene, c):
+    """The dad moment: a living room by a lamp, a dad (man) holds the baby (bow, name tag) whose eyes cross for a moment;
+    a mom (woman, long hair) leans in with a "?" bubble; a mom chip at chipAt, then a magnifier and a dad chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["crossnap.name"])
+    for k in ("chip", "stop"):
+        c.text(scene, k, "", LIMITS["crossnap." + k], required=False)
+
+
+def check_eyelearn(scene, c):
+    """Normal at first: two doodle eyes on strings wobble out of line, then a month ruler (0 to 3) fills and they line up
+    on a little star; step chips tick in; a source line."""
+    c.text(scene, "title", "", LIMITS["eyelearn.title"], required=False)
+    _tq_rows(scene, c, "steps", "eyelearn")
+    c.text(scene, "src", "", LIMITS["eyelearn.src"], required=False)
+
+
+def check_foldpeek(scene, c):
+    """Only looks crossed: a baby face with a wide nose bridge and inner-corner folds, a "look" tag; a magnifier slides
+    over and shows the eyes straight with a green tick at realAt (real tag); a why chip at whyAt; a source line."""
+    for k in ("title", "why", "src"):
+        c.text(scene, k, "", LIMITS["foldpeek." + k], required=False)
+    c.text(scene, "look", "", LIMITS["foldpeek.look"])
+    c.text(scene, "real", "", LIMITS["foldpeek.real"])
+
+
+def check_whycheck(scene, c):
+    """Why not wait: two eyes send signal lines to a doodle brain, one eye turns and its line fades to dashes (lazy eye);
+    an hourglass with a coral X; numbered rows flip in; a source line."""
+    c.text(scene, "title", "", LIMITS["whycheck.title"], required=False)
+    _tq_rows(scene, c, "rows", "whycheck")
+    c.text(scene, "src", "", LIMITS["whycheck.src"], required=False)
+
+
+def check_eyealarm(scene, c):
+    """Red flags: a teal "kausapin si pedia" bar with a blinking eye; rows slide in, each with a moving icon (a calendar
+    page with a 3, two eyes that cross, a rattle that swings while the eyes stay put); a source; a red "pedia agad" card."""
+    for k in ("title", "label", "src", "er", "erLabel", "erSrc"):
+        c.text(scene, k, "", LIMITS["eyealarm." + k], required=False)
+    _tq_rows(scene, c, "rows", "eyealarm", EYE_FLAG_ICONS)
+
+
+def check_eyerefs(scene, c):
+    """The sources scene: "Hindi hula." headline; a "MGA PINAGBATAYAN · checked MM/YYYY" tag; an eye chart whose rows light
+    up as each numbered source slides into the list with a tick; a chip."""
+    c.text(scene, "headline", "", LIMITS["eyerefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["eyerefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["eyerefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["eyerefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["eyerefs.chip"], required=False)
+
+
+def check_peekcard(scene, c):
+    """The closing teal card; under it the baby (bow) peeks over a blanket with bright straight eyes that follow a little
+    star, and blinks."""
+    c.text(scene, "tag", "", LIMITS["peekcard.tag"])
+    _items(scene, c, "lines", LIMITS["peekcard.lines"], LIMITS["peekcard.line"], "*amber* markup")
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -3847,6 +3940,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,
           "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard,
           "zerodrop": check_zerodrop, "lolacup": check_lolacup, "milkfill": check_milkfill, "eggtummy": check_eggtummy, "scoopcheck": check_scoopcheck, "sunswitch": check_sunswitch, "cupday": check_cupday, "wetalarm": check_wetalarm, "jugrefs": check_jugrefs, "bottlecard": check_bottlecard,
+          "eyeq": check_eyeq, "crossnap": check_crossnap, "eyelearn": check_eyelearn, "foldpeek": check_foldpeek, "whycheck": check_whycheck, "eyealarm": check_eyealarm, "eyerefs": check_eyerefs, "peekcard": check_peekcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 
