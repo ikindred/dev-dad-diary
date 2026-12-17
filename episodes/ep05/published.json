@@ -11,10 +11,16 @@
     "tiktok": {
       "id": "6b2164b9063e298edf19453f",
       "dueAt": "2026-12-15T16:03:05.405Z"
+    },
+    "youtube": {
+      "id": "eaf82a302c9f41e68209e064445a3e7e",
+      "dueAt": "2026-12-18T04:00:00Z",
+      "via": "upload-post"
     }
   },
   "storage_path": "ep05/ep05.mp4",
-  "uploaded_at": "2026-12-15T16:02:38+00:00",
+  "uploaded_at": "2026-12-17T16:20:47+00:00",
   "deleted_at": null,
-  "delete_after": "2026-12-18T16:03:05Z"
+  "delete_after": "2026-12-21T04:00:00Z",
+  "thumbnail_path": "ep05/ep05-thumbnail.jpg"
 }
