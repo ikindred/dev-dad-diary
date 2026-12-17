@@ -7790,7 +7790,7 @@ __AUDIO__
           G.forEach((g, k) => { const r = el("hsh-rw", "<span></span>" + (k % 2 ? "<em><u></u></em>" : "<s><i></i><i></i><i></i></s>")); r.querySelector("span").textContent = itemText(g); gr.appendChild(r); });
           tl.fromTo(gr, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, gAt);
           const kb = gr.querySelector("em u");
-          if (kb) tl.fromTo(kb, { left: "30%" }, { left: "62%", duration: 0.6, ease: "power2.inOut" }, gAt + 0.8);
+          if (kb) tl.fromTo(kb, { x: 0 }, { x: 90, duration: 0.6, ease: "power2.inOut" }, gAt + 0.8);
           for (let a = gAt + 1.8; a < sc.end - 0.6; a += 2) tl.fromTo(gr.querySelector("b"), { rotation: 0 }, { keyframes: { rotation: [-8, 8, 0] }, duration: 0.5, ...NO }, a); }
       };
 
