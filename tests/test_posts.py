@@ -111,6 +111,16 @@ def test_instagram_hashtags_written_inside_the_text_are_counted_too():
     assert posts.validate(episode(posts={"instagram": {"text": text}}))[1]
 
 
+def test_youtube_title_over_100_characters_warns_for_the_block_or_the_fallback_title():
+    long = "AI Dad Hack #7: " + "word " * 20
+    errors, warnings = posts.validate(episode(posts={"youtube": {"title": long}}))
+    assert errors == [] and len(warnings) == 1 and "posts.youtube.title" in warnings[0] and "100" in warnings[0]
+    errors, warnings = posts.validate(episode(title=long))
+    assert errors == [] and len(warnings) == 1 and "fallback" in warnings[0]
+    assert posts.validate(episode(title="x" * 100)) == ([], [])
+    assert posts.validate(episode(title=long, posts={"youtube": {"title": "Short one"}})) == ([], [])
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

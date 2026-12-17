@@ -58,6 +58,7 @@ PUBLISHERS = ("buffer", "upload-post")
 DEFAULT_ROUTES = "facebook=buffer,instagram=buffer,tiktok=buffer"
 BUFFER_SERVICES = ("facebook", "instagram", "tiktok")
 YOUTUBE_PRIVACY = ("public", "unlisted", "private")
+SERIES_PREFIX = re.compile(r"AI Dad Hack #\d+:")  # never cut inside it
 UPLOAD_POST_API = "https://api.upload-post.com/api"
 UPLOAD_POST_DONE = ("completed", "failed")  # final job states; pending/queued/processing/retryable keep polling
 NOTIFICATION_ONLY = {("instagram", "profile"), ("facebook", "group")}  # Buffer rejects automatic publishing here
@@ -323,10 +324,25 @@ def upload_post_json(raw):
     return reply
 
 
+def youtube_title(title):
+    """YouTube rejects titles over 100 characters: cut at a word and add "…", keeping "AI Dad Hack #N:" whole."""
+    limit = posts.YOUTUBE_TITLE_LIMIT
+    if len(title) <= limit:
+        return title
+    found = SERIES_PREFIX.match(title)
+    keep = found.end() if found else 0
+    space = title.rfind(" ", keep + 1, limit)  # a space at index limit-1 still leaves room for "…"
+    cut = title[:space].rstrip(" ,;:-–—") if space != -1 else ""
+    if len(cut) <= keep:  # no word break after the prefix: cut mid-word
+        cut = title[:limit - 1]
+    return cut + "…"
+
+
 def upload_post_fields(service, episode, settings, thumb_url):
     """The per-network fields of one Upload-Post request."""
     if service == "youtube":
         title, description = posts.youtube(episode)
+        title = youtube_title(title)
         fields = {"title": title, "youtube_title": title, "privacyStatus": settings["privacy"],
                   "selfDeclaredMadeForKids": False, "containsSyntheticMedia": settings["youtube_synthetic"]}
         extra = {**({"youtube_description": description} if description else {}),

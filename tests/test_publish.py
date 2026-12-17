@@ -616,6 +616,21 @@ def test_upload_post_fields_per_network():
     assert plain["privacyStatus"] == "public" and "thumbnail_url" not in plain and "youtube_description" not in plain
 
 
+def test_youtube_title_is_cut_at_a_word_under_100_characters():
+    prefix = "AI Dad Hack #26: "
+    long = prefix + "Ten minutes a night, Claude voice mode is my tutor and it quietly fixed our whole bedtime routine too"
+    cut = publish.youtube_title(long)
+    assert len(long) > 100 and len(cut) <= 100 and cut.endswith("…") and cut.startswith(prefix)
+    assert long.startswith(cut[:-1]) and long[len(cut) - 1] == " "  # ends on a whole word
+    assert publish.youtube_title("x" * 100) == "x" * 100 and "…" not in publish.youtube_title(prefix + "short")
+    giant = prefix + "y" * 120  # no word break after the prefix: cut mid-word, prefix kept
+    assert publish.youtube_title(giant) == giant[:99] + "…"
+    plain = "z" * 98 + " tail-end-word"  # no prefix
+    assert publish.youtube_title(plain) == "z" * 98 + "…"
+    fields = publish.upload_post_fields("youtube", {"title": long}, SETTINGS, None)
+    assert fields["title"] == fields["youtube_title"] == cut
+
+
 def test_scheduled_upload_post_stores_job_ids_per_network_and_names_the_publisher():
     world = World(env={"PUBLISH_ROUTES": ALL_UPLOAD_POST, **UP})
     try:
