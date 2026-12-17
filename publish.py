@@ -123,6 +123,24 @@ def parse_routes(text):
     return {network: routes[network] for network in schedule.PLATFORMS if network in routes}
 
 
+NETWORK_NAMES = {"facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube"}
+
+
+def message_routes():
+    """-> (routes, problem or None) for messages that only describe the routes (review text, auto-post notice).
+    A bad PUBLISH_ROUTES falls back to the default here; publish() itself refuses it before uploading."""
+    try:
+        return parse_routes(os.environ.get("PUBLISH_ROUTES", "").strip() or DEFAULT_ROUTES), None
+    except ConfigError as err:
+        return parse_routes(DEFAULT_ROUTES), str(err)
+
+
+def network_list(routes):
+    """'Facebook, Instagram, TikTok and YouTube'."""
+    names = [NETWORK_NAMES[network] for network in routes]
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
+
+
 def env_flag(name):
     value = os.environ.get(name, "").strip().lower()
     if value in ("", "false", "0", "no"):

@@ -19,6 +19,14 @@ def test_queue_waits_thirty_minutes_then_comes_due():
     assert autopost.due(state, T0 + timedelta(minutes=30)) == ["ep103"]
 
 
+def test_queued_notice_names_the_routed_networks():
+    default = autopost.queued_text("ep103", "Mon Dec 7, 8:30 AM", False, {"facebook": 1, "instagram": 1, "tiktok": 1})
+    assert default.startswith("ep103 auto-posts to Facebook, Instagram and TikTok around Mon Dec 7, 8:30 AM")
+    routed = autopost.queued_text("ep103", "Mon Dec 7, 8:30 AM", True, {"tiktok": 1, "youtube": 1})
+    assert "auto-posts to TikTok and YouTube around" in routed and "waits for 'resume'" in routed
+    assert routed.endswith("Reply 'hold ep103' to stop it, or 'pause' to stop all auto-posts.")
+
+
 def test_hold_and_pause_stop_it_and_posted_never_requeues():
     state = {"paused": False, "episodes": {}}
     autopost.queue(state, "ep103", T0)

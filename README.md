@@ -61,6 +61,11 @@ An episode with `"autoPublish": true` (the scheduled runs set it, see `AUTOMATIO
 the bot says when it goes out, and 30 minutes later `poll.py` publishes it with `now` unless you replied
 `hold epNN` or `pause`. State is `state/autopost.json`. Episodes without the flag still wait for `approve`.
 
+TODO: a `now` post through Upload-Post that is still unfinished after about 5 minutes of polling is recorded in
+`published.json` with `"status": "processing"` (the confirmation says `still processing`), so a rerun never posts it
+twice. Nothing checks it again yet: `poll.py` should re-check those `request_id`s
+(`GET /api/uploadposts/status?request_id=...`), report the final result to Telegram and clear the status.
+
 ## Schedule
 
 `schedule.json` is read at publish time:
