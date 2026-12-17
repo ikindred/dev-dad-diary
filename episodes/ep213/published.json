@@ -1,0 +1,20 @@
+{
+  "posts": {
+    "facebook": {
+      "id": "6b238707b22d0a9fb2524f5f",
+      "dueAt": "2026-12-17T06:53:59.136Z"
+    },
+    "instagram": {
+      "id": "6b238711f2e4ce8c6e677074",
+      "dueAt": "2026-12-17T06:54:09.647Z"
+    },
+    "tiktok": {
+      "id": "6b23871c9e2b71323a1f819b",
+      "dueAt": "2026-12-17T06:54:20.146Z"
+    }
+  },
+  "storage_path": "ep213/ep213.mp4",
+  "uploaded_at": "2026-12-17T06:53:53+00:00",
+  "deleted_at": null,
+  "delete_after": "2026-12-20T06:54:20Z"
+}
