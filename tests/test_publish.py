@@ -16,8 +16,12 @@ os.environ.update(
     SUPABASE_URL="https://proj.supabase.co", SUPABASE_SERVICE_KEY="SERVICE-KEY", BUFFER_API_KEY="BUFFER-KEY",
     TELEGRAM_BOT_TOKEN="1:T", TELEGRAM_CHAT_ID="42",
 )
-os.environ.pop("BUFFER_ORGANIZATION_ID", None)
-os.environ.pop("BUFFER_CHANNEL_IDS", None)
+PUBLISH_ENV = ("BUFFER_ORGANIZATION_ID", "BUFFER_CHANNEL_IDS", "PUBLISH_ROUTES", "UPLOAD_POST_API_KEY",
+               "UPLOAD_POST_USER", "FACEBOOK_PAGE_ID", "YOUTUBE_PRIVACY", "TIKTOK_AIGC", "YOUTUBE_SYNTHETIC")
+for _name in PUBLISH_ENV:
+    os.environ.pop(_name, None)
+ALL_UPLOAD_POST = "facebook=upload-post,instagram=upload-post,tiktok=upload-post,youtube=upload-post"
+MIXED = "facebook=buffer,instagram=buffer,tiktok=buffer,youtube=upload-post"
 import publish  # noqa: E402
 import schedule  # noqa: E402
 import support  # noqa: E402
@@ -32,12 +36,18 @@ DUE = re.compile(r'dueAt: "([^"]+)"')
 
 
 class World:
-    """A temp repo plus scripted Supabase and Buffer. Every request is recorded in self.requests."""
+    """A temp repo plus scripted Supabase, Buffer and Upload-Post. Every request is recorded in self.requests.
+    `env` sets publish settings (PUBLISH_ROUTES, ...) for the life of the world; `status_replies` scripts the
+    Upload-Post status polls (default: completed on the first poll)."""
 
-    def __init__(self, channels=CHANNELS, asset_replies=None, rejects=(), bucket_exists=True, episode=None):
+    def __init__(self, channels=CHANNELS, asset_replies=None, rejects=(), bucket_exists=True, episode=None,
+                 env=None, status_replies=None):
         self.requests, self.sent, self.channels, self.rejects = [], [], channels, set(rejects)
         self.bucket_exists, self.moment = bucket_exists, NOW
         self.asset_replies = list(asset_replies or [(200, {"id": "asset-1", "status": "ready"})])
+        self.status_replies = list(status_replies or [])
+        self.env = dict(env or {})
+        os.environ.update(self.env)
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         shutil.copy(support.rules_file(), self.root / "schedule.json")  # pinned rules, not the live schedule.json
@@ -59,10 +69,30 @@ class World:
     def close(self):
         (publish.http, publish.ROOT, publish.time.sleep, publish.poll.reply, publish.now,
          schedule.RULES_FILE, schedule.STATE_FILE) = self.real
+        for name in PUBLISH_ENV:
+            os.environ.pop(name, None)
         self.tmp.cleanup()
+
+    def upload_post_http(self, method, url, headers, body):
+        assert headers["Authorization"] == "Apikey UP-KEY"
+        if method == "GET":  # status poll: ?request_id=req-<service>
+            service = url.rsplit("req-", 1)[1]
+            reply = self.status_replies.pop(0) if self.status_replies else {"status": "completed"}
+            results = reply.get("results", [{"platform": service, "success": True}])
+            return 200, json.dumps({**reply, "results": results}).encode()
+        sent = json.loads(body)
+        service = sent["platform"][0]
+        if service in self.rejects:
+            raise RuntimeError('POST api.upload-post.com: HTTP 403 {"success": false, "message": "not on this plan"}')
+        if "scheduled_date" in sent:
+            reply = {"success": True, "job_id": f"job-{service}", "scheduled_date": sent["scheduled_date"]}
+            return 202, json.dumps(reply).encode()
+        return 200, json.dumps({"success": True, "request_id": f"req-{service}", "total_platforms": 1}).encode()
 
     def http(self, method, url, headers, body=None, timeout=60):
         self.requests.append((method, url, body))
+        if url.startswith(publish.UPLOAD_POST_API):
+            return self.upload_post_http(method, url, headers, body)
         if url.endswith("/storage/v1/bucket"):
             self.bucket_exists = True
             return 200, b"{}"
@@ -90,6 +120,11 @@ class World:
                 post = {"id": f"post-{channel}", "dueAt": due.group(1) if due else None}
                 data = {"createPost": {"__typename": "PostActionSuccess", "post": post}}
         return 200, json.dumps({"data": data}).encode()
+
+    def uploads(self):
+        """-> {service: JSON body} of every Upload-Post upload request."""
+        sent = [json.loads(b) for m, u, b in self.requests if u == f"{publish.UPLOAD_POST_API}/upload"]
+        return {body["platform"][0]: body for body in sent}
 
     def mutations(self):
         return [json.loads(b)["query"] for m, u, b in self.requests if u == publish.BUFFER_API and b"createPost" in b]
@@ -491,6 +526,198 @@ def test_main_publishes_a_batch_in_order_from_a_video_dir():
     finally:
         world.close()
     assert code == 0 and first == "2026-12-04T12:00:00Z" and second == "2026-12-07T12:00:00Z"
+
+
+# --- routes and Upload-Post ------------------------------------------------------------------------------------
+
+UP = {"UPLOAD_POST_API_KEY": "UP-KEY"}
+SETTINGS = {"key": "UP-KEY", "user": "default", "page_id": "", "privacy": "public", "tiktok_aigc": False,
+            "youtube_synthetic": False}
+
+
+def config_error(env):
+    os.environ.update(env)
+    try:
+        publish.load_config()
+    except publish.ConfigError as err:
+        return str(err)
+    finally:
+        for name in PUBLISH_ENV:
+            os.environ.pop(name, None)
+    return None
+
+
+def test_routes_are_parsed_in_network_order_and_default_to_buffer():
+    assert publish.parse_routes(" youtube=upload-post , facebook=buffer ") == {"facebook": "buffer", "youtube": "upload-post"}
+    assert publish.parse_routes(publish.DEFAULT_ROUTES) == {s: "buffer" for s in ("facebook", "instagram", "tiktok")}
+    assert config_error({}) is None and publish.load_config()["routes"] == publish.parse_routes(publish.DEFAULT_ROUTES)
+
+
+def test_bad_routes_and_settings_are_rejected_with_one_clear_line():
+    cases = {
+        "facebook": "should look like network=publisher",
+        "myspace=buffer": "unknown network 'myspace'",
+        "facebook=hootsuite": "unknown publisher 'hootsuite'",
+        "youtube=buffer": "youtube=buffer is not supported",
+        "facebook=buffer,facebook=upload-post": "facebook is routed twice",
+        " , ": "routes no network",
+    }
+    for routes, expected in cases.items():
+        assert expected in (config_error({"PUBLISH_ROUTES": routes, **UP}) or ""), routes
+    assert "UPLOAD_POST_API_KEY is not set" in config_error({"PUBLISH_ROUTES": "youtube=upload-post"})
+    assert "YOUTUBE_PRIVACY" in config_error({"PUBLISH_ROUTES": "youtube=upload-post", "YOUTUBE_PRIVACY": "secret", **UP})
+    assert "TIKTOK_AIGC" in config_error({"PUBLISH_ROUTES": "tiktok=upload-post", "TIKTOK_AIGC": "maybe", **UP})
+    assert config_error({"PUBLISH_ROUTES": "tiktok=upload-post", **UP}) is None  # no Buffer key needed
+
+
+def test_a_bad_route_posts_and_uploads_nothing():
+    world = World(env={"PUBLISH_ROUTES": "youtube=buffer"})
+    try:
+        code, requests, sent = publish.publish("ep01", world.video), list(world.requests), world.sent
+    finally:
+        world.close()
+    assert code == 1 and requests == [] and sent == [
+        "ep01 not published: PUBLISH_ROUTES: youtube=buffer is not supported; route youtube to upload-post"]
+
+
+def test_a_routed_network_without_a_slot_stops_before_any_upload():
+    world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP})
+    try:
+        rules = json.loads((world.root / "schedule.json").read_text())
+        del rules["slots"]["youtube"]
+        (world.root / "schedule.json").write_text(json.dumps(rules))
+        code, requests, sent = publish.publish("ep01", world.video), list(world.requests), world.sent
+    finally:
+        world.close()
+    assert code == 1 and requests == [] and "no slot for youtube" in sent[0]
+
+
+def test_upload_post_fields_per_network():
+    episode = {"title": "T", "caption": "Cap", "posts": {"youtube": {"title": "YT title", "description": "YT desc"}}}
+    settings = {**SETTINGS, "page_id": "123", "privacy": "private", "tiktok_aigc": True, "youtube_synthetic": True}
+    tiktok = publish.upload_post_fields("tiktok", episode, settings, None)
+    assert tiktok == {"title": "Cap", "privacy_level": "PUBLIC_TO_EVERYONE", "post_mode": "DIRECT_POST", "is_aigc": True}
+    assert publish.upload_post_fields("instagram", episode, settings, None) == {
+        "title": "Cap", "media_type": "REELS", "share_to_feed": True}
+    assert publish.upload_post_fields("facebook", episode, settings, None) == {
+        "facebook_description": "Cap", "facebook_media_type": "REELS", "facebook_page_id": "123"}
+    assert "facebook_page_id" not in publish.upload_post_fields("facebook", episode, SETTINGS, None)
+    youtube = publish.upload_post_fields("youtube", episode, settings, "https://x/ep01-thumbnail.jpg")
+    assert youtube == {"title": "YT title", "youtube_title": "YT title", "youtube_description": "YT desc",
+                       "privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+                       "thumbnail_url": "https://x/ep01-thumbnail.jpg"}
+    plain = publish.upload_post_fields("youtube", {"title": "T"}, SETTINGS, None)
+    assert plain["privacyStatus"] == "public" and "thumbnail_url" not in plain and "youtube_description" not in plain
+
+
+def test_scheduled_upload_post_stores_job_ids_per_network_and_names_the_publisher():
+    world = World(env={"PUBLISH_ROUTES": ALL_UPLOAD_POST, **UP})
+    try:
+        code = publish.publish("ep01", world.video)
+        sent, state, uploads, booked = world.sent, world.state(), world.uploads(), world.booked()
+        buffer_calls = [r for r in world.requests if r[1].startswith(publish.BUFFER_API) or r[1] == publish.BUFFER_UPLOADS]
+    finally:
+        world.close()
+    public = "https://proj.supabase.co/storage/v1/object/public/ddd-videos/ep01/ep01.mp4"
+    assert code == 0 and buffer_calls == []
+    assert set(uploads) == {"facebook", "instagram", "tiktok", "youtube"}
+    for service, body in uploads.items():
+        assert body["user"] == "default" and body["platform"] == [service] and body["video"] == public
+        assert body["external_id"] == f"ep01-{service}" and "async_upload" not in body
+    assert uploads["youtube"]["scheduled_date"] == "2026-12-04T10:00:00Z"  # 18:00 Manila
+    assert state["posts"]["youtube"] == {"id": "job-youtube", "dueAt": "2026-12-04T10:00:00Z", "via": "upload-post"}
+    assert {b["platform"]: b["post"] for b in booked}["tiktok"] == "job-tiktok"
+    assert "youtube: Fri Dec 4, 6:00 PM (upload-post)" in sent[0] and "YouTube stays manual" not in sent[0]
+
+
+def test_now_on_upload_post_is_async_and_polled_until_done():
+    world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP},
+                  status_replies=[{"status": "processing"}, {"status": "completed"}])
+    try:
+        code = publish.publish("ep01", world.video, publish.NOW)
+        body, post = world.uploads()["youtube"], world.state()["posts"]["youtube"]
+        polls = [u for m, u, _b in world.requests if m == "GET"]
+    finally:
+        world.close()
+    assert code == 0 and body["async_upload"] is True and "scheduled_date" not in body
+    assert post == {"id": "req-youtube", "dueAt": "2026-12-03T22:00:00Z", "via": "upload-post"}
+    assert polls == [f"{publish.UPLOAD_POST_API}/uploadposts/status?request_id=req-youtube"] * 2
+
+
+def test_a_failed_upload_post_job_is_that_networks_failure_and_a_rerun_retries_it():
+    failed = {"status": "failed", "results": [{"platform": "youtube", "success": False, "message": "quota"}]}
+    world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP}, status_replies=[failed])
+    try:
+        assert publish.publish("ep01", world.video, publish.NOW) == 1
+        assert "youtube" not in world.state()["posts"] and "Failed youtube: upload-post: quota" in world.sent[0]
+        assert publish.publish("ep01", world.video, publish.NOW) == 0
+        posted = world.state()["posts"]
+    finally:
+        world.close()
+    assert posted["youtube"]["id"] == "req-youtube"
+
+
+def test_an_upload_still_processing_at_the_end_is_recorded_so_a_rerun_never_posts_twice():
+    still = [{"status": "processing"}] * len(publish.ASSET_POLL_SECONDS)
+    world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP}, status_replies=still)
+    try:
+        assert publish.publish("ep01", world.video, publish.NOW) == 0
+        post, reply = world.state()["posts"]["youtube"], world.sent[0]
+        assert publish.publish("ep01", world.video, publish.NOW) == 0 and world.sent[-1] == "ep01 is already published."
+    finally:
+        world.close()
+    assert post["status"] == "processing" and "(upload-post, still processing)" in reply
+
+
+def test_a_plan_refusal_fails_only_that_network():
+    world = World(env={"PUBLISH_ROUTES": ALL_UPLOAD_POST, **UP}, rejects={"tiktok"})
+    try:
+        code, posted, sent = publish.publish("ep01", world.video), set(world.state()["posts"]), world.sent[0]
+    finally:
+        world.close()
+    assert code == 1 and posted == {"facebook", "instagram", "youtube"}
+    assert "Failed tiktok: POST api.upload-post.com: HTTP 403" in sent and "not on this plan" in sent
+
+
+def test_mixed_routes_make_three_buffer_posts_and_one_upload_post_job_with_the_thumbnail():
+    world = World(env={"PUBLISH_ROUTES": MIXED, **UP})
+    try:
+        (world.root / "ep01-thumbnail.jpg").write_bytes(b"jpg")
+        code = publish.publish("ep01", world.video)
+        mutations, uploads, state, sent = world.mutations(), world.uploads(), world.state(), world.sent[0]
+        stored = [u.rsplit("/ddd-videos/", 1)[1] for m, u, _b in world.requests if "/storage/v1/object/" in u]
+        world.moment = schedule.as_utc(state["delete_after"]) + timedelta(minutes=1)
+        cleaned, _ = publish.cleanup()
+        deleted = [json.loads(b) for m, _u, b in world.requests if m == "DELETE"]
+    finally:
+        world.close()
+    assert code == 0 and len(mutations) == 3 and list(uploads) == ["youtube"]
+    assert stored == ["ep01/ep01.mp4", "ep01/ep01-thumbnail.jpg"]
+    thumb = "https://proj.supabase.co/storage/v1/object/public/ddd-videos/ep01/ep01-thumbnail.jpg"
+    assert uploads["youtube"]["thumbnail_url"] == thumb and state["thumbnail_path"] == "ep01/ep01-thumbnail.jpg"
+    assert {s: p["via"] for s, p in state["posts"].items()} == {
+        "facebook": "buffer", "instagram": "buffer", "tiktok": "buffer", "youtube": "upload-post"}
+    assert "facebook: Fri Dec 4, 8:00 AM\n" in sent and "youtube: Fri Dec 4, 6:00 PM (upload-post)" in sent
+    assert cleaned == ["ep01"] and deleted == [{"prefixes": ["ep01/ep01.mp4", "ep01/ep01-thumbnail.jpg"]}]
+
+
+def test_switching_routes_never_reposts_a_network_already_published():
+    world = World()
+    try:
+        assert publish.publish("ep01", world.video) == 0  # default routes: facebook, instagram, tiktok on Buffer
+        os.environ.update(PUBLISH_ROUTES=ALL_UPLOAD_POST, **UP)
+        assert publish.publish("ep01", world.video) == 0
+        uploads, posts = world.uploads(), world.state()["posts"]
+    finally:
+        world.close()
+    assert list(uploads) == ["youtube"] and set(posts) == {"facebook", "instagram", "tiktok", "youtube"}
+    assert posts["facebook"]["via"] == "buffer"
+
+
+def test_legacy_posts_without_via_are_listed_as_buffer():
+    rules = schedule.load_rules(support.rules_file())
+    line = publish.summary_line("facebook", {"id": "p", "dueAt": "2026-12-04T00:00:00Z"}, rules)
+    assert line == "facebook: Fri Dec 4, 8:00 AM"
 
 
 if __name__ == "__main__":

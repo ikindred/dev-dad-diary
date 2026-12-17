@@ -2,7 +2,8 @@
 
 Two scheduled Claude runs a day make one AI Dad Hacks episode each and push it. GitHub builds it (voice, render),
 the Telegram bot sends the preview, and the episode auto-posts to Facebook, Instagram and TikTok 30 minutes later
-unless Kindred replies `hold epNN` (one episode) or `pause` (everything, until `resume`). YouTube stays manual.
+unless Kindred replies `hold epNN` (one episode) or `pause` (everything, until `resume`). YouTube posts too when
+`PUBLISH_ROUTES` routes it to Upload-Post; otherwise it stays manual.
 
 | Run (Manila) | Posts around | Topic mood |
 | --- | --- | --- |

@@ -5,7 +5,7 @@ Usage: python3 build.py ep01 [--html-only | --dry]
   --dry  silent stand-in voice (no ElevenLabs credits, never touches voice/), html, and a contact sheet of frames
 Outputs: episodes/ep01/out/ep01.mp4 (final, -14 LUFS), ep01-preview.mp4 (crf 28, < 50 MB) and ep01-thumbnail.jpg.
 The thumbnail (template/thumbnail.html, filled from the optional "thumbnail" key) is also burned into frame 0 of the mp4:
-Buffer can't attach a cover image, and TikTok and Instagram default the cover to the first frame. YouTube takes the jpg.
+TikTok and Instagram default the cover to the first frame. YouTube takes the jpg (publish.py sends it to Upload-Post).
 Needs: node/npx, ffmpeg, ffprobe. Voice generation needs ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID
 (environment, or a gitignored .env in the repo root).
 

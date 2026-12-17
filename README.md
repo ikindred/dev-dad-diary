@@ -1,15 +1,17 @@
 # Dev Dad Diary
 
 Short vertical videos about building apps while raising a baby. This repo turns a script file into a finished
-video, sends it to Telegram for review, and posts it to Facebook, Instagram and TikTok when approved.
-YouTube is uploaded by hand.
+video, sends it to Telegram for review, and posts it to Facebook, Instagram and TikTok when approved, through Buffer
+or Upload-Post per network (`PUBLISH_ROUTES`). YouTube Shorts post automatically when YouTube is routed to
+Upload-Post; otherwise YouTube is uploaded by hand.
 
 ```
 episodes/epNN/episode.json  --push-->  build workflow  -->  Telegram: video + review text
                                                                     |
               reply "approve epNN" (or "now", a time, a batch)  <---+
                                                                     v
-                   poll workflow (every ~10 min) --> publish workflow --> Supabase bucket --> Buffer --> FB / IG / TikTok
+                   poll workflow (every ~10 min) --> publish workflow --> Supabase bucket --> Buffer or Upload-Post
+                                                                    |              (PUBLISH_ROUTES) --> FB / IG / TikTok / YouTube
                                                                     \--> cleanup workflow deletes the bucket copy
                                                                          3 days after the last scheduled post
 ```
@@ -41,8 +43,8 @@ Reply to the bot in the configured chat. Anything that is not a command is saved
 | Message | What happens |
 | --- | --- |
 | `approve epNN` | Posts at the **recommended slot** per platform (see `schedule.json`). |
-| `approve epNN now` | Posts immediately (Buffer `shareNow`). |
-| `approve epNN YYYY-MM-DD HH:mm` | Posts at that **Manila time** on all three platforms. Past times are refused with a reply. |
+| `approve epNN now` | Posts immediately (Buffer `shareNow`, or an Upload-Post upload polled until it is done). |
+| `approve epNN YYYY-MM-DD HH:mm` | Posts at that **Manila time** on every routed platform. Past times are refused with a reply. |
 | `approve epNN epMM ...` | Batch: each episode takes the next free slots, so they stagger one per platform per day. Send a batch as one message. A time or `now` is not allowed with a batch. |
 | `reject epNN: note` | Opens a GitHub issue titled `Rejected: epNN` carrying the note. |
 | `hold epNN` | Stops a queued auto-post (see below); the episode then waits for `approve`. |
@@ -50,7 +52,7 @@ Reply to the bot in the configured chat. Anything that is not a command is saved
 
 The review message that arrives with each build shows the exact text per platform, the recommended times it would
 use, the YouTube title and description, any warnings, and these formats. The confirmation after publishing lists
-platform and local time per post. An explicit time or `now` is always honored: if it breaks a rule (a second post
+platform and local time per post, with `(upload-post)` after posts made through Upload-Post. An explicit time or `now` is always honored: if it breaks a rule (a second post
 on the same day, a weekend) the confirmation adds a one-line note, for example `Note: 2nd Instagram post on Fri Dec 4.`
 
 ### Auto-post (scheduled AI Dad Hacks)
@@ -3587,8 +3589,12 @@ python3 build.py ep02                # full render: needs node, ffmpeg and a fil
 for t in tests/test_*.py; do python3 "$t" > /dev/null || echo "FAILED $t"; done
 ```
 
-Secrets live in GitHub Actions (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `BUFFER_API_KEY`, `SUPABASE_URL`,
-`SUPABASE_SERVICE_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`). For local runs copy `.env.example` to the
+Secrets live in GitHub Actions (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `BUFFER_API_KEY`, `UPLOAD_POST_API_KEY`,
+`SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`). Repository variables pick the
+publisher per network: `PUBLISH_ROUTES` (default `facebook=buffer,instagram=buffer,tiktok=buffer`; a network left out
+is not posted, YouTube needs `upload-post`), `UPLOAD_POST_USER` (default `default`), and optional `FACEBOOK_PAGE_ID`,
+`YOUTUBE_PRIVACY` (`public`, `unlisted` or `private`), `TIKTOK_AIGC` and `YOUTUBE_SYNTHETIC` (AI-content labels,
+default false). A bad route stops the publish before anything is uploaded. For local runs copy `.env.example` to the
 gitignored `.env` and fill it in. Never commit or print a value.
 
 Sound effects and the music bed were generated with `template-src/ddd-ep01/scripts/gen_audio.py`. The
