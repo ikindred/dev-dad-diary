@@ -97,7 +97,7 @@ Top level:
 | `title` | yes | Used as the post text when there is no `caption` or `posts` block, and as the default YouTube title. |
 | `music` | yes | `{"file": "music/lofi-bed.mp3", "volume": 0.09, "fadeIn": 0.6, "fadeOut": 1.5}`; file is under `template/assets/`. |
 | `scenes` | yes | 1 to 16 scenes of the types below. |
-| `sfx` | yes | `[[name, time, volume], ...]`. Names: `whoosh key pop tick tock success ding page scribble scribble-short rattle boing sparkle stamp zip blip` (the last seven come from `scripts/gen_sfx_extra.py`; `zip` is a data packet leaving, `blip` one landing). `time` is absolute seconds or an anchor (below). Use `[]` for none. |
+| `sfx` | yes | `[[name, time, volume], ...]`. Names: `whoosh key pop tick tock success ding page scribble scribble-short rattle boing sparkle stamp zip blip` (the last seven come from `scripts/gen_sfx_extra.py`; `zip` is a data packet leaving, `blip` one landing) and the motion sounds `count count-2 count-3 count-4 fill fill-long drain hum ring swish plop bubble` (from `scripts/make_sfx.py`, see Sound effects). `time` is absolute seconds or an anchor (below). Use `[]` for none. |
 | `duration` | explicit timing only | Film length in seconds. |
 | `caption` | no | One post text for every platform. Falls back to `title`. |
 | `next` | no | Tiny Toes only. What the ending teases: `{"topic": "sleep tracking", "prop": "sleep"}`. The last scene must show that prop, and the next episode's first scene must bring it back (see Visual continuity). AI Dad Hacks episodes never tease the next one. |
@@ -548,7 +548,8 @@ Every AI Dad Hacks episode gets its **own** scene types and illustrations, so no
 
 A new AI Dad Hacks episode therefore comes with new components: a check in `scenes.py` (add it to `SCENE_TYPES`,
 `REQUIRED`, `LIMITS`, `CHECKS`), its drawing in `template/index.html` (CSS plus a `BUILD.<type>`), a section and a
-`{"id": ...}` example here, and the type added to `SELF_PACED` in `build.py` if it paces itself. Give the new CSS
+`{"id": ...}` example here, its `motions.SOUND_MOTIONS` entry (see Sound effects), and the type added to `SELF_PACED`
+in `build.py` if it paces itself. Give the new CSS
 classes the component's own prefix (`.bt-c .slp`, not `.bt-c .sl`): many top-level classes start at `opacity: 0` and
 wait for their own animation, so borrowing one hides the text for good (ep101's "3h sleep" labels never showed).
 `tests/test_build.py` fails on a scoped rule that reuses a hidden top-level class. Who owns what so far:
@@ -3997,6 +3998,38 @@ gitignored `.env` and fill it in. Never commit or print a value.
 
 Sound effects and the music bed were generated with `template-src/ddd-ep01/scripts/gen_audio.py`. The
 `earshot` tool is installed from GitHub only, never from PyPI: `pip install -r requirements-sfx.txt`.
+
+### Sound effects
+
+`python3 scripts/sfx_from_beats.py epNN --write` writes an episode's `sfx` list. Every beat gets its own cue (whoosh per
+scene, pops, chips, stamps, rattles, a closing `success`), and every continuous motion gets a cue train spread over its
+real duration. `motions.SOUND_MOTIONS` says, for every scene type, what moves and when, copied from the component's
+timing in `template/index.html`:
+
+| kind | what moves | sound |
+| --- | --- | --- |
+| `countup` | a number climbs | `count` blips rising through `count-2..4`, at most 12/s, `ding` on the final value |
+| `fill` | a bar, bottle or track fills | `fill`, or `fill-long` for a fill of 1 s or more |
+| `drain` | a meter or battery empties | `drain` |
+| `clock` | a wall clock or dial turns | `tick`/`tock` every 0.8 s |
+| `timer` | a REC or digital timer runs | a soft `tick` every 1 s |
+| `typing` | text types itself | a `key` per ~2 characters, timing jittered ±15% |
+| `wave` | a mic pulse, waveform, voice orb or sound rings | a low `hum` every 1 s |
+| `draw` | a doodle or line draws itself | `scribble`, or `scribble-short` for a stroke under 0.8 s |
+| `ring` | a phone rings, an alarm or siren goes | `ring` |
+| `scroll` | a feed scrolls | `swish` per flick |
+| `drop` | items fall into place | `plop` per item |
+| `float` | hearts, z's or bubbles float up | a quiet `bubble` |
+
+Idle loops (blinks, bobbing, glows) stay silent. A mix guard keeps at most 3 cues playing at once (the quietest drops),
+keeps `hum` and fills at volume 0.5 or less under the voice, and halves ticks while a `stamp` or `success` plays.
+Motion cues anchor to the caption before them, so they follow a re-recorded voice.
+
+A **new component** needs its entry: `"type": [{"kind", "el", "when": lambda s, L: (start, end[, x])}]` with the
+template's own formula (`[]` when nothing moves). `tests/test_scenes.py` fails without one, and `build.py` warns
+`sfx: <scene> <kind> has no sound (run scripts/sfx_from_beats.py epNN --write)` for a silent motion (not for locked
+episodes). The motion sounds are synthesized by `python3 scripts/make_sfx.py` (standard library only, fixed seed, no
+samples); `tests/test_sfx.py` checks their lengths match `build.SFX_DURATION`.
 
 Bucket files are deleted by the daily cleanup workflow 3 days after the **last scheduled post** of an episode
 (`delete_after` in `episodes/epNN/published.json`), never 3 days after approval.

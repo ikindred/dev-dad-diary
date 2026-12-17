@@ -1,0 +1,961 @@
+"""SOUND_MOTIONS: the continuous motions every scene type animates in template/index.html, and when they run.
+
+scripts/sfx_from_beats.py turns each motion into a train of sound cues and build.py warns when a motion has no sound,
+so a new component can't ship silent. Every name in scenes.SCENE_TYPES needs an entry (tests/test_scenes.py checks);
+an empty list means "checked: nothing moves on its own here beyond entrances and beats".
+
+Not called MOTIONS because scenes.MOTIONS already names the entrance motions (rise, pop, slide...).
+
+An entry is {"kind", "el", "when"}. when(s, L) reads the resolved scene s (every beat already in seconds from the scene
+start, as the template sees it) and L, the scene's length, and returns the motion's windows in seconds from the scene
+start: one (start, end) or (start, end, x) tuple, a list of them, or [] when the scene doesn't draw that part.
+x is the step count for "countup", the character count for "typing" and the period for the repeating kinds.
+The formulas copy the template's (cited by component), so the sound lands on the motion.
+
+Kinds (sound in scripts/sfx_from_beats.py):
+  countup  a number climbs          count blips rising in pitch, at most 12/s, a ding on the final value
+  fill     a bar, bottle or track fills   one fill riser (fill-long when the fill runs 1 s or more)
+  drain    a meter or battery empties     one falling drain tone
+  clock    a wall clock or dial turns     tick/tock every 0.8 s
+  timer    a REC or digital timer runs    a soft tick every 1 s
+  typing   text types itself              a key per ~2 characters, timing jittered +-15%
+  wave     a mic pulse, waveform, voice orb or sound rings   a low hum every 1 s
+  draw     a doodle or line draws itself  scribble (0.8 s or more) or scribble-short
+  ring     a phone rings, an alarm or siren goes   a ring buzz every 1 s
+  scroll   a feed or list scrolls         a swish per flick
+  drop     items fall or tumble into place     a plop per item
+  float    hearts, z's or bubbles float up     a quiet bubble every 1.2 s
+Idle loops (blinks, bobbing, breathing, twinkles, gentle sways, glows) get no sound on purpose: they never stop.
+"""
+
+KINDS = ("countup", "fill", "drain", "clock", "timer", "typing", "wave", "draw", "ring", "scroll", "drop", "float")
+
+
+def M(kind, el, when):
+    assert kind in KINDS, kind
+    return {"kind": kind, "el": el, "when": when}
+
+
+def num(s, key, default):
+    """A beat or number from the scene, else the template's default (the template's `sc.key ?? default`)."""
+    v = s.get(key)
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else default
+
+
+def spread(L, i, n, lead=0.6, share=0.7):
+    """The template's spread(): item i of n spread over the scene, seconds from its start."""
+    return lead + (i * max(0.5, L * share - lead)) / max(1, n)
+
+
+def item_at(x, L, i, n, lead=0.6, share=0.7):
+    """The template's itemAt(): an item's own "at" if it has one, else spread()."""
+    return x["at"] if isinstance(x, dict) and isinstance(x.get("at"), (int, float)) else spread(L, i, n, lead, share)
+
+
+def text_of(x):
+    """The template's itemText()."""
+    return x if isinstance(x, str) else str((x or {}).get("text", ""))
+
+
+def items(s, key):
+    v = s.get(key)
+    return v if isinstance(v, list) else []
+
+
+def typed(lines, start, want_per_char, cap, room, base=0.0, after=0.0, empty=0.1):
+    """Sequential typing like the chat/code components: each line wants min(cap, want_per_char*len + base) + after
+    seconds (an empty line `empty`), squeezed to fit room (at least 0.6 s). -> (start, end, total characters)."""
+    want = [min(cap, want_per_char * len(text_of(l)) + base) + after if text_of(l) else empty for l in lines]
+    squeeze = min(1, max(0.6, room) / max(1e-9, sum(want))) if want else 1
+    return (start, start + sum(want) * squeeze, sum(len(text_of(l)) for l in lines))
+
+
+def windows(motion, s, L):
+    """Normalized windows of one motion for one resolved scene: a list of (start, end, x-or-None)."""
+    got = motion["when"](s, L)
+    got = [got] if isinstance(got, tuple) else list(got or [])
+    out = []
+    for w in got:
+        a, b = float(w[0]), float(w[1])
+        out.append((a, max(a, b), w[2] if len(w) > 2 else None))
+    return out
+
+
+def episode_motions(resolved):
+    """Every motion window of a resolved episode (build.resolve_episode), in seconds from the start of the film:
+    a list of (scene, kind, el, start, end, x), clipped to the scene. A scene ends where the next one starts."""
+    scenes = resolved["scenes"]
+    out = []
+    for i, sc in enumerate(scenes):
+        end = scenes[i + 1]["start"] if i + 1 < len(scenes) else resolved["duration"]
+        L = end - sc["start"]
+        for motion in SOUND_MOTIONS.get(sc["type"], []):
+            for a, b, x in windows(motion, sc, L):
+                a, b = max(0.0, a), min(L, b)
+                if a <= L:
+                    out.append((sc, motion["kind"], motion["el"], sc["start"] + a, sc["start"] + max(a, b), x))
+    return out
+
+
+# ---- shared helpers for the entries below ----
+
+def _loop(a, b, period):
+    """A repeating motion from a to b, or nothing when the template's loop never runs (a >= b)."""
+    return (a, b, period) if a < b else []
+
+
+def _every(a, stop, step):
+    """The template's `for (let a = a0; a < stop; a += step)` loop: one (a, a) window per start."""
+    out = []
+    while a < stop:
+        out.append((a, a))
+        a += step
+    return out
+
+
+def _drops(xs, L, lead, share, plus=0.0):
+    """One (t, t) window per item landing at its itemAt beat (+ plus)."""
+    return [(item_at(x, L, i, len(xs), lead, share) + plus,) * 2 for i, x in enumerate(xs)]
+
+
+def _item_ats(s, L, key, lead, share):
+    """Each item's beat via the template's itemAt() with that builder's lead and share."""
+    xs = items(s, key)
+    return [item_at(x, L, i, len(xs), lead, share) for i, x in enumerate(xs)]
+
+
+def _beats(s, L, key, lead, share):
+    """(beat, item) for every item in s[key]; item is {} when not a dict."""
+    xs = items(s, key)
+    return [(item_at(x, L, i, len(xs), lead, share), x if isinstance(x, dict) else {}) for i, x in enumerate(xs)]
+
+
+def _typed_at(lines, start, per, cap, base, room, floor):
+    """Like typed(), but with the room floor as a parameter and a line's own "at" restarting the clock (snapask, cribside)."""
+    if not lines:
+        return []
+    want = [min(cap, per * len(text_of(l)) + base) for l in lines]
+    squeeze = min(1, max(floor, room) / max(1e-9, sum(want)))
+    first, a = None, start
+    for l, w in zip(lines, want):
+        a = l["at"] if isinstance(l, dict) and isinstance(l.get("at"), (int, float)) else a
+        first = a if first is None else first
+        a += w * squeeze
+    return (first, a, sum(len(text_of(l)) for l in lines))
+
+
+def _lines_typed(lines, L, lead, share, dur):
+    """Lines that wipe in (clip-path, ease none) at their itemAt beats; dur(text) -> seconds. -> (start, end, chars)."""
+    if not lines:
+        return []
+    ats = [item_at(x, L, i, len(lines), lead, share) for i, x in enumerate(lines)]
+    return (min(ats), max(a + dur(text_of(x)) for a, x in zip(ats, lines)), sum(len(text_of(x)) for x in lines))
+
+
+def _dictation(s, L):
+    """The mic-dictation components (nightmic, armmic, doormic, couchmic, walkmic): (mic tap, send)."""
+    return num(s, "micAt", min(1.2, L * 0.15)), num(s, "sendAt", L * 0.86)
+
+
+def _clamped_lines(lines, L, floor, lead, share, per=0.02, cap=0.55):
+    """Prompt lines that wipe in no earlier than `floor` (recapflip, famprompt): max(floor, itemAt) for min(cap, per*len) s.
+    -> ((start, end, chars), last) or ([], floor) when there are no lines."""
+    if not lines:
+        return [], floor
+    ats = [max(floor, item_at(x, L, i, len(lines), lead, share)) for i, x in enumerate(lines)]
+    last = max(floor, max(a + min(cap, per * len(text_of(x))) for a, x in zip(ats, lines)))
+    return (min(ats), last, sum(len(text_of(x)) for x in lines)), last
+
+
+def _famprompt(s, L):
+    """famprompt (template 7904): the prompt's typing window and the work spinner's start (wAt)."""
+    g = num(s, "toggleAt", 1.2)
+    window, last = _clamped_lines(items(s, "prompt"), L, g + 1.3, g + 1.3, 0.45)
+    send = max(last + 0.1, num(s, "sendAt", last + 0.4))
+    return window, max(send + 0.3, num(s, "workAt", send + 0.6))
+
+
+def _tutorsay_said(s, L):
+    """tutorsay (template 7732): the spoken lines wipe in at itemAt(0.5, 0.4) for min(0.6, 0.025*len) s."""
+    return _lines_typed(items(s, "say"), L, 0.5, 0.4, lambda x: min(0.6, 0.025 * len(x)))
+
+
+# ---- per-component timing helpers (template formulas) ----
+
+def _voicenote_rec(s, L):
+    rec = num(s, "recAt", 0.6)
+    return rec, rec + max(1.5, num(s, "stopAt", L * 0.72) - rec)
+
+
+def _budgetbar_ats(s, L):
+    return _item_ats(s, L, "parts", 0.7, 0.55)
+
+
+def _splitflow_draws(s, L):
+    out = []
+    for i, key in enumerate(("left", "right")):
+        side = s.get(key) if isinstance(s.get(key), dict) else {}
+        if (side.get("art") or "calm") == "force":
+            continue
+        a = num(side, "at", L * 0.5 if i else 0.1) + 0.4
+        while a < L - 0.4:
+            out.append((a, a + 1.6))
+            a += 2.2
+    return out
+
+
+def _bagspread_drops(s, L):
+    its, snap = items(s, "items"), num(s, "snapAt", L * 0.6)
+    return [(a, a) for a in (num(it, "at", 0.6 + i * max(0.3, snap - 1.4) / len(its)) for i, it in enumerate(its))]
+
+
+def _taskpile_drops(s, L):
+    ts = items(s, "tasks")
+    return [(a, a) for a in (num(it, "at", 0.6 + i * max(0.5, L * 0.8 - 0.6) / len(ts)) for i, it in enumerate(ts))]
+
+
+def _seesaw_drops(s, L):
+    def blocks(side):
+        return (s.get(side) or {}).get("blocks") or []
+    return [(0.7 + i * 0.18, 0.7 + i * 0.18) for i in range(len(blocks("left")) + len(blocks("right")))]
+
+
+def _letterfold_pen(s, L):
+    lines, end, out = items(s, "lines"), 1.4, []
+    for i, ln in enumerate(lines):
+        at = max(item_at(ln, L, i, len(lines), 1.4, 0.6), end)
+        dur = min(1.1, 0.35 + 0.025 * len(text_of(ln)))
+        out = out[:-1] + [(out[-1][0], at + dur)] if out and at <= out[-1][1] + 0.05 + 1e-6 else out + [(at, at + dur)]
+        end = at + dur + 0.05
+    return out
+
+
+def _onehand_bursts(s, L):
+    at, span, n = num(s, "typeAt", min(2, L * 0.3)), max(1.6, min(4, L * 0.45)), len(str(s.get("typed", "")))
+    return [(at + k * span / 4, at + k * span / 4 + span / 4 * 0.6, max(1, int(n / 4 + 0.5))) for k in range(4)] if n else []
+
+
+def _callread_read(s, L):
+    lines = items(s, "lines")
+    if not lines:
+        return []
+    read = num(s, "readAt", 0.9)
+    share = max(0.8, (L * 0.62 - read) / len(lines))
+    last = lines[-1]
+    end = (last["at"] if isinstance(last, dict) and isinstance(last.get("at"), (int, float)) else read + (len(lines) - 1) * share) + share
+    return _loop(read, end - 0.2, 1.0)
+
+
+def _cribside_typing(s, L):
+    att = num(s, "photoAt", num(s, "plusAt", 0.9) + 1.6)
+    pa, send = num(s, "promptAt", att + 0.8), num(s, "sendAt", L - 0.9)
+    return _typed_at(items(s, "prompt"), pa, 0.05, 1.6, 0.2, send - pa - 0.4, 0.6)
+
+
+def _quizcard_typing(s, L):
+    rs = items(s, "rounds")
+    if not all(isinstance(r, dict) and isinstance(r.get("at"), (int, float)) for r in rs):
+        return []
+    out = []
+    for i, r in enumerate(rs):
+        a0, a1, ans = r["at"], rs[i + 1]["at"] if i + 1 < len(rs) else L, str(r.get("a", ""))
+        ta = a0 + min(0.9, max(1.2, a1 - a0) * 0.25)
+        out.append((ta, ta + min(1.4, max(0.4, 0.05 * len(ans))), len(ans)))
+    return out
+
+
+def _aislesort_drops(s, L):
+    gs, out = items(s, "groups"), []
+    for i, g in enumerate(gs):
+        a = item_at(g, L, i, len(gs), 0.6, 0.55)
+        out += [(a + 0.2 + k * 0.14, a + 0.2 + k * 0.14) for k in range(len((g if isinstance(g, dict) else {}).get("items") or []))]
+    return out
+
+
+def _ruleof3_tiles(s, L):
+    tiles = items(s, "tiles")
+    return [(x if isinstance(x, dict) else {}, item_at(x, L, i, len(tiles), 0.9, 0.7)) for i, x in enumerate(tiles)]
+
+
+def _soothekit_fans(s, L):
+    tools = items(s, "tools")
+    return [w for i, x in enumerate(tools) if isinstance(x, dict) and x.get("icon") == "noise"
+            for w in [_loop(item_at(x, L, i, len(tools), 0.7, 0.7) + 0.3, L - 0.3, 0.9)] if w]
+
+
+def _alertladder_sirens(s, L):
+    out = []
+    for i, tier in enumerate(items(s, "tiers")):
+        flags = tier.get("flags") or []
+        if tier.get("tone") != "er" or not flags:
+            continue
+        f0 = num(flags[0] if isinstance(flags[0], dict) else {}, "at", 0.6 + i * L * 0.45)
+        out += [w for w in [_loop(num(tier, "at", max(0.1, f0 - 0.3)) + 0.3, L - 0.3, 0.6)] if w]
+    return out
+
+
+def _feedscroll_flicks(s, L):
+    n, out, a = len(items(s, "thumbs")), [], 0.9
+    while a < L - 0.6 and len(out) < 2 * n:
+        out.append((a, a))
+        a += max(0.9, (L - 1.4) / (n + 1))
+    return out
+
+
+def _flagsplit_siren(s, L):
+    groups = items(s, "groups")
+    total, idx, out = sum(len(items(g, "items")) for g in groups), 0, []
+    for g in groups:
+        its = items(g, "items")
+        first = item_at(its[0], L, idx, total, 0.6, 0.7) if its else -0.4  # JS: null - 0.4
+        idx += len(its)
+        if g.get("tone") == "er":
+            out.append((max(0.05, first - 0.4) + 0.4, L - 0.3, 0.7))
+    return out
+
+
+def _shiftbar_shifts(s, L):
+    """(start, grow duration, handoff pin time or None) per shift, in the template's from-order."""
+    H = num(s, "hours", 10) or 10
+    order = sorted(items(s, "shifts"), key=lambda x: num(x, "from", 0))
+    out = []
+    for k, sh in enumerate(order):
+        a = item_at(sh, L, k, len(order), 0.9, 0.5)
+        dur = max(0.5, min(1.2, (num(sh, "to", 0) - num(sh, "from", 0)) / H * 2.4))
+        pin = num(s, "handoffAt", a + dur + 0.1) if k and order[k - 1].get("to") == sh.get("from") else None
+        out.append((a, dur, pin))
+    return out
+
+
+def _normalnote_timer(s, L):
+    ta = min(num(s, "timerAt", L * 0.75), L - 0.8)
+    return (ta + 0.2, ta + 0.2 + max(0.6, L - ta - 0.2), 1.0) if s.get("timer") else []
+
+
+def _lolabuzz_buzz(s, L):
+    msgs = items(s, "msgs")
+    return [(a + 0.05, a + 0.4, 1.0) for a in (item_at(m, L, i, len(msgs), 0.8, 0.6) for i, m in enumerate(msgs))]
+
+
+def _connplug_query(s):
+    pick = next((r for r in items(s, "rows") if isinstance(r, dict) and r.get("pick")), {})
+    return str(s.get("search") or pick.get("name", "")).lower()
+
+
+def _rcptfan_drops(s, L):
+    R, fat = items(s, "receipts"), num(s, "fileAt", L * 0.5)
+    share = max(0.1, (fat - 0.8) / max(L, 0.1))
+    return [(min(item_at(r, L, i, len(R), 0.5, share), fat - 0.4),) * 2 for i, r in enumerate(R)]
+
+
+def _rcptfan_rows(s, L):
+    n, fat = len(items(s, "receipts")), num(s, "fileAt", L * 0.5)
+    return (fat + 0.65, fat + 0.65 + 0.14 * (n - 1), n) if n else []
+
+
+def _snapstack_count(s, L):
+    P, mat = items(s, "photos"), num(s, "menuAt", 1.6)
+    ats = [item_at(p, L, i, len(P), mat + 0.7, 0.3) + 0.3 for i, p in enumerate(P)]
+    return (min(ats), max(ats), len(P)) if P else []
+
+
+def _billq_count(s, L):
+    B = items(s, "bills")
+    ats = [item_at(b, L, i, len(B), 0.6, 0.55) + 0.25 for i, b in enumerate(B)]
+    return (min(ats), max(ats), len(B)) if B else []
+
+
+def _billprompt_lead(s, L):
+    return min(L * 0.25, max(0.9, num(s, "explainAt", 0.6) + 0.8))
+
+
+def _bookprompt_ring(s, L):
+    P = items(s, "prompt")
+    last = max([item_at(x, L, i, len(P), 1.2, 0.5) for i, x in enumerate(P)], default=1.2)
+    return (num(s, "micAt", 0.6), num(s, "sendAt", min(last + 0.8, L - 0.6)) - 0.4, 1.0)
+
+
+def _qaloop_mic(s, L):
+    PR, out = items(s, "pairs"), []
+    for i, p in enumerate(PR):
+        p = p if isinstance(p, dict) else {}
+        q = num(p, "at", 0.5 + i * (L * 0.8 - 0.5) / len(PR))
+        a = num(p, "answerAt", q + min(2.2, (L * 0.8 - 0.5) / len(PR) * 0.55))
+        if a - 0.2 > q + 0.8:
+            out.append((q + 0.8, a - 0.2, 0.5))
+    return out
+
+
+def _cellgrid_formula(s):
+    T = items(s, "totals")
+    return str(T[0].get("formula", "")) if T and isinstance(T[0], dict) else ""
+
+
+def _shnscroll_flicks(L):
+    out, a, dur = [], 0.9, 1.6
+    while a < L - 0.4:
+        out.append((a, a))
+        a += min(dur, L - 0.4 - a)
+        dur = max(0.6, dur * 0.8)
+    return out
+
+
+def _sinkstack_drops(s, L):
+    N = int(num(s, "bottles", 0))
+    each = max(1.2, L * 0.5) / max(1, N)
+    return [(0.6 + i * each,) * 2 for i in range(N)]
+
+
+def _tummyclock_sweep(s, L):
+    out = []
+    for i, a in enumerate(_item_ats(s, L, "steps", 0.6, 0.7)):
+        at, per = a + 0.3, 1.6 - i * 0.4
+        if per > 0:
+            out.append((at, at + max(1, int((L - at - 0.2) // per)) * per))
+    return [(min(a for a, _ in out), max(b for _, b in out))] if out else []
+
+
+def _sweatpore_pool(s, L):
+    ats = [a for a, _ in _beats(s, L, "steps", 0.6, 0.6)]
+    if not ats:
+        return []
+    pa = ats[1] if len(ats) > 1 else ats[0] + 0.6
+    return (pa, pa + 0.6)
+
+
+def _toothtime_drool(s, L):
+    ats = [a for a, _ in _beats(s, L, "marks", 0.4, 0.7)]
+    if not ats:
+        return []
+    end = ats[1] + 0.2 if len(ats) > 1 else L
+    return _every(ats[0] + 0.2, end - 0.5, 0.9)
+
+
+def _scoopcheck_bad(s, L):
+    """badAt: the first rule with ok === false, else a second before the scene ends."""
+    bad = [a for a, r in _beats(s, L, "rules", 0.4, 0.6) if r.get("ok") is False]
+    return bad[0] if bad else L - 1
+
+
+SOUND_MOTIONS = {
+    # hook: the command types in 1.2 s at typeAt; an output time counts down second by second to the scene end
+    "hook": [M("typing", "command", lambda s, L: (num(s, "typeAt", 0), num(s, "typeAt", 0) + 1.2, len(s.get("command", "")))),
+             M("timer", "output", lambda s, L: (num(s, "outputAt", 0), min(L, num(s, "outputAt", 0) + 90), 1.0)
+               if any(c.isdigit() for c in s.get("output", "")) and ":" in s.get("output", "") else [])],
+    # day: each lane's blocks grow (scaleX 0.5 s) one after another
+    "day": [M("fill", "blocks", lambda s, L: [(ln["at"] + 0.15, ln["at"] + 0.15 + 0.15 * len(ln.get("blocks", [])) + 0.35)
+                                              for ln in items(s, "lanes") if isinstance(ln.get("at"), (int, float))])],
+    "app": [],
+    # cta: the brand lockup sketches itself in (doodle look only; the kinetic look draws nothing)
+    "cta": [M("draw", "logo", lambda s, L: (num(s, "smallAt", 0) + 0.3, num(s, "smallAt", 0) + 1.25))],
+    "list": [],
+    "quote": [],
+    "compare": [],
+    # stat: a number value counts up over 1.4 s in 24 steps; the underline bar fills after the label
+    "stat": [M("countup", "value", lambda s, L: (num(s, "valueAt", 0), num(s, "valueAt", 0) + 1.4 * 24 / 25, 24)
+               if isinstance(s.get("value"), (int, float)) else []),
+             M("fill", "bar", lambda s, L: (num(s, "labelAt", 0) + 0.1, num(s, "labelAt", 0) + 0.6))],
+    # code: lines type one after another, squeezed to end a second before the scene does
+    "code": [M("typing", "lines", lambda s, L: typed(items(s, "lines"), num(s, "linesAt", 0), 0.035, 0.9, L - num(s, "linesAt", 0) - 1, 0.15, 0.1, 0.12))],
+    "steps": [],
+    # chart: every bar grows for 0.7 s at its beat
+    "chart": [M("fill", "bars", lambda s, L: [(b["at"], b["at"] + 0.7) for b in items(s, "bars") if isinstance(b.get("at"), (int, float))])],
+    # chat: the prompt types, squeezed to end before the reply (or 2 s before the scene ends)
+    "chat": [M("typing", "prompt", lambda s, L: typed(items(s, "prompt"), num(s, "promptAt", 0), 0.04, 1.1,
+                                                     (num(s, "replyAt", 0) - 0.7 if s.get("reply") else L - 2) - num(s, "promptAt", 0), 0.12))],
+    "title": [],
+    # counter: the number counts up, an optional clock runs, an optional meter drains
+    "counter": [M("countup", "value", lambda s, L: (0.2, 0.2 + min(2.4, L * 0.5), 24)),
+                M("clock", "clock", lambda s, L: (0.2, 0.2 + min(2.8, L * 0.58)) if s.get("clock") else []),
+                M("drain", "meter", lambda s, L: (L * 0.17, L * 0.83) if s.get("meter") else [])],
+    # storybook: the dino or the note doodle draws itself
+    "storybook": [M("draw", "doodle", lambda s, L: (0.4, 2.0) if s.get("art") == "dino" else (0.4, 1.9) if s.get("art") == "note" else [])],
+    # payoff: the number counts up; the moon's z's or the coffee's steam float up on a loop
+    "payoff": [M("countup", "value", lambda s, L: (min(0.8, L * 0.2), min(0.8, L * 0.2) + min(1.2, L * 0.3), 24)),
+               M("float", "z", lambda s, L: (0.5, L - 0.3, 1.1) if s.get("art") == "moon" else (0.6, L - 0.3, 1.2) if s.get("art") == "coffee" else [])],
+    # outro: the logo sketches itself in
+    "outro": [M("draw", "logo", lambda s, L: (min(1.4, L * 0.3), min(1.4, L * 0.3) + 1.1))],
+    # lockscreen: notifications slide down 70 px (entrances) and buzz() shakes; nothing continuous (3141-3155)
+    "lockscreen": [],
+    # nightlog: a bottle falls from y -300 with bounce.out at each mark (3185-3187)
+    "nightlog": [M("drop", "bottles", lambda s, L: _drops(items(s, "marks"), L, 0.8, 0.6))],
+    # toolrun: the ask lines type one after another, min(1, 0.035n + 0.1) each, no squeeze, from askAt (3206-3211)
+    "toolrun": [M("typing", "ask", lambda s, L: typed(items(s, "ask"), num(s, "askAt", 0.5), 0.035, 1.0, float("inf"), 0.1))],
+    "stickies": [],
+    # call: the REC timer counts up from 0.4 over max(1, L*0.55) (3259); the YOU tile's speaking ring pulses every 0.7 s until the note (3267)
+    "call": [M("timer", "rec", lambda s, L: (0.4, 0.4 + max(1, L * 0.55), 1.0)),
+             M("wave", "ring", lambda s, L: _loop(0.9, num(s, "noteAt", L * 0.62), 0.7))],
+    # voicenote: the mic pulses every 0.8 s and the waveform dances from rec to stop; the timer counts over the same span (3284-3290)
+    "voicenote": [M("wave", "mic", lambda s, L: (*_voicenote_rec(s, L), 0.8)),
+                  M("timer", "timer", lambda s, L: (*_voicenote_rec(s, L), 1.0))],
+    "fridge": [],
+    # battery: each battery drains over 1.6 s at its own at (or 0.8 + 0.4i) (3328-3329)
+    "battery": [M("drain", "bars", lambda s, L: [(a, a + 1.6) for a in (num(p, "at", 0.8 + i * 0.4) for i, p in enumerate(items(s, "people")))])],
+    # photochat: the photo falls from y -200 at photoAt (3345); the prompt lines type from promptAt (3349-3356)
+    "photochat": [M("drop", "photo", lambda s, L: (num(s, "photoAt", 0.5), num(s, "photoAt", 0.5))),
+                  M("typing", "prompt", lambda s, L: typed(items(s, "prompt"), num(s, "promptAt", L * 0.55), 0.03, 0.9, float("inf"), 0.1))],
+    "mealboard": [],
+    # receipt: the paper prints down over max(1.2, L*0.55) from 0.2 (3386); the total counts up for 0.8 s in 20 steps (3389)
+    "receipt": [M("fill", "paper", lambda s, L: (0.2, 0.2 + max(1.2, L * 0.55))),
+                M("countup", "total", lambda s, L: (0.3 + max(1.1, L * 0.55) * 0.8, 0.3 + max(1.1, L * 0.55) * 0.8 + 0.8, 20))],
+    # budgetbar: each segment fills (scaleX 0.5 s) at its at (3408-3409); the spend counts up from 0.6 over max(0.6, lastAt) (3404, 3412)
+    "budgetbar": [M("fill", "segments", lambda s, L: [(a, a + 0.5) for a in _budgetbar_ats(s, L)]),
+                  M("countup", "spend", lambda s, L: (0.6, 0.6 + max(0.6, max([0.6] + _budgetbar_ats(s, L))), 24))],
+    "askcard": [],
+    # shirtspot: the wet spot spreads (scale 0 -> 1, 0.9 s) at spotAt (3461-3462)
+    "shirtspot": [M("fill", "spot", lambda s, L: (num(s, "spotAt", L * 0.4), num(s, "spotAt", L * 0.4) + 0.9))],
+    # splitflow: on each calm side the wavy arrow redraws itself (drawIn 1.6 s every 2.2 s) (3502)
+    "splitflow": [M("draw", "wave", _splitflow_draws)],
+    # facegrid: the track fills over max(1.2, (L - trackAt)*0.7) from trackAt + 0.3 (3532-3534)
+    "facegrid": [M("fill", "track", lambda s, L: (num(s, "trackAt", L * 0.55) + 0.3, num(s, "trackAt", L * 0.55) + 0.3 + max(1.2, (L - num(s, "trackAt", L * 0.55)) * 0.7))
+                   if s.get("track") else [])],
+    "flagstack": [],
+    "refcard": [],
+    # pediacard: the stethoscope draws itself (s1 0.9 s, s2 0.7 s 0.6 s later) (3584-3586)
+    "pediacard": [M("draw", "stethoscope", lambda s, L: (min(1, L * 0.2), min(1, L * 0.2) + 1.3))],
+    # povcard: the minute hand turns (ease none) from timeAt to the end (3607, 3611); the zz floats up every 1.6 s (3612)
+    "povcard": [M("clock", "clock", lambda s, L: (num(s, "timeAt", min(1.4, L * 0.25)), num(s, "timeAt", min(1.4, L * 0.25)) + max(1, L - num(s, "timeAt", min(1.4, L * 0.25))))),
+                M("float", "zz", lambda s, L: _loop(num(s, "timeAt", min(1.4, L * 0.25)) + 0.8, L - 0.5, 1.6))],
+    # bagspread: item cards fall from y -260 with bounce.out, spread before the snap (3629-3636)
+    "bagspread": [M("drop", "items", _bagspread_drops)],
+    # snapask: the prompt lines type, squeezed (floor 0.5) to end before Send (3668-3677)
+    "snapask": [M("typing", "prompt", lambda s, L: _typed_at(items(s, "prompt"), num(s, "promptAt", 0), 0.04, 1.1, 0.15,
+                                                             num(s, "sendAt", L - 0.9) - num(s, "promptAt", 0) - 0.3, 0.5))],
+    "packcheck": [],
+    "nightmorning": [],
+    # seesaw: every block falls from y -300 with bounce.out, 0.18 s apart from 0.7 (3756, 3761)
+    "seesaw": [M("drop", "blocks", _seesaw_drops)],
+    # taskpile: task tags fall from y -340 with bounce.out (3783-3784)
+    "taskpile": [M("drop", "tasks", _taskpile_drops)],
+    # voicecup: mug steam floats up every 1.6 s (3802); after the tap the orb pulses every 1.2 s and the bars dance (3806-3810)
+    "voicecup": [M("float", "steam", lambda s, L: _loop(0.6, L - 0.6, 1.6)),
+                 M("wave", "orb", lambda s, L: _loop(num(s, "waveAt", 0.8) + 0.3, L - 0.4, 1.2))],
+    "dutyboard": [],
+    "sendshot": [],
+    # memjar: memory slips fall from y -520 with bounce.out (3889-3890)
+    "memjar": [M("drop", "slips", lambda s, L: _drops(items(s, "slips"), L, 0.9, 0.45))],
+    "monthcal": [],
+    # nightmic: z's float up every 2.2 s (3939); the mic ring pulses every 1.1 s and the bars dance from tap to send (3943-3946)
+    "nightmic": [M("float", "z", lambda s, L: _loop(0.5, L - 0.6, 2.2)),
+                 M("wave", "mic", lambda s, L: _loop(_dictation(s, L)[0] + 0.3, _dictation(s, L)[1] - 0.3, 1.1))],
+    # letterfold: the pen writes each line (clip-path, ease none); lines that run together merge (3976-3983)
+    "letterfold": [M("draw", "pen", _letterfold_pen)],
+    # onehand: the gibberish types in 4 bursts (steps, span/4*0.6 each) (4023-4031)
+    "onehand": [M("typing", "gibberish", _onehand_bursts)],
+    # armmic: the mic ring pulses every 1.1 s and the bars dance from tap to send (4074-4081)
+    "armmic": [M("wave", "mic", lambda s, L: _loop(_dictation(s, L)[0] + 0.3, _dictation(s, L)[1] - 0.3, 1.1))],
+    "standup3": [],
+    # callread: the voice bars dance and the mouth talks from readAt to readEnd (4145-4155)
+    "callread": [M("wave", "voice", _callread_read)],
+    # pagestuck: the flip calendar counts days from 1.1 over min(2.6, L*0.4) in min(24, days) steps (4186); z's float every 1.8 s (4191)
+    "pagestuck": [M("countup", "days", lambda s, L: (1.1, 1.1 + min(2.6, L * 0.4), min(24, num(s, "days", 0))) if num(s, "days", 0) >= 1 else []),
+                  M("float", "z", lambda s, L: _loop(1.5, L - 0.6, 1.8))],
+    # cribside: z's float every 2 s (4238); the prompt lines type, squeezed (floor 0.6) to end before Send (4243-4257)
+    "cribside": [M("float", "z", lambda s, L: _loop(0.8, L - 0.6, 2.0)),
+                 M("typing", "prompt", _cribside_typing)],
+    # explain3: three highlighter swipes cross the page back to back, 0.25 s each from 0.5 (4281)
+    "explain3": [M("draw", "highlights", lambda s, L: (0.5, 1.25))],
+    # quizcard: each round's answer types into its bubble (steps(len), min(1.4, max(0.4, 0.05*len))) (4308-4317)
+    "quizcard": [M("typing", "answers", _quizcard_typing)],
+    # aislewin: the trail draws behind the cart (ease none) from 1.3 to the last leg (4359-4362)
+    "aislewin": [M("draw", "trail", lambda s, L: (1.3, max(3.3, num(s, "chipAt", L * 0.78) - 0.2)))],
+    # listscraps: scraps fall from y -240 with bounce.out (4392-4393); the coral scribble draws for 1.3 s at backAt (4397)
+    "listscraps": [M("drop", "scraps", lambda s, L: [(a, a) for a in (num(p, "at", 0.2 + i * max(0.6, L * 0.5) / len(items(s, "scraps")))
+                                                                     for i, p in enumerate(items(s, "scraps")))]),
+                   M("draw", "scribble", lambda s, L: (num(s, "backAt", L * 0.6), num(s, "backAt", L * 0.6) + 1.3))],
+    # doormic: the wall clock's hands turn (ease none) over max(1, L - 0.3) (4427-4428); the rec timer counts from tap + 0.2 (4439-4440)
+    "doormic": [M("clock", "clock", lambda s, L: (0.1, 0.1 + max(1, L - 0.3))),
+                M("timer", "timer", lambda s, L: (_dictation(s, L)[0] + 0.2, _dictation(s, L)[0] + 0.2 + max(0.5, _dictation(s, L)[1] - _dictation(s, L)[0] - 0.5), 1.0))],
+    # aislesort: item tags fly down from the heap into their rows, 0.14 s apart per group (4466-4471)
+    "aislesort": [M("drop", "items", _aislesort_drops)],
+    # checkcry: the crying sound waves pulse every 0.9 s from cryAt (4501, 4504)
+    "checkcry": [M("wave", "cry", lambda s, L: _loop(num(s, "cryAt", L * 0.5), L - 0.3, 0.9))],
+    # duskroom: the minute hand turns over the whole scene (4537); the crib's crying waves pulse every 0.9 s from 1.0 (4548)
+    "duskroom": [M("clock", "clock", lambda s, L: (0, L)),
+                 M("wave", "cry", lambda s, L: _loop(1.0, L - 0.3, 0.9))],
+    # ruleof3: tiles fall from y -160 with bounce.out (4567); a numeric big value counts up for 0.6 s in 6 steps (4569)
+    "ruleof3": [M("drop", "tiles", lambda s, L: [(a, a) for _, a in _ruleof3_tiles(s, L)]),
+                M("countup", "big", lambda s, L: [(a + 0.1, a + 0.7, 6) for x, a in _ruleof3_tiles(s, L) if str(x.get("big", ""))[:1].isdigit()])],
+    "cuebaby": [],
+    # monthpath: the road draws itself from fromAt + 0.3 to toAt (min 0.8 s) (4619-4620)
+    "monthpath": [M("draw", "road", lambda s, L: (num(s, "fromAt", 0.3) + 0.3, num(s, "fromAt", 0.3) + 0.3 + max(0.8, num(s, "toAt", L * 0.5) - num(s, "fromAt", 0.3) - 0.3)))],
+    # soothekit: a "noise" card's fan sends sound waves every 0.9 s (4651-4652)
+    "soothekit": [M("wave", "fan", _soothekit_fans)],
+    "breakcard": [],
+    # alertladder: an "er" tier's siren flashes every 0.6 s from its entrance + 0.3 (4697-4704)
+    "alertladder": [M("ring", "siren", _alertladder_sirens)],
+    # shelfrefs: each source book drops onto the shelf (y -420, bounce.out) at its beat (4724-4725)
+    "shelfrefs": [M("drop", "books", lambda s, L: [(a, a) for a in _item_ats(s, L, "books", 0.8, 0.6)])],
+    # heartnote: the heart outline draws itself in 0.8 s (4740)
+    "heartnote": [M("draw", "heart", lambda s, L: (0.4, 1.2))],
+    "swirlhook": [],
+    # feedscroll: the feed flicks up one card per step (4800-4801)
+    "feedscroll": [M("scroll", "feed", _feedscroll_flicks)],
+    # agegate: each gate's phone gets crossed out, two strokes drawn in a row (4834-4836)
+    "agegate": [M("draw", "cross", lambda s, L: [(a + 0.45, a + 0.95) for a in _item_ats(s, L, "gates", 0.6, 0.6)])],
+    "swapcards": [],
+    # lolacall: the phone rings (pulse + buzz every 0.5 s) until the call opens; hearts float up after okAt (4904-4911)
+    "lolacall": [M("ring", "phone", lambda s, L: (0.4, min(1.2, num(s, "okAt", L * 0.55) - 0.6), 0.5)),
+                 M("float", "hearts", lambda s, L: (num(s, "okAt", L * 0.55) + 0.2, L - 0.6, 1.3))],
+    # pinboard: each index card drops from y -200 onto the board at its beat (4928-4929)
+    "pinboard": [M("drop", "cards", lambda s, L: [(a, a) for a in _item_ats(s, L, "pins", 0.8, 0.6)])],
+    # stethnote: the stethoscope tubes draw themselves (4947)
+    "stethnote": [M("draw", "tubes", lambda s, L: (0.1, 0.95))],
+    "hichook": [],
+    # threadhead: the red thread draws itself across the forehead in 0.8 s (4997)
+    "threadhead": [M("draw", "thread", lambda s, L: (0.5, 1.3))],
+    # normalnote: the optional stopwatch chip's hand sweeps to the scene end (5026-5028)
+    "normalnote": [M("timer", "stopwatch", _normalnote_timer)],
+    # feedpause: a "burp" action card's bubbles rise on a 1.2 s loop (5057, 5062)
+    "feedpause": [M("float", "bubbles", lambda s, L: [(a + 0.6, L - 0.4, 1.2) for a, ac in _beats(s, L, "actions", 0.6, 0.6) if ac.get("icon") == "burp"])],
+    "sourcescan": [],
+    # flagsplit: the ER lane's siren rays flash every 0.7 s (5108-5111)
+    "flagsplit": [M("ring", "siren", _flagsplit_siren)],
+    # refclip: each reference line writes in left to right (clip-path wipe, 0.4 s) at its beat (5127-5128)
+    "refclip": [M("draw", "lines", lambda s, L: [(a, a + 0.4) for a in _item_ats(s, L, "refs", 0.6, 0.55)])],
+    # armscard: the z's float up off the sleeping baby on a 1.4 s loop (5145)
+    "armscard": [M("float", "z", lambda s, L: (0.6, L - 0.4, 1.4))],
+    "pathook": [],
+    # airbelly: air bubbles rise in the tummy on a 1.2 s loop (5237)
+    "airbelly": [M("float", "bubbles", lambda s, L: (0.5, L - 0.3, 1.2))],
+    "burphold": [],
+    # burpclock: the bottle fills; the optional timer chip's hand sweeps to the scene end (5286, 5293-5294)
+    "burpclock": [M("fill", "bottle", lambda s, L: (0.4, 0.4 + max(1, L * 0.5))),
+                  M("timer", "timer", lambda s, L: (num(s, "timerAt", L * 0.7) + 0.3, num(s, "timerAt", L * 0.7) + 0.3 + max(0.8, L - num(s, "timerAt", L * 0.7) - 0.3), 1.0)
+                    if s.get("timer") else [])],
+    # bikelegs: the bike wheels sketch in; relief bubbles float up from reliefAt (5301, 5337-5338)
+    "bikelegs": [M("draw", "wheels", lambda s, L: (num(s, "pedalAt", min(2.4, L * 0.3)) + 0.4, num(s, "pedalAt", min(2.4, L * 0.3)) + 1.1)),
+                 M("float", "bubbles", lambda s, L: (num(s, "reliefAt", L * 0.68) - 0.2, L - 0.3, 1.2))],
+    # pediaalarm: the bell swings (rings) every 0.5 s from 0.4 s to the end (5350)
+    "pediaalarm": [M("ring", "bell", lambda s, L: (0.4, L - 0.3, 0.5))],
+    "tickrefs": [],
+    "wavebye": [],
+    "startlepov": [],
+    # nightsearch: the search query types char by char, min(0.07, 1.6/len) s each (5492-5493)
+    "nightsearch": [M("typing", "query", lambda s, L: (num(s, "queryAt", 0.8), num(s, "queryAt", 0.8) + len(s["query"]) * min(0.07, 1.6 / len(s["query"])), len(s["query"]))
+                      if s.get("query") else [])],
+    "moroname": [],
+    # triggertiles: a "sound" tile's sound waves pulse on a 1 s loop (5540, 5545)
+    "triggertiles": [M("wave", "sound", lambda s, L: [(a + 0.3, L - 0.4, 1.0) for a, it in _beats(s, L, "tiles", 0.8, 0.7) if it.get("icon") == "sound"])],
+    # fadecurve: the curve reveals left to right (ease none); month pins drop (bounce.out) at their beats (5566, 5569-5570)
+    "fadecurve": [M("draw", "curve", lambda s, L: (0.3, 0.3 + max(1.5, L * 0.6))),
+                  M("drop", "pins", lambda s, L: [(a, a) for a in _item_ats(s, L, "pins", 0.6, 0.6)])],
+    # swaddlecheck: once she sleeps, z's float up on a 1.6 s loop (5581, 5598)
+    "swaddlecheck": [M("float", "z", lambda s, L: (num(s, "wrapAt", 0.8) + 1.5, L - 0.4, 1.6))],
+    "stoplight": [],
+    "stamprefs": [],
+    # nightlight: z's float up over the sleeping baby on a 1.6 s loop (5678)
+    "nightlight": [M("float", "z", lambda s, L: (1.0, L - 0.4, 1.6))],
+    "shiftq": [],
+    "bothup": [],
+    # couchmic: the wall clock's hands turn (ease none); the REC timer counts up from the mic tap to Send (5822-5833)
+    "couchmic": [M("clock", "clock", lambda s, L: (0.1, 0.1 + max(1, L - 0.3))),
+                 M("timer", "rec", lambda s, L: (_dictation(s, L)[0] + 0.2, _dictation(s, L)[0] + 0.2 + max(0.5, _dictation(s, L)[1] - _dictation(s, L)[0] - 0.5), 1.0))],
+    # shiftbar: each shift's block grows along its lane; a handoff pin drops (bounce.out) at each change of hands (5866-5875)
+    "shiftbar": [M("fill", "blocks", lambda s, L: [(a, a + 0.15 + d) for a, d, _ in _shiftbar_shifts(s, L)]),
+                 M("drop", "pins", lambda s, L: [(p, p) for _, _, p in _shiftbar_shifts(s, L) if p is not None])],
+    # phonepeek: the waiting-room wall clock's minute hand turns (ease none) (5916)
+    "phonepeek": [M("clock", "clock", lambda s, L: (0.1, 0.1 + max(1, L - 0.2)))],
+    # qrbeam: the command types into the terminal (width tween, steps(len)) (5962-5963)
+    "qrbeam": [M("typing", "command", lambda s, L: (num(s, "typeAt", 0.5), num(s, "typeAt", 0.5) + min(2.2, max(1, len(s["command"]) * 0.07)), len(s["command"]))
+                 if s.get("command") else [])],
+    "approvetap": [],
+    "laptopawake": [],
+    # packmyth: the small pack drops (y -260) at 0.5 s, the big one (y -320) at 0.85 s, both bounce.out (6101-6102)
+    "packmyth": [M("drop", "packs", lambda s, L: [(0.5, 0.5), (0.85, 0.85)])],
+    # cartnight: the sale countdown ticks down one second at a time (6145-6146)
+    "cartnight": [M("timer", "countdown", lambda s, L: (0.4, min(L, 0.4 + max(2, int(L))), 1.0))],
+    "shotpick": [],
+    # unitrank: each row's bar grows for 0.7 s; a row's tag flag drops in (bounce.out) (6248-6252)
+    "unitrank": [M("fill", "bars", lambda s, L: [(a + 0.2, a + 0.9) for a in _item_ats(s, L, "rows", 0.6, 0.45)]),
+                 M("drop", "flags", lambda s, L: [(a + 0.9, a + 0.9) for a, r in _beats(s, L, "rows", 0.6, 0.45) if r.get("tag")])],
+    # nightfeed: the wall clock's second hand ticks every second; from chipAt the window cloud's ring pulses on a 1.1 s loop (6299, 6307)
+    "nightfeed": [M("clock", "clock", lambda s, L: (0, L)),
+                  M("wave", "ring", lambda s, L: (num(s, "chipAt", L * 0.6) + 0.3, L - 0.3, 1.1))],
+    "watchloop": [],
+    # firstping: the phone buzzes as the banner drops at pingAt (6369)
+    "firstping": [M("ring", "phone", lambda s, L: (num(s, "pingAt", 0.9), num(s, "pingAt", 0.9) + 0.3))],
+    # okfirst: the usage meter's first six notches fill one by one, 0.45 s apart (6427-6429)
+    "okfirst": [M("fill", "meter", lambda s, L: (num(s, "meterAt", L * 0.8) + 0.4, num(s, "meterAt", L * 0.8) + 2.8) if s.get("meter") else [])],
+    "lidshut": [],
+    "repopick": [],
+    "strollerwalk": [],
+    "branchcard": [],
+    "fridgenote": [],
+    # lolabuzz: the phone buzzes with each "calling" message; the missed-call badge counts up 0.8 s after missedAt + 0.2 (6629-6663)
+    "lolabuzz": [M("ring", "phone", _lolabuzz_buzz),
+                 M("countup", "missed", lambda s, L: (num(s, "missedAt", L * 0.75) + 0.2, num(s, "missedAt", L * 0.75) + 1.0,
+                                                      max(1, num(s, "missed", len(items(s, "msgs"))))))],
+    # walkmic: spot pins drop in (bounce.out); the mic ring pulses every 1.1 s until send; the REC timer runs (6668-6704)
+    "walkmic": [M("drop", "pins", lambda s, L: _drops(items(s, "spots"), L, L * 0.4, 0.5, 0.05)),
+                M("wave", "mic", lambda s, L: (_dictation(s, L)[0] + 0.3, _dictation(s, L)[1] - 0.5, 1.1)),
+                M("timer", "rec", lambda s, L: (_dictation(s, L)[0] + 0.2, _dictation(s, L)[0] + 0.2 + max(0.5, _dictation(s, L)[1] - _dictation(s, L)[0] - 0.5), 1.0))],
+    "sitsheet": [],
+    # whovoice: the waveform bars bounce under a sweeping playhead and the play timer runs (6733-6759)
+    "whovoice": [M("wave", "wave", lambda s, L: (0.7, L - 0.3, 1.0)),
+                 M("timer", "time", lambda s, L: (0.7, L - 0.3, 1.0))],
+    # napdesk: the baby's z's float up every 1.8 s (6789)
+    "napdesk": [M("float", "z", lambda s, L: (0.6, L - 0.6, 1.8))],
+    # connplug: the search types one character every 0.07 s from 0.5 s (6814-6815)
+    "connplug": [M("typing", "search", lambda s, L: (0.5, 0.5 + 0.07 * len(_connplug_query(s)), len(_connplug_query(s))) if _connplug_query(s) else [])],
+    # scriptvoice: the tool card's waveform bars grow then dance every 1.2 s until the end (6868-6870)
+    "scriptvoice": [M("wave", "bars", lambda s, L: (num(s, "toolAt", L * 0.65) + 0.2, L - 0.5, 1.2))],
+    # hopcut: old-way step chips drop in (bounce.out); the red marker strike draws itself in 0.4 s at cutAt (6888-6893)
+    "hopcut": [M("drop", "steps", lambda s, L: _drops(items(s, "old"), L, 0.4, 0.28)),
+               M("draw", "cut", lambda s, L: (num(s, "cutAt", L * 0.3), num(s, "cutAt", L * 0.3) + 0.4))],
+    # mcardq: the pencil scribbles over the blank card until just before cardAt (6917-6919)
+    "mcardq": [M("draw", "pen", lambda s, L: (0.8, num(s, "cardAt", L * 0.6) - 0.5))],
+    "linkonce": [],
+    # brewsend: the mug's steam wisps redraw on a 1.6 s loop (6975)
+    "brewsend": [M("float", "steam", lambda s, L: (0.6, L - 0.6, 1.6))],
+    # optpick: the option cards drop in from above (bounce.out) (7008)
+    "optpick": [M("drop", "cards", lambda s, L: _drops(items(s, "options"), L, 0.3, 0.25))],
+    "exportduo": [],
+    # printpage: the page prints out of the printer (clip reveal, 1.6 s from 0.5 s) (7053)
+    "printpage": [M("fill", "page", lambda s, L: (0.5, 2.1))],
+    "capswitch": [],
+    # bookprompt: the crib's z's float every 1.8 s; the mic rings pulse from micAt until send (7109, 7121-7122)
+    "bookprompt": [M("float", "z", lambda s, L: (0.8, L - 0.6, 1.8)),
+                   M("wave", "mic", _bookprompt_ring)],
+    # qaloop: the mic pulses every 0.5 s between each question and its answer (7142-7148)
+    "qaloop": [M("wave", "mic", _qaloop_mic)],
+    # pdfdrop: the PDF card drops in (bounce.out at 0.1 s); each section's bars fill in (7166, 7173-7176)
+    "pdfdrop": [M("drop", "file", lambda s, L: (0.1, 0.1)),
+                M("fill", "bars", lambda s, L: [(a + 0.1, a + 0.55) for a in _item_ats(s, L, "sections", num(s, "downloadAt", L * 0.2) + 0.8, 0.3)])],
+    # rcptfan: receipts drop into a fan (bounce.out); the file's row counter ticks up as they fly in (7202-7210)
+    "rcptfan": [M("drop", "receipts", _rcptfan_drops),
+                M("countup", "rows", _rcptfan_rows)],
+    # snapstack: the photo counter ticks up as each thumbnail lands (7238-7242)
+    "snapstack": [M("countup", "count", _snapstack_count)],
+    # sheetask: the prompt lines type in (clip wipe, 0.025 s/char capped at 0.9 s) (7256-7259)
+    "sheetask": [M("typing", "prompt", lambda s, L: _lines_typed(items(s, "prompt"), L, 0.6, 0.4, lambda x: min(0.9, 0.025 * len(x))))],
+    # cellgrid: the file card drops in (bounce.out at 0.1 s); the first total's formula types into the formula bar (7293, 7315)
+    "cellgrid": [M("drop", "file", lambda s, L: (0.1, 0.1)),
+                 M("typing", "formula", lambda s, L: (num(s, "tapAt", L * 0.7) + 0.3, num(s, "tapAt", L * 0.7) + 0.9, len(_cellgrid_formula(s)))
+                   if _cellgrid_formula(s) else [])],
+    # weekloop: the updated file card drops in at fileAt (bounce.out) (7350)
+    "weekloop": [M("drop", "file", lambda s, L: (num(s, "fileAt", L * 0.8), num(s, "fileAt", L * 0.8)))],
+    # billq: bill envelopes drop into the grid (bounce.out) while the counter ticks up with each (7366-7372)
+    "billq": [M("drop", "bills", lambda s, L: _drops(items(s, "bills"), L, 0.6, 0.55)),
+              M("countup", "count", _billq_count)],
+    # billprompt: the prompt lines type in (clip wipe, 0.025 s/char capped at 0.9 s) after the widget explain (7393-7398)
+    "billprompt": [M("typing", "prompt", lambda s, L: _lines_typed(items(s, "prompt"), L, _billprompt_lead(s, L), 0.45, lambda x: min(0.9, 0.025 * len(x))))],
+    "boardbuild": [],
+    "pinhome": [],
+    # wgtcatch: the bell rings once at 0.5 s, then the slash draws across it at 1.1 s (7495-7496)
+    "wgtcatch": [M("ring", "bell", lambda s, L: (0.5, 1.1, 1.0)),
+                 M("draw", "slash", lambda s, L: (1.1, 1.5))],
+    "twominds": [],
+    # twosetup: the dashed link draws between the two cards just before badgeAt (7558)
+    "twosetup": [M("draw", "link", lambda s, L: (num(s, "badgeAt", L * 0.7) - 0.6, num(s, "badgeAt", L * 0.7)))],
+    "nightsend": [],
+    # assignlist: task rows drop in (bounce.out) (7616-7617)
+    "assignlist": [M("drop", "rows", lambda s, L: _drops(items(s, "rows"), L, 0.5, 0.45))],
+    "nightcheck": [],
+    # vibelist: track rows drop in (bounce.out); the top row's equalizer bars dance every 0.7 s (7665-7669)
+    "vibelist": [M("drop", "rows", lambda s, L: _drops(items(s, "rows"), L, 0.5, 0.3)),
+                 M("wave", "eq", lambda s, L: (0.9, L - 0.4, 0.7) if items(s, "rows") else [])],
+    # shnscroll: the playlist feed flicks up again and again, each flick shorter (7692-7694)
+    "shnscroll": [M("scroll", "feed", lambda s, L: _shnscroll_flicks(L))],
+    # cablelink: the cable draws between the two nodes in 0.6 s at linkAt (7718)
+    "cablelink": [M("draw", "cable", lambda s, L: (num(s, "linkAt", L * 0.55), num(s, "linkAt", L * 0.55) + 0.6))],
+    "vibeprompt": [],
+    "finetags": [],
+    # hotdraft: the snappy draft lines type into the field (clip wipe, 0.7 s each) (7798-7800)
+    "hotdraft": [M("typing", "draft", lambda s, L: _lines_typed(items(s, "draft"), L, 0.8, 0.45, lambda x: 0.7))],
+    # sinkstack: bottles drop into the sink while the counter climbs; the wall clock ticks; the tired meters drain (7828-7842)
+    "sinkstack": [M("drop", "bottles", _sinkstack_drops),
+                  M("countup", "count", lambda s, L: (0.6, 0.6 + max(1.2, L * 0.5), int(num(s, "bottles", 0))) if num(s, "bottles", 0) else []),
+                  M("clock", "clock", lambda s, L: (0.5, L - 0.3)),
+                  M("drain", "meters", lambda s, L: (num(s, "meterAt", L * 0.55), num(s, "meterAt", L * 0.55) + 0.2 * (len(items(s, "meters")) - 1) + 1.2)
+                    if items(s, "meters") else [])],
+    # pastecalm: the ask lines type in (clip wipe, 0.6 s each) before the paste (7861-7863)
+    "pastecalm": [M("typing", "ask", lambda s, L: _lines_typed(items(s, "ask"), L, 1, max(0.2, (num(s, "pasteAt", L * 0.55) - 0.4) / max(0.5, L)), lambda x: 0.6))],
+    "tonedial": [],
+    # deskpile: folders drop onto the stack (bounce.out); the calendar badge counts from days to daysTo (7917-7924)
+    "deskpile": [M("drop", "folders", lambda s, L: _drops(items(s, "folders"), L, 0.7, 0.6)),
+                 M("countup", "days", lambda s, L: (0.9, 0.9 + max(1, L * 0.55), max(1, abs(num(s, "days", 30) - num(s, "daysTo", num(s, "days", 30)))))
+                   if num(s, "days", 30) != num(s, "daysTo", num(s, "days", 30)) else [])],
+    # searchtabs: the query types into the search bar (clip wipe, 0.9 s from 0.4 s) (7941-7942)
+    "searchtabs": [M("typing", "query", lambda s, L: (0.4, 1.3, len(s.get("query") or "official sites")))],
+    # micplan: the mic rings pulse and the waveform dances until send; the dictated lines write in (clip wipe, 0.55 s each) (7971-7975)
+    "micplan": [M("wave", "mic", lambda s, L: (0.8, num(s, "sendAt", L * 0.8) - 0.2, 1.0)),
+                M("typing", "lines", lambda s, L: _lines_typed(items(s, "lines"), L, 0.9, max(0.3, (num(s, "sendAt", L * 0.8) - 0.6) / max(0.5, L)), lambda x: 0.55))],
+    "datetrail": [],
+    "qflip": [],
+    # minutedial: the stopwatch hand sweeps once per 1.5 s; the progress arc fills over the scene (8068-8070)
+    "minutedial": [M("timer", "hand", lambda s, L: (0.4, 0.4 + 1.5 * max(1, int((L - 0.6) // 1.5)), 1.0)),
+                   M("fill", "arc", lambda s, L: (0.4, 0.4 + max(1, L - 0.8)))],
+    "matcry": [],
+    "musclemap": [],
+    # tummyclock: each bar grows (0.6 s) at its beat; each column's clock hand sweeps until the end (8137-8146)
+    "tummyclock": [M("fill", "bars", lambda s, L: [(a, a + 0.6) for a in _item_ats(s, L, "steps", 0.6, 0.7)]),
+                   M("clock", "hands", _tummyclock_sweep)],
+    # trickgrid: a rattle card's sound lines flash every 0.8 s while it shakes (8174)
+    "trickgrid": [M("wave", "rattle", lambda s, L: [(a + 0.4, L - 0.3, 0.8) for a, cd in _beats(s, L, "cards", 0.8, 0.75) if cd.get("icon") == "toy"])],
+    # awakerule: in the crib the z floats up every 1.2 s from moveAt + 1 (8202)
+    "awakerule": [M("float", "z", lambda s, L: (num(s, "moveAt", L * 0.5) + 1, L - 0.4, 1.2))],
+    "headcheck": [],
+    "matrefs": [],
+    "chesthug": [],
+    # powdermyth: the coral X draws over the bottle in 0.35 s at stampAt (8326)
+    "powdermyth": [M("draw", "x", lambda s, L: (num(s, "stampAt", L * 0.7), num(s, "stampAt", L * 0.7) + 0.35))],
+    # balotbaby: heat waves rise every 1.3 s (8357); three sweat drops fall on 1.1 s loops staggered 0.35 s (8358)
+    "balotbaby": [M("float", "heat", lambda s, L: (0.4, L - 0.5, 1.3)),
+                  M("drop", "sweat", lambda s, L: sorted(w for k in range(3) for w in _every(0.7 + k * 0.35, L - 0.5, 1.1)))],
+    # sweatpore: sweat drops climb the duct on a 1.05 s loop (8383); the pool grows for 0.6 s at the second step (8385)
+    "sweatpore": [M("float", "duct", lambda s, L: (0.4, L - 0.6, 1.05)),
+                  M("fill", "pool", _sweatpore_pool)],
+    "rashmap": [],
+    # coolkit: a fan row's breeze lines blow every 1 s (8452-8453); a cloth row drips every 0.9 s (8456)
+    "coolkit": [M("wave", "fan", lambda s, L: [(a + 0.4, L - 0.4, 1.0) for a, r in _beats(s, L, "rows", 0.8, 0.7) if r.get("icon") == "fan"]),
+                M("drop", "cloth", lambda s, L: [w for a, r in _beats(s, L, "rows", 0.8, 0.7) if r.get("icon") == "cloth" for w in _every(a + 0.3, L - 0.4, 0.9)])],
+    # skipshelf: each item falls onto the shelf (bounce.out) at its beat (8483); a coral X draws over it at +0.6 (8484)
+    "skipshelf": [M("drop", "items", lambda s, L: [(a, a) for a, _ in _beats(s, L, "items", 0.5, 0.6)]),
+                  M("draw", "x", lambda s, L: [(a + 0.6, a + 0.95) for a, _ in _beats(s, L, "items", 0.5, 0.6)])],
+    "rashtiers": [],
+    # sampayrefs: each source card drops from y -200 onto the line 0.2 s before its beat (8536)
+    "sampayrefs": [M("drop", "refs", lambda s, L: [(a - 0.2, a - 0.2) for a, _ in _beats(s, L, "refs", 0.6, 0.6)])],
+    # breezecard: the fan's breeze lines blow every 1.2 s (8562); the z floats up every 1.2 s (8564)
+    "breezecard": [M("wave", "fan", lambda s, L: (0.9, L - 0.4, 1.2)),
+                   M("float", "z", lambda s, L: (1.0, L - 0.4, 1.2))],
+    "diaperpeek": [],
+    "changemat": [],
+    "daystrip": [],
+    # milkpair: the breastfed card's milk drop drips every 1 s (8708)
+    "milkpair": [M("drop", "drip", lambda s, L: [w for a, sd in _beats(s, L, "sides", 0.4, 0.6) if sd.get("icon") == "breast" for w in _every(a + 0.5, L - 0.3, 1.0)])],
+    "swatchfan": [],
+    # alarmswatch: the bar's bell rings every 1.2 s (8746)
+    "alarmswatch": [M("ring", "bell", lambda s, L: (0.8, L - 0.3, 1.2))],
+    "wipesrefs": [],
+    "cleancard": [],
+    # stumphook: the two X strokes draw at xAt and xAt + 0.18, 0.3 s each (8866)
+    "stumphook": [M("draw", "x", lambda s, L: (num(s, "xAt", min(2, L * 0.4)), num(s, "xAt", min(2, L * 0.4)) + 0.48))],
+    # cordworry: the dad's sweat drop falls every 1.6 s (8897)
+    "cordworry": [M("drop", "sweat", lambda s, L: _every(1.0, L - 0.4, 1.6))],
+    "airfold": [],
+    # spongebath: cards drop in from y -90 (8952); basin and swab drips (8955, 8957); the hand card's X draws at +0.9 (8960)
+    "spongebath": [M("drop", "cards", lambda s, L: [(a, a) for a, _ in _beats(s, L, "tips", 0.4, 0.7)]),
+                   M("drop", "drips", lambda s, L: sorted([w for a, tp in _beats(s, L, "tips", 0.4, 0.7) if tp.get("icon") == "basin" for k in range(2) for w in _every(a + 0.6 + k * 0.2, L - 0.3, 1.0)]
+                                                          + [w for a, tp in _beats(s, L, "tips", 0.4, 0.7) if tp.get("icon") == "swab" for w in _every(a + 0.6, L - 0.3, 1.1)])),
+                   M("draw", "x", lambda s, L: [(a + 0.9, a + 1.3) for a, tp in _beats(s, L, "tips", 0.4, 0.7) if tp.get("icon") == "hand"])],
+    # stumpdays: the week ruler draws itself in 0.6 s (8980); the stump drops off 0.3 s after the last mark (8992)
+    "stumpdays": [M("draw", "ruler", lambda s, L: (0.2, 0.8)),
+                  M("drop", "stump", lambda s, L: [(a + 0.3, a + 0.3) for a, _ in _beats(s, L, "marks", 0.4, 0.6)[-1:]])],
+    # navelalarm: the siren flashes every 0.8 s (9023); a cry row's tears fall every 0.8 s (9030)
+    "navelalarm": [M("ring", "siren", lambda s, L: (0.8, L - 0.3, 0.8)),
+                   M("drop", "tears", lambda s, L: [w for a, r in _beats(s, L, "rows", 0.8, 0.6) if r.get("icon") == "cry" for w in _every(a + 0.4, L - 0.3, 0.8)])],
+    "kitrefs": [],
+    "navelcard": [],
+    # toothmyth: the X draws at xAt (9127), the thermometer drops away at xAt + 0.8 (9128), drool drips every 1.2 s (9130)
+    "toothmyth": [M("draw", "x", lambda s, L: (num(s, "xAt", min(2, L * 0.4)), num(s, "xAt", min(2, L * 0.4)) + 0.48)),
+                  M("drop", "thermometer", lambda s, L: (num(s, "xAt", min(2, L * 0.4)) + 0.8, num(s, "xAt", min(2, L * 0.4)) + 0.8)),
+                  M("drop", "drool", lambda s, L: _every(0.8, L - 0.5, 1.2))],
+    # droolbib: drool drips every 1 s (9154); the wet spot on the bib grows over max(0.6, L/2) (9155)
+    "droolbib": [M("drop", "drool", lambda s, L: _every(0.7, L - 0.5, 1.0)),
+                 M("fill", "wet", lambda s, L: (1.2, 1.2 + max(0.6, L * 0.5)))],
+    # toothtime: drool drips every 0.9 s from the first mark until the second (9173)
+    "toothtime": [M("drop", "drool", _toothtime_drool)],
+    # nocause: each arrow draws in 0.35 s (9201), its card's X draws at +0.9 (9204); a fever card's level climbs 0.6 s (9206)
+    "nocause": [M("draw", "arrow", lambda s, L: [(a, a + 0.35) for a, _ in _beats(s, L, "items", 0.5, 0.6)]),
+                M("draw", "x", lambda s, L: [(a + 0.9, a + 1.3) for a, _ in _beats(s, L, "items", 0.5, 0.6)]),
+                M("fill", "thermometer", lambda s, L: [(a + 0.3, a + 0.9) for a, it in _beats(s, L, "items", 0.5, 0.6) if it.get("icon") == "fever"])],
+    # gumsigns: drool drips every 1 s (9222)
+    "gumsigns": [M("drop", "drool", lambda s, L: _every(0.5, L - 0.5, 1.0))],
+    # coolring: cards drop in from y -90 (9258); the cloth card's drool drips every 1.6 s (9266); the necklace X draws at +0.8 (9269)
+    "coolring": [M("drop", "cards", lambda s, L: [(a, a) for a, _ in _beats(s, L, "tips", 0.4, 0.7)]),
+                 M("drop", "drool", lambda s, L: [w for a, tp in _beats(s, L, "tips", 0.4, 0.7) if tp.get("icon") == "cloth" for w in _every(a + 0.4, L - 0.3, 1.6)]),
+                 M("draw", "x", lambda s, L: [(a + 0.8, a + 1.2) for a, tp in _beats(s, L, "tips", 0.4, 0.7) if tp.get("icon") == "necklace"])],
+    # toothalarm: the bar's phone rings every 1.2 s (9292); a fever row's level climbs 0.8 s (9299); a cry row's tears fall every 0.8 s (9300)
+    "toothalarm": [M("ring", "phone", lambda s, L: (0.8, L - 0.3, 1.2)),
+                   M("fill", "thermometer", lambda s, L: [(a + 0.3, a + 1.1) for a, r in _beats(s, L, "rows", 0.8, 0.6) if r.get("icon") == "fever"]),
+                   M("drop", "tears", lambda s, L: [w for a, r in _beats(s, L, "rows", 0.8, 0.6) if r.get("icon") == "cry" for w in _every(a + 0.4, L - 0.3, 0.8)])],
+    "toothrefs": [],
+    # smilecard: four hearts float up on 1.4 s loops (9344)
+    "smilecard": [M("float", "hearts", lambda s, L: (1.0, L - 0.5, 1.4))],
+    # triblame: the family tiles drop from y -300 (bounce.out) 0.12 s apart (9372)
+    "triblame": [M("drop", "tiles", lambda s, L: [(0.45 + i * 0.12, 0.45 + i * 0.12) for i in range(len(items(s, "who")))])],
+    "tapgrid": [],
+    # triphone: the receiving phones buzz (0.28 s) as each event lands, 1.1 s after its beat (9502-9515)
+    "triphone": [M("ring", "phones", lambda s, L: [(a + 1.1, a + 1.38, 1.0) for a, _ in _beats(s, L, "events", 1.0, 0.8)])],
+    # zerodrop: the water glass drains from 0.2 s for max(0.6, bigAt + 0.1) (9559-9560)
+    "zerodrop": [M("drain", "glass", lambda s, L: (0.2, 0.2 + max(0.6, num(s, "bigAt", 0) + 0.1)))],
+    "lolacup": [],
+    # milkfill: the milk drop fills from 0.3 s until pctAt (9628); each drink card's X draws at +0.35 (9639)
+    "milkfill": [M("fill", "drop", lambda s, L: (0.3, 0.3 + max(0.6, num(s, "pctAt", 0.8) - 0.3))),
+                 M("draw", "x", lambda s, L: [(a + 0.35, a + 0.72) for a, _ in _beats(s, L, "nos", L * 0.5, 0.4)])],
+    # eggtummy: water fills the tummy for 1.2 s at fillAt + 0.1 (9664); three milk drops fall on 1.2 s loops (9666)
+    "eggtummy": [M("fill", "tummy", lambda s, L: (num(s, "fillAt", L * 0.4) + 0.1, num(s, "fillAt", L * 0.4) + 1.3)),
+                 M("drop", "milk", lambda s, L: sorted(w for k in range(3) for w in _every(num(s, "fillAt", L * 0.4) + 1.4 + k * 0.3, L - 0.3, 1.2)))],
+    # scoopcheck: the bottle's milk level rises for 0.8 s (9693); the X draws over the jug 0.45 s after badAt (9696)
+    "scoopcheck": [M("fill", "bottle", lambda s, L: (0.8, 1.6)),
+                   M("draw", "x", lambda s, L: (_scoopcheck_bad(s, L) + 0.45, _scoopcheck_bad(s, L) + 0.85))],
+    # sunswitch: the sun's sweat drop falls every 1 s (9716); the milk-drop card's hearts float up every 1.2 s (9727)
+    "sunswitch": [M("drop", "sweat", lambda s, L: _every(0.5, L - 0.3, 1.0)),
+                  M("float", "hearts", lambda s, L: [(a + 0.4, L - 0.3, 1.2) for i, (a, _) in enumerate(_beats(s, L, "cards", 0.8, 0.6)) if i % 2 == 0])],
+    # cupday: the calendar flips 1 to 6, one number every min(0.22, max(0.12, L*0.3/6)) s (9745-9746)
+    "cupday": [M("countup", "months", lambda s, L: (0.3, 0.3 + 5 * min(0.22, max(0.12, L * 0.05)), 5))],
+    # wetalarm: a tears row's tear falls every 1.2 s (9782)
+    "wetalarm": [M("drop", "tears", lambda s, L: [w for a, r in _beats(s, L, "rows", 0.8, 0.6) if r.get("icon") == "tears" for w in _every(a + 0.5, L - 0.3, 1.2)])],
+    # jugrefs: the jug's water rises one step (0.4 s) at each source's beat (9809)
+    "jugrefs": [M("fill", "jug", lambda s, L: [(a, a + 0.4) for a, _ in _beats(s, L, "refs", 0.8, 0.6)])],
+    # bottlecard: four hearts float up on 1.4 s loops (9835)
+    "bottlecard": [M("float", "hearts", lambda s, L: (1.0, L - 0.5, 1.4))],
+    # ---- ep124 (ChatGPT Skydive): soloclick, talkwave, sheetsnap, calslide, circlehint, holdup, usagejar ----
+    # soloclick: the cursor zooms 0.28 s to each click (10937); z's float up every 1.1 s (10942)
+    "soloclick": [M("scroll", "cursor", lambda s, L: [(c["at"] - 0.28, c["at"]) for c in items(s, "clicks")
+                                                      if isinstance(c, dict) and isinstance(c.get("at"), (int, float))]),
+                  M("float", "zs", lambda s, L: _loop(0.9, L - 0.6, 1.1))],
+    # talkwave: the voice waveform pulses from waveAt to the end (10966)
+    "talkwave": [M("wave", "bars", lambda s, L: _loop(num(s, "waveAt", L * 0.4), L - 0.3, 1.0))],
+    "sheetsnap": [],
+    "calslide": [],
+    # circlehint: the circle draws 0.7 s at circleAt, the arrow 0.4 s from +0.6 (11039-11040)
+    "circlehint": [M("draw", "circle", lambda s, L: (num(s, "circleAt", L * 0.45), num(s, "circleAt", L * 0.45) + 0.7)),
+                   M("draw", "arrow", lambda s, L: (num(s, "circleAt", L * 0.45) + 0.6, num(s, "circleAt", L * 0.45) + 1.0))],
+    # holdup: the countdown ring empties over `count` s from countAt (11058); the keycaps press 0.3 s apart (11070)
+    "holdup": [M("timer", "ring", lambda s, L: (num(s, "countAt", 0.6), num(s, "countAt", 0.6) + num(s, "count", 3), 1.0)),
+               M("typing", "keys", lambda s, L: (num(s, "keysAt", L * 0.8), num(s, "keysAt", L * 0.8) + 0.3 * len(items(s, "keys")),
+                                                 2 * len(items(s, "keys"))) if items(s, "keys") else [])],
+    # usagejar: the jar's level rises the whole scene (11087); the mic "listens in silence", so its rings stay quiet
+    "usagejar": [M("fill", "jar", lambda s, L: (0.3, 0.3 + max(1, L - 0.6)))],
+    # ---- ep125 (Notion family page): askloop, nlinkset, famprompt, pagebuild, shareedit ----
+    # askloop: the bubbles fly off sideways as the page lands (7852)
+    "askloop": [M("scroll", "bubbles", lambda s, L: (num(s, "pageAt", L * 0.6) - 0.2, num(s, "pageAt", L * 0.6) + 0.2) if items(s, "asks") else [])],
+    # nlinkset: the cable draws across the gap for 0.5 s at linkAt (7890)
+    "nlinkset": [M("draw", "cable", lambda s, L: (num(s, "linkAt", L * 0.62), num(s, "linkAt", L * 0.62) + 0.5))],
+    # famprompt: the prompt wipes in after the toggle (7924); the work spinner turns until the scene ends (7932)
+    "famprompt": [M("typing", "prompt", lambda s, L: _famprompt(s, L)[0]),
+                  M("timer", "spinner", lambda s, L: (_famprompt(s, L)[1], L, 1.0) if s.get("work") else [])],
+    "pagebuild": [],
+    # shareedit: the email types in over min(1.2, 0.06*len) s at emailAt (7982)
+    "shareedit": [M("typing", "email", lambda s, L: (num(s, "emailAt", 0.8), num(s, "emailAt", 0.8) + min(1.2, 0.06 * len(str(s.get("email", "")))),
+                                                     len(str(s.get("email", "")))) if s.get("email") else [])],
+    # ---- ep126 (voice mode tutor): learnq, waveicon, tutorsay, hushmode, recapflip ----
+    # learnq: the books drop onto the shelf (bounce.out) at their beats (7690)
+    "learnq": [M("drop", "books", lambda s, L: _drops(items(s, "books"), L, 0.7, 0.45))],
+    # waveicon: the sound-wave bars pulse every 0.8 s from waveAt + 0.6 (7720)
+    "waveicon": [M("wave", "bars", lambda s, L: _loop(num(s, "waveAt", L * 0.3) + 0.6, L - 0.4, 0.8))],
+    # tutorsay: the spoken lines wipe into the bubble (7743); the voice wave pulses until the last line is in (7744)
+    "tutorsay": [M("typing", "said", _tutorsay_said),
+                 M("wave", "voice", lambda s, L: _loop(0.4, max(0.5, _tutorsay_said(s, L)[1]) if items(s, "say") else 0.5, 0.5))],
+    # hushmode: z's float up every 2 s (7773); the voice bars run while the button is held (7786); the gear's speed
+    # slider slides 0.6 s at gearAt + 0.8 (7793)
+    "hushmode": [M("float", "zs", lambda s, L: _loop(0.6, L - 0.6, 2.0)),
+                 M("wave", "bars", lambda s, L: (num(s, "holdAt", L * 0.4) + 0.1, num(s, "holdAt", L * 0.4) + 1.8, 0.4)),
+                 M("scroll", "slider", lambda s, L: (num(s, "gearAt", L * 0.65) + 0.8, num(s, "gearAt", L * 0.65) + 1.4) if len(items(s, "gear")) > 1 else [])],
+    # recapflip: the recap prompt wipes into the text box after the flip (7813)
+    "recapflip": [M("typing", "prompt", lambda s, L: _clamped_lines(items(s, "prompt"), L, num(s, "flipAt", 1.0) + 0.4, num(s, "flipAt", 1.0) + 0.5, 0.35)[0])],
+    # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
+    # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
+    "eyeq": [],
+    "crossnap": [],
+    # eyelearn: the month ruler fills until the last step's beat (10581)
+    "eyelearn": [M("fill", "ruler", lambda s, L: (0.4, 0.4 + max(0.6, max(_item_ats(s, L, "steps", 0.8, 0.6) or [0]) - 0.4)))],
+    "foldpeek": [],
+    # whycheck: the hourglass sand drains until the last row's beat (10649)
+    "whycheck": [M("drain", "sand", lambda s, L: (0.3, 0.3 + max(0.5, max(_item_ats(s, L, "rows", 0.8, 0.6) or [0]))))],
+    "eyealarm": [],
+    "eyerefs": [],
+    "peekcard": [],
+}

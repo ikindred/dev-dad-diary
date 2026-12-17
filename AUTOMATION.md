@@ -72,8 +72,10 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
    Prices are labeled estimates. Food: food-safety words where cooking or leftovers appear.
    **Sound effects (every episode):** after the scenes and beats are final, run
    `python3 scripts/sfx_from_beats.py epNNN --write` (needs the voice takes, so after the first build/voice step). It gives
-   every on-screen beat its own sound, tick-tock in clock scenes, a rattle on rattle cards and a `success` at the end.
-   Never ship the bare whoosh-and-pop track; re-run it whenever scenes or beats change.
+   every on-screen beat its own sound, every motion in `motions.SOUND_MOTIONS` a cue train (count blips, typing keys,
+   fills, clock ticks, mic hums...), a rattle on rattle cards and a `success` at the end. Never ship the bare
+   whoosh-and-pop track; re-run it whenever scenes or beats change, and fix every `sfx: <scene> <kind> has no sound`
+   warning the same way. A new component needs its `SOUND_MOTIONS` entry and sound kind (README "Sound effects").
 6. **Build fresh components.** Every scene type except `outro` must be one no other AI Dad Hacks episode uses
    (`build.py` enforces it): add 4–5 new types to `scenes.py` (SCENE_TYPES, REQUIRED, LIMITS, check, CHECKS), draw
    them in `template/index.html` (CSS + `BUILD.<type>`), add each to `SELF_PACED` in `build.py`, document each in

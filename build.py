@@ -46,6 +46,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import motions
 import posts
 import scenes as scene_types
 
@@ -57,7 +58,11 @@ EPISODE_ID = r"ep\d{2,}|_[a-z][a-z0-9]*"  # epNN is published; _name (e.g. _demo
 SFX_DURATION = {"whoosh": 0.39, "key": 0.3, "pop": 0.32, "tick": 0.15, "success": 1.4, "ding": 1.6,
                 "page": 1.11, "scribble": 1.0, "scribble-short": 0.6,
                 "rattle": 0.7, "boing": 0.55, "sparkle": 0.7, "stamp": 0.4, "tock": 0.15,
-                "zip": 0.35, "blip": 0.4}
+                "zip": 0.35, "blip": 0.4,
+                # motion sounds from scripts/make_sfx.py (see motions.py)
+                "count": 0.09, "count-2": 0.09, "count-3": 0.09, "count-4": 0.09, "fill": 0.6, "fill-long": 1.4,
+                "drain": 0.9, "hum": 1.0, "ring": 0.6, "swish": 0.25, "plop": 0.2, "bubble": 0.12}
+MOTION_PAD = 0.1  # a motion's sound may start this much before or end this much after it
 # Derived-mode pacing (seconds), taken from how ep01 was cut.
 VOICE_LEAD = 0.2  # scene start -> first word
 SCENE_GAP = 0.25  # end of a take -> next scene start
@@ -359,6 +364,16 @@ def dead_air(resolved):
     return out
 
 
+def silent_motions(resolved):
+    """Motions (motions.SOUND_MOTIONS) with no sound cue anywhere in their window, padded by MOTION_PAD seconds."""
+    if not resolved or "sfx" not in resolved or not all("start" in s for s in resolved.get("scenes", [])):
+        return []
+    times = [t for _, t, _ in resolved["sfx"]]
+    return [f"sfx: {scene['id']} {kind} has no sound (run scripts/sfx_from_beats.py epNN --write)"
+            for scene, kind, _, a, b, _ in motions.episode_motions(resolved)
+            if not any(a - MOTION_PAD <= t <= b + MOTION_PAD for t in times)]
+
+
 def episode_warnings(ep, resolved=None):
     """Advice that never blocks: audio tag use (3-5 per film, at most one per scene, varied) and film length."""
     warnings, tags, last = [], 0, None
@@ -382,6 +397,8 @@ def episode_warnings(ep, resolved=None):
     if not ep.get("locked") and len(ep.get("sfx", [])) < 3 * scenes:
         warnings.append(f"only {len(ep.get('sfx', []))} sound cues for {scenes} scenes: run "
                         f"python3 scripts/sfx_from_beats.py epNN --write so every beat has a sound")
+    if not ep.get("locked"):
+        warnings += silent_motions(resolved)
     if resolved and resolved.get("duration", 0) > LONG_FILM:
         warnings.append(f"film is {resolved['duration']:g}s, over {LONG_FILM}s: YouTube posts it as a regular video, not a Short")
     return warnings
