@@ -15,8 +15,9 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 ROOT = Path(__file__).resolve().parent
 RULES_FILE = ROOT / "schedule.json"
 STATE_FILE = ROOT / "state" / "schedule.json"
-PLATFORMS = ("facebook", "instagram", "tiktok")
-MIN_LEAD = timedelta(minutes=5)  # a slot closer than this is treated as missed: Buffer needs a future time
+PLATFORMS = ("facebook", "instagram", "tiktok", "youtube")
+DEFAULT_PLATFORMS = PLATFORMS[:3]  # the networks the default PUBLISH_ROUTES posts
+MIN_LEAD = timedelta(minutes=5)  # a slot closer than this is treated as missed: publishers need a future time
 SEARCH_DAYS = 366  # a rule set that never yields a slot must not loop forever
 WHEN_FORMAT = re.compile(r"^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})$")
 TIME_FORMAT = re.compile(r"^(\d{1,2}):(\d{2})$")
@@ -33,7 +34,8 @@ def parse_clock(text):
     return int(match[1]), int(match[2])
 
 
-def load_rules(path=None):
+def load_rules(path=None, platforms=DEFAULT_PLATFORMS):
+    """`platforms` must each have a slot (publish passes the routed networks); other known slots are kept too."""
     path = path or RULES_FILE
     try:
         raw = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -44,7 +46,7 @@ def load_rules(path=None):
     except (KeyError, ZoneInfoNotFoundError, ValueError):
         raise ScheduleError(f"schedule.json: unknown timezone {raw.get('timezone')!r}") from None
     slots = raw.get("slots", {})
-    missing = [p for p in PLATFORMS if p not in slots]
+    missing = [p for p in platforms if p not in slots]
     if missing:
         raise ScheduleError(f"schedule.json: no slot for {', '.join(missing)}")
     limit = raw.get("max_per_platform_per_day", 1)
@@ -53,7 +55,7 @@ def load_rules(path=None):
     return {
         "zone": zone,
         "name": raw["timezone"],
-        "slots": {p: parse_clock(slots[p]) for p in PLATFORMS},
+        "slots": {p: parse_clock(slots[p]) for p in PLATFORMS if p in slots},
         "max_per_day": limit,
         "skip_weekends": bool(raw.get("skip_weekends", False)),
     }
@@ -136,7 +138,7 @@ def next_slot(platform, rules, booked, now):
     raise ScheduleError(f"no free {platform} slot in the next {SEARCH_DAYS} days")
 
 
-def recommend(episodes, rules, booked, now, platforms=PLATFORMS):
+def recommend(episodes, rules, booked, now, platforms=DEFAULT_PLATFORMS):
     """-> [(episode, platform, datetime)] in order. Each booking is counted before the next episode is placed,
     so a batch lands on successive free days instead of piling onto one."""
     plan, current = [], list(booked)

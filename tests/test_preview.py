@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ.update(TELEGRAM_BOT_TOKEN="1:T", TELEGRAM_CHAT_ID="42")
+os.environ.pop("PUBLISH_ROUTES", None)
 import poll  # noqa: E402
 import preview  # noqa: E402
 import support  # noqa: E402
@@ -66,6 +67,25 @@ def test_auto_posted_episodes_skip_the_reply_commands():
     text = text_for({"autoPublish": True}, booked=[])
     assert "Reply:" not in text and "approve ep02" not in text
     assert "YouTube (manual):" in text
+
+
+def routed_text(routes, episode):
+    os.environ["PUBLISH_ROUTES"] = routes
+    try:
+        return text_for(episode, booked=[])
+    finally:
+        os.environ.pop("PUBLISH_ROUTES", None)
+
+
+def test_youtube_on_upload_post_shows_its_slot_instead_of_manual():
+    text = routed_text("facebook=buffer,youtube=upload-post", {"posts": {"youtube": {"title": "YT", "description": "D"}}})
+    assert "YouTube Fri Dec 4, 6:00 PM (Asia/Manila) (upload-post):\nTitle: YT\nDescription: D" in text
+    assert "(manual)" not in text
+
+
+def test_a_bad_route_keeps_the_default_wording_and_warns():
+    text = routed_text("youtube=buffer", {})
+    assert "YouTube (manual):" in text and "Warning: PUBLISH_ROUTES: youtube=buffer is not supported" in text
 
 
 def test_warnings_are_shown_but_do_not_stop_the_review():

@@ -85,6 +85,14 @@ def commit(message):
     subprocess.run(["git", "push"], cwd=ROOT, check=True)
 
 
+def queued_text(ep, local, paused, routes):
+    """The Telegram notice after queueing: where and when it posts, and how to stop it."""
+    import publish  # lazy: publish -> poll -> autopost
+    note = " Auto-posting is paused, so it waits for 'resume'." if paused else ""
+    return (f"{ep} auto-posts to {publish.network_list(routes)} around {local} (next poll after that).{note}\n"
+            f"Reply 'hold {ep}' to stop it, or 'pause' to stop all auto-posts.")
+
+
 def main():
     if len(sys.argv) != 3 or sys.argv[1] != "queue":
         sys.exit("usage: python3 autopost.py queue epNN")
@@ -93,6 +101,7 @@ def main():
         print(f"{ep} has no \"autoPublish\": true; it waits for approve")
         return
     import poll  # Telegram helpers
+    import publish
     import schedule
     subprocess.run(["git", "pull", "--rebase"], cwd=ROOT, check=True)
     state = load()
@@ -103,11 +112,9 @@ def main():
     save(state)
     commit(f"chore: queue {ep} for auto-post")
     rules = schedule.load_rules()
-    local = schedule.label(when, rules)
-    note = " Auto-posting is paused, so it waits for 'resume'." if state.get("paused") else ""
+    routes, _problem = publish.message_routes()  # a bad value is refused, with a reply, when publish runs
     poll.reply(poll.os.environ["TELEGRAM_CHAT_ID"].strip(),
-               f"{ep} auto-posts to Facebook, Instagram and TikTok around {local} (next poll after that).{note}\n"
-               f"Reply 'hold {ep}' to stop it, or 'pause' to stop all auto-posts.")
+               queued_text(ep, schedule.label(when, rules), state.get("paused"), routes))
 
 
 if __name__ == "__main__":

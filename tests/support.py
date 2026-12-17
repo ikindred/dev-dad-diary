@@ -9,7 +9,7 @@ from pathlib import Path
 
 RULES = {
     "timezone": "Asia/Manila",
-    "slots": {"facebook": "08:00", "instagram": "12:00", "tiktok": "20:00"},
+    "slots": {"facebook": "08:00", "instagram": "12:00", "tiktok": "20:00", "youtube": "18:00"},
     "max_per_platform_per_day": 1,
     "skip_weekends": True,
 }

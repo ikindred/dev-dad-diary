@@ -35,7 +35,7 @@ def rules_with(**changes):
 
 def test_fixture_rules_load():
     assert RULES["name"] == "Asia/Manila" and RULES["max_per_day"] == 1 and RULES["skip_weekends"]
-    assert RULES["slots"] == {"facebook": (8, 0), "instagram": (12, 0), "tiktok": (20, 0)}
+    assert RULES["slots"] == {"facebook": (8, 0), "instagram": (12, 0), "tiktok": (20, 0), "youtube": (18, 0)}
 
 
 def test_the_live_schedule_json_is_valid():
@@ -58,7 +58,7 @@ def test_bad_rules_are_rejected_with_a_message():
 
 def test_next_slot_today_when_it_is_still_ahead():
     now = manila(2026, 12, 4, 5, 50)  # Fri
-    assert [at(schedule.next_slot(p, RULES, [], now)) for p in schedule.PLATFORMS] == [
+    assert [at(schedule.next_slot(p, RULES, [], now)) for p in schedule.DEFAULT_PLATFORMS] == [
         "2026-12-04 08:00", "2026-12-04 12:00", "2026-12-04 20:00"]
 
 
@@ -70,7 +70,7 @@ def test_slot_inside_the_minimum_lead_counts_as_missed():
 
 def test_same_day_overflow_goes_to_the_next_weekday_per_platform():
     now = manila(2026, 12, 3, 13, 0)  # Thu 1 PM: Facebook and Instagram slots are gone, TikTok is not
-    assert [at(schedule.next_slot(p, RULES, [], now)) for p in schedule.PLATFORMS] == [
+    assert [at(schedule.next_slot(p, RULES, [], now)) for p in schedule.DEFAULT_PLATFORMS] == [
         "2026-12-04 08:00", "2026-12-04 12:00", "2026-12-03 20:00"]
 
 
@@ -78,7 +78,7 @@ def test_friday_overflow_and_weekend_now_both_land_on_monday():
     friday_evening = manila(2026, 12, 4, 21, 0)
     saturday = manila(2026, 12, 5, 9, 0)
     for now in (friday_evening, saturday):
-        assert [at(schedule.next_slot(p, RULES, [], now)) for p in schedule.PLATFORMS] == [
+        assert [at(schedule.next_slot(p, RULES, [], now)) for p in schedule.DEFAULT_PLATFORMS] == [
             "2026-12-07 08:00", "2026-12-07 12:00", "2026-12-07 20:00"]
 
 

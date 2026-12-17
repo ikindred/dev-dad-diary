@@ -4,7 +4,8 @@
 Usage: python3 preview.py ep02
 
 The message holds what approving would do: the exact text per platform, the recommended time per platform
-(schedule.json and state/schedule.json as they are now), the YouTube title and description for the manual upload,
+(schedule.json and state/schedule.json as they are now), the YouTube title and description (posted by Upload-Post
+when PUBLISH_ROUTES routes youtube there, otherwise for the manual upload),
 any warnings from posts.py, and the reply commands. It is sent as text so it can be longer than a video caption.
 Needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
 """
@@ -18,22 +19,25 @@ from pathlib import Path
 import build
 import poll
 import posts
+import publish
 import schedule
 
 ROOT = Path(__file__).resolve().parent
 
 
-def recommended_labels(ep, rules, booked, moment):
+def recommended_labels(ep, rules, booked, moment, platforms=schedule.DEFAULT_PLATFORMS):
     """-> {platform: 'Mon Dec 7, 8:00 AM'}: where each platform would land if the episode were approved now."""
     others = [p for p in booked if p["episode"] != ep]
-    return {platform: schedule.label(slot, rules) for _e, platform, slot in schedule.recommend([ep], rules, others, moment)}
+    plan = schedule.recommend([ep], rules, others, moment, platforms)
+    return {platform: schedule.label(slot, rules) for _e, platform, slot in plan}
 
 
 def review_text(ep, episode, moment, rules_path=None, booked_path=None):
     lines = [f"{ep} review: {episode['title']}", ""]
+    routes, route_problem = publish.message_routes()
     try:
-        rules = schedule.load_rules(rules_path)
-        times = recommended_labels(ep, rules, schedule.load_booked(booked_path), moment)
+        rules = schedule.load_rules(rules_path, tuple(routes))
+        times = recommended_labels(ep, rules, schedule.load_booked(booked_path), moment, tuple(routes))
         zone = f" ({rules['name']})"
     except schedule.ScheduleError as err:
         times, zone = {}, ""
@@ -43,11 +47,13 @@ def review_text(ep, episode, moment, rules_path=None, booked_path=None):
         when = f" {times[platform]}{zone}" if platform in times else ""
         lines += [f"{platform.capitalize()}{when}{source}:", posts.platform_text(episode, platform), ""]
     title, description = posts.youtube(episode)
-    lines += ["YouTube (manual):", f"Title: {title}", f"Description: {description or '(none)'}", ""]
+    youtube_when = f" {times['youtube']}{zone}" if "youtube" in times else ""
+    heading = f"YouTube{youtube_when} (upload-post)" if routes.get("youtube") == "upload-post" else "YouTube (manual)"
+    lines += [f"{heading}:", f"Title: {title}", f"Description: {description or '(none)'}", ""]
     _errors, warnings = posts.validate(episode)
     resolved_file = ROOT / "episodes" / ep / "build" / "episode.resolved.json"
     resolved = json.loads(resolved_file.read_text(encoding="utf-8")) if resolved_file.exists() else None
-    warnings = warnings + build.episode_warnings(episode, resolved)
+    warnings = warnings + build.episode_warnings(episode, resolved) + ([route_problem] if route_problem else [])
     lines += [f"Warning: {warning}" for warning in warnings] + ([""] if warnings else [])
     if not episode.get("autoPublish"):  # auto-posted episodes get their own hold/pause message after the build
         lines += ["Reply:", poll.command_help(ep)]

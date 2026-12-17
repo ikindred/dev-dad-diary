@@ -3,7 +3,8 @@
   "slots": {
     "facebook": "08:00",
     "instagram": "12:00",
-    "tiktok": "20:00"
+    "tiktok": "20:00",
+    "youtube": "18:00"
   },
   "max_per_platform_per_day": 2,
   "skip_weekends": false

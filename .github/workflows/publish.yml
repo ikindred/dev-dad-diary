@@ -37,6 +37,13 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }} # optional repository variable
       BUFFER_CHANNEL_IDS: ${{ vars.BUFFER_CHANNEL_IDS }} # optional repository variable
+      PUBLISH_ROUTES: ${{ vars.PUBLISH_ROUTES }} # empty = facebook, instagram, tiktok on Buffer
+      UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+      UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER }} # empty = "default"
+      FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }} # optional repository variable
+      YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }} # optional: public (default), unlisted, private
+      TIKTOK_AIGC: ${{ vars.TIKTOK_AIGC }} # optional: true/false, default false
+      YOUTUBE_SYNTHETIC: ${{ vars.YOUTUBE_SYNTHETIC }} # optional: true/false, default false
     steps:
       - name: Check inputs
         run: |

@@ -4,7 +4,7 @@
     "facebook":  {"text": "..."},
     "instagram": {"text": "...", "hashtags": ["#dev", "dadlife"]},
     "tiktok":    {"text": "...", "hashtags": ["..."]},
-    "youtube":   {"title": "...", "description": "..."}        (shown in the review message, posted by hand)
+    "youtube":   {"title": "...", "description": "..."}        (the Short's title and description)
   }
 
 A platform without a block, or an episode without "posts", falls back to the old behaviour: "caption", else "title",
@@ -43,7 +43,7 @@ def platform_text(ep, platform):
 
 
 def youtube(ep):
-    """-> (title, description) for the manual YouTube upload; falls back to the episode title and caption."""
+    """-> (title, description) for the YouTube Short; falls back to the episode title and caption."""
     entry = block(ep, "youtube")
     if not entry:
         return ep["title"].strip(), (ep.get("caption") or "").strip()
