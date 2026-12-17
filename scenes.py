@@ -49,6 +49,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "rcptfan", "snapstack", "sheetask", "cellgrid", "weekloop",
                "billq", "billprompt", "boardbuild", "pinhome", "wgtcatch",
                "askloop", "nlinkset", "famprompt", "pagebuild", "shareedit",
+               "learnq", "waveicon", "tutorsay", "hushmode", "recapflip",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -302,6 +303,11 @@ REQUIRED = {
     "famprompt": ["toggle", "prompt"],
     "pagebuild": ["title", "rows", "chores"],
     "shareedit": ["email", "perm", "items"],
+    "learnq": ["q", "books"],
+    "waveicon": ["mic", "wave"],
+    "tutorsay": ["say", "ideas"],
+    "hushmode": ["from", "to", "button"],
+    "recapflip": ["bubbles", "prompt", "bullets"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -363,6 +369,13 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "pagebuild.badge": 22, "pagebuild.note": 22,
     "shareedit.email": 24, "shareedit.items": (1, 3), "shareedit.item": 16, "shareedit.perm": 12, "shareedit.chip": 30, "shareedit.tick": 16, "shareedit.ask": 30,
     "shareedit.added": 18,
+    "learnq.q": 30, "learnq.books": (2, 4), "learnq.book": 16, "learnq.stamp": 14,
+    "waveicon.mic": 26, "waveicon.wave": 26, "waveicon.chips": (0, 3), "waveicon.chip": 26, "waveicon.pick": 22,
+    "tutorsay.say": (2, 6), "tutorsay.line": 32, "tutorsay.ideas": (2, 3), "tutorsay.idea": 24, "tutorsay.quiz": 26,
+    "tutorsay.sample": 10,
+    "hushmode.from": 14, "hushmode.to": 14, "hushmode.button": 16, "hushmode.gear": (0, 2), "hushmode.gearItem": 12,
+    "recapflip.bubbles": (2, 4), "recapflip.bubble": 22, "recapflip.prompt": (2, 5), "recapflip.line": 32,
+    "recapflip.title": 22, "recapflip.bullets": (3, 5), "recapflip.bullet": 26, "recapflip.chip": 30,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
     "sheetsnap.title": 22, "sheetsnap.rows": (3, 5), "sheetsnap.name": 12, "sheetsnap.due": 8,
@@ -3646,6 +3659,60 @@ def check_shareedit(scene, c):
         c.error("added", "needs an ask (the new row comes from asking Claude)")
 
 
+# ---------- AI Dad Hack #26 (ep126, voice mode as a ten-minute tutor): learnq, waveicon, tutorsay, hushmode, recapflip ----------
+def check_learnq(scene, c):
+    """A question hook: the question on top (q; its last word coral); 2 to 4 dusty book spines (books) pop onto a shelf
+    one by one with a dust puff and a cobweb; a moon rises over them; an optional stamp (stamp, stampAt)."""
+    c.text(scene, "q", "", LIMITS["learnq.q"])
+    _line_items(c, scene, "books", LIMITS["learnq.books"], LIMITS["learnq.book"])
+    c.text(scene, "stamp", "", LIMITS["learnq.stamp"], required=False)
+
+
+def check_waveicon(scene, c):
+    """Which button: a big zoomed message bar with +, a mic and a sound-wave button; a ring circles the mic with its
+    label (mic, micAt) and a red cross, then the sound wave with its label (wave, waveAt) and a tap ripple; a voice
+    picker card (pick, pickAt) with three voice dots; 0 to 3 chips (chips; the first amber)."""
+    c.text(scene, "mic", "", LIMITS["waveicon.mic"])
+    c.text(scene, "wave", "", LIMITS["waveicon.wave"])
+    c.text(scene, "pick", "", LIMITS["waveicon.pick"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["waveicon.chips"], LIMITS["waveicon.chip"])
+
+
+def check_tutorsay(scene, c):
+    """The spoken ask: a dad avatar with a live voice wave; his words (say, 2 to 6 lines, English) appear in a speech
+    bubble line by line; then 2 to 3 lesson cards (ideas) deal in one after another, each followed by a small quiz
+    bubble (quiz) from Claude; an optional Sample tag."""
+    _line_items(c, scene, "say", LIMITS["tutorsay.say"], LIMITS["tutorsay.line"])
+    _line_items(c, scene, "ideas", LIMITS["tutorsay.ideas"], LIMITS["tutorsay.idea"])
+    c.text(scene, "quiz", "", LIMITS["tutorsay.quiz"], required=False)
+    c.text(scene, "sample", "", LIMITS["tutorsay.sample"], required=False)
+    if "ideasAt" in scene and not isinstance(scene["ideasAt"], (int, float, str)):
+        c.error("ideasAt", "must be a beat (seconds or a caption anchor)")
+
+
+def check_hushmode(scene, c):
+    """Quiet mode at night: a dim room with a sleeping baby on dad's chest and earphones; a mode switch slides from
+    `from` to `to` (switchAt); a big round hold-to-talk button (button) gets pressed at holdAt (a wave runs while held, then
+    released); a gear opens a small panel (gearAt) with 0 to 2 rows (gear, e.g. "Voice", "Speed") and a speed slider."""
+    c.text(scene, "from", "", LIMITS["hushmode.from"])
+    c.text(scene, "to", "", LIMITS["hushmode.to"])
+    c.text(scene, "button", "", LIMITS["hushmode.button"])
+    if "gear" in scene:
+        _line_items(c, scene, "gear", LIMITS["hushmode.gear"], LIMITS["hushmode.gearItem"])
+
+
+def check_recapflip(scene, c):
+    """Voice to text, same chat: 2 to 4 voice transcript bubbles (bubbles) stack up and shrink under a "same chat"
+    divider (flipAt); a keyboard bar types the recap prompt (prompt, 2 to 5 lines, sendAt); then a note card (title)
+    with 3 to 5 bullets that tick in and an optional chip (chip, chipAt)."""
+    _line_items(c, scene, "bubbles", LIMITS["recapflip.bubbles"], LIMITS["recapflip.bubble"])
+    _line_items(c, scene, "prompt", LIMITS["recapflip.prompt"], LIMITS["recapflip.line"])
+    c.text(scene, "title", "", LIMITS["recapflip.title"], required=False)
+    _line_items(c, scene, "bullets", LIMITS["recapflip.bullets"], LIMITS["recapflip.bullet"])
+    c.text(scene, "chip", "", LIMITS["recapflip.chip"], required=False)
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -3935,6 +4002,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "printpage": check_printpage, "capswitch": check_capswitch, "bookprompt": check_bookprompt, "qaloop": check_qaloop, "pdfdrop": check_pdfdrop,
           "rcptfan": check_rcptfan, "snapstack": check_snapstack, "sheetask": check_sheetask, "cellgrid": check_cellgrid, "weekloop": check_weekloop,
           "billq": check_billq, "billprompt": check_billprompt, "boardbuild": check_boardbuild, "pinhome": check_pinhome, "wgtcatch": check_wgtcatch,
+          "learnq": check_learnq, "waveicon": check_waveicon, "tutorsay": check_tutorsay, "hushmode": check_hushmode, "recapflip": check_recapflip,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

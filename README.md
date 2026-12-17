@@ -574,6 +574,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep123 (#23, Claude Home Screen widget: bills board) | `billq`, `billprompt`, `boardbuild`, `pinhome`, `wgtcatch` |
 | ep124 (#24, ChatGPT Skydive; a ChatGPT-feature episode, no Clawd) | `soloclick`, `talkwave`, `sheetsnap`, `calslide`, `circlehint`, `holdup`, `usagejar` (+ the optional `guide` on any scene) |
 | ep125 (#25, Notion connector: a shared family page) | `askloop`, `nlinkset`, `famprompt`, `pagebuild`, `shareedit` |
+| ep126 (#26, voice mode as a ten-minute tutor) | `learnq`, `waveicon`, `tutorsay`, `hushmode`, `recapflip` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2354,6 +2355,76 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 ```json
 {"id": "share", "type": "shareedit", "email": "misis@email.com", "perm": "Can edit", "items": ["Wash bottles", "Buy diapers"], "tick": "Buy diapers",
  "ask": "Add Friday's pedia visit", "added": "Fri · Pedia visit", "captions": ["Share.", "Guests.", "Ask Claude."]}
+```
+
+#### `learnq`: a question hook; the question (last word coral) on top, dusty book spines drop onto a shelf with a dust puff, a moon rises; a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `q` | The question, up to 30 characters; its last word is coral. |
+| `books` | 2 to 4 book spines up to 16 characters (strings or `{"text", "at"}`), written sideways; the first has a cobweb. |
+| `stamp`, `stampAt` | Optional stamp, up to 14 characters. |
+
+```json
+{"id": "hook", "type": "learnq", "q": "Kailan ka huling natuto?", "books": ["Photography", "Excel", "Guitar"],
+ "stamp": "10 MIN A NIGHT", "captions": ["When did you last learn something new?"]}
+```
+
+#### `waveicon`: which button; a zoomed message bar (+, mic, sound wave), a crossed label on the mic, a ticked label on the sound wave, a voice picker; chips
+
+| Field | Meaning |
+| --- | --- |
+| `mic`, `micAt` | The mic's label (up to 26), shown greyed with a ✕. |
+| `wave`, `waveAt` | The sound wave's label (up to 26), green with a ✓; the button is tapped and its bars pulse. |
+| `pick`, `pickAt` | Optional voice picker line (up to 22) with three voice dots; the first fills. |
+| `chips` | 0 to 3 chips up to 26 characters (the first amber). |
+
+```json
+{"id": "open", "type": "waveicon", "mic": "Mic = dictation, types", "wave": "Sound wave = talks back", "pick": "Pick a voice",
+ "chips": ["✅ Free plan works"], "captions": ["Tap the sound wave, not the mic."]}
+```
+
+#### `tutorsay`: the spoken ask; a dad avatar with a voice wave, his words fill a speech bubble line by line, lesson cards deal in, Claude's quiz bubble
+
+| Field | Meaning |
+| --- | --- |
+| `say` | 2 to 6 lines up to 32 characters (strings or `{"text", "at"}`), the prompt as spoken (English). |
+| `ideas`, `ideasAt` | 2 to 3 lesson cards up to 24 characters ("IDEA 1", ...); one lights at a time. |
+| `quiz` | Optional quiz bubble from Claude, up to 26 characters. |
+| `sample` | Optional dashed tag over the cards, up to 10 characters (e.g. `"Sample"`). |
+
+```json
+{"id": "ask", "type": "tutorsay", "say": ["Teach me phone photography", "in ten minutes."], "ideas": ["Face the window light", "Get down to her level"],
+ "quiz": "Quiz: where's the light?", "sample": "Sample", "captions": ["One idea at a time."]}
+```
+
+#### `hushmode`: quiet mode at night; a dim room (dad, the baby, earphones, moon, stars, z's), a mode switch slides, a hold-to-talk button is pressed, a gear panel
+
+| Field | Meaning |
+| --- | --- |
+| `from`, `to`, `switchAt` | The two modes (up to 14 each); the knob slides from `from` to `to`. |
+| `button`, `holdAt` | The round button's label (up to 16); pressed at `holdAt`, voice bars run while held. |
+| `gear`, `gearAt` | Optional 0 to 2 rows up to 12 characters: the first gets voice dots, the second a slider that slides. |
+
+```json
+{"id": "hush", "type": "hushmode", "from": "Hands-free", "to": "Push to talk", "button": "Hold to talk", "gear": ["Voice", "Speed"],
+ "captions": ["Push-to-talk: hold, speak, release."]}
+```
+
+#### `recapflip`: voice to text in the same chat; transcript bubbles, a "same chat" divider, the recap prompt types and sends, then a sticky note with ticked bullets; a chip
+
+| Field | Meaning |
+| --- | --- |
+| `bubbles` | 2 to 4 transcript bubbles up to 22 characters (yours 🎙 on the right, Claude's on the left). |
+| `flipAt` | When the divider and the text box come in. |
+| `prompt`, `sendAt` | 2 to 5 lines up to 32 characters typed into the box, then Send. |
+| `title` | Optional note title, up to 22 characters (default "Tonight's recap"). |
+| `bullets` | 3 to 5 bullets up to 26 characters that tick in. |
+| `chip`, `chipAt` | Optional chip under the note, up to 30 characters. |
+
+```json
+{"id": "recap", "type": "recapflip", "bubbles": ["Window light", "Yes! Next idea…"], "prompt": ["Recap tonight's lesson", "in five bullets."],
+ "title": "Sample recap", "bullets": ["Face the window light", "Shoot at her eye level", "+ 3 quiz questions"], "captions": ["Same chat: recap."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

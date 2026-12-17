@@ -1,0 +1,714 @@
+{
+  "number": 126,
+  "title": "AI Dad Hack #26: Ten minutes a night, Claude voice mode is my tutor",
+  "series": "adh",
+  "seriesNumber": 26,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "10 min a night. *Claude teaches.*",
+    "note": "Claude voice mode, Free plan"
+  },
+  "caption": "Since Kyra came, I stopped learning new things. Now, while she falls asleep on me, I get a ten-minute lesson from Claude voice mode, then a typed recap in the same chat. Free plan, Claude app.\n\nPrompt:\n\"Teach me phone photography in ten minutes. One idea at a time, then ask me one question before moving on.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "learnq",
+      "q": "Kailan ka huling natuto?",
+      "books": [
+        {
+          "text": "Photography",
+          "at": 0.8
+        },
+        {
+          "text": "Excel",
+          "at": 1.5
+        },
+        {
+          "text": "Guitar",
+          "at": 2.2
+        },
+        {
+          "text": "Spanish",
+          "at": 2.9
+        }
+      ],
+      "stamp": "10 MIN A NIGHT",
+      "stampAt": "c1+1.6",
+      "captions": [
+        {
+          "say": "[curious] Tanong: since the baby came, kailan ka huling natuto ng bago?",
+          "show": "Since the baby came, *kailan ka huling natuto?*"
+        },
+        {
+          "say": "Ako, every night habang pinapatulog si Kyra, ten minutes with Claude voice mode.",
+          "show": "Ten minutes a night. *Claude voice mode.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "type": "waveicon",
+      "transition": "fade",
+      "mic": "Mic = dictation, types",
+      "micAt": "c0+2.6",
+      "wave": "Sound wave = talks back",
+      "waveAt": "c0+4.0",
+      "pick": "Pick a voice",
+      "pickAt": "c1+0.8",
+      "chips": [
+        {
+          "text": "✅ Free plan works",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "📱 iPhone and Android",
+          "at": "c1+2.0"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Sa Claude app, tap the sound wave icon, katabi ng mic. The mic only types; the sound wave talks back.",
+          "show": "Tap the *sound wave*, not the mic."
+        },
+        {
+          "say": "Free plan works. Pick a voice, then start talking.",
+          "show": "*Free plan* works. Pick a voice."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+4.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.8"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1+0.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "tutorsay",
+      "transition": "fade",
+      "say": [
+        {
+          "text": "Teach me phone photography",
+          "at": 0.6
+        },
+        {
+          "text": "in ten minutes.",
+          "at": 1.6
+        },
+        {
+          "text": "One idea at a time,",
+          "at": 2.6
+        },
+        {
+          "text": "then ask me one question",
+          "at": 3.6
+        },
+        {
+          "text": "before moving on.",
+          "at": 4.6
+        }
+      ],
+      "ideas": [
+        {
+          "text": "Face the window light",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "Get down to her level",
+          "at": "c1+1.4"
+        },
+        {
+          "text": "Tap to focus on the eyes",
+          "at": "c1+2.5"
+        }
+      ],
+      "quiz": "Quiz: where's the light?",
+      "sample": "Sample",
+      "captions": [
+        {
+          "say": "Say it out loud: teach me phone photography in ten minutes, one idea at a time, then ask me one question before moving on.",
+          "show": "*One idea at a time,* then one question."
+        },
+        {
+          "say": "Sumasagot ako out loud, then the next idea. Parang may tutor sa tabi ng crib.",
+          "show": "I answer out loud. *Then the next idea.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.5"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.5",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "hush",
+      "type": "hushmode",
+      "transition": "fade",
+      "from": "Hands-free",
+      "to": "Push to talk",
+      "switchAt": "c0+3.4",
+      "holdAt": "c0+5.0",
+      "gear": [
+        "Voice",
+        "Speed"
+      ],
+      "gearAt": "c1+0.3",
+      "captions": [
+        {
+          "say": "Habang hinehele ko siya, earphones in. If Claude keeps cutting in, switch to push-to-talk: hold, speak, release.",
+          "show": "Push-to-talk: *hold, speak, release.*"
+        },
+        {
+          "say": "Tap the gear to change the voice and the speed.",
+          "show": "Gear icon: *voice and speed.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+5.0"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+5.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.3"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+0.3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ],
+      "button": "Hold to talk"
+    },
+    {
+      "id": "recap",
+      "type": "recapflip",
+      "transition": "fade",
+      "bubbles": [
+        {
+          "text": "Window light",
+          "at": 0.2
+        },
+        {
+          "text": "Yes! Next idea…",
+          "at": 0.6
+        },
+        {
+          "text": "Her eye level",
+          "at": 1.0
+        }
+      ],
+      "flipAt": "c0+1.4",
+      "prompt": [
+        {
+          "text": "Recap tonight's lesson",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "in five bullets, plus three",
+          "at": "c0+3.4"
+        },
+        {
+          "text": "quiz questions for tomorrow.",
+          "at": "c0+4.2"
+        }
+      ],
+      "sendAt": "c0+5.2",
+      "title": "Sample recap",
+      "bullets": [
+        {
+          "text": "Face the window light",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "Shoot at her eye level",
+          "at": "c1+0.9"
+        },
+        {
+          "text": "Tap to focus on the eyes",
+          "at": "c1+1.4"
+        },
+        {
+          "text": "+ 3 quiz questions",
+          "at": "c1+1.9"
+        }
+      ],
+      "chip": "🎙 Voice counts toward usage",
+      "chipAt": "c2+0.2",
+      "captions": [
+        {
+          "say": "After, switch back to text. Same chat, nandiyan ang transcript. Type: recap tonight's lesson in five bullets, plus three quiz questions for tomorrow.",
+          "show": "Same chat: *recap + three quiz questions.*"
+        },
+        {
+          "say": "Bukas ng gabi, same chat: quiz me.",
+          "show": "Tomorrow night: *quiz me.*"
+        },
+        {
+          "say": "Voice counts toward your usage limits, kaya short lessons lang.",
+          "show": "Voice counts toward *your usage limits.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+5.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+5.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment what you'd learn in ten minutes a night."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: ano'ng gusto mong matutunan, ten minutes a night?",
+          "show": "*Comment what you'd learn in ten minutes a night.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-17",
+    "worksIn": "Claude app on iOS and Android, every plan including Free: voice mode (the sound wave icon next to the mic in the message box); hands-free by default, push-to-talk when it's noisy or Claude keeps cutting in; the gear in voice mode changes the voice and speed; switch back to text in the same chat",
+    "sources": [
+      {
+        "title": "Claude help: Use voice mode (all plans incl. Free on Claude Mobile, Desktop and web; on mobile tap the sound wave icon next to the microphone icon, choose a voice; hands-free is the default, push-to-talk for noisy rooms or when Claude has trouble with your voice; on mobile the gear in voice mode changes voice and speed; switch between text and voice in the same conversation and context carries over; transcript saved in chat history; voice counts toward usage limits; Learning is a listed use case)",
+        "url": "https://support.claude.com/en/articles/11101966-use-voice-mode"
+      },
+      {
+        "title": "Claude help: Use dictation on Claude mobile (dictation turns speech into text in the message box)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      }
+    ],
+    "claims": [
+      "Voice mode is available on every plan including Free in the Claude iOS and Android apps",
+      "On mobile you start it with the sound wave icon next to the microphone icon in the message box; the mic is dictation (speech to text), voice mode talks back",
+      "The first time, you choose a voice, then start speaking",
+      "Hands-free is the default; push-to-talk (hold while speaking, release when done) is for noisy places or when Claude keeps cutting in",
+      "In voice mode on mobile, the gear changes the voice and the speed",
+      "You can switch back to text in the same conversation and the context carries over; the transcript is saved in the chat",
+      "Voice conversations count toward your usage limits",
+      "The tutor prompt (one idea at a time, one question before moving on) and the recap prompt are instructions the viewer gives; the lesson cards and recap card shown are labeled Sample",
+      "Not claimed: Tagalog voice input (the spoken prompt is English on screen), how good the lessons are, speed, offline use, ChatGPT"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-17",
+      "result": "CONFIRMED WITH FIXES (applied). Separate subagent checked every claim against Claude help 11101966 (voice mode on all plans incl. Free on iOS/Android; sound wave icon next to the microphone icon; choose a voice; hands-free default; push-to-talk, hold while speaking and release, for noisy places or when Claude keeps interrupting; on mobile the gear in voice mode changes voice and speed; switch between text and voice in the same conversation, context carries over, transcript saved; voice counts toward usage limits; Learning is a listed use case) and 10065434 (dictation turns speech into text). Fixes applied: 'end voice mode' changed to 'switch back to text' (the docs give no mobile exit step); 'ten minutes is just right' changed to 'kaya short lessons lang' (the docs don't say ten minutes fits Free limits); the recap card is titled 'Sample recap'; 'Sagot ako' changed to 'Sumasagot ako'; worksIn no longer says where the push-to-talk toggle is. Script check passes: ~1,020 characters, English-leading Taglish ~80/20, no digits or URLs spoken, Kyra she/her, dad awake rocking her (no sleep-safety implication), three takeaways, comment question then And follow the diary., caption story 192 characters with the exact on-screen prompt."
+    }
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "pop",
+      "hook+0.8",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+1.5",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+2.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+2.9",
+      0.4
+    ],
+    [
+      "stamp",
+      "hook.c1+1.6",
+      0.5
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c1+1.6",
+      0.4
+    ],
+    [
+      "whoosh",
+      "open-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "open.c0+2.6",
+      0.4
+    ],
+    [
+      "pop",
+      "open.c0+4",
+      0.4
+    ],
+    [
+      "sparkle",
+      "open.c1+0.8",
+      0.35
+    ],
+    [
+      "pop",
+      "open.c1+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "open.c1+2",
+      0.4
+    ],
+    [
+      "pop",
+      "open+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "open.c1+0.8",
+      0.4
+    ],
+    [
+      "whoosh",
+      "ask-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "ask+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "ask+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "ask+2.6",
+      0.4
+    ],
+    [
+      "pop",
+      "ask+3.6",
+      0.4
+    ],
+    [
+      "pop",
+      "ask+4.6",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1+2.5",
+      0.4
+    ],
+    [
+      "pop",
+      "ask+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1",
+      0.4
+    ],
+    [
+      "whoosh",
+      "hush-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "hush.c0+3.4",
+      0.4
+    ],
+    [
+      "pop",
+      "hush.c0+5",
+      0.4
+    ],
+    [
+      "pop",
+      "hush.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "hush+0.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "recap-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "recap+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "recap+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "recap+1",
+      0.4
+    ],
+    [
+      "pop",
+      "recap.c0+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "recap.c0+2.6",
+      0.4
+    ],
+    [
+      "pop",
+      "recap.c0+3.4",
+      0.4
+    ],
+    [
+      "pop",
+      "recap.c0+4.2",
+      0.4
+    ],
+    [
+      "pop",
+      "recap.c0+5.2",
+      0.4
+    ],
+    [
+      "pop",
+      "recap.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "recap.c1+0.9",
+      0.4
+    ],
+    [
+      "pop",
+      "recap.c1+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "recap.c1+1.9",
+      0.4
+    ],
+    [
+      "ding",
+      "recap.c2+0.2",
+      0.3
+    ],
+    [
+      "pop",
+      "recap.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ]
+  ]
+}

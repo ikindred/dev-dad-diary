@@ -2367,6 +2367,81 @@
       .wkl-f2 i { flex: none; width: 60px; height: 70px; border: 4px solid var(--ink); border-radius: 8px; background: #1f7a45; color: #fff; font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 18px; font-weight: 800; line-height: 62px; text-align: center; }
       .wkl-f2 span { flex: 1; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; white-space: nowrap; overflow: hidden; }
       .wkl-f2 b { flex: none; padding: 4px 16px; border: 3px solid var(--ink); border-radius: 18px; background: #3fae6a; color: #fff; font-size: 26px; font-weight: 800; }
+      /* ---------- AI Dad Hack #26 (ep126, voice mode as a ten-minute tutor): learnq, waveicon, tutorsay, hushmode, recapflip ---------- */
+      .lq-q { position: absolute; left: 20px; right: 20px; top: 300px; text-align: center; font-size: 58px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .lq-q b { color: var(--coral); }
+      .lq-moon { position: absolute; right: 120px; top: 430px; font-size: 110px; line-height: 1; opacity: 0; }
+      .lq-shelf { position: absolute; left: 110px; top: 940px; width: 860px; height: 28px; border: 6px solid var(--ink); border-radius: 10px; background: #c98b4f; box-shadow: 6px 8px 0 var(--ink); opacity: 0; }
+      .lq-bk { position: absolute; bottom: 980px; width: 150px; border: 6px solid var(--ink); border-radius: 14px 14px 6px 6px; box-shadow: 5px 6px 0 var(--ink); writing-mode: vertical-rl; text-orientation: mixed; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; white-space: nowrap; color: #fff; opacity: 0; }
+      .lq-bk i { position: absolute; left: -6px; right: -6px; top: -6px; height: 34px; border-radius: 14px 14px 0 0; background: rgba(140, 134, 122, .55); }
+      .lq-bk u { position: absolute; right: -30px; top: -34px; font-size: 52px; text-decoration: none; writing-mode: horizontal-tb; }
+      .lq-puff { position: absolute; font-size: 56px; line-height: 1; opacity: 0; }
+      .lq-st { position: absolute; left: 0; right: 0; top: 1040px; margin: 0 auto; width: max-content; padding: 6px 30px; border: 8px solid var(--teal); border-radius: 20px; background: rgba(255, 253, 246, .95); color: var(--teal); font-size: 60px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 4; }
+      .wvi-bar { position: absolute; left: 60px; top: 330px; width: 960px; height: 170px; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 0 26px; border: 7px solid var(--ink); border-radius: 85px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .wvi-pl { flex: none; width: 100px; height: 100px; border: 5px solid var(--ink); border-radius: 50%; font-size: 64px; font-weight: 800; line-height: 86px; text-align: center; box-sizing: border-box; }
+      .wvi-tx { flex: 1; font-size: 36px; font-weight: 800; color: #9a958a; white-space: nowrap; }
+      .wvi-mic, .wvi-wv { position: relative; flex: none; width: 116px; height: 116px; border: 5px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #fff; font-size: 56px; line-height: 104px; text-align: center; }
+      .wvi-wv { background: var(--ink); }
+      .wvi-wv svg { position: absolute; left: 22px; top: 26px; width: 62px; height: 54px; }
+      .wvi-ring { position: absolute; left: -22px; top: -22px; width: 150px; height: 150px; border: 7px solid var(--coral); border-radius: 50%; box-sizing: border-box; opacity: 0; }
+      .wvi-ring.wvi-ok { border-color: #3fae6a; }
+      .wvi-lb { position: absolute; left: 90px; display: flex; align-items: center; gap: 18px; padding: 14px 28px; border: 5px solid var(--ink); border-radius: 30px; background: #fff; box-shadow: 6px 7px 0 var(--ink); font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .wvi-lb i { font-style: normal; font-size: 44px; }
+      .wvi-lb.wvi-no { top: 560px; color: #8d877b; }
+      .wvi-lb.wvi-yes { top: 680px; background: #c9e7c8; }
+      .wvi-pk { position: absolute; left: 90px; top: 810px; width: 900px; height: 130px; box-sizing: border-box; display: flex; align-items: center; gap: 30px; padding: 0 34px; border: 5px solid var(--ink); border-radius: 30px; background: var(--tint); font-size: 38px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .wvi-pk u { flex: none; width: 64px; height: 64px; border: 5px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #fff; }
+      .wvi-pk span { margin-right: auto; }
+      .wvi-chips { position: absolute; left: 60px; right: 60px; top: 990px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+      .wvi-chips b { padding: 8px 22px; border: 4px solid var(--ink); border-radius: 28px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .wvi-chips b.wvi-k0 { background: var(--amber); }
+      .tts-av { position: absolute; left: 50px; top: 300px; width: 140px; height: 140px; border: 6px solid var(--ink); border-radius: 50%; background: #bfe3dd; font-size: 84px; line-height: 128px; text-align: center; box-sizing: border-box; opacity: 0; }
+      .tts-wv { position: absolute; left: 70px; top: 456px; display: flex; gap: 8px; align-items: center; height: 60px; opacity: 0; }
+      .tts-wv i { display: block; width: 12px; height: 40px; border-radius: 6px; background: var(--teal); }
+      .tts-bub { position: absolute; left: 220px; top: 290px; width: 810px; padding: 22px 28px; box-sizing: border-box; border: 6px solid var(--ink); border-radius: 34px 34px 34px 8px; background: #fffdf6; box-shadow: 8px 9px 0 var(--ink); font-family: "JetBrains Mono", monospace; font-size: 31px; line-height: 1.42; opacity: 0; }
+      .tts-ln { white-space: nowrap; }
+      .tts-row { position: absolute; left: 60px; width: 960px; display: flex; gap: 25px; }
+      .tts-cd { position: relative; flex: 1; height: 230px; padding: 20px 20px; box-sizing: border-box; border: 6px solid var(--ink); border-radius: 26px; background: #fff; box-shadow: 7px 8px 0 var(--ink); font-size: 34px; font-weight: 800; line-height: 1.2; opacity: 0; }
+      .tts-cd b { display: inline-block; margin-bottom: 12px; padding: 2px 14px; border: 3px solid var(--ink); border-radius: 14px; background: var(--amber); font-size: 24px; }
+      .tts-cd.tts-on { background: #fbe9c4; }
+      .tts-tg { position: absolute; right: 70px; padding: 4px 16px; border: 3px dashed #8d877b; border-radius: 14px; background: #fff; color: #6f6a60; font-size: 24px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .tts-qz { position: absolute; left: 60px; padding: 14px 28px; border: 5px solid var(--ink); border-radius: 30px 30px 30px 8px; background: var(--tint); font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .hsh-room { position: absolute; left: 60px; top: 290px; width: 960px; height: 400px; border: 7px solid var(--ink); border-radius: 40px; background: #24304a; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .hsh-room .hsh-mn { position: absolute; right: 60px; top: 40px; font-size: 90px; line-height: 1; }
+      .hsh-room .hsh-sr { position: absolute; color: #f7d37a; font-size: 34px; line-height: 1; }
+      .hsh-dad { position: absolute; left: 140px; top: 90px; font-size: 200px; line-height: 1; }
+      .hsh-bb { position: absolute; left: 300px; top: 200px; font-size: 120px; line-height: 1; }
+      .hsh-ph { position: absolute; left: 90px; top: 110px; font-size: 80px; line-height: 1; }
+      .hsh-z { position: absolute; left: 430px; top: 150px; color: #fff; font-size: 54px; font-weight: 800; opacity: 0; }
+      .hsh-sw { position: absolute; left: 0; right: 0; top: 730px; margin: 0 auto; width: 760px; height: 96px; display: flex; border: 6px solid var(--ink); border-radius: 48px; background: #fff; box-shadow: 6px 7px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .hsh-sw span { position: relative; z-index: 2; flex: 1; text-align: center; font-size: 36px; font-weight: 800; line-height: 84px; white-space: nowrap; }
+      .hsh-knob { position: absolute; left: 0; top: 0; width: 50%; height: 100%; border-radius: 42px; background: #dcebe9; z-index: 1; }
+      .hsh-hb { position: absolute; left: 110px; top: 880px; width: 240px; text-align: center; opacity: 0; }
+      .hsh-hb u { display: block; margin: 0 auto; width: 190px; height: 190px; border: 7px solid var(--ink); border-radius: 50%; background: var(--coral); box-shadow: 6px 8px 0 var(--ink); box-sizing: border-box; font-size: 90px; line-height: 176px; text-decoration: none; }
+      .hsh-hb b { display: block; margin-top: 16px; font-size: 32px; font-weight: 800; white-space: nowrap; }
+      .hsh-bars { position: absolute; left: 380px; top: 950px; display: flex; gap: 10px; align-items: center; height: 80px; opacity: 0; }
+      .hsh-bars i { display: block; width: 14px; height: 50px; border-radius: 7px; background: var(--coral); }
+      .hsh-gr { position: absolute; left: 520px; top: 880px; width: 470px; padding: 18px 26px 22px; box-sizing: border-box; border: 6px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 7px 8px 0 var(--ink); opacity: 0; }
+      .hsh-gr > b { display: block; font-size: 34px; font-weight: 800; }
+      .hsh-rw { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-size: 32px; font-weight: 800; white-space: nowrap; }
+      .hsh-rw em { position: relative; flex: 1; height: 14px; border-radius: 7px; background: #e3ded3; }
+      .hsh-rw em u { position: absolute; left: 30%; top: -13px; width: 40px; height: 40px; border: 5px solid var(--ink); border-radius: 50%; background: var(--teal); box-sizing: border-box; }
+      .hsh-rw s { text-decoration: none; display: flex; gap: 10px; margin-left: auto; }
+      .hsh-rw s i { display: block; width: 34px; height: 34px; border: 4px solid var(--ink); border-radius: 50%; background: #fff; }
+      .hsh-rw s i:first-child { background: var(--teal); }
+      .rcf-bb { position: absolute; max-width: 700px; padding: 14px 26px; border: 5px solid var(--ink); border-radius: 30px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .rcf-bb.rcf-me { right: 80px; background: var(--tint); border-bottom-right-radius: 8px; }
+      .rcf-bb.rcf-ai { left: 80px; border-bottom-left-radius: 8px; }
+      .rcf-dv { position: absolute; left: 60px; right: 60px; top: 600px; text-align: center; font-size: 30px; font-weight: 800; color: var(--teal); white-space: nowrap; opacity: 0; }
+      .rcf-fld { position: absolute; left: 60px; top: 650px; width: 960px; padding: 18px 26px 26px; box-sizing: border-box; border: 6px solid var(--ink); border-radius: 30px; background: #fff; box-shadow: 7px 8px 0 var(--ink); font-family: "JetBrains Mono", monospace; font-size: 31px; line-height: 1.4; opacity: 0; }
+      .rcf-kb { display: inline-block; margin-bottom: 8px; padding: 2px 14px; border: 3px solid var(--ink); border-radius: 14px; background: var(--amber); font-family: inherit; font-size: 22px; font-weight: 800; }
+      .rcf-ln { white-space: nowrap; }
+      .rcf-snd { position: absolute; right: 20px; bottom: -34px; width: 68px; height: 68px; border: 4px solid var(--ink); border-radius: 50%; background: var(--coral); color: #fff; font-size: 34px; line-height: 60px; text-align: center; opacity: 0; }
+      .rcf-nt { position: absolute; left: 120px; top: 300px; width: 840px; padding: 30px 40px 34px; box-sizing: border-box; border: 6px solid var(--ink); background: #f7d37a; box-shadow: 9px 10px 0 var(--ink); opacity: 0; z-index: 3; }
+      .rcf-nt > b { display: block; font-size: 46px; font-weight: 800; white-space: nowrap; }
+      .rcf-bl { display: flex; align-items: center; gap: 18px; margin-top: 16px; font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .rcf-bl u { flex: none; width: 40px; height: 40px; border: 4px solid var(--ink); border-radius: 50%; background: #fff; box-sizing: border-box; font-size: 26px; line-height: 32px; text-align: center; text-decoration: none; color: #1f7a45; }
+      .rcf-chip { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 10px 28px; border: 5px solid var(--ink); border-radius: 30px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 3; }
       /* ---------- AI Dad Hack #25 (ep125, Notion connector: a shared family page): askloop, nlinkset, famprompt, pagebuild, shareedit ---------- */
       .alp-pov { position: absolute; left: 20px; right: 20px; top: 290px; text-align: center; font-size: 48px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .alp-pov b { color: var(--coral); margin-right: 14px; }
@@ -7591,6 +7666,166 @@ __AUDIO__
         tl.fromTo(ask, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, aAt);
         tl.fromTo(f2, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.45, ease: "bounce.out" }, fAt);
         tl.fromTo(f2.querySelector("b"), { scale: 0.4 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, fAt + 0.4);
+      };
+
+      // ---------- AI Dad Hack #26 (ep126, voice mode as a ten-minute tutor): learnq, waveicon, tutorsay, hushmode, recapflip ----------
+      // learnq: a question hook; the question (last word coral) on top, dusty book spines pop onto a shelf one by one with a
+      // dust puff (cobweb on the first), a moon rises; an optional stamp (stampAt)
+      BUILD.learnq = (sc, box, t) => {
+        const L = sc.end - t, B = sc.books, n = B.length, sAt = t + (sc.stampAt ?? L * 0.7);
+        box.innerHTML = '<div class="lq-q"></div><div class="lq-moon">🌙</div><div class="lq-shelf"></div>' + (sc.stamp ? '<div class="lq-st"></div>' : "");
+        const q = part(box, "lq-q"), w = sc.q.trim().split(" "), last = w.pop();
+        q.textContent = w.join(" ") + " "; const lb = document.createElement("b"); lb.textContent = last; q.appendChild(lb);
+        tl.fromTo(q, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        tl.fromTo(lb, { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ...NO }, t + 0.6);
+        const sh = part(box, "lq-shelf");
+        tl.fromTo(sh, { opacity: 0, scaleX: 0.3 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "back.out(1.6)" }, t + 0.2);
+        const moon = part(box, "lq-moon");
+        tl.fromTo(moon, { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, t + 0.4);
+        const cols = ["#0b6e75", "#e2735a", "#7a5aa6", "#e9a23b"], hs = [420, 380, 440, 360], gap = 40, wd = 150;
+        const left0 = 540 - (n * wd + (n - 1) * gap) / 2;
+        B.forEach((b, i) => { const d = el("lq-bk", (i === 0 ? "<u>🕸️</u>" : "") + "<i></i>"); const sp = document.createElement("span"); sp.textContent = itemText(b); d.appendChild(sp);
+          d.style.background = cols[i % 4]; d.style.height = hs[i % 4] + "px"; d.style.left = (left0 + i * (wd + gap)) + "px"; d.style.top = (940 - hs[i % 4]) + "px"; d.style.bottom = "auto"; box.appendChild(d);
+          const a = itemAt(b, sc, t, i, n, 0.7, 0.45);
+          tl.fromTo(d, { opacity: 0, y: -260, rotation: i % 2 ? 8 : -8 }, { opacity: 1, y: 0, rotation: i % 2 ? 2 : -2, duration: 0.45, ease: "bounce.out" }, a);
+          const pf = el("lq-puff"); pf.textContent = "💨"; pf.style.left = (left0 + i * (wd + gap) + 40) + "px"; pf.style.top = "880px"; box.appendChild(pf);
+          tl.fromTo(pf, { opacity: 0, scale: 0.4, y: 0 }, { opacity: 0.9, scale: 1.2, y: -30, duration: 0.35 }, a + 0.4);
+          tl.to(pf, { opacity: 0, duration: 0.3 }, a + 0.8); });
+        for (let a = t + 2.4; a < sc.end - 0.6; a += 2.2) tl.fromTo(moon, { rotation: 0 }, { keyframes: { rotation: [-10, 8, 0] }, duration: 0.7, ...NO }, a);
+        if (sc.stamp) { const st = part(box, "lq-st"); st.textContent = sc.stamp; slam(st, sAt, -4); }
+      };
+
+      // waveicon: which button; a zoomed message bar (+, a hint, mic, sound wave); a coral ring and a crossed label on the
+      // mic (micAt), then a green ring, a tap ripple and a ticked label on the sound wave (waveAt); a voice picker
+      // (pickAt) whose first dot fills; chips below
+      BUILD.waveicon = (sc, box, t) => {
+        const L = sc.end - t, CH = sc.chips || [], mAt = t + (sc.micAt ?? 0.8), wAt = t + (sc.waveAt ?? L * 0.3), pAt = t + (sc.pickAt ?? L * 0.6);
+        box.innerHTML = '<div class="wvi-bar"><div class="wvi-pl">+</div><div class="wvi-tx">Reply to Claude…</div><div class="wvi-mic">🎤<div class="wvi-ring"></div></div>'
+          + '<div class="wvi-wv"><svg viewBox="0 0 62 54"><g fill="#fff"><rect x="0" y="20" width="9" height="14" rx="4"/><rect x="13" y="8" width="9" height="38" rx="4"/><rect x="26" y="0" width="9" height="54" rx="4"/><rect x="39" y="10" width="9" height="34" rx="4"/><rect x="52" y="19" width="9" height="16" rx="4"/></g></svg><div class="wvi-ring wvi-ok"></div></div></div>'
+          + '<div class="wvi-lb wvi-no"><i>🎤</i><span></span><i>✕</i></div><div class="wvi-lb wvi-yes"><i>🔊</i><span></span><i>✓</i></div>'
+          + (sc.pick ? '<div class="wvi-pk"><span></span><u></u><u></u><u></u></div>' : "") + '<div class="wvi-chips"></div>';
+        const bar = part(box, "wvi-bar");
+        tl.fromTo(bar, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, t + 0.05);
+        const mic = part(box, "wvi-mic"), wv = part(box, "wvi-wv");
+        const no = part(box, "wvi-no"), yes = part(box, "wvi-yes");
+        no.querySelector("span").textContent = sc.mic; yes.querySelector("span").textContent = sc.wave;
+        tl.fromTo(mic.querySelector(".wvi-ring"), { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, mAt);
+        tl.fromTo(no, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, mAt + 0.2);
+        tl.to(mic.querySelector(".wvi-ring"), { opacity: 0, duration: 0.3 }, wAt - 0.2);
+        tl.fromTo(wv.querySelector(".wvi-ring"), { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, wAt);
+        tl.fromTo(wv, { scale: 1 }, { scale: 0.85, duration: 0.1, yoyo: true, repeat: 1, ...NO }, wAt + 0.3);
+        tl.fromTo(yes, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, wAt + 0.4);
+        tl.to(no, { opacity: 0.45, duration: 0.3 }, wAt + 0.4);
+        const bars = wv.querySelectorAll("rect");
+        for (let a = wAt + 0.6; a < sc.end - 0.4; a += 0.8) bars.forEach((r, k) => tl.fromTo(r, { scaleY: 1 }, { scaleY: 0.4, transformOrigin: "50% 50%", duration: 0.2, yoyo: true, repeat: 1, ...NO }, a + k * 0.06));
+        if (sc.pick) { const pk = part(box, "wvi-pk"); pk.querySelector("span").textContent = sc.pick; const dots = pk.querySelectorAll("u");
+          tl.fromTo(pk, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, pAt);
+          dots.forEach((d, k) => tl.fromTo(d, { scale: 1 }, { scale: 1.2, duration: 0.12, yoyo: true, repeat: 1, ...NO }, pAt + 0.4 + k * 0.25));
+          tl.to(dots[0], { backgroundColor: "#0b6e75", duration: 0.2 }, pAt + 1.2); }
+        const chips = part(box, "wvi-chips");
+        CH.forEach((c, i) => { const b = document.createElement("b"); b.className = "wvi-k" + i; b.textContent = itemText(c); chips.appendChild(b);
+          tl.fromTo(b, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, itemAt(c, sc, t, i, CH.length, L * 0.7, 0.25)); });
+      };
+
+      // tutorsay: the spoken ask; a dad avatar with a live voice wave, his words fill a speech bubble line by line; then
+      // lesson cards deal in (one lights at a time) and Claude's quiz bubble pops under them; a Sample tag
+      BUILD.tutorsay = (sc, box, t) => {
+        const L = sc.end - t, S = sc.say, I = sc.ideas, n = I.length;
+        box.innerHTML = '<div class="tts-av">👨</div><div class="tts-wv"><i></i><i></i><i></i><i></i><i></i></div><div class="tts-bub"></div><div class="tts-row"></div>'
+          + (sc.sample ? '<div class="tts-tg"></div>' : "") + (sc.quiz ? '<div class="tts-qz"></div>' : "");
+        const av = part(box, "tts-av"), wv = part(box, "tts-wv"), bub = part(box, "tts-bub"), row = part(box, "tts-row");
+        tl.fromTo(av, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, t + 0.05);
+        tl.fromTo(bub, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.8)" }, t + 0.25);
+        tl.fromTo(wv, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t + 0.3);
+        let last = t + 0.5;
+        S.forEach((ln, i) => { const d = el("tts-ln"); d.textContent = itemText(ln); bub.appendChild(d);
+          const a = itemAt(ln, sc, t, i, S.length, 0.5, 0.4), dur = Math.min(0.6, 0.025 * itemText(ln).length); last = Math.max(last, a + dur);
+          tl.fromTo(d, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: dur, ease: "none" }, a); });
+        wv.querySelectorAll("i").forEach((b, k) => { for (let a = t + 0.4; a < last; a += 0.5) tl.fromTo(b, { scaleY: 1 }, { scaleY: 0.3, duration: 0.15, yoyo: true, repeat: 1, ...NO }, a + k * 0.05); });
+        tl.to(wv, { opacity: 0.25, duration: 0.3 }, last + 0.1);
+        const bubH = 44 + S.length * 44 + 12, top = Math.max(300 + 140 + 80, 290 + bubH + 60);
+        row.style.top = top + "px";
+        const iAt0 = t + (sc.ideasAt ?? Math.max(last - t + 0.4, L * 0.45));
+        const cards = I.map((x, i) => { const d = el("tts-cd", "<b></b><div></div>"); d.querySelector("b").textContent = "IDEA " + (i + 1); d.querySelector("div").textContent = itemText(x); row.appendChild(d); return d; });
+        const ats = I.map((x, i) => (typeof x === "object" && x.at != null ? t + x.at : iAt0 + i * Math.max(0.6, (sc.end - iAt0 - 1.6) / Math.max(1, n))));
+        cards.forEach((d, i) => { tl.fromTo(d, { opacity: 0, y: 60, rotation: i % 2 ? 5 : -5 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "back.out(2)" }, ats[i]);
+          tl.to(d, { backgroundColor: "#fbe9c4", duration: 0.2 }, ats[i]); if (i) tl.to(cards[i - 1], { backgroundColor: "#ffffff", duration: 0.2 }, ats[i]); });
+        if (sc.sample) { const tg = part(box, "tts-tg"); tg.textContent = sc.sample; tg.style.top = (top - 46) + "px";
+          tl.fromTo(tg, { opacity: 0 }, { opacity: 1, duration: 0.3 }, ats[0] + 0.2); }
+        if (sc.quiz) { const qz = part(box, "tts-qz"); qz.textContent = "✳ " + sc.quiz; qz.style.top = (top + 270) + "px";
+          const qAt = Math.min(sc.end - 0.8, ats[n - 1] + 0.8);
+          tl.fromTo(qz, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, qAt);
+          for (let a = qAt + 1.2; a < sc.end - 0.5; a += 1.8) tl.fromTo(qz, { y: 0 }, { keyframes: { y: [-8, 0] }, duration: 0.4, ...NO }, a); }
+      };
+
+      // hushmode: quiet mode at night; a dim room (dad with the baby asleep on his chest, earphones, moon, stars, z's); a
+      // mode switch slides from `from` to `to` (switchAt); a hold button pressed at holdAt (voice bars run while held);
+      // a gear panel (gearAt) with rows: the voice dots and a speed slider that slides
+      BUILD.hushmode = (sc, box, t) => {
+        const L = sc.end - t, G = sc.gear || [], swAt = t + (sc.switchAt ?? L * 0.25), hAt = t + (sc.holdAt ?? L * 0.4), gAt = t + (sc.gearAt ?? L * 0.65);
+        box.innerHTML = '<div class="hsh-room"><div class="hsh-mn">🌙</div><div class="hsh-sr" style="left:80px;top:40px">✦</div><div class="hsh-sr" style="left:560px;top:60px">✦</div><div class="hsh-sr" style="left:700px;top:300px">✦</div>'
+          + '<div class="hsh-dad">👨</div><div class="hsh-bb">👶</div><div class="hsh-ph">🎧</div><div class="hsh-z">z z z</div></div>'
+          + '<div class="hsh-sw"><div class="hsh-knob"></div><span></span><span></span></div>'
+          + '<div class="hsh-hb"><u>🎙️</u><b></b></div><div class="hsh-bars"><i></i><i></i><i></i><i></i></div>' + (G.length ? '<div class="hsh-gr"><b>⚙️ Settings</b></div>' : "");
+        const room = part(box, "hsh-room");
+        tl.fromTo(room, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.05);
+        const z = part(box, "hsh-z");
+        for (let a = t + 0.6; a < sc.end - 0.6; a += 2) { tl.fromTo(z, { opacity: 0, y: 20 }, { opacity: 1, y: -20, duration: 0.8 }, a); tl.to(z, { opacity: 0, duration: 0.4 }, a + 1.2); }
+        for (let a = t + 1; a < sc.end - 0.6; a += 2.4) tl.fromTo(part(box, "hsh-bb"), { y: 0 }, { keyframes: { y: [-6, 0] }, duration: 1.2, ...NO }, a);
+        box.querySelectorAll(".hsh-sr").forEach((s, k) => { for (let a = t + 0.5 + k * 0.4; a < sc.end - 0.5; a += 1.6) tl.fromTo(s, { opacity: 1 }, { opacity: 0.2, duration: 0.4, yoyo: true, repeat: 1, ...NO }, a); });
+        const sw = part(box, "hsh-sw"), sp = sw.querySelectorAll("span"), kn = part(box, "hsh-knob");
+        sp[0].textContent = sc.from; sp[1].textContent = sc.to;
+        tl.fromTo(sw, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t + 0.4);
+        tl.fromTo(kn, { x: 0 }, { x: 374, duration: 0.35, ease: "back.out(1.8)" }, swAt);
+        tl.to(kn, { backgroundColor: "#f6c4b6", duration: 0.2 }, swAt);
+        const hb = part(box, "hsh-hb"); hb.querySelector("b").textContent = sc.button;
+        tl.fromTo(hb, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, swAt + 0.3);
+        const btn = hb.querySelector("u"), bars = part(box, "hsh-bars");
+        tl.to(btn, { scale: 0.88, boxShadow: "2px 3px 0 #15191c", duration: 0.15 }, hAt);
+        tl.fromTo(bars, { opacity: 0 }, { opacity: 1, duration: 0.2 }, hAt + 0.1);
+        bars.querySelectorAll("i").forEach((b, k) => { for (let a = hAt + 0.1; a < hAt + 1.8; a += 0.4) tl.fromTo(b, { scaleY: 1 }, { scaleY: 0.3, duration: 0.12, yoyo: true, repeat: 1, ...NO }, a + k * 0.05); });
+        tl.to(btn, { scale: 1, boxShadow: "6px 8px 0 #15191c", duration: 0.2 }, hAt + 2);
+        tl.to(bars, { opacity: 0, duration: 0.2 }, hAt + 2);
+        if (G.length) { const gr = part(box, "hsh-gr");
+          G.forEach((g, k) => { const r = el("hsh-rw", "<span></span>" + (k % 2 ? "<em><u></u></em>" : "<s><i></i><i></i><i></i></s>")); r.querySelector("span").textContent = itemText(g); gr.appendChild(r); });
+          tl.fromTo(gr, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, gAt);
+          const kb = gr.querySelector("em u");
+          if (kb) tl.fromTo(kb, { left: "30%" }, { left: "62%", duration: 0.6, ease: "power2.inOut" }, gAt + 0.8);
+          for (let a = gAt + 1.8; a < sc.end - 0.6; a += 2) tl.fromTo(gr.querySelector("b"), { rotation: 0 }, { keyframes: { rotation: [-8, 8, 0] }, duration: 0.5, ...NO }, a); }
+      };
+
+      // recapflip: voice to text in the same chat; transcript bubbles (🎙) stack up, a "same chat" divider, the keyboard box
+      // types the recap prompt and sends (sendAt); then everything slides off and a sticky note (title) lands with bullets
+      // that tick in; a chip under it (chipAt)
+      BUILD.recapflip = (sc, box, t) => {
+        const L = sc.end - t, BB = sc.bubbles, P = sc.prompt, U = sc.bullets;
+        box.innerHTML = '<div class="rcf-dv">— same chat · type now —</div><div class="rcf-fld"><span class="rcf-kb">⌨ TEXT</span><div class="rcf-snd">➤</div></div>'
+          + '<div class="rcf-nt"><b></b></div>' + (sc.chip ? '<div class="rcf-chip"></div>' : "");
+        const bubs = BB.map((x, i) => { const d = el("rcf-bb " + (i % 2 ? "rcf-ai" : "rcf-me")); d.textContent = (i % 2 ? "✳ " : "🎙 ") + itemText(x); d.style.top = (300 + i * 72) + "px"; box.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, itemAt(x, sc, t, i, BB.length, 0.1, 0.12)); return d; });
+        const dv = part(box, "rcf-dv"), fld = part(box, "rcf-fld"), snd = part(box, "rcf-snd");
+        dv.style.top = (300 + BB.length * 72 + 10) + "px"; fld.style.top = (300 + BB.length * 72 + 70) + "px";
+        const fAt = t + (sc.flipAt ?? 1.0);
+        tl.fromTo(dv, { opacity: 0 }, { opacity: 1, duration: 0.3 }, fAt);
+        tl.fromTo(fld, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, fAt + 0.1);
+        let last = fAt + 0.4;
+        P.forEach((ln, i) => { const d = el("rcf-ln"); d.textContent = itemText(ln); fld.insertBefore(d, snd);
+          const a = Math.max(fAt + 0.4, itemAt(ln, sc, t, i, P.length, fAt - t + 0.5, 0.35)), dur = Math.min(0.55, 0.02 * itemText(ln).length); last = Math.max(last, a + dur);
+          tl.fromTo(d, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: dur, ease: "none" }, a); });
+        const sAt = Math.max(last + 0.2, t + (sc.sendAt ?? last - t + 0.3));
+        tl.fromTo(snd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, sAt - 0.4);
+        tl.fromTo(snd, { scale: 1 }, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, sAt);
+        [...bubs, dv, fld].forEach((d, k) => tl.to(d, { opacity: 0, y: -80, duration: 0.35, ease: "power2.in" }, sAt + 0.3 + k * 0.03));
+        const nt = part(box, "rcf-nt"); nt.querySelector("b").textContent = "📝 " + (sc.title || "Tonight's recap");
+        const nAt = sAt + 0.6;
+        tl.fromTo(nt, { opacity: 0, scale: 0.5, rotation: -8 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.45, ease: "back.out(1.8)" }, nAt);
+        U.forEach((x, i) => { const d = el("rcf-bl", "<u>✓</u><span></span>"); d.querySelector("span").textContent = itemText(x); nt.appendChild(d);
+          const a = typeof x === "object" && x.at != null ? t + x.at : nAt + 0.5 + i * Math.max(0.35, (sc.end - nAt - 2.2) / U.length);
+          tl.fromTo(d, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, a); });
+        if (sc.chip) { const ch = part(box, "rcf-chip"); ch.textContent = sc.chip; ch.style.top = (300 + 130 + U.length * 72 + 60) + "px";
+          const cAt = Math.min(sc.end - 0.6, t + (sc.chipAt ?? L * 0.85));
+          tl.fromTo(ch, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, cAt); }
+        for (let a = nAt + 2; a < sc.end - 0.6; a += 2.4) tl.fromTo(nt, { rotation: -1.5 }, { keyframes: { rotation: [1, -1.5] }, duration: 0.6, ...NO }, a);
       };
 
       // ---------- AI Dad Hack #25 (ep125, Notion connector: a shared family page): askloop, nlinkset, famprompt, pagebuild, shareedit ----------
