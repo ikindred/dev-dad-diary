@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -45,16 +46,28 @@ WHEN_TOKEN = re.compile(r"\d{4}-\d{2}-\d{2}T\d{1,2}:\d{2}")  # "2026-12-10T18:30
 BOT =["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
 
 
+RETRY_SAFE = {"getUpdates"}  # safe to repeat: a retried send could post the same message twice
+RETRY_WAITS = (3, 6)  # seconds before the second and third tries, on network errors only
+
+
 def api(method, **params):
-    """Call the Telegram Bot API. Errors name the method only: the URL holds the bot token."""
+    """Call the Telegram Bot API. Errors name the method only: the URL holds the bot token.
+    Methods in RETRY_SAFE are retried on network errors (a DNS or connection blip); HTTP errors fail at once."""
     url = f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}"
-    try:
-        with urllib.request.urlopen(url, urllib.parse.urlencode(params).encode(), timeout=30) as response:
-            body = json.load(response)
-    except urllib.error.HTTPError as err:
-        raise RuntimeError(f"telegram {method}: HTTP {err.code}") from None
-    except (urllib.error.URLError, TimeoutError, ValueError) as err:
-        raise RuntimeError(f"telegram {method}: {type(err).__name__}") from None
+    waits = RETRY_WAITS if method in RETRY_SAFE else ()
+    for attempt in range(len(waits) + 1):
+        try:
+            with urllib.request.urlopen(url, urllib.parse.urlencode(params).encode(), timeout=30) as response:
+                body = json.load(response)
+            break
+        except urllib.error.HTTPError as err:
+            raise RuntimeError(f"telegram {method}: HTTP {err.code}") from None
+        except (urllib.error.URLError, TimeoutError) as err:
+            if attempt == len(waits):
+                raise RuntimeError(f"telegram {method}: {type(err).__name__}") from None
+            time.sleep(waits[attempt])
+        except ValueError as err:
+            raise RuntimeError(f"telegram {method}: {type(err).__name__}") from None
     if not body.get("ok"):
         raise RuntimeError(f"telegram {method}: {body.get('description')}")
     return body["result"]
