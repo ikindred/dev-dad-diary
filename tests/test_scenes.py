@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+import motions  # noqa: E402
 import scenes  # noqa: E402
 
 DEMO = json.loads((ROOT / "episodes/_demo/episode.json").read_text(encoding="utf-8"))
@@ -197,6 +198,33 @@ def test_sheetsnap_reports_a_bad_sort_instead_of_crashing():
     rows = [{"name": "A", "due": "Dec 1", "sort": 1}, {"name": "B", "due": "Dec 2"}, {"name": "C", "due": "Dec 3", "sort": "2"}]
     found = scenes.validate({"id": "s", "type": "sheetsnap", "captions": ["a"], "title": "Tracker", "rows": rows})
     assert mentions(found, "rows[1].sort") and mentions(found, "rows[2].sort")
+
+
+def test_every_scene_type_says_which_motions_need_a_sound():
+    """A new component author has to decide: add its SOUND_MOTIONS entry (an empty list means nothing moves)."""
+    missing = sorted(set(scenes.SCENE_TYPES) - set(motions.SOUND_MOTIONS))
+    assert not missing, f"no motions.SOUND_MOTIONS entry for {missing}"
+    assert not set(motions.SOUND_MOTIONS) - set(scenes.SCENE_TYPES)
+    for name, entry in motions.SOUND_MOTIONS.items():
+        for m in entry:
+            assert m["kind"] in motions.KINDS and m["el"] and callable(m["when"]), name
+
+
+def test_every_motion_timing_runs_on_every_real_scene():
+    """Each when() evaluates on every scene of every episode, at a short and a long scene length, and stays in range.
+    Caption anchors ("c1+0.3") stand in as a number here, the way the build resolves them."""
+    def numeric(node, at):
+        if isinstance(node, dict):
+            return {k: at if isinstance(v, str) and (k == "at" or k.endswith("At")) else numeric(v, at) for k, v in node.items()}
+        return [numeric(v, at) for v in node] if isinstance(node, list) else node
+
+    for path in sorted(ROOT.glob("episodes/*/episode.json")):
+        for scene in json.loads(path.read_text(encoding="utf-8"))["scenes"]:
+            for length in (3.0, 12.0):
+                s = numeric(scene, length * 0.4)
+                for m in motions.SOUND_MOTIONS[scene["type"]]:
+                    for a, b, x in motions.windows(m, s, length):
+                        assert -0.5 <= a <= b and a <= length + 2, (path.parent.name, scene["id"], m["kind"], a, b)
 
 
 if __name__ == "__main__":
