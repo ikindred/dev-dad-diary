@@ -211,7 +211,8 @@ def main():
     path = d / "episode.json"
     text = path.read_text(encoding="utf-8")
     body = ",\n".join("    " + json.dumps(c) for c in cues)
-    new, n = re.subn(r'"sfx": \[.*?\n  \],', lambda _: '"sfx": [\n' + body + "\n  ],", text, count=1, flags=re.S)
+    # the block ends "  ]," or, when "sfx" is the last key, "  ]"
+    new, n = re.subn(r'"sfx": \[.*?\n  \](,?)\n', lambda m: '"sfx": [\n' + body + "\n  ]" + m.group(1) + "\n", text, count=1, flags=re.S)
     if n != 1:
         sys.exit("could not find the sfx block")
     json.loads(new)
