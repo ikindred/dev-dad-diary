@@ -50,6 +50,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "billq", "billprompt", "boardbuild", "pinhome", "wgtcatch",
                "askloop", "nlinkset", "famprompt", "pagebuild", "shareedit",
                "learnq", "waveicon", "tutorsay", "hushmode", "recapflip",
+               "grabhand", "dayclock", "lidrule", "planbadge", "reviewgate",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -308,6 +309,11 @@ REQUIRED = {
     "tutorsay": ["say", "ideas"],
     "hushmode": ["from", "to", "button"],
     "recapflip": ["bubbles", "prompt", "bullets"],
+    "grabhand": ["call", "tiles"],
+    "dayclock": ["stops"],
+    "lidrule": ["left", "right"],
+    "planbadge": ["rows"],
+    "reviewgate": ["head", "gates"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -376,6 +382,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "hushmode.from": 14, "hushmode.to": 14, "hushmode.button": 16, "hushmode.gear": (0, 2), "hushmode.gearItem": 12,
     "recapflip.bubbles": (2, 4), "recapflip.bubble": 22, "recapflip.prompt": (2, 5), "recapflip.line": 32,
     "recapflip.title": 22, "recapflip.bullets": (3, 5), "recapflip.bullet": 26, "recapflip.chip": 30,
+    "grabhand.call": 22, "grabhand.tiles": (2, 4), "grabhand.tile": 8, "grabhand.bubble": 24, "grabhand.stamp": 18,
+    "dayclock.stops": (2, 4), "dayclock.time": 6, "dayclock.icon": 4, "dayclock.tool": 18, "dayclock.line": 26,
+    "dayclock.task": (2, 4), "dayclock.taskLine": 26, "dayclock.taskTag": 18,
+    "lidrule.title": 16, "lidrule.sub": 24, "lidrule.tools": (1, 2), "lidrule.tool": 16, "lidrule.rule": 30,
+    "planbadge.title": 22, "planbadge.rows": (2, 4), "planbadge.tool": 16, "planbadge.plans": 26, "planbadge.cross": 14, "planbadge.note": 32,
+    "reviewgate.head": 26, "reviewgate.gates": (2, 3), "reviewgate.from": 16, "reviewgate.act": 14, "reviewgate.chip": 30,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
     "sheetsnap.title": 22, "sheetsnap.rows": (3, 5), "sheetsnap.name": 12, "sheetsnap.due": 8,
@@ -3713,6 +3725,90 @@ def check_recapflip(scene, c):
     c.text(scene, "chip", "", LIMITS["recapflip.chip"], required=False)
 
 
+# ---------- AI Dad Hack #27 (ep127, one WFH day on three Claude tools): grabhand, dayclock, lidrule, planbadge, reviewgate ----------
+def check_grabhand(scene, c):
+    """A funny baby hook: a phone on a video call (call title, 2 to 4 tiles of names); a tiny hand reaches up from
+    below and grabs the phone (grabAt), the phone tips, laugh bursts pop; a speech bubble (bubble, bubbleAt) and an
+    optional stamp (stamp, stampAt)."""
+    c.text(scene, "call", "", LIMITS["grabhand.call"])
+    _line_items(c, scene, "tiles", LIMITS["grabhand.tiles"], LIMITS["grabhand.tile"])
+    c.text(scene, "bubble", "", LIMITS["grabhand.bubble"], required=False)
+    c.text(scene, "stamp", "", LIMITS["grabhand.stamp"], required=False)
+
+
+def _clock_hour(text):
+    """'7 AM' / '2 PM' / '6:30 PM' -> hour on a 12-hour dial, or None."""
+    m = re.fullmatch(r"(\d{1,2})(?::(\d{2}))?\s*(AM|PM)", text or "")
+    if not m or not 1 <= int(m[1]) <= 12 or (m[2] and int(m[2]) > 59):
+        return None
+    return int(m[1]) % 12 + (int(m[2] or 0) / 60)
+
+
+def check_dayclock(scene, c):
+    """A workday on a clock: a wall clock whose hand sweeps to each stop; 2 to 4 stop cards {time ("7 AM"), icon, tool,
+    line, at} light up in turn beside it; an optional Code-tab task card (task, 2 to 4 lines) types in at taskAt with a
+    tag (taskTag)."""
+    for i, st in enumerate(c.entries(scene, "stops", "", LIMITS["dayclock.stops"])):
+        where = f"stops[{i}]."
+        if not isinstance(st, dict):
+            c.error(f"stops[{i}]", "must be {\"time\", \"icon\", \"tool\", \"line\", \"at\"}")
+            continue
+        c.text(st, "time", where, LIMITS["dayclock.time"])
+        if is_text(st.get("time")) and _clock_hour(st["time"]) is None:
+            c.error(f"{where}time", "must look like '7 AM' or '6:30 PM'")
+        c.text(st, "icon", where, LIMITS["dayclock.icon"])
+        c.text(st, "tool", where, LIMITS["dayclock.tool"])
+        c.text(st, "line", where, LIMITS["dayclock.line"], required=False)
+    if "task" in scene:
+        _line_items(c, scene, "task", LIMITS["dayclock.task"], LIMITS["dayclock.taskLine"])
+    c.text(scene, "taskTag", "", LIMITS["dayclock.taskTag"], required=False)
+
+
+def check_lidrule(scene, c):
+    """Where it runs: two panels, left (your computer: an open laptop with a glowing ON light and a plug) and right (the
+    cloud: a cloud with a spinner over a laptop); each {title, sub, tools: 1 to 2 chips}. At closeAt the right laptop's
+    lid closes while the cloud keeps spinning; an optional rule strip (rule, ruleAt)."""
+    for side in ("left", "right"):
+        node = scene.get(side)
+        if not isinstance(node, dict):
+            c.error(side, "must be {\"title\", \"sub\", \"tools\"}")
+            continue
+        c.text(node, "title", side + ".", LIMITS["lidrule.title"])
+        c.text(node, "sub", side + ".", LIMITS["lidrule.sub"], required=False)
+        for i, tool in enumerate(c.entries(node, "tools", side + ".", LIMITS["lidrule.tools"])):
+            if not is_text(tool) or len(tool) > LIMITS["lidrule.tool"]:
+                c.error(f"{side}.tools[{i}]", f"must be text up to {LIMITS['lidrule.tool']} characters")
+    c.text(scene, "rule", "", LIMITS["lidrule.rule"], required=False)
+
+
+def check_planbadge(scene, c):
+    """Which plan: a ticket card with 2 to 4 rows {tool, plans, at} that slide in, each with a plan pill; a crossed tag
+    (cross, crossAt, e.g. "Free") gets a coral strike drawn through it; an optional note strip (note, noteAt)."""
+    c.text(scene, "title", "", LIMITS["planbadge.title"], required=False)
+    for i, row in enumerate(c.entries(scene, "rows", "", LIMITS["planbadge.rows"])):
+        if not isinstance(row, dict):
+            c.error(f"rows[{i}]", "must be {\"tool\", \"plans\", \"at\"}")
+            continue
+        c.text(row, "tool", f"rows[{i}].", LIMITS["planbadge.tool"])
+        c.text(row, "plans", f"rows[{i}].", LIMITS["planbadge.plans"])
+    c.text(scene, "cross", "", LIMITS["planbadge.cross"], required=False)
+    c.text(scene, "note", "", LIMITS["planbadge.note"], required=False)
+
+
+def check_reviewgate(scene, c):
+    """Claude drafts, you review: the head line on top; 2 to 3 gates {from, act, at}: a draft card slides up to a dad
+    with a magnifier, a review bar fills, the action button (act) is pressed and a green check lands; an optional chip
+    (chip, chipAt)."""
+    c.text(scene, "head", "", LIMITS["reviewgate.head"])
+    for i, g in enumerate(c.entries(scene, "gates", "", LIMITS["reviewgate.gates"])):
+        if not isinstance(g, dict):
+            c.error(f"gates[{i}]", "must be {\"from\", \"act\", \"at\"}")
+            continue
+        c.text(g, "from", f"gates[{i}].", LIMITS["reviewgate.from"])
+        c.text(g, "act", f"gates[{i}].", LIMITS["reviewgate.act"])
+    c.text(scene, "chip", "", LIMITS["reviewgate.chip"], required=False)
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -4003,6 +4099,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "rcptfan": check_rcptfan, "snapstack": check_snapstack, "sheetask": check_sheetask, "cellgrid": check_cellgrid, "weekloop": check_weekloop,
           "billq": check_billq, "billprompt": check_billprompt, "boardbuild": check_boardbuild, "pinhome": check_pinhome, "wgtcatch": check_wgtcatch,
           "learnq": check_learnq, "waveicon": check_waveicon, "tutorsay": check_tutorsay, "hushmode": check_hushmode, "recapflip": check_recapflip,
+          "grabhand": check_grabhand, "dayclock": check_dayclock, "lidrule": check_lidrule, "planbadge": check_planbadge, "reviewgate": check_reviewgate,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

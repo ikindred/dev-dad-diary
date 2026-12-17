@@ -583,6 +583,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep124 (#24, ChatGPT Skydive; a ChatGPT-feature episode, no Clawd) | `soloclick`, `talkwave`, `sheetsnap`, `calslide`, `circlehint`, `holdup`, `usagejar` (+ the optional `guide` on any scene) |
 | ep125 (#25, Notion connector: a shared family page) | `askloop`, `nlinkset`, `famprompt`, `pagebuild`, `shareedit` |
 | ep126 (#26, voice mode as a ten-minute tutor) | `learnq`, `waveicon`, `tutorsay`, `hushmode`, `recapflip` |
+| ep127 (#27, one WFH day on three Claude tools) | `grabhand`, `dayclock`, `lidrule`, `planbadge`, `reviewgate` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2433,6 +2434,77 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 ```json
 {"id": "recap", "type": "recapflip", "bubbles": ["Window light", "Yes! Next idea…"], "prompt": ["Recap tonight's lesson", "in five bullets."],
  "title": "Sample recap", "bullets": ["Face the window light", "Shoot at her eye level", "+ 3 quiz questions"], "captions": ["Same chat: recap."]}
+```
+
+#### `grabhand`: a funny baby hook; a phone on a video call, a tiny hand rises and lands on it, the phone tips, laughs float up; a bubble and a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `call` | The call title on the phone, up to 22 characters. |
+| `tiles` | 2 to 4 face tiles (names up to 8 characters, strings or `{"text", "at"}`). |
+| `grabAt` | When the hand lands on the phone (it rises 0.6 s before); the phone tips, the baby peeks in, laughs float every 1.6 s. |
+| `bubble`, `bubbleAt` | Optional amber speech bubble, up to 24 characters. |
+| `stamp`, `stampAt` | Optional teal stamp under the phone, up to 18 characters. |
+
+```json
+{"id": "hook", "type": "grabhand", "call": "Standup · 9:00 AM", "tiles": ["Me", "Ana", "Jo"], "grabAt": 1.4,
+ "bubble": "Kyra joined the call 👶", "stamp": "1 day · 3 tools", "captions": ["Kyra joined the call.", "Three tools."]}
+```
+
+#### `dayclock`: a workday on a clock; the hands sweep to each stop, stop cards light up beside it, an optional Code-tab task types in
+
+| Field | Meaning |
+| --- | --- |
+| `stops` | 2 to 4 `{"time": "7 AM" (up to 6, like "7 AM" or "6:30 PM"), "icon", "tool": up to 18, "line": up to 26, "at"}`. The hands sweep 0.8 s forward to each time, the big time under the clock swaps, the card pops in and lights. |
+| `task`, `taskAt` | Optional 2 to 4 lines up to 26 characters, typed into a dark Code-tab card, then a send button. |
+| `taskTag` | Optional teal tag on that card, up to 18 characters (default `Code tab`). |
+
+```json
+{"id": "day", "type": "dayclock", "stops": [{"time": "7 AM", "icon": "☀️", "tool": "Claude Duet", "line": "Morning brief", "at": "c0"},
+ {"time": "6 PM", "icon": "🍳", "tool": "Cloud session", "line": "Code tab, one task", "at": "c1"}],
+ "task": ["Fix the date bug.", "Push a branch."], "taskAt": "c1+1.4", "captions": ["Seven a.m.", "Six p.m."]}
+```
+
+#### `lidrule`: where it runs; your computer (an open laptop with ON and a plug) vs the cloud (a spinner around a cloud over a laptop whose lid closes); tool chips; a rule strip
+
+| Field | Meaning |
+| --- | --- |
+| `left`, `right` | `{"title": up to 16, "sub": up to 24, "tools": 1 to 2 chips up to 16}`; left is your computer, right is the cloud. |
+| `closeAt` | When the right laptop's lid closes; z's float and "✓ still running" pops while the spinner keeps turning. |
+| `rule`, `ruleAt` | Optional coral-bordered strip under the panels, up to 30 characters. |
+
+```json
+{"id": "rule", "type": "lidrule", "left": {"title": "Your computer", "sub": "must stay on", "tools": ["Remote Control"]},
+ "right": {"title": "The cloud", "sub": "close the laptop", "tools": ["Cloud session"]}, "rule": "Remote Control = computer ON",
+ "captions": ["Remote Control runs on your computer.", "Cloud: close the laptop."]}
+```
+
+#### `planbadge`: which plan; a ticket card whose rows slide in with plan pills, a crossed tag gets a coral strike, a note strip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional ticket title, up to 22 characters (default `Which plan?`). |
+| `rows` | 2 to 4 `{"tool": up to 16, "plans": up to 26, "at"}`. |
+| `cross`, `crossAt` | Optional tag up to 14 characters that gets struck through (e.g. `Free plan`). |
+| `note`, `noteAt` | Optional amber strip, up to 32 characters. |
+
+```json
+{"id": "plan", "type": "planbadge", "rows": [{"tool": "Remote Control", "plans": "Pro and up", "at": 0.5}, {"tool": "Cloud session", "plans": "Pro and up", "at": 1.0}],
+ "cross": "Free plan", "crossAt": "c0+2", "note": "Team: an Owner turns it on", "captions": ["Pro and up.", "Team note."]}
+```
+
+#### `reviewgate`: Claude drafts, you review; per gate a draft card, a magnifier rides a filling review bar, the action button is pressed, a green check
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 26 characters (`*teal*`, `_coral_`). |
+| `gates` | 2 to 3 `{"from": up to 16 (the draft), "act": up to 14 (the button), "at"}`. |
+| `chip`, `chipAt` | Optional amber chip under the gates, up to 30 characters. |
+
+```json
+{"id": "review", "type": "reviewgate", "head": "Claude drafts. *I review.*",
+ "gates": [{"from": "Reply draft", "act": "Approve", "at": "c0"}, {"from": "New branch", "act": "Create PR", "at": "c1"}],
+ "chip": "Check Changes before Create PR", "captions": ["Read, then approve.", "Changes, then Create PR."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

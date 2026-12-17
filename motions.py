@@ -180,6 +180,18 @@ def _tutorsay_said(s, L):
     return _lines_typed(items(s, "say"), L, 0.5, 0.4, lambda x: min(0.6, 0.025 * len(x)))
 
 
+def _dayclock(s, L):
+    """dayclock (template BUILD.dayclock): each stop's beat (itemAt 0.3, 0.75); the task typing window from taskAt + 0.4."""
+    st = items(s, "stops")
+    ats = [item_at(x, L, i, len(st), 0.3, 0.75) for i, x in enumerate(st)]
+    task = items(s, "task")
+    if not task or not ats:
+        return ats, []
+    k = num(s, "taskAt", min(L - 2.5, ats[-1] + 1.2)) + 0.4
+    durs = [min(0.6, 0.025 * len(text_of(x))) for x in task]
+    return ats, (k, k + sum(durs) + 0.05 * (len(durs) - 1), sum(len(text_of(x)) for x in task))
+
+
 # ---- per-component timing helpers (template formulas) ----
 
 def _voicenote_rec(s, L):
@@ -946,6 +958,18 @@ SOUND_MOTIONS = {
                  M("scroll", "slider", lambda s, L: (num(s, "gearAt", L * 0.65) + 0.8, num(s, "gearAt", L * 0.65) + 1.4) if len(items(s, "gear")) > 1 else [])],
     # recapflip: the recap prompt wipes into the text box after the flip (7813)
     "recapflip": [M("typing", "prompt", lambda s, L: _clamped_lines(items(s, "prompt"), L, num(s, "flipAt", 1.0) + 0.4, num(s, "flipAt", 1.0) + 0.5, 0.35)[0])],
+    # ---- ep127 (one WFH day, three Claude tools): grabhand, dayclock, lidrule, planbadge, reviewgate ----
+    # grabhand: laughs float up every 1.6 s after the grab (BUILD.grabhand)
+    "grabhand": [M("float", "laughs", lambda s, L: _loop(num(s, "grabAt", max(0.9, L * 0.3)) + 0.5, L - 0.8, 1.6))],
+    # dayclock: the hands sweep 0.8 s at each stop; the Code-tab task types in line by line
+    "dayclock": [M("clock", "hands", lambda s, L: [(a, a + 0.8) for a in _dayclock(s, L)[0]]),
+                 M("typing", "task", lambda s, L: _dayclock(s, L)[1])],
+    # lidrule: the cloud spinner turns from 0.5 s to the end
+    "lidrule": [M("timer", "spinner", lambda s, L: _loop(0.5, L, 1.0))],
+    # planbadge: the coral strike draws through the crossed tag for 0.4 s at crossAt
+    "planbadge": [M("draw", "strike", lambda s, L: (num(s, "crossAt", L * 0.5), num(s, "crossAt", L * 0.5) + 0.4) if s.get("cross") else [])],
+    # reviewgate: each gate's review bar fills from its beat + 0.3 for 0.7 s (itemAt 0.6, 0.6)
+    "reviewgate": [M("fill", "bars", lambda s, L: [(a + 0.3, a + 1.0) for a in _item_ats(s, L, "gates", 0.6, 0.6)])],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

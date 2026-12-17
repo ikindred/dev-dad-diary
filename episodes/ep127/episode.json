@@ -1,0 +1,510 @@
+{
+  "number": 127,
+  "title": "AI Dad Hack #27: Kyra joined my standup, so here's my whole WFH day on three Claude tools",
+  "series": "adh",
+  "seriesNumber": 27,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "1 WFH day. *3 Claude tools.*",
+    "note": "Duet · Remote Control · cloud"
+  },
+  "caption": "Nine a.m. standup, and Kyra joined the call. My WFH day runs on three Claude tools: Duet's morning brief at seven, Remote Control at the pedia, a cloud session while I cook. Claude Pro and up. The cloud task I sent:\n\nPrompt:\n\"Fix the date format bug on the invoice page. Add a test for it. Push a branch when tests pass.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "grabhand",
+      "call": "Standup · 9:00 AM",
+      "tiles": [
+        "Me",
+        "Ana",
+        "Jo",
+        "Ben"
+      ],
+      "grabAt": 1.4,
+      "bubble": "Kyra joined the call 👶",
+      "bubbleAt": 2.4,
+      "stamp": "1 day · 3 tools",
+      "stampAt": "c1+1.2",
+      "captions": [
+        {
+          "say": "[laughs] Nine a.m. standup, and Kyra joined the call. Hello, team!",
+          "show": "9 AM standup. *Kyra joined the call.*"
+        },
+        {
+          "say": "Here's my work-from-home day on three Claude tools, and when to use each.",
+          "show": "One workday. *Three Claude tools.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": 1.4
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": 1.4,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "type": "dayclock",
+      "transition": "fade",
+      "stops": [
+        {
+          "time": "7 AM",
+          "icon": "☀️",
+          "tool": "Claude Duet",
+          "line": "Morning brief, drafts",
+          "at": "c0+0.2"
+        },
+        {
+          "time": "2 PM",
+          "icon": "🏥",
+          "tool": "Remote Control",
+          "line": "Laptop session, on phone",
+          "at": "c1+0.2"
+        },
+        {
+          "time": "6 PM",
+          "icon": "🍳",
+          "tool": "Cloud session",
+          "line": "Code tab, one task",
+          "at": "c2+0.2"
+        }
+      ],
+      "task": [
+        "Fix the date format bug",
+        "on the invoice page. Add a",
+        "test for it. Push a branch",
+        "when tests pass."
+      ],
+      "taskAt": "c2+1.4",
+      "taskTag": "Code tab · cloud",
+      "captions": [
+        {
+          "say": "Seven a.m.: Claude Duet. Every morning it sends a brief of my day and top priorities, and it can draft replies for me to review.",
+          "show": "7 AM · *Claude Duet* morning brief"
+        },
+        {
+          "say": "Two p.m., nasa pedia kami. Remote Control: yung Claude Code session sa laptop ko sa bahay, tuloy sa phone.",
+          "show": "2 PM · *Remote Control* from the phone"
+        },
+        {
+          "say": "Six p.m., nagluluto ako. Sa Code tab, one task in a cloud session, and it pushes a branch for me.",
+          "show": "6 PM · *Cloud session* from the Code tab"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "type": "lidrule",
+      "transition": "fade",
+      "left": {
+        "title": "Your computer",
+        "sub": "must stay on",
+        "tools": [
+          "Remote Control"
+        ]
+      },
+      "right": {
+        "title": "The cloud",
+        "sub": "close the laptop",
+        "tools": [
+          "Cloud session",
+          "Claude Duet"
+        ]
+      },
+      "rule": "Remote Control = computer ON",
+      "ruleAt": "c0+1.0",
+      "closeAt": "c1+0.6",
+      "captions": [
+        {
+          "say": "Ang rule: Remote Control runs on your own computer, so it has to stay on.",
+          "show": "Remote Control: *your computer stays on.*"
+        },
+        {
+          "say": "Cloud sessions and Duet run in the cloud, kaya pwede mong isara ang laptop.",
+          "show": "Cloud + Duet: *close the laptop.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.6"
+        },
+        {
+          "file": "clawd-sleepy.webm",
+          "at": "c1+0.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "planbadge",
+      "transition": "fade",
+      "title": "Which plan?",
+      "rows": [
+        {
+          "tool": "Claude Duet",
+          "plans": "Pro · Max · Ultra · Team",
+          "at": 0.5
+        },
+        {
+          "tool": "Remote Control",
+          "plans": "Pro and up",
+          "at": 1.0
+        },
+        {
+          "tool": "Cloud session",
+          "plans": "Pro and up",
+          "at": 1.5
+        }
+      ],
+      "cross": "Free plan",
+      "crossAt": "c0+2.6",
+      "note": "Duet: no UK, CH or EEA billing",
+      "noteAt": "c1+0.3",
+      "captions": [
+        {
+          "say": "All three need Claude Pro or higher, hindi kasama ang Free.",
+          "show": "*Pro and up.* Not on Free."
+        },
+        {
+          "say": "Duet isn't available yet kung billed ka sa UK, Switzerland or the European Economic Area.",
+          "show": "Duet: not yet in *UK, Switzerland, EEA*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+2.6"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c0+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.3"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+0.3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "reviewgate",
+      "transition": "fade",
+      "head": "Claude drafts. *I review.*",
+      "gates": [
+        {
+          "from": "Reply draft",
+          "act": "Approve",
+          "at": "c1+0.1"
+        },
+        {
+          "from": "Edit prompt",
+          "act": "Allow",
+          "at": "c2+0.1"
+        },
+        {
+          "from": "New branch",
+          "act": "Create PR",
+          "at": "c3+0.1"
+        }
+      ],
+      "chip": "Check Changes before Create PR",
+      "chipAt": "c3+1.8",
+      "captions": [
+        {
+          "say": "Pero tandaan: Claude drafts, ako pa rin ang nagre-review.",
+          "show": "Claude drafts. *I review.*"
+        },
+        {
+          "say": "Duet's reply drafts: I read them before I approve.",
+          "show": "Duet drafts: *read, then approve.*"
+        },
+        {
+          "say": "Remote Control: I answer each permission prompt on my phone.",
+          "show": "Remote Control: *answer each prompt.*"
+        },
+        {
+          "say": "And the cloud branch: check Changes first, then Create PR.",
+          "show": "Cloud branch: *Changes, then Create PR.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c3+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c3+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "The cloud task prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the work you'd hand to Claude first."
+        }
+      ],
+      "captions": [
+        {
+          "say": "The cloud task prompt is in the caption.",
+          "show": "Cloud task prompt: *in the caption.*"
+        },
+        {
+          "say": "Comment: which part of your workday would you hand to Claude first?",
+          "show": "*Comment what you'd hand to Claude first.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-18",
+    "worksIn": "Claude Duet (separate Claude app on iPhone, Android, Mac and the web at claude.ai/duet; Pro, Max, Ultra and Team plans, not Free; not when the plan is billed in the EEA, the UK or Switzerland); Claude Code Remote Control (run `claude remote-control` in the project on your computer, then continue from the Claude app's Code tab; Pro, Max, Ultra, Team and Enterprise; the computer stays on); Claude Code cloud sessions (start from the Code tab in the Claude iOS/Android app with a GitHub repo connected once at claude.ai/code; Pro, Max, Ultra and Team, and Enterprise seats that include Claude Code)",
+    "sources": [
+      {
+        "title": "Claude help: Get started with Claude Duet (Pro, Max, Ultra, Team; not Free; not billed in the UK, Switzerland or the EEA; works on its own computer in the cloud; morning brief with a summary of your day and top priorities; drafting replies for you to review; review drafts and approval requests before you confirm)",
+        "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+      },
+      {
+        "title": "Claude Code docs: Remote Control (Pro, Max, Ultra, Team, Enterprise; Claude keeps running locally; your computer has to stay on and the claude process has to keep running; answer permission prompts from the phone)",
+        "url": "https://code.claude.com/docs/en/remote-control"
+      },
+      {
+        "title": "Claude Code docs: Get started with Claude Code on the web (cloud sessions on Pro, Max, Ultra, Team and Enterprise seats with Claude Code; start from the Code tab in the Claude mobile app; Anthropic-managed VM; pushes a branch; Changes card, diff, Create PR)",
+        "url": "https://code.claude.com/docs/en/web-quickstart"
+      },
+      {
+        "title": "Claude Code docs: Claude Code on the mobile app (Code tab; Remote Control and cloud sessions from the phone)",
+        "url": "https://code.claude.com/docs/en/mobile"
+      },
+      {
+        "title": "Claude Code docs: Permission modes (Manual mode, config value default, asks before edits; the built-in terminal default is now auto)",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      }
+    ],
+    "claims": [
+      "Recap of ep113 (Claude Duet), ep111 (Remote Control) and ep114 (cloud sessions); no new features claimed",
+      "Claude Duet sends a brief each morning with a summary of your day and your top priorities, and can draft replies for you to review",
+      "Claude Duet works on its own computer in the cloud, so it keeps working after you close the app (laptop can be closed)",
+      "Claude Duet is on Pro, Max, Ultra and Team plans (not Free), and not available when the paid plan is billed in the UK, Switzerland or the EEA",
+      "Remote Control continues a Claude Code session running on your own computer from the Claude app on the phone; the computer has to stay on and the claude process has to keep running",
+      "From the phone you answer the permission prompts the Remote Control session forwards",
+      "Remote Control is on Pro, Max, Ultra, Team and Enterprise (said as 'Pro or higher')",
+      "A cloud session started from the Code tab in the Claude app runs on an Anthropic-managed VM, so the laptop can be closed; it pushes a branch for you to review",
+      "Back at claude.ai/code, the Changes card shows the diff and Create PR makes the pull request",
+      "Cloud sessions are on Pro, Max, Ultra and Team plans and Enterprise seats with Claude Code; not Free (said as 'Pro or higher')",
+      "Not claimed: speed, accuracy, notifications, the ElevenLabs connector (ep116; its Claude directory listing now shows ElevenAgents tools only, so the speech beat was dropped), ChatGPT, sponsorship; the call names, times, task and bug are sample illustrations; the pedia visit is only the setting"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-18",
+      "result": "CONFIRMED WITH FIXES (applied). A separate agent that did not write the episode fetched and read on 2026-12-18 the Claude help article Get started with Claude Duet (support.claude.com 17631495) and the Claude Code docs remote-control, web-quickstart, mobile and permission-modes, and checked every narration line, on-screen text, the post caption and all claims. Confirmed: Duet sends a morning brief with a summary of your day and top priorities and can draft replies for you to review; it works on its own computer in the cloud and keeps working after you close the app; Pro, Max, Ultra and Team, not Free, not yet for plans billed in the UK, Switzerland or the EEA (Enterprise private beta only). Remote Control runs on your own machine, which has to stay on with the claude process running; forwarded permission prompts are answered from the phone; Pro, Max, Ultra, Team, Enterprise. Cloud sessions start from the Code tab with GitHub connected, run on an Anthropic-managed VM, continue with the laptop closed, push a branch; Changes card then Create PR; Pro, Max, Ultra, Team and Enterprise seats with Claude Code. Fixes applied: Duet 'can draft replies' (not every brief); WFH and EEA spelled out in the narration for the voice; Kyra (two months) 'joined the call' instead of grabbing the phone; the gate label is 'Edit prompt' and the permission-modes source notes Manual mode; 'Pero tandaan' to avoid repeating 'rule'. Script check passes: three takeaways, ~80/20 English-leading Taglish, no digits or URLs spoken, comment question then And follow the diary., caption story under 280 characters with the exact on-screen prompt."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook+1.4", 0.4],
+    ["bubble", "hook.c0+1.75", 0.2],
+    ["pop", "hook+2.4", 0.4],
+    ["bubble", "hook.c0+3.35", 0.2],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c1+1.2", 0.5],
+    ["bubble", "hook.c1+2.78", 0.2],
+    ["whoosh", "day-0.15", 0.3],
+    ["pop", "day+0.2", 0.4],
+    ["pop", "day.c0+0.2", 0.4],
+    ["pop", "day.c1", 0.4],
+    ["pop", "day.c1+0.2", 0.4],
+    ["pop", "day.c2", 0.4],
+    ["pop", "day.c2+0.2", 0.4],
+    ["pop", "day.c2+1.4", 0.4],
+    ["key", "day.c2+1.85", 0.45],
+    ["key", "day.c2+1.92", 0.45],
+    ["key", "day.c2+2.02", 0.45],
+    ["key", "day.c2+2.19", 0.45],
+    ["key", "day.c2+2.28", 0.45],
+    ["key", "day.c2+2.36", 0.45],
+    ["key", "day.c2+2.53", 0.45],
+    ["key", "day.c2+2.61", 0.45],
+    ["key", "day.c2+2.71", 0.45],
+    ["key", "day.c2+2.87", 0.45],
+    ["key", "day.c2+2.98", 0.45],
+    ["key", "day.c2+3.06", 0.45],
+    ["key", "day.c2+3.22", 0.45],
+    ["key", "day.c2+3.31", 0.45],
+    ["key", "day.c2+3.38", 0.45],
+    ["key", "day.c2+3.56", 0.45],
+    ["key", "day.c2+3.64", 0.45],
+    ["key", "day.c2+3.73", 0.45],
+    ["key", "day.c2+3.92", 0.45],
+    ["key", "day.c2+3.99", 0.45],
+    ["key", "day.c2+4.09", 0.45],
+    ["whoosh", "rule-0.15", 0.3],
+    ["pop", "rule+0.2", 0.4],
+    ["tick", "rule.c0+0.32", 0.2],
+    ["pop", "rule.c0+1", 0.4],
+    ["tick", "rule.c0+1.32", 0.2],
+    ["tick", "rule.c0+2.32", 0.2],
+    ["tick", "rule.c0+3.32", 0.2],
+    ["tick", "rule.c0+4.32", 0.2],
+    ["tick", "rule.c1+0.51", 0.2],
+    ["pop", "rule.c1+0.6", 0.4],
+    ["tick", "rule.c1+1.51", 0.2],
+    ["tick", "rule.c1+2.51", 0.2],
+    ["tick", "rule.c1+3.51", 0.2],
+    ["tick", "rule.c1+4.51", 0.2],
+    ["whoosh", "plan-0.15", 0.3],
+    ["pop", "plan+0.2", 0.4],
+    ["pop", "plan+0.5", 0.4],
+    ["pop", "plan+1", 0.4],
+    ["pop", "plan+1.5", 0.4],
+    ["pop", "plan.c0+2.6", 0.4],
+    ["ding", "plan.c1+0.3", 0.3],
+    ["pop", "plan.c1+0.3", 0.4],
+    ["whoosh", "review-0.15", 0.3],
+    ["pop", "review+0.2", 0.4],
+    ["pop", "review.c1+0.1", 0.4],
+    ["fill", "review.c1+0.4", 0.3],
+    ["pop", "review.c2", 0.4],
+    ["pop", "review.c2+0.1", 0.4],
+    ["fill", "review.c2+0.4", 0.3],
+    ["pop", "review.c3+0.1", 0.4],
+    ["fill", "review.c3+0.4", 0.3],
+    ["pop", "review.c3+1.6", 0.4],
+    ["ding", "review.c3+1.8", 0.3],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

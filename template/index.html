@@ -2442,6 +2442,69 @@
       .rcf-bl { display: flex; align-items: center; gap: 18px; margin-top: 16px; font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .rcf-bl u { flex: none; width: 40px; height: 40px; border: 4px solid var(--ink); border-radius: 50%; background: #fff; box-sizing: border-box; font-size: 26px; line-height: 32px; text-align: center; text-decoration: none; color: #1f7a45; }
       .rcf-chip { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 10px 28px; border: 5px solid var(--ink); border-radius: 30px; background: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 3; }
+      /* ---------- AI Dad Hack #27 (ep127, one WFH day on three Claude tools): grabhand, dayclock, lidrule, planbadge, reviewgate ---------- */
+      .grh-ph { position: absolute; left: 280px; top: 310px; width: 520px; height: 690px; border: 8px solid var(--ink); border-radius: 56px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); box-sizing: border-box; transform-origin: 50% 100%; opacity: 0; }
+      .grh-bar { position: absolute; left: 0; right: 0; top: 26px; text-align: center; font-size: 34px; font-weight: 800; white-space: nowrap; }
+      .grh-bar i { display: inline-block; width: 20px; height: 20px; margin-right: 12px; border-radius: 50%; background: var(--coral); vertical-align: 2px; }
+      .grh-grid { position: absolute; left: 24px; right: 24px; top: 92px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .grh-tl { height: 210px; border: 5px solid var(--ink); border-radius: 26px; box-sizing: border-box; text-align: center; font-size: 96px; line-height: 150px; }
+      .grh-tl span { display: block; font-size: 30px; line-height: 34px; font-weight: 800; white-space: nowrap; }
+      .grh-end { position: absolute; left: 50%; bottom: 30px; width: 100px; height: 100px; margin-left: -50px; border: 5px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: var(--coral); font-size: 52px; line-height: 88px; text-align: center; }
+      .grh-hand { position: absolute; left: 480px; top: 820px; font-size: 190px; line-height: 1; opacity: 0; z-index: 3; }
+      .grh-bb { position: absolute; left: 50px; top: 840px; font-size: 160px; line-height: 1; opacity: 0; z-index: 3; }
+      .grh-lol { position: absolute; font-size: 96px; line-height: 1; opacity: 0; z-index: 4; }
+      .grh-bub { position: absolute; left: 470px; top: 330px; max-width: 520px; padding: 18px 30px; border: 6px solid var(--ink); border-radius: 34px 34px 34px 6px; background: var(--amber); box-shadow: 6px 8px 0 var(--ink); font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 4; }
+      .grh-st { position: absolute; left: 0; right: 0; top: 1050px; margin: 0 auto; width: max-content; padding: 6px 30px; border: 8px solid var(--teal); border-radius: 20px; background: rgba(255, 253, 246, .95); color: var(--teal); font-size: 62px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 5; }
+      .dck-face { position: absolute; left: 60px; top: 300px; width: 360px; height: 360px; border: 10px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .dck-face b { position: absolute; width: 60px; margin-left: -30px; text-align: center; font-size: 40px; font-weight: 800; line-height: 1; }
+      .dck-hh, .dck-mh { position: absolute; left: 50%; top: 50%; border-radius: 8px; transform-origin: 50% 100%; }
+      .dck-hh { width: 18px; height: 92px; margin-left: -9px; margin-top: -92px; background: var(--ink); }
+      .dck-mh { width: 10px; height: 136px; margin-left: -5px; margin-top: -136px; background: var(--coral); }
+      .dck-hub { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--ink); }
+      .dck-now { position: absolute; left: 60px; top: 690px; width: 360px; text-align: center; font-size: 56px; font-weight: 800; color: var(--teal); white-space: nowrap; opacity: 0; }
+      .dck-cd { position: absolute; left: 460px; width: 570px; height: 136px; border: 6px solid var(--ink); border-radius: 28px; box-sizing: border-box; background: #fff; box-shadow: 6px 8px 0 var(--ink); opacity: 0; }
+      .dck-cd .dck-tm { position: absolute; left: 16px; top: 14px; width: 112px; padding: 2px 0; border: 4px solid var(--ink); border-radius: 18px; background: var(--amber); text-align: center; font-size: 28px; font-weight: 800; white-space: nowrap; }
+      .dck-cd .dck-ic { position: absolute; left: 46px; top: 70px; font-size: 42px; line-height: 1; }
+      .dck-cd .dck-tool { position: absolute; left: 148px; top: 14px; font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .dck-cd .dck-ln { position: absolute; left: 148px; top: 72px; font-size: 29px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .dck-tk { position: absolute; left: 60px; top: 790px; width: 960px; box-sizing: border-box; padding: 78px 34px 26px; border: 7px solid var(--ink); border-radius: 30px; background: #1f2a2e; color: #fff; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .dck-tk .dck-tg { position: absolute; left: 22px; top: 16px; padding: 4px 18px; border-radius: 18px; background: var(--teal); font-size: 30px; font-weight: 800; white-space: nowrap; }
+      .dck-tk .dck-tx { font-size: 40px; font-weight: 700; line-height: 52px; white-space: nowrap; }
+      .dck-tk .dck-sd { position: absolute; right: 22px; bottom: 20px; width: 70px; height: 70px; border-radius: 50%; background: var(--coral); font-size: 38px; line-height: 70px; text-align: center; opacity: 0; }
+      .ldr-pn { position: absolute; top: 300px; width: 470px; height: 660px; border: 7px solid var(--ink); border-radius: 34px; box-sizing: border-box; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .ldr-pn.ldr-l { left: 50px; background: #fff3d6; } .ldr-pn.ldr-r { left: 560px; background: #dcecf3; }
+      .ldr-pn .ldr-tt { position: absolute; left: 0; right: 0; top: 20px; text-align: center; font-size: 42px; font-weight: 800; white-space: nowrap; }
+      .ldr-pn .ldr-sb { position: absolute; left: 0; right: 0; top: 76px; text-align: center; font-size: 28px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .ldr-lap { position: absolute; left: 105px; width: 250px; height: 200px; }
+      .ldr-lap .ldr-scr { position: absolute; left: 0; top: 0; width: 250px; height: 168px; border: 6px solid var(--ink); border-radius: 14px; box-sizing: border-box; background: #15191c; transform-origin: 50% 100%; }
+      .ldr-lap .ldr-base { position: absolute; left: -22px; top: 166px; width: 294px; height: 26px; border: 6px solid var(--ink); border-radius: 4px 4px 14px 14px; box-sizing: border-box; background: #cfd6d8; }
+      .ldr-scr .ldr-on { position: absolute; left: 0; right: 0; top: 42px; text-align: center; font-size: 46px; font-weight: 800; color: #5fd38a; }
+      .ldr-plug { position: absolute; left: 380px; top: 320px; font-size: 64px; line-height: 1; }
+      .ldr-cl { position: absolute; left: 0; right: 0; top: 142px; text-align: center; font-size: 96px; line-height: 1; }
+      .ldr-spin { position: absolute; left: 143px; top: 108px; width: 170px; height: 170px; border: 10px solid rgba(11, 110, 117, .18); border-top-color: var(--teal); border-radius: 50%; box-sizing: border-box; }
+      .ldr-zz { position: absolute; left: 340px; top: 380px; font-size: 44px; font-weight: 800; color: var(--teal); opacity: 0; }
+      .ldr-tools { position: absolute; left: 20px; right: 20px; top: 516px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .ldr-tools b { padding: 6px 22px; border: 4px solid var(--ink); border-radius: 24px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .ldr-ok { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-size: 30px; font-weight: 800; color: #2f8a52; white-space: nowrap; opacity: 0; }
+      .ldr-rule { position: absolute; left: 0; right: 0; top: 1000px; margin: 0 auto; width: max-content; padding: 10px 30px; border: 6px solid var(--coral); border-radius: 24px; background: #fffdf6; font-size: 42px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .plb-tk { position: absolute; left: 60px; top: 300px; width: 960px; box-sizing: border-box; padding: 96px 0 14px; border: 7px solid var(--ink); border-radius: 34px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .plb-tk .plb-hd { position: absolute; left: 34px; top: 22px; font-size: 44px; font-weight: 800; white-space: nowrap; }
+      .plb-rw { position: relative; height: 110px; border-top: 4px dashed #b9b3a6; opacity: 0; }
+      .plb-rw .plb-tl { position: absolute; left: 34px; top: 30px; font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .plb-rw .plb-pl { position: absolute; right: 26px; top: 22px; padding: 6px 20px; border: 4px solid var(--ink); border-radius: 24px; background: var(--teal); color: #fff; font-size: 30px; font-weight: 800; white-space: nowrap; }
+      .plb-x { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 6px 40px; border: 7px solid var(--ink); border-radius: 30px; background: #fff; font-size: 56px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .plb-x svg { position: absolute; left: -10px; top: -6px; width: calc(100% + 20px); height: calc(100% + 12px); overflow: visible; }
+      .plb-nt { position: absolute; left: 60px; right: 60px; padding: 14px 26px; border: 5px solid var(--ink); border-radius: 24px; background: var(--amber); text-align: center; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .rvg-hd { position: absolute; left: 20px; right: 20px; top: 300px; text-align: center; font-size: 60px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .rvg-hd b.ac { color: var(--teal); } .rvg-hd b.it { color: var(--coral); }
+      .rvg-dr { position: absolute; left: 50px; width: 380px; height: 130px; box-sizing: border-box; padding: 0 20px 0 86px; border: 6px solid var(--ink); border-radius: 24px; background: #fff; box-shadow: 6px 8px 0 var(--ink); font-size: 34px; font-weight: 800; line-height: 118px; white-space: nowrap; opacity: 0; }
+      .rvg-dr i { position: absolute; left: 18px; top: 0; font-style: normal; font-size: 48px; }
+      .rvg-tr { position: absolute; left: 452px; width: 190px; height: 26px; border: 5px solid var(--ink); border-radius: 13px; box-sizing: border-box; background: #fff; overflow: hidden; opacity: 0; }
+      .rvg-tr u { display: block; width: 100%; height: 100%; background: var(--teal); transform-origin: 0 50%; transform: scaleX(0); }
+      .rvg-mg { position: absolute; font-size: 56px; line-height: 1; opacity: 0; }
+      .rvg-ac { position: absolute; left: 666px; width: 340px; height: 110px; box-sizing: border-box; border: 6px solid var(--ink); border-radius: 55px; background: var(--teal); color: #fff; box-shadow: 6px 8px 0 var(--ink); text-align: center; font-size: 38px; font-weight: 800; line-height: 98px; white-space: nowrap; opacity: 0; }
+      .rvg-ok { position: absolute; left: 960px; width: 70px; height: 70px; border: 5px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #5fd38a; text-align: center; font-size: 40px; font-weight: 800; line-height: 60px; opacity: 0; }
+      .rvg-chip { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 10px 28px; border: 5px solid var(--ink); border-radius: 28px; background: var(--amber); font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
       /* ---------- AI Dad Hack #25 (ep125, Notion connector: a shared family page): askloop, nlinkset, famprompt, pagebuild, shareedit ---------- */
       .alp-pov { position: absolute; left: 20px; right: 20px; top: 290px; text-align: center; font-size: 48px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .alp-pov b { color: var(--coral); margin-right: 14px; }
@@ -7826,6 +7889,161 @@ __AUDIO__
           const cAt = Math.min(sc.end - 0.6, t + (sc.chipAt ?? L * 0.85));
           tl.fromTo(ch, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, cAt); }
         for (let a = nAt + 2; a < sc.end - 0.6; a += 2.4) tl.fromTo(nt, { rotation: -1.5 }, { keyframes: { rotation: [1, -1.5] }, duration: 0.6, ...NO }, a);
+      };
+
+      // ---------- AI Dad Hack #27 (ep127, one WFH day on three Claude tools): grabhand, dayclock, lidrule, planbadge, reviewgate ----------
+      // grabhand: a funny baby hook; a phone on a video call (REC dot, call title, face tiles, end-call button); a tiny open
+      // hand rises from below, closes into a fist on the phone (grabAt) and the phone tips; the baby peeks in, the tiles jump,
+      // laughs float up; a speech bubble (bubbleAt) and a stamp (stampAt)
+      BUILD.grabhand = (sc, box, t) => {
+        const L = sc.end - t, T = sc.tiles, gAt = t + (sc.grabAt ?? Math.max(0.9, L * 0.3)), bAt = t + (sc.bubbleAt ?? gAt - t + 0.8), sAt = t + (sc.stampAt ?? L * 0.75);
+        box.innerHTML = '<div class="grh-ph"><div class="grh-bar"><i></i><span></span></div><div class="grh-grid"></div><div class="grh-end">📞</div></div>'
+          + '<div class="grh-hand grh-op">✋</div><div class="grh-hand grh-fs">🤚</div><div class="grh-bb">👶</div>'
+          + (sc.bubble ? '<div class="grh-bub"></div>' : "") + (sc.stamp ? '<div class="grh-st"></div>' : "");
+        const ph = part(box, "grh-ph"), grid = part(box, "grh-grid");
+        ph.querySelector(".grh-bar span").textContent = sc.call;
+        tl.fromTo(ph, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.05);
+        const faces = ["👨", "👩", "🧑", "👱"], cols = ["#b8c9f0", "#f6c4b6", "#c9e7c8", "#f7d37a"];
+        const tiles = T.map((x, i) => { const d = el("grh-tl", faces[i % 4] + "<span></span>"); d.querySelector("span").textContent = itemText(x); d.style.background = cols[i % 4]; grid.appendChild(d);
+          tl.fromTo(d, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, t + 0.25 + i * 0.12); return d; });
+        const op = part(box, "grh-op"), fs = part(box, "grh-fs"), bb = part(box, "grh-bb");
+        tl.fromTo(op, { opacity: 0, y: 260, rotation: -10 }, { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: "power2.out" }, gAt - 0.6);
+        tl.set(op, { opacity: 0 }, gAt); tl.set(fs, { opacity: 1 }, gAt);
+        tl.fromTo(fs, { x: 0, y: 0 }, { x: -60, y: 50, duration: 0.3, ease: "power2.out" }, gAt + 0.05);
+        tl.fromTo(ph, { rotation: 0, x: 0 }, { rotation: -12, x: -60, duration: 0.3, ease: "power2.out" }, gAt + 0.05);
+        tl.fromTo(ph, { y: 0 }, { keyframes: { y: [18, -6, 10, 0] }, duration: 0.6, ...NO }, gAt + 0.35);
+        tiles.forEach((d, i) => tl.fromTo(d, { scale: 1 }, { scale: 1.1, duration: 0.12, yoyo: true, repeat: 1, ...NO }, gAt + 0.2 + i * 0.05));
+        tl.fromTo(bb, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, gAt + 0.2);
+        for (let a = gAt + 1.2; a < sc.end - 0.6; a += 2.2) tl.fromTo(bb, { rotation: 0 }, { keyframes: { rotation: [-8, 6, 0] }, duration: 0.6, ...NO }, a);
+        // laughs float up from the call, one every 1.6 s
+        const spots = [[820, 520], [160, 700], [860, 820], [200, 480]];
+        let k = 0;
+        for (let a = gAt + 0.5; a < sc.end - 0.8; a += 1.6, k++) { const lo = el("grh-lol"); lo.textContent = k % 2 ? "🤣" : "😂"; const [x, y] = spots[k % 4]; lo.style.left = x + "px"; lo.style.top = y + "px"; box.appendChild(lo);
+          tl.fromTo(lo, { opacity: 0, scale: 0.4, y: 0 }, { opacity: 1, scale: 1, y: -40, duration: 0.35, ease: "back.out(2)" }, a);
+          tl.to(lo, { opacity: 0, y: -120, duration: 0.6 }, a + 0.7); }
+        if (sc.bubble) { const bu = part(box, "grh-bub"); bu.textContent = sc.bubble;
+          tl.fromTo(bu, { opacity: 0, scale: 0.5, rotation: 6 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.35, ease: "back.out(2.4)" }, bAt); }
+        if (sc.stamp) { const st = part(box, "grh-st"); st.textContent = sc.stamp; slam(st, sAt, -4); }
+      };
+
+      // dayclock: a workday on a clock; the hour hand sweeps forward to each stop (the minute hand spins with it) and the
+      // big time under the clock swaps; stop cards (time pill, icon, tool, line) pop in beside it and the newest lights up;
+      // an optional dark Code-tab card (taskTag) types the task line by line from taskAt, then a send button pops
+      const DCK_H = (s) => { const m = /^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/.exec(s || ""); return m ? (+m[1] % 12) + (m[3] === "PM" ? 12 : 0) + (+(m[2] || 0)) / 60 : 0; };
+      BUILD.dayclock = (sc, box, t) => {
+        const L = sc.end - t, S = sc.stops, n = S.length, K = sc.task || [];
+        box.innerHTML = '<div class="dck-face"><b style="left:50%;top:14px">12</b><b style="left:calc(100% - 34px);top:142px">3</b><b style="left:50%;bottom:14px">6</b><b style="left:34px;top:142px">9</b>'
+          + '<div class="dck-mh"></div><div class="dck-hh"></div><div class="dck-hub"></div></div><div class="dck-now"></div>'
+          + (K.length ? '<div class="dck-tk"><div class="dck-tg"></div><div class="dck-sd">➤</div></div>' : "");
+        const face = part(box, "dck-face"), hh = part(box, "dck-hh"), mh = part(box, "dck-mh"), now = part(box, "dck-now");
+        tl.fromTo(face, { opacity: 0, scale: 0.6, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, t + 0.05);
+        const ats = S.map((x, i) => itemAt(x, sc, t, i, n, 0.3, 0.75));
+        // hours on a running 24 h count, so the hand only moves forward
+        let prev = DCK_H(S[0].time) - 1, run = prev; const runs = S.map((x) => { let h = DCK_H(x.time); let d = h - (prev % 24 + 24) % 24; if (d <= 0) d += 24; run += d; prev = h; return run; });
+        const h0 = runs[0] - 1;
+        tl.set(hh, { rotation: h0 * 30 }, t); tl.set(mh, { rotation: h0 * 360 }, t);
+        let last = h0;
+        S.forEach((x, i) => { tl.fromTo(hh, { rotation: last * 30 }, { rotation: runs[i] * 30, duration: 0.8, ease: "power2.inOut", immediateRender: false }, ats[i]);
+          tl.fromTo(mh, { rotation: last * 360 }, { rotation: runs[i] * 360, duration: 0.8, ease: "power2.inOut", immediateRender: false }, ats[i]); last = runs[i]; });
+        swapText(now, S.map((x) => x.time), [0, ...ats.slice(1).map((a) => a + 0.4)]);
+        tl.fromTo(now, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, ats[0] + 0.4);
+        ats.slice(1).forEach((a) => tl.fromTo(now, { scale: 1 }, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, ...NO }, a + 0.4));
+        const cards = S.map((x, i) => { const d = el("dck-cd", '<div class="dck-tm"></div><div class="dck-ic"></div><div class="dck-tool"></div><div class="dck-ln"></div>');
+          d.querySelector(".dck-tm").textContent = x.time; d.querySelector(".dck-ic").textContent = x.icon; d.querySelector(".dck-tool").textContent = x.tool; d.querySelector(".dck-ln").textContent = x.line || "";
+          d.style.top = (300 + i * 152) + "px"; box.appendChild(d);
+          tl.fromTo(d, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.8)" }, ats[i] + 0.5);
+          tl.to(d, { backgroundColor: "#fbe9c4", duration: 0.2 }, ats[i] + 0.5); return d; });
+        cards.forEach((d, i) => { if (i + 1 < n) tl.to(d, { backgroundColor: "#ffffff", duration: 0.2 }, ats[i + 1] + 0.5); });
+        if (K.length) { const tk = part(box, "dck-tk"), sd = part(box, "dck-sd"); tk.querySelector(".dck-tg").textContent = sc.taskTag || "Code tab";
+          const kAt = t + (sc.taskAt ?? Math.min(L - 2.5, ats[n - 1] - t + 1.2));
+          tl.fromTo(tk, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, kAt);
+          let a = kAt + 0.4;
+          K.forEach((ln) => { const d = el("dck-tx"); d.textContent = itemText(ln); tk.insertBefore(d, sd); const dur = Math.min(0.6, 0.025 * itemText(ln).length);
+            tl.fromTo(d, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: dur, ease: "none" }, a); a += dur + 0.05; });
+          tl.fromTo(sd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, a + 0.1);
+          tl.fromTo(sd, { scale: 1 }, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, a + 0.5); }
+      };
+
+      // lidrule: where it runs; two panels: left (your computer: an open laptop with a green ON on its screen and a plug),
+      // right (the cloud with a spinner over a laptop); tool chips under each; at closeAt the right laptop's lid folds shut,
+      // z's float, the spinner keeps turning and a "still running" line pops; a rule strip (ruleAt)
+      BUILD.lidrule = (sc, box, t) => {
+        const L = sc.end - t, cAt = t + (sc.closeAt ?? L * 0.55), rAt = t + (sc.ruleAt ?? L * 0.3);
+        const lap = (top, on) => '<div class="ldr-lap" style="top:' + top + 'px"><div class="ldr-scr">' + (on ? '<div class="ldr-on">● ON</div>' : "") + '</div><div class="ldr-base"></div></div>';
+        box.innerHTML = '<div class="ldr-pn ldr-l"><div class="ldr-tt"></div><div class="ldr-sb"></div>' + lap(170, true) + '<div class="ldr-plug">🔌</div><div class="ldr-tools"></div></div>'
+          + '<div class="ldr-pn ldr-r"><div class="ldr-tt"></div><div class="ldr-sb"></div><div class="ldr-cl">☁️</div><div class="ldr-spin"></div>' + lap(300, false)
+          + '<div class="ldr-zz">z z</div><div class="ldr-ok">✓ still running</div><div class="ldr-tools"></div></div>' + (sc.rule ? '<div class="ldr-rule"></div>' : "");
+        const pl = part(box, "ldr-l"), pr = part(box, "ldr-r");
+        [[pl, sc.left, t + 0.05], [pr, sc.right, t + 0.35]].forEach(([p, s, a]) => {
+          p.querySelector(".ldr-tt").textContent = s.title; p.querySelector(".ldr-sb").textContent = s.sub || "";
+          tl.fromTo(p, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, a);
+          const tw = p.querySelector(".ldr-tools");
+          s.tools.forEach((x, i) => { const b = document.createElement("b"); b.textContent = x; tw.appendChild(b);
+            tl.fromTo(b, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, a + 0.6 + i * 0.25); }); });
+        const sl = pr.querySelector(".ldr-lap"); sl.style.transform = "scale(0.7)"; sl.style.transformOrigin = "50% 100%";
+        const spin = pr.querySelector(".ldr-spin");
+        tl.fromTo(spin, { rotation: 0 }, { rotation: 360 * Math.max(1, Math.round(L - 0.6)), duration: Math.max(1, L - 0.6), ease: "none" }, t + 0.5);
+        const on = pl.querySelector(".ldr-on");
+        for (let a = t + 1; a < sc.end - 0.5; a += 1.4) tl.fromTo(on, { opacity: 1 }, { opacity: 0.45, duration: 0.35, yoyo: true, repeat: 1, ...NO }, a);
+        tl.to(sl.querySelector(".ldr-scr"), { scaleY: 0.1, backgroundColor: "#6d7376", duration: 0.45, ease: "power2.in" }, cAt);
+        const zz = pr.querySelector(".ldr-zz");
+        for (let a = cAt + 0.5; a < sc.end - 0.6; a += 1.8) { tl.fromTo(zz, { opacity: 0, y: 10 }, { opacity: 1, y: -20, duration: 0.6 }, a); tl.to(zz, { opacity: 0, duration: 0.4 }, a + 0.9); }
+        tl.fromTo(pr.querySelector(".ldr-ok"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, cAt + 0.6);
+        if (sc.rule) { const ru = part(box, "ldr-rule"); ru.textContent = sc.rule;
+          tl.fromTo(ru, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, rAt);
+          tl.fromTo(pl, { scale: 1 }, { scale: 1.04, duration: 0.15, yoyo: true, repeat: 1, ...NO }, rAt + 0.1); }
+      };
+
+      // planbadge: which plan; a ticket card (title) whose rows slide in with a teal plan pill each; a crossed tag (cross)
+      // lands and a coral strike draws through it (crossAt); a note strip (noteAt)
+      BUILD.planbadge = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rows, n = R.length, xAt = t + (sc.crossAt ?? L * 0.5), nAt = t + (sc.noteAt ?? L * 0.7);
+        box.innerHTML = '<div class="plb-tk"><div class="plb-hd"></div></div>' + (sc.cross ? '<div class="plb-x"><span></span><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 36 L98 4" stroke="#e2735a" stroke-width="5" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></div>' : "")
+          + (sc.note ? '<div class="plb-nt"></div>' : "");
+        const tk = part(box, "plb-tk"); tk.querySelector(".plb-hd").textContent = "🎟️ " + (sc.title || "Which plan?");
+        tl.fromTo(tk, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.05);
+        R.forEach((r, i) => { const d = el("plb-rw", '<div class="plb-tl"></div><div class="plb-pl"></div>'); d.querySelector(".plb-tl").textContent = r.tool; d.querySelector(".plb-pl").textContent = r.plans; tk.appendChild(d);
+          const a = itemAt(r, sc, t, i, n, 0.4, 0.35);
+          tl.fromTo(d, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, a);
+          tl.fromTo(d.querySelector(".plb-pl"), { scale: 0.4 }, { scale: 1, duration: 0.3, ease: "back.out(2.6)" }, a + 0.2); });
+        const bottom = 300 + 96 + n * 110 + 14 + 14;
+        if (sc.cross) { const x = part(box, "plb-x"); x.querySelector("span").textContent = sc.cross; x.style.top = (bottom + 50) + "px";
+          tl.fromTo(x, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, xAt - 0.3);
+          tl.to(x.querySelector("path"), { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, xAt);
+          tl.to(x, { color: "#9a958a", duration: 0.3 }, xAt + 0.2);
+          tl.fromTo(x, { rotation: 0 }, { keyframes: { rotation: [-4, 3, 0] }, duration: 0.4, ...NO }, xAt + 0.4); }
+        if (sc.note) { const nt = part(box, "plb-nt"); nt.textContent = sc.note; nt.style.top = (bottom + (sc.cross ? 190 : 50)) + "px";
+          tl.fromTo(nt, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, nAt); }
+      };
+
+      // reviewgate: Claude drafts, you review; the head line on top; per gate a draft card slides in on the left, a magnifier
+      // rides a review bar that fills (0.3 to 1.0 s after the gate's beat), the action button pops and is pressed, a green
+      // check lands and the draft card turns green; a chip under the gates (chipAt)
+      BUILD.reviewgate = (sc, box, t) => {
+        const L = sc.end - t, G = sc.gates, n = G.length;
+        box.innerHTML = '<div class="rvg-hd"></div>' + (sc.chip ? '<div class="rvg-chip"></div>' : "");
+        const hd = part(box, "rvg-hd"); hd.innerHTML = mk(sc.head);
+        tl.fromTo(hd, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        const icons = ["📝", "✏️", "🌿"];
+        G.forEach((g, i) => { const top = 440 + i * 190, a = itemAt(g, sc, t, i, n, 0.6, 0.6);
+          const dr = el("rvg-dr", "<i>" + icons[i % 3] + "</i><span></span>"); dr.querySelector("span").textContent = g.from; dr.style.top = top + "px";
+          const tr = el("rvg-tr", "<u></u>"); tr.style.top = (top + 52) + "px";
+          const mg = el("rvg-mg"); mg.textContent = "🔍"; mg.style.top = (top - 6) + "px"; mg.style.left = "440px";
+          const ac = el("rvg-ac"); ac.textContent = g.act; ac.style.top = (top + 10) + "px";
+          const ok = el("rvg-ok"); ok.textContent = "✓"; ok.style.top = (top - 14) + "px";
+          [dr, tr, mg, ac, ok].forEach((d) => box.appendChild(d));
+          tl.fromTo(dr, { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.8)" }, a);
+          tl.fromTo(tr, { opacity: 0 }, { opacity: 1, duration: 0.2 }, a + 0.2);
+          tl.fromTo(mg, { opacity: 0, x: 0 }, { opacity: 1, x: 0, duration: 0.15 }, a + 0.25);
+          tl.fromTo(tr.querySelector("u"), { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "none" }, a + 0.3);
+          tl.to(mg, { x: 150, duration: 0.7, ease: "none" }, a + 0.3);
+          tl.to(mg, { opacity: 0, duration: 0.2 }, a + 1.0);
+          tl.fromTo(ac, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, a + 1.0);
+          tl.fromTo(ac, { scale: 1 }, { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1, ...NO }, a + 1.35);
+          tl.fromTo(ok, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, a + 1.45);
+          tl.to(dr, { backgroundColor: "#d6f2df", duration: 0.25 }, a + 1.45); });
+        if (sc.chip) { const ch = part(box, "rvg-chip"); ch.textContent = sc.chip; ch.style.top = (440 + n * 190 + 10) + "px";
+          tl.fromTo(ch, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.min(sc.end - 0.6, t + (sc.chipAt ?? L * 0.85))); }
       };
 
       // ---------- AI Dad Hack #25 (ep125, Notion connector: a shared family page): askloop, nlinkset, famprompt, pagebuild, shareedit ----------
