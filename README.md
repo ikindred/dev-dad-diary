@@ -598,6 +598,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep211 (Dad Lesson #11, teething myths) | `toothmyth`, `droolbib`, `toothtime`, `nocause`, `gumsigns`, `coolring`, `toothalarm`, `toothrefs`, `smilecard` |
 | ep212 (Dad Lesson #12, water before six months) | `zerodrop`, `lolacup`, `milkfill`, `eggtummy`, `scoopcheck`, `sunswitch`, `cupday`, `wetalarm`, `jugrefs`, `bottlecard` |
 | ep213 (Dad Lesson #13, crossed eyes / duling) | `eyeq`, `crossnap`, `eyelearn`, `foldpeek`, `whycheck`, `eyealarm`, `eyerefs`, `peekcard` |
+| ep214 (Dad Lesson #14, bunbunan / soft spot) | `spotq`, `chestnap`, `skullmap`, `pulsefeel`, `spotclose`, `domealarm`, `bonnetrefs`, `palmcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -3763,6 +3764,106 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 
 ```json
 {"id": "pedia", "type": "peekcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+#### `spotq`: question hook: a tag, the ask, a baby's head from the top with a soft spot that beats while a hand reaches in and pulls back, a label, a note
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters, optional. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `label` | Up to 30, optional. |
+| `note` | Up to 32, optional; slams at `noteAt`. |
+
+```json
+{"id": "hook", "type": "spotq", "tag": "SOFT SPOT CHECK", "ask": "Bunbunan *ni baby?*", "label": "Madalas na tawag: bunbunan", "note": "Kadalasan, normal 'yan", "noteAt": "c1", "captions": ["May malambot na part sa ulo ni baby, at takot kang hawakan?", "Bunbunan ang madalas na tawag diyan. Here are three things to know."]}
+```
+
+#### `chestnap`: a couch at night, a dad (man) with the baby asleep on his chest, her soft spot beating, z's, a mom (woman) with a "!" bubble, a magnifier
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The baby's name tag, up to 12. |
+| `chip` | Mom's line, up to 32, at `chipAt`. |
+| `stop` | The dad's chip, up to 28, at `stopAt`. |
+
+```json
+{"id": "kyra", "type": "chestnap", "name": "Kyra", "chip": "Mommy: \"Normal ba 'yan?\"", "chipAt": "c1", "stop": "Teka, research muna", "stopAt": "c1+1.6", "captions": ["Tulog si Kyra sa chest ko, tapos parang tumitibok ang bunbunan niya.", "Kinabahan si misis, normal ba 'yan? So nag-research ako."]}
+```
+
+#### `skullmap`: a top-down head map: front and back spots get labels, growth arrows push out, a shield lands; rows with diamond numbers
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 3 `{"text", "at"}`, text up to 34. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "map", "type": "skullmap", "title": "Dalawa ang *soft spot*", "rows": [{"text": "Isa sa harap, isa sa likod", "at": "c0+1"}, {"text": "Space para lumaki ang brain", "at": "c1"}, {"text": "May skin at matibay na membrane", "at": "c2"}], "src": "AAP · Cleveland Clinic", "captions": ["First: dalawa sila. Malaki sa harap, maliit sa likod.", "Normal gaps 'yan para mabilis lumaki ang brain ni baby this first year.", "May skin at tough membrane sa ibabaw, kaya safe ang gentle na hawak."]}
+```
+
+#### `pulsefeel`: a side-profile head whose soft spot beats with a heart and a heartbeat line; it bumps up at `bulgeAt` (crying, lying back) and settles at `backAt`
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 3 `{"text", "at"}`, text up to 36. |
+| `bulgeAt / backAt` | Optional beats. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "pulse", "type": "pulsefeel", "title": "Normal ang *tibok*", "rows": [{"text": "Tibok = heartbeat lang", "at": "c0+1"}, {"text": "Firm, flat o konting palubog", "at": "c1"}, {"text": "Umbok pag iyak, babalik pag kalmado", "at": "c2"}], "bulgeAt": "c2", "backAt": "c2+2", "src": "AAP · MedlinePlus", "captions": ["Second: normal ang pagtibok. Sumasabay lang 'yan sa heartbeat ni baby.", "Pag hinawakan, dapat firm, at flat o konting palubog lang.", "Puwedeng umumbok pag umiiyak o nakahiga, pero dapat bumalik pag kalmado at upright."]}
+```
+
+#### `spotclose`: a month ruler (0 to 24) fills; each card's band is shaded and its soft-spot mark shrinks as the fill passes; labeled cards land
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `cards` | 1 to 2 `{"label", "text", "band": [from, to], "at"}`, label up to 14, text up to 26, band in months 0 to 24. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "close", "type": "spotclose", "title": "Nagsasara *rin* sila", "cards": [{"label": "LIKOD", "text": "First few months", "band": [1, 3], "at": "c0+1.5"}, {"label": "HARAP", "text": "7 to 19 months", "band": [7, 19], "at": "c1"}], "src": "MedlinePlus · Cleveland Clinic", "captions": ["Third: nagsasara rin sila. Ang sa likod, within the first few months.", "Ang sa harap, kadalasan between seven and nineteen months."]}
+```
+
+#### `domealarm`: red flags: an amber bar with a beating siren dot, rows with moving icons (`dip`, `diaper`, `lips`), a source, a red emergency card
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `label` | The bar, up to 20 (default PEDIA AGAD). |
+| `rows` | 1 to 3 `{"icon", "text", "at"}`, text up to 34. |
+| `src` | Up to 30, optional. |
+| `er / erLabel / erSrc` | The red card, up to 48 / 20 / 30, at `erAt` (default label EMERGENCY AGAD). |
+
+```json
+{"id": "flags", "type": "domealarm", "title": "Kailan *pedia agad?*", "label": "PEDIA AGAD", "rows": [{"icon": "dip", "text": "Halatang lubog ang bunbunan", "at": "c0+0.6"}, {"icon": "diaper", "text": "+ kaunti ang wet diapers o luha", "at": "c1"}, {"icon": "lips", "text": "+ tuyo ang labi o bibig", "at": "c1+1.8"}], "src": "MedlinePlus · NHS · Cleveland", "er": "Umbok kahit kalmado, o hirap gisingin", "erLabel": "EMERGENCY AGAD", "erSrc": "MedlinePlus · NHS", "erAt": "c2", "captions": ["Halatang lubog ang bunbunan? Pedia agad,", "lalo na kung kaunti ang wet diapers o luha, o tuyo ang labi.", "Umbok pa rin kahit kalmado at upright, o hirap gisingin si baby? Emergency agad."]}
+```
+
+#### `bonnetrefs`: sources: a knit bonnet whose stripes fill with colour as each numbered source slides in with a tick, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 5 `{"name", "sub", "at"}`, name up to 18, sub up to 20. |
+| `chip` | Up to 28, optional, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "bonnetrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+0.6"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+1.2"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+1.8"}], "chip": "📌 Links nasa description", "chipAt": "c1+2.6", "captions": ["Hindi hula. Research 'to.", "AAP, MedlinePlus, NHS, plus Cleveland Clinic as cross-check. Links nasa description."]}
+```
+
+#### `palmcard`: the closing teal card; the baby sleeps while a dad's palm rests on her head and strokes slowly
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "palmcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 
 #### `zerodrop`: bold-number hook: a water glass drains to empty, a big number slams in with its label, a note

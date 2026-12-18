@@ -1,0 +1,331 @@
+{
+  "number": 214,
+  "title": "Dad Lesson #14: Bunbunan ni baby",
+  "series": "dl",
+  "seriesNumber": 14,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Bunbunan *ni baby*",
+    "note": "Dad research · AAP, MedlinePlus"
+  },
+  "caption": "Takot ka bang hawakan ang bunbunan ni baby? Hinanap ko ang sinasabi ng AAP, MedlinePlus at NHS: bakit tumitibok, ano ang normal, kailan nagsasara, at kailan pedia agad. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Your Baby's Head: https://www.healthychildren.org/English/ages-stages/baby/pages/Your-Babys-Head.aspx\n- MedlinePlus, Fontanelles - sunken: https://medlineplus.gov/ency/article/003309.htm\n- MedlinePlus, Fontanelles - bulging: https://medlineplus.gov/ency/article/003310.htm\n- NHS, Dehydration: https://www.nhs.uk/conditions/dehydration/\n- Cleveland Clinic, Baby's soft spot: https://health.clevelandclinic.org/fontanelle-baby-soft-spot\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["bubble", "kyra.c0+0.42", 0.2],
+    ["bubble", "kyra.c0+2.22", 0.2],
+    ["bubble", "kyra.c0+4.02", 0.2],
+    ["ding", "kyra.c1", 0.3],
+    ["bubble", "kyra.c1+1.33", 0.2],
+    ["pop", "kyra.c1+1.6", 0.4],
+    ["bubble", "kyra.c1+3.13", 0.2],
+    ["whoosh", "map-0.15", 0.3],
+    ["pop", "map.c0+1", 0.4],
+    ["pop", "map.c1", 0.4],
+    ["pop", "map.c2", 0.4],
+    ["whoosh", "pulse-0.15", 0.3],
+    ["pop", "pulse.c0+1", 0.4],
+    ["pop", "pulse.c1", 0.4],
+    ["pop", "pulse.c2", 0.4],
+    ["pop", "pulse.c3", 0.4],
+    ["whoosh", "close-0.15", 0.3],
+    ["fill-long", "close.c0+0.22", 0.3],
+    ["pop", "close.c0+1.5", 0.4],
+    ["pop", "close.c1", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0+0.6", 0.4],
+    ["sparkle", "flags.c1", 0.35],
+    ["pop", "flags.c1+1.8", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["pop", "sources.c1+1.8", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["pop", "pedia.c1", 0.4],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-18",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Your Baby's Head",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/pages/Your-Babys-Head.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus: Fontanelles - sunken",
+        "url": "https://medlineplus.gov/ency/article/003309.htm"
+      },
+      {
+        "title": "NIH MedlinePlus: Fontanelles - bulging",
+        "url": "https://medlineplus.gov/ency/article/003310.htm"
+      },
+      {
+        "title": "NHS: Dehydration",
+        "url": "https://www.nhs.uk/conditions/dehydration/"
+      },
+      {
+        "title": "Cleveland Clinic: What to know about your baby's soft spot (cross-check)",
+        "url": "https://health.clevelandclinic.org/fontanelle-baby-soft-spot"
+      }
+    ],
+    "claims": [
+      "1. A baby has two soft spots: a larger one at the front (top) and a smaller one at the back [AAP Your Baby's Head: anterior 'larger one in the front', posterior 'smaller and typically less noticeable one in the back'; Cleveland Clinic: two main fontanelles]",
+      "2. They are normal gaps in the skull that let the brain grow fast in the first year [AAP Your Baby's Head: 'normal gaps in a newborn's skull that will allow your baby's brain to grow rapidly throughout the next year']",
+      "3. They are covered by skin and a tough membrane, so gentle, normal handling is safe [AAP: 'well protected from typical day-to-day baby handling'; Cleveland Clinic: 'covered in skin and protected by a layer of tough membranes'; normal, cautious baby care won't hurt them]",
+      "4. A soft spot that seems to pulse is normal: it moves with the heartbeat [AAP Your Baby's Head: 'the visible pulsing of blood that corresponds to your baby's heartbeat'; Cleveland Clinic: you may feel the pulse]",
+      "5. A normal soft spot feels firm and flat or curves inward slightly [MedlinePlus 003309/003310: 'should feel firm and should curve inward slightly to the touch'; Cleveland Clinic: mostly flush with the head]",
+      "6. Crying or lying down can make it look bulged; it should go back to normal when baby is calm and head-up [MedlinePlus 003310: when crying, lying down or vomiting the fontanelles 'may look like they are bulging'; they should 'return to normal when the infant is in a calm, head-up position']",
+      "7. The back soft spot closes within the first few months [MedlinePlus 003309: 'most often closes by age 1 to 2 months'; Cleveland Clinic: 'by the time your baby is just 2 or 3 months old']",
+      "8. The front soft spot usually closes between seven and nineteen months [MedlinePlus 003309: 'most often closes within 7 to 19 months'; Cleveland Clinic: soon after the first birthday]",
+      "9. Pedia agad: a noticeably sunken soft spot, especially with fewer wet diapers or tears or a dry mouth or lips [MedlinePlus 003309: a sunken fontanelle can be a medical emergency, a provider should check the infant right away; NHS Dehydration: urgent advice for a sunken soft spot, fewer wet nappies, few or no tears; Cleveland Clinic: dry mouth or lips, fewer wet diapers. AAP adds a subtle dip can be present in normal babies, so the card says 'halatang lubog' (noticeably sunken)]",
+      "10. Emergency agad: a soft spot that still bulges when baby is calm and upright, or a baby who is hard to wake [MedlinePlus 003310: a truly bulging fontanelle needs immediate emergency care; NHS Dehydration: call 999 or go to A&E if much sleepier than normal or hard to wake]",
+      "11. Left out on purpose: causes of bulging (infection, pressure), medicines, rehydration solutions, home treatment, head-shape and flat-head advice, myths; the Kyra beat claims only that dad noticed the spot pulsing",
+      "12. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule; AAP: check with your doctor if you have any concerns]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-18",
+      "result": "PASS after one required fix and one recommended fix, both applied. A separate agent that did not write the episode fetched AAP HealthyChildren.org 'Your Baby's Head', MedlinePlus 'Fontanelles - sunken' (003309) and 'Fontanelles - bulging' (003310), NHS 'Dehydration' and Cleveland Clinic 'baby soft spot', and checked every narration line, all on-screen text and source chips, the post caption and all 12 claims. Fixed: the pulse line now says the soft spot 'puwedeng umumbok' when crying or lying down and 'dapat bumalik' when calm and upright (MedlinePlus: 'may look like they are bulging... should return to normal'), not that it always bulges; the red-flags source chip adds Cleveland Clinic, which pairs dry mouth or lips with a sunken soft spot. Confirmed: two soft spots, larger in front (AAP, Cleveland Clinic); normal gaps for fast brain growth in the first year (AAP); safe with gentle handling, skin and tough membranes (AAP, Cleveland Clinic); pulsing with the heartbeat is normal (AAP); firm, flat or slightly inward (MedlinePlus, Cleveland Clinic); back spot closes in the first few months (MedlinePlus one to two, Cleveland Clinic two to three) and the front usually between seven and nineteen months (MedlinePlus); 'halatang lubog' = pedia agad (MedlinePlus: check right away; NHS urgent list; 'halatang' respects AAP's note that a subtle dip can be normal); bulging that stays when calm and upright (MedlinePlus: immediate emergency care) and hard to wake (NHS: 999/A&E) = emergency agad. No medicines, treatments or diagnosis; numbers spoken as English words; Taglish about 50/50; disclaimer once; ends with the comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "spotq",
+      "tag": "SOFT SPOT CHECK",
+      "ask": "Bunbunan *ni baby?*",
+      "label": "Madalas na tawag: bunbunan",
+      "note": "Kadalasan, normal 'yan",
+      "noteAt": "c1",
+      "captions": [
+        "May malambot na part sa ulo ni baby, at takot kang hawakan?",
+        "Bunbunan ang madalas na tawag diyan. Here are three things to know."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "chestnap",
+      "name": "Kyra",
+      "chip": "Mommy: \"Normal ba 'yan?\"",
+      "chipAt": "c1",
+      "stop": "Teka, research muna",
+      "stopAt": "c1+1.6",
+      "captions": [
+        "Tulog si Kyra sa chest ko, tapos parang tumitibok ang bunbunan niya.",
+        "Kinabahan si misis, normal ba 'yan? So nag-research ako."
+      ]
+    },
+    {
+      "id": "map",
+      "type": "skullmap",
+      "title": "Dalawa ang *soft spot*",
+      "rows": [
+        {
+          "text": "Isa sa harap, isa sa likod",
+          "at": "c0+1"
+        },
+        {
+          "text": "Space para lumaki ang brain",
+          "at": "c1"
+        },
+        {
+          "text": "May skin at matibay na membrane",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · Cleveland Clinic",
+      "captions": [
+        "First: dalawa sila. Malaki sa harap, maliit sa likod.",
+        "Normal gaps 'yan para mabilis lumaki ang brain ni baby this first year.",
+        "May skin at tough membrane sa ibabaw, kaya safe ang gentle na hawak."
+      ]
+    },
+    {
+      "id": "pulse",
+      "type": "pulsefeel",
+      "title": "Normal ang *tibok*",
+      "rows": [
+        {
+          "text": "Tibok = heartbeat lang",
+          "at": "c0+1"
+        },
+        {
+          "text": "Firm, flat o konting palubog",
+          "at": "c1"
+        },
+        {
+          "text": "Umbok pag iyak, babalik pag kalmado",
+          "at": "c2"
+        }
+      ],
+      "bulgeAt": "c2",
+      "backAt": "c3",
+      "src": "AAP · MedlinePlus",
+      "captions": [
+        "Second: normal ang pagtibok. Sumasabay lang 'yan sa heartbeat ni baby.",
+        "Pag hinawakan, dapat firm, at flat o konting palubog lang.",
+        "Puwedeng umumbok pag umiiyak o nakahiga,",
+        "pero dapat bumalik pag kalmado at upright."
+      ]
+    },
+    {
+      "id": "close",
+      "type": "spotclose",
+      "title": "Nagsasara *rin* sila",
+      "cards": [
+        {
+          "label": "LIKOD",
+          "text": "First few months",
+          "band": [
+            1,
+            3
+          ],
+          "at": "c0+1.5"
+        },
+        {
+          "label": "HARAP",
+          "text": "7 to 19 months",
+          "band": [
+            7,
+            19
+          ],
+          "at": "c1"
+        }
+      ],
+      "src": "MedlinePlus · Cleveland Clinic",
+      "captions": [
+        "Third: nagsasara rin sila. Ang sa likod, within the first few months.",
+        "Ang sa harap, kadalasan between seven and nineteen months."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "domealarm",
+      "title": "Kailan *pedia agad?*",
+      "label": "PEDIA AGAD",
+      "rows": [
+        {
+          "icon": "dip",
+          "text": "Halatang lubog ang bunbunan",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "diaper",
+          "text": "+ kaunti ang wet diapers o luha",
+          "at": "c1"
+        },
+        {
+          "icon": "lips",
+          "text": "+ tuyo ang labi o bibig",
+          "at": "c1+1.8"
+        }
+      ],
+      "src": "MedlinePlus · NHS · Cleveland",
+      "er": "Umbok kahit kalmado, o hirap gisingin",
+      "erLabel": "EMERGENCY AGAD",
+      "erSrc": "MedlinePlus · NHS",
+      "erAt": "c2",
+      "captions": [
+        "Halatang lubog ang bunbunan? Pedia agad,",
+        "lalo na kung kaunti ang wet diapers o luha, o tuyo ang labi.",
+        "Umbok pa rin kahit kalmado at upright, o hirap gisingin si baby? Emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "bonnetrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+0.6"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1.2"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+1.8"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, MedlinePlus, NHS, plus Cleveland Clinic as cross-check.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "palmcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

@@ -43,6 +43,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "toothmyth", "droolbib", "toothtime", "nocause", "gumsigns", "coolring", "toothalarm", "toothrefs", "smilecard",
                "zerodrop", "lolacup", "milkfill", "eggtummy", "scoopcheck", "sunswitch", "cupday", "wetalarm", "jugrefs", "bottlecard",
                "eyeq", "crossnap", "eyelearn", "foldpeek", "whycheck", "eyealarm", "eyerefs", "peekcard",
+               "spotq", "chestnap", "skullmap", "pulsefeel", "spotclose", "domealarm", "bonnetrefs", "palmcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
@@ -274,6 +275,14 @@ REQUIRED = {
     "eyealarm": ["rows"],
     "eyerefs": ["refs", "checked"],
     "peekcard": ["tag", "lines"],
+    "spotq": ["ask"],
+    "chestnap": ["name"],
+    "skullmap": ["rows"],
+    "pulsefeel": ["rows"],
+    "spotclose": ["cards"],
+    "domealarm": ["rows"],
+    "bonnetrefs": ["refs", "checked"],
+    "palmcard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -618,6 +627,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "eyealarm.er": 40, "eyealarm.erLabel": 20, "eyealarm.erSrc": 26,
     "eyerefs.headline": 30, "eyerefs.refs": (1, 5), "eyerefs.name": 18, "eyerefs.sub": 20, "eyerefs.chip": 28,
     "peekcard.tag": 20, "peekcard.lines": (1, 3), "peekcard.line": 52,
+    "spotq.tag": 22, "spotq.ask": 24, "spotq.label": 30, "spotq.note": 32,
+    "chestnap.name": 12, "chestnap.chip": 32, "chestnap.stop": 28,
+    "skullmap.title": 24, "skullmap.rows": (1, 3), "skullmap.text": 34, "skullmap.src": 40,
+    "pulsefeel.title": 24, "pulsefeel.rows": (1, 3), "pulsefeel.text": 36, "pulsefeel.src": 40,
+    "spotclose.title": 24, "spotclose.cards": (1, 2), "spotclose.label": 14, "spotclose.text": 26, "spotclose.src": 40,
+    "domealarm.title": 30, "domealarm.label": 20, "domealarm.rows": (1, 3), "domealarm.text": 34, "domealarm.src": 30,
+    "domealarm.er": 48, "domealarm.erLabel": 20, "domealarm.erSrc": 30,
+    "bonnetrefs.headline": 30, "bonnetrefs.refs": (1, 5), "bonnetrefs.name": 18, "bonnetrefs.sub": 20, "bonnetrefs.chip": 28,
+    "palmcard.tag": 20, "palmcard.lines": (1, 3), "palmcard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -4053,6 +4071,90 @@ def check_peekcard(scene, c):
     c.text(scene, "tag", "", LIMITS["peekcard.tag"])
     _items(scene, c, "lines", LIMITS["peekcard.lines"], LIMITS["peekcard.line"], "*amber* markup")
 
+
+# ---------- Dad Lesson #14 (ep214, bunbunan / soft spot): spotq, chestnap, skullmap, pulsefeel, spotclose, domealarm, bonnetrefs, palmcard ----------
+SPOT_FLAG_ICONS = ("dip", "diaper", "lips")
+
+
+def check_spotq(scene, c):
+    """Question hook: a tag, the ask, a baby's head from the top with a diamond soft spot that beats while a hand reaches in,
+    hesitates and pulls back; a "?" bobs; a label and a note chip at noteAt."""
+    for k in ("tag", "label", "note"):
+        c.text(scene, k, "", LIMITS["spotq." + k], required=False)
+    c.text(scene, "ask", "", LIMITS["spotq.ask"])
+
+
+def check_chestnap(scene, c):
+    """The dad moment: a couch at night, a dad (man) leans back with the baby (bow, name tag) asleep on his chest, her soft
+    spot beating, z's floating; a mom (woman, long hair) leans in with a "!" bubble and a chip at chipAt; a magnifier and a
+    dad chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["chestnap.name"])
+    for k in ("chip", "stop"):
+        c.text(scene, k, "", LIMITS["chestnap." + k], required=False)
+
+
+def check_skullmap(scene, c):
+    """A top-down head map: the front diamond and the back triangle get labels with the first row, growth arrows push out
+    with the second, a shield lands with the third; rows with diamond numbers; a source line."""
+    c.text(scene, "title", "", LIMITS["skullmap.title"], required=False)
+    _tq_rows(scene, c, "rows", "skullmap")
+    c.text(scene, "src", "", LIMITS["skullmap.src"], required=False)
+
+
+def check_pulsefeel(scene, c):
+    """A side-profile head whose soft spot beats with a heart and a heartbeat line; at bulgeAt she lies back crying and the
+    spot bumps up, at backAt she is upright and calm and it settles; rows tick in; a source line."""
+    c.text(scene, "title", "", LIMITS["pulsefeel.title"], required=False)
+    _tq_rows(scene, c, "rows", "pulsefeel")
+    c.text(scene, "src", "", LIMITS["pulsefeel.src"], required=False)
+
+
+def check_spotclose(scene, c):
+    """A month ruler (0 to 24) fills; each card's band is shaded and its soft-spot mark shrinks to a dot when the fill passes
+    the band's end; labeled cards land; a source line."""
+    c.text(scene, "title", "", LIMITS["spotclose.title"], required=False)
+    for i, cd in enumerate(c.entries(scene, "cards", "", LIMITS["spotclose.cards"])):
+        if not isinstance(cd, dict):
+            c.error(f"cards[{i}]", 'must be an object like {"label": "LIKOD", "text": "...", "band": [1, 3], "at": "c0+1"}')
+            continue
+        c.text(cd, "label", f"cards[{i}].", LIMITS["spotclose.label"])
+        c.text(cd, "text", f"cards[{i}].", LIMITS["spotclose.text"])
+        b = cd.get("band")
+        if not (isinstance(b, list) and len(b) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in b)
+                and 0 <= b[0] < b[1] <= 24):
+            c.error(f"cards[{i}].band", "must be [from, to] in months, 0 to 24, from < to")
+    c.text(scene, "src", "", LIMITS["spotclose.src"], required=False)
+
+
+def check_domealarm(scene, c):
+    """Red flags: an amber "pedia agad" bar with a beating siren dot; rows slide in, each with a moving icon (a head top
+    whose soft spot dips, a diaper with one small drop, dry lips that crack); a source; a red emergency card at erAt."""
+    for k in ("title", "label", "src", "er", "erLabel", "erSrc"):
+        c.text(scene, k, "", LIMITS["domealarm." + k], required=False)
+    _tq_rows(scene, c, "rows", "domealarm", SPOT_FLAG_ICONS)
+
+
+def check_bonnetrefs(scene, c):
+    """The sources scene: "Hindi hula." headline; a "MGA PINAGBATAYAN · checked MM/YYYY" tag; a knit bonnet whose stripes
+    fill with colour as each numbered source slides into the list with a tick; a chip."""
+    c.text(scene, "headline", "", LIMITS["bonnetrefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["bonnetrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["bonnetrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["bonnetrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["bonnetrefs.chip"], required=False)
+
+
+def check_palmcard(scene, c):
+    """The closing teal card; under it the baby (bow) sleeps on a pillow while a dad's palm rests on her head and strokes
+    slowly."""
+    c.text(scene, "tag", "", LIMITS["palmcard.tag"])
+    _items(scene, c, "lines", LIMITS["palmcard.lines"], LIMITS["palmcard.line"], "*amber* markup")
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -4106,6 +4208,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "toothmyth": check_toothmyth, "droolbib": check_droolbib, "toothtime": check_toothtime, "nocause": check_nocause, "gumsigns": check_gumsigns, "coolring": check_coolring, "toothalarm": check_toothalarm, "toothrefs": check_toothrefs, "smilecard": check_smilecard,
           "zerodrop": check_zerodrop, "lolacup": check_lolacup, "milkfill": check_milkfill, "eggtummy": check_eggtummy, "scoopcheck": check_scoopcheck, "sunswitch": check_sunswitch, "cupday": check_cupday, "wetalarm": check_wetalarm, "jugrefs": check_jugrefs, "bottlecard": check_bottlecard,
           "eyeq": check_eyeq, "crossnap": check_crossnap, "eyelearn": check_eyelearn, "foldpeek": check_foldpeek, "whycheck": check_whycheck, "eyealarm": check_eyealarm, "eyerefs": check_eyerefs, "peekcard": check_peekcard,
+          "spotq": check_spotq, "chestnap": check_chestnap, "skullmap": check_skullmap, "pulsefeel": check_pulsefeel, "spotclose": check_spotclose, "domealarm": check_domealarm, "bonnetrefs": check_bonnetrefs, "palmcard": check_palmcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 

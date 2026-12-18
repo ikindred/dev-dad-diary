@@ -982,4 +982,17 @@ SOUND_MOTIONS = {
     "eyealarm": [],
     "eyerefs": [],
     "peekcard": [],
+    # ---- ep214 (Dad Lesson #14, bunbunan / soft spot): spotq, chestnap, skullmap, pulsefeel, spotclose, domealarm, bonnetrefs, palmcard ----
+    # heartbeats, the hesitant hand, bobbing "?"s, breathing, swings and blinks are idle loops (no sound)
+    "spotq": [],
+    # chestnap: three z's float up from 0.6 s, every 1.8 s (BUILD.chestnap)
+    "chestnap": [M("float", "zzz", lambda s, L: _loop(0.6, L, 1.8))],
+    "skullmap": [],
+    # pulsefeel: the heartbeat line redraws with the heart all scene long: an idle loop like the beats (no sound)
+    "pulsefeel": [],
+    # spotclose: the month ruler fills from 0.4 s until 0.6 s after the last card's beat (BUILD.spotclose)
+    "spotclose": [M("fill", "ruler", lambda s, L: (0.4, 0.4 + max(0.8, max(_item_ats(s, L, "cards", 0.8, 0.6) or [0]) + 0.6 - 0.4)))],
+    "domealarm": [],
+    "bonnetrefs": [],
+    "palmcard": [],
 }
