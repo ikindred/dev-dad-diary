@@ -53,6 +53,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "learnq", "waveicon", "tutorsay", "hushmode", "recapflip",
                "grabhand", "dayclock", "lidrule", "planbadge", "reviewgate",
                "retypestack", "remembernote", "nightask", "memtopics", "memoff",
+               "tlclaim", "langpick", "kyramic", "hatilist", "micwave",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -329,6 +330,11 @@ REQUIRED = {
     "nightask": ["prompt", "title", "meals"],
     "memtopics": ["path", "topics", "lines"],
     "memoff": ["head", "nots", "switch"],
+    "tlclaim": ["head", "big", "unit", "words"],
+    "langpick": ["path", "langs", "pick"],
+    "kyramic": ["lines"],
+    "hatilist": ["title", "left", "right", "rows"],
+    "micwave": ["mic", "wave"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -412,6 +418,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "memtopics.lines": (2, 4), "memtopics.line": 24, "memtopics.say": 30,
     "memoff.head": 28, "memoff.nots": (2, 3), "memoff.icon": 4, "memoff.text": 24, "memoff.tag": 10,
     "memoff.switch": 12, "memoff.more": 10, "memoff.tip": 30,
+    "tlclaim.head": 28, "tlclaim.big": 4, "tlclaim.from": 4, "tlclaim.unit": 24, "tlclaim.words": (2, 6), "tlclaim.word": 14,
+    "tlclaim.stamp": 16,
+    "langpick.path": (2, 4), "langpick.step": 22, "langpick.under": 24, "langpick.langs": (3, 5), "langpick.lang": 16,
+    "langpick.tag": 8, "langpick.chip": 28,
+    "kyramic.tag": 24, "kyramic.lines": (2, 6), "kyramic.line": 34, "kyramic.check": 26, "kyramic.baby": 12,
+    "hatilist.title": 24, "hatilist.side": 10, "hatilist.rows": (3, 6), "hatilist.time": 8, "hatilist.text": 18,
+    "hatilist.share": 30,
+    "micwave.title": 14, "micwave.text": 32, "micwave.chip": 16, "micwave.note": 32,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
     "sheetsnap.title": 22, "sheetsnap.rows": (3, 5), "sheetsnap.name": 12, "sheetsnap.due": 8,
@@ -3916,6 +3930,79 @@ def check_memoff(scene, c):
     c.text(scene, "tip", "", LIMITS["memoff.tip"], required=False)
 
 
+# ---------- AI Dad Hack #29 (ep129, Claude dictation in Tagalog: tomorrow's errands, split for two): tlclaim, langpick, kyramic, hatilist, micwave ----------
+def check_tlclaim(scene, c):
+    """A bold-number hook: the head line on top; a big number counts up (from, big) over its unit; a chat input box where
+    the dictated words (words, 2 to 6, strings or {"text", "at"}) drop in one by one beside a pulsing mic; an optional
+    coral stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["tlclaim.head"])
+    c.text(scene, "big", "", LIMITS["tlclaim.big"])
+    c.text(scene, "from", "", LIMITS["tlclaim.from"], required=False)
+    c.text(scene, "unit", "", LIMITS["tlclaim.unit"])
+    _line_items(c, scene, "words", LIMITS["tlclaim.words"], LIMITS["tlclaim.word"])
+    c.text(scene, "stamp", "", LIMITS["tlclaim.stamp"], required=False)
+
+
+def check_langpick(scene, c):
+    """Set the language: path pills with arrows (path, 2 to 4, strings or {"text", "at"}); a settings list card (under,
+    its small heading) with language rows (langs); a teal highlight glides down to langs[pick] at pickAt, it gets a check
+    and an optional tag (tag, e.g. "Beta"); an optional chip under the card (chip, chipAt)."""
+    _line_items(c, scene, "path", LIMITS["langpick.path"], LIMITS["langpick.step"])
+    c.text(scene, "under", "", LIMITS["langpick.under"], required=False)
+    _line_items(c, scene, "langs", LIMITS["langpick.langs"], LIMITS["langpick.lang"])
+    pk = scene.get("pick")
+    if not isinstance(pk, int) or isinstance(pk, bool) or not 0 < pk < len(scene.get("langs") or []):
+        c.error("pick", "must be the index of one of langs, not the first")
+    c.text(scene, "tag", "", LIMITS["langpick.tag"], required=False)
+    c.text(scene, "chip", "", LIMITS["langpick.chip"], required=False)
+
+
+def check_kyramic(scene, c):
+    """Dictation with the baby on one arm: a doodle arm holding a bundled baby girl with a bow (baby, her name tag); a
+    message field (tag) where the dictated lines write in one after another while the mic pulses; a "read it first"
+    magnifier and chip (check, checkAt) and the send arrow (sendAt)."""
+    c.text(scene, "tag", "", LIMITS["kyramic.tag"], required=False)
+    c.text(scene, "baby", "", LIMITS["kyramic.baby"], required=False)
+    _line_items(c, scene, "lines", LIMITS["kyramic.lines"], LIMITS["kyramic.line"])
+    c.text(scene, "check", "", LIMITS["kyramic.check"], required=False)
+
+
+def check_hatilist(scene, c):
+    """The reply as a split to-do list: a card (title) with two columns headed by a man (left) and a woman (right); rows
+    {side: "left" | "right", time, text, at} drop into their column with a box that ticks; an optional share strip with
+    a screenshot flash (share, shareAt)."""
+    c.text(scene, "title", "", LIMITS["hatilist.title"])
+    c.text(scene, "left", "", LIMITS["hatilist.side"])
+    c.text(scene, "right", "", LIMITS["hatilist.side"])
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS["hatilist.rows"])):
+        if not isinstance(r, dict):
+            c.error(f"rows[{i}]", "must be {\"side\", \"time\", \"text\", \"at\"}")
+            continue
+        if r.get("side") not in ("left", "right"):
+            c.error(f"rows[{i}].side", "must be \"left\" or \"right\"")
+        c.text(r, "time", f"rows[{i}].", LIMITS["hatilist.time"], required=False)
+        c.text(r, "text", f"rows[{i}].", LIMITS["hatilist.text"])
+    rows = [r for r in scene.get("rows") or [] if isinstance(r, dict)]
+    for side in ("left", "right"):
+        if sum(r.get("side") == side for r in rows) > 4:
+            c.error("rows", f"at most 4 rows on the {side} side (the card would run into the captions)")
+    c.text(scene, "share", "", LIMITS["hatilist.share"], required=False)
+
+
+def check_micwave(scene, c):
+    """Mic vs sound wave: two cards side by side; the left a mic button (mic), the right a sound-wave button whose bars
+    pulse (wave, in at waveAt); each {title, text, chip}; an optional amber note under both (note, noteAt)."""
+    for key in ("mic", "wave"):
+        v = scene.get(key)
+        if not isinstance(v, dict):
+            c.error(key, "must be {\"title\", \"text\", \"chip\"}")
+            continue
+        c.text(v, "title", f"{key}.", LIMITS["micwave.title"])
+        c.text(v, "text", f"{key}.", LIMITS["micwave.text"])
+        c.text(v, "chip", f"{key}.", LIMITS["micwave.chip"], required=False)
+    c.text(scene, "note", "", LIMITS["micwave.note"], required=False)
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -4292,6 +4379,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "learnq": check_learnq, "waveicon": check_waveicon, "tutorsay": check_tutorsay, "hushmode": check_hushmode, "recapflip": check_recapflip,
           "grabhand": check_grabhand, "dayclock": check_dayclock, "lidrule": check_lidrule, "planbadge": check_planbadge, "reviewgate": check_reviewgate,
           "retypestack": check_retypestack, "remembernote": check_remembernote, "nightask": check_nightask, "memtopics": check_memtopics, "memoff": check_memoff,
+          "tlclaim": check_tlclaim, "langpick": check_langpick, "kyramic": check_kyramic, "hatilist": check_hatilist, "micwave": check_micwave,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

@@ -1,0 +1,541 @@
+{
+  "number": 129,
+  "title": "AI Dad Hack #29: Claude dictation takes Tagalog now, so tomorrow's errands became one list for two",
+  "series": "adh",
+  "seriesNumber": 29,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Claude dictation, *Tagalog na.*",
+    "note": "Claude app, Free plan"
+  },
+  "caption": "Kyra on one arm, tomorrow's errands in my head. Claude dictation takes Tagalog now, so I tapped the mic, said it all in Tagalog, and got one to-do list split between me and misis. Claude app, Free plan.\n\nPrompt:\n\"Gawin mong listahan para bukas: bibili ng lampin sa umaga, tatawag sa pedia ni Kyra, maglalaba si misis, alas-dos ang tawag ko sa kliyente. Hatiin mo sa amin ni misis.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tlclaim",
+      "head": "Dictation, *Tagalog na!*",
+      "from": "23",
+      "big": "60",
+      "unit": "dictation languages",
+      "words": [
+        {
+          "text": "Bibili",
+          "at": 2.0
+        },
+        {
+          "text": "ng",
+          "at": 2.4
+        },
+        {
+          "text": "lampin",
+          "at": 2.8
+        },
+        {
+          "text": "bukas",
+          "at": 3.3
+        },
+        {
+          "text": "ng",
+          "at": 3.7
+        },
+        {
+          "text": "umaga",
+          "at": 4.1
+        }
+      ],
+      "stamp": "FREE PLAN",
+      "stampAt": "c1+0.3",
+      "captions": [
+        {
+          "say": "[excited] Dati twenty-three lang, ngayon sixty languages na ang Claude dictation. At kasama na ang Tagalog!",
+          "show": "*Sixty* languages. Tagalog na!"
+        },
+        {
+          "say": "Sa Claude app, kahit Free plan. Here's how I used it for tomorrow's errands.",
+          "show": "Claude app, *Free plan.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "langpick",
+      "transition": "fade",
+      "path": [
+        {
+          "text": "Settings",
+          "at": "c0+2.4"
+        },
+        {
+          "text": "Voice and dictation",
+          "at": "c0+4.2"
+        },
+        {
+          "text": "Language",
+          "at": "c1+0.8"
+        }
+      ],
+      "under": "Dictation",
+      "langs": [
+        "English",
+        "…",
+        "Tagalog"
+      ],
+      "pick": 2,
+      "pickAt": "c1+2.0",
+      "tag": "Beta",
+      "chip": "📲 Update the app first",
+      "chipAt": "c1+3.4",
+      "captions": [
+        {
+          "say": "Una, update the app. Then open the side menu, tap the gear para sa Settings, then Voice and dictation.",
+          "show": "Settings → *Voice and dictation*"
+        },
+        {
+          "say": "Under Dictation, tap Language, at piliin ang Tagalog.",
+          "show": "Dictation → Language → *Tagalog*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "say",
+      "type": "kyramic",
+      "transition": "fade",
+      "tag": "Dictation · Tagalog",
+      "baby": "Kyra",
+      "lines": [
+        "Gawin mong listahan para bukas:",
+        "bibili ng lampin sa umaga,",
+        "tatawag sa pedia ni Kyra,",
+        "maglalaba si misis,",
+        "alas-dos ang tawag ko sa kliyente.",
+        "Hatiin mo sa amin ni misis."
+      ],
+      "check": "🔍 Read it before Send",
+      "checkAt": "c1+0.2",
+      "sendAt": "c1+4.4",
+      "captions": [
+        {
+          "say": "Karga ko si Kyra, so one hand lang. Tinap ko ang mic, then sinabi ko in Tagalog lahat ng errands para bukas.",
+          "show": "Tap the mic. *Say it in Tagalog.*"
+        },
+        {
+          "say": "Basahin muna bago mag-send. Every language except English is still in beta, kaya ayusin ang mga maling word.",
+          "show": "*Read it first.* Tagalog is in beta."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+4.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "type": "hatilist",
+      "transition": "fade",
+      "title": "Bukas · sample reply",
+      "left": "Ako",
+      "right": "Misis",
+      "rows": [
+        {
+          "side": "left",
+          "time": "Umaga",
+          "text": "Bumili ng lampin",
+          "at": "c0+1.4"
+        },
+        {
+          "side": "right",
+          "text": "Maglaba",
+          "at": "c0+2.2"
+        },
+        {
+          "side": "right",
+          "text": "Tawag sa pedia",
+          "at": "c0+3.0"
+        },
+        {
+          "side": "left",
+          "time": "2:00 PM",
+          "text": "Tawag sa kliyente",
+          "at": "c0+3.8"
+        }
+      ],
+      "share": "📸 Screenshot → kay misis",
+      "shareAt": "c1+0.6",
+      "captions": [
+        {
+          "say": "Send. Ginawa ni Claude na to-do list, split between me and misis, with the times I said.",
+          "show": "One list, *split for two.*"
+        },
+        {
+          "say": "Text ang sagot, so screenshot lang, then send kay misis. Check muna kung tama ang hati.",
+          "show": "Screenshot → *send kay misis.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.8"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+3.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.6"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1+0.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "icons",
+      "type": "micwave",
+      "transition": "fade",
+      "mic": {
+        "title": "Mic",
+        "text": "Dictation: you talk, it types",
+        "chip": "✓ Tagalog"
+      },
+      "wave": {
+        "title": "Sound wave",
+        "text": "Voice mode: Claude talks back",
+        "chip": "✓ Tagalog"
+      },
+      "waveAt": "c1",
+      "note": "Not English? Beta. Read first.",
+      "noteAt": "c1+4.0",
+      "captions": [
+        {
+          "say": "Tandaan: ang mic ay dictation. Your voice becomes text, at text din ang sagot ni Claude.",
+          "show": "Mic = *dictation.* Text ang sagot."
+        },
+        {
+          "say": "Ang sound wave icon naman is voice mode, sumasagot out loud. May Tagalog din, under Voice mode, Language.",
+          "show": "Sound wave = *voice mode.* May Tagalog din."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+4.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the errand you always forget."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong errand ang lagi ninyong nakakalimutan?",
+          "show": "*Comment the errand you always forget.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-19",
+    "worksIn": "Claude app on iOS and Android, every plan including Free (dictation is available to Free, Pro, Max, Ultra, Team and Enterprise); update the app first; set it once: open the side menu, tap the gear icon (or your initials or photo) for Settings > Voice and dictation > under Dictation, Language > Tagalog; then tap the microphone icon on the right side of the chat input field, speak, read the text and send. Languages other than English are in beta. Voice mode (sound wave icon next to the mic) also lists Tagalog: Settings > Voice and dictation > Language under Voice mode",
+    "sources": [
+      {
+        "title": "Claude help: Use dictation on Claude mobile (all plans Free to Enterprise; tap the microphone icon on the right side of the chat input field; Settings via the side menu gear icon or your initials or photo > Voice and dictation > under Dictation choose Language; Tagalog is in the language list; support for languages other than English is in beta; audio deleted after it's converted to text by default)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude help: Use voice mode (voice mode on all plans; dictation converts speech to text, voice mode is a two-way conversation where Claude speaks back; on mobile a sound wave symbol next to the microphone icon; Tagalog listed; languages other than English in beta; mobile: Settings > Voice and dictation > Language under Voice mode)",
+        "url": "https://support.claude.com/en/articles/11101966-use-voice-mode"
+      },
+      {
+        "title": "Claude: Talk instead of type (2026-12-17; dictation expanded from 23 to 60 languages and voice mode from 15 to 50, on all plans; languages other than English are in beta)",
+        "url": "https://claude.com/resources/articles/talk-instead-of-type"
+      }
+    ],
+    "claims": [
+      "Claude dictation went from 23 to 60 languages (claude.com, 2026-12-17), on all plans",
+      "Tagalog is in the Claude mobile dictation language list; dictation is on every plan including Free, in the Claude app on iOS and Android",
+      "Set it in Settings (side menu, gear icon) > Voice and dictation > under Dictation, Language > Tagalog; update the app first",
+      "The microphone icon is on the right side of the chat input field; it turns speech into text you can read before sending",
+      "Every language except English is in beta, so read the text and fix words before sending",
+      "The mic is dictation (speech becomes text; Claude replies in text); the sound wave icon next to it is voice mode, where Claude speaks back; voice mode also lists Tagalog, set under Voice mode > Language in the same settings screen",
+      "The dictated lines on screen are all Tagalog (one language per dictation); the to-do list is a labeled sample reply; the viewer checks the split before sending it to the partner",
+      "Not claimed: mixed Taglish in one dictation, transcription accuracy, that Claude replies in Tagalog, ChatGPT, any paid-only feature (voice-mode tasks and live translation are paid and not shown)"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-19",
+      "result": "CONFIRMED WITH FIXES (applied). Separate subagent checked every claim against Claude help 10065434 (dictation on Free through Enterprise; mic on the right side of the chat input field; side menu gear > Voice and dictation > under Dictation, Language; Tagalog listed; languages other than English in beta), Claude help 11101966 (voice mode on all plans, sound wave icon next to the mic, Claude speaks back, Tagalog listed, Voice and dictation > Language under Voice mode) and claude.com Talk instead of type (2026-12-17: dictation 23 to 60 languages, all plans, non-English beta; update the app). No overclaims (no accuracy, mixed Taglish, Tagalog replies, ChatGPT or paid features). Fixes applied: removed the made-up 'Umaga' time on the laundry row (narration says 'with the times I said'); 'Tap the mic, then sinabi ko' -> 'Tinap ko ang mic, then sinabi ko ... para bukas' (tense); 'ang maling word' -> 'ang mga maling word'; dictated line 'klinika ni Kyra' -> 'pedia ni Kyra' and 'Hatiin mo: ako at si misis.' -> 'Hatiin mo sa amin ni misis.' (more natural; caption prompt updated to match). Script check passes: ~50/50 Taglish, numbers spoken as words, no URLs, three plain takeaways, comment question then And follow the diary., caption story under 280 with the exact on-screen prompt. (The reviewer suggested dating the review 2026-12-18 from UTC; kept 2026-12-19, the Manila date of the run.)"
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["count", "hook.c0+0.31", 0.3],
+    ["count", "hook.c0+0.42", 0.3],
+    ["count", "hook.c0+0.54", 0.3],
+    ["count-2", "hook.c0+0.66", 0.3],
+    ["count-2", "hook.c0+0.78", 0.3],
+    ["count-2", "hook.c0+0.89", 0.3],
+    ["count-3", "hook.c0+1.01", 0.3],
+    ["count-3", "hook.c0+1.12", 0.3],
+    ["count-3", "hook.c0+1.24", 0.3],
+    ["count-4", "hook.c0+1.36", 0.3],
+    ["count-4", "hook.c0+1.48", 0.3],
+    ["hum", "hook.c0+1.55", 0.15],
+    ["count-4", "hook.c0+1.59", 0.3],
+    ["ding", "hook.c0+1.65", 0.3],
+    ["pop", "hook+2", 0.4],
+    ["pop", "hook+2.4", 0.4],
+    ["hum", "hook.c0+2.55", 0.15],
+    ["pop", "hook+2.8", 0.4],
+    ["pop", "hook+3.3", 0.4],
+    ["pop", "hook+3.7", 0.4],
+    ["pop", "hook+4.1", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c1+0.3", 0.5],
+    ["whoosh", "setup-0.15", 0.3],
+    ["pop", "setup+0.2", 0.4],
+    ["pop", "setup.c0+2.4", 0.4],
+    ["pop", "setup.c0+4.2", 0.4],
+    ["pop", "setup.c1", 0.4],
+    ["pop", "setup.c1+0.8", 0.4],
+    ["sparkle", "setup.c1+2", 0.35],
+    ["pop", "setup.c1+2", 0.4],
+    ["whoosh", "say-0.15", 0.3],
+    ["pop", "say+0.2", 0.4],
+    ["key", "say.c0+0.66", 0.45],
+    ["key", "say.c0+0.77", 0.45],
+    ["key", "say.c0+0.87", 0.45],
+    ["key", "say.c0+0.99", 0.45],
+    ["key", "say.c0+1.07", 0.45],
+    ["key", "say.c0+1.17", 0.45],
+    ["key", "say.c0+1.38", 0.45],
+    ["key", "say.c0+1.48", 0.45],
+    ["key", "say.c0+1.56", 0.45],
+    ["key", "say.c0+1.69", 0.45],
+    ["key", "say.c0+1.78", 0.45],
+    ["key", "say.c0+1.88", 0.45],
+    ["key", "say.c0+1.99", 0.45],
+    ["key", "say.c0+2.17", 0.45],
+    ["key", "say.c0+2.29", 0.45],
+    ["key", "say.c0+2.39", 0.45],
+    ["key", "say.c0+2.59", 0.45],
+    ["key", "say.c0+2.68", 0.45],
+    ["key", "say.c0+2.79", 0.45],
+    ["key", "say.c0+2.98", 0.45],
+    ["key", "say.c0+3.1", 0.45],
+    ["key", "say.c0+3.18", 0.45],
+    ["key", "say.c0+3.28", 0.45],
+    ["key", "say.c0+3.48", 0.45],
+    ["key", "say.c0+3.59", 0.45],
+    ["key", "say.c0+3.67", 0.45],
+    ["key", "say.c0+3.8", 0.45],
+    ["key", "say.c0+3.89", 0.45],
+    ["key", "say.c0+3.98", 0.45],
+    ["key", "say.c0+4.2", 0.45],
+    ["key", "say.c0+4.31", 0.45],
+    ["key", "say.c0+4.4", 0.45],
+    ["key", "say.c0+4.5", 0.45],
+    ["key", "say.c0+4.7", 0.45],
+    ["key", "say.c0+4.81", 0.45],
+    ["key", "say.c0+4.9", 0.45],
+    ["key", "say.c0+5.01", 0.45],
+    ["key", "say.c0+5.21", 0.45],
+    ["key", "say.c0+5.29", 0.45],
+    ["key", "say.c0+5.39", 0.45],
+    ["key", "say.c0+5.6", 0.45],
+    ["key", "say.c0+5.69", 0.45],
+    ["key", "say.c0+5.82", 0.45],
+    ["key", "say.c0+6", 0.45],
+    ["key", "say.c0+6.11", 0.45],
+    ["key", "say.c0+6.22", 0.45],
+    ["key", "say.c0+6.41", 0.45],
+    ["key", "say.c0+6.5", 0.45],
+    ["key", "say.c0+6.61", 0.45],
+    ["key", "say.c0+6.71", 0.45],
+    ["key", "say.c0+6.82", 0.45],
+    ["key", "say.c0+7.02", 0.45],
+    ["pop", "say.c1", 0.4],
+    ["key", "say.c1+0.12", 0.45],
+    ["key", "say.c1+0.33", 0.45],
+    ["key", "say.c1+0.42", 0.45],
+    ["key", "say.c1+0.53", 0.45],
+    ["key", "say.c1+0.72", 0.45],
+    ["key", "say.c1+0.81", 0.45],
+    ["key", "say.c1+0.94", 0.45],
+    ["key", "say.c1+1.03", 0.45],
+    ["key", "say.c1+1.13", 0.45],
+    ["key", "say.c1+1.33", 0.45],
+    ["key", "say.c1+1.43", 0.45],
+    ["key", "say.c1+1.52", 0.45],
+    ["pop", "say.c1+4.4", 0.4],
+    ["whoosh", "list-0.15", 0.3],
+    ["pop", "list+0.2", 0.4],
+    ["pop", "list.c0+1.4", 0.4],
+    ["pop", "list.c0+2.2", 0.4],
+    ["pop", "list.c0+3", 0.4],
+    ["pop", "list.c0+3.8", 0.4],
+    ["pop", "list.c1+0.6", 0.4],
+    ["whoosh", "icons-0.15", 0.3],
+    ["pop", "icons+0.2", 0.4],
+    ["pop", "icons.c1", 0.4],
+    ["hum", "icons.c1+0.5", 0.15],
+    ["hum", "icons.c1+1.5", 0.15],
+    ["hum", "icons.c1+2.5", 0.15],
+    ["ding", "icons.c1+4", 0.3],
+    ["pop", "icons.c1+4", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

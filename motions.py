@@ -207,6 +207,20 @@ def _remembernote_rules(s, L):
     return [(a, a + 0.45) for a in (max(sent + 0.4 + i * 0.15, item_at(x, L, i, len(R), 0.4, 0.6)) for i, x in enumerate(R))]
 
 
+
+def _krm_lines(s):
+    """ep129 KRM_LINES: the dictated lines write in from 0.8 s, each min(1.4, 0.05*len) then 0.1 s apart. -> (start, end, chars)."""
+    X = items(s, "lines")
+    durs = [min(1.4, 0.05 * len(text_of(x))) for x in X]
+    return (0.8, 0.8 + sum(durs) + 0.1 * max(0, len(durs) - 1), sum(len(text_of(x)) for x in X)) if X else []
+
+
+def _tlclaim_rings(s, L):
+    """tlclaim: the mic rings pulse every 1.0 s from the first word's beat - 0.3 to the last word's + 0.6 (itemAt 1.9, 0.55)."""
+    ats = _item_ats(s, L, "words", 1.9, 0.55)
+    return _loop(ats[0] - 0.3, ats[-1] + 0.6, 1.0) if ats else []
+
+
 # ---- per-component timing helpers (template formulas) ----
 
 def _voicenote_rec(s, L):
@@ -997,6 +1011,20 @@ SOUND_MOTIONS = {
     "memtopics": [M("draw", "strike", lambda s, L: (num(s, "sayAt", L * 0.7) + 0.6, num(s, "sayAt", L * 0.7) + 1.0) if s.get("say") and isinstance(s.get("strike"), int) else [])],
     # memoff: rows, the sheet and the switch flip are beats; nothing moves on its own
     "memoff": [],
+    # ---- ep129 (Claude dictation in Tagalog): tlclaim, langpick, kyramic, hatilist, micwave ----
+    # tlclaim: the big number counts up from 0.4 s for 1.4 s (24 steps); the mic rings pulse while the words drop
+    "tlclaim": [M("countup", "big", lambda s, L: (0.4, 1.8, 24)), M("wave", "mic", _tlclaim_rings)],
+    # langpick: the highlight glides from the first row down to the picked one at pickAt for 0.6 s
+    "langpick": [M("scroll", "highlight", lambda s, L: (num(s, "pickAt", L * 0.6), num(s, "pickAt", L * 0.6) + 0.6))],
+    # kyramic: the dictated lines write in (KRM_LINES); the mic rings pulse every 1.1 s from 0.9 s while they do; the
+    # magnifier glides over the text for 1.0 s at checkAt (the baby's sway is an idle loop)
+    "kyramic": [M("typing", "lines", lambda s, L: _krm_lines(s)),
+                M("wave", "mic", lambda s, L: _loop(0.9, _krm_lines(s)[1] - 0.2, 1.1) if _krm_lines(s) else []),
+                M("scroll", "lens", lambda s, L: (num(s, "checkAt", L * 0.7), num(s, "checkAt", L * 0.7) + 1.0) if s.get("check") else [])],
+    # hatilist: rows drop and tick, the share flash is a beat; nothing moves on its own
+    "hatilist": [],
+    # micwave: the sound-wave bars pulse from waveAt + 0.5 for up to 2.4 s
+    "micwave": [M("wave", "bars", lambda s, L: _loop(num(s, "waveAt", L * 0.45) + 0.5, min(L - 0.3, num(s, "waveAt", L * 0.45) + 2.9), 0.6))],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

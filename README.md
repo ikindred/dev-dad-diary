@@ -585,6 +585,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep126 (#26, voice mode as a ten-minute tutor) | `learnq`, `waveicon`, `tutorsay`, `hushmode`, `recapflip` |
 | ep127 (#27, one WFH day on three Claude tools) | `grabhand`, `dayclock`, `lidrule`, `planbadge`, `reviewgate` |
 | ep128 (#28, Claude memory: kitchen rules once, tomorrow's ulam every night) | `retypestack`, `remembernote`, `nightask`, `memtopics`, `memoff` |
+| ep129 (#29, Claude dictation in Tagalog: tomorrow's errands, one list for two) | `tlclaim`, `langpick`, `kyramic`, `hatilist`, `micwave` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2583,6 +2584,78 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 ```json
 {"id": "skip", "type": "memoff", "head": "Memory *skips these*", "nots": [{"icon": "🩺", "text": "Health, like allergies", "tag": "default"},
  {"icon": "🪪", "text": "Gov't ID numbers", "tag": "never"}], "switch": "Memory", "tip": "Before your first message", "captions": ["Skips.", "Memory off."]}
+```
+
+#### `tlclaim`: a bold-number hook; a big number counts up over its unit, dictated words drop into a chat box beside a pulsing mic, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 28 characters (`*teal*`, `_coral_`). |
+| `from`, `big` | The number counts from `from` (optional, default 0) to `big` (up to 4 characters) at 0.4 s for 1.4 s. |
+| `unit` | The label under the number, up to 24 characters. |
+| `words` | 2 to 6 dictated words up to 14 characters (strings or `{"text", "at"}`); the mic's rings pulse while they drop. |
+| `stamp`, `stampAt` | Optional coral stamp, up to 16 characters. |
+
+```json
+{"id": "hook", "type": "tlclaim", "head": "Dictation, *Tagalog na!*", "from": "23", "big": "60", "unit": "dictation languages",
+ "words": ["Bibili", "ng", "lampin"], "stamp": "FREE PLAN", "captions": ["Sixty languages.", "Free plan."]}
+```
+
+#### `langpick`: set the language; path pills with arrows, a settings card whose highlight glides down to the picked language, a check, a tag, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `path` | 2 to 4 pills up to 22 characters (strings or `{"text", "at"}`); the last is teal. |
+| `under` | Optional small heading on the card, up to 24 characters (default `Language`). |
+| `langs`, `pick`, `pickAt` | 3 to 5 rows up to 16 characters; the highlight glides from the first row to `langs[pick]` (not 0) at `pickAt`. |
+| `tag` | Optional amber tag on the picked row, up to 8 characters (e.g. `Beta`). |
+| `chip`, `chipAt` | Optional amber chip under the card, up to 28 characters. |
+
+```json
+{"id": "setup", "type": "langpick", "path": ["Settings", "Voice and dictation", "Language"], "under": "Dictation",
+ "langs": ["English", "…", "Tagalog"], "pick": 2, "tag": "Beta", "chip": "Update the app first", "captions": ["Settings.", "Tagalog."]}
+```
+
+#### `kyramic`: dictation with the baby on one arm; a forearm cradles a swaddled baby girl with a bow, a REC tag and a pulsing mic, the lines write into the field, a magnifier and a "read first" chip, Send
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional REC tag text, up to 24 characters (default `Dictation`). |
+| `baby` | Optional name tag under the baby, up to 12 characters. |
+| `lines` | 2 to 6 dictated lines up to 34 characters, written in from 0.8 s (each min(1.4, 0.05 × length) s). |
+| `check`, `checkAt` | Optional amber chip up to 26 characters; a magnifier glides over the text for 1 s at `checkAt`. |
+| `sendAt` | When the send arrow pops. |
+
+```json
+{"id": "say", "type": "kyramic", "tag": "Dictation · Tagalog", "baby": "Kyra", "lines": ["Gawin mong listahan para bukas:", "bibili ng lampin sa umaga,"],
+ "check": "Read it before Send", "captions": ["Tap the mic.", "Read it first."]}
+```
+
+#### `hatilist`: the reply as a to-do list split for two; a man's column and a woman's column, rows drop in and tick, a screenshot flash and a share strip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | The card title, up to 24 characters. |
+| `left`, `right` | Column names up to 10 characters (left has a man, right a woman). |
+| `rows` | 3 to 6 `{"side": "left" or "right", "time": optional up to 8, "text": up to 18, "at"}`, at most 4 per side. |
+| `share`, `shareAt` | Optional strip up to 30 characters, with a white flash over the card. |
+
+```json
+{"id": "list", "type": "hatilist", "title": "Bukas · sample reply", "left": "Ako", "right": "Misis",
+ "rows": [{"side": "left", "time": "Umaga", "text": "Bumili ng lampin"}, {"side": "right", "text": "Maglaba"}, {"side": "left", "time": "2:00 PM", "text": "Tawag sa kliyente"}],
+ "share": "Screenshot → kay misis", "captions": ["Split for two.", "Screenshot."]}
+```
+
+#### `micwave`: mic vs sound wave; two cards, a teal mic button and a dark sound-wave button whose bars pulse, green chips, an amber note
+
+| Field | Meaning |
+| --- | --- |
+| `mic`, `wave` | `{"title": up to 14, "text": up to 32 (wraps), "chip": optional up to 16}`; the wave card comes in at `waveAt` and its bars pulse for 2.4 s. |
+| `note`, `noteAt` | Optional amber note under both, up to 32 characters. |
+
+```json
+{"id": "icons", "type": "micwave", "mic": {"title": "Mic", "text": "Dictation: you talk, it types", "chip": "✓ Tagalog"},
+ "wave": {"title": "Sound wave", "text": "Voice mode: Claude talks back"}, "note": "Not English? Beta. Read first.", "captions": ["Mic.", "Sound wave."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)
