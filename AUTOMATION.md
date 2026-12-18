@@ -56,8 +56,9 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
    teamwork · milestones & memories · work-from-home parent · learning on the go.
 3. **Research it in official docs** (support.claude.com, claude.com, docs.claude.com, code.claude.com; the other
    tool's own help center; help.openai.com for any ChatGPT claim). Confirm every step a viewer would do: where the
-   button is on mobile, which plan, limits, languages (Claude dictation has no Tagalog: on-screen dictated words are
-   English). Say "Works in Claude or ChatGPT" only if both are confirmed. If a step can't be confirmed, change the
+   button is on mobile, which plan, limits, languages (Claude dictation and voice mode
+   support Tagalog since 2026-12-17, in beta, so dictated words on screen may be Tagalog or English; the docs don't confirm
+   mixed Taglish in one dictation, so don't claim it; the launch episode is queue row F1, so other runs don't make it). Say "Works in Claude or ChatGPT" only if both are confirmed. If a step can't be confirmed, change the
    hack or pick another topic.
 4. **Pick a hook style that differs from the last two episodes** (read their first scene and the "Hook" line in
    their briefs). Don't default to "I'm exhausted / here's my problem": ep101–ep103 all opened that way. Rotate:

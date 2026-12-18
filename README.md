@@ -952,7 +952,7 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 | Field | Meaning |
 | --- | --- |
-| `lines` | 1 to 5 dictated lines, up to 34 characters each (text or `{"text", "at"}`). English: dictation has no Tagalog. |
+| `lines` | 1 to 5 dictated lines, up to 34 characters each (text or `{"text", "at"}`). English or Tagalog (dictation supports Tagalog, in beta, since 2026-12-17). |
 | `app` | Optional window title, up to 20 characters (default `Claude`). |
 | `chip` | Optional chip in the night sky, up to 22 characters. |
 | `micAt`, `sendAt` | When the mic is tapped and when the send arrow is pressed. |
@@ -997,7 +997,7 @@ Every item below takes an optional `at` beat; without one the items spread acros
 
 | Field | Meaning |
 | --- | --- |
-| `lines` | 1 to 5 dictated lines, up to 34 characters each (text or `{"text", "at"}`); the last one is the ask (amber). English: dictation has no Tagalog. |
+| `lines` | 1 to 5 dictated lines, up to 34 characters each (text or `{"text", "at"}`); the last one is the ask (amber). English or Tagalog (dictation supports Tagalog, in beta, since 2026-12-17). |
 | `app` | Optional phone title, up to 20 characters (default `Claude`). |
 | `chip` | Optional chip beside the sun, up to 22 characters. |
 | `safe` | Optional safety chip under the baby, up to 26 characters; `safeAt` sets when. |
@@ -1137,7 +1137,7 @@ Every item below takes an optional `at` beat; without one the items spread acros
 | Field | Meaning |
 | --- | --- |
 | `ask` | 1 to 4 lines, up to 32 characters each, shown in amber first (the request). Strings or `{"text", "at"}`. |
-| `lines` | 1 to 4 lines, up to 32 characters each (the dictated list). Dictation has no Tagalog: keep them English. Keep `ask` plus `lines` to 7 so the phone holds them. |
+| `lines` | 1 to 4 lines, up to 32 characters each (the dictated list). English or Tagalog (dictation supports Tagalog, in beta, since 2026-12-17). Keep `ask` plus `lines` to 7 so the phone holds them. |
 | `micAt`, `sendAt` | When the mic is tapped and when Send is pressed. |
 | `app` | Optional phone title, up to 20 characters (default `Claude`). |
 | `chip` | Optional time chip in the room, up to 22 characters. |
@@ -1198,7 +1198,7 @@ Every item below takes an optional `at` beat; without one the items spread acros
 | Field | Meaning |
 | --- | --- |
 | `ask` | 1 to 5 lines, up to 32 characters each, in amber (the request). Strings or `{"text", "at"}`. |
-| `lines` | 1 to 4 lines, up to 32 characters each (the details). Dictation has no Tagalog: keep them English. `ask` plus `lines` at most 7. |
+| `lines` | 1 to 4 lines, up to 32 characters each (the details). English or Tagalog (dictation supports Tagalog, in beta, since 2026-12-17). `ask` plus `lines` at most 7. |
 | `micAt`, `sendAt` | When the mic is tapped and when Send is pressed. |
 | `app` | Optional phone title, up to 20 characters (default `Claude`). |
 | `chip` | Optional time chip in the room, up to 22 characters. |

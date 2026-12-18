@@ -21,7 +21,7 @@ empty or unreadable; add the topic to state/topics.md; commit; push to main.
 
 Hard rules: the hack must work on a free plan from a phone with no coding, confirmed in official docs, and reviewed by
 the separate agent; no medical topics; no next-episode tease; balanced Taglish (~50/50 English and Tagalog, web addresses spoken as "dot", never "tuldok") narration at most ~1,100 characters ending with
-a comment question and "And follow the diary."; on-screen dictated words in English; Kindred's daughter Kyra is a girl
+a comment question and "And follow the diary."; on-screen dictated words in English or Tagalog; Kindred's daughter Kyra is a girl
 (she/her), the mom is drawn as a woman; prices are estimates; never claim results like "fair", speed or accuracy that
 the docs don't back. If any gate fails and you can't fix it, push nothing.
 
