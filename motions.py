@@ -192,6 +192,21 @@ def _dayclock(s, L):
     return ats, (k, k + sum(durs) + 0.05 * (len(durs) - 1), sum(len(text_of(x)) for x in task))
 
 
+def _adh28_typed(lines, start=0.4):
+    """ep128 ADH28_type: lines wipe in one after another from start, each min(0.6, 0.025*len) + 0.05 apart. -> (start, end, chars), end."""
+    durs = [min(0.6, 0.025 * len(text_of(x))) for x in lines]
+    end = start + sum(durs) + 0.05 * len(durs)
+    return (start, end - 0.05, sum(len(text_of(x)) for x in lines)), end
+
+
+def _remembernote_rules(s, L):
+    """remembernote: each rule row writes in for 0.45 s at max(sent + 0.4 + i*0.15, itemAt 0.4, 0.6); sent = typed end + 0.5."""
+    _, end = _adh28_typed(items(s, "prompt"))
+    sent = end + 0.5
+    R = items(s, "rules")
+    return [(a, a + 0.45) for a in (max(sent + 0.4 + i * 0.15, item_at(x, L, i, len(R), 0.4, 0.6)) for i, x in enumerate(R))]
+
+
 # ---- per-component timing helpers (template formulas) ----
 
 def _voicenote_rec(s, L):
@@ -970,6 +985,18 @@ SOUND_MOTIONS = {
     "planbadge": [M("draw", "strike", lambda s, L: (num(s, "crossAt", L * 0.5), num(s, "crossAt", L * 0.5) + 0.4) if s.get("cross") else [])],
     # reviewgate: each gate's review bar fills from its beat + 0.3 for 0.7 s (itemAt 0.6, 0.6)
     "reviewgate": [M("fill", "bars", lambda s, L: [(a + 0.3, a + 1.0) for a in _item_ats(s, L, "gates", 0.6, 0.6)])],
+    # ---- ep128 (Claude memory: kitchen rules once): retypestack, remembernote, nightask, memtopics, memoff ----
+    # retypestack: rows and the stamp are beats (pops, stamp); nothing moves on its own
+    "retypestack": [],
+    # remembernote: the prompt types into the box from 0.4 s; each rule row is written in (0.45 s)
+    "remembernote": [M("typing", "prompt", lambda s, L: _adh28_typed(items(s, "prompt"))[0]),
+                     M("draw", "rules", _remembernote_rules)],
+    # nightask: the prompt types into the new-chat box from 0.4 s (the moon wobble is an idle loop)
+    "nightask": [M("typing", "prompt", lambda s, L: _adh28_typed(items(s, "prompt"))[0])],
+    # memtopics: the coral strike draws through lines[strike] for 0.4 s at sayAt + 0.6
+    "memtopics": [M("draw", "strike", lambda s, L: (num(s, "sayAt", L * 0.7) + 0.6, num(s, "sayAt", L * 0.7) + 1.0) if s.get("say") and isinstance(s.get("strike"), int) else [])],
+    # memoff: rows, the sheet and the switch flip are beats; nothing moves on its own
+    "memoff": [],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

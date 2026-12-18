@@ -584,6 +584,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep125 (#25, Notion connector: a shared family page) | `askloop`, `nlinkset`, `famprompt`, `pagebuild`, `shareedit` |
 | ep126 (#26, voice mode as a ten-minute tutor) | `learnq`, `waveicon`, `tutorsay`, `hushmode`, `recapflip` |
 | ep127 (#27, one WFH day on three Claude tools) | `grabhand`, `dayclock`, `lidrule`, `planbadge`, `reviewgate` |
+| ep128 (#28, Claude memory: kitchen rules once, tomorrow's ulam every night) | `retypestack`, `remembernote`, `nightask`, `memtopics`, `memoff` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2506,6 +2507,82 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 {"id": "review", "type": "reviewgate", "head": "Claude drafts. *I review.*",
  "gates": [{"from": "Reply draft", "act": "Approve", "at": "c0"}, {"from": "New branch", "act": "Create PR", "at": "c1"}],
  "chip": "Check Changes before Create PR", "captions": ["Read, then approve.", "Changes, then Create PR."]}
+```
+
+#### `retypestack`: a myth hook; the same message bubble lands night after night beside night labels, the older rows fade, a coral stamp slams across
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 28 characters (`*teal*`, `_coral_`). |
+| `msg` | The repeated message in every bubble, up to 30 characters. |
+| `nights` | 2 to 4 night labels up to 10 characters (strings or `{"text", "at"}`). |
+| `stamp`, `stampAt` | Optional coral stamp across the pile, up to 20 characters; the rows dim. |
+
+```json
+{"id": "hook", "type": "retypestack", "head": "Same message, *every night?*", "msg": "2 kami, ₱500, no ampalaya…",
+ "nights": ["Night 1", "Night 2", "Night 3"], "stamp": "SAY IT ONCE", "captions": ["Same message?", "Say it once."]}
+```
+
+#### `remembernote`: tell Claude once; the prompt types into a message box and sends, a "Claude's memory" notebook writes in each rule with a green check; chips
+
+| Field | Meaning |
+| --- | --- |
+| `prompt` | 2 to 4 lines up to 34 characters, typed from 0.4 s, then the send button. |
+| `topic` | The notebook's topic name, up to 24 characters. |
+| `rules` | 3 to 5 `{"icon": up to 4, "text": up to 24, "at"}`; each row writes in for 0.45 s (never before the send). |
+| `chips` | Optional 1 to 2 chips up to 26 characters (strings or `{"text", "at"}`). |
+
+```json
+{"id": "rules", "type": "remembernote", "prompt": ["Remember this: our kitchen rules.", "2 adults, ₱500 a day."], "topic": "Kitchen rules",
+ "rules": [{"icon": "👥", "text": "2 adults"}, {"icon": "💰", "text": "₱500 a day"}, {"icon": "🚫", "text": "No ampalaya"}],
+ "chips": ["✅ Free plan"], "captions": ["Remember this.", "Free plan."]}
+```
+
+#### `nightask`: every night, one line; a dark new-chat box (moon) where the prompt types and sends, a plan card with meal rows, green check pills, a note strip
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional tag on the box, up to 14 characters (default `New chat`). |
+| `prompt` | 1 to 3 lines up to 30 characters, typed from 0.4 s. |
+| `title` | The plan card title, up to 24 characters. |
+| `meals` | 2 to 4 `{"meal": up to 10, "dish": up to 22, "at"}`. |
+| `checks` | Optional 1 to 3 green pills up to 22 characters (strings or `{"text", "at"}`). |
+| `note`, `noteAt` | Optional amber strip, up to 34 characters. |
+
+```json
+{"id": "plan", "type": "nightask", "prompt": ["Plan tomorrow's ulam", "and my palengke list."], "title": "Sample plan · tomorrow",
+ "meals": [{"meal": "Lunch", "dish": "Tinolang manok"}, {"meal": "Dinner", "dish": "Sinigang na bangus"}],
+ "checks": ["✓ No ampalaya"], "note": "Cook chicken and fish all the way", "captions": ["One line.", "Sample plan."]}
+```
+
+#### `memtopics`: where memory lives; path pills with arrows, a Topics list, the first topic's card (lines, pencil, Delete), a chat bubble and a strike through one line
+
+| Field | Meaning |
+| --- | --- |
+| `path` | 2 to 4 pills up to 22 characters (strings or `{"text", "at"}`); the last is teal. |
+| `topics` | 2 to 4 topic names up to 18 characters; the first opens at `openAt`. |
+| `lines` | 2 to 4 lines up to 24 characters in the topic card; the pencil wiggles at `editAt`. |
+| `say`, `sayAt` | Optional amber chat bubble, up to 30 characters. |
+| `strike` | Optional index into `lines`, struck through 0.6 s after `sayAt`. |
+
+```json
+{"id": "topics", "type": "memtopics", "path": ["Settings", "Your Claude", "Claude's memory"], "topics": ["Kitchen rules", "Family"],
+ "lines": ["2 adults", "No ampalaya"], "say": "Forget the ampalaya rule.", "strike": 1, "captions": ["Settings.", "Or tell Claude."]}
+```
+
+#### `memoff`: what memory skips and one chat without it; a card of rows with default/never tags, a "+" sheet whose Memory switch flips off, a tip strip
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 28 characters (`*teal*`, `_coral_`). |
+| `nots` | 2 to 3 `{"icon": up to 4, "text": up to 24, "tag": up to 10, "at"}`; a tag with "never" is coral. |
+| `more` | Optional grey row in the sheet, up to 10 characters (e.g. `More`). |
+| `switch`, `sheetAt`, `switchAt` | The switch row label, up to 12 characters; the sheet rises at `sheetAt`, the switch flips off at `switchAt`. |
+| `tip`, `tipAt` | Optional amber strip, up to 30 characters. |
+
+```json
+{"id": "skip", "type": "memoff", "head": "Memory *skips these*", "nots": [{"icon": "🩺", "text": "Health, like allergies", "tag": "default"},
+ {"icon": "🪪", "text": "Gov't ID numbers", "tag": "never"}], "switch": "Memory", "tip": "Before your first message", "captions": ["Skips.", "Memory off."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

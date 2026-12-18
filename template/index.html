@@ -2570,6 +2570,69 @@
       .rvg-ac { position: absolute; left: 666px; width: 340px; height: 110px; box-sizing: border-box; border: 6px solid var(--ink); border-radius: 55px; background: var(--teal); color: #fff; box-shadow: 6px 8px 0 var(--ink); text-align: center; font-size: 38px; font-weight: 800; line-height: 98px; white-space: nowrap; opacity: 0; }
       .rvg-ok { position: absolute; left: 960px; width: 70px; height: 70px; border: 5px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #5fd38a; text-align: center; font-size: 40px; font-weight: 800; line-height: 60px; opacity: 0; }
       .rvg-chip { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 10px 28px; border: 5px solid var(--ink); border-radius: 28px; background: var(--amber); font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      /* ---------- AI Dad Hack #28 (ep128, Claude memory: kitchen rules once): retypestack, remembernote, nightask, memtopics, memoff ---------- */
+      .rts-hd { position: absolute; left: 20px; right: 20px; top: 300px; text-align: center; font-size: 56px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .rts-hd b.ac { color: var(--teal); } .rts-hd b.it { color: var(--coral); }
+      .rts-row { position: absolute; left: 60px; width: 960px; height: 120px; opacity: 0; }
+      .rts-row .rts-nt { position: absolute; left: 0; top: 32px; padding: 6px 18px; border: 4px solid var(--ink); border-radius: 20px; background: #fff; font-size: 30px; font-weight: 800; white-space: nowrap; }
+      .rts-row .rts-bb { position: absolute; right: 0; top: 0; padding: 22px 30px; border: 6px solid var(--ink); border-radius: 34px 34px 6px 34px; background: var(--amber); box-shadow: 6px 8px 0 var(--ink); font-size: 38px; font-weight: 800; white-space: nowrap; transform-origin: 100% 100%; }
+      .rts-st { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 8px 34px; border: 9px solid var(--coral); border-radius: 22px; background: rgba(255, 253, 246, .95); color: var(--coral); font-size: 64px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 5; }
+      .rmn-box { position: absolute; left: 60px; top: 300px; width: 960px; box-sizing: border-box; padding: 26px 120px 26px 34px; border: 7px solid var(--ink); border-radius: 34px; background: #fff; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .rmn-box .rmn-tx { font-size: 40px; font-weight: 700; line-height: 54px; white-space: nowrap; }
+      .rmn-box .rmn-sd { position: absolute; right: 22px; bottom: 22px; width: 76px; height: 76px; border-radius: 50%; background: var(--coral); color: #fff; font-size: 40px; line-height: 76px; text-align: center; opacity: 0; }
+      .rmn-nb { position: absolute; left: 60px; width: 960px; box-sizing: border-box; padding: 100px 34px 22px 96px; border: 7px solid var(--ink); border-radius: 30px; background: #fff8e1; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .rmn-nb .rmn-mg { position: absolute; left: 66px; top: 0; bottom: 0; width: 4px; background: var(--coral); opacity: .5; }
+      .rmn-nb .rmn-tt { position: absolute; left: 34px; top: 24px; font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .rmn-nb .rmn-tt span { color: var(--teal); }
+      .rmn-rl { position: relative; height: 72px; border-top: 3px dashed #d8cfb8; font-size: 38px; font-weight: 800; line-height: 72px; white-space: nowrap; opacity: 0; }
+      .rmn-rl i { font-style: normal; margin-right: 16px; }
+      .rmn-rl u { position: absolute; right: 0; top: 12px; width: 46px; height: 46px; border: 4px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #5fd38a; text-decoration: none; text-align: center; font-size: 28px; line-height: 38px; opacity: 0; }
+      .rmn-chips { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 20px; }
+      .rmn-chips b { padding: 8px 24px; border: 5px solid var(--ink); border-radius: 28px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .nta-box { position: absolute; left: 60px; top: 300px; width: 960px; box-sizing: border-box; padding: 86px 120px 26px 34px; border: 7px solid var(--ink); border-radius: 34px; background: #1f2a44; color: #fff; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .nta-box .nta-tg { position: absolute; left: 24px; top: 18px; padding: 4px 18px; border-radius: 18px; background: var(--teal); font-size: 30px; font-weight: 800; white-space: nowrap; }
+      .nta-box .nta-mn { position: absolute; right: 30px; top: 10px; font-size: 54px; line-height: 1; }
+      .nta-box .nta-sr { position: absolute; right: 110px; top: 20px; font-size: 30px; line-height: 1; }
+      .nta-box .nta-tx { font-size: 40px; font-weight: 700; line-height: 54px; white-space: nowrap; }
+      .nta-box .nta-sd { position: absolute; right: 22px; bottom: 22px; width: 76px; height: 76px; border-radius: 50%; background: var(--coral); color: #fff; font-size: 40px; line-height: 76px; text-align: center; opacity: 0; }
+      .nta-cd { position: absolute; left: 60px; width: 960px; box-sizing: border-box; padding: 96px 0 18px; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .nta-cd .nta-tt { position: absolute; left: 34px; top: 24px; font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .nta-ml { position: relative; height: 84px; border-top: 4px dashed #b9b3a6; opacity: 0; }
+      .nta-ml .nta-mt { position: absolute; left: 34px; top: 18px; padding: 4px 16px; border: 4px solid var(--ink); border-radius: 18px; background: var(--amber); font-size: 28px; font-weight: 800; white-space: nowrap; }
+      .nta-ml .nta-ds { position: absolute; left: 260px; top: 16px; font-size: 38px; font-weight: 800; white-space: nowrap; }
+      .nta-ck { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 16px; }
+      .nta-ck b { padding: 6px 18px; border: 4px solid var(--ink); border-radius: 24px; background: #d6f2df; font-size: 30px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .nta-nt { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 10px 26px; border: 5px solid var(--ink); border-radius: 24px; background: var(--amber); font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .mtp-path { position: absolute; left: 20px; right: 20px; top: 300px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+      .mtp-path b { padding: 8px 20px; border: 5px solid var(--ink); border-radius: 26px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .mtp-path b.mtp-last { background: var(--teal); color: #fff; }
+      .mtp-path i { font-style: normal; font-size: 34px; font-weight: 800; color: var(--teal); opacity: 0; }
+      .mtp-ls { position: absolute; left: 40px; top: 420px; width: 400px; box-sizing: border-box; padding: 80px 0 10px; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .mtp-ls .mtp-lh { position: absolute; left: 26px; top: 20px; font-size: 36px; font-weight: 800; white-space: nowrap; }
+      .mtp-tp { position: relative; height: 84px; border-top: 4px dashed #b9b3a6; padding-left: 26px; font-size: 32px; font-weight: 800; line-height: 84px; white-space: nowrap; opacity: 0; }
+      .mtp-cd { position: absolute; left: 470px; top: 420px; width: 570px; box-sizing: border-box; padding: 90px 26px 100px; border: 7px solid var(--ink); border-radius: 30px; background: #fff; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .mtp-cd .mtp-ct { position: absolute; left: 26px; top: 22px; font-size: 36px; font-weight: 800; color: var(--teal); white-space: nowrap; }
+      .mtp-cd .mtp-pen { position: absolute; right: 22px; top: 14px; font-size: 54px; line-height: 1; }
+      .mtp-cd .mtp-del { position: absolute; left: 26px; bottom: 22px; padding: 6px 22px; border: 4px solid var(--coral); border-radius: 22px; background: #fff; color: var(--coral); font-size: 30px; font-weight: 800; white-space: nowrap; }
+      .mtp-ln { position: relative; width: max-content; height: 64px; font-size: 32px; font-weight: 700; line-height: 64px; white-space: nowrap; }
+      .mtp-ln svg { position: absolute; left: -6px; top: 26px; width: calc(100% + 12px); height: 12px; overflow: visible; }
+      .mtp-say { position: absolute; right: 60px; top: 860px; padding: 18px 30px; border: 6px solid var(--ink); border-radius: 34px 34px 6px 34px; background: var(--amber); box-shadow: 6px 8px 0 var(--ink); font-size: 38px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .mof-hd { position: absolute; left: 20px; right: 20px; top: 300px; text-align: center; font-size: 54px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .mof-hd b.ac { color: var(--teal); } .mof-hd b.it { color: var(--coral); }
+      .mof-cd { position: absolute; left: 60px; top: 400px; width: 960px; box-sizing: border-box; padding: 14px 0; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .mof-rw { position: relative; height: 96px; opacity: 0; }
+      .mof-cd > div + div { border-top: 4px dashed #b9b3a6; }
+      .mof-rw i { position: absolute; left: 30px; top: 20px; font-style: normal; font-size: 50px; line-height: 1; }
+      .mof-rw span { position: absolute; left: 110px; top: 24px; font-size: 38px; font-weight: 800; white-space: nowrap; }
+      .mof-rw em { position: absolute; right: 26px; top: 22px; padding: 4px 18px; border: 4px solid var(--ink); border-radius: 20px; background: #fff; font-style: normal; font-size: 28px; font-weight: 800; white-space: nowrap; }
+      .mof-rw em.mof-nv { background: var(--coral); color: #fff; }
+      .mof-sh { position: absolute; left: 190px; top: 770px; width: 700px; box-sizing: border-box; padding: 76px 30px 16px; border: 7px solid var(--ink); border-radius: 34px 34px 18px 18px; background: #fff; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .mof-sh .mof-pl { position: absolute; left: 24px; top: 8px; font-size: 52px; font-weight: 800; line-height: 1; }
+      .mof-sh .mof-mo { height: 66px; border-bottom: 4px dashed #b9b3a6; font-size: 32px; font-weight: 700; line-height: 66px; color: var(--muted); white-space: nowrap; }
+      .mof-sh .mof-sw { position: relative; height: 84px; font-size: 38px; font-weight: 800; line-height: 84px; white-space: nowrap; }
+      .mof-tg { position: absolute; right: 0; top: 15px; width: 104px; height: 54px; border: 4px solid var(--ink); border-radius: 27px; box-sizing: border-box; background: #5fd38a; }
+      .mof-tg u { position: absolute; left: 52px; top: 4px; width: 38px; height: 38px; border: 3px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #fff; }
+      .mof-tip { position: absolute; left: 0; right: 0; top: 1056px; margin: 0 auto; width: max-content; padding: 10px 28px; border: 5px solid var(--ink); border-radius: 26px; background: var(--amber); font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
       /* ---------- AI Dad Hack #25 (ep125, Notion connector: a shared family page): askloop, nlinkset, famprompt, pagebuild, shareedit ---------- */
       .alp-pov { position: absolute; left: 20px; right: 20px; top: 290px; text-align: center; font-size: 48px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .alp-pov b { color: var(--coral); margin-right: 14px; }
@@ -8109,6 +8172,139 @@ __AUDIO__
           tl.to(dr, { backgroundColor: "#d6f2df", duration: 0.25 }, a + 1.45); });
         if (sc.chip) { const ch = part(box, "rvg-chip"); ch.textContent = sc.chip; ch.style.top = (440 + n * 190 + 10) + "px";
           tl.fromTo(ch, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.min(sc.end - 0.6, t + (sc.chipAt ?? L * 0.85))); }
+      };
+
+      // ---------- AI Dad Hack #28 (ep128, Claude memory: kitchen rules once, tomorrow's ulam every night): retypestack, remembernote, nightask, memtopics, memoff ----------
+      // shared: type lines into a holder (before `before`) one after another; returns when the last line is done
+      const ADH28_type = (holder, before, cls, lines, start) => { let a = start;
+        lines.forEach((ln) => { const d = el(cls); d.textContent = itemText(ln); holder.insertBefore(d, before); const dur = Math.min(0.6, 0.025 * itemText(ln).length);
+          tl.fromTo(d, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: dur, ease: "none" }, a); a += dur + 0.05; });
+        return a; };
+      const ADH28_send = (sd, a) => { tl.fromTo(sd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, a + 0.1);
+        tl.fromTo(sd, { scale: 1 }, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, a + 0.45); return a + 0.5; };
+
+      // retypestack: a myth hook; the head line on top; per night a label pill and the same amber message bubble land, the
+      // older rows fade back; a coral stamp slams across the pile (stampAt) and the rows dim
+      BUILD.retypestack = (sc, box, t) => {
+        const L = sc.end - t, N = sc.nights, n = N.length, sAt = t + (sc.stampAt ?? L * 0.7);
+        box.innerHTML = '<div class="rts-hd"></div>' + (sc.stamp ? '<div class="rts-st"></div>' : "");
+        const hd = part(box, "rts-hd"); hd.innerHTML = mk(sc.head);
+        tl.fromTo(hd, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        const rows = N.map((x, i) => { const r = el("rts-row", '<div class="rts-nt"></div><div class="rts-bb"></div>');
+          r.querySelector(".rts-nt").textContent = itemText(x); r.querySelector(".rts-bb").textContent = sc.msg; r.style.top = (420 + i * 140) + "px"; box.appendChild(r);
+          const a = itemAt(x, sc, t, i, n, 0.5, 0.5);
+          tl.fromTo(r, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, a);
+          tl.fromTo(r.querySelector(".rts-bb"), { scale: 0.8 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, a + 0.05);
+          return [r, a]; });
+        rows.forEach(([r], i) => { if (i + 1 < n) tl.to(r, { opacity: 0.55, duration: 0.25 }, rows[i + 1][1] + 0.1); });
+        if (sc.stamp) { const st = part(box, "rts-st"); st.textContent = sc.stamp; st.style.top = (420 + n * 70 - 70) + "px"; slam(st, sAt, -6);
+          rows.forEach(([r]) => tl.to(r, { opacity: 0.3, duration: 0.3 }, sAt + 0.2)); }
+      };
+
+      // remembernote: tell Claude once; the prompt types into a message box line by line and sends; a memory notebook
+      // ("Claude's memory · topic") slides in and each rule row is written in left to right with a green check; chips under it
+      const RMN_ATS = (sc, t, sent) => sc.rules.map((x, i) => Math.max(sent + 0.4 + i * 0.15, itemAt(x, sc, t, i, sc.rules.length, 0.4, 0.6)));
+      BUILD.remembernote = (sc, box, t) => {
+        const L = sc.end - t, P = sc.prompt, R = sc.rules, C = sc.chips || [];
+        box.innerHTML = '<div class="rmn-box"><div class="rmn-sd">➤</div></div><div class="rmn-nb"><div class="rmn-mg"></div><div class="rmn-tt">🧠 Claude\'s memory · <span></span></div></div>'
+          + (C.length ? '<div class="rmn-chips"></div>' : "");
+        const bx = part(box, "rmn-box"), sd = part(box, "rmn-sd"), nb = part(box, "rmn-nb");
+        tl.fromTo(bx, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, t + 0.05);
+        const sent = ADH28_send(sd, ADH28_type(bx, sd, "rmn-tx", P, t + 0.4));
+        const nbTop = 300 + 66 + 54 * P.length + 44; nb.style.top = nbTop + "px"; nb.querySelector(".rmn-tt span").textContent = sc.topic;
+        tl.fromTo(nb, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, sent);
+        const ats = RMN_ATS(sc, t, sent);
+        R.forEach((x, i) => { const r = el("rmn-rl", "<i></i><span></span><u>✓</u>"); r.querySelector("i").textContent = x.icon; r.querySelector("span").textContent = x.text; nb.appendChild(r);
+          tl.fromTo(r, { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power1.out" }, ats[i]);
+          tl.fromTo(r.querySelector("u"), { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, ats[i] + 0.45); });
+        if (C.length) { const cw = part(box, "rmn-chips"); cw.style.top = (nbTop + 136 + 72 * R.length + 30) + "px";
+          C.forEach((x, i) => { const b = document.createElement("b"); b.textContent = itemText(x); cw.appendChild(b);
+            const a = typeof x === "object" && x.at != null ? t + x.at : Math.max(ats[ats.length - 1] + 0.6, t + L * 0.7) + i * 0.4;
+            tl.fromTo(b, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, a); }); }
+      };
+
+      // nightask: every night, one line; a dark new-chat box (tag, moon, star) where the prompt types and sends; a plan card
+      // (title) whose meal rows (amber meal pill, dish) slide in; green check pills pop under it; a note strip (noteAt)
+      BUILD.nightask = (sc, box, t) => {
+        const L = sc.end - t, P = sc.prompt, M = sc.meals, nM = M.length, K = sc.checks || [];
+        box.innerHTML = '<div class="nta-box"><div class="nta-tg"></div><div class="nta-sr">✨</div><div class="nta-mn">🌙</div><div class="nta-sd">➤</div></div>'
+          + '<div class="nta-cd"><div class="nta-tt"></div></div>' + (K.length ? '<div class="nta-ck"></div>' : "") + (sc.note ? '<div class="nta-nt"></div>' : "");
+        const bx = part(box, "nta-box"), sd = part(box, "nta-sd"), cd = part(box, "nta-cd");
+        bx.querySelector(".nta-tg").textContent = sc.tag || "New chat";
+        tl.fromTo(bx, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, t + 0.05);
+        const mn = bx.querySelector(".nta-mn");
+        for (let a = t + 0.8; a < sc.end - 0.6; a += 2.4) tl.fromTo(mn, { rotation: 0 }, { keyframes: { rotation: [-10, 6, 0] }, duration: 0.8, ...NO }, a);
+        const sent = ADH28_send(sd, ADH28_type(bx, sd, "nta-tx", P, t + 0.4));
+        const cTop = 300 + 126 + 54 * P.length + 36; cd.style.top = cTop + "px"; cd.querySelector(".nta-tt").textContent = "🍲 " + sc.title;
+        tl.fromTo(cd, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, sent);
+        let last = sent;
+        M.forEach((m, i) => { const r = el("nta-ml", '<div class="nta-mt"></div><div class="nta-ds"></div>'); r.querySelector(".nta-mt").textContent = m.meal; r.querySelector(".nta-ds").textContent = m.dish; cd.appendChild(r);
+          const a = Math.max(sent + 0.4 + i * 0.15, itemAt(m, sc, t, i, nM, 0.4, 0.55)); last = Math.max(last, a);
+          tl.fromTo(r, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, a); });
+        const bottom = cTop + 128 + 84 * nM;
+        if (K.length) { const kw = part(box, "nta-ck"); kw.style.top = (bottom + 28) + "px";
+          K.forEach((x, i) => { const b = document.createElement("b"); b.textContent = itemText(x); kw.appendChild(b);
+            const a = typeof x === "object" && x.at != null ? t + x.at : last + 0.6 + i * 0.35;
+            tl.fromTo(b, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, a); }); }
+        if (sc.note) { const nt = part(box, "nta-nt"); nt.textContent = sc.note; nt.style.top = (bottom + (K.length ? 108 : 28)) + "px";
+          tl.fromTo(nt, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.min(sc.end - 0.6, t + (sc.noteAt ?? L * 0.85))); }
+      };
+
+      // memtopics: where memory lives; path pills pop in with arrows between them (the last one teal); a Topics list; at
+      // openAt the first topic lights and its card slides in (lines, a pencil, a Delete button); the pencil wiggles at
+      // editAt; a chat bubble (sayAt) and a coral strike draws through lines[strike] 0.6 s later, the line greys out
+      BUILD.memtopics = (sc, box, t) => {
+        const L = sc.end - t, P = sc.path, nP = P.length, oAt = t + (sc.openAt ?? L * 0.35), eAt = t + (sc.editAt ?? oAt - t + 1.2), yAt = t + (sc.sayAt ?? L * 0.7);
+        box.innerHTML = '<div class="mtp-path"></div><div class="mtp-ls"><div class="mtp-lh">Topics</div></div>'
+          + '<div class="mtp-cd"><div class="mtp-ct"></div><div class="mtp-pen">✏️</div><div class="mtp-del">Delete</div></div>' + (sc.say ? '<div class="mtp-say"></div>' : "");
+        const pw = part(box, "mtp-path"), ls = part(box, "mtp-ls"), cd = part(box, "mtp-cd");
+        P.forEach((x, i) => { const a = itemAt(x, sc, t, i, nP, 0.2, 0.3);
+          if (i) { const ar = document.createElement("i"); ar.textContent = "→"; pw.appendChild(ar); tl.fromTo(ar, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25 }, a - 0.1); }
+          const b = document.createElement("b"); b.textContent = itemText(x); if (i === nP - 1) b.className = "mtp-last"; pw.appendChild(b);
+          tl.fromTo(b, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, a); });
+        tl.fromTo(ls, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, oAt - 0.7);
+        const tps = sc.topics.map((x, i) => { const d = el("mtp-tp"); d.textContent = itemText(x) + "  ›"; ls.appendChild(d);
+          tl.fromTo(d, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, oAt - 0.5 + i * 0.12); return d; });
+        tl.to(tps[0], { backgroundColor: "#d7efe9", duration: 0.2 }, oAt);
+        tl.fromTo(tps[0], { scale: 1 }, { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ...NO }, oAt);
+        cd.querySelector(".mtp-ct").textContent = itemText(sc.topics[0]);
+        const lns = sc.lines.map((x) => { const d = el("mtp-ln"); d.textContent = itemText(x); cd.insertBefore(d, cd.querySelector(".mtp-del")); return d; });
+        tl.fromTo(cd, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, oAt + 0.15);
+        const pen = cd.querySelector(".mtp-pen");
+        tl.fromTo(pen, { rotation: 0, scale: 1 }, { keyframes: { rotation: [-18, 14, -10, 0], scale: [1.3, 1.3, 1.1, 1] }, duration: 0.6, ...NO }, eAt);
+        if (sc.say) { const sy = part(box, "mtp-say"); sy.textContent = sc.say;
+          tl.fromTo(sy, { opacity: 0, scale: 0.5, rotation: -4 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.35, ease: "back.out(2.4)" }, yAt);
+          if (Number.isInteger(sc.strike) && lns[sc.strike]) { const ln = lns[sc.strike];
+            ln.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 8 L99 4" stroke="#e2735a" stroke-width="5" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>');
+            tl.to(ln.querySelector("path"), { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, yAt + 0.6);
+            tl.to(ln, { color: "#9a958a", duration: 0.3 }, yAt + 0.9); } }
+      };
+
+      // memoff: what memory skips, and one chat without it; the head line; a card whose rows (icon, text, tag pill; a
+      // "never" tag is coral) slide in; a "+" sheet rises with a More row and a switch row whose green switch flips off at
+      // switchAt; a tip strip (tipAt)
+      BUILD.memoff = (sc, box, t) => {
+        const L = sc.end - t, R = sc.nots, n = R.length, wAt = t + (sc.switchAt ?? L * 0.7), hAt = Math.min(wAt - 0.9, t + (sc.sheetAt ?? L * 0.5)), pAt = t + (sc.tipAt ?? wAt - t + 0.6);
+        box.innerHTML = '<div class="mof-hd"></div><div class="mof-cd"></div>'
+          + '<div class="mof-sh"><div class="mof-pl">+</div>' + (sc.more ? '<div class="mof-mo"></div>' : "") + '<div class="mof-sw"><span></span><div class="mof-tg"><u></u></div></div></div>'
+          + (sc.tip ? '<div class="mof-tip"></div>' : "");
+        const hd = part(box, "mof-hd"), cd = part(box, "mof-cd"), sh = part(box, "mof-sh");
+        hd.innerHTML = mk(sc.head);
+        tl.fromTo(hd, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        tl.fromTo(cd, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, t + 0.2);
+        R.forEach((x, i) => { const r = el("mof-rw", "<i></i><span></span>" + (x.tag ? "<em></em>" : "")); r.querySelector("i").textContent = x.icon; r.querySelector("span").textContent = x.text;
+          if (x.tag) { const em = r.querySelector("em"); em.textContent = x.tag; if (/never/i.test(x.tag)) em.className = "mof-nv"; }
+          cd.appendChild(r); const a = itemAt(x, sc, t, i, n, 0.5, 0.4);
+          tl.fromTo(r, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, a); });
+        if (sc.more) sh.querySelector(".mof-mo").textContent = sc.more + " ›";
+        sh.querySelector(".mof-sw span").textContent = "🧠 " + sc.switch;
+        tl.fromTo(sh, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, hAt);
+        const tg = sh.querySelector(".mof-tg"), kn = tg.querySelector("u");
+        tl.to(kn, { x: -46, duration: 0.25, ease: "power2.inOut" }, wAt);
+        tl.to(tg, { backgroundColor: "#cfcabd", duration: 0.25 }, wAt);
+        tl.fromTo(sh, { scale: 1 }, { scale: 1.03, duration: 0.12, yoyo: true, repeat: 1, ...NO }, wAt);
+        if (sc.tip) { const tp = part(box, "mof-tip"); tp.textContent = sc.tip;
+          tl.fromTo(tp, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.min(sc.end - 0.5, pAt)); }
       };
 
       // ---------- AI Dad Hack #25 (ep125, Notion connector: a shared family page): askloop, nlinkset, famprompt, pagebuild, shareedit ----------

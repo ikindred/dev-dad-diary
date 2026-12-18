@@ -52,6 +52,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "askloop", "nlinkset", "famprompt", "pagebuild", "shareedit",
                "learnq", "waveicon", "tutorsay", "hushmode", "recapflip",
                "grabhand", "dayclock", "lidrule", "planbadge", "reviewgate",
+               "retypestack", "remembernote", "nightask", "memtopics", "memoff",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -323,6 +324,11 @@ REQUIRED = {
     "lidrule": ["left", "right"],
     "planbadge": ["rows"],
     "reviewgate": ["head", "gates"],
+    "retypestack": ["head", "msg", "nights"],
+    "remembernote": ["prompt", "topic", "rules"],
+    "nightask": ["prompt", "title", "meals"],
+    "memtopics": ["path", "topics", "lines"],
+    "memoff": ["head", "nots", "switch"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -397,6 +403,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "lidrule.title": 16, "lidrule.sub": 24, "lidrule.tools": (1, 2), "lidrule.tool": 16, "lidrule.rule": 30,
     "planbadge.title": 22, "planbadge.rows": (2, 4), "planbadge.tool": 16, "planbadge.plans": 26, "planbadge.cross": 14, "planbadge.note": 32,
     "reviewgate.head": 26, "reviewgate.gates": (2, 3), "reviewgate.from": 16, "reviewgate.act": 14, "reviewgate.chip": 30,
+    "retypestack.head": 28, "retypestack.msg": 30, "retypestack.nights": (2, 4), "retypestack.night": 10, "retypestack.stamp": 20,
+    "remembernote.prompt": (2, 4), "remembernote.line": 34, "remembernote.topic": 24, "remembernote.rules": (3, 5),
+    "remembernote.icon": 4, "remembernote.rule": 24, "remembernote.chips": (1, 2), "remembernote.chip": 26,
+    "nightask.prompt": (1, 3), "nightask.line": 30, "nightask.tag": 14, "nightask.title": 24, "nightask.meals": (2, 4),
+    "nightask.meal": 10, "nightask.dish": 22, "nightask.checks": (1, 3), "nightask.check": 22, "nightask.note": 34,
+    "memtopics.path": (2, 4), "memtopics.step": 22, "memtopics.topics": (2, 4), "memtopics.topic": 18,
+    "memtopics.lines": (2, 4), "memtopics.line": 24, "memtopics.say": 30,
+    "memoff.head": 28, "memoff.nots": (2, 3), "memoff.icon": 4, "memoff.text": 24, "memoff.tag": 10,
+    "memoff.switch": 12, "memoff.more": 10, "memoff.tip": 30,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
     "sheetsnap.title": 22, "sheetsnap.rows": (3, 5), "sheetsnap.name": 12, "sheetsnap.due": 8,
@@ -3827,6 +3842,80 @@ def check_reviewgate(scene, c):
     c.text(scene, "chip", "", LIMITS["reviewgate.chip"], required=False)
 
 
+# ---------- AI Dad Hack #28 (ep128, Claude memory: kitchen rules once, tomorrow's ulam every night): retypestack, remembernote, nightask, memtopics, memoff ----------
+def check_retypestack(scene, c):
+    """A myth hook: the head line on top; a chat column where the same long message (msg) lands again each night, one
+    row per night label (nights, 2 to 4, strings or {"text", "at"}); a coral stamp slams across the pile (stamp,
+    stampAt)."""
+    c.text(scene, "head", "", LIMITS["retypestack.head"])
+    c.text(scene, "msg", "", LIMITS["retypestack.msg"])
+    _line_items(c, scene, "nights", LIMITS["retypestack.nights"], LIMITS["retypestack.night"])
+    c.text(scene, "stamp", "", LIMITS["retypestack.stamp"], required=False)
+
+
+def check_remembernote(scene, c):
+    """Tell Claude once: a message box where the prompt types line by line (prompt, 2 to 4 lines) and sends; a memory
+    notebook (topic) whose rule rows {icon, text, at} are written in with a green check each; 1 to 2 chips under it."""
+    _line_items(c, scene, "prompt", LIMITS["remembernote.prompt"], LIMITS["remembernote.line"])
+    c.text(scene, "topic", "", LIMITS["remembernote.topic"])
+    for i, r in enumerate(c.entries(scene, "rules", "", LIMITS["remembernote.rules"])):
+        if not isinstance(r, dict):
+            c.error(f"rules[{i}]", "must be {\"icon\", \"text\", \"at\"}")
+            continue
+        c.text(r, "icon", f"rules[{i}].", LIMITS["remembernote.icon"])
+        c.text(r, "text", f"rules[{i}].", LIMITS["remembernote.rule"])
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["remembernote.chips"], LIMITS["remembernote.chip"])
+
+
+def check_nightask(scene, c):
+    """Every night, one line: a night window (moon, stars) over a new-chat box (tag) where the prompt types (prompt, 1 to
+    3 lines) and sends; a plan card (title) whose meal rows {meal, dish, at} slide in; green check pills {text, at} (checks)
+    and an optional note strip (note, noteAt)."""
+    _line_items(c, scene, "prompt", LIMITS["nightask.prompt"], LIMITS["nightask.line"])
+    c.text(scene, "tag", "", LIMITS["nightask.tag"], required=False)
+    c.text(scene, "title", "", LIMITS["nightask.title"])
+    for i, m in enumerate(c.entries(scene, "meals", "", LIMITS["nightask.meals"])):
+        if not isinstance(m, dict):
+            c.error(f"meals[{i}]", "must be {\"meal\", \"dish\", \"at\"}")
+            continue
+        c.text(m, "meal", f"meals[{i}].", LIMITS["nightask.meal"])
+        c.text(m, "dish", f"meals[{i}].", LIMITS["nightask.dish"])
+    if "checks" in scene:
+        _line_items(c, scene, "checks", LIMITS["nightask.checks"], LIMITS["nightask.check"])
+    c.text(scene, "note", "", LIMITS["nightask.note"], required=False)
+
+
+def check_memtopics(scene, c):
+    """Where memory lives: path pills with arrows (path, 2 to 4, strings or {"text", "at"}); a Topics list (topics); at
+    openAt the first topic lights and its card slides in with lines (lines), an edit pencil that wiggles (editAt) and a
+    Delete button; a chat bubble (say, sayAt) and one line (strike, an index into lines) gets struck through after it."""
+    _line_items(c, scene, "path", LIMITS["memtopics.path"], LIMITS["memtopics.step"])
+    _line_items(c, scene, "topics", LIMITS["memtopics.topics"], LIMITS["memtopics.topic"])
+    _line_items(c, scene, "lines", LIMITS["memtopics.lines"], LIMITS["memtopics.line"])
+    c.text(scene, "say", "", LIMITS["memtopics.say"], required=False)
+    st = scene.get("strike")
+    if st is not None and (not isinstance(st, int) or isinstance(st, bool) or not 0 <= st < len(scene.get("lines") or [])):
+        c.error("strike", "must be the index of one of lines")
+
+
+def check_memoff(scene, c):
+    """What memory skips, and one chat without it: the head line; a card of rows {icon, text, tag, at} (nots, 2 to 3; tag
+    like "default" or "never"); a "+" sheet with an optional More row (more) and a switch row (switch) that flips off at
+    switchAt; an optional tip strip (tip, tipAt)."""
+    c.text(scene, "head", "", LIMITS["memoff.head"])
+    for i, r in enumerate(c.entries(scene, "nots", "", LIMITS["memoff.nots"])):
+        if not isinstance(r, dict):
+            c.error(f"nots[{i}]", "must be {\"icon\", \"text\", \"tag\", \"at\"}")
+            continue
+        c.text(r, "icon", f"nots[{i}].", LIMITS["memoff.icon"])
+        c.text(r, "text", f"nots[{i}].", LIMITS["memoff.text"])
+        c.text(r, "tag", f"nots[{i}].", LIMITS["memoff.tag"], required=False)
+    c.text(scene, "switch", "", LIMITS["memoff.switch"])
+    c.text(scene, "more", "", LIMITS["memoff.more"], required=False)
+    c.text(scene, "tip", "", LIMITS["memoff.tip"], required=False)
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -4202,6 +4291,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "billq": check_billq, "billprompt": check_billprompt, "boardbuild": check_boardbuild, "pinhome": check_pinhome, "wgtcatch": check_wgtcatch,
           "learnq": check_learnq, "waveicon": check_waveicon, "tutorsay": check_tutorsay, "hushmode": check_hushmode, "recapflip": check_recapflip,
           "grabhand": check_grabhand, "dayclock": check_dayclock, "lidrule": check_lidrule, "planbadge": check_planbadge, "reviewgate": check_reviewgate,
+          "retypestack": check_retypestack, "remembernote": check_remembernote, "nightask": check_nightask, "memtopics": check_memtopics, "memoff": check_memoff,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

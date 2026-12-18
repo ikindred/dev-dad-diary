@@ -1,0 +1,532 @@
+{
+  "number": 128,
+  "title": "AI Dad Hack #28: Tell Claude your kitchen rules once, then plan tomorrow's ulam in one line",
+  "series": "adh",
+  "seriesNumber": 28,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Say it once. *Claude remembers.*",
+    "note": "Claude memory, Free plan"
+  },
+  "caption": "Every night I re-typed the same thing: two of us, the budget, no ampalaya. Now I told Claude once, and every night one line plans tomorrow's ulam and palengke list. Claude memory, Free plan, Claude app.\n\nPrompt:\n\"Remember this: our kitchen rules. 2 adults, ₱500 a day, no ampalaya, 30 min max.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "retypestack",
+      "head": "Same message, *every night?*",
+      "msg": "2 kami, ₱500, no ampalaya…",
+      "nights": [
+        {
+          "text": "Night 1",
+          "at": 0.6
+        },
+        {
+          "text": "Night 2",
+          "at": 1.6
+        },
+        {
+          "text": "Night 3",
+          "at": 2.6
+        },
+        {
+          "text": "Night 4",
+          "at": 3.6
+        }
+      ],
+      "stamp": "SAY IT ONCE",
+      "stampAt": "c1+0.4",
+      "captions": [
+        {
+          "say": "[playful] Gabi-gabi, tina-type mo ulit kay Claude: dalawa kami, five hundred pesos a day, walang ampalaya.",
+          "show": "Gabi-gabi, *same message ulit?*"
+        },
+        {
+          "say": "Mali 'yan. Sabihin mo lang once, at tatandaan ni Claude.",
+          "show": "Say it *once.* Claude remembers."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "remembernote",
+      "transition": "fade",
+      "prompt": [
+        "Remember this: our kitchen rules.",
+        "2 adults, ₱500 a day,",
+        "no ampalaya, 30 min max."
+      ],
+      "topic": "Kitchen rules",
+      "rules": [
+        {
+          "icon": "👥",
+          "text": "2 adults",
+          "at": "c0+4.4"
+        },
+        {
+          "icon": "💰",
+          "text": "₱500 a day",
+          "at": "c0+5.2"
+        },
+        {
+          "icon": "🚫",
+          "text": "No ampalaya",
+          "at": "c0+6.0"
+        },
+        {
+          "icon": "⏱️",
+          "text": "30 min max to cook",
+          "at": "c0+6.8"
+        }
+      ],
+      "chips": [
+        {
+          "text": "✅ Free plan",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "🧠 On by default",
+          "at": "c1+0.9"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Sa Claude app, type: remember this, our kitchen rules. Tapos ilista mo: ilang tao, budget, ulam na ayaw ninyo, at thirty minutes max sa pagluluto.",
+          "show": "*Remember this:* your kitchen rules."
+        },
+        {
+          "say": "Memory is on by default, kahit sa Free plan. I-update lang ang app.",
+          "show": "Memory: *on by default, Free plan.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.4"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+4.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "nightask",
+      "transition": "fade",
+      "tag": "New chat",
+      "prompt": [
+        "Plan tomorrow's ulam",
+        "and my palengke list."
+      ],
+      "title": "Sample plan · tomorrow",
+      "meals": [
+        {
+          "meal": "Breakfast",
+          "dish": "Sinangag at itlog",
+          "at": "c1+0.1"
+        },
+        {
+          "meal": "Lunch",
+          "dish": "Tinolang manok",
+          "at": "c1+0.7"
+        },
+        {
+          "meal": "Dinner",
+          "dish": "Sinigang na bangus",
+          "at": "c1+1.3"
+        }
+      ],
+      "checks": [
+        {
+          "text": "✓ No ampalaya",
+          "at": "c1+2.0"
+        },
+        {
+          "text": "✓ Within ₱500 (est.)",
+          "at": "c1+2.7"
+        }
+      ],
+      "note": "Cook chicken and fish all the way",
+      "noteAt": "c2+0.2",
+      "captions": [
+        {
+          "say": "Tapos every night, bagong chat, isang linya lang: plan tomorrow's ulam and my palengke list.",
+          "show": "New chat: *plan tomorrow's ulam.*"
+        },
+        {
+          "say": "Kaya na niyang gamitin ang rules mo: walang ampalaya, pasok sa budget.",
+          "show": "It *can use your rules.* Sample plan."
+        },
+        {
+          "say": "Basahin mo pa rin bago mamalengke; estimates lang ang presyo.",
+          "show": "Read it first. *Prices are estimates.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "topics",
+      "type": "memtopics",
+      "transition": "fade",
+      "path": [
+        {
+          "text": "Settings",
+          "at": "c0+1.6"
+        },
+        {
+          "text": "Your Claude",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Claude's memory",
+          "at": "c0+3.8"
+        }
+      ],
+      "topics": [
+        "Kitchen rules",
+        "Family",
+        "Work"
+      ],
+      "openAt": "c0+4.6",
+      "lines": [
+        "2 adults",
+        "₱500 a day",
+        "No ampalaya"
+      ],
+      "editAt": "c1+1.4",
+      "say": "Forget the ampalaya rule.",
+      "sayAt": "c1+3.6",
+      "strike": 2,
+      "captions": [
+        {
+          "say": "Para makita ang naaalala niya: Settings, Your Claude, then Open sa tabi ng Claude's memory.",
+          "show": "Settings → Your Claude → *Claude's memory.*"
+        },
+        {
+          "say": "Tap a topic, then the edit icon para baguhin. O sabihin lang sa chat: forget the ampalaya rule.",
+          "show": "Edit it, *or tell Claude to forget.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.6"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "skip",
+      "type": "memoff",
+      "transition": "fade",
+      "head": "Memory *skips these*",
+      "nots": [
+        {
+          "icon": "🩺",
+          "text": "Health, like allergies",
+          "tag": "default",
+          "at": "c0+0.4"
+        },
+        {
+          "icon": "🪪",
+          "text": "Gov't ID numbers",
+          "tag": "never",
+          "at": "c0+3.6"
+        },
+        {
+          "icon": "💳",
+          "text": "Account numbers",
+          "tag": "never",
+          "at": "c0+4.4"
+        }
+      ],
+      "more": "More",
+      "switch": "Memory",
+      "sheetAt": "c1+0.4",
+      "switchAt": "c1+3.4",
+      "tip": "Before your first message",
+      "tipAt": "c1+4.2",
+      "captions": [
+        {
+          "say": "Health info like allergies, hindi sine-save by default, kaya sabihin mo 'yan sa mismong chat.",
+          "show": "Allergies? *Say them in the chat.*"
+        },
+        {
+          "say": "At kung ayaw mong gamitin o i-save ng memory ang isang chat: bago mag-send, tap plus, then turn off Memory.",
+          "show": "One chat, no memory: *+ → Memory off.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the ulam your house won't eat."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong ulam ang bawal sa bahay ninyo?",
+          "show": "*Comment the ulam your house won't eat.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-18",
+    "worksIn": "Claude app on iOS and Android (also web and desktop), every plan including Free: memory is on by default for Free, Pro, Max and Ultra (update the app to the latest version); say \"remember this\" to save something directly; view and edit in Settings > Your Claude > Open next to Claude's memory > Topics (edit icon or Delete), or tell Claude in a chat to remember, change or forget; turn memory off for one chat with + > Memory switch (under More in some versions) before the first message",
+    "sources": [
+      {
+        "title": "Claude help: Use Claude's chat search and memory to build on previous context (memory on by default for Free, Pro, Max and Ultra on the web, Claude Desktop and Claude Mobile, latest app version; Claude saves memory as individual topics as you chat, and you can tell Claude to \"remember this\"; mention a change and your next conversation already knows; Settings > Your Claude > Open next to Claude's memory, Topics, edit icon, Delete; tell Claude to remember, change or forget and it applies to your next conversation; health and other sensitive topics are not stored by default; government ID numbers and financial account numbers are never saved; Claude Mobile: start a new chat, tap + next to the message box, turn off the Memory switch, under More in some versions, before the first message; searching past chats is paid plans only)",
+        "url": "https://support.claude.com/en/articles/11817273"
+      }
+    ],
+    "claims": [
+      "Memory is on by default on the Free plan (and Pro, Max, Ultra) in the Claude mobile app (latest version), web and desktop",
+      "You can tell Claude \"remember this\" to save something directly; Claude saves memory as topics as you chat",
+      "In a new chat, Claude can use what it remembered (the docs: mention a change and your next conversation already knows; updates apply to your next conversation); the automatic relevance lookup ('How Claude finds relevant memory') is rolling out on Pro, Max and Ultra only, so on Free the wording is 'can use', not 'always uses'",
+      "Settings > Your Claude > Open next to Claude's memory lists everything under Topics; select a topic, edit icon to change it, Delete to remove it; the doc gives this path without a separate mobile layout (it lists Settings > Capabilities on Claude Mobile only for the chat search toggle), so the pinned comment also points to the claude.ai settings",
+      "You can also tell Claude in a chat to remember, change or forget something",
+      "Health topics (e.g. allergies) are not stored in memory by default (an opt-in setting exists); government ID numbers and financial account numbers are never saved",
+      "On Claude Mobile you turn memory off for one chat with + next to the message box, the Memory switch (under More in some versions), before the first message",
+      "The rules, budget, meal plan and checks on screen are a sample the viewer writes; prices are estimates; the plan is read before going to the palengke",
+      "Not claimed: searching past chats (paid only), that memory is always used, plan quality, prices, ChatGPT, Tagalog dictation"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-18",
+      "result": "CONFIRMED WITH FIXES (applied). Separate subagent checked every claim against Claude help 11817273 (memory on by default for Free, Pro, Max, Ultra on web, Desktop and Mobile, latest app; 'remember this' saves directly; mention a change and your next conversation already knows; remember, change or forget from a chat; Settings > Your Claude > Open next to Claude's memory, Topics, edit icon, Delete; health not stored by default; government ID and financial account numbers never saved; Claude Mobile + > Memory switch, under More in some versions, before the first message). Fixes applied: 'Gamit na niya ang rules' / 'It uses your rules' softened to 'Kaya na niyang gamitin' / 'It can use your rules' (the automatic relevance lookup rolls out on paid plans only); the memory-off line now says the chat isn't used or saved to memory (it stays in chat history); Tagalog fixes in the rules line ('ulam na ayaw ninyo', 'sa pagluluto'); added 'I-update lang ang app'; claims 2 and 3 annotated. Script check passes: no digits or URLs spoken, ~50/50 Taglish, three takeaways, comment question then And follow the diary., caption story 202 characters with the exact on-screen prompt, prices labeled estimates."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook+0.6", 0.4],
+    ["pop", "hook+1.6", 0.4],
+    ["pop", "hook+2.6", 0.4],
+    ["pop", "hook+3.6", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c1+0.4", 0.5],
+    ["whoosh", "rules-0.15", 0.3],
+    ["pop", "rules+0.2", 0.4],
+    ["key", "rules.c0+0.27", 0.45],
+    ["key", "rules.c0+0.35", 0.45],
+    ["key", "rules.c0+0.43", 0.45],
+    ["key", "rules.c0+0.62", 0.45],
+    ["key", "rules.c0+0.7", 0.45],
+    ["key", "rules.c0+0.79", 0.45],
+    ["key", "rules.c0+0.97", 0.45],
+    ["key", "rules.c0+1.03", 0.45],
+    ["key", "rules.c0+1.14", 0.45],
+    ["key", "rules.c0+1.3", 0.45],
+    ["key", "rules.c0+1.4", 0.45],
+    ["key", "rules.c0+1.48", 0.45],
+    ["key", "rules.c0+1.65", 0.45],
+    ["key", "rules.c0+1.73", 0.45],
+    ["key", "rules.c0+1.82", 0.45],
+    ["key", "rules.c0+2.01", 0.45],
+    ["pop", "rules.c0+4.4", 0.4],
+    ["pop", "rules.c0+5.2", 0.4],
+    ["pop", "rules.c0+6", 0.4],
+    ["pop", "rules.c0+6.8", 0.4],
+    ["pop", "rules.c1", 0.4],
+    ["pop", "rules.c1+0.2", 0.4],
+    ["pop", "rules.c1+0.9", 0.4],
+    ["whoosh", "plan-0.15", 0.3],
+    ["pop", "plan+0.2", 0.4],
+    ["key", "plan.c0+0.26", 0.45],
+    ["key", "plan.c0+0.34", 0.45],
+    ["key", "plan.c0+0.44", 0.45],
+    ["key", "plan.c0+0.62", 0.45],
+    ["key", "plan.c0+0.7", 0.45],
+    ["key", "plan.c0+0.79", 0.45],
+    ["key", "plan.c0+0.99", 0.45],
+    ["key", "plan.c0+1.06", 0.45],
+    ["key", "plan.c0+1.17", 0.45],
+    ["pop", "plan.c1", 0.4],
+    ["pop", "plan.c1+0.1", 0.4],
+    ["pop", "plan.c1+0.7", 0.4],
+    ["pop", "plan.c1+1.3", 0.4],
+    ["pop", "plan.c1+2", 0.4],
+    ["pop", "plan.c1+2.7", 0.4],
+    ["pop", "plan.c2", 0.4],
+    ["ding", "plan.c2+0.2", 0.3],
+    ["whoosh", "topics-0.15", 0.3],
+    ["pop", "topics+0.2", 0.4],
+    ["pop", "topics.c0+1.6", 0.4],
+    ["pop", "topics.c0+2.6", 0.4],
+    ["pop", "topics.c0+3.8", 0.4],
+    ["pop", "topics.c0+4.6", 0.4],
+    ["pop", "topics.c1", 0.4],
+    ["page", "topics.c1+1.4", 0.3],
+    ["pop", "topics.c1+3.6", 0.4],
+    ["scribble-short", "topics.c1+4.2", 0.3],
+    ["whoosh", "skip-0.15", 0.3],
+    ["pop", "skip+0.2", 0.4],
+    ["pop", "skip.c0+0.4", 0.4],
+    ["pop", "skip.c0+3.6", 0.4],
+    ["pop", "skip.c0+4.4", 0.4],
+    ["pop", "skip.c1", 0.4],
+    ["pop", "skip.c1+0.4", 0.4],
+    ["pop", "skip.c1+3.4", 0.4],
+    ["pop", "skip.c1+4.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}
