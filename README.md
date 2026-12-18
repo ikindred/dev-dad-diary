@@ -27,7 +27,7 @@ episodes/epNN/episode.json  --push-->  build workflow  -->  Telegram: video + re
   actually talk). Pick one per episode and say which in the brief. For Taglish, write the spoken text the way it
   should be said, and use `{"say": ..., "show": ...}` captions when the on-screen spelling should differ from the
   spoken one. Voice model: ElevenLabs `eleven_multilingual_v2`.
-  Taglish here means English-leading, about 80/20. Say web addresses in English words: `{"say": "claude dot ai",
+  Taglish here means balanced, about 50/50 English and Tagalog (Kindred, 2026-12-18). Say web addresses in English words: `{"say": "claude dot ai",
   "show": "claude.ai"}`. A bare "claude.ai" in spoken text gets read as "claude tuldok ai".
 - **Audio tags.** Minimal and natural, the way ElevenLabs uses them: about 3 to 5 per film, at most one per scene,
   a different one each time, and only plain reactions such as `[sighs]`, `[thoughtful]`, `[chuckles]`, `[laughs]`,

@@ -38,7 +38,7 @@ rejects hosts outside HEALTH_HOSTS (if hopkinsmedicine.org isn't there, add it a
 drop it). Claim only what the sources say; if two differ, use the more cautious one. Claims table in briefs/epNNN.md
 and "verified" in episode.json ("pediaReview": "none (light-delivery disclaimer rule applies)").
 
-SHAPE (~45–55 s, 9:16, English-leading Taglish ~80/20, numbers and web addresses as English words ("dot", never "tuldok")): HOOK (vary it) → PROBLEM (dad moment
+SHAPE (~45–55 s, 9:16, balanced Taglish ~50/50, numbers and web addresses as English words ("dot", never "tuldok")): HOOK (vary it) → PROBLEM (dad moment
 with Kyra, she/her; mom drawn as a woman) → LESSON → RED FLAGS (short cards with source chips; "pedia agad") → SOURCES
 ("Hindi hula. Research 'to." + numbered "📚 MGA PINAGBATAYAN · checked MM/YYYY" card + "📌 Links nasa description") →
 CTA (teal "PARA SIGURADO 💛 · Si pedia pa rin ang best na kausap. Iba-iba ang bawat baby. Research ang gabay, pedia ang
@@ -57,4 +57,4 @@ FINAL MESSAGE: episode id and title, the parent question it answers (and where y
 pick"), the main sources, the review verdict, when it posted (Manila time) or why not, or which gate stopped the run
 and why.
 
-Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~80/20 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.
+Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~50/50 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.

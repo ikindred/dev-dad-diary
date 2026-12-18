@@ -22,7 +22,7 @@ rejects hosts outside HEALTH_HOSTS. Claim only what the sources say; if two diff
 table in briefs/epNNN.md and "verified" in episode.json ("pediaReview": "none (light-delivery disclaimer rule
 applies)").
 
-Shape (~45–55 s, 9:16, English-leading Taglish ~80/20, numbers and web addresses as English words ("dot", never "tuldok")): HOOK (vary it) → PROBLEM (dad moment with Kyra,
+Shape (~45–55 s, 9:16, balanced Taglish ~50/50, numbers and web addresses as English words ("dot", never "tuldok")): HOOK (vary it) → PROBLEM (dad moment with Kyra,
 she/her; mom drawn as a woman) → LESSON → RED FLAGS (cards with source chips; "pedia agad") → SOURCES ("Hindi hula.
 Research 'to." + references card + "📌 Links nasa description") → CTA (teal "PARA SIGURADO 💛" pedia card + "Anong baby
 thing ang gusto mong ma-explain next?" + logo). Narration says once "Dad research lang 'to, hindi kapalit ng pedia."
@@ -35,4 +35,4 @@ against the sources (apply fixes, drop what it can't confirm, fill verified.revi
 `python3 build.py epNNN --dry` has no warnings; `python3 scripts/frames.py epNNN` and look at every frame. Then add
 the topic to state/dl-topics.md, commit, push, start the build.
 
-Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~80/20 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.
+Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~50/50 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.

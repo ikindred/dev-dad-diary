@@ -14,9 +14,9 @@ unreadable; add the topic to state/topics.md; commit; push; start the build.
 
 Hard rules: the hack must work on a free plan from a phone with no coding (except a queued topic from
 state/queue.md, which may need a paid Claude plan or a coding workflow, said in the caption and narration), confirmed in official docs, and reviewed by
-the separate agent; no medical topics; no next-episode tease; English-leading Taglish (~80/20, web addresses spoken as "dot", never "tuldok") narration at most ~1,100 characters ending with
+the separate agent; no medical topics; no next-episode tease; balanced Taglish (~50/50 English and Tagalog, web addresses spoken as "dot", never "tuldok") narration at most ~1,100 characters ending with
 a comment question and "And follow the diary."; on-screen dictated words in English; Kindred's daughter Kyra is a girl
 (she/her), the mom is drawn as a woman; prices are estimates; "fair", speed and accuracy are never claimed as results.
 If any gate fails and you can't fix it, push nothing.
 
-Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~80/20 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.
+Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~50/50 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.

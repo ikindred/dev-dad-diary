@@ -35,7 +35,7 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
   List the takeaways in the brief as **Takeaways:**.
 - **Double-check the script before any build.** A separate pass (in scheduled runs, the review subagent; in chat,
   a second read before pushing) reads the full spoken script and captions and fixes: every claim matches its source;
-  each takeaway is stated plainly enough to act on; English-leading Taglish ~80/20 that sounds natural; numbers and
+  each takeaway is stated plainly enough to act on; balanced Taglish ~50/50 that sounds natural; numbers and
   web addresses as English words ("claude dot ai", never "tuldok"); words the voice may mispronounce; she/her for
   Kyra; nothing vague, filler or repeated; comment ask then "Follow the diary". Record it in the brief as
   **Script check:** with what was changed.
@@ -65,7 +65,7 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
    prompt going in, cold open) · a myth or "you're doing it wrong" · a sweet or funny baby moment · a POV line. A
    tired-parent opener is fine now and then, never twice in a row. Write the style as `**Hook:**` in the brief.
 5. **Write the episode** as `episodes/epNNN/episode.json` (next free number from ep103) plus `briefs/epNNN.md`:
-   `"series": "adh"`, next `"seriesNumber"`, `"autoPublish": true`, English-leading Taglish narration (~80/20, numbers and
+   `"series": "adh"`, next `"seriesNumber"`, `"autoPublish": true`, balanced Taglish narration (~50/50 English and Tagalog, numbers and
    web addresses spoken in English words, e.g. "claude dot ai", never "tuldok"; 1–3 natural audio tags), 45–60 s, narration at most ~1,100 characters (ElevenLabs credits). End with a
    specific comment question, then "And follow the diary." No next-episode tease. Caption: one or two short lines,
    then the prompt. Kyra is a girl (she/her); the mom is drawn as a woman (`"look": "woman"` where a type has it).
@@ -114,7 +114,7 @@ One scheduled Claude run a day at **1:57 PM Manila** makes one Dad Lessons episo
    `"verified"` in episode.json.
 4. **Write the episode:** hook (vary it) → dad moment with Kyra (she/her) → lesson (side-by-side when there's a
    confusable term) → red flags with source chips → "Hindi hula. Research 'to." references card → "Para sigurado, si
-   pedia pa rin ang best na kausap" + comment ask + "Follow the diary." English-leading Taglish ~80/20, numbers and web addresses in English words ("dot", never "tuldok"),
+   pedia pa rin ang best na kausap" + comment ask + "Follow the diary." balanced Taglish ~50/50, numbers and web addresses in English words ("dot", never "tuldok"),
    45–55 s, `"autoPublish": true`.
    **Sound effects:** run `python3 scripts/sfx_from_beats.py epNNN --write` once the scenes are final (see step 5 above).
 5. **Fresh components**, separate-agent review, tests, `--dry` with no warnings, `scripts/frames.py` and a look at
