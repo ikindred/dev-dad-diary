@@ -217,15 +217,6 @@ def tagged_ep():
     return ep
 
 
-def test_audio_tag_in_the_opening_scene_warns_and_later_scenes_do_not():
-    tagged = {"captions": [{"say": "[excited] Hello.", "show": "Hello."}]}
-    plain = {"captions": ["Hello."]}
-    first = build.episode_warnings({"scenes": [{"id": "a", **tagged}, {"id": "b", **plain}]})
-    later = build.episode_warnings({"scenes": [{"id": "a", **plain}, {"id": "b", **tagged}]})
-    assert any("opening scene" in w for w in first)
-    assert not any("opening scene" in w for w in later)
-
-
 def test_audio_tags_need_v3_and_a_clean_show_text():
     build.check_shape(tagged_ep())
     v2 = {**tagged_ep(), "voiceModel": "eleven_multilingual_v2"}

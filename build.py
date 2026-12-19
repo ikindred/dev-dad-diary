@@ -375,14 +375,12 @@ def silent_motions(resolved):
 
 
 def episode_warnings(ep, resolved=None):
-    """Advice that never blocks: audio tag use (few, none in the opening scene, at most one per scene, varied) and film length."""
+    """Advice that never blocks: audio tag use (3-5 per film, at most one per scene, varied) and film length."""
     warnings, tags, last = [], 0, None
     for scene in ep.get("scenes", []):
         found = [m.group(0).strip() for c in scene.get("captions", []) if not isinstance(c, list)
                  for m in AUDIO_TAG.finditer(spoken(c))]
         tags += len(found)
-        if found and scene is ep["scenes"][0]:
-            warnings.append(f"scene {scene.get('id')}: {found[0]} in the opening scene; start in the plain, natural voice (no tag)")
         if len(found) > 1:
             warnings.append(f"scene {scene.get('id')} has {len(found)} audio tags; keep it to one per scene")
         for tag in found:

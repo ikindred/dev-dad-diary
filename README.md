@@ -29,10 +29,9 @@ episodes/epNN/episode.json  --push-->  build workflow  -->  Telegram: video + re
   spoken one. Voice model: ElevenLabs `eleven_multilingual_v2`.
   Taglish here means balanced, about 50/50 English and Tagalog (Kindred, 2026-12-18). Say web addresses in English words: `{"say": "claude dot ai",
   "show": "claude.ai"}`. A bare "claude.ai" in spoken text gets read as "claude tuldok ai".
-- **Audio tags.** Minimal and natural, the way ElevenLabs uses them: about 1 to 3 per film, at most one per scene,
+- **Audio tags.** Minimal and natural, the way ElevenLabs uses them: about 3 to 5 per film, at most one per scene,
   a different one each time, and only plain reactions such as `[sighs]`, `[thoughtful]`, `[chuckles]`, `[laughs]`,
-  `[clears throat]`. **Never in the opening scene** (Kindred, 2026-12-19): every episode, in every series, starts in his
-  plain, natural voice, with no tag and no hyped "!" in the first spoken line. No stacked directions like `[excited, quick pace]`. The build warns (never fails) when an episode
+  `[clears throat]`. No stacked directions like `[excited, quick pace]`. The build warns (never fails) when an episode
   breaks this, and the warning shows in the Telegram review.
 - **What chat adds.** A chat session (Claude) only adds or edits files under `episodes/` and `briefs/`. It does not
   touch code, workflows, `schedule.json` or `state/`. Only the workflows write `state/` and `published.json`.
