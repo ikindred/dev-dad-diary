@@ -2697,6 +2697,75 @@
       .mof-tg { position: absolute; right: 0; top: 15px; width: 104px; height: 54px; border: 4px solid var(--ink); border-radius: 27px; box-sizing: border-box; background: #5fd38a; }
       .mof-tg u { position: absolute; left: 52px; top: 4px; width: 38px; height: 38px; border: 3px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #fff; }
       .mof-tip { position: absolute; left: 0; right: 0; top: 1056px; margin: 0 auto; width: max-content; padding: 10px 28px; border: 5px solid var(--ink); border-radius: 26px; background: var(--amber); font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      /* ---------- AI Dad Hack #30 (ep130, Claude Docs: the family's Christmas messages): tabdoc, gcflood, docprompt, tabfill, linkshare ---------- */
+      .tbd-hd { position: absolute; left: 20px; right: 20px; top: 300px; text-align: center; font-size: 56px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .tbd-hd b.ac { color: var(--teal); } .tbd-hd b.it { color: var(--coral); }
+      .tbd-doc { position: absolute; left: 80px; top: 410px; width: 920px; height: 580px; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .tbd-tt { position: absolute; left: 40px; top: 30px; font-size: 46px; font-weight: 800; white-space: nowrap; }
+      .tbd-tabs { position: absolute; left: 30px; right: 30px; top: 112px; display: flex; gap: 10px; border-bottom: 5px solid var(--ink); }
+      .tbd-tb { padding: 10px 16px 8px; border: 5px solid var(--ink); border-bottom: none; border-radius: 20px 20px 0 0; background: #f4efe4; font-size: 28px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .tbd-ms { position: absolute; left: 50px; right: 50px; top: 230px; font-family: "Instrument Serif", Georgia, serif; font-size: 62px; font-style: italic; font-weight: 400; line-height: 70px; opacity: 0; }
+      .tbd-ms span { display: block; font-family: "Shantell Sans", sans-serif; font-style: normal; font-size: 34px; color: var(--teal); margin-top: 16px; }
+      .tbd-ln { position: absolute; left: 50px; height: 20px; border-radius: 10px; background: #e7e1d4; }
+      .tbd-par { position: absolute; right: -36px; top: -88px; width: 130px; height: 216px; transform-origin: 50% 0; opacity: 0; }
+      .tbd-par svg { width: 100%; height: 100%; overflow: visible; }
+      .tbd-st { position: absolute; left: 0; right: 0; top: 1040px; margin: 0 auto; width: max-content; padding: 8px 30px; border: 9px solid var(--coral); border-radius: 22px; background: rgba(255, 253, 246, .95); color: var(--coral); font-size: 58px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 5; }
+      .gcf-ph { position: absolute; left: 180px; top: 290px; width: 720px; height: 780px; box-sizing: border-box; border: 8px solid var(--ink); border-radius: 56px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .gcf-hd { position: absolute; left: 0; right: 0; top: 0; height: 90px; display: flex; align-items: center; padding: 0 36px; border-bottom: 5px solid var(--ink); background: #dcebe9; font-size: 36px; font-weight: 800; white-space: nowrap; z-index: 2; }
+      .gcf-in { position: absolute; left: 0; right: 0; top: 95px; }
+      .gcf-bb { position: absolute; left: 26px; max-width: 670px; padding: 12px 24px 14px 104px; border: 5px solid var(--ink); border-radius: 30px; border-top-left-radius: 8px; background: #fff; box-sizing: border-box; opacity: 0; }
+      .gcf-bb i { position: absolute; left: 14px; top: 12px; width: 72px; height: 72px; border: 4px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #ffd9e2; font-style: normal; font-size: 42px; line-height: 64px; text-align: center; }
+      .gcf-bb b { display: block; font-size: 26px; font-weight: 800; color: var(--teal); white-space: nowrap; }
+      .gcf-bb span { display: block; font-size: 32px; font-weight: 800; line-height: 44px; white-space: nowrap; }
+      .gcf-sp { position: absolute; left: 26px; padding: 14px 26px; border: 4px dashed #a9a395; border-radius: 26px; background: #ece7dc; color: #7b7568; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .gcf-fl { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #fff; opacity: 0; z-index: 4; pointer-events: none; }
+      .gcf-cnt { position: absolute; left: 700px; top: 300px; padding: 8px 22px; border: 5px solid var(--ink); border-radius: 28px; background: var(--amber); font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 6; }
+      .gcf-chip { position: absolute; left: 0; right: 0; top: 1100px; margin: 0 auto; width: max-content; padding: 8px 26px; border: 5px solid var(--ink); border-radius: 26px; background: var(--amber); font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .dcp-ph { position: absolute; left: 130px; top: 290px; width: 820px; height: 860px; box-sizing: border-box; border: 8px solid var(--ink); border-radius: 56px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .dcp-hd { height: 84px; display: flex; align-items: center; justify-content: center; border-bottom: 5px solid var(--ink); background: #f4efe4; font-size: 34px; font-weight: 800; }
+      .dcp-hd b { color: var(--coral); margin-right: 10px; }
+      .dcp-q { position: absolute; left: 30px; right: 30px; top: 110px; padding: 18px 26px 10px; border: 5px solid var(--ink); border-radius: 28px; border-top-left-radius: 8px; background: #fff; opacity: 0; }
+      .dcp-q h5 { margin: 0 0 8px; font-size: 28px; font-weight: 800; color: var(--coral); }
+      .dcp-q p { margin: 0 0 10px; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .dcp-mn { position: absolute; left: 30px; top: 150px; width: 380px; border: 5px solid var(--ink); border-radius: 26px; background: #fff; box-shadow: 6px 7px 0 var(--ink); overflow: hidden; opacity: 0; z-index: 3; }
+      .dcp-mn div { height: 76px; padding-left: 30px; font-size: 34px; font-weight: 800; line-height: 76px; white-space: nowrap; border-top: 3px solid #e4dccb; }
+      .dcp-mn div:first-child { border-top: none; }
+      .dcp-cp { position: absolute; left: 24px; right: 24px; bottom: 24px; padding: 18px 22px 90px; border: 5px solid var(--ink); border-radius: 30px; background: #fff; opacity: 0; }
+      .dcp-tr { height: 96px; display: flex; gap: 12px; margin-bottom: 12px; }
+      .dcp-tr u { width: 84px; height: 96px; border: 4px solid var(--ink); border-radius: 14px; box-sizing: border-box; background: linear-gradient(#dcebe9 0 22px, #fff 22px); text-decoration: none; position: relative; opacity: 0; }
+      .dcp-tr u::after { content: ""; position: absolute; left: 10px; right: 18px; top: 36px; height: 10px; border-radius: 5px; background: #cfc8b9; box-shadow: 0 18px 0 #cfc8b9, 8px 36px 0 #cfc8b9; }
+      .dcp-tr em { align-self: center; font-style: normal; font-size: 34px; font-weight: 800; color: var(--teal); opacity: 0; }
+      .dcp-ln { font-family: "JetBrains Mono", monospace; font-size: 29px; font-weight: 700; line-height: 42px; white-space: nowrap; }
+      .dcp-pl { position: absolute; left: 20px; bottom: 16px; width: 64px; height: 64px; border: 4px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #f4efe4; font-size: 44px; font-weight: 800; line-height: 54px; text-align: center; }
+      .dcp-sd { position: absolute; right: 18px; bottom: 16px; width: 68px; height: 68px; border-radius: 50%; background: var(--coral); color: #fff; font-size: 38px; font-weight: 800; line-height: 68px; text-align: center; opacity: 0; }
+      .tbf-doc { position: absolute; left: 40px; top: 300px; width: 1000px; height: 600px; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 10px 12px 0 var(--ink); opacity: 0; }
+      .tbf-tt { position: absolute; left: 36px; top: 26px; font-size: 42px; font-weight: 800; white-space: nowrap; }
+      .tbf-tabs { position: absolute; left: 26px; right: 26px; top: 100px; display: flex; gap: 10px; border-bottom: 5px solid var(--ink); }
+      .tbf-tb { padding: 8px 18px 6px; border: 5px solid var(--ink); border-bottom: none; border-radius: 18px 18px 0 0; background: #f4efe4; font-size: 28px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .tbf-pg { position: absolute; left: 40px; top: 200px; width: 600px; }
+      .tbf-ln { position: absolute; left: 0; font-size: 40px; font-weight: 800; line-height: 56px; white-space: nowrap; }
+      .tbf-cm { position: absolute; left: 670px; top: 196px; width: 290px; box-sizing: border-box; padding: 14px 18px; border: 5px solid var(--ink); border-radius: 22px; background: #fff3c9; box-shadow: 5px 6px 0 var(--ink); opacity: 0; }
+      .tbf-cm h6 { margin: 0 0 6px; font-size: 26px; font-weight: 800; color: var(--coral); }
+      .tbf-cm p { margin: 0; font-size: 28px; font-weight: 700; line-height: 36px; }
+      .tbf-bar { position: absolute; left: 40px; height: 18px; border-radius: 9px; background: #e7e1d4; }
+      .tbf-lens { position: absolute; width: 90px; height: 90px; font-size: 76px; line-height: 90px; text-align: center; opacity: 0; z-index: 4; }
+      .tbf-ck, .tbf-wh { position: absolute; left: 60px; padding: 8px 26px; border: 5px solid var(--ink); border-radius: 26px; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .tbf-ck { top: 940px; background: var(--amber); }
+      .tbf-wh { top: 1030px; background: #dcebe9; }
+      .lks-cd { position: absolute; top: 300px; height: 540px; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 34px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .lks-cd.lks-a { left: 40px; width: 420px; border-radius: 50px; }
+      .lks-cd.lks-b { left: 500px; width: 540px; }
+      .lks-cd h4 { margin: 0; height: 90px; padding-left: 28px; border-bottom: 5px solid var(--ink); background: #f4efe4; font-size: 36px; font-weight: 800; line-height: 90px; white-space: nowrap; }
+      .lks-rw { position: relative; margin: 26px 22px 0; padding: 14px 18px 14px 82px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .lks-rw i { position: absolute; left: 16px; top: 50%; margin-top: -24px; width: 48px; height: 48px; border: 4px solid var(--ink); border-radius: 50%; box-sizing: border-box; font-style: normal; font-size: 28px; line-height: 40px; text-align: center; color: #fff; }
+      .lks-rw.lks-ok i { background: #3fae6a; } .lks-rw.lks-no i { background: var(--coral); }
+      .lks-rw.lks-no { color: #8d877b; }
+      .lks-btn { display: table; margin: 26px 0 0 28px; padding: 10px 30px; border: 5px solid var(--ink); border-radius: 26px; background: var(--teal); color: #fff; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .lks-sh { position: relative; margin: 22px 24px 0; padding: 8px 0; border: 5px solid var(--ink); border-radius: 24px; background: #fff; opacity: 0; }
+      .lks-hl { position: absolute; left: 8px; right: 8px; top: 8px; height: 70px; border: 4px solid var(--teal); border-radius: 18px; box-sizing: border-box; background: #d7efe9; opacity: 0; }
+      .lks-op { position: relative; height: 70px; padding-left: 26px; font-size: 32px; font-weight: 800; line-height: 70px; white-space: nowrap; }
+      .lks-lk { position: absolute; left: 0; right: 0; top: 870px; margin: 0 auto; width: max-content; padding: 10px 30px; border: 5px solid var(--ink); border-radius: 30px; background: #fff; box-shadow: 6px 7px 0 var(--ink); font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .lks-nt { position: absolute; left: 60px; padding: 8px 24px; border: 4px solid var(--ink); border-radius: 24px; background: var(--amber); font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
       /* ---------- AI Dad Hack #29 (ep129, Claude dictation in Tagalog): tlclaim, langpick, kyramic, hatilist, micwave ---------- */
       .tlc-hd { position: absolute; left: 20px; right: 20px; top: 300px; text-align: center; font-size: 56px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .tlc-hd b.ac { color: var(--teal); } .tlc-hd b.it { color: var(--coral); }
@@ -8431,6 +8500,168 @@ __AUDIO__
         tl.fromTo(sh, { scale: 1 }, { scale: 1.03, duration: 0.12, yoyo: true, repeat: 1, ...NO }, wAt);
         if (sc.tip) { const tp = part(box, "mof-tip"); tp.textContent = sc.tip;
           tl.fromTo(tp, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.min(sc.end - 0.5, pAt)); }
+      };
+
+      // ---------- AI Dad Hack #30 (ep130, Claude Docs: the family's Christmas messages, one doc with a tab each): tabdoc, gcflood, docprompt, tabfill, linkshare ----------
+      const TBD_PAROL = '<svg viewBox="0 -40 120 200"><path d="M60 -20 L60 8" stroke="#15191c" stroke-width="4"/>'
+        + '<path d="M50 92 L42 142 M60 84 L60 150 M70 92 L78 142" stroke="#e2735a" stroke-width="7" stroke-linecap="round"/>'
+        + '<path d="M60 6 L72.9 40.2 L109.5 41.9 L80.9 64.8 L90.6 100.1 L60 80 L29.4 100.1 L39.1 64.8 L10.5 41.9 L47.1 40.2 Z" fill="#f7d37a" stroke="#15191c" stroke-width="5" stroke-linejoin="round"/>'
+        + '<circle cx="60" cy="58" r="10" fill="#e2735a" stroke="#15191c" stroke-width="4"/></svg>';
+      // tabdoc: result first; the head line; a doc card (title) with a parol that drops onto its corner and swings, a tab
+      // strip whose tabs pop in; at each tab's beat (itemAt 0.9, 0.6) the tab lights teal and its message writes in for
+      // 0.7 s as a serif quote signed with the name (the previous one fades); a coral stamp (stampAt)
+      BUILD.tabdoc = (sc, box, t) => {
+        const L = sc.end - t, T = sc.tabs, n = T.length, sAt = t + (sc.stampAt ?? L * 0.8);
+        box.innerHTML = '<div class="tbd-hd"></div><div class="tbd-doc"><div class="tbd-par">' + TBD_PAROL + '</div><div class="tbd-tt"></div><div class="tbd-tabs"></div>'
+          + '<i class="tbd-ln" style="top:470px;width:620px"></i><i class="tbd-ln" style="top:508px;width:460px"></i></div>' + (sc.stamp ? '<div class="tbd-st"></div>' : "");
+        const hd = part(box, "tbd-hd"), doc = part(box, "tbd-doc"), tabs = part(box, "tbd-tabs"), par = part(box, "tbd-par");
+        hd.innerHTML = mk(sc.head); part(box, "tbd-tt").textContent = "📄 " + sc.title;
+        tl.fromTo(hd, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        tl.fromTo(doc, { opacity: 0, y: 80, rotation: -2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, t + 0.2);
+        tl.fromTo(par, { opacity: 0, y: -80 }, { opacity: 1, y: 0, duration: 0.5, ease: "bounce.out" }, t + 0.5);
+        for (let a = t + 1.2; a < sc.end - 0.8; a += 2.4) tl.fromTo(par, { rotation: 0 }, { keyframes: { rotation: [-7, 7, 0] }, duration: 1.8, ease: "sine.inOut", ...NO }, a);
+        const ats = T.map((x, i) => itemAt(x, sc, t, i, n, 0.9, 0.6));
+        const tbs = T.map((x, i) => { const b = el("tbd-tb"); b.textContent = x.name; tabs.appendChild(b);
+          tl.fromTo(b, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t + 0.5 + i * 0.12); return b; });
+        T.forEach((x, i) => { const m = el("tbd-ms"); m.textContent = "“" + x.text + "”"; const s = document.createElement("span"); s.textContent = "— " + x.name; m.appendChild(s); doc.appendChild(m);
+          tl.set(m, { opacity: 1 }, ats[i]);
+          tl.fromTo(m, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "none" }, ats[i]);
+          if (i < n - 1) tl.to(m, { opacity: 0, duration: 0.15 }, ats[i + 1] - 0.15);
+          tl.to(tbs[i], { backgroundColor: "#2b8a84", color: "#ffffff", duration: 0.2 }, ats[i]);
+          tl.fromTo(tbs[i], { y: 0 }, { y: -8, duration: 0.12, yoyo: true, repeat: 1, ...NO }, ats[i]);
+          if (i) tl.to(tbs[i - 1], { backgroundColor: "#f4efe4", color: "#15191c", duration: 0.2 }, ats[i]); });
+        if (sc.stamp) { const st = part(box, "tbd-st"); st.textContent = sc.stamp; slam(st, sAt, -4); }
+      };
+
+      // gcflood: the family group chat; a phone (title) where the family's messages pop in (a face per look); at spamAt
+      // grey spam bubbles pop and push the chat up until the messages are gone (0.35 s each); at backAt it scrolls back
+      // down (0.5 s); at shotAt up to five white screenshot flashes 0.3 s apart tick a "📸 ×N" counter; a chip (chipAt)
+      BUILD.gcflood = (sc, box, t) => {
+        const L = sc.end - t, MS = sc.msgs, nM = MS.length, SP = sc.spam, nS = SP.length, shots = sc.shots || 0;
+        const pAt = t + (sc.spamAt ?? L * 0.5), bAt = t + (sc.backAt ?? L * 0.72), hAt = t + (sc.shotAt ?? L * 0.8);
+        box.innerHTML = '<div class="gcf-ph"><div class="gcf-hd"></div><div class="gcf-in"></div><div class="gcf-fl"></div></div>'
+          + (shots ? '<div class="gcf-cnt"></div>' : "") + (sc.chip ? '<div class="gcf-chip"></div>' : "");
+        const ph = part(box, "gcf-ph"), inn = part(box, "gcf-in"), fl = part(box, "gcf-fl");
+        part(box, "gcf-hd").textContent = sc.title;
+        tl.fromTo(ph, { opacity: 0, y: 120, rotation: -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.5)" }, t + 0.05);
+        const FACE = { lola: "👵", lolo: "👴", woman: "👩", man: "👨" };
+        MS.forEach((x, i) => { const b = el("gcf-bb", "<i></i><b></b><span></span>"); b.querySelector("i").textContent = FACE[x.look] || "🙂";
+          b.querySelector("b").textContent = x.from; b.querySelector("span").textContent = x.text; b.style.top = (24 + i * 150) + "px"; inn.appendChild(b);
+          tl.fromTo(b, { opacity: 0, x: -60, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, itemAt(x, sc, t, i, nM, 0.5, 0.4)); });
+        const base = 24 + nM * 150, push = base - 10;
+        SP.forEach((x, i) => { const d = el("gcf-sp"); d.textContent = itemText(x); d.style.top = (base + i * 110) + "px"; inn.appendChild(d);
+          tl.fromTo(d, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, pAt + i * 0.35);
+          tl.to(inn, { y: -push * (i + 1) / nS, duration: 0.3, ease: "power2.out" }, pAt + i * 0.35); });
+        tl.to(inn, { y: 0, duration: 0.5, ease: "power2.inOut" }, bAt);
+        inn.querySelectorAll(".gcf-sp").forEach((d) => tl.to(d, { opacity: 0, duration: 0.3 }, bAt));
+        if (sc.chip) { const ch = part(box, "gcf-chip"); ch.textContent = sc.chip;
+          tl.fromTo(ch, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, t + (sc.chipAt ?? (bAt - t))); }
+        if (shots) { const cnt = part(box, "gcf-cnt"), f = Math.min(5, shots), times = [], labels = [];
+          for (let j = 0; j < f; j++) { const a = hAt + j * 0.3; times.push(a); labels.push("📸 ×" + Math.round((shots * (j + 1)) / f));
+            tl.fromTo(fl, { opacity: 0 }, { opacity: 0.9, duration: 0.06, yoyo: true, repeat: 1, ...NO }, a);
+            tl.fromTo(ph, { scale: 1 }, { scale: 0.97, duration: 0.1, yoyo: true, repeat: 1, ...NO }, a); }
+          tl.fromTo(cnt, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, hAt);
+          swapText(cnt, labels, times); }
+      };
+
+      // docprompt: the ask; a phone; + is tapped (0.7 s), the Camera / Photos / Files sheet opens and Photos lights (1.3 s),
+      // it closes and up to five screenshot thumbnails drop into the tray from 1.9 s (0.12 s apart, then +N); the prompt
+      // lines write in from promptAt (2.6 s; each min(1.3, 0.045 * length) s, 0.1 s apart); the send arrow (sendAt); then
+      // Claude's question card drops in with its questions 0.5 s apart (askAt)
+      BUILD.docprompt = (sc, box, t) => {
+        const L = sc.end - t, P = sc.prompt, nP = P.length, k = Math.min(5, sc.shots), pa = t + (sc.promptAt ?? 2.6);
+        let a = pa; const segs = P.map((x) => { const d = Math.min(1.3, 0.045 * itemText(x).length); const r = [a, d]; a += d + 0.1; return r; });
+        const pEnd = a - 0.1, dAt = t + (sc.sendAt ?? Math.min(L - 1.5, pEnd - t + 0.4)), qAt = t + (sc.askAt ?? Math.min(L - 1.0, dAt - t + 0.8));
+        box.innerHTML = '<div class="dcp-ph"><div class="dcp-hd"><b>✳</b>Claude</div>' + (sc.asks ? '<div class="dcp-q"><h5>✳ Claude asks first</h5></div>' : "")
+          + '<div class="dcp-mn"><div>📷 Camera</div><div>🖼️ Photos</div><div>📁 Files</div></div>'
+          + '<div class="dcp-cp"><div class="dcp-tr"></div><div class="dcp-pl">+</div><div class="dcp-sd">↑</div></div></div>';
+        const ph = part(box, "dcp-ph"), mn = part(box, "dcp-mn"), cp = part(box, "dcp-cp"), tr = part(box, "dcp-tr"), pl = part(box, "dcp-pl"), sd = part(box, "dcp-sd");
+        const cpH = 18 + 108 + 42 * nP + 90 + 10; mn.style.top = Math.max(96, 844 - 24 - cpH - 250) + "px";
+        tl.fromTo(ph, { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, t + 0.05);
+        tl.fromTo(cp, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, t + 0.3);
+        tl.fromTo(pl, { scale: 1 }, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, t + 0.7);
+        tl.to(pl, { backgroundColor: "#f7d37a", duration: 0.2 }, t + 0.7);
+        tl.fromTo(mn, { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.85);
+        const pr = mn.children[1];
+        tl.to(pr, { backgroundColor: "#d7efe9", duration: 0.2 }, t + 1.3);
+        tl.fromTo(pr, { scale: 1 }, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1, ...NO }, t + 1.3);
+        tl.to(mn, { opacity: 0, y: 20, duration: 0.25 }, t + 1.7);
+        tl.to(pl, { backgroundColor: "#f4efe4", duration: 0.2 }, t + 1.7);
+        for (let i = 0; i < k; i++) { const u = document.createElement("u"); tr.appendChild(u);
+          tl.fromTo(u, { opacity: 0, y: -200, rotation: i % 2 ? 8 : -8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.3, ease: "back.out(1.8)" }, t + 1.9 + 0.12 * i); }
+        if (sc.shots > k) { const em = document.createElement("em"); em.textContent = "+" + (sc.shots - k); tr.appendChild(em);
+          tl.fromTo(em, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, t + 1.9 + 0.12 * k); }
+        P.forEach((x, i) => { const d = el("dcp-ln"); d.textContent = itemText(x); cp.insertBefore(d, pl);
+          tl.fromTo(d, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: segs[i][1], ease: "none" }, segs[i][0]); });
+        tl.fromTo(sd, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, dAt);
+        tl.fromTo(sd, { scale: 1 }, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, dAt + 0.35);
+        if (sc.asks) { const q = part(box, "dcp-q");
+          tl.fromTo(q, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, qAt);
+          sc.asks.forEach((x, i) => { const p = document.createElement("p"); p.textContent = "❓ " + itemText(x); q.appendChild(p);
+            tl.fromTo(p, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, typeof x === "object" && x.at != null ? t + x.at : qAt + 0.4 + i * 0.5); }); }
+      };
+
+      // tabfill: the doc Claude drafts; a doc card (title) with a tab strip; at each tab's beat (itemAt 0.6, 0.55) the tab
+      // lights and its lines write in from beat + 0.3 (each min(1.2, 0.045 * length) s, 0.1 s apart), the previous tab's
+      // lines fade; Claude's comment pops in the margin (commentAt); a where chip (whereAt); a magnifier glides over the
+      // text for 1.0 s and an amber chip pops (checkAt)
+      BUILD.tabfill = (sc, box, t) => {
+        const L = sc.end - t, T = sc.tabs, n = T.length, cmAt = t + (sc.commentAt ?? L * 0.55), ckAt = t + (sc.checkAt ?? L * 0.75), whAt = t + (sc.whereAt ?? L * 0.4);
+        box.innerHTML = '<div class="tbf-doc"><div class="tbf-tt"></div><div class="tbf-tabs"></div><div class="tbf-pg"></div>'
+          + '<i class="tbf-bar" style="top:350px;width:560px"></i><i class="tbf-bar" style="top:390px;width:470px"></i><i class="tbf-bar" style="top:430px;width:520px"></i><i class="tbf-bar" style="top:470px;width:380px"></i>'
+          + (sc.comment ? '<div class="tbf-cm"><h6>💬 Claude</h6><p></p></div>' : "") + "</div>"
+          + (sc.check ? '<div class="tbf-lens">🔍</div><div class="tbf-ck"></div>' : "") + (sc.where ? '<div class="tbf-wh"></div>' : "");
+        const doc = part(box, "tbf-doc"), tabs = part(box, "tbf-tabs"), pg = part(box, "tbf-pg");
+        part(box, "tbf-tt").textContent = "📄 " + sc.title;
+        tl.fromTo(doc, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.05);
+        const ats = T.map((x, i) => itemAt(x, sc, t, i, n, 0.6, 0.55));
+        const tbs = T.map((x, i) => { const b = el("tbf-tb"); b.textContent = x.name; tabs.appendChild(b);
+          tl.fromTo(b, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t + 0.3 + i * 0.1); return b; });
+        T.forEach((x, i) => { let b = ats[i] + 0.3; const grp = el("tbf-grp"); pg.appendChild(grp);
+          x.lines.forEach((ln, j) => { const d = el("tbf-ln"); d.textContent = itemText(ln); d.style.top = (j * 56) + "px"; grp.appendChild(d);
+            const du = Math.min(1.2, 0.045 * itemText(ln).length);
+            tl.fromTo(d, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: du, ease: "none" }, b); b += du + 0.1; });
+          if (i < n - 1) tl.to(grp, { opacity: 0, duration: 0.15 }, ats[i + 1] - 0.15);
+          tl.to(tbs[i], { backgroundColor: "#2b8a84", color: "#ffffff", duration: 0.2 }, ats[i]);
+          if (i) tl.to(tbs[i - 1], { backgroundColor: "#f4efe4", color: "#15191c", duration: 0.2 }, ats[i]); });
+        if (sc.comment) { const cm = part(box, "tbf-cm"); cm.querySelector("p").textContent = sc.comment;
+          tl.fromTo(cm, { opacity: 0, scale: 0.5, rotation: 6 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.4, ease: "back.out(2)" }, cmAt); }
+        if (sc.where) { const wh = part(box, "tbf-wh"); wh.textContent = sc.where;
+          tl.fromTo(wh, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, whAt); }
+        if (sc.check) { const ck = part(box, "tbf-ck"), ln = part(box, "tbf-lens"); ck.textContent = sc.check;
+          ln.style.left = "70px"; ln.style.top = "490px";
+          tl.fromTo(ln, { opacity: 0 }, { opacity: 1, duration: 0.2 }, ckAt - 0.2);
+          tl.to(ln, { x: 480, y: 56, duration: 1.0, ease: "power1.inOut" }, ckAt);
+          tl.to(ln, { opacity: 0, duration: 0.2 }, ckAt + 1.1);
+          tl.fromTo(ck, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, ckAt + 0.2); }
+      };
+
+      // linkshare: where you can share; a phone card (app) whose rows tick or cross in; a browser card (web) whose Share
+      // button is tapped (pickAt - 0.9), the sheet opens and a teal highlight glides from the first option to opts[pick]
+      // (0.5 s at pickAt); a link chip pops (linkAt); amber note chips under both
+      BUILD.linkshare = (sc, box, t) => {
+        const L = sc.end - t, A = sc.app, W = sc.web, pk = W.pick, kAt = t + (sc.pickAt ?? L * 0.5), lAt = t + (sc.linkAt ?? L * 0.62), NT = sc.notes || [];
+        box.innerHTML = '<div class="lks-cd lks-a"><h4></h4></div><div class="lks-cd lks-b"><h4></h4><div class="lks-btn">Share</div><div class="lks-sh"><div class="lks-hl"></div></div></div>'
+          + (sc.link ? '<div class="lks-lk"></div>' : "");
+        const ca = part(box, "lks-a"), cb = part(box, "lks-b"), btn = part(box, "lks-btn"), sh = part(box, "lks-sh"), hl = part(box, "lks-hl");
+        ca.querySelector("h4").textContent = "📱 " + A.title; cb.querySelector("h4").textContent = "💻 " + W.title;
+        tl.fromTo(ca, { opacity: 0, x: -100 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.05);
+        tl.fromTo(cb, { opacity: 0, x: 100 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.25);
+        A.rows.forEach((r, i) => { const d = el("lks-rw " + (r.ok ? "lks-ok" : "lks-no"), "<i></i><span></span>"); d.querySelector("i").textContent = r.ok ? "✓" : "✕"; d.querySelector("span").textContent = r.text; ca.appendChild(d);
+          const a = itemAt(r, sc, t, i, A.rows.length, 0.7, 0.3);
+          tl.fromTo(d, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, a);
+          if (!r.ok) tl.fromTo(d, { x: 0 }, { keyframes: { x: [-8, 8, -5, 5, 0] }, duration: 0.35, ...NO }, a + 0.35); });
+        tl.fromTo(btn, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, kAt - 1.4);
+        tl.to(btn, { scale: 0.88, duration: 0.1, yoyo: true, repeat: 1 }, kAt - 0.9);
+        tl.fromTo(sh, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, kAt - 0.7);
+        const ops = W.opts.map((x) => { const d = el("lks-op"); d.textContent = itemText(x); sh.appendChild(d); return d; });
+        tl.fromTo(hl, { opacity: 0 }, { opacity: 1, duration: 0.2 }, kAt - 0.35);
+        if (pk) tl.to(hl, { y: 70 * pk, duration: 0.5, ease: "power2.inOut" }, kAt);
+        tl.fromTo(ops[pk], { scale: 1 }, { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ...NO }, kAt + 0.5);
+        if (sc.link) { const lk = part(box, "lks-lk"); lk.textContent = sc.link;
+          tl.fromTo(lk, { opacity: 0, y: -60, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, lAt); }
+        NT.forEach((x, i) => { const d = el("lks-nt"); d.textContent = itemText(x); d.style.top = (970 + i * 74) + "px"; box.appendChild(d);
+          tl.fromTo(d, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, itemAt(x, sc, t, i, NT.length, L * 0.7, 0.25)); });
       };
 
       // ---------- AI Dad Hack #29 (ep129, Claude dictation in Tagalog: tomorrow's errands, split for two): tlclaim, langpick, kyramic, hatilist, micwave ----------

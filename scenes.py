@@ -55,6 +55,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "grabhand", "dayclock", "lidrule", "planbadge", "reviewgate",
                "retypestack", "remembernote", "nightask", "memtopics", "memoff",
                "tlclaim", "langpick", "kyramic", "hatilist", "micwave",
+               "tabdoc", "gcflood", "docprompt", "tabfill", "linkshare",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -344,6 +345,11 @@ REQUIRED = {
     "kyramic": ["lines"],
     "hatilist": ["title", "left", "right", "rows"],
     "micwave": ["mic", "wave"],
+    "tabdoc": ["head", "title", "tabs"],
+    "gcflood": ["title", "msgs", "spam"],
+    "docprompt": ["shots", "prompt"],
+    "tabfill": ["title", "tabs"],
+    "linkshare": ["app", "web"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -435,6 +441,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "hatilist.title": 24, "hatilist.side": 10, "hatilist.rows": (3, 6), "hatilist.time": 8, "hatilist.text": 18,
     "hatilist.share": 30,
     "micwave.title": 14, "micwave.text": 32, "micwave.chip": 16, "micwave.note": 32,
+    "tabdoc.head": 28, "tabdoc.title": 24, "tabdoc.tabs": (2, 4), "tabdoc.name": 11, "tabdoc.text": 30, "tabdoc.stamp": 18,
+    "gcflood.title": 22, "gcflood.msgs": (2, 4), "gcflood.from": 10, "gcflood.text": 26, "gcflood.spam": (1, 4), "gcflood.spamtext": 20,
+    "gcflood.shots": (1, 20), "gcflood.chip": 30,
+    "docprompt.shots": (1, 20), "docprompt.prompt": (2, 5), "docprompt.line": 34, "docprompt.asks": (1, 3), "docprompt.ask": 30,
+    "tabfill.title": 26, "tabfill.tabs": (2, 4), "tabfill.name": 11, "tabfill.lines": (1, 2), "tabfill.line": 24, "tabfill.comment": 44,
+    "tabfill.check": 28, "tabfill.where": 28,
+    "linkshare.title": 16, "linkshare.rows": (2, 3), "linkshare.row": 18, "linkshare.opts": (2, 3), "linkshare.opt": 22,
+    "linkshare.link": 28, "linkshare.notes": (1, 3), "linkshare.note": 30,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
     "sheetsnap.title": 22, "sheetsnap.rows": (3, 5), "sheetsnap.name": 12, "sheetsnap.due": 8,
@@ -4021,6 +4035,104 @@ def check_micwave(scene, c):
     c.text(scene, "note", "", LIMITS["micwave.note"], required=False)
 
 
+# ---------- AI Dad Hack #30 (ep130, Claude Docs: the family's Christmas messages, one doc with a tab each): tabdoc, gcflood, docprompt, tabfill, linkshare ----------
+def _int_in(c, scene, key, limits):
+    v = scene.get(key)
+    low, high = limits
+    if not (isinstance(v, int) and not isinstance(v, bool) and low <= v <= high):
+        c.error(key, f"must be a whole number from {low} to {high}")
+
+
+def check_tabdoc(scene, c):
+    """Result first: the head line on top; a doc card (title) with a parol swinging on its corner and a tab strip; at each
+    tab's beat (tabs, 2 to 4 {"name", "text", "at"}) the tab lights teal and its message writes in as a quote signed
+    with the name; an optional coral stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["tabdoc.head"])
+    c.text(scene, "title", "", LIMITS["tabdoc.title"])
+    for i, x in enumerate(c.entries(scene, "tabs", "", LIMITS["tabdoc.tabs"])):
+        if not isinstance(x, dict):
+            c.error(f"tabs[{i}]", 'must be {"name", "text", "at"}')
+            continue
+        c.text(x, "name", f"tabs[{i}].", LIMITS["tabdoc.name"])
+        c.text(x, "text", f"tabs[{i}].", LIMITS["tabdoc.text"])
+    c.text(scene, "stamp", "", LIMITS["tabdoc.stamp"], required=False)
+
+
+GC_LOOKS = ("lola", "lolo", "woman", "man")
+
+
+def check_gcflood(scene, c):
+    """The family group chat: a phone (title) where the family's messages pop in (msgs, 2 to 4 {"from", "look": lola,
+    lolo, woman or man, "text", "at"}); at spamAt grey spam bubbles (spam) push them up and out of view; at backAt the
+    chat scrolls back down; at shotAt screenshot flashes (shots, a count) tick a counter; an optional amber chip."""
+    c.text(scene, "title", "", LIMITS["gcflood.title"])
+    for i, x in enumerate(c.entries(scene, "msgs", "", LIMITS["gcflood.msgs"])):
+        if not isinstance(x, dict):
+            c.error(f"msgs[{i}]", 'must be {"from", "look", "text", "at"}')
+            continue
+        c.text(x, "from", f"msgs[{i}].", LIMITS["gcflood.from"])
+        c.text(x, "text", f"msgs[{i}].", LIMITS["gcflood.text"])
+        if x.get("look") not in GC_LOOKS:
+            c.error(f"msgs[{i}].look", f"must be one of {list(GC_LOOKS)}")
+    _line_items(c, scene, "spam", LIMITS["gcflood.spam"], LIMITS["gcflood.spamtext"])
+    if "shots" in scene:
+        _int_in(c, scene, "shots", LIMITS["gcflood.shots"])
+    c.text(scene, "chip", "", LIMITS["gcflood.chip"], required=False)
+
+
+def check_docprompt(scene, c):
+    """The ask: a phone; + is tapped, the Camera / Photos / Files sheet opens and Photos lights, the screenshots (shots, a
+    count; up to 5 thumbnails and a +N) fly into the tray; the prompt (2 to 5 lines) writes into the composer; the send
+    arrow (sendAt); then Claude's question card with its questions (asks, optional, askAt)."""
+    _int_in(c, scene, "shots", LIMITS["docprompt.shots"])
+    _line_items(c, scene, "prompt", LIMITS["docprompt.prompt"], LIMITS["docprompt.line"])
+    if "asks" in scene:
+        _line_items(c, scene, "asks", LIMITS["docprompt.asks"], LIMITS["docprompt.ask"])
+
+
+def check_tabfill(scene, c):
+    """The doc Claude drafts: a doc card (title) with a tab strip; at each tab's beat (tabs, 2 to 4 {"name", "lines": 1
+    to 2, "at"}) the tab lights and its lines write in; Claude's comment bubble in the margin (comment, commentAt); a
+    magnifier glides over the text and an amber chip pops (check, checkAt); a where chip (where, whereAt)."""
+    c.text(scene, "title", "", LIMITS["tabfill.title"])
+    for i, x in enumerate(c.entries(scene, "tabs", "", LIMITS["tabfill.tabs"])):
+        if not isinstance(x, dict):
+            c.error(f"tabs[{i}]", 'must be {"name", "lines", "at"}')
+            continue
+        c.text(x, "name", f"tabs[{i}].", LIMITS["tabfill.name"])
+        _line_items(c, x, "lines", LIMITS["tabfill.lines"], LIMITS["tabfill.line"])
+    c.text(scene, "comment", "", LIMITS["tabfill.comment"], required=False)
+    c.text(scene, "check", "", LIMITS["tabfill.check"], required=False)
+    c.text(scene, "where", "", LIMITS["tabfill.where"], required=False)
+
+
+def check_linkshare(scene, c):
+    """Where you can share: a phone card (app: {"title", "rows": 2 to 3 {"text", "ok"}}, rows tick or cross) and a
+    browser card (web: {"title", "opts": 2 to 3, "pick"}) whose Share button is tapped and a highlight glides to
+    opts[pick] at pickAt; a link chip (link, linkAt); note chips under both (notes, 1 to 3, strings or {"text", "at"})."""
+    app, web = scene.get("app"), scene.get("web")
+    if not isinstance(app, dict):
+        c.error("app", 'must be {"title", "rows"}')
+    else:
+        c.text(app, "title", "app.", LIMITS["linkshare.title"])
+        for i, r in enumerate(c.entries(app, "rows", "app.", LIMITS["linkshare.rows"])):
+            if not isinstance(r, dict) or not isinstance(r.get("ok"), bool):
+                c.error(f"app.rows[{i}]", 'must be {"text", "ok": true or false}')
+                continue
+            c.text(r, "text", f"app.rows[{i}].", LIMITS["linkshare.row"])
+    if not isinstance(web, dict):
+        c.error("web", 'must be {"title", "opts", "pick"}')
+    else:
+        c.text(web, "title", "web.", LIMITS["linkshare.title"])
+        _line_items(c, web, "opts", LIMITS["linkshare.opts"], LIMITS["linkshare.opt"])
+        pk = web.get("pick")
+        if not (isinstance(pk, int) and not isinstance(pk, bool) and 0 <= pk < len(web.get("opts") or [])):
+            c.error("web.pick", "must be the index of one of web.opts")
+    c.text(scene, "link", "", LIMITS["linkshare.link"], required=False)
+    if "notes" in scene:
+        _line_items(c, scene, "notes", LIMITS["linkshare.notes"], LIMITS["linkshare.note"])
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -4474,6 +4586,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "grabhand": check_grabhand, "dayclock": check_dayclock, "lidrule": check_lidrule, "planbadge": check_planbadge, "reviewgate": check_reviewgate,
           "retypestack": check_retypestack, "remembernote": check_remembernote, "nightask": check_nightask, "memtopics": check_memtopics, "memoff": check_memoff,
           "tlclaim": check_tlclaim, "langpick": check_langpick, "kyramic": check_kyramic, "hatilist": check_hatilist, "micwave": check_micwave,
+          "tabdoc": check_tabdoc, "gcflood": check_gcflood, "docprompt": check_docprompt, "tabfill": check_tabfill, "linkshare": check_linkshare,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

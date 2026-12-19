@@ -478,6 +478,36 @@ def _scoopcheck_bad(s, L):
     return bad[0] if bad else L - 1
 
 
+def _tabdoc_msgs(s, L):
+    """ep130 tabdoc: each tab's message writes in for 0.7 s at its beat (itemAt 0.9, 0.6). -> (start, end, chars) each."""
+    xs = items(s, "tabs")
+    return [(a, a + 0.7, len(text_of(x))) for a, x in zip(_item_ats(s, L, "tabs", 0.9, 0.6), xs)]
+
+
+def _tabfill_lines(s, L):
+    """ep130 tabfill: from each tab's beat + 0.3 its lines write in one after another, min(1.2, 0.045*len) each, 0.1 apart
+    (itemAt 0.6, 0.55). -> (start, end, chars) per line."""
+    out = []
+    for a, x in zip(_item_ats(s, L, "tabs", 0.6, 0.55), items(s, "tabs")):
+        b = a + 0.3
+        for ln in (x.get("lines") if isinstance(x, dict) and isinstance(x.get("lines"), list) else []):
+            d = min(1.2, 0.045 * len(text_of(ln)))
+            out.append((b, b + d, len(text_of(ln))))
+            b += d + 0.1
+    return out
+
+
+def _docprompt_typed(s, L):
+    """ep130 docprompt: the prompt lines write in one after another from promptAt (default 2.6), min(1.3, 0.045*len)
+    each, 0.1 apart. -> (start, end, chars)."""
+    X = items(s, "prompt")
+    if not X:
+        return []
+    a = num(s, "promptAt", 2.6)
+    durs = [min(1.3, 0.045 * len(text_of(x))) for x in X]
+    return (a, a + sum(durs) + 0.1 * (len(durs) - 1), sum(len(text_of(x)) for x in X))
+
+
 SOUND_MOTIONS = {
     # hook: the command types in 1.2 s at typeAt; an output time counts down second by second to the scene end
     "hook": [M("typing", "command", lambda s, L: (num(s, "typeAt", 0), num(s, "typeAt", 0) + 1.2, len(s.get("command", "")))),
@@ -1025,6 +1055,21 @@ SOUND_MOTIONS = {
     "hatilist": [],
     # micwave: the sound-wave bars pulse from waveAt + 0.5 for up to 2.4 s
     "micwave": [M("wave", "bars", lambda s, L: _loop(num(s, "waveAt", L * 0.45) + 0.5, min(L - 0.3, num(s, "waveAt", L * 0.45) + 2.9), 0.6))],
+    # ---- ep130 (Claude Docs: the family's Christmas messages, a tab each): tabdoc, gcflood, docprompt, tabfill, linkshare ----
+    # tabdoc: each tab's message writes in (0.7 s) at its beat; the parol's swing is an idle loop
+    "tabdoc": [M("typing", "msg", _tabdoc_msgs)],
+    # gcflood: the spam pushes the chat up (0.35 s per spam bubble from spamAt) and it scrolls back down at backAt (0.5 s)
+    "gcflood": [M("scroll", "push", lambda s, L: (num(s, "spamAt", L * 0.5), num(s, "spamAt", L * 0.5) + 0.35 * max(1, len(items(s, "spam"))))),
+                M("scroll", "back", lambda s, L: (num(s, "backAt", L * 0.72), num(s, "backAt", L * 0.72) + 0.5))],
+    # docprompt: the screenshots drop into the tray (from 1.9 s, 0.12 apart, at most 5 thumbs); the prompt writes in
+    "docprompt": [M("drop", "thumbs", lambda s, L: [(1.9 + 0.12 * i, 1.9 + 0.12 * i + 0.3) for i in range(min(5, num(s, "shots", 1)))]),
+                  M("typing", "prompt", _docprompt_typed)],
+    # tabfill: each tab's lines write in; the magnifier glides over the text for 1.0 s at checkAt
+    "tabfill": [M("typing", "lines", _tabfill_lines),
+                M("scroll", "lens", lambda s, L: (num(s, "checkAt", L * 0.75), num(s, "checkAt", L * 0.75) + 1.0) if s.get("check") else [])],
+    # linkshare: the highlight glides to the picked option for 0.5 s at pickAt
+    "linkshare": [M("scroll", "highlight", lambda s, L: (num(s, "pickAt", L * 0.5), num(s, "pickAt", L * 0.5) + 0.5)
+                   if isinstance(s.get("web"), dict) and s["web"].get("pick") else [])],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

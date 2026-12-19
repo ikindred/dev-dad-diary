@@ -1,0 +1,626 @@
+{
+  "number": 130,
+  "title": "AI Dad Hack #30: The family's Christmas messages for Kyra, one Claude Doc with a tab for each",
+  "series": "adh",
+  "seriesNumber": 30,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "One doc, *a tab each.*",
+    "note": "Claude Docs, Free plan"
+  },
+  "caption": "Kyra's first Christmas, and the family group chat is full of messages for her. I screenshotted them and asked Claude for one doc with a tab for each person, word for word. Claude Docs, Claude app, Free plan.\n\nPrompt:\n\"Make a doc called Kyra's First Christmas from these screenshots. One tab per person, with their message to Kyra word for word. Add a last tab for me and her mom. Leave out phone numbers.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tabdoc",
+      "head": "Her first *Christmas* doc",
+      "title": "Kyra's First Christmas 🎄",
+      "tabs": [
+        {
+          "name": "Lola Nena",
+          "text": "Merry Christmas, apo ko!",
+          "at": "c0+1.4"
+        },
+        {
+          "name": "Lolo Ben",
+          "text": "Ang unang Pasko mo, Kyra!",
+          "at": "c0+2.9"
+        },
+        {
+          "name": "Tita Joy",
+          "text": "See you soon, baby girl!",
+          "at": "c0+4.3"
+        },
+        {
+          "name": "Papa & Mama",
+          "text": "Our best gift is you.",
+          "at": "c1+0.6"
+        }
+      ],
+      "stamp": "FROM 5 SCREENSHOTS",
+      "stampAt": "c1+2.2",
+      "captions": [
+        {
+          "say": "Ito ang Christmas gift namin kay Kyra: isang Claude Doc, may tab para sa bawat lola, lolo at tita.",
+          "show": "One doc. *A tab for each of them.*"
+        },
+        {
+          "say": "Ginawa ko 'to from five screenshots, sa Claude app, Free plan.",
+          "show": "From *five screenshots.* Free plan."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "chat",
+      "type": "gcflood",
+      "transition": "fade",
+      "title": "👨‍👩‍👧 Pamilya ❤️",
+      "msgs": [
+        {
+          "from": "Lola Nena",
+          "look": "lola",
+          "text": "Merry Christmas, apo ko!",
+          "at": "c0+0.6"
+        },
+        {
+          "from": "Lolo Ben",
+          "look": "lolo",
+          "text": "Ang unang Pasko mo, Kyra!",
+          "at": "c0+1.4"
+        },
+        {
+          "from": "Tita Joy",
+          "look": "woman",
+          "text": "See you soon, baby girl!",
+          "at": "c0+2.2"
+        },
+        {
+          "from": "Tito Mark",
+          "look": "man",
+          "text": "Kamukha ni Papa! 😄",
+          "at": "c0+3.0"
+        }
+      ],
+      "spam": [
+        "Good morning! 🌞",
+        "😂 Forwarded meme",
+        "Pa-like naman 🙏"
+      ],
+      "spamAt": "c1+0.4",
+      "backAt": "c1+3.4",
+      "chip": "⏪ Save them tonight",
+      "chipAt": "c1+3.4",
+      "shots": 5,
+      "shotAt": "c1+4.2",
+      "captions": [
+        {
+          "say": "First Christmas ni Kyra, and the family group chat is full of messages for her.",
+          "show": "Messages for Kyra, *everywhere.*"
+        },
+        {
+          "say": "In a week, matatabunan na 'yan ng memes at good morning. So tonight, ni-screenshot ko lahat.",
+          "show": "Tonight: *screenshot them all.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "docprompt",
+      "transition": "fade",
+      "shots": 5,
+      "promptAt": "c1",
+      "prompt": [
+        "Make a doc called Kyra's",
+        "First Christmas from these",
+        "screenshots. One tab per person,",
+        "their message word for word.",
+        "Leave out phone numbers."
+      ],
+      "sendAt": "c1+4.8",
+      "asks": [
+        "Add a tab for you and Mama?",
+        "Keep the emojis?"
+      ],
+      "askAt": "c2+0.3",
+      "captions": [
+        {
+          "say": "Sa Claude app, tap plus, then Photos, at piliin ang screenshots.",
+          "show": "+ → Photos → *the screenshots*"
+        },
+        {
+          "say": "Then sabihin: make a doc, isang tab per person, word for word. O mag-start sa slash docs.",
+          "show": "Say *“make a doc”* or start with /docs"
+        },
+        {
+          "say": "Magtatanong muna si Claude ng konti bago mag-draft. Sagutin mo lang.",
+          "show": "Claude asks *a few questions first.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "doc",
+      "type": "tabfill",
+      "transition": "fade",
+      "title": "Kyra's First Christmas",
+      "tabs": [
+        {
+          "name": "Lola Nena",
+          "lines": [
+            "Merry Christmas, apo ko!"
+          ],
+          "at": "c0+0.8"
+        },
+        {
+          "name": "Lolo Ben",
+          "lines": [
+            "Ang unang Pasko mo,",
+            "Kyra!"
+          ],
+          "at": "c0+2.6"
+        },
+        {
+          "name": "Tita Joy",
+          "lines": [
+            "See you soon, baby girl!"
+          ],
+          "at": "c0+4.4"
+        }
+      ],
+      "where": "📂 Find it in Artifacts",
+      "whereAt": "c0+5.2",
+      "comment": "Tita Joy's note looks cut off. Add the rest?",
+      "commentAt": "c1+0.3",
+      "check": "🔍 Check vs the screenshot",
+      "checkAt": "c1+3.6",
+      "captions": [
+        {
+          "say": "Gagawa si Claude ng draft ng doc, may tabs, parang notebook. Sa phone, balikan mo later sa Artifacts tab.",
+          "show": "Tabs, like a notebook. *Artifacts tab.*"
+        },
+        {
+          "say": "Nag-iiwan din si Claude ng comments para magpaliwanag o magtanong. Check each message sa screenshot, at i-edit mo mismo.",
+          "show": "*Check every message.* Edit it yourself."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "type": "linkshare",
+      "transition": "fade",
+      "app": {
+        "title": "Claude app",
+        "rows": [
+          {
+            "text": "Make the doc",
+            "ok": true,
+            "at": "c0+0.5"
+          },
+          {
+            "text": "Edit it",
+            "ok": true,
+            "at": "c0+1.1"
+          },
+          {
+            "text": "Share settings",
+            "ok": false,
+            "at": "c0+1.9"
+          }
+        ]
+      },
+      "web": {
+        "title": "Web or desktop",
+        "opts": [
+          "Only you",
+          "Anyone with the link"
+        ],
+        "pick": 1
+      },
+      "pickAt": "c0+4.6",
+      "link": "🔗 Link → family group chat",
+      "linkAt": "c1+0.4",
+      "notes": [
+        {
+          "text": "👀 They can only view",
+          "at": "c1+1.2"
+        },
+        {
+          "text": "🙌 Most docs: no account needed",
+          "at": "c1+3.2"
+        },
+        {
+          "text": "🗓️ Free: account 30+ days old",
+          "at": "c1+5.0"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Para i-share, buksan sa web o desktop, kasi hindi mababago ang sharing settings sa app. Share, then Anyone with the link.",
+          "show": "Share on *web or desktop:* Anyone with the link"
+        },
+        {
+          "say": "View only sila, at karamihan ng bagong docs, bukas kahit walang Claude account. Mababasa ni Lola abroad.",
+          "show": "View only. *Most open without an account.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment who messaged your baby first."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: sino ang unang nag-message para kay baby mo?",
+          "show": "*Comment who messaged your baby first.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-19",
+    "worksIn": "Claude app on iOS and Android, every plan including Free (Claude Docs is on by default on Free, Pro, Max and Ultra); Create and edit files / Code execution and file creation on in Settings > Capabilities turned on in Settings > Capabilities; attach the screenshots with + > Photos; ask for a doc in any chat (or start the message with /docs); on mobile the doc opens from the Artifacts tab, where you can view and edit it; sharing settings can't be changed in the iOS or Android app, so share from Claude on the web or Claude Desktop: Share > Anyone with the link (Free: view only, and your account must be at least 30 days old; most docs created after December 14, 2026 open without signing in)",
+    "sources": [
+      {
+        "title": "Claude help: Get started with Claude Docs (Free, Pro, Max, Ultra, Team, Enterprise, on by default; ask for a doc in any conversation or start with /docs; Claude asks a few questions before it starts; a doc can have more than one tab, like sections of a notebook; saved in the Artifacts tab; iOS and Android: ask in any conversation, check back later, open from the Artifacts tab, edit; Claude leaves its own comments to explain choices or ask a question; edit directly; Free can share with anyone who has the link; link users can only view; most docs created after 4 PM PT on December 14, 2026 open without sign-in; can't change sharing settings in the iOS and Android app)",
+        "url": "https://support.claude.com/en/articles/16923645"
+      },
+      {
+        "title": "Claude help: What are artifacts and how do I use them? (artifacts on every plan incl. Free; Docs template on all plans; needs Code execution and file creation / Create and edit files in Settings > Capabilities to create or edit artifacts in chat; iOS and Android: ask for a doc in any chat, view it in the Artifacts tab, edit it; change sharing on the web or Claude Desktop)",
+        "url": "https://support.claude.com/en/articles/17153992-create-and-use-artifacts"
+      },
+      {
+        "title": "Claude help: Share artifacts (Free plan: Only you or Anyone with the link for docs, slides and sheets, account at least 30 days old; can't change sharing settings in Claude for iOS or Android; anyone with the link can only view a doc; most docs created after 4 PM PT on December 14, 2026 open without a Claude account)",
+        "url": "https://support.claude.com/en/articles/9547008-share-artifacts"
+      },
+      {
+        "title": "Claude help: Upload files to Claude (images; iOS and Android: + > Camera, Photos or Files; up to 20 files per chat)",
+        "url": "https://support.claude.com/en/articles/8241126-uploading-files-to-claude"
+      }
+    ],
+    "claims": [
+      "Claude Docs works in the Claude app on iOS and Android on every plan including Free",
+      "Attach the screenshots with + > Photos (images, up to 20 per chat)",
+      "Ask for a doc in any chat (say make a doc) or start the message with /docs",
+      "Claude asks a few questions before it starts, then drafts the doc",
+      "A doc can have more than one tab, like sections of a notebook: one tab per family member",
+      "On the phone, check back later and open the doc from the Artifacts tab; you can edit it there",
+      "Claude leaves its own comments while drafting to explain its choices or ask a question",
+      "Check each message against its screenshot and edit it yourself (the doc text is Claude's transcription, not guaranteed)",
+      "Sharing settings can't be changed in the iOS or Android app: share from the web or Claude Desktop with Share > Anyone with the link (on Free, link sharing for docs needs an account at least 30 days old)",
+      "Docs need Create and edit files (Code execution and file creation) on in Settings > Capabilities",
+      "People with the link can only view the doc; most docs created after December 14, 2026 open without a Claude account",
+      "The family messages, names and Claude's questions and comment on screen are labeled samples (made-up family names), not real output",
+      "Not claimed: that Claude copies text perfectly, photos inside the doc, email invitations (Pro and up), exporting from the phone, ChatGPT"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-19",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent checked every claim against Claude help 16923645 (Claude Docs on Free and up, on by default; ask in any conversation or /docs; Claude asks a few questions first; tabs like sections of a notebook; saved in the Artifacts tab; iOS/Android: ask, check back later, open from the Artifacts tab, edit; Claude leaves its own comments; Free shares with anyone who has the link, view only; most docs after 4 PM PT 2026-12-14 open without sign-in; sharing settings can't be changed in the iOS/Android app), 17153992 (artifacts on Free; Create and edit files needed to create or edit artifacts in chat; mobile: ask, view in Artifacts, edit; share on web or desktop), 9547008 (Free: Only you or Anyone with the link for docs, account at least 30 days old; no sharing changes in the mobile apps; link viewers can only view) and 8241126 (+ > Camera, Photos or Files; up to 20 files per chat). Fixes applied: 'hindi pa ito pwede sa app' -> 'hindi mababago ang sharing settings sa app' (no 'yet' implied); chat and doc sample messages made identical so 'word for word' holds on screen; removed 'on by default' for the Create and edit files toggle; added the Free 30-day account rule (on screen and in claims); 'Dinadraft' -> 'Gagawa si Claude ng draft' (TTS); privacy note (keep the link in the family chat, not public posts) moved to the pinned comment. Script check passes: ~50/50 Taglish, numbers as words, no bare URLs ('slash docs' spoken), she/her for Kyra, three actionable takeaways, comment question then And follow the diary., no tease, caption story 207 characters with the exact prompt."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["key", "hook.c0+1.53", 0.45],
+    ["key", "hook.c0+1.62", 0.45],
+    ["key", "hook.c0+1.71", 0.45],
+    ["key", "hook.c0+1.89", 0.45],
+    ["key", "hook.c0+1.97", 0.45],
+    ["key", "hook.c0+2.05", 0.45],
+    ["pop", "hook.c0+2.9", 0.4],
+    ["key", "hook.c0+3.04", 0.45],
+    ["key", "hook.c0+3.11", 0.45],
+    ["key", "hook.c0+3.22", 0.45],
+    ["key", "hook.c0+3.38", 0.45],
+    ["key", "hook.c0+3.48", 0.45],
+    ["key", "hook.c0+3.56", 0.45],
+    ["key", "hook.c0+4.44", 0.45],
+    ["key", "hook.c0+4.52", 0.45],
+    ["key", "hook.c0+4.6", 0.45],
+    ["key", "hook.c0+4.78", 0.45],
+    ["key", "hook.c0+4.87", 0.45],
+    ["key", "hook.c0+4.95", 0.45],
+    ["pop", "hook.c1", 0.4],
+    ["key", "hook.c1+0.73", 0.45],
+    ["key", "hook.c1+0.82", 0.45],
+    ["key", "hook.c1+0.91", 0.45],
+    ["key", "hook.c1+1.09", 0.45],
+    ["key", "hook.c1+1.17", 0.45],
+    ["key", "hook.c1+1.26", 0.45],
+    ["stamp", "hook.c1+2.2", 0.5],
+    ["whoosh", "chat-0.15", 0.3],
+    ["pop", "chat+0.2", 0.4],
+    ["pop", "chat.c0+0.6", 0.4],
+    ["pop", "chat.c0+1.4", 0.4],
+    ["pop", "chat.c0+2.2", 0.4],
+    ["pop", "chat.c0+3", 0.4],
+    ["pop", "chat.c1", 0.4],
+    ["pop", "chat.c1+0.4", 0.4],
+    ["pop", "chat.c1+3.4", 0.4],
+    ["ding", "chat.c1+3.4", 0.3],
+    ["pop", "chat.c1+4.2", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["plop", "ask.c0+1.72", 0.35],
+    ["plop", "ask.c0+1.84", 0.35],
+    ["plop", "ask.c0+1.96", 0.35],
+    ["plop", "ask.c0+2.08", 0.35],
+    ["plop", "ask.c0+2.2", 0.35],
+    ["pop", "ask.c1", 0.4],
+    ["key", "ask.c1+0.13", 0.45],
+    ["key", "ask.c1+0.23", 0.45],
+    ["key", "ask.c1+0.32", 0.45],
+    ["key", "ask.c1+0.43", 0.45],
+    ["key", "ask.c1+0.53", 0.45],
+    ["key", "ask.c1+0.7", 0.45],
+    ["key", "ask.c1+0.79", 0.45],
+    ["key", "ask.c1+0.9", 0.45],
+    ["key", "ask.c1+1.09", 0.45],
+    ["key", "ask.c1+1.18", 0.45],
+    ["key", "ask.c1+1.26", 0.45],
+    ["key", "ask.c1+1.46", 0.45],
+    ["key", "ask.c1+1.54", 0.45],
+    ["key", "ask.c1+1.64", 0.45],
+    ["key", "ask.c1+1.82", 0.45],
+    ["key", "ask.c1+1.94", 0.45],
+    ["key", "ask.c1+2.01", 0.45],
+    ["key", "ask.c1+2.13", 0.45],
+    ["key", "ask.c1+2.3", 0.45],
+    ["key", "ask.c1+2.38", 0.45],
+    ["key", "ask.c1+2.48", 0.45],
+    ["key", "ask.c1+2.66", 0.45],
+    ["key", "ask.c1+2.78", 0.45],
+    ["key", "ask.c1+2.86", 0.45],
+    ["key", "ask.c1+3.05", 0.45],
+    ["key", "ask.c1+3.14", 0.45],
+    ["key", "ask.c1+3.25", 0.45],
+    ["key", "ask.c1+3.44", 0.45],
+    ["key", "ask.c1+3.52", 0.45],
+    ["key", "ask.c1+3.62", 0.45],
+    ["key", "ask.c1+3.81", 0.45],
+    ["key", "ask.c1+3.91", 0.45],
+    ["key", "ask.c1+4", 0.45],
+    ["key", "ask.c1+4.18", 0.45],
+    ["key", "ask.c1+4.26", 0.45],
+    ["key", "ask.c1+4.36", 0.45],
+    ["key", "ask.c1+4.54", 0.45],
+    ["key", "ask.c1+4.64", 0.45],
+    ["key", "ask.c1+4.73", 0.45],
+    ["key", "ask.c1+4.92", 0.45],
+    ["key", "ask.c1+5.03", 0.45],
+    ["key", "ask.c1+5.11", 0.45],
+    ["key", "ask.c1+5.32", 0.45],
+    ["key", "ask.c1+5.39", 0.45],
+    ["key", "ask.c1+5.5", 0.45],
+    ["key", "ask.c1+5.67", 0.45],
+    ["key", "ask.c1+5.79", 0.45],
+    ["key", "ask.c2+0.11", 0.45],
+    ["key", "ask.c2+0.2", 0.45],
+    ["key", "ask.c2+0.39", 0.45],
+    ["whoosh", "doc-0.15", 0.3],
+    ["pop", "doc+0.2", 0.4],
+    ["pop", "doc.c0+0.8", 0.4],
+    ["key", "doc.c0+1.14", 0.45],
+    ["key", "doc.c0+1.23", 0.45],
+    ["key", "doc.c0+1.33", 0.45],
+    ["key", "doc.c0+1.5", 0.45],
+    ["key", "doc.c0+1.59", 0.45],
+    ["key", "doc.c0+1.69", 0.45],
+    ["key", "doc.c0+1.87", 0.45],
+    ["key", "doc.c0+1.95", 0.45],
+    ["key", "doc.c0+2.04", 0.45],
+    ["pop", "doc.c0+2.6", 0.4],
+    ["key", "doc.c0+2.96", 0.45],
+    ["key", "doc.c0+3.04", 0.45],
+    ["key", "doc.c0+3.12", 0.45],
+    ["key", "doc.c0+3.28", 0.45],
+    ["key", "doc.c0+3.37", 0.45],
+    ["key", "doc.c0+3.45", 0.45],
+    ["key", "doc.c0+3.63", 0.45],
+    ["key", "doc.c0+3.72", 0.45],
+    ["key", "doc.c0+3.92", 0.45],
+    ["key", "doc.c0+4.04", 0.45],
+    ["pop", "doc.c0+4.4", 0.4],
+    ["key", "doc.c0+4.75", 0.45],
+    ["key", "doc.c0+4.84", 0.45],
+    ["key", "doc.c0+4.93", 0.45],
+    ["key", "doc.c0+5.11", 0.45],
+    ["key", "doc.c0+5.28", 0.45],
+    ["key", "doc.c0+5.37", 0.45],
+    ["key", "doc.c0+5.48", 0.45],
+    ["key", "doc.c0+5.64", 0.45],
+    ["key", "doc.c0+5.73", 0.45],
+    ["pop", "doc.c1", 0.4],
+    ["pop", "doc.c1+0.3", 0.4],
+    ["pop", "doc.c1+3.6", 0.4],
+    ["whoosh", "share-0.15", 0.3],
+    ["pop", "share+0.2", 0.4],
+    ["pop", "share.c0+0.5", 0.4],
+    ["pop", "share.c0+1.1", 0.4],
+    ["pop", "share.c0+1.9", 0.4],
+    ["sparkle", "share.c0+4.6", 0.35],
+    ["pop", "share.c1", 0.4],
+    ["pop", "share.c1+0.4", 0.4],
+    ["pop", "share.c1+1.2", 0.4],
+    ["pop", "share.c1+3.2", 0.4],
+    ["pop", "share.c1+5", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

@@ -586,6 +586,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep127 (#27, one WFH day on three Claude tools) | `grabhand`, `dayclock`, `lidrule`, `planbadge`, `reviewgate` |
 | ep128 (#28, Claude memory: kitchen rules once, tomorrow's ulam every night) | `retypestack`, `remembernote`, `nightask`, `memtopics`, `memoff` |
 | ep129 (#29, Claude dictation in Tagalog: tomorrow's errands, one list for two) | `tlclaim`, `langpick`, `kyramic`, `hatilist`, `micwave` |
+| ep130 (#30, Claude Docs: the family's Christmas messages, one doc with a tab each) | `tabdoc`, `gcflood`, `docprompt`, `tabfill`, `linkshare` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2657,6 +2658,80 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 ```json
 {"id": "icons", "type": "micwave", "mic": {"title": "Mic", "text": "Dictation: you talk, it types", "chip": "✓ Tagalog"},
  "wave": {"title": "Sound wave", "text": "Voice mode: Claude talks back"}, "note": "Not English? Beta. Read first.", "captions": ["Mic.", "Sound wave."]}
+```
+
+#### `tabdoc`: result first; a doc card with a swinging parol and a tab strip, each tab lights and its message writes in as a signed quote, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 28 characters (`*teal*`, `_coral_`). |
+| `title` | The doc title, up to 24 characters. |
+| `tabs` | 2 to 4 `{"name": up to 11, "text": up to 30, "at"}`; at its beat the tab lights teal and the message writes in for 0.7 s, signed with the name. |
+| `stamp`, `stampAt` | Optional coral stamp, up to 18 characters. |
+
+```json
+{"id": "hook", "type": "tabdoc", "head": "Her first *Christmas* doc", "title": "Kyra's First Christmas",
+ "tabs": [{"name": "Lola Nena", "text": "Merry Christmas, apo ko!"}, {"name": "Papa & Mama", "text": "Our best gift is you."}],
+ "stamp": "FROM 5 SCREENSHOTS", "captions": ["One doc.", "Free plan."]}
+```
+
+#### `gcflood`: a family group chat; messages pop in with faces, spam pushes them out of view, the chat scrolls back, screenshot flashes tick a counter
+
+| Field | Meaning |
+| --- | --- |
+| `title` | The group name in the header, up to 22 characters. |
+| `msgs` | 2 to 4 `{"from": up to 10, "look": "lola", "lolo", "woman" or "man", "text": up to 26, "at"}`. |
+| `spam`, `spamAt` | 1 to 4 grey bubbles up to 20 characters; they push the chat up 0.35 s apart from `spamAt`. |
+| `backAt` | The chat scrolls back down (0.5 s) and the spam fades. |
+| `shots`, `shotAt` | Optional count (1 to 20): up to five white flashes 0.3 s apart tick a "📸 ×N" counter. |
+| `chip`, `chipAt` | Optional amber chip under the phone, up to 30 characters (default at `backAt`). |
+
+```json
+{"id": "chat", "type": "gcflood", "title": "Pamilya", "msgs": [{"from": "Lola Nena", "look": "lola", "text": "Merry Christmas, apo ko!"},
+ {"from": "Tita Joy", "look": "woman", "text": "See you soon, baby girl!"}], "spam": ["Good morning!"], "shots": 5, "captions": ["Messages.", "Screenshot."]}
+```
+
+#### `docprompt`: the ask; + opens Camera / Photos / Files, Photos lights, screenshots drop into the tray, the prompt writes in, Send, Claude's question card
+
+| Field | Meaning |
+| --- | --- |
+| `shots` | How many screenshots (1 to 20); up to five thumbnails drop in from 1.9 s, then "+N". |
+| `prompt`, `promptAt` | 2 to 5 lines up to 34 characters, written in from `promptAt` (default 2.6 s). |
+| `sendAt` | When the send arrow pops. |
+| `asks`, `askAt` | Optional 1 to 3 questions up to 30 characters in a "Claude asks first" card. |
+
+```json
+{"id": "ask", "type": "docprompt", "shots": 5, "prompt": ["Make a doc called Kyra's", "First Christmas from these"],
+ "asks": ["Keep the emojis?"], "captions": ["+ Photos.", "Make a doc."]}
+```
+
+#### `tabfill`: the doc Claude drafts; tabs light in turn and their lines write in, Claude's comment in the margin, a magnifier and a check chip, a where chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | The doc title, up to 26 characters. |
+| `tabs` | 2 to 4 `{"name": up to 11, "lines": 1 to 2 up to 24, "at"}`. |
+| `comment`, `commentAt` | Optional comment bubble from Claude, up to 44 characters. |
+| `check`, `checkAt` | Optional amber chip up to 28 characters; a magnifier glides over the text for 1 s. |
+| `where`, `whereAt` | Optional teal chip up to 28 characters. |
+
+```json
+{"id": "doc", "type": "tabfill", "title": "Kyra's First Christmas", "tabs": [{"name": "Lola Nena", "lines": ["Merry Christmas, apo ko!"]},
+ {"name": "Tita Joy", "lines": ["See you soon, baby girl!"]}], "comment": "Add the rest?", "check": "Check vs the screenshot", "captions": ["Tabs.", "Check."]}
+```
+
+#### `linkshare`: where you can share; a phone card whose rows tick or cross, a browser card whose Share sheet highlight glides to the pick, a link chip, notes
+
+| Field | Meaning |
+| --- | --- |
+| `app` | `{"title": up to 16, "rows": 2 to 3 {"text": up to 18, "ok": true/false, "at"}}`; a false row gets a coral cross and a shake. |
+| `web`, `pickAt` | `{"title": up to 16, "opts": 2 to 3 up to 22, "pick"}`; Share is tapped and the highlight glides to `opts[pick]` at `pickAt`. |
+| `link`, `linkAt` | Optional link chip up to 28 characters. |
+| `notes` | Optional 1 to 3 amber chips up to 30 characters (strings or `{"text", "at"}`). |
+
+```json
+{"id": "share", "type": "linkshare", "app": {"title": "Claude app", "rows": [{"text": "Edit it", "ok": true}, {"text": "Share settings", "ok": false}]},
+ "web": {"title": "Web or desktop", "opts": ["Only you", "Anyone with the link"], "pick": 1}, "link": "Link → family chat", "captions": ["Share.", "View only."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)
