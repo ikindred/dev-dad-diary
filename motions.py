@@ -1050,4 +1050,16 @@ SOUND_MOTIONS = {
     "domealarm": [],
     "bonnetrefs": [],
     "palmcard": [],
+    # ---- ep215 (Dad Lesson #15, hinga ni baby): breathq, cribwatch, pausewave, noisecheck, calmcheck, lungalarm, mobilerefs, breathcard ----
+    # breathing bellies, bobbing "?"s, the phone light, bubbles, swings and blinks are idle loops (no sound)
+    "breathq": [],
+    "cribwatch": [],
+    # pausewave: the stopwatch sweeps through the flat pause, from the first row's beat for 5 s (BUILD.pausewave)
+    "pausewave": [M("timer", "watch", lambda s, L: (lambda a: (a, min(L, a + 5), 1.0))((_item_ats(s, L, "rows", 0.8, 0.6) or [0.8])[0]))],
+    "noisecheck": [],
+    "calmcheck": [],
+    "lungalarm": [],
+    "mobilerefs": [],
+    # breathcard: soft breath puffs float up from 1.2 s, every 2 s (BUILD.breathcard)
+    "breathcard": [M("float", "puff", lambda s, L: _loop(1.2, L, 2.0))],
 }

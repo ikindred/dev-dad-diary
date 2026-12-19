@@ -601,6 +601,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep212 (Dad Lesson #12, water before six months) | `zerodrop`, `lolacup`, `milkfill`, `eggtummy`, `scoopcheck`, `sunswitch`, `cupday`, `wetalarm`, `jugrefs`, `bottlecard` |
 | ep213 (Dad Lesson #13, crossed eyes / duling) | `eyeq`, `crossnap`, `eyelearn`, `foldpeek`, `whycheck`, `eyealarm`, `eyerefs`, `peekcard` |
 | ep214 (Dad Lesson #14, bunbunan / soft spot) | `spotq`, `chestnap`, `skullmap`, `pulsefeel`, `spotclose`, `domealarm`, `bonnetrefs`, `palmcard` |
+| ep215 (Dad Lesson #15, hinga ni baby / newborn breathing) | `breathq`, `cribwatch`, `pausewave`, `noisecheck`, `calmcheck`, `lungalarm`, `mobilerefs`, `breathcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -4015,6 +4016,109 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 ```json
 {"id": "pedia", "type": "palmcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
+
+<!-- ep215 components -->
+#### `breathq`: question hook: a tag, the ask, a sleeping baby whose belly rises with a breath line on a monitor that pauses (a "?" pops) and bursts, a label, a note
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters, optional. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `label` | Up to 30, optional. |
+| `note` | Up to 32, optional; slams at `noteAt`. |
+
+```json
+{"id": "hook", "type": "breathq", "tag": "HINGA CHECK", "ask": "Huminto ang *hinga?*", "label": "Tulog si baby, tapos...", "note": "Kadalasan, normal 'yan", "noteAt": "c1", "captions": ["Tulog si baby, tapos biglang huminto ang hinga niya?", "Tapos biglang bumilis? Kadalasan, normal 'yan. Three things to know."]}
+```
+
+#### `cribwatch`: a dark nursery: a dad (man) leans over the crib with a phone light, the baby breathes in her sleep, a wall clock, a "?!" bubble
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The baby's name tag, up to 12. |
+| `clock` | Up to 8, optional, under the wall clock. |
+| `chip` | The dad's line, up to 32, at `chipAt`. |
+| `stop` | A chip, up to 28, at `stopAt`. |
+
+```json
+{"id": "kyra", "type": "cribwatch", "name": "Kyra", "clock": "2:00 AM", "chip": "Dad: \"Bakit huminto?!\"", "chipAt": "c0+2", "stop": "Teka, research muna", "stopAt": "c1+1.4", "captions": [{"say": "Two AM, binabantayan ko si Kyra. Huminto ang hinga niya ng ilang seconds,", "show": "2 AM, binabantayan ko si Kyra. Huminto ang hinga niya ng ilang seconds,"}, "tapos hingal-hingal. Kinabahan ako, so nag-research ako."]}
+```
+
+#### `pausewave`: a breathing chart: regular bumps, a flat pause under a bracket while a stopwatch sweeps, a burst of quick bumps, a face swatch with a tick
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `pause` | The bracket label, up to 12, optional. |
+| `rows` | 1 to 3 `{"text", "at"}`, text up to 34. The first row starts the pause (5 s stopwatch), the second the burst, the third the face tick. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "pause", "type": "pausewave", "title": "Periodic *breathing*", "pause": "5-10 sec", "rows": [{"text": "Hinto ng 5 to 10 seconds", "at": "c1"}, {"text": "Tapos burst ng mabilis na hinga", "at": "c2"}, {"text": "Same ang kulay ng balat", "at": "c3"}], "src": "AAP · Cleveland Clinic", "captions": ["First: may pangalan 'yan, periodic breathing.", "Habang tulog, puwedeng huminto ang hinga ng five to ten seconds,", "tapos may burst ng mabilis na hinga, then regular ulit.", "Hindi nagbabago ang kulay niya. Kadalasan, nawawala by around six months."]}
+```
+
+#### `noisecheck`: normal noises: tiles flip in, each with a moving doodle (gurgle, sniff, sneeze, yawn) and a NORMAL tick
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `tiles` | 2 to 4 `{"icon", "text", "at"}`: icon `gurgle`, `sniff`, `sneeze` or `yawn`, text up to 22. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "noise", "type": "noisecheck", "title": "Normal din ang *ingay*", "tiles": [{"icon": "gurgle", "text": "Gurgle", "at": "c1"}, {"icon": "sniff", "text": "Singhot", "at": "c1+1.6"}, {"icon": "sneeze", "text": "Bahing", "at": "c2"}, {"icon": "yawn", "text": "Hikab", "at": "c2+1.8"}], "src": "AAP", "captions": ["Second: normal din ang mga ingay.", "Gurgle galing sa laway o gatas, singhot dahil sa tuyong sipon,", "bahing para luminis ang ilong, pati hikab at buntong-hininga."]}
+```
+
+#### `calmcheck`: how to check: a magnifier stops on the baby's lips (tick), an hourglass flips, a phone rings; numbered rows
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 3 `{"text", "at"}`, text up to 34 (row 2 starts the hourglass, row 3 the phone). |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "check", "type": "calmcheck", "title": "Paano mag-*check?*", "rows": [{"text": "Tingnan ang labi at mukha", "at": "c1"}, {"text": "Mabilis? Bumabagal in ~1 minute", "at": "c2"}, {"text": "Parang mali? Tawagan si pedia", "at": "c3"}], "src": "AAP · Cleveland Clinic", "captions": ["Third: paano mag-check nang kalmado?", "Tingnan ang labi at mukha, dapat same ang kulay.", "Ang mabilis na hinga, dapat bumabagal ulit within a minute or so.", "Pag parang hindi tama ang hinga niya, trust your gut, tawagan si pedia."]}
+```
+
+#### `lungalarm`: red flags: a red EMERGENCY AGAD bar with a flashing siren, rows with moving icons, an amber "kausapin si pedia" card
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `label` | Up to 20, optional (default EMERGENCY AGAD). |
+| `rows` | 1 to 4 `{"icon", "text", "at"}`: icon `pause`, `blue`, `work` or `wake`, text up to 32. |
+| `src` | Up to 34, optional. |
+| `note / noteLabel / noteSrc` | The amber card: up to 40 / 22 / 30, optional, at `noteAt`. |
+
+```json
+{"id": "flags", "type": "lungalarm", "title": "Kailan *emergency?*", "label": "EMERGENCY AGAD", "rows": [{"icon": "pause", "text": "Hinto nang lampas 10 seconds", "at": "c0+0.4"}, {"icon": "blue", "text": "Blue o gray ang labi o mukha", "at": "c0+2.4"}, {"icon": "work", "text": "Hirap, sobrang bilis, umuungol", "at": "c1"}, {"icon": "wake", "text": "Hirap gisingin", "at": "c1+2.6"}], "src": "AAP · NHS · Cleveland Clinic", "note": "May pause pa rin after 6 months", "noteLabel": "KAUSAPIN SI PEDIA", "noteSrc": "Cleveland Clinic", "noteAt": "c2", "captions": ["Huminto nang lampas ten seconds? Blue o gray ang labi o mukha?", "Hirap o sobrang bilis huminga, umuungol, o hirap gisingin? Emergency agad.", "At kung may periodic breathing pa rin after six months, sabihin kay pedia."]}
+```
+
+#### `mobilerefs`: the sources scene: a crib mobile whose hanging shapes light up per numbered source
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 5 `{"name", "sub", "at"}`, name up to 18, sub up to 20. |
+| `chip` | Up to 28, optional, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "mobilerefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.6"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+1.2"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+1.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, MedlinePlus, plus Cleveland Clinic as cross-check.", "Links nasa description."]}
+```
+
+#### `breathcard`: the closing teal card; the baby sleeps on her back under a blanket that rises and falls, breath puffs
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "breathcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+<!-- /ep215 components -->
 
 #### `zerodrop`: bold-number hook: a water glass drains to empty, a big number slams in with its label, a note
 

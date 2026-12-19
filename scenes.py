@@ -44,6 +44,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "zerodrop", "lolacup", "milkfill", "eggtummy", "scoopcheck", "sunswitch", "cupday", "wetalarm", "jugrefs", "bottlecard",
                "eyeq", "crossnap", "eyelearn", "foldpeek", "whycheck", "eyealarm", "eyerefs", "peekcard",
                "spotq", "chestnap", "skullmap", "pulsefeel", "spotclose", "domealarm", "bonnetrefs", "palmcard",
+               "breathq", "cribwatch", "pausewave", "noisecheck", "calmcheck", "lungalarm", "mobilerefs", "breathcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
@@ -285,6 +286,14 @@ REQUIRED = {
     "domealarm": ["rows"],
     "bonnetrefs": ["refs", "checked"],
     "palmcard": ["tag", "lines"],
+    "breathq": ["ask"],
+    "cribwatch": ["name"],
+    "pausewave": ["rows"],
+    "noisecheck": ["tiles"],
+    "calmcheck": ["rows"],
+    "lungalarm": ["rows"],
+    "mobilerefs": ["refs", "checked"],
+    "breathcard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -665,6 +674,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "domealarm.er": 48, "domealarm.erLabel": 20, "domealarm.erSrc": 30,
     "bonnetrefs.headline": 30, "bonnetrefs.refs": (1, 5), "bonnetrefs.name": 18, "bonnetrefs.sub": 20, "bonnetrefs.chip": 28,
     "palmcard.tag": 20, "palmcard.lines": (1, 3), "palmcard.line": 52,
+    "breathq.tag": 22, "breathq.ask": 24, "breathq.label": 30, "breathq.note": 32,
+    "cribwatch.name": 12, "cribwatch.clock": 8, "cribwatch.chip": 32, "cribwatch.stop": 28,
+    "pausewave.title": 24, "pausewave.rows": (1, 3), "pausewave.text": 34, "pausewave.src": 40, "pausewave.pause": 12,
+    "noisecheck.title": 26, "noisecheck.tiles": (2, 4), "noisecheck.text": 22, "noisecheck.src": 40,
+    "calmcheck.title": 24, "calmcheck.rows": (1, 3), "calmcheck.text": 34, "calmcheck.src": 40,
+    "lungalarm.title": 30, "lungalarm.label": 20, "lungalarm.rows": (1, 4), "lungalarm.text": 32, "lungalarm.src": 34,
+    "lungalarm.note": 40, "lungalarm.noteLabel": 22, "lungalarm.noteSrc": 30,
+    "mobilerefs.headline": 30, "mobilerefs.refs": (1, 5), "mobilerefs.name": 18, "mobilerefs.sub": 20, "mobilerefs.chip": 28,
+    "breathcard.tag": 20, "breathcard.lines": (1, 3), "breathcard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -4331,6 +4349,82 @@ def check_palmcard(scene, c):
     c.text(scene, "tag", "", LIMITS["palmcard.tag"])
     _items(scene, c, "lines", LIMITS["palmcard.lines"], LIMITS["palmcard.line"], "*amber* markup")
 
+
+# ---------- Dad Lesson #15 (ep215, hinga ni baby / newborn breathing): breathq, cribwatch, pausewave, noisecheck, calmcheck, lungalarm, mobilerefs, breathcard ----------
+NOISE_ICONS = ("gurgle", "sniff", "sneeze", "yawn")
+LUNG_FLAG_ICONS = ("pause", "blue", "work", "wake")
+
+
+def check_breathq(scene, c):
+    """Question hook: a tag, the ask, a sleeping baby (bow) in profile whose belly rises with a breath line that runs, goes
+    flat (a pause) and then wiggles fast; a "?" pops during the flat part; a label and a note chip at noteAt."""
+    for k in ("tag", "label", "note"):
+        c.text(scene, k, "", LIMITS["breathq." + k], required=False)
+    c.text(scene, "ask", "", LIMITS["breathq.ask"])
+
+
+def check_cribwatch(scene, c):
+    """The dad moment: a dark nursery, a crib with the baby (bow, name tag) asleep on her back, a dad (man) leaning over the
+    rail with a phone light; a wall clock (clock text); a dad "?!" bubble and a chip at chipAt; a stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["cribwatch.name"])
+    for k in ("clock", "chip", "stop"):
+        c.text(scene, k, "", LIMITS["cribwatch." + k], required=False)
+
+
+def check_pausewave(scene, c):
+    """Periodic breathing: a breath line draws regular bumps, goes flat under a pause bracket (pause text) while a stopwatch
+    sweeps, then a burst of quick bumps; a skin swatch keeps its colour with a tick; rows land; a source line."""
+    c.text(scene, "title", "", LIMITS["pausewave.title"], required=False)
+    c.text(scene, "pause", "", LIMITS["pausewave.pause"], required=False)
+    _tq_rows(scene, c, "rows", "pausewave")
+    c.text(scene, "src", "", LIMITS["pausewave.src"], required=False)
+
+
+def check_noisecheck(scene, c):
+    """Normal noises: two to four tiles flip in, each with its own moving doodle (gurgle bubbles, a sniffing nose, a sneeze
+    burst, a yawn) and a NORMAL tick; a source line."""
+    c.text(scene, "title", "", LIMITS["noisecheck.title"], required=False)
+    _tq_rows(scene, c, "tiles", "noisecheck", NOISE_ICONS)
+    c.text(scene, "src", "", LIMITS["noisecheck.src"], required=False)
+
+
+def check_calmcheck(scene, c):
+    """How to check calmly: a baby face with a magnifier sweeping over her lips (a colour chip ticks), a little hourglass that
+    flips, a phone that rings for the pedia with the last row; numbered rows; a source line."""
+    c.text(scene, "title", "", LIMITS["calmcheck.title"], required=False)
+    _tq_rows(scene, c, "rows", "calmcheck")
+    c.text(scene, "src", "", LIMITS["calmcheck.src"], required=False)
+
+
+def check_lungalarm(scene, c):
+    """Red flags: a red "emergency agad" bar with a flashing siren; rows drop in, each with a moving icon (a stopwatch past
+    ten, blue lips, a chest working hard, closed eyes that won't open); a source; an amber "kausapin si pedia" card at noteAt."""
+    for k in ("title", "label", "src", "note", "noteLabel", "noteSrc"):
+        c.text(scene, k, "", LIMITS["lungalarm." + k], required=False)
+    _tq_rows(scene, c, "rows", "lungalarm", LUNG_FLAG_ICONS)
+
+
+def check_mobilerefs(scene, c):
+    """The sources scene: "Hindi hula." headline; a "MGA PINAGBATAYAN · checked MM/YYYY" tag; a crib mobile whose hanging
+    shapes light up one by one as each numbered source slides into the list with a tick; a chip."""
+    c.text(scene, "headline", "", LIMITS["mobilerefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["mobilerefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["mobilerefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["mobilerefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["mobilerefs.chip"], required=False)
+
+
+def check_breathcard(scene, c):
+    """The closing teal card; under it the baby (bow) sleeps on her back under a little blanket that rises and falls with
+    soft breath puffs."""
+    c.text(scene, "tag", "", LIMITS["breathcard.tag"])
+    _items(scene, c, "lines", LIMITS["breathcard.lines"], LIMITS["breathcard.line"], "*amber* markup")
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -4387,6 +4481,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "zerodrop": check_zerodrop, "lolacup": check_lolacup, "milkfill": check_milkfill, "eggtummy": check_eggtummy, "scoopcheck": check_scoopcheck, "sunswitch": check_sunswitch, "cupday": check_cupday, "wetalarm": check_wetalarm, "jugrefs": check_jugrefs, "bottlecard": check_bottlecard,
           "eyeq": check_eyeq, "crossnap": check_crossnap, "eyelearn": check_eyelearn, "foldpeek": check_foldpeek, "whycheck": check_whycheck, "eyealarm": check_eyealarm, "eyerefs": check_eyerefs, "peekcard": check_peekcard,
           "spotq": check_spotq, "chestnap": check_chestnap, "skullmap": check_skullmap, "pulsefeel": check_pulsefeel, "spotclose": check_spotclose, "domealarm": check_domealarm, "bonnetrefs": check_bonnetrefs, "palmcard": check_palmcard,
+          "breathq": check_breathq, "cribwatch": check_cribwatch, "pausewave": check_pausewave, "noisecheck": check_noisecheck, "calmcheck": check_calmcheck, "lungalarm": check_lungalarm, "mobilerefs": check_mobilerefs, "breathcard": check_breathcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 
