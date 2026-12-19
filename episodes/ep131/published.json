@@ -1,0 +1,30 @@
+{
+  "posts": {
+    "facebook": {
+      "id": "e3853de35c8d48a4ae1c6b8cfd6b1486",
+      "dueAt": "2026-12-19T22:44:23Z",
+      "via": "upload-post"
+    },
+    "instagram": {
+      "id": "9cfa1e3e547847b595825bda1f930669",
+      "dueAt": "2026-12-19T22:45:00Z",
+      "via": "upload-post"
+    },
+    "tiktok": {
+      "id": "f2adb1c7572041ada33b33a3077184a4",
+      "dueAt": "2026-12-19T22:46:18Z",
+      "via": "upload-post"
+    },
+    "youtube": {
+      "id": "4c7fab5c6e834c359df51570382e873f",
+      "dueAt": "2026-12-19T22:47:37Z",
+      "via": "upload-post",
+      "status": "processing"
+    }
+  },
+  "storage_path": "ep131/ep131.mp4",
+  "uploaded_at": "2026-12-19T22:44:20+00:00",
+  "deleted_at": null,
+  "delete_after": "2026-12-22T22:47:37Z",
+  "thumbnail_path": "ep131/ep131-thumbnail.jpg"
+}
