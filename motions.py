@@ -478,6 +478,35 @@ def _scoopcheck_bad(s, L):
     return bad[0] if bad else L - 1
 
 
+def _qw_segs(X, start, cap):
+    """ep131 QW_SEGS: lines write in one after another from start, each min(cap, 0.045*len) then 0.1 s apart. -> (start, end, chars)."""
+    if not X:
+        return []
+    durs = [min(cap, 0.045 * len(text_of(x))) for x in X]
+    return (start, start + sum(durs) + 0.1 * (len(durs) - 1), sum(len(text_of(x)) for x in X))
+
+
+def _qwcold_times(s):
+    h = num(s, "holdAt", 1.2)
+    return h, num(s, "relAt", h + 2.0)
+
+
+def _qwkey_times(s, L):
+    return num(s, "holdAt", 1.4), num(s, "relAt", L * 0.55)
+
+
+def _qwspeak_times(s, L):
+    """-> (holdAt, askAt, ask duration, keys-up time) as BUILD.qwspeak computes them."""
+    h = num(s, "holdAt", L * 0.3)
+    d = min(1.6, 0.045 * len(str(s.get("ask") or "")))
+    return h, h + 0.3, d, h + 0.3 + d + 0.3
+
+
+def _qwrules_first(s, L):
+    a = (_item_ats(s, L, "rules", 0.6, 0.6) or [None])[0]
+    return _loop(a + 0.3, min(L - 0.3, a + 3.0), 0.9) if a is not None else []
+
+
 def _tabdoc_msgs(s, L):
     """ep130 tabdoc: each tab's message writes in for 0.7 s at its beat (itemAt 0.9, 0.6). -> (start, end, chars) each."""
     xs = items(s, "tabs")
@@ -1070,6 +1099,28 @@ SOUND_MOTIONS = {
     # linkshare: the highlight glides to the picked option for 0.5 s at pickAt
     "linkshare": [M("scroll", "highlight", lambda s, L: (num(s, "pickAt", L * 0.5), num(s, "pickAt", L * 0.5) + 0.5)
                    if isinstance(s.get("web"), dict) and s["web"].get("pick") else [])],
+    # ---- ep131 (quick write in the Claude desktop app): qwcold, qwswitch, qwkeyhold, qwspeak, qwrules ----
+    # qwcold: rings pulse around the held key every 0.9 s from holdAt + 0.1 to relAt - 0.2; then the reply lines write in
+    # from relAt + 0.2 (QW_SEGS, cap 1.2); the baby's sway is an idle loop
+    "qwcold": [M("wave", "key", lambda s, L: _loop(_qwcold_times(s)[0] + 0.1, _qwcold_times(s)[1] - 0.2, 0.9)),
+               M("typing", "reply", lambda s, L: _qw_segs(items(s, "lines"), _qwcold_times(s)[1] + 0.2, 1.2))],
+    # qwswitch: pills, the card, rows and the toggle flips are beats; nothing moves on its own
+    "qwswitch": [],
+    # qwkeyhold: the pointer glides to the field (0.3 s, 0.5 s); rings pulse while the key is held; the said words appear
+    # from holdAt + 0.3 to relAt - 0.3; the strike draws for 0.4 s from relAt + 0.1; out writes in from relAt + 0.5
+    "qwkeyhold": [M("scroll", "pointer", lambda s, L: (0.3, 0.8)),
+                  M("wave", "key", lambda s, L: _loop(_qwkey_times(s, L)[0] + 0.1, _qwkey_times(s, L)[1] - 0.2, 0.9)),
+                  M("typing", "said", lambda s, L: (_qwkey_times(s, L)[0] + 0.3, max(_qwkey_times(s, L)[0] + 0.35, _qwkey_times(s, L)[1] - 0.3), len(str(s.get("said") or "")))),
+                  M("draw", "strike", lambda s, L: (_qwkey_times(s, L)[1] + 0.1, _qwkey_times(s, L)[1] + 0.5) if s.get("strike") else []),
+                  M("typing", "out", lambda s, L: (_qwkey_times(s, L)[1] + 0.5, _qwkey_times(s, L)[1] + 0.5 + min(1.4, 0.045 * len(str(s.get("out") or ""))), len(str(s.get("out") or ""))))],
+    # qwspeak: the selection sweeps (0.6 s at selAt); rings pulse while the keys are held; the ask writes in; the card
+    # lines write in from cardAt + 0.3
+    "qwspeak": [M("fill", "selection", lambda s, L: (num(s, "selAt", 0.9), num(s, "selAt", 0.9) + 0.6)),
+                M("wave", "keys", lambda s, L: _loop(_qwspeak_times(s, L)[0] + 0.1, _qwspeak_times(s, L)[3] - 0.1, 0.9)),
+                M("typing", "ask", lambda s, L: (_qwspeak_times(s, L)[1], _qwspeak_times(s, L)[1] + _qwspeak_times(s, L)[2], len(str(s.get("ask") or "")))),
+                M("typing", "card", lambda s, L: _qw_segs(items(s, "card"), num(s, "cardAt", L * 0.62) + 0.3, 1.2))],
+    # qwrules: the first rule's icon pulses rings from its beat + 0.3 for up to 2.7 s
+    "qwrules": [M("wave", "icon", _qwrules_first)],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

@@ -1,0 +1,553 @@
+{
+  "number": 131,
+  "title": "AI Dad Hack #31: Hold one key, talk, and Claude types the client reply with Kyra on my arm",
+  "series": "adh",
+  "seriesNumber": 31,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Hold a key. *Talk.*",
+    "note": "Claude desktop app, Free plan and up"
+  },
+  "caption": "Kyra on one arm, a client waiting. I held one key on the laptop, talked, and Claude typed the reply right where my cursor was. Quick write in the Claude desktop app (beta), Free plan and up.\n\nPrompt:\n\"Make this shorter and friendlier.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "qwcold",
+      "head": "Watch this.",
+      "win": "Re: Logo drafts",
+      "to": "To: Ms. Reyes",
+      "lines": [
+        "Hi Ms. Reyes! The logo drafts",
+        "are ready. Talk at 3 PM?"
+      ],
+      "key": "Right ⌘",
+      "baby": "Kyra",
+      "holdAt": 1.0,
+      "relAt": "c0+4.2",
+      "stamp": "QUICK WRITE",
+      "stampAt": "c1+0.4",
+      "captions": [
+        {
+          "say": "[whispers] Watch this. Karga ko si Kyra, walang type, pero nasa laptop na ang reply ko sa client.",
+          "show": "*Watch this.* Walang type."
+        },
+        {
+          "say": "Quick write 'yan ng Claude desktop app. Beta pa, pero kasama na kahit sa Free plan.",
+          "show": "Quick write · *Free plan, beta*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.2"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+4.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+0.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "qwswitch",
+      "transition": "fade",
+      "path": [
+        {
+          "text": "Settings",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Desktop app",
+          "at": "c0+3.6"
+        },
+        {
+          "text": "Quick write",
+          "at": "c0+4.6"
+        }
+      ],
+      "title": "Quick write",
+      "rows": [
+        {
+          "text": "Dictate anywhere",
+          "sub": "Hold a key, talk, it types",
+          "at": "c0+6.0"
+        },
+        {
+          "text": "Clean up dictation",
+          "sub": "Claude tidies it first",
+          "at": "c1+0.6"
+        }
+      ],
+      "chips": [
+        {
+          "text": "macOS 14+ · Windows · Linux X11",
+          "at": "c1+4.4"
+        },
+        {
+          "text": "Mac: allow Mic + Accessibility",
+          "at": "c1+5.2"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Una, i-update ang Claude desktop app. Settings, Desktop app, then sa Quick write, i-on ang Dictate anywhere.",
+          "show": "Settings → Desktop app → *Dictate anywhere*"
+        },
+        {
+          "say": "I-on din ang Clean up dictation, para ayusin ni Claude ang sinabi mo bago i-type.",
+          "show": "*Clean up dictation:* on"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+6.0"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+6.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+0.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "hold",
+      "type": "qwkeyhold",
+      "transition": "fade",
+      "field": "✉️ Reply to Ms. Reyes",
+      "said": "Call me at 2, actually, make it 3 PM.",
+      "strike": "2, actually, make it",
+      "out": "Call me at 3 PM.",
+      "keys": [
+        {
+          "key": "Right ⌘",
+          "os": "Mac"
+        },
+        {
+          "key": "Right Ctrl",
+          "os": "Windows · Linux"
+        }
+      ],
+      "holdAt": "c0+2.4",
+      "relAt": "c1+2.6",
+      "chip": "✨ Clean up: only the 3 stays",
+      "chipAt": "c1+4.4",
+      "captions": [
+        {
+          "say": "Click kung saan ka magta-type. Hold ang right Command sa Mac, o right Control sa Windows at Linux. Magsalita, then bitaw.",
+          "show": "Click. *Hold the key.* Talk. Let go."
+        },
+        {
+          "say": "Sinabi ko two, then actually, make it three. Ang na-type lang, three. Basahin pa rin bago i-send.",
+          "show": "Only *the fix* gets typed."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+2.4"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "speak",
+      "type": "qwspeak",
+      "transition": "fade",
+      "doc": [
+        "Hi Ms. Reyes, I just wanted to",
+        "tell you the drafts are done",
+        "and that I can talk at 3 PM."
+      ],
+      "keys": [
+        "Right ⌘",
+        "Right ⌥"
+      ],
+      "alt": "Windows/Linux: Right Ctrl + Right Shift",
+      "ask": "Make this shorter and friendlier.",
+      "card": [
+        "Hi Ms. Reyes! Drafts are done.",
+        "Free to talk at 3 PM?"
+      ],
+      "selAt": "c0+1.6",
+      "holdAt": "c0+3.2",
+      "cardAt": "c1",
+      "note": "You read it. You press Send.",
+      "noteAt": "c1+3.6",
+      "captions": [
+        {
+          "say": "Second shortcut: i-select ang text, hold right Command plus right Option, then sabihin, make this shorter and friendlier.",
+          "show": "Select. Hold *⌘ + ⌥.* Say it."
+        },
+        {
+          "say": "Kung maikli, i-ta-type agad; kung hindi, may preview card muna. Ikaw pa rin ang magbabasa at magse-send.",
+          "show": "*You* read it. *You* send it."
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+3.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "qwrules",
+      "transition": "fade",
+      "head": "Tandaan *'to.*",
+      "rules": [
+        {
+          "icon": "🎙️",
+          "text": "Listens only while you hold",
+          "ok": true,
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "⌨️",
+          "text": "Terminals, password fields",
+          "ok": false,
+          "at": "c1+0.4"
+        },
+        {
+          "icon": "📊",
+          "text": "Requests & cleanup use limits",
+          "ok": true,
+          "at": "c1+3.4"
+        }
+      ],
+      "esc": "cancels it",
+      "escAt": "c0+3.4",
+      "captions": [
+        {
+          "say": "Tandaan: nakikinig lang siya habang naka-hold ang key. Escape para i-cancel.",
+          "show": "Hold = listening. *Esc* = cancel."
+        },
+        {
+          "say": "Hindi gagana sa terminal o password fields. Counted sa usage limits ang requests at cleanup.",
+          "show": "No terminals. *Requests use your limits.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.4"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1+0.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the message you always type one-handed."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong message ang lagi mong tina-type gamit ang isang kamay?",
+          "show": "*Comment the message you type one-handed.*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-20",
+    "worksIn": "Claude desktop app (Claude Desktop 19.28495.0 or later) on macOS 14 or later, Windows, or Linux with X11 (not Wayland); quick write is in beta on the Free, Pro, Max and Ultra plans (not yet Team or Enterprise). Turn it on in Settings > Desktop app > under Quick write, Dictate anywhere (Got it on the notice; on macOS allow Accessibility and Microphone access); Clean up dictation is a separate switch there. Dictate: click where you want text, hold Right Command (macOS) or Right Ctrl (Windows, Linux), speak, let go. Speak a request: select text, hold Right Command + Right Option (macOS) or Right Ctrl + Right Shift (Windows, Linux) and say what you want. Needs a laptop or desktop: an approved exception to the phone rule (queue row F2)",
+    "sources": [
+      {
+        "title": "Claude help: Use quick write in Claude Desktop (beta; Free, Pro, Max, Ultra; Desktop 19.28495.0+, macOS 14+, Windows, Linux X11; Settings > Desktop app > Quick write > Dictate anywhere; default keys Dictate Right Command / Right Ctrl, Speak Right Command + Right Option / Right Ctrl + Right Shift, Type a request Right Option / Right Alt; Clean up dictation on or off; select text first to have Claude change it; short new text typed right away, otherwise a preview or answer card; Esc cancels; not in terminals, password managers, secure fields; requests and cleaned-up dictations count toward usage limits)",
+        "url": "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop"
+      },
+      {
+        "title": "Claude: Talk instead of type (2026-12-17; quick write in the desktop app on Mac, Windows and Linux; click where you want to write, hold a shortcut and speak; Claude tidies speech including self-corrections, e.g. 'Let's meet at 3, actually, make it 4' becomes 'Let's meet at 4'; a second shortcut drafts a reply you review, or revises selected text, e.g. shorter or friendlier; Free, Pro, Max and Ultra, not yet Team or Enterprise; not in terminals or password fields; listens only while you hold the shortcut)",
+        "url": "https://claude.com/resources/articles/talk-instead-of-type"
+      }
+    ],
+    "claims": [
+      "Quick write is a beta feature of the Claude desktop app on Mac, Windows and Linux, on the Free, Pro, Max and Ultra plans",
+      "Turn it on: update the app, then Settings > Desktop app > under Quick write, Dictate anywhere; on a Mac allow Microphone and Accessibility access; macOS 14 or later, Linux with X11",
+      "Clean up dictation is a separate switch; with it on, Claude tidies what you said before it types it",
+      "Dictate: click where you want text, hold Right Command (Mac) or Right Ctrl (Windows, Linux), speak, let go; the text appears at the cursor",
+      "Self-corrections are tidied: saying 2, then 'actually, make it 3' types only the 3 (claude.com example 3 -> 4; our line is original)",
+      "Second shortcut: select text, hold Right Command + Right Option (Mac) or Right Ctrl + Right Shift (Windows, Linux) and say what you want (make this shorter and friendlier); short new text is usually typed right away, otherwise a preview or answer card; you read it and press Send yourself",
+      "It listens only while you hold the key; Esc cancels",
+      "It doesn't work in terminals or password fields (or password managers and secure fields); requests and cleaned-up dictations count toward usage limits",
+      "Ms. Reyes, the draft and the preview text are invented samples, not real output",
+      "Not claimed: accuracy, speed, Tagalog in quick write, Team or Enterprise, ChatGPT, that it sends anything by itself"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-20",
+      "result": "CONFIRMED WITH FIXES (applied). Separate subagent fetched Claude help 18981055 (Use quick write in Claude Desktop) and claude.com Talk instead of type, and confirmed: beta on Free, Pro, Max, Ultra (not Team or Enterprise); Desktop 19.28495.0+, macOS 14+, Windows, Linux X11; Settings > Desktop app > Quick write > Dictate anywhere; Mac Microphone + Accessibility; Clean up dictation switch; Dictate Right Command / Right Ctrl; Speak Right Command + Right Option / Right Ctrl + Right Shift; self-corrections tidied; select text and ask to make it shorter or friendlier; listens only while you hold; Esc cancels; not in terminals or password fields; drafts are for you to review and send. Fixes applied: usage line narrowed to requests and cleaned-up dictations (narration, caption, rule card); speak scene says short text is typed right away, otherwise a preview card; Windows and Linux both named for Right Ctrl; platform line dropped from the setup narration (on the chip); tighter hook; chip says macOS 14+; thumbnail says Free plan and up; claims reworded to match the help page; samples described as invented. Script check passes: ~50/50 Taglish, no digits, symbols or URLs in the narration, three plain takeaways, comment question then And follow the diary., caption story 190 characters with the exact on-screen prompt."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook+1", 0.4],
+    ["hum", "hook.c0+0.95", 0.15],
+    ["hum", "hook.c0+1.95", 0.15],
+    ["hum", "hook.c0+2.95", 0.15],
+    ["pop", "hook.c0+4.2", 0.4],
+    ["key", "hook.c0+4.45", 0.45],
+    ["key", "hook.c0+4.53", 0.45],
+    ["key", "hook.c0+4.62", 0.45],
+    ["key", "hook.c0+4.81", 0.45],
+    ["key", "hook.c0+4.89", 0.45],
+    ["key", "hook.c0+5", 0.45],
+    ["key", "hook.c0+5.17", 0.45],
+    ["key", "hook.c0+5.26", 0.45],
+    ["key", "hook.c0+5.36", 0.45],
+    ["key", "hook.c0+5.55", 0.45],
+    ["key", "hook.c0+5.64", 0.45],
+    ["key", "hook.c1+0.05", 0.45],
+    ["key", "hook.c1+0.26", 0.45],
+    ["key", "hook.c1+0.34", 0.45],
+    ["stamp", "hook.c1+0.4", 0.5],
+    ["key", "hook.c1+0.62", 0.45],
+    ["key", "hook.c1+0.7", 0.45],
+    ["key", "hook.c1+0.8", 0.45],
+    ["key", "hook.c1+0.97", 0.45],
+    ["key", "hook.c1+1.08", 0.45],
+    ["whoosh", "setup-0.15", 0.3],
+    ["pop", "setup+0.2", 0.4],
+    ["pop", "setup.c0+2.6", 0.4],
+    ["pop", "setup.c0+3.6", 0.4],
+    ["pop", "setup.c0+4.6", 0.4],
+    ["pop", "setup.c0+6", 0.4],
+    ["pop", "setup.c1+0.6", 0.4],
+    ["pop", "setup.c1+4.4", 0.4],
+    ["whoosh", "hold-0.15", 0.3],
+    ["pop", "setup.c1+5.2", 0.4],
+    ["pop", "hold+0.2", 0.4],
+    ["swish", "hold.c0+0.12", 0.3],
+    ["pop", "hold.c0+2.4", 0.4],
+    ["hum", "hold.c0+2.5", 0.15],
+    ["key", "hold.c0+2.93", 0.45],
+    ["key", "hold.c0+3.38", 0.45],
+    ["hum", "hold.c0+3.5", 0.15],
+    ["key", "hold.c0+3.74", 0.45],
+    ["key", "hold.c0+4.22", 0.45],
+    ["hum", "hold.c0+4.5", 0.15],
+    ["key", "hold.c0+4.61", 0.45],
+    ["key", "hold.c0+4.96", 0.45],
+    ["key", "hold.c0+5.45", 0.45],
+    ["hum", "hold.c0+5.5", 0.15],
+    ["key", "hold.c0+5.79", 0.45],
+    ["key", "hold.c0+6.3", 0.45],
+    ["hum", "hold.c0+6.5", 0.15],
+    ["key", "hold.c0+6.69", 0.45],
+    ["key", "hold.c0+7.05", 0.45],
+    ["hum", "hold.c0+7.5", 0.15],
+    ["key", "hold.c0+7.56", 0.45],
+    ["key", "hold.c1", 0.45],
+    ["key", "hold.c1+0.41", 0.45],
+    ["hum", "hold.c1+0.57", 0.15],
+    ["key", "hold.c1+0.84", 0.45],
+    ["key", "hold.c1+1.24", 0.45],
+    ["hum", "hold.c1+1.57", 0.15],
+    ["key", "hold.c1+1.66", 0.45],
+    ["key", "hold.c1+2.14", 0.45],
+    ["pop", "hold.c1+2.6", 0.4],
+    ["scribble-short", "hold.c1+2.7", 0.3],
+    ["key", "hold.c1+3.15", 0.45],
+    ["key", "hold.c1+3.24", 0.45],
+    ["key", "hold.c1+3.33", 0.45],
+    ["key", "hold.c1+3.51", 0.45],
+    ["key", "hold.c1+3.59", 0.45],
+    ["key", "hold.c1+3.68", 0.45],
+    ["ding", "hold.c1+4.4", 0.3],
+    ["whoosh", "speak-0.15", 0.3],
+    ["pop", "speak+0.2", 0.4],
+    ["pop", "speak.c0+1.6", 0.4],
+    ["pop", "speak.c0+3.2", 0.4],
+    ["key", "speak.c0+3.54", 0.45],
+    ["key", "speak.c0+3.65", 0.45],
+    ["key", "speak.c0+3.73", 0.45],
+    ["key", "speak.c0+3.91", 0.45],
+    ["key", "speak.c0+4.01", 0.45],
+    ["key", "speak.c0+4.11", 0.45],
+    ["key", "speak.c0+4.3", 0.45],
+    ["key", "speak.c0+4.37", 0.45],
+    ["key", "speak.c0+4.49", 0.45],
+    ["key", "speak.c0+4.67", 0.45],
+    ["key", "speak.c0+4.76", 0.45],
+    ["key", "speak.c0+4.85", 0.45],
+    ["pop", "speak.c1", 0.4],
+    ["key", "speak.c1+0.34", 0.45],
+    ["key", "speak.c1+0.43", 0.45],
+    ["key", "speak.c1+0.52", 0.45],
+    ["key", "speak.c1+0.68", 0.45],
+    ["key", "speak.c1+0.77", 0.45],
+    ["key", "speak.c1+0.87", 0.45],
+    ["key", "speak.c1+1.04", 0.45],
+    ["key", "speak.c1+1.12", 0.45],
+    ["key", "speak.c1+1.2", 0.45],
+    ["key", "speak.c1+1.39", 0.45],
+    ["key", "speak.c1+1.47", 0.45],
+    ["key", "speak.c1+1.55", 0.45],
+    ["key", "speak.c1+1.73", 0.45],
+    ["key", "speak.c1+1.81", 0.45],
+    ["key", "speak.c1+1.9", 0.45],
+    ["key", "speak.c1+2.07", 0.45],
+    ["key", "speak.c1+2.16", 0.45],
+    ["key", "speak.c1+2.24", 0.45],
+    ["key", "speak.c1+2.42", 0.45],
+    ["key", "speak.c1+2.49", 0.45],
+    ["ding", "speak.c1+3.6", 0.3],
+    ["whoosh", "rules-0.15", 0.3],
+    ["pop", "rules+0.2", 0.4],
+    ["pop", "rules.c0+0.6", 0.4],
+    ["hum", "rules.c0+0.9", 0.15],
+    ["hum", "rules.c0+1.9", 0.15],
+    ["hum", "rules.c0+2.9", 0.15],
+    ["pop", "rules.c0+3.4", 0.4],
+    ["pop", "rules.c1+0.4", 0.4],
+    ["pop", "rules.c1+3.4", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

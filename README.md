@@ -587,6 +587,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep128 (#28, Claude memory: kitchen rules once, tomorrow's ulam every night) | `retypestack`, `remembernote`, `nightask`, `memtopics`, `memoff` |
 | ep129 (#29, Claude dictation in Tagalog: tomorrow's errands, one list for two) | `tlclaim`, `langpick`, `kyramic`, `hatilist`, `micwave` |
 | ep130 (#30, Claude Docs: the family's Christmas messages, one doc with a tab each) | `tabdoc`, `gcflood`, `docprompt`, `tabfill`, `linkshare` |
+| ep131 (#31, quick write in the Claude desktop app: hold a key, talk, the client reply lands) | `qwcold`, `qwswitch`, `qwkeyhold`, `qwspeak`, `qwrules` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2732,6 +2733,83 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 ```json
 {"id": "share", "type": "linkshare", "app": {"title": "Claude app", "rows": [{"text": "Edit it", "ok": true}, {"text": "Share settings", "ok": false}]},
  "web": {"title": "Web or desktop", "opts": ["Only you", "Anyone with the link"], "pick": 1}, "link": "Link → family chat", "captions": ["Share.", "View only."]}
+```
+
+#### `qwcold`: "watch this" cold open; a laptop beside a forearm cradling a baby girl, a keycap goes down while a listening pill and rings pulse, then the reply writes in, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 26 characters (`*teal*`, `_coral_`). |
+| `win`, `to` | The window title (up to 24) and an optional to line (up to 22). |
+| `lines` | 1 to 3 reply lines up to 30 characters; they write in from `relAt` + 0.2 s. |
+| `key`, `holdAt`, `relAt` | The keycap label (up to 14); it goes down at `holdAt` (1.2 s) and comes up at `relAt` (`holdAt` + 2 s). |
+| `baby` | Optional name tag under the baby, up to 12 characters. |
+| `stamp`, `stampAt` | Optional coral stamp, up to 18 characters. |
+
+```json
+{"id": "hook", "type": "qwcold", "head": "Watch this.", "win": "Re: Logo drafts", "to": "To: Ms. Reyes",
+ "lines": ["Hi Ms. Reyes! The logo drafts", "are ready. Talk at 3 PM?"], "key": "Right ⌘", "baby": "Kyra", "stamp": "QUICK WRITE",
+ "captions": ["Watch this.", "Quick write."]}
+```
+
+#### `qwswitch`: turn it on; settings path pills, a settings card whose toggles slide on at their beats, amber chips
+
+| Field | Meaning |
+| --- | --- |
+| `path` | 2 to 4 pills up to 16 characters (strings or `{"text", "at"}`); the last is teal. |
+| `title` | Optional card title, up to 20 characters (default "Quick write"). |
+| `rows` | 1 to 3 `{"text": up to 22, "sub": up to 30 (optional), "at"}`; the toggle slides on at the beat. |
+| `chips` | Optional 1 to 3 amber chips up to 32 characters (strings or `{"text", "at"}`). |
+
+```json
+{"id": "setup", "type": "qwswitch", "path": ["Settings", "Desktop app", "Quick write"],
+ "rows": [{"text": "Dictate anywhere", "sub": "Hold a key, talk, it types"}], "chips": ["macOS 14+ · Windows · Linux X11"],
+ "captions": ["Settings.", "Turn it on."]}
+```
+
+#### `qwkeyhold`: hold, talk, let go; a pointer clicks a field, a keycap goes down, the spoken words fill a bubble, the take-back is struck out, the clean text types in
+
+| Field | Meaning |
+| --- | --- |
+| `field` | The field label, up to 22 characters. |
+| `said`, `strike` | The spoken line (up to 44, wraps in the bubble) and the part you took back (up to 24, must be inside `said`); a coral strike draws through it at `relAt` + 0.1 s. |
+| `out` | The cleaned-up text typed into the field from `relAt` + 0.5 s, up to 30 characters. |
+| `keys` | 1 to 2 `{"key": up to 12, "os": up to 16}`; the first goes down at `holdAt` (1.4 s) and up at `relAt` (L × 0.55). |
+| `chip`, `chipAt` | Optional amber chip up to 30 characters (default `relAt` + 2.2 s). |
+
+```json
+{"id": "hold", "type": "qwkeyhold", "field": "✉️ Reply to Ms. Reyes", "said": "Call me at 2, actually, make it 3 PM.",
+ "strike": "2, actually, make it", "out": "Call me at 3 PM.", "keys": [{"key": "Right ⌘", "os": "Mac"}, {"key": "Right Ctrl", "os": "Windows · Linux"}],
+ "captions": ["Hold the key.", "Only the fix."]}
+```
+
+#### `qwspeak`: the second shortcut; a draft is selected, keycaps go down together, the spoken ask writes into a mic bubble, Claude's preview card writes in, a note
+
+| Field | Meaning |
+| --- | --- |
+| `doc`, `selAt` | 2 to 3 draft lines up to 30 characters; a teal selection sweeps them for 0.6 s at `selAt` (0.9 s). |
+| `keys`, `alt`, `holdAt` | 1 to 3 keycaps up to 12 characters with "+" between, down together at `holdAt` (L × 0.3); `alt` is an optional line up to 40 for the other OS. |
+| `ask` | The spoken request, up to 36 characters; it writes in from `holdAt` + 0.3 s and the keys come up after it. |
+| `card`, `cardAt` | 1 to 3 preview lines up to 30 characters; the card rises at `cardAt` (L × 0.62). |
+| `note`, `noteAt` | Optional amber note up to 32 characters. |
+
+```json
+{"id": "speak", "type": "qwspeak", "doc": ["Hi Ms. Reyes, I just wanted to", "tell you the drafts are done"],
+ "keys": ["Right ⌘", "Right ⌥"], "alt": "Windows/Linux: Right Ctrl + Right Shift", "ask": "Make this shorter and friendlier.",
+ "card": ["Hi Ms. Reyes! Drafts are done."], "note": "You read it. You press Send.", "captions": ["Select, hold, say it.", "You send it."]}
+```
+
+#### `qwrules`: the rules; rule cards slide in with a green check or a coral cross, the first icon pulses rings, an Esc keycap
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 26 characters. |
+| `rules` | 2 to 4 `{"icon": up to 4, "text": up to 30, "ok": true/false, "at"}`; a false rule gets a coral cross and a shake. |
+| `esc`, `escAt` | Optional line next to an Esc keycap, up to 26 characters. |
+
+```json
+{"id": "rules", "type": "qwrules", "head": "Tandaan *'to.*", "rules": [{"icon": "🎙️", "text": "Listens only while you hold", "ok": true},
+ {"icon": "⌨️", "text": "Terminals, password fields", "ok": false}], "esc": "cancels it", "captions": ["Hold = listening.", "No terminals."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

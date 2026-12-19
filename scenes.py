@@ -56,6 +56,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "retypestack", "remembernote", "nightask", "memtopics", "memoff",
                "tlclaim", "langpick", "kyramic", "hatilist", "micwave",
                "tabdoc", "gcflood", "docprompt", "tabfill", "linkshare",
+               "qwcold", "qwswitch", "qwkeyhold", "qwspeak", "qwrules",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -350,6 +351,11 @@ REQUIRED = {
     "docprompt": ["shots", "prompt"],
     "tabfill": ["title", "tabs"],
     "linkshare": ["app", "web"],
+    "qwcold": ["head", "win", "lines", "key"],
+    "qwswitch": ["path", "rows"],
+    "qwkeyhold": ["field", "said", "out", "keys"],
+    "qwspeak": ["doc", "keys", "ask", "card"],
+    "qwrules": ["head", "rules"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -449,6 +455,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tabfill.check": 28, "tabfill.where": 28,
     "linkshare.title": 16, "linkshare.rows": (2, 3), "linkshare.row": 18, "linkshare.opts": (2, 3), "linkshare.opt": 22,
     "linkshare.link": 28, "linkshare.notes": (1, 3), "linkshare.note": 30,
+    "qwcold.head": 26, "qwcold.win": 24, "qwcold.to": 22, "qwcold.lines": (1, 3), "qwcold.line": 30, "qwcold.key": 14,
+    "qwcold.baby": 12, "qwcold.stamp": 18,
+    "qwswitch.path": (2, 4), "qwswitch.step": 16, "qwswitch.title": 20, "qwswitch.rows": (1, 3), "qwswitch.text": 22,
+    "qwswitch.sub": 30, "qwswitch.chips": (1, 3), "qwswitch.chip": 32,
+    "qwkeyhold.field": 22, "qwkeyhold.said": 44, "qwkeyhold.strike": 24, "qwkeyhold.out": 30, "qwkeyhold.keys": (1, 2),
+    "qwkeyhold.key": 12, "qwkeyhold.os": 16, "qwkeyhold.chip": 30,
+    "qwspeak.doc": (2, 3), "qwspeak.line": 30, "qwspeak.keys": (1, 3), "qwspeak.key": 12, "qwspeak.alt": 40,
+    "qwspeak.ask": 36, "qwspeak.card": (1, 3), "qwspeak.note": 32,
+    "qwrules.head": 26, "qwrules.rules": (2, 4), "qwrules.icon": 4, "qwrules.text": 30, "qwrules.esc": 26,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
     "sheetsnap.title": 22, "sheetsnap.rows": (3, 5), "sheetsnap.name": 12, "sheetsnap.due": 8,
@@ -4133,6 +4148,81 @@ def check_linkshare(scene, c):
         _line_items(c, scene, "notes", LIMITS["linkshare.notes"], LIMITS["linkshare.note"])
 
 
+# ---------- AI Dad Hack #31 (ep131, quick write in the Claude desktop app: hold a key, talk, the client reply lands): qwcold, qwswitch, qwkeyhold, qwspeak, qwrules ----------
+def check_qwcold(scene, c):
+    """A "watch this" cold open: the head line; a laptop (window title win, an optional to line) next to a forearm
+    cradling a swaddled baby girl (baby, her name tag); a keycap (key) that goes down at holdAt and up at relAt while a
+    listening pill and sound rings pulse; then the reply (lines, 1 to 3) writes into the laptop; an optional stamp."""
+    c.text(scene, "head", "", LIMITS["qwcold.head"])
+    c.text(scene, "win", "", LIMITS["qwcold.win"])
+    c.text(scene, "to", "", LIMITS["qwcold.to"], required=False)
+    _line_items(c, scene, "lines", LIMITS["qwcold.lines"], LIMITS["qwcold.line"])
+    c.text(scene, "key", "", LIMITS["qwcold.key"])
+    c.text(scene, "baby", "", LIMITS["qwcold.baby"], required=False)
+    c.text(scene, "stamp", "", LIMITS["qwcold.stamp"], required=False)
+
+
+def check_qwswitch(scene, c):
+    """Turn it on: settings path pills (path, 2 to 4) pop one by one; a settings card (title) whose rows (1 to 3
+    {"text", "sub", "at"}) flip their toggle on at their beat; amber chips under the card (chips, optional, strings or
+    {"text", "at"})."""
+    _line_items(c, scene, "path", LIMITS["qwswitch.path"], LIMITS["qwswitch.step"])
+    c.text(scene, "title", "", LIMITS["qwswitch.title"], required=False)
+    for i, x in enumerate(c.entries(scene, "rows", "", LIMITS["qwswitch.rows"])):
+        if not isinstance(x, dict):
+            c.error(f"rows[{i}]", 'must be {"text", "sub", "at"}')
+            continue
+        c.text(x, "text", f"rows[{i}].", LIMITS["qwswitch.text"])
+        c.text(x, "sub", f"rows[{i}].", LIMITS["qwswitch.sub"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["qwswitch.chips"], LIMITS["qwswitch.chip"])
+
+
+def check_qwkeyhold(scene, c):
+    """Hold, talk, let go: a text field (field, its label) that a pointer clicks; keycaps (keys, 1 to 2 {"key", "os"});
+    at holdAt the first key goes down, sound rings pulse and the spoken words (said) write into a speech bubble; at relAt
+    the key comes up, a strike draws through the part you took back (strike, must be inside said), and the cleaned-up
+    text (out) writes into the field; an optional chip (chip, chipAt)."""
+    c.text(scene, "field", "", LIMITS["qwkeyhold.field"])
+    c.text(scene, "said", "", LIMITS["qwkeyhold.said"])
+    c.text(scene, "strike", "", LIMITS["qwkeyhold.strike"], required=False)
+    if is_text(scene.get("strike")) and is_text(scene.get("said")) and scene["strike"] not in scene["said"]:
+        c.error("strike", "must be a part of said")
+    c.text(scene, "out", "", LIMITS["qwkeyhold.out"])
+    for i, x in enumerate(c.entries(scene, "keys", "", LIMITS["qwkeyhold.keys"])):
+        if not isinstance(x, dict):
+            c.error(f"keys[{i}]", 'must be {"key", "os"}')
+            continue
+        c.text(x, "key", f"keys[{i}].", LIMITS["qwkeyhold.key"])
+        c.text(x, "os", f"keys[{i}].", LIMITS["qwkeyhold.os"])
+    c.text(scene, "chip", "", LIMITS["qwkeyhold.chip"], required=False)
+
+
+def check_qwspeak(scene, c):
+    """The second shortcut: a draft (doc, 2 to 3 lines) whose text is selected (a highlight sweeps it at selAt); keycaps
+    (keys, 1 to 3) go down together at holdAt with sound rings and an alt line for the other OS (alt); the spoken ask
+    writes into a mic bubble; a Claude preview card (card, 1 to 3 lines) writes in at cardAt; an amber note (note, noteAt)."""
+    _line_items(c, scene, "doc", LIMITS["qwspeak.doc"], LIMITS["qwspeak.line"])
+    _line_items(c, scene, "keys", LIMITS["qwspeak.keys"], LIMITS["qwspeak.key"])
+    c.text(scene, "alt", "", LIMITS["qwspeak.alt"], required=False)
+    c.text(scene, "ask", "", LIMITS["qwspeak.ask"])
+    _line_items(c, scene, "card", LIMITS["qwspeak.card"], LIMITS["qwspeak.line"])
+    c.text(scene, "note", "", LIMITS["qwspeak.note"], required=False)
+
+
+def check_qwrules(scene, c):
+    """The rules: the head line; rule cards (rules, 2 to 4 {"icon", "text", "ok", "at"}) slide in with a green check or a
+    coral cross (a cross shakes); the first rule's icon pulses sound rings; an Esc keycap pops with its line (esc, escAt)."""
+    c.text(scene, "head", "", LIMITS["qwrules.head"])
+    for i, x in enumerate(c.entries(scene, "rules", "", LIMITS["qwrules.rules"])):
+        if not isinstance(x, dict) or not isinstance(x.get("ok"), bool):
+            c.error(f"rules[{i}]", 'must be {"icon", "text", "ok": true or false, "at"}')
+            continue
+        c.text(x, "icon", f"rules[{i}].", LIMITS["qwrules.icon"])
+        c.text(x, "text", f"rules[{i}].", LIMITS["qwrules.text"])
+    c.text(scene, "esc", "", LIMITS["qwrules.esc"], required=False)
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -4587,6 +4677,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "retypestack": check_retypestack, "remembernote": check_remembernote, "nightask": check_nightask, "memtopics": check_memtopics, "memoff": check_memoff,
           "tlclaim": check_tlclaim, "langpick": check_langpick, "kyramic": check_kyramic, "hatilist": check_hatilist, "micwave": check_micwave,
           "tabdoc": check_tabdoc, "gcflood": check_gcflood, "docprompt": check_docprompt, "tabfill": check_tabfill, "linkshare": check_linkshare,
+          "qwcold": check_qwcold, "qwswitch": check_qwswitch, "qwkeyhold": check_qwkeyhold, "qwspeak": check_qwspeak, "qwrules": check_qwrules,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,
