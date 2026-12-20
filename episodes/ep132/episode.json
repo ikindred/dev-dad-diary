@@ -1,0 +1,553 @@
+{
+  "number": 132,
+  "title": "AI Dad Hack #32: Stuck in traffic, still working: Claude on CarPlay handled the client concern",
+  "series": "adh",
+  "seriesNumber": 32,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Stuck? *Still working.*",
+    "note": "Claude + CarPlay, Pro/Max/Ultra/Team"
+  },
+  "caption": "Stuck in traffic with a client waiting. I talked it through with Claude on CarPlay, it made the doc, and I reviewed it once parked. iPhone, a car with CarPlay, Claude Pro, Max, Ultra or Team. Never hold your phone while driving.\n\nPrompt:\n\"I'm driving, so keep answers short. Ask me one question at a time. My client says the report page is slow. Help me decide what to check first, then make a one-page doc with an action plan and a draft reply. After that, check my grocery list in Google Docs and read it to me.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "cpjam",
+      "head": "Holiday *traffic.*",
+      "clock": "5:40 PM",
+      "client": "Client: Any update?",
+      "clientAt": "c0+1.6",
+      "typed": "0 typed",
+      "typedAt": "c0+3.4",
+      "screen": "Claude",
+      "screenAt": "c1",
+      "stamp": "STILL WORKING",
+      "stampAt": "c1+1.6",
+      "captions": [
+        {
+          "say": "[sighs] Stuck sa holiday traffic. May client na naghihintay. Pero tuloy ang trabaho ko, walang type.",
+          "show": "Stuck sa traffic. *Still working.*"
+        },
+        {
+          "say": "Kausap ko si Claude, sa CarPlay ng kotse.",
+          "show": "Claude + *CarPlay*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "cpdash",
+      "transition": "fade",
+      "needs": [
+        {
+          "text": "📱 iPhone",
+          "at": "c0+0.8"
+        },
+        {
+          "text": "✳ Claude app, updated",
+          "at": "c0+1.8"
+        },
+        {
+          "text": "🚗 CarPlay",
+          "at": "c0+3.0"
+        }
+      ],
+      "no": "Android Auto: not listed",
+      "noAt": "c1+0.4",
+      "tile": "Claude",
+      "gear": "P",
+      "dashAt": "c0+4.2",
+      "tapAt": "c2+2.2",
+      "note": "While parked: open Claude",
+      "noteAt": "c2+3.0",
+      "captions": [
+        {
+          "say": "Kailangan mo ng iPhone, updated na Claude app, at kotse na may CarPlay.",
+          "show": "iPhone + Claude app + *CarPlay*"
+        },
+        {
+          "say": "Android users: CarPlay pa lang ang nasa official page ng Claude sa ngayon.",
+          "show": "Official page: *CarPlay pa lang.*"
+        },
+        {
+          "say": "Habang naka-park pa, buksan ang Claude sa car screen. Saka ka umandar.",
+          "show": "*While parked:* open Claude"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+2.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "cpask",
+      "transition": "fade",
+      "said": [
+        {
+          "text": "I'm driving, keep answers short.",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "One question at a time.",
+          "at": "c0+3.0"
+        }
+      ],
+      "client": "The report page is slow.",
+      "clientAt": "c1+0.2",
+      "reply": "What changed this week?",
+      "replyAt": "c1+2.4",
+      "title": "What to check first",
+      "rows": [
+        {
+          "text": "Recent changes",
+          "at": "c1+3.6"
+        },
+        {
+          "text": "Slowest query",
+          "at": "c1+4.6"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Sabi ko: I'm driving, so keep answers short. Ask me one question at a time.",
+          "show": "\"Keep answers short. *One question at a time.*\""
+        },
+        {
+          "say": "Ang concern ng client: mabagal daw ang report page. Pinag-usapan namin kung ano ang unang iche-check.",
+          "show": "Client: *\"The report page is slow.\"*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "doc",
+      "type": "cpdoc",
+      "transition": "fade",
+      "ask": "Make a one-page doc.",
+      "title": "Report page: plan",
+      "plan": [
+        {
+          "text": "Check this week's changes",
+          "at": "c0+2.0"
+        },
+        {
+          "text": "Time the slowest query",
+          "at": "c0+3.0"
+        },
+        {
+          "text": "Update the client by 10 AM",
+          "at": "c1+0.4"
+        }
+      ],
+      "reply": [
+        {
+          "text": "Hi! We're on it. Plan below.",
+          "at": "c1+1.6"
+        }
+      ],
+      "wave": "Still talking",
+      "chip": "Pro, Max, Ultra, Team · beta",
+      "chipAt": "c1+3.0",
+      "list": {
+        "title": "Grocery list",
+        "from": "Google Docs",
+        "items": [
+          "Diapers",
+          "Rice",
+          "Eggs",
+          "Coffee"
+        ],
+        "at": "c2+0.4"
+      },
+      "captions": [
+        {
+          "say": "Then I said: make a one-page doc, with an action plan and a draft reply.",
+          "show": "\"Make a *one-page doc.*\""
+        },
+        {
+          "say": "Habang ginagawa niya, tuloy ang usapan. Kailangan dito ng Pro, Max, Ultra o Team plan.",
+          "show": "Keep talking · *Pro, Max, Ultra, Team*"
+        },
+        {
+          "say": "Naka-connect ang Google Docs ko, kaya sabi ko: check my grocery list, and read it to me.",
+          "show": "\"Check my *grocery list.*\""
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+0.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+0.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "parked",
+      "type": "cppark",
+      "transition": "fade",
+      "rule": "Never hold the phone",
+      "law": "RA 10913 · kahit red light",
+      "parkAt": "c1",
+      "chat": "Same chat",
+      "doc": "Report page: plan",
+      "check": "Reviewed",
+      "checkAt": "c1+3.4",
+      "send": "Then send",
+      "home": "Pag-uwi: Kyra time",
+      "homeAt": "c2",
+      "captions": [
+        {
+          "say": "Isang rule: never hold the phone, kahit red light. Bawal 'yan sa Anti-Distracted Driving Act.",
+          "show": "*Never hold the phone.* Kahit red light."
+        },
+        {
+          "say": "Pag naka-park na, open the same chat. Nandoon ang doc. Basahin muna, bago i-send sa client.",
+          "show": "*Parked?* Review, then send"
+        },
+        {
+          "say": "Kaya pag-uwi, kay Kyra na ang oras ko.",
+          "show": "Pag-uwi, *Kyra time.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment what you'd finish in traffic."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong trabaho ang gusto mong matapos habang nasa traffic?",
+          "show": "*Comment: what would you finish in traffic?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-20",
+    "worksIn": "Claude for iOS (recent version, iOS 18 or later) with Apple CarPlay, in a car with CarPlay: open Claude on the car screen while parked and talk in voice mode. Giving Claude tasks in voice mode (make or update a document while you keep talking) is in beta on the Pro, Max, Ultra and Team plans (not Free or Enterprise), including CarPlay; open the finished work in the same chat; tasks count toward usage limits. Google Docs connected beforehand (on the phone or web) for the grocery check. Needs an iPhone, a car with CarPlay and a paid plan: approved exceptions to the phone-only and free-plan rules (queue row F4)",
+    "sources": [
+      {
+        "title": "Claude changelog: Request work in voice mode (give Claude a task and keep talking while it works; make or update documents, presentations and spreadsheets; results reported in the conversation and opened in the same chat; beta on Pro, Max, Ultra and Team in Claude for iOS and Android, Claude Desktop, the web and CarPlay; counts toward usage limits)",
+        "url": "https://claude.com/changelog/request-work-in-voice-mode"
+      },
+      {
+        "title": "Claude: Talk instead of type (talk to Claude in the car with CarPlay; give Claude a task like writing a document while you keep talking; Pro, Max, Ultra and Team)",
+        "url": "https://claude.com/resources/articles/talk-instead-of-type"
+      },
+      {
+        "title": "Claude help: Use voice mode (voice mode on all plans; recent Claude for iOS, iOS 18+; tasks on Pro, Max, Ultra, Team, not Free or Enterprise, working on mobile, desktop, web and CarPlay; connected tools such as Google Docs work the same way in voice mode as in text chat; not every result can be shown on screen; tasks count toward usage limits)",
+        "url": "https://support.claude.com/en/articles/11101966-use-voice-mode"
+      },
+      {
+        "title": "Republic Act No. 10913, Anti-Distracted Driving Act (driving includes a vehicle temporarily stopped at a red light; hands-free use allowed if the device doesn't block the line of sight)",
+        "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70326"
+      }
+    ],
+    "claims": [
+      "You can talk to Claude in the car with CarPlay; it needs an iPhone and a recent Claude app",
+      "Open Claude on the car screen while parked, then drive (we don't claim how voice mode starts beyond opening Claude, and no wake word)",
+      "Asking for short answers and one question at a time is a prompt instruction, not a product feature",
+      "In voice mode you can give Claude a task such as making a one-page document while you keep talking (beta; Pro, Max, Ultra or Team; CarPlay included); it counts toward usage limits",
+      "The finished doc is in the same chat; you read it once parked and send it to the client yourself (Claude sends nothing)",
+      "With Google Docs connected, voice mode can use it like text chat: check my grocery list and read it to me",
+      "Android: CarPlay is the only car platform on Claude's official pages for now (no claim either way about Android Auto beyond that)",
+      "RA 10913: never hold the phone while driving, including when stopped at a red light",
+      "The client, the report-page concern, the plan rows, the draft reply and the grocery items are invented samples, not real output",
+      "Not claimed: accuracy, speed, live traffic, car control, mixed Taglish recognition, that a task continues after voice mode ends, that Kindred tested it in his car"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-20",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent fetched the Claude changelog (Request work in voice mode), claude.com Talk instead of type and Claude help 11101966 (Use voice mode), and checked RA 10913 through search summaries (the .gov.ph pages are blocked in the sandbox). It confirmed: CarPlay voice mode; recent iOS app; tasks in voice mode make documents while you keep talking, beta on Pro, Max, Ultra and Team including CarPlay; results in the same chat; usage limits; connected tools such as Google Docs work the same in voice mode (acceptable from CarPlay, read aloud); red-light and hands-free rules. Fixes applied: 'Pro and up' changed to Pro, Max, Ultra or Team everywhere (narration, caption, chip, thumbnail) because Enterprise is excluded; the Android Auto line changed to 'CarPlay pa lang ang nasa official page ng Claude sa ngayon' (no official page states the absence); 'i-tap' changed to 'buksan' Claude on the car screen (no official page documents the tap). Script check passes: ~50/50 Taglish, no digits, symbols or URLs in the narration, three plain takeaways, no pronoun issues, comment question then And follow the diary., caption story 228 characters with the exact prompt."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["tick", "hook.c0+0.15", 0.35],
+    ["tock", "hook.c0+0.95", 0.35],
+    ["pop", "hook.c0+1.6", 0.4],
+    ["tick", "hook.c0+1.75", 0.35],
+    ["tock", "hook.c0+2.55", 0.35],
+    ["pop", "hook.c0+3.4", 0.4],
+    ["tock", "hook.c0+4.15", 0.35],
+    ["tick", "hook.c0+4.95", 0.35],
+    ["tock", "hook.c0+5.75", 0.35],
+    ["pop", "hook.c1", 0.4],
+    ["hum", "hook.c1+0.4", 0.15],
+    ["tick", "hook.c1+0.5", 0.35],
+    ["tock", "hook.c1+1.3", 0.35],
+    ["hum", "hook.c1+1.4", 0.15],
+    ["stamp", "hook.c1+1.6", 0.5],
+    ["pop", "hook.c1+1.6", 0.4],
+    ["tick", "hook.c1+2.1", 0.35],
+    ["whoosh", "setup-0.15", 0.3],
+    ["pop", "setup+0.2", 0.4],
+    ["pop", "setup.c0+0.8", 0.4],
+    ["pop", "setup.c0+1.8", 0.4],
+    ["pop", "setup.c0+3", 0.4],
+    ["pop", "setup.c0+4.2", 0.4],
+    ["pop", "setup.c1", 0.4],
+    ["pop", "setup.c1+0.4", 0.4],
+    ["swish", "setup.c2+1.7", 0.3],
+    ["pop", "setup.c2+2.2", 0.4],
+    ["ding", "setup.c2+3", 0.3],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["hum", "ask.c0+0.32", 0.15],
+    ["pop", "ask.c0+0.6", 0.4],
+    ["hum", "ask.c0+1.32", 0.15],
+    ["hum", "ask.c0+2.32", 0.15],
+    ["pop", "ask.c0+3", 0.4],
+    ["hum", "ask.c0+3.32", 0.15],
+    ["hum", "ask.c0+4.32", 0.15],
+    ["pop", "ask.c1", 0.4],
+    ["pop", "ask.c1+0.2", 0.4],
+    ["hum", "ask.c1+0.38", 0.15],
+    ["hum", "ask.c1+1.38", 0.15],
+    ["pop", "ask.c1+2.4", 0.4],
+    ["key", "ask.c1+2.63", 0.45],
+    ["key", "ask.c1+2.72", 0.45],
+    ["key", "ask.c1+2.82", 0.45],
+    ["key", "ask.c1+2.98", 0.45],
+    ["key", "ask.c1+3.07", 0.45],
+    ["key", "ask.c1+3.16", 0.45],
+    ["key", "ask.c1+3.33", 0.45],
+    ["key", "ask.c1+3.41", 0.45],
+    ["key", "ask.c1+3.5", 0.45],
+    ["pop", "ask.c1+4.6", 0.4],
+    ["whoosh", "doc-0.15", 0.3],
+    ["pop", "doc+0.2", 0.4],
+    ["hum", "doc.c0+0.42", 0.15],
+    ["pop", "doc.c0+2", 0.4],
+    ["key", "doc.c0+2.14", 0.45],
+    ["key", "doc.c0+2.23", 0.45],
+    ["key", "doc.c0+2.34", 0.45],
+    ["key", "doc.c0+2.52", 0.45],
+    ["key", "doc.c0+2.62", 0.45],
+    ["key", "doc.c0+2.71", 0.45],
+    ["key", "doc.c0+2.9", 0.45],
+    ["key", "doc.c0+3.09", 0.45],
+    ["key", "doc.c0+3.14", 0.45],
+    ["key", "doc.c0+3.22", 0.45],
+    ["key", "doc.c0+3.4", 0.45],
+    ["key", "doc.c0+3.5", 0.45],
+    ["key", "doc.c0+3.57", 0.45],
+    ["key", "doc.c0+3.76", 0.45],
+    ["key", "doc.c0+3.85", 0.45],
+    ["key", "doc.c0+3.94", 0.45],
+    ["pop", "doc.c1", 0.4],
+    ["pop", "doc.c1+0.4", 0.4],
+    ["key", "doc.c1+0.54", 0.45],
+    ["key", "doc.c1+0.63", 0.45],
+    ["key", "doc.c1+0.72", 0.45],
+    ["key", "doc.c1+0.89", 0.45],
+    ["key", "doc.c1+1", 0.45],
+    ["key", "doc.c1+1.08", 0.45],
+    ["key", "doc.c1+1.24", 0.45],
+    ["key", "doc.c1+1.35", 0.45],
+    ["key", "doc.c1+1.44", 0.45],
+    ["key", "doc.c1+1.72", 0.45],
+    ["key", "doc.c1+1.82", 0.45],
+    ["key", "doc.c1+1.91", 0.45],
+    ["key", "doc.c1+2.08", 0.45],
+    ["key", "doc.c1+2.15", 0.45],
+    ["key", "doc.c1+2.25", 0.45],
+    ["key", "doc.c1+2.42", 0.45],
+    ["key", "doc.c1+2.49", 0.45],
+    ["key", "doc.c1+2.59", 0.45],
+    ["key", "doc.c1+2.77", 0.45],
+    ["ding", "doc.c1+3", 0.3],
+    ["hum", "doc.c1+3.67", 0.15],
+    ["hum", "doc.c1+4.67", 0.15],
+    ["hum", "doc.c2+0.02", 0.15],
+    ["pop", "doc.c2+0.4", 0.4],
+    ["hum", "doc.c2+1.02", 0.15],
+    ["hum", "doc.c2+2.02", 0.15],
+    ["hum", "doc.c2+3.02", 0.15],
+    ["hum", "doc.c2+4.02", 0.15],
+    ["whoosh", "parked-0.15", 0.3],
+    ["pop", "parked+0.2", 0.4],
+    ["pop", "parked.c1", 0.4],
+    ["swish", "parked.c1+0.3", 0.3],
+    ["pop", "parked.c1+3.4", 0.4],
+    ["pop", "parked.c2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

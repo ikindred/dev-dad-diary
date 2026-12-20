@@ -58,6 +58,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tlclaim", "langpick", "kyramic", "hatilist", "micwave",
                "tabdoc", "gcflood", "docprompt", "tabfill", "linkshare",
                "qwcold", "qwswitch", "qwkeyhold", "qwspeak", "qwrules",
+               "cpjam", "cpdash", "cpask", "cpdoc", "cppark",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -365,6 +366,11 @@ REQUIRED = {
     "qwkeyhold": ["field", "said", "out", "keys"],
     "qwspeak": ["doc", "keys", "ask", "card"],
     "qwrules": ["head", "rules"],
+    "cpjam": ["head", "client", "screen"],
+    "cpdash": ["needs", "tile"],
+    "cpask": ["said", "reply"],
+    "cpdoc": ["ask", "title", "plan"],
+    "cppark": ["rule", "doc", "check"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -473,6 +479,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "qwspeak.doc": (2, 3), "qwspeak.line": 30, "qwspeak.keys": (1, 3), "qwspeak.key": 12, "qwspeak.alt": 40,
     "qwspeak.ask": 36, "qwspeak.card": (1, 3), "qwspeak.note": 32,
     "qwrules.head": 26, "qwrules.rules": (2, 4), "qwrules.icon": 4, "qwrules.text": 30, "qwrules.esc": 26,
+    "cpjam.head": 24, "cpjam.clock": 9, "cpjam.client": 24, "cpjam.typed": 12, "cpjam.screen": 12, "cpjam.stamp": 16,
+    "cpdash.needs": (2, 4), "cpdash.need": 24, "cpdash.no": 26, "cpdash.tile": 10, "cpdash.gear": 2, "cpdash.note": 28,
+    "cpask.said": (1, 3), "cpask.line": 34, "cpask.client": 28, "cpask.reply": 28, "cpask.title": 24, "cpask.rows": (1, 3), "cpask.row": 22,
+    "cpdoc.ask": 28, "cpdoc.title": 22, "cpdoc.plan": (2, 4), "cpdoc.line": 28, "cpdoc.reply": (1, 2), "cpdoc.wave": 16, "cpdoc.chip": 30,
+    "cpdoc.list.title": 16, "cpdoc.list.from": 14, "cpdoc.list.items": (2, 5), "cpdoc.list.item": 12,
+    "cppark.rule": 22, "cppark.law": 28, "cppark.chat": 14, "cppark.doc": 22, "cppark.check": 12, "cppark.send": 12, "cppark.home": 22,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
     "sheetsnap.title": 22, "sheetsnap.rows": (3, 5), "sheetsnap.name": 12, "sheetsnap.due": 8,
@@ -4240,6 +4252,77 @@ def check_qwrules(scene, c):
     c.text(scene, "esc", "", LIMITS["qwrules.esc"], required=False)
 
 
+# ---------- AI Dad Hack #32 (ep132, Claude on CarPlay: the client concern talked through in traffic, a doc, the grocery list): cpjam, cpdash, cpask, cpdoc, cppark ----------
+def check_cpjam(scene, c):
+    """A bold-claim hook in traffic at dusk: the head line; a road card with a jam of doodle cars whose tail lights glow
+    and a ticking clock chip (clock); the client's bubble (client, clientAt) pops over Papa's car; a "0 typed" chip
+    (typed, typedAt); a car screen with a Claude tile and a voice wave (screen, screenAt); an optional stamp."""
+    c.text(scene, "head", "", LIMITS["cpjam.head"])
+    c.text(scene, "clock", "", LIMITS["cpjam.clock"], required=False)
+    c.text(scene, "client", "", LIMITS["cpjam.client"])
+    c.text(scene, "typed", "", LIMITS["cpjam.typed"], required=False)
+    c.text(scene, "screen", "", LIMITS["cpjam.screen"])
+    c.text(scene, "stamp", "", LIMITS["cpjam.stamp"], required=False)
+
+
+def check_cpdash(scene, c):
+    """What you need: requirement chips (needs, 2 to 4, strings or {"text", "at"}) pop in a row; a greyed dashed info
+    chip (no, noAt); then an original doodle dashboard (dashAt) with app tiles, one named (tile), and a gear letter lit
+    (gear, e.g. "P"); a finger taps the named tile at tapAt; an amber note (note, noteAt)."""
+    _line_items(c, scene, "needs", LIMITS["cpdash.needs"], LIMITS["cpdash.need"])
+    c.text(scene, "no", "", LIMITS["cpdash.no"], required=False)
+    c.text(scene, "tile", "", LIMITS["cpdash.tile"])
+    c.text(scene, "gear", "", LIMITS["cpdash.gear"], required=False)
+    c.text(scene, "note", "", LIMITS["cpdash.note"], required=False)
+
+
+def check_cpask(scene, c):
+    """Talk it through while driving: a windshield with the road and a steering wheel held by two hands; a voice wave
+    pulses while Papa's lines (said, 1 to 3) pop as bubbles; the client's concern card (client, clientAt); Claude's one
+    short question (reply, replyAt); a "what to check first" card (title) whose rows (1 to 3) tick in."""
+    _line_items(c, scene, "said", LIMITS["cpask.said"], LIMITS["cpask.line"])
+    c.text(scene, "client", "", LIMITS["cpask.client"], required=False)
+    c.text(scene, "reply", "", LIMITS["cpask.reply"])
+    c.text(scene, "title", "", LIMITS["cpask.title"], required=False)
+    if "rows" in scene:
+        _line_items(c, scene, "rows", LIMITS["cpask.rows"], LIMITS["cpask.row"])
+
+
+def check_cpdoc(scene, c):
+    """Claude makes the doc while you keep talking: the spoken ask (ask); a doc page (title) whose action-plan rows
+    (plan, 2 to 4) and draft-reply lines (reply, 1 to 2) write in while a "still talking" voice pill (wave) pulses; an
+    amber plan chip (chip, chipAt); an optional grocery card (list {"title", "from", "items": 2 to 5, "at"}) slides
+    over and its items light up one by one as they are read aloud."""
+    c.text(scene, "ask", "", LIMITS["cpdoc.ask"])
+    c.text(scene, "title", "", LIMITS["cpdoc.title"])
+    _line_items(c, scene, "plan", LIMITS["cpdoc.plan"], LIMITS["cpdoc.line"])
+    if "reply" in scene:
+        _line_items(c, scene, "reply", LIMITS["cpdoc.reply"], LIMITS["cpdoc.line"])
+    c.text(scene, "wave", "", LIMITS["cpdoc.wave"], required=False)
+    c.text(scene, "chip", "", LIMITS["cpdoc.chip"], required=False)
+    if "list" in scene:
+        lst = scene["list"]
+        if not isinstance(lst, dict):
+            c.error("list", 'must be {"title", "from", "items", "at"}')
+        else:
+            c.text(lst, "title", "list.", LIMITS["cpdoc.list.title"])
+            c.text(lst, "from", "list.", LIMITS["cpdoc.list.from"], required=False)
+            _line_items(c, lst, "items", LIMITS["cpdoc.list.items"], LIMITS["cpdoc.list.item"])
+
+
+def check_cppark(scene, c):
+    """The rule, then parked: a red traffic light and a phone in a hand behind a coral no-sign (rule, law); at parkAt the
+    gear slides to P and lights, the phone shows the same chat (chat) with the doc card (doc); a Reviewed tick (check,
+    checkAt) and a send button (send); at homeAt a home card with the baby girl (home)."""
+    c.text(scene, "rule", "", LIMITS["cppark.rule"])
+    c.text(scene, "law", "", LIMITS["cppark.law"], required=False)
+    c.text(scene, "chat", "", LIMITS["cppark.chat"], required=False)
+    c.text(scene, "doc", "", LIMITS["cppark.doc"])
+    c.text(scene, "check", "", LIMITS["cppark.check"])
+    c.text(scene, "send", "", LIMITS["cppark.send"], required=False)
+    c.text(scene, "home", "", LIMITS["cppark.home"], required=False)
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -4771,6 +4854,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "tlclaim": check_tlclaim, "langpick": check_langpick, "kyramic": check_kyramic, "hatilist": check_hatilist, "micwave": check_micwave,
           "tabdoc": check_tabdoc, "gcflood": check_gcflood, "docprompt": check_docprompt, "tabfill": check_tabfill, "linkshare": check_linkshare,
           "qwcold": check_qwcold, "qwswitch": check_qwswitch, "qwkeyhold": check_qwkeyhold, "qwspeak": check_qwspeak, "qwrules": check_qwrules,
+          "cpjam": check_cpjam, "cpdash": check_cpdash, "cpask": check_cpask, "cpdoc": check_cpdoc, "cppark": check_cppark,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

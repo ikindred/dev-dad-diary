@@ -588,6 +588,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep129 (#29, Claude dictation in Tagalog: tomorrow's errands, one list for two) | `tlclaim`, `langpick`, `kyramic`, `hatilist`, `micwave` |
 | ep130 (#30, Claude Docs: the family's Christmas messages, one doc with a tab each) | `tabdoc`, `gcflood`, `docprompt`, `tabfill`, `linkshare` |
 | ep131 (#31, quick write in the Claude desktop app: hold a key, talk, the client reply lands) | `qwcold`, `qwswitch`, `qwkeyhold`, `qwspeak`, `qwrules` |
+| ep132 (#32, Claude on CarPlay: the client concern talked through in traffic, a doc, the grocery list) | `cpjam`, `cpdash`, `cpask`, `cpdoc`, `cppark` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2811,6 +2812,86 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 ```json
 {"id": "rules", "type": "qwrules", "head": "Tandaan *'to.*", "rules": [{"icon": "🎙️", "text": "Listens only while you hold", "ok": true},
  {"icon": "⌨️", "text": "Terminals, password fields", "ok": false}], "esc": "cancels it", "captions": ["Hold = listening.", "No terminals."]}
+```
+
+#### `cpjam`: a bold-claim hook in traffic; a dusk road with a jam of doodle cars, a ticking clock chip, the client's bubble, a "0 typed" chip, a car screen with a Claude tile and voice bars, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 24 characters (`*teal*`, `_coral_`). |
+| `clock` | Optional clock chip text, up to 9 characters; its hand turns the whole scene. |
+| `client`, `clientAt` | The client's bubble over Papa's car, up to 24 characters (1.6 s). |
+| `typed`, `typedAt` | Optional amber chip, up to 12 characters (L × 0.35); it shakes. |
+| `screen`, `screenAt` | The name on the car screen's tile, up to 12 characters (L × 0.55); voice bars bounce after it. No real logos. |
+| `stamp`, `stampAt` | Optional coral stamp, up to 16 characters (L × 0.8). |
+
+```json
+{"id": "hook", "type": "cpjam", "head": "Holiday *traffic.*", "clock": "5:40 PM", "client": "Client: Any update?",
+ "typed": "0 typed", "screen": "Claude", "stamp": "STILL WORKING", "captions": ["Stuck in traffic.", "Claude on the car screen."]}
+```
+
+#### `cpdash`: what you need; requirement chips pop with "+" between, a greyed info chip, a doodle dashboard with app tiles and a lit gear, a finger taps the named tile, a note
+
+| Field | Meaning |
+| --- | --- |
+| `needs` | 2 to 4 chips up to 24 characters (strings or `{"text", "at"}`). |
+| `no`, `noAt` | Optional greyed dashed info chip up to 26 characters (L × 0.4). |
+| `tile`, `gear` | The named app tile (up to 10) and the lit gear letter (P, R, N or D; default P). |
+| `dashAt`, `tapAt` | The dashboard rises at `dashAt` (L × 0.6); the finger taps the tile at `tapAt` (`dashAt` + 1.2 s). |
+| `note`, `noteAt` | Optional amber note up to 28 characters (`tapAt` + 0.8 s). |
+
+```json
+{"id": "setup", "type": "cpdash", "needs": ["📱 iPhone", "✳ Claude app", "🚗 CarPlay"], "no": "Android Auto: not listed",
+ "tile": "Claude", "gear": "P", "note": "While parked: open Claude", "captions": ["What you need.", "Official page.", "While parked."]}
+```
+
+#### `cpask`: talk it through while driving; a windshield, a steering wheel with both hands on it, voice bars, Papa's lines, the client card, Claude's one short question, a check-first card whose rows tick in
+
+| Field | Meaning |
+| --- | --- |
+| `said` | 1 to 3 lines up to 34 characters (strings or `{"text", "at"}`); each pops in the same spot and the one before fades. |
+| `client`, `clientAt` | Optional client concern, up to 28 characters (L × 0.5). |
+| `reply`, `replyAt` | Claude's short question, up to 28 characters; it types in at `replyAt` (L × 0.65). The voice bars stop there. |
+| `title`, `rows` | Optional card title (up to 24) and 1 to 3 rows up to 22 characters that tick in (L × 0.75). |
+
+```json
+{"id": "ask", "type": "cpask", "said": ["I'm driving, keep answers short.", "One question at a time."],
+ "client": "The report page is slow.", "reply": "What changed this week?", "title": "What to check first",
+ "rows": ["Recent changes", "Slowest query"], "captions": ["Short answers.", "The concern."]}
+```
+
+#### `cpdoc`: Claude makes the doc while you keep talking; the ask, a "still talking" pill, a doc page whose plan rows and draft reply type in with ticks, a plan chip, a grocery card whose items light up as they are read
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | The spoken ask, up to 28 characters. |
+| `title` | The doc title, up to 22 characters. |
+| `plan`, `reply` | 2 to 4 action-plan rows and 1 to 2 draft-reply lines, up to 28 characters each (strings or `{"text", "at"}`). |
+| `wave` | Optional label of the voice pill, up to 16 characters (default "Still talking"). |
+| `chip`, `chipAt` | Optional amber chip, up to 30 characters (L × 0.55). |
+| `list` | Optional `{"title": up to 16, "from": up to 14, "items": 2 to 5 up to 12, "at"}`; slides in at `at` (L × 0.7), items light 0.9 s apart. |
+
+```json
+{"id": "doc", "type": "cpdoc", "ask": "Make a one-page doc.", "title": "Report page: plan",
+ "plan": ["Check this week's changes", "Time the slowest query"], "reply": ["Hi! We're on it. Plan below."],
+ "chip": "Pro, Max, Ultra, Team · beta", "list": {"title": "Grocery list", "from": "Google Docs", "items": ["Diapers", "Rice", "Eggs"]},
+ "captions": ["Make a doc.", "Keep talking.", "Grocery list."]}
+```
+
+#### `cppark`: the rule, then parked; a red light and a phone in a hand behind a no-sign, the law chip; the gear slides to P, the same chat with the doc, a Reviewed tick and a send button; a home card with the baby girl
+
+| Field | Meaning |
+| --- | --- |
+| `rule`, `law` | The rule beside the no-sign (up to 22) and an optional law chip (up to 28). |
+| `parkAt` | When the red light goes out and the gear slides to P (L × 0.45). |
+| `chat`, `doc` | The phone card's title (up to 14, default "Same chat") and the doc card in it (up to 22). |
+| `check`, `checkAt`, `send` | The Reviewed tick (up to 12; `parkAt` + 2 s) and an optional send button 0.7 s later (up to 12). |
+| `home`, `homeAt` | Optional home line (up to 22) on a card with the baby girl and a beating heart (L × 0.8). |
+
+```json
+{"id": "parked", "type": "cppark", "rule": "Never hold the phone", "law": "RA 10913 · kahit red light",
+ "doc": "Report page: plan", "check": "Reviewed", "send": "Then send", "home": "Pag-uwi: Kyra time",
+ "captions": ["The rule.", "Parked.", "Home."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

@@ -1121,6 +1121,23 @@ SOUND_MOTIONS = {
                 M("typing", "card", lambda s, L: _qw_segs(items(s, "card"), num(s, "cardAt", L * 0.62) + 0.3, 1.2))],
     # qwrules: the first rule's icon pulses rings from its beat + 0.3 for up to 2.7 s
     "qwrules": [M("wave", "icon", _qwrules_first)],
+    # ---- ep132 (Claude on CarPlay): cpjam, cpdash, cpask, cpdoc, cppark ----
+    # cpjam: the clock hand turns from 0.3 s to the end; the car screen's voice bars bounce once a second from screenAt + 0.4
+    # (car sways, tail-light glows and beeps are idle loops or beats)
+    "cpjam": [M("clock", "dial", lambda s, L: (0.3, L - 0.1, 0.8)),
+              M("wave", "bars", lambda s, L: _loop(num(s, "screenAt", L * 0.55) + 0.4, L - 0.7, 1.0))],
+    # cpdash: the finger glides to the tile (tapAt - 0.5, 0.5 s); chips, the dashboard and the gear light are beats
+    "cpdash": [M("scroll", "finger", lambda s, L: (num(s, "tapAt", num(s, "dashAt", L * 0.6) + 1.2) - 0.5, num(s, "tapAt", num(s, "dashAt", L * 0.6) + 1.2)))],
+    # cpask: the voice bars bounce from 0.5 s until the reply; Claude's question types in from replyAt + 0.2 (the road's lane
+    # lines scroll the whole scene: an idle loop)
+    "cpask": [M("wave", "bars", lambda s, L: _loop(0.5, max(0.8, num(s, "replyAt", L * 0.65) - 0.1) - 0.5, 1.0)),
+              M("typing", "reply", lambda s, L: (num(s, "replyAt", L * 0.65) + 0.2, num(s, "replyAt", L * 0.65) + 0.2 + min(1.2, 0.045 * len(str(s.get("reply") or ""))), len(str(s.get("reply") or ""))))],
+    # cpdoc: the "still talking" bars bounce from 0.6 s to the end; every plan row and reply line types in at its beat
+    "cpdoc": [M("wave", "bars", lambda s, L: _loop(0.6, L - 0.7, 1.0)),
+              M("typing", "plan", lambda s, L: [(a, a + min(1.2, 0.045 * len(text_of(x))), len(text_of(x))) for a, x in zip(_item_ats(s, L, "plan", 1.2, 0.4), items(s, "plan"))]
+                + [(a, a + min(1.2, 0.045 * len(text_of(x))), len(text_of(x))) for a, x in zip(_item_ats(s, L, "reply", L * 0.45, 0.2), items(s, "reply"))])],
+    # cppark: the gear light slides to P (parkAt + 0.3, 0.5 s); lamp glows and the heart pulse are idle loops
+    "cppark": [M("scroll", "gear", lambda s, L: (num(s, "parkAt", L * 0.45) + 0.3, num(s, "parkAt", L * 0.45) + 0.8))],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],
