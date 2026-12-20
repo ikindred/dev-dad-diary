@@ -8788,8 +8788,8 @@ __AUDIO__
         tl.fromTo(gl, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, dAt + 0.4);
         tl.set(gl.parentNode.querySelectorAll("span")[Math.max(0, gi)], { color: "#ffffff" }, dAt + 0.5);
         tl.fromTo(fg, { opacity: 0, x: 200, y: 160 }, { opacity: 1, x: 200, y: 160, duration: 0.2 }, tpAt - 0.7);
-        tl.to(fg, { x: -40, y: -60, duration: 0.5, ease: "power2.inOut" }, tpAt - 0.5);
-        tl.fromTo(fg, { scale: 1 }, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, tpAt);
+        tl.to(fg, { x: -156, y: 89, duration: 0.5, ease: "power2.inOut" }, tpAt - 0.5); // fingertip on the lower half of the named tile
+        tl.fromTo(fg, { scale: 1, transformOrigin: "35% 5%" }, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1, ...NO }, tpAt);
         tl.to(fg, { opacity: 0, duration: 0.25 }, tpAt + 0.6);
         tl.fromTo(tile, { scale: 1 }, { scale: 1.15, duration: 0.15, yoyo: true, repeat: 1, ...NO }, tpAt + 0.02);
         tl.to(tile, { boxShadow: "0 0 0 8px #7fd6cc", duration: 0.25 }, tpAt + 0.1);
