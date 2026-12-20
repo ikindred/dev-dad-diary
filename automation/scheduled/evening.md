@@ -1,9 +1,9 @@
-ONE-NIGHT OVERRIDE (Kindred, 2026-12-16): if today's date in Asia/Manila is 2026-12-16, do NOT pick a new topic.
-Make state/queue.md row B1 instead (brief: briefs/adh-widget-bills.md, lane: money & budget) and follow the rules at
-the top of state/queue.md for it: it may need a paid Claude plan (say "Claude Pro and up" in the narration and put the
-plan in the caption); every other gate still applies. Mark B1 `done epNNN` in state/queue.md when you ship. If the
-review can't confirm the hack, mark B1 `blocked: <reason>` and make a normal evening topic instead. On any other date,
-ignore this paragraph.
+ONE-NIGHT OVERRIDE (Kindred, 2026-12-20): if today's date in Asia/Manila is 2026-12-20, do NOT pick a new topic.
+Make state/queue.md row F4 instead (Claude + CarPlay; brief with the full script: briefs/adh-carplay.md, lane:
+home logistics) and follow the rules at the top of state/queue.md for it; leave row F3 for the morning run. It needs an
+iPhone and a car with CarPlay (an approved exception to the phone-only rule; say so in the narration and caption). Every
+other gate still applies. Mark F4 `done epNNN` in state/queue.md when you ship. If the review can't confirm the hack,
+mark F4 `blocked: <reason>` and make a normal evening topic instead. On any other date, ignore this paragraph.
 
 You are the scheduled EVENING run of Kindred's AI Dad Hacks automation for the Dev Dad Diary channel. Read
 automation/scheduled/_setup.md first and follow it. Make exactly one new AI Dad Hacks episode that really works for
