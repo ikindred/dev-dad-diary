@@ -537,6 +537,12 @@ def _docprompt_typed(s, L):
     return (a, a + sum(durs) + 0.1 * (len(durs) - 1), sum(len(text_of(x)) for x in X))
 
 
+def _asc_dial(s, L):
+    """antiscam: dialAt, else the second path card's beat (itemAt 0.3, 0.5) + 1.0."""
+    ats = _item_ats(s, L, "paths", 0.3, 0.5)
+    return num(s, "dialAt", (ats[1] if len(ats) > 1 else 0.3) + 1.0)
+
+
 SOUND_MOTIONS = {
     # hook: the command types in 1.2 s at typeAt; an output time counts down second by second to the scene end
     "hook": [M("typing", "command", lambda s, L: (num(s, "typeAt", 0), num(s, "typeAt", 0) + 1.2, len(s.get("command", "")))),
@@ -1138,6 +1144,23 @@ SOUND_MOTIONS = {
                 + [(a, a + min(1.2, 0.045 * len(text_of(x))), len(text_of(x))) for a, x in zip(_item_ats(s, L, "reply", L * 0.45, 0.2), items(s, "reply"))])],
     # cppark: the gear light slides to P (parkAt + 0.3, 0.5 s); lamp glows and the heart pulse are idle loops
     "cppark": [M("scroll", "gear", lambda s, L: (num(s, "parkAt", L * 0.45) + 0.3, num(s, "parkAt", L * 0.45) + 0.8))],
+    # ---- ep133 ("Scam ba 'to?"): scamq, shotguard, redask, flagpins, antiscam ----
+    # scamq: the sleepy thumb drifts toward the link from 1.7 s to askAt - 0.3 (the "?" bob is an idle loop)
+    "scamq": [M("scroll", "thumb", lambda s, L: (1.7, max(2.0, num(s, "askAt", L * 0.6) - 0.3)))],
+    # shotguard: each cover bar fills (0.4 s) at max(shotAt + 0.8, its beat)
+    "shotguard": [M("fill", "cover", lambda s, L: [(max(num(s, "shotAt", L * 0.3) + 0.8, a), max(num(s, "shotAt", L * 0.3) + 0.8, a) + 0.4)
+                                                   for a in _item_ats(s, L, "cover", L * 0.5, 0.35)])],
+    # redask: the finger glides to the picked row (pickAt - 0.5, 0.5 s); each prompt line types in at its beat
+    "redask": [M("scroll", "finger", lambda s, L: (num(s, "pickAt", L * 0.25) - 0.5, num(s, "pickAt", L * 0.25))),
+               M("typing", "prompt", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                   for a, x in zip(_item_ats(s, L, "prompt", num(s, "pickAt", L * 0.25) + 0.9, 0.45), items(s, "prompt"))])],
+    # flagpins: the magnifier glides from 0.5 s to the first flag's beat; the strike draws on the yes/no pill (warnAt + 0.4, 0.4 s)
+    "flagpins": [M("scroll", "magnifier", lambda s, L: (0.5, max(1.0, (_item_ats(s, L, "flags", 1.0, 0.4) or [1.0])[0]))),
+                 M("draw", "strike", lambda s, L: (min(L - 0.6, num(s, "warnAt", L * 0.78)) + 0.4, min(L - 0.6, num(s, "warnAt", L * 0.78)) + 0.8))],
+    # antiscam: the digits type in 0.25 s apart from dialAt; the phone's rings pulse every 1 s for 3 s after the last digit
+    "antiscam": [M("typing", "dial", lambda s, L: (_asc_dial(s, L), _asc_dial(s, L) + 0.25 * len(str(s.get("dial") or "")), len(str(s.get("dial") or "")))),
+                 M("ring", "phone", lambda s, L: _loop(_asc_dial(s, L) + 0.25 * len(str(s.get("dial") or "")) + 0.3,
+                                                       min(L - 0.4, _asc_dial(s, L) + 0.25 * len(str(s.get("dial") or "")) + 3.3), 1.0))],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

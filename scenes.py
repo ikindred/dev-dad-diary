@@ -60,6 +60,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tabdoc", "gcflood", "docprompt", "tabfill", "linkshare",
                "qwcold", "qwswitch", "qwkeyhold", "qwspeak", "qwrules",
                "cpjam", "cpdash", "cpask", "cpdoc", "cppark",
+               "scamq", "shotguard", "redask", "flagpins", "antiscam",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -380,6 +381,11 @@ REQUIRED = {
     "cpask": ["said", "reply"],
     "cpdoc": ["ask", "title", "plan"],
     "cppark": ["rule", "doc", "check"],
+    "scamq": ["head", "sender", "text", "link", "ask"],
+    "shotguard": ["rule", "text", "link", "cover"],
+    "redask": ["menu", "pick", "prompt"],
+    "flagpins": ["text", "link", "flags", "verify", "warn"],
+    "antiscam": ["paths", "dial"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -493,6 +499,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "cpask.said": (1, 3), "cpask.line": 34, "cpask.client": 28, "cpask.reply": 28, "cpask.title": 24, "cpask.rows": (1, 3), "cpask.row": 22,
     "cpdoc.ask": 28, "cpdoc.title": 22, "cpdoc.plan": (2, 4), "cpdoc.line": 28, "cpdoc.reply": (1, 2), "cpdoc.wave": 16, "cpdoc.chip": 30,
     "cpdoc.list.title": 16, "cpdoc.list.from": 14, "cpdoc.list.items": (2, 5), "cpdoc.list.item": 12,
+    "scamq.head": 22, "scamq.time": 9, "scamq.sender": 16, "scamq.text": 60, "scamq.link": 24, "scamq.ask": 22, "scamq.stamp": 16,
+    "shotguard.rule": 26, "shotguard.text": 60, "shotguard.link": 24, "shotguard.cover": (2, 3), "shotguard.item": 14, "shotguard.note": 30,
+    "redask.menu": (2, 4), "redask.item": 10, "redask.pick": 10, "redask.prompt": (2, 6), "redask.line": 34, "redask.chip": 26,
+    "flagpins.tag": 16, "flagpins.sender": 16, "flagpins.text": 60, "flagpins.link": 24, "flagpins.flags": (2, 4), "flagpins.flag": 20,
+    "flagpins.verify": (1, 3), "flagpins.vline": 30, "flagpins.warn": 30,
+    "antiscam.paths": (2, 2), "antiscam.q": 30, "antiscam.a": 26, "antiscam.sub": 30, "antiscam.dial": 4, "antiscam.note": 32,
     "cppark.rule": 22, "cppark.law": 28, "cppark.chat": 14, "cppark.doc": 22, "cppark.check": 12, "cppark.send": 12, "cppark.home": 22,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
@@ -4340,6 +4352,74 @@ def check_cppark(scene, c):
     c.text(scene, "home", "", LIMITS["cppark.home"], required=False)
 
 
+# ---------- AI Dad Hack #33 (ep133, "Scam ba 'to?": screenshot the parcel text, ask Claude for the red flags): scamq, shotguard, redask, flagpins, antiscam ----------
+def check_scamq(scene, c):
+    """A question hook at night: the head line; a dark phone with the time (time) where an invented text drops in
+    (sender, text, link: obviously fake); a sleepy thumb drifts toward the link and freezes; the question (ask, askAt)
+    pops with a bobbing "?"; an optional stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["scamq.head"])
+    c.text(scene, "time", "", LIMITS["scamq.time"], required=False)
+    c.text(scene, "sender", "", LIMITS["scamq.sender"])
+    c.text(scene, "text", "", LIMITS["scamq.text"])
+    c.text(scene, "link", "", LIMITS["scamq.link"])
+    c.text(scene, "ask", "", LIMITS["scamq.ask"])
+    c.text(scene, "stamp", "", LIMITS["scamq.stamp"], required=False)
+
+
+def check_shotguard(scene, c):
+    """Screenshot, don't tap: the rule line; a phone with the text (text, link); a no-sign lands on the link (noAt); the
+    side button presses and a flash (shotAt) turns the screen into a screenshot card that slides right; on it a black
+    bar slides over each detail to cover (cover, 2 to 3, strings or {"text", "at"}) and ticks; an amber note."""
+    c.text(scene, "rule", "", LIMITS["shotguard.rule"])
+    c.text(scene, "text", "", LIMITS["shotguard.text"])
+    c.text(scene, "link", "", LIMITS["shotguard.link"])
+    _line_items(c, scene, "cover", LIMITS["shotguard.cover"], LIMITS["shotguard.item"])
+    c.text(scene, "note", "", LIMITS["shotguard.note"], required=False)
+
+
+def check_redask(scene, c):
+    """Send it to Claude: a Claude chat on a phone; + is tapped and a menu (menu, 2 to 4) slides up; a finger taps the
+    picked row (pick, pickAt); the screenshot thumbnail lands in the composer; the prompt lines (prompt, 2 to 6) type in
+    one after another; the send arrow pulses (sendAt); an amber plan chip (chip, chipAt)."""
+    _line_items(c, scene, "menu", LIMITS["redask.menu"], LIMITS["redask.item"])
+    c.text(scene, "pick", "", LIMITS["redask.pick"])
+    _line_items(c, scene, "prompt", LIMITS["redask.prompt"], LIMITS["redask.line"])
+    c.text(scene, "chip", "", LIMITS["redask.chip"], required=False)
+
+
+def check_flagpins(scene, c):
+    """The reply as red flags: a "sample reply" tag (tag); the screenshot card (sender, text, link) a magnifier glides
+    over; numbered red pins pop on it while flag cards (flags, 2 to 4) pop beside it; at verifyAt the flags fold away
+    and a verify card's rows (verify, 1 to 3) tick in; an amber warning banner (warn, warnAt) with a struck yes/no."""
+    c.text(scene, "tag", "", LIMITS["flagpins.tag"], required=False)
+    c.text(scene, "sender", "", LIMITS["flagpins.sender"], required=False)
+    c.text(scene, "text", "", LIMITS["flagpins.text"])
+    c.text(scene, "link", "", LIMITS["flagpins.link"])
+    _line_items(c, scene, "flags", LIMITS["flagpins.flags"], LIMITS["flagpins.flag"])
+    _line_items(c, scene, "verify", LIMITS["flagpins.verify"], LIMITS["flagpins.vline"])
+    c.text(scene, "warn", "", LIMITS["flagpins.warn"])
+
+
+def check_antiscam(scene, c):
+    """Where to report: two path cards (paths, exactly 2, each {"q", "a", "sub", "at"}) drop in one under the other with
+    an arrow from the question to the answer; a keypad display dials the number digit by digit (dial, dialAt) and rings
+    pulse around a phone icon; an optional note (note, noteAt)."""
+    paths = scene.get("paths")
+    lo, hi = LIMITS["antiscam.paths"]
+    if not isinstance(paths, list) or not lo <= len(paths) <= hi:
+        c.error("paths", f"must be a list of {lo} path cards")
+    else:
+        for i, p in enumerate(paths):
+            if not isinstance(p, dict):
+                c.error(f"paths[{i}]", 'must be {"q", "a", "sub", "at"}')
+                continue
+            c.text(p, "q", f"paths[{i}].", LIMITS["antiscam.q"])
+            c.text(p, "a", f"paths[{i}].", LIMITS["antiscam.a"])
+            c.text(p, "sub", f"paths[{i}].", LIMITS["antiscam.sub"], required=False)
+    c.text(scene, "dial", "", LIMITS["antiscam.dial"])
+    c.text(scene, "note", "", LIMITS["antiscam.note"], required=False)
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -4947,6 +5027,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "tabdoc": check_tabdoc, "gcflood": check_gcflood, "docprompt": check_docprompt, "tabfill": check_tabfill, "linkshare": check_linkshare,
           "qwcold": check_qwcold, "qwswitch": check_qwswitch, "qwkeyhold": check_qwkeyhold, "qwspeak": check_qwspeak, "qwrules": check_qwrules,
           "cpjam": check_cpjam, "cpdash": check_cpdash, "cpask": check_cpask, "cpdoc": check_cpdoc, "cppark": check_cppark,
+          "scamq": check_scamq, "shotguard": check_shotguard, "redask": check_redask, "flagpins": check_flagpins, "antiscam": check_antiscam,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

@@ -1,0 +1,579 @@
+{
+  "number": 133,
+  "title": "AI Dad Hack #33: Scam ba 'to? Screenshot the parcel text and ask Claude for the red flags",
+  "series": "adh",
+  "seriesNumber": 33,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Scam ba *'to?*",
+    "note": "Claude app, Free plan"
+  },
+  "caption": "2 AM, Kyra feeding, and a \"your parcel is on hold, pay the fee\" text. I screenshotted it instead of tapping and asked Claude for the red flags and how to verify. Claude app, Free plan. Claude can be wrong, so verify officially. Lost money or shared details? Call 1326.\n\nPrompt:\n\"I got this text. List the red flags you see and explain each one. Don't tell me it's safe. Tell me how to verify it through official channels, without using any link or number in the message.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "scamq",
+      "head": "Scam ba *'to?*",
+      "time": "2:14 AM",
+      "sender": "PKG-ALERT",
+      "text": "Your parcel is on hold. Pay the ₱45 re-delivery fee here:",
+      "link": "parcel-fee.example",
+      "ask": "Ita-tap mo ba?",
+      "askAt": "c1+0.6",
+      "stamp": "WAIT LANG",
+      "stampAt": "c1+2.0",
+      "captions": [
+        {
+          "say": "[whispers] Two A.M., pinapadede ko si Kyra. Tapos may text: your parcel is on hold, pay the fee here.",
+          "show": "\"Your parcel is on hold. *Pay the fee here.*\""
+        },
+        {
+          "say": "Antok ka, may hinihintay kang parcel. Ita-tap mo ba?",
+          "show": "Ita-tap mo ba? *Scam ba 'to?*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.0"
+        },
+        {
+          "file": "clawd-droop.webm",
+          "at": "c1+2.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "shot",
+      "type": "shotguard",
+      "transition": "fade",
+      "rule": "*Screenshot.* Huwag i-tap.",
+      "text": "Your parcel is on hold. Pay the ₱45 re-delivery fee here:",
+      "link": "parcel-fee.example",
+      "noAt": "c0+1.0",
+      "shotAt": "c0+2.2",
+      "cover": [
+        {
+          "text": "Name",
+          "at": "c1+0.8"
+        },
+        {
+          "text": "Account no.",
+          "at": "c1+2.0"
+        },
+        {
+          "text": "Any code",
+          "at": "c1+3.2"
+        }
+      ],
+      "note": "Takpan bago i-upload",
+      "noteAt": "c1+4.2",
+      "captions": [
+        {
+          "say": "Rule one: huwag i-tap ang link. Screenshot lang muna.",
+          "show": "*Screenshot.* Huwag i-tap."
+        },
+        {
+          "say": "Bago i-upload, takpan ang pangalan, account number, at anumang code.",
+          "show": "Takpan: *name, account, code*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "redask",
+      "transition": "fade",
+      "menu": [
+        "Camera",
+        "Photos",
+        "Files"
+      ],
+      "pick": "Photos",
+      "pickAt": "c0+2.4",
+      "prompt": [
+        {
+          "text": "I got this text. List the red",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "flags you see and explain each",
+          "at": "c1+1.6"
+        },
+        {
+          "text": "one. Don't tell me it's safe.",
+          "at": "c1+3.0"
+        },
+        {
+          "text": "Tell me how to verify it through",
+          "at": "c2+0.3"
+        },
+        {
+          "text": "official channels, without using",
+          "at": "c2+1.8"
+        },
+        {
+          "text": "any link or number in the message.",
+          "at": "c2+3.3"
+        }
+      ],
+      "sendAt": "c2+4.8",
+      "chip": "Claude app · Free plan",
+      "chipAt": "c0+4.0",
+      "captions": [
+        {
+          "say": "Sa Claude app, tap plus, then Photos, at piliin ang screenshot. Gumagana 'to sa Free plan.",
+          "show": "+ → *Photos* · Free plan"
+        },
+        {
+          "say": "Prompt: list the red flags and explain each one. Don't tell me it's safe.",
+          "show": "*\"List the red flags.\"* Not a verdict."
+        },
+        {
+          "say": "Then: tell me how to verify it through official channels, without using any link or number in the message.",
+          "show": "Verify officially, *walang link o number sa text*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+1.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "flagpins",
+      "transition": "fade",
+      "tag": "Sample reply",
+      "sender": "From: PKG-ALERT",
+      "text": "Your parcel is on hold. Pay the ₱45 re-delivery fee here:",
+      "link": "parcel-fee.example",
+      "flags": [
+        {
+          "text": "Rush: \"on hold\"",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "A fee to pay now",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "An odd link",
+          "at": "c0+3.8"
+        },
+        {
+          "text": "Unknown sender",
+          "at": "c0+4.8"
+        }
+      ],
+      "verifyAt": "c1",
+      "verify": [
+        {
+          "text": "Open the courier's own app",
+          "at": "c1+1.0"
+        },
+        {
+          "text": "Call a number you looked up",
+          "at": "c1+3.2"
+        }
+      ],
+      "warn": "Claude can be wrong",
+      "warnAt": "c2+0.3",
+      "captions": [
+        {
+          "say": "Sample reply: minamadali ka, may bayad agad, kakaiba ang link, at hindi kilala ang sender.",
+          "show": "Red flags: *rush, fee, link, sender*"
+        },
+        {
+          "say": "Para mag-verify: buksan ang official app ng courier, o tumawag sa number na ikaw mismo ang naghanap.",
+          "show": "Verify: *official app* o number na hinanap mo"
+        },
+        {
+          "say": "Tandaan: pwedeng magkamali si Claude. Kaya red flags ang hingin mo, hindi yes or no.",
+          "show": "Claude can be wrong. *Red flags, not yes or no.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "type": "antiscam",
+      "transition": "fade",
+      "paths": [
+        {
+          "q": "Natanggap lang?",
+          "a": "📲 eReport",
+          "sub": "sa eGovPH app",
+          "at": "c0+0.3"
+        },
+        {
+          "q": "Nagbayad o nagbigay ng info?",
+          "a": "📞 Call 1326",
+          "sub": "National Anti-Scam Hotline",
+          "at": "c1+0.2"
+        }
+      ],
+      "dial": "1326",
+      "dialAt": "c1+3.0",
+      "note": "Official channels lang",
+      "noteAt": "c1+5.0",
+      "captions": [
+        {
+          "say": "Natanggap mo lang? I-report sa e-Report ng ee-Gov P H app.",
+          "show": "Natanggap lang? *eReport sa eGovPH app*"
+        },
+        {
+          "say": "Nakapagbayad ka na o nagbigay ng details? Tawag agad sa one three two six, ang National Anti-Scam Hotline.",
+          "show": "Nagbayad na? *Call 1326.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the weirdest scam text you got."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: ano ang pinaka-weird na scam text na natanggap mo?",
+          "show": "*Comment: weirdest scam text you got?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-21",
+    "worksIn": "Claude app on iOS or Android, any plan including Free (the upload help article sets no plan restriction on images; pricing lists Free chat on mobile): take a screenshot of the text, cover names, account numbers and codes, then in the chat tap +, choose Photos, pick the screenshot, type the prompt and send. Claude explains red flags and official ways to verify; it gives no verdict and can be wrong. Reporting: eReport in the eGovPH app for a scam text you only received; the National Anti-Scam Hotline 1326 if you lost money or shared details",
+    "sources": [
+      {
+        "title": "Claude help: Upload files to Claude (iOS and Android: tap + and choose Camera, Photos or Files; images JPEG/PNG/GIF/WebP; up to 20 files per chat)",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Claude help: Can Claude produce images? (Claude can view and analyze images you upload)",
+        "url": "https://support.claude.com/en/articles/9002504"
+      },
+      {
+        "title": "Claude pricing: Free plan (chat on web, desktop and mobile)",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses (Claude can make mistakes)",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Philippine News Agency: Report scam SMS via eGov app: CICC (victims of cyber fraud should call 1326; those who only received text scams report the numbers through the eGov app's eReport feature, sent to the NTC for blocking)",
+        "url": "https://www.pna.gov.ph/articles/1228318"
+      },
+      {
+        "title": "Philstar: PCO, CICC launch Hotline 1326 vs scams, deepfakes (1326 as the national anti-scam hotline, 2025-03-21)",
+        "url": "https://www.philstar.com/headlines/2025/03/21/2429970/pco-cicc-launch-hotline-1326-vs-scams-deepfakes"
+      }
+    ],
+    "claims": [
+      "In the Claude app (iOS or Android) you tap +, choose Photos and pick a screenshot to attach it to the chat; this works on the Free plan (the upload help article lists no plan restriction for images and the pricing page lists Free chat on web, desktop and mobile; same basis as ep112)",
+      "Claude can read an uploaded image and explain what it sees, so it can list red flags in a screenshot of a text and explain each one",
+      "Asking for red flags and how to verify, and telling Claude not to say it's safe, is a prompt instruction, not a product feature",
+      "Claude can be wrong (it can make mistakes), so it gives no yes-or-no verdict; verify through official channels",
+      "Screenshot instead of tapping the link, and cover names, account numbers and codes before uploading (safety advice, not a product claim)",
+      "Verify in the courier's own official app or by calling a number you looked up yourself, not a link or number from the message (general safety advice)",
+      "A scam text you only received: report it through eReport in the eGovPH app (CICC guidance)",
+      "Paid or shared details: call 1326, the National Anti-Scam Hotline (CICC guidance)",
+      "The sender PKG-ALERT, the text, the fee and the link parcel-fee.example are invented and do not work; the four red flags shown are a sample reply, not real output",
+      "Not claimed: that Claude detects every scam, accuracy, that a text is safe or a scam, that Claude checks links or numbers, ChatGPT support, that Kindred got this exact reply"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-21",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched Claude help 8241126 (Upload files: + then Camera, Photos or Files on iOS and Android), 9002504 (Claude can view and analyze images you upload), 8525154 (Claude can produce incorrect or misleading responses; not a singular source of truth) and claude.com/pricing (Free: chat on web, desktop and mobile); the .gov.ph pages are blocked in the sandbox, so the CICC guidance was checked through search summaries of PNA 1228318, Philstar 2025-03-21, Manila Bulletin 2024-07-03 and Inquirer: victims of cyber fraud call 1326, those who only received a text scam report the number through eReport in the eGov app. Fixes applied: the on-screen prompt now matches the caption prompt word for word (six lines); the narration says 'verify it through official channels' as in the prompt; caption 'Lost money? Call 1326.' became 'Lost money or shared details? Call 1326.' (story 268 characters); Philstar source added for 1326 as the national anti-scam hotline; Free-plan basis recorded (no plan restriction on image upload in the help article, Free mobile chat on the pricing page, same as ep112); 'eGov P H' spelled 'ee-Gov P H' for the voice. No accuracy, detection or ChatGPT claim; PKG-ALERT and parcel-fee.example are invented (reserved .example domain, cannot work) and imitate no real courier. Script check passes: three actionable takeaways, natural ~50/50 Taglish, no digits or bare URLs spoken, no pronoun issues for Kyra, specific comment question then And follow the diary."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["swish", "hook.c0+1.55", 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["ding", "hook.c1+0.6", 0.3],
+    ["stamp", "hook.c1+2", 0.5],
+    ["pop", "hook.c1+2", 0.4],
+    ["whoosh", "shot-0.15", 0.3],
+    ["pop", "shot+0.2", 0.4],
+    ["pop", "shot.c0+1", 0.4],
+    ["pop", "shot.c0+2.2", 0.4],
+    ["pop", "shot.c1", 0.4],
+    ["pop", "shot.c1+0.8", 0.4],
+    ["pop", "shot.c1+2", 0.4],
+    ["pop", "shot.c1+3.2", 0.4],
+    ["pop", "shot.c1+3.4", 0.4],
+    ["ding", "shot.c1+4.2", 0.3],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["swish", "ask.c0+1.9", 0.3],
+    ["sparkle", "ask.c0+2.4", 0.35],
+    ["ding", "ask.c0+4", 0.3],
+    ["pop", "ask.c1", 0.4],
+    ["pop", "ask.c1+0.3", 0.4],
+    ["key", "ask.c1+0.45", 0.45],
+    ["key", "ask.c1+0.54", 0.45],
+    ["key", "ask.c1+0.64", 0.45],
+    ["key", "ask.c1+0.82", 0.45],
+    ["key", "ask.c1+0.89", 0.45],
+    ["key", "ask.c1+0.99", 0.45],
+    ["key", "ask.c1+1.18", 0.45],
+    ["key", "ask.c1+1.27", 0.45],
+    ["key", "ask.c1+1.36", 0.45],
+    ["key", "ask.c1+1.74", 0.45],
+    ["key", "ask.c1+1.83", 0.45],
+    ["key", "ask.c1+1.91", 0.45],
+    ["key", "ask.c1+2.1", 0.45],
+    ["key", "ask.c1+2.2", 0.45],
+    ["key", "ask.c1+2.28", 0.45],
+    ["key", "ask.c1+2.46", 0.45],
+    ["key", "ask.c1+2.55", 0.45],
+    ["key", "ask.c1+2.63", 0.45],
+    ["key", "ask.c1+2.83", 0.45],
+    ["key", "ask.c1+2.9", 0.45],
+    ["pop", "ask.c1+3", 0.4],
+    ["key", "ask.c1+3.14", 0.45],
+    ["key", "ask.c1+3.24", 0.45],
+    ["key", "ask.c1+3.34", 0.45],
+    ["key", "ask.c1+3.52", 0.45],
+    ["key", "ask.c1+3.6", 0.45],
+    ["key", "ask.c1+3.7", 0.45],
+    ["key", "ask.c1+3.88", 0.45],
+    ["key", "ask.c1+3.98", 0.45],
+    ["key", "ask.c1+4.06", 0.45],
+    ["key", "ask.c1+4.26", 0.45],
+    ["key", "ask.c2+0.43", 0.45],
+    ["key", "ask.c2+0.51", 0.45],
+    ["key", "ask.c2+0.61", 0.45],
+    ["key", "ask.c2+0.79", 0.45],
+    ["key", "ask.c2+0.86", 0.45],
+    ["key", "ask.c2+1.14", 0.45],
+    ["key", "ask.c2+1.22", 0.45],
+    ["key", "ask.c2+1.3", 0.45],
+    ["key", "ask.c2+1.49", 0.45],
+    ["key", "ask.c2+1.58", 0.45],
+    ["key", "ask.c2+1.64", 0.45],
+    ["key", "ask.c2+1.92", 0.45],
+    ["key", "ask.c2+2.02", 0.45],
+    ["key", "ask.c2+2.11", 0.45],
+    ["key", "ask.c2+2.29", 0.45],
+    ["key", "ask.c2+2.38", 0.45],
+    ["key", "ask.c2+2.45", 0.45],
+    ["key", "ask.c2+2.63", 0.45],
+    ["key", "ask.c2+2.71", 0.45],
+    ["key", "ask.c2+2.81", 0.45],
+    ["key", "ask.c2+2.99", 0.45],
+    ["key", "ask.c2+3.07", 0.45],
+    ["key", "ask.c2+3.15", 0.45],
+    ["key", "ask.c2+3.44", 0.45],
+    ["key", "ask.c2+3.53", 0.45],
+    ["key", "ask.c2+3.61", 0.45],
+    ["key", "ask.c2+3.79", 0.45],
+    ["key", "ask.c2+3.88", 0.45],
+    ["key", "ask.c2+3.96", 0.45],
+    ["key", "ask.c2+4.13", 0.45],
+    ["key", "ask.c2+4.22", 0.45],
+    ["key", "ask.c2+4.32", 0.45],
+    ["key", "ask.c2+4.49", 0.45],
+    ["key", "ask.c2+4.56", 0.45],
+    ["key", "ask.c2+4.66", 0.45],
+    ["pop", "ask.c2+4.8", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags+0.2", 0.4],
+    ["swish", "flags.c0+0.32", 0.3],
+    ["pop", "flags.c0+1.4", 0.4],
+    ["pop", "flags.c0+2.6", 0.4],
+    ["pop", "flags.c0+3.8", 0.4],
+    ["pop", "flags.c0+4.8", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+1", 0.4],
+    ["pop", "flags.c1+3.2", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+0.3", 0.4],
+    ["scribble-short", "flags.c2+0.7", 0.3],
+    ["whoosh", "report-0.15", 0.3],
+    ["pop", "report+0.2", 0.4],
+    ["pop", "report.c0+0.3", 0.4],
+    ["pop", "report.c1", 0.4],
+    ["pop", "report.c1+0.2", 0.4],
+    ["pop", "report.c1+3", 0.4],
+    ["key", "report.c1+3.19", 0.45],
+    ["key", "report.c1+3.81", 0.45],
+    ["ring", "report.c1+4.3", 0.35],
+    ["ding", "report.c1+5", 0.3],
+    ["ring", "report.c1+5.3", 0.35],
+    ["ring", "report.c1+6.3", 0.35],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

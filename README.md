@@ -589,6 +589,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep130 (#30, Claude Docs: the family's Christmas messages, one doc with a tab each) | `tabdoc`, `gcflood`, `docprompt`, `tabfill`, `linkshare` |
 | ep131 (#31, quick write in the Claude desktop app: hold a key, talk, the client reply lands) | `qwcold`, `qwswitch`, `qwkeyhold`, `qwspeak`, `qwrules` |
 | ep132 (#32, Claude on CarPlay: the client concern talked through in traffic, a doc, the grocery list) | `cpjam`, `cpdash`, `cpask`, `cpdoc`, `cppark` |
+| ep133 (#33, "Scam ba 'to?": screenshot the parcel text, ask Claude for the red flags) | `scamq`, `shotguard`, `redask`, `flagpins`, `antiscam` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2893,6 +2894,84 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 {"id": "parked", "type": "cppark", "rule": "Never hold the phone", "law": "RA 10913 · kahit red light",
  "doc": "Report page: plan", "check": "Reviewed", "send": "Then send", "home": "Pag-uwi: Kyra time",
  "captions": ["The rule.", "Parked.", "Home."]}
+```
+
+#### `scamq`: a question hook at night; a dark phone where an invented text drops in, a sleepy thumb drifts toward the link and freezes, the question pops with a bobbing "?", a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 22 characters (`*teal*`, `_coral_`). |
+| `time` | Optional time on the phone, up to 9 characters (default "2:00 AM"). |
+| `sender`, `text`, `link` | The invented text: sender (up to 16), message (up to 60), link (up to 24). Use a reserved, non-working domain such as `.example`; never a real courier, bank or logo. |
+| `ask`, `askAt` | The question chip, up to 22 characters (L × 0.6); the thumb drifts from 1.7 s until 0.3 s before it. |
+| `stamp`, `stampAt` | Optional coral stamp, up to 16 characters (L × 0.82). |
+
+```json
+{"id": "hook", "type": "scamq", "head": "Scam ba *'to?*", "time": "2:14 AM", "sender": "PKG-ALERT",
+ "text": "Your parcel is on hold. Pay the fee here:", "link": "parcel-fee.example", "ask": "Ita-tap mo ba?",
+ "stamp": "WAIT LANG", "captions": ["The text.", "Would you tap it?"]}
+```
+
+#### `shotguard`: screenshot, don't tap; a no-sign lands on the link, the side button presses and a flash turns the screen into a screenshot card, black bars cover each detail and tick, a note
+
+| Field | Meaning |
+| --- | --- |
+| `rule` | The line on top, up to 26 characters (`*teal*`). |
+| `text`, `link` | The message (up to 60) and link (up to 24) on the phone. |
+| `noAt`, `shotAt` | When the no-sign slams onto the link (1.0 s) and when the flash fires (L × 0.3). |
+| `cover` | 2 to 3 details to cover, up to 14 characters each (strings or `{"text", "at"}`; itemAt L × 0.5, 0.35, never before `shotAt` + 0.8); each black bar fills in 0.4 s. |
+| `note`, `noteAt` | Optional amber note, up to 30 characters (L × 0.85). |
+
+```json
+{"id": "shot", "type": "shotguard", "rule": "*Screenshot.* Huwag i-tap.", "text": "Your parcel is on hold. Pay the fee here:",
+ "link": "parcel-fee.example", "cover": ["Name", "Account no.", "Any code"], "note": "Takpan bago i-upload",
+ "captions": ["Screenshot.", "Cover the details."]}
+```
+
+#### `redask`: send it to Claude; + opens a menu, a finger taps the picked row, the screenshot lands in the composer, the prompt types in line by line, the send arrow pulses, a plan chip
+
+| Field | Meaning |
+| --- | --- |
+| `menu`, `pick`, `pickAt` | 2 to 4 menu rows (up to 10 each) and the row the finger taps (L × 0.25; it glides there for 0.5 s). |
+| `prompt` | 2 to 6 prompt lines, up to 34 characters each (strings or `{"text", "at"}`; itemAt `pickAt` + 0.9, 0.45); each types in min(1.4, 0.045 × length) s. |
+| `sendAt` | When the send arrow pulses (L − 0.8). |
+| `chip`, `chipAt` | Optional amber chip, up to 26 characters (`pickAt` + 0.6). |
+
+```json
+{"id": "ask", "type": "redask", "menu": ["Camera", "Photos", "Files"], "pick": "Photos",
+ "prompt": ["I got this text. List the red", "flags you see and explain each", "one. Don't tell me it's safe."],
+ "chip": "Claude app · Free plan", "captions": ["Plus, Photos.", "The prompt."]}
+```
+
+#### `flagpins`: the reply as red flags; a magnifier glides over the screenshot, numbered pins pop on it beside flag cards, a verify card replaces them, a warning banner strikes a yes/no pill
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional tag on top, up to 16 characters (default "Sample reply"). |
+| `sender`, `text`, `link` | The screenshot card: header (up to 16), message (up to 60), link (up to 24). |
+| `flags` | 2 to 4 flags, up to 20 characters each (itemAt 1.0, 0.4); pins land on the text top, text bottom, link and sender, in that order. |
+| `verify`, `verifyAt` | 1 to 3 verify rows, up to 30 characters each (itemAt `verifyAt` + 0.5, 0.25); the flags fold away at `verifyAt` (L × 0.5). |
+| `warn`, `warnAt` | The warning banner, up to 30 characters (L × 0.78); the strike draws 0.4 s later. |
+
+```json
+{"id": "flags", "type": "flagpins", "text": "Your parcel is on hold. Pay the fee here:", "link": "parcel-fee.example",
+ "flags": ["Rush: \"on hold\"", "A fee to pay now", "An odd link", "Unknown sender"],
+ "verify": ["Open the courier's own app", "Call a number you looked up"], "warn": "Claude can be wrong",
+ "captions": ["The flags.", "Verify.", "No verdict."]}
+```
+
+#### `antiscam`: where to report; two path cards drop in (question, arrow, answer pill, sub line), a dial box types the number digit by digit and rings pulse, a note
+
+| Field | Meaning |
+| --- | --- |
+| `paths` | Exactly 2 cards `{"q", "a", "sub", "at"}`: question (up to 30), answer pill (up to 26), optional sub line (up to 30); itemAt 0.3, 0.5. The second card is coral. |
+| `dial`, `dialAt` | Up to 4 characters, typed 0.25 s apart (second card + 1.0); rings pulse every 1 s for 3 s after the last digit. |
+| `note`, `noteAt` | Optional amber note, up to 32 characters (L × 0.85). |
+
+```json
+{"id": "report", "type": "antiscam", "paths": [{"q": "Natanggap lang?", "a": "📲 eReport", "sub": "sa eGovPH app"},
+ {"q": "Nagbayad o nagbigay ng info?", "a": "📞 Call 1326", "sub": "National Anti-Scam Hotline"}], "dial": "1326",
+ "note": "Official channels lang", "captions": ["Received only.", "Paid or shared details."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)
