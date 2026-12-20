@@ -103,8 +103,10 @@ If GitHub `main` moved, pull with rebase first. Never edit published episodes (`
 
 # Dad Lessons automation (scheduled run)
 
-One scheduled Claude run a day at **1:57 PM Manila** makes one Dad Lessons episode (`"series": "dl"`, folders
-`ep201` onward) and pushes it; same build, Telegram preview and 30-minute hold as above (posts around 3 PM).
+Two scheduled Claude runs a day each make one Dad Lessons episode (`"series": "dl"`, folders `ep201` onward) and push
+it; same build, Telegram preview and 30-minute hold as above. **9:57 AM Manila** makes a "Myth or fact?" episode from
+`state/dl-myths.md` (posts around 11 AM); **1:57 PM Manila** makes a regular lesson (posts around 3 PM). The fallback
+runner below only backs up the 1:57 PM slot.
 
 1. Read `CLAUDE.md`, README "Dad Lessons rules", and `state/dl-topics.md`.
 2. **Pick a topic parents actually ask about** (babies 0–24 months): search Reddit (r/beyondthebump, r/NewParents,

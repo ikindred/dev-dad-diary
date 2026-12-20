@@ -1,4 +1,4 @@
-You are the scheduled AFTERNOON run of Kindred's Dad Lessons automation for the Dev Dad Diary channel. Read
+You are a scheduled run of Kindred's Dad Lessons automation (twice a day: 9:57 AM and 1:57 PM Manila) for the Dev Dad Diary channel. Read
 automation/scheduled/_setup.md first and follow it. Make exactly one new Dad Lessons episode (`"series": "dl"`, next
 free folder from ep201) that teaches parents one real baby thing, backed by official health sources, and push it.
 Health content: when in doubt, leave it out.
@@ -6,6 +6,12 @@ Health content: when in doubt, leave it out.
 Read AUTOMATION.md ("Dad Lessons automation" and "After the push"), CLAUDE.md, README "Dad Lessons rules" and
 "Fresh components". The repo already supports the "dl" series (coral pill, research footer, top safe zone,
 health-source and pedia checks).
+
+WHICH RUN IS THIS (Kindred, 2026-12-20): check the time with `TZ=Asia/Manila date`.
+- Before 12:00 noon Manila: the MORNING run. Make the next "Myth or fact?" episode from state/dl-myths.md and follow the
+  format at the top of that file; it replaces PICK THE TOPIC and the beat order in SHAPE below. Everything else applies.
+- 12:00 noon or later: the AFTERNOON run. Make a regular lesson as below; don't take a belief listed in state/dl-myths.md.
+An episode already pushed today by the other run is expected: still make yours, with the next free folder and number.
 
 PICK THE TOPIC
 - Kindred's pick for 2026-12-09 (Manila): if hiccups (sinok) is NOT in state/dl-topics.md yet, make the hiccups
