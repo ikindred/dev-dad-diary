@@ -1,7 +1,7 @@
 ONE-NIGHT OVERRIDE (Kindred, 2026-12-20): if today's date in Asia/Manila is 2026-12-20, do NOT pick a new topic.
-Make state/queue.md row F4 instead (Claude + CarPlay; brief with the full script: briefs/adh-carplay.md, lane:
-home logistics) and follow the rules at the top of state/queue.md for it; leave row F3 for the morning run. It needs an
-iPhone and a car with CarPlay (an approved exception to the phone-only rule; say so in the narration and caption). Every
+Make state/queue.md row F4 instead (Claude + CarPlay for client work; brief with the full script: briefs/adh-carplay.md, lane:
+work-from-home parent) and follow the rules at the top of state/queue.md for it; leave row F3 for the morning run. It needs an
+iPhone, a car with CarPlay and Claude Pro and up (approved exceptions to the phone-only and free-plan rules; say so in the narration and caption). Every
 other gate still applies. Mark F4 `done epNNN` in state/queue.md when you ship. If the review can't confirm the hack,
 mark F4 `blocked: <reason>` and make a normal evening topic instead. On any other date, ignore this paragraph.
 
