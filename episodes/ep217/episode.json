@@ -1,0 +1,341 @@
+{
+  "number": 217,
+  "title": "Dad Lesson #17: Myth or fact? Masasanay sa karga",
+  "series": "dl",
+  "seriesNumber": 17,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Masasanay sa *karga?*",
+    "note": "Myth or fact? · AAP, NHS, NIH"
+  },
+  "caption": "\"Huwag mong laging kargahin, masasanay 'yan!\" Myth or fact? Hinanap ko ang sinasabi ng AAP, NHS at NIH MedlinePlus tungkol sa karga, iyak at clingy na baby, pati kung ano ang gagawin kapag pagod ka na, at kailan kakausapin si pedia. 💛\n\nMay lagnat, malakas na pagsusuka, pagtatae o dugo sa dumi? Pedia agad.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Responding To Your Baby's Cries: https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Responding-to-Your-Babys-Cries.aspx\n- AAP HealthyChildren.org, How to Calm a Fussy Baby: https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Calming-A-Fussy-Baby.aspx\n- NHS, Baby myths and facts: https://www.nhs.uk/best-start-in-life/baby/baby-basics/baby-myths-and-facts/\n- NHS, Colic: https://www.nhs.uk/conditions/colic/\n- NIH MedlinePlus, Colic and crying - self-care: https://medlineplus.gov/ency/patientinstructions/000753.htm\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["ding", "why.c2+1", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c0+0.8", 0.4],
+    ["pop", "check.c1", 0.4],
+    ["pop", "check.c2", 0.4],
+    ["pop", "check.c3", 0.4],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c2", 0.4],
+    ["pop", "do.c2+2", 0.4],
+    ["pop", "do.c3", 0.4],
+    ["pop", "do.c4", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.6", 0.4],
+    ["pop", "flags.c0+2.6", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+0.4", 0.4],
+    ["pop", "flags.c1+2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.7", 0.4],
+    ["pop", "sources.c1+1.4", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia+0.4", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["pop", "pedia+1.4", 0.4],
+    ["pop", "pedia+2.2", 0.4],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-20",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Responding To Your Baby's Cries",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Responding-to-Your-Babys-Cries.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: How to Calm a Fussy Baby",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Calming-A-Fussy-Baby.aspx"
+      },
+      {
+        "title": "NHS: Baby myths and facts",
+        "url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/baby-myths-and-facts/"
+      },
+      {
+        "title": "NHS: Colic",
+        "url": "https://www.nhs.uk/conditions/colic/"
+      },
+      {
+        "title": "NIH MedlinePlus: Colic and crying - self-care",
+        "url": "https://medlineplus.gov/ency/patientinstructions/000753.htm"
+      }
+    ],
+    "claims": [
+      "1. In the first few months, respond promptly to crying [AAP Responding: 'The best way to handle crying is to respond promptly during their first few months']",
+      "2. Answering her cries means less crying overall [AAP Responding: 'if you answer their calls for help, they'll cry less overall']",
+      "3. Cuddles don't make a baby clingy; she is more secure because she feels confident a parent will be there [NHS Baby myths: 'You can't \"spoil\" a baby with too many cuddles and it does not make them more clingy'; cuddled babies are more secure and more independent, confident a parent will be there]",
+      "4. Verdict MYTH, young babies only: you can't spoil a young baby with cuddles and attention [AAP Responding: 'You cannot spoil a young baby with attention'; NHS Baby myths as above; MedlinePlus: 'Holding your baby more may help them be less fussy in the evening. This will not spoil your baby.']",
+      "5. When you're worn out it's fine to put her down in a crib with no blankets or stuffed animals and take a break [AAP Calming: 'Place your baby in a safe place, such as crib or playpen without blankets and stuffed animals'; AAP Responding: a safe location such as a crib] [condition: AAP Responding, when nothing else works and she doesn't seem to be ill, so the script says 'mukhang wala naman siyang sakit']. 'Walang unan' is our stricter addition, in line with AAP safe-sleep advice (see ep216); this page itself names only blankets and stuffed animals.",
+      "6. Baby is laid on her back [AAP Calming: 'always lay her down in her crib on her back']",
+      "7. Breathe, and check back after about ten to fifteen minutes [AAP Calming: take a deep breath and count to 10; 'let your baby cry alone for about 10 to 15 minutes'; then check on the baby]. Source order: put her down safely, then wait about 10 to 15 minutes; condition: she doesn't seem ill [AAP Responding].",
+      "8. Never shake the baby, however tired [AAP Responding: 'No matter how impatient or angry you feel, do not shake or hit the baby'; get help: AAP Responding 'get help from a family member or friend', MedlinePlus 'If you feel like you may shake or hurt your baby, get help right away']",
+      "9. Kausapin si pedia: you're worried about the crying, or she can't be calmed [NHS Colic, non-urgent: 'you're worried about your baby's crying'; MedlinePlus: contact the provider when 'Crying a lot and you are unable to calm your baby']",
+      "10. Emergency: a weak or high-pitched cry, or a cry unlike her normal cry [NHS Colic, A&E or 999: 'your baby has a weak or high-pitched cry'; 'your baby's cry does not sound like their normal cry']",
+      "11. The 'why people say it' beat only describes a baby who cries when put down and settles when picked up; it is an observation, not a health claim, and no Kyra moment is claimed",
+      "12. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]",
+      "13. Post caption: fever, forceful vomiting, diarrhea or blood in the stool with the crying = pedia agad [MedlinePlus: contact the provider right away]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-20",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode opened all five source pages on 2026-12-20 (AAP 'Responding To Your Baby's Cries' and 'How to Calm a Fussy Baby', NHS 'Baby myths and facts' and 'Colic', NIH MedlinePlus 'Colic and crying - self-care'; read through a fetch tool as page summaries plus exact-quote checks, not raw page text) and checked every narration line, card, source chip, the thumbnail, the caption and all claims. Verdict MYTH confirmed for young babies (AAP, NHS and MedlinePlus each say it directly); no misquotes; no verdict leak before the stamp. Fixed: the crib break now carries AAP's condition that she doesn't seem ill; claim 5 notes that 'walang unan' is our stricter addition; claim 7 notes the source's order. Also applied: 'about ten to fifteen minutes', the time on the card, 'sinasagot mo ang iyak niya', 'Humingi ng tulong' after never shake (AAP, MedlinePlus), other warning signs in the caption (MedlinePlus), and a smaller meter drop so it doesn't imply a number. Emergency tier (weak or high-pitched cry, or not her normal cry) matches NHS A&E/999. Script check passed."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "sabinila",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Masasanay sa *karga?*",
+      "optsAt": "c1",
+      "captions": [
+        {
+          "say": "\"Huwag mong laging kargahin, masasanay 'yan!\"",
+          "show": "\"Huwag mong laging kargahin, masasanay 'yan!\""
+        },
+        "Narinig mo na ba 'to? Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "downup",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Ibinaba: iyak",
+          "at": "c1"
+        },
+        {
+          "text": "Binuhat: tahimik",
+          "at": "c2"
+        }
+      ],
+      "note": "Parang nasanay, 'di ba?",
+      "noteAt": "c2+1",
+      "captions": [
+        "Gets ko kung bakit nila sinasabi.",
+        "Pagbaba mo kay baby, iyak agad.",
+        "Pagbuhat mo, tahimik."
+      ]
+    },
+    {
+      "id": "check",
+      "type": "crymeter",
+      "title": "Sabi ng *research*",
+      "dropAt": "c1",
+      "rows": [
+        {
+          "src": "AAP",
+          "text": "First few months: respond agad",
+          "at": "c0+0.8"
+        },
+        {
+          "src": "AAP",
+          "text": "Mas kaunti ang iyak overall",
+          "at": "c1"
+        },
+        {
+          "src": "NHS",
+          "text": "Cuddles: secure, hindi clingy",
+          "at": "c2"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c3",
+      "captions": [
+        "Sabi ng AAP, sa first few months, respond agad sa iyak.",
+        "Pag sinasagot mo ang iyak niya, mas kaunti ang iyak overall.",
+        "Sabi naman ng NHS, cuddles won't make her clingy.",
+        "Mas secure pa siya, kasi alam niyang nandiyan ka."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "bigverdict",
+      "ask": "Masasanay sa *karga?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "You can't spoil a *young baby* sa yakap",
+      "labelAt": "c2",
+      "src": "AAP · NHS · MedlinePlus (NIH)",
+      "captions": [
+        "So, masasanay ba sa karga si baby?",
+        "Myth!",
+        "You can't spoil a young baby sa yakap at attention."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "cribbreak",
+      "title": "Pagod ka na? *Okay lang.*",
+      "rows": [
+        {
+          "text": "Ilapag sa crib, nakatihaya",
+          "at": "c2"
+        },
+        {
+          "text": "Walang unan, kumot o laruan",
+          "at": "c2+2"
+        },
+        {
+          "text": "Breathe, balikan in 10-15 min",
+          "at": "c3"
+        }
+      ],
+      "warn": "Never shake the baby",
+      "warnAt": "c4",
+      "src": "AAP",
+      "captions": [
+        "Kaya karga lang. Pero kung pagod ka na,",
+        "at mukhang wala naman siyang sakit, okay lang magpahinga.",
+        "Ilapag siya sa crib, nakatihaya, walang unan, kumot o laruan.",
+        "Breathe ka muna, then balikan siya after about ten to fifteen minutes.",
+        "At kahit pagod na pagod ka, never shake the baby. Humingi ng tulong."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "crytalk",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "worry",
+              "text": "Nag-aalala ka sa iyak niya",
+              "at": "c0+0.6"
+            },
+            {
+              "icon": "cry",
+              "text": "Hindi siya mapatahan",
+              "at": "c0+2.6"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "weak",
+              "text": "Mahina o matinis ang iyak",
+              "at": "c1+0.4"
+            },
+            {
+              "icon": "odd",
+              "text": "Iba sa normal niyang iyak",
+              "at": "c1+2"
+            }
+          ]
+        }
+      ],
+      "src": "NHS · MedlinePlus (NIH)",
+      "captions": [
+        "Kausapin si pedia kung nag-aalala ka sa iyak niya, or hindi siya mapatahan.",
+        "Pero kung mahina o matinis ang iyak, or iba sa normal niya, emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "verdictrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.7"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+1.4"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, and MedlinePlus.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "lolahug",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": 0.4
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": 1.4
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": 2.2
+        }
+      ],
+      "captions": [
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong sabi ng matatanda ang next nating i-check?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong sabi ng matatanda ang next nating i-check? Comment mo.",
+          "show": "*Comment:* anong sabi ng matatanda ang next nating i-check?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

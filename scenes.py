@@ -46,6 +46,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "spotq", "chestnap", "skullmap", "pulsefeel", "spotclose", "domealarm", "bonnetrefs", "palmcard",
                "breathq", "cribwatch", "pausewave", "noisecheck", "calmcheck", "lungalarm", "mobilerefs", "breathcard",
                "flatq", "crownpat", "platemap", "pillowx", "turnweek", "tiltflag", "quiltrefs", "cuddlecard",
+               "sabinila", "downup", "crymeter", "bigverdict", "cribbreak", "crytalk", "verdictrefs", "lolahug",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
@@ -306,6 +307,14 @@ REQUIRED = {
     "tiltflag": ["rows"],
     "quiltrefs": ["refs", "checked"],
     "cuddlecard": ["tag", "lines"],
+    "sabinila": ["ask"],
+    "downup": ["rows"],
+    "crymeter": ["rows"],
+    "bigverdict": ["ask", "verdict"],
+    "cribbreak": ["rows"],
+    "crytalk": ["groups"],
+    "verdictrefs": ["refs", "checked"],
+    "lolahug": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -741,6 +750,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tiltflag.title": 30, "tiltflag.label": 22, "tiltflag.rows": (1, 4), "tiltflag.text": 42, "tiltflag.src": 34,
     "quiltrefs.headline": 30, "quiltrefs.refs": (1, 5), "quiltrefs.name": 18, "quiltrefs.sub": 20, "quiltrefs.chip": 28,
     "cuddlecard.tag": 20, "cuddlecard.lines": (1, 3), "cuddlecard.line": 52,
+    "sabinila.tag": 22, "sabinila.ask": 26,
+    "downup.title": 24, "downup.rows": (2, 2), "downup.text": 20, "downup.note": 30,
+    "crymeter.title": 24, "crymeter.rows": (1, 3), "crymeter.text": 36, "crymeter.src": 8, "crymeter.blank": 20,
+    "bigverdict.ask": 26, "bigverdict.label": 60, "bigverdict.src": 40,
+    "cribbreak.title": 28, "cribbreak.rows": (1, 3), "cribbreak.text": 34, "cribbreak.warn": 28, "cribbreak.src": 40,
+    "crytalk.title": 30, "crytalk.groups": (2, 2), "crytalk.label": 22, "crytalk.rows": (1, 2), "crytalk.text": 34, "crytalk.src": 34,
+    "verdictrefs.headline": 30, "verdictrefs.refs": (1, 3), "verdictrefs.name": 18, "verdictrefs.sub": 20, "verdictrefs.chip": 28,
+    "lolahug.tag": 20, "lolahug.lines": (1, 3), "lolahug.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -4803,6 +4820,81 @@ def check_cuddlecard(scene, c):
     c.text(scene, "tag", "", LIMITS["cuddlecard.tag"])
     _items(scene, c, "lines", LIMITS["cuddlecard.lines"], LIMITS["cuddlecard.line"], "*amber* markup")
 
+# ---------- Dad Lesson #17 (ep217, Myth or fact? masasanay sa karga): sabinila, downup, crymeter, bigverdict, cribbreak, crytalk, verdictrefs, lolahug ----------
+CRYTALK_ICONS = ("worry", "cry", "weak", "odd")
+
+
+def _ka_texts(scene, c, kind, keys):
+    for k in keys:
+        c.text(scene, k, "", LIMITS[f"{kind}.{k}"], required=False)
+
+
+def check_sabinila(scene, c):
+    """The belief hook: a tag, the belief as a question, lola rocking with a raised finger and a speech bubble (a dad holding a baby), two empty myth / fact stamps that wobble at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "sabinila", ("tag",))
+    c.text(scene, "ask", "", LIMITS["sabinila.ask"])
+
+
+def check_downup(scene, c):
+    """Why people say it: two panels, the baby put down in a crib cries, the same baby on a dad's (man) chest is calm, a note at noteAt."""
+    _ka_texts(scene, c, "downup", ("title", "note"))
+    _tq_rows(scene, c, "rows", "downup")
+
+
+def check_crymeter(scene, c):
+    """What the sources say: a crying baby next to an 'iyak' meter that drains partway while the calm face takes over, rows with a source chip, an empty verdict box at blankAt; the meter drains at dropAt."""
+    _ka_texts(scene, c, "crymeter", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "crymeter", src=True)
+
+
+def check_bigverdict(scene, c):
+    """The verdict: myth and fact take turns lighting up, then a full-size stamp slams with a burst, a label, a source line. The stamp lands at stampAt, the label at labelAt."""
+    c.text(scene, "ask", "", LIMITS["bigverdict.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "bigverdict", ("label", "src"))
+
+
+def check_cribbreak(scene, c):
+    """The safe break: the baby on her back in a bare crib while a dad (man) on a stool breathes in and out, ticked rows, a red warning at warnAt."""
+    _ka_texts(scene, c, "cribbreak", ("title", "warn", "src"))
+    _tq_rows(scene, c, "rows", "cribbreak")
+
+
+def check_crytalk(scene, c):
+    """When to get help: two stacked groups, amber 'kausapin si pedia' then red 'emergency agad', rows with moving faces."""
+    _ka_texts(scene, c, "crytalk", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["crytalk.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["crytalk.label"])
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["crytalk.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in CRYTALK_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(CRYTALK_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["crytalk.text"])
+
+
+def check_verdictrefs(scene, c):
+    """The sources: a headline, a checked tag, numbered cards, a magnifier with a tick that hops from card to card, a chip at chipAt."""
+    _ka_texts(scene, c, "verdictrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["verdictrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["verdictrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["verdictrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_lolahug(scene, c):
+    """The closing teal card; under it lola hugs the baby and sways while hearts float up."""
+    c.text(scene, "tag", "", LIMITS["lolahug.tag"])
+    _items(scene, c, "lines", LIMITS["lolahug.lines"], LIMITS["lolahug.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -4864,6 +4956,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "spotq": check_spotq, "chestnap": check_chestnap, "skullmap": check_skullmap, "pulsefeel": check_pulsefeel, "spotclose": check_spotclose, "domealarm": check_domealarm, "bonnetrefs": check_bonnetrefs, "palmcard": check_palmcard,
           "breathq": check_breathq, "cribwatch": check_cribwatch, "pausewave": check_pausewave, "noisecheck": check_noisecheck, "calmcheck": check_calmcheck, "lungalarm": check_lungalarm, "mobilerefs": check_mobilerefs, "breathcard": check_breathcard,
           "flatq": check_flatq, "crownpat": check_crownpat, "platemap": check_platemap, "pillowx": check_pillowx, "turnweek": check_turnweek, "tiltflag": check_tiltflag, "quiltrefs": check_quiltrefs, "cuddlecard": check_cuddlecard,
+          "sabinila": check_sabinila, "downup": check_downup, "crymeter": check_crymeter, "bigverdict": check_bigverdict, "cribbreak": check_cribbreak, "crytalk": check_crytalk, "verdictrefs": check_verdictrefs, "lolahug": check_lolahug,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 

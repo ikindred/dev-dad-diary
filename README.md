@@ -606,6 +606,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep214 (Dad Lesson #14, bunbunan / soft spot) | `spotq`, `chestnap`, `skullmap`, `pulsefeel`, `spotclose`, `domealarm`, `bonnetrefs`, `palmcard` |
 | ep215 (Dad Lesson #15, hinga ni baby / newborn breathing) | `breathq`, `cribwatch`, `pausewave`, `noisecheck`, `calmcheck`, `lungalarm`, `mobilerefs`, `breathcard` |
 | ep216 (Dad Lesson #16, flat head / unan na may butas) | `flatq`, `crownpat`, `platemap`, `pillowx`, `turnweek`, `tiltflag`, `quiltrefs`, `cuddlecard` |
+| ep217 (Dad Lesson #17, Myth or fact? masasanay sa karga) | `sabinila`, `downup`, `crymeter`, `bigverdict`, `cribbreak`, `crytalk`, `verdictrefs`, `lolahug` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -4453,6 +4454,106 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 
 ```json
 {"id": "pedia", "type": "cuddlecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- ep217 components -->
+#### `sabinila`: the belief hook: a tag, the belief as a question, Lola rocking with a raised finger and a speech bubble (a dad holding a baby), two empty MYTH / FACT stamps that wobble
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters, optional. |
+| `ask` | The belief as a question, up to 26, `*teal*` markup. |
+| `optsAt` | When the two empty stamps pop in. |
+
+```json
+{"id": "hook", "type": "sabinila", "tag": "SABI NG MATATANDA", "ask": "Masasanay sa *karga?*", "optsAt": "c1", "captions": [{"say": "\"Huwag mong laging kargahin, masasanay 'yan!\"", "show": "\"Huwag mong laging kargahin, masasanay 'yan!\""}, "Narinig mo na ba 'to? Myth or fact?"]}
+```
+
+#### `downup`: why people say it: two panels, the baby put down in a crib cries, the same baby on a dad's (man) chest is calm, a note
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | Exactly 2 `{"text", "at"}` (put down, picked up), text up to 20. |
+| `note` | Up to 30, optional, at `noteAt`. |
+
+```json
+{"id": "why", "type": "downup", "title": "Bakit *sinasabi?*", "rows": [{"text": "Ibinaba: iyak", "at": "c1"}, {"text": "Binuhat: tahimik", "at": "c2"}], "note": "Parang nasanay, 'di ba?", "noteAt": "c2+1", "captions": ["Gets ko kung bakit nila sinasabi.", "Pagbaba mo kay baby, iyak agad.", "Pagbuhat mo, tahimik."]}
+```
+
+#### `crymeter`: what the sources say: a crying baby next to an "iyak" meter that drains partway while the calm face takes over, rows with a source chip, an empty verdict box
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 3 `{"src", "text", "at"}`: src up to 8, text up to 36. |
+| `dropAt` | When the meter drains. |
+| `blank` | The empty verdict box, up to 20, optional, at `blankAt`. |
+
+```json
+{"id": "check", "type": "crymeter", "title": "Sabi ng *research*", "dropAt": "c1", "rows": [{"src": "AAP", "text": "First few months: respond agad", "at": "c0+0.8"}, {"src": "AAP", "text": "Mas kaunti ang iyak overall", "at": "c1"}, {"src": "NHS", "text": "Cuddles: secure, hindi clingy", "at": "c2"}], "blank": "Verdict: ?", "blankAt": "c3", "captions": ["Sabi ng AAP, sa first few months, respond agad sa iyak.", "Pag sinasagot mo ang iyak niya, mas kaunti ang iyak overall.", "Sabi naman ng NHS, cuddles won't make her clingy.", "Mas secure pa siya, kasi alam niyang nandiyan ka."]}
+```
+
+#### `bigverdict`: the verdict: MYTH and FACT take turns lighting up, then a full-size stamp slams with a burst, a label, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 26, `*teal*` markup. |
+| `verdict` | `MYTH` (red) or `FACT` (green); slams at `stampAt`. |
+| `label` | Up to 60, optional, at `labelAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "verdict", "type": "bigverdict", "ask": "Masasanay sa *karga?*", "verdict": "MYTH", "stampAt": "c1", "label": "You can't spoil a *young baby* sa yakap", "labelAt": "c2", "src": "AAP · NHS · MedlinePlus (NIH)", "captions": ["So, masasanay ba sa karga si baby?", "Myth!", "You can't spoil a young baby sa yakap at attention."]}
+```
+
+#### `cribbreak`: the safe break: the baby on her back in a bare crib while a dad (man) on a stool breathes in and out, ticked rows, a red warning
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28, optional. |
+| `rows` | 1 to 3 `{"text", "at"}`, text up to 34. |
+| `warn` | Red bar, up to 28, optional, at `warnAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "do", "type": "cribbreak", "title": "Pagod ka na? *Okay lang.*", "rows": [{"text": "Ilapag sa crib, nakatihaya", "at": "c2"}, {"text": "Walang unan, kumot o laruan", "at": "c2+2"}, {"text": "Breathe, balikan in 10-15 min", "at": "c3"}], "warn": "Never shake the baby", "warnAt": "c4", "src": "AAP", "captions": ["Kaya karga lang. Pero kung pagod ka na,", "at mukhang wala naman siyang sakit, okay lang magpahinga.", "Ilapag siya sa crib, nakatihaya, walang unan, kumot o laruan.", "Breathe ka muna, then balikan siya after about ten to fifteen minutes.", "At kahit pagod na pagod ka, never shake the baby. Humingi ng tulong."]}
+```
+
+#### `crytalk`: when to get help: two stacked groups, amber "kausapin si pedia" then red "emergency agad", rows with moving faces
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | Exactly 2 `{"label", "at", "rows"}`: label up to 22; 1 or 2 rows `{"icon", "text", "at"}`, icon `worry`, `cry`, `weak` or `odd`, text up to 34. |
+| `src` | Up to 34, optional. |
+
+```json
+{"id": "flags", "type": "crytalk", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "at": "c0", "rows": [{"icon": "worry", "text": "Nag-aalala ka sa iyak niya", "at": "c0+0.6"}, {"icon": "cry", "text": "Hindi siya mapatahan", "at": "c0+2.6"}]}, {"label": "EMERGENCY AGAD", "at": "c1", "rows": [{"icon": "weak", "text": "Mahina o matinis ang iyak", "at": "c1+0.4"}, {"icon": "odd", "text": "Iba sa normal niyang iyak", "at": "c1+2"}]}], "src": "NHS · MedlinePlus (NIH)", "captions": ["Kausapin si pedia kung nag-aalala ka sa iyak niya, or hindi siya mapatahan.", "Pero kung mahina o matinis ang iyak, or iba sa normal niya, emergency agad."]}
+```
+
+#### `verdictrefs`: the sources: a headline, a checked tag, numbered cards, a magnifier with a tick that hops from card to card, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 3 `{"name", "sub", "at"}`: name up to 18, sub up to 20. |
+| `chip` | Up to 28, optional, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "verdictrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.7"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+1.4"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, and MedlinePlus.", "Links nasa description."]}
+```
+
+#### `lolahug`: the closing teal card; under it Lola hugs the baby and sways while hearts float up
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "lolahug", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": 0.4}, {"text": "Iba-iba ang bawat baby.", "at": 1.4}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": 2.2}], "captions": [{"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 <!-- /ep215 components -->
 

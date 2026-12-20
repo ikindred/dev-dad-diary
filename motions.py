@@ -1188,4 +1188,17 @@ SOUND_MOTIONS = {
     "quiltrefs": [],
     # cuddlecard: hearts float up from 1.2 s, every 1.6 s (BUILD.cuddlecard)
     "cuddlecard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #17 (ep217, Myth or fact? masasanay sa karga): sabinila, downup, crymeter, bigverdict, cribbreak, crytalk, verdictrefs, lolahug ----
+    # swaying, tears, bobbing hearts, breathing and pulses are idle loops (no sound)
+    "sabinila": [],
+    "downup": [],
+    # crymeter: the crying meter drains over 1.2 s from dropAt (BUILD.crymeter)
+    "crymeter": [M("drain", "meter", lambda s, L: (lambda a: (a, min(L, a + 1.2)))(num(s, "dropAt", L * 0.4)))],
+    # bigverdict: MYTH and FACT take turns lighting up every 0.5 s until the stamp (BUILD.bigverdict)
+    "bigverdict": [M("timer", "options", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    "cribbreak": [],
+    "crytalk": [],
+    "verdictrefs": [],
+    # lolahug: hearts float up from 1.2 s, every 1.6 s (BUILD.lolahug)
+    "lolahug": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
 }
