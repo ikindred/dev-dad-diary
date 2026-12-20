@@ -45,6 +45,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "eyeq", "crossnap", "eyelearn", "foldpeek", "whycheck", "eyealarm", "eyerefs", "peekcard",
                "spotq", "chestnap", "skullmap", "pulsefeel", "spotclose", "domealarm", "bonnetrefs", "palmcard",
                "breathq", "cribwatch", "pausewave", "noisecheck", "calmcheck", "lungalarm", "mobilerefs", "breathcard",
+               "flatq", "crownpat", "platemap", "pillowx", "turnweek", "tiltflag", "quiltrefs", "cuddlecard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
@@ -296,6 +297,14 @@ REQUIRED = {
     "lungalarm": ["rows"],
     "mobilerefs": ["refs", "checked"],
     "breathcard": ["tag", "lines"],
+    "flatq": ["ask"],
+    "crownpat": ["name"],
+    "platemap": ["rows"],
+    "pillowx": ["rows"],
+    "turnweek": ["tiles"],
+    "tiltflag": ["rows"],
+    "quiltrefs": ["refs", "checked"],
+    "cuddlecard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -712,6 +721,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "lungalarm.note": 40, "lungalarm.noteLabel": 22, "lungalarm.noteSrc": 30,
     "mobilerefs.headline": 30, "mobilerefs.refs": (1, 5), "mobilerefs.name": 18, "mobilerefs.sub": 20, "mobilerefs.chip": 28,
     "breathcard.tag": 20, "breathcard.lines": (1, 3), "breathcard.line": 52,
+    "flatq.tag": 22, "flatq.ask": 24, "flatq.label": 30, "flatq.note": 30,
+    "crownpat.name": 12, "crownpat.chip": 32, "crownpat.stop": 28,
+    "platemap.title": 24, "platemap.rows": (1, 3), "platemap.text": 34, "platemap.src": 40,
+    "pillowx.title": 24, "pillowx.stamp": 14, "pillowx.rows": (1, 3), "pillowx.text": 34, "pillowx.src": 40,
+    "turnweek.title": 26, "turnweek.tiles": (2, 4), "turnweek.text": 24, "turnweek.note": 32, "turnweek.src": 40,
+    "tiltflag.title": 30, "tiltflag.label": 22, "tiltflag.rows": (1, 4), "tiltflag.text": 42, "tiltflag.src": 34,
+    "quiltrefs.headline": 30, "quiltrefs.refs": (1, 5), "quiltrefs.name": 18, "quiltrefs.sub": 20, "quiltrefs.chip": 28,
+    "cuddlecard.tag": 20, "cuddlecard.lines": (1, 3), "cuddlecard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -4627,6 +4644,82 @@ def check_breathcard(scene, c):
     c.text(scene, "tag", "", LIMITS["breathcard.tag"])
     _items(scene, c, "lines", LIMITS["breathcard.lines"], LIMITS["breathcard.line"], "*amber* markup")
 
+
+# ---------- Dad Lesson #16 (ep216, flat head / unan na may butas): flatq, crownpat, platemap, pillowx, turnweek, tiltflag, quiltrefs, cuddlecard ----------
+TURN_ICONS = ("swap", "tummy", "hold", "seat")
+TILT_ICONS = ("shape", "tilt", "turn", "same")
+
+
+def check_flatq(scene, c):
+    """Myth hook: a tag, the ask, a donut pillow (a pillow with a hole) that wobbles under a baby's head in profile, a "?"
+    that bobs; a label; a note chip slams at noteAt."""
+    for k in ("tag", "label", "note"):
+        c.text(scene, k, "", LIMITS["flatq." + k], required=False)
+    c.text(scene, "ask", "", LIMITS["flatq.ask"])
+
+
+def check_crownpat(scene, c):
+    """The dad moment: a dad (man) rocks the baby (bow, name tag) on his arm and his hand pats the back of her head, where a
+    dashed flat line glows; Lola (woman, grey bun) holds up a donut pillow with her chip at chipAt; a stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["crownpat.name"])
+    for k in ("chip", "stop"):
+        c.text(scene, k, "", LIMITS["crownpat." + k], required=False)
+
+
+def check_platemap(scene, c):
+    """Why it flattens: a baby head seen from above with the skull plates and their seams drawing in (first row), a mattress
+    pressing one spot that flattens and glows (second), a brain with a tick (third); numbered rows; a source line."""
+    c.text(scene, "title", "", LIMITS["platemap.title"], required=False)
+    _tq_rows(scene, c, "rows", "platemap")
+    c.text(scene, "src", "", LIMITS["platemap.src"], required=False)
+
+
+def check_pillowx(scene, c):
+    """The pillow myth: a donut pillow drops in, a red X draws across it and a stamp slams at stampAt; an empty crib with a
+    baby on her back gets a tick; rows with crossed or ticked markers; a source line."""
+    for k in ("title", "stamp", "src"):
+        c.text(scene, k, "", LIMITS["pillowx." + k], required=False)
+    _tq_rows(scene, c, "rows", "pillowx")
+
+
+def check_turnweek(scene, c):
+    """What works: two to four tiles pop in, each with its own moving doodle (a crib whose baby swaps ends with a turning
+    arrow, a baby on her tummy lifting her head, a dad holding her upright, a car seat with a shrinking timer); an amber
+    note at noteAt; a source line."""
+    for k in ("title", "note", "src"):
+        c.text(scene, k, "", LIMITS["turnweek." + k], required=False)
+    _tq_rows(scene, c, "tiles", "turnweek", TURN_ICONS)
+
+
+def check_tiltflag(scene, c):
+    """When to talk to the pedia: an amber "kausapin si pedia" bar with a speech bubble that pulses; rows drop in, each with
+    a moving icon (a head outline with a "?", a tilted head, a head that can't turn past a stop, a repeat arrow with no
+    change); a source line."""
+    for k in ("title", "label", "src"):
+        c.text(scene, k, "", LIMITS["tiltflag." + k], required=False)
+    _tq_rows(scene, c, "rows", "tiltflag", TILT_ICONS)
+
+
+def check_quiltrefs(scene, c):
+    """The sources scene: "Hindi hula." headline; a "MGA PINAGBATAYAN · checked MM/YYYY" tag; a baby quilt whose patches
+    fill with colour one by one as each numbered source slides in with a tick; a chip."""
+    c.text(scene, "headline", "", LIMITS["quiltrefs.headline"], required=False)
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["quiltrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["quiltrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["quiltrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+    c.text(scene, "chip", "", LIMITS["quiltrefs.chip"], required=False)
+
+
+def check_cuddlecard(scene, c):
+    """The closing teal card; under it a dad (man) holds the baby (bow) upright on his chest, sways, and hearts float up."""
+    c.text(scene, "tag", "", LIMITS["cuddlecard.tag"])
+    _items(scene, c, "lines", LIMITS["cuddlecard.lines"], LIMITS["cuddlecard.line"], "*amber* markup")
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -4686,6 +4779,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "eyeq": check_eyeq, "crossnap": check_crossnap, "eyelearn": check_eyelearn, "foldpeek": check_foldpeek, "whycheck": check_whycheck, "eyealarm": check_eyealarm, "eyerefs": check_eyerefs, "peekcard": check_peekcard,
           "spotq": check_spotq, "chestnap": check_chestnap, "skullmap": check_skullmap, "pulsefeel": check_pulsefeel, "spotclose": check_spotclose, "domealarm": check_domealarm, "bonnetrefs": check_bonnetrefs, "palmcard": check_palmcard,
           "breathq": check_breathq, "cribwatch": check_cribwatch, "pausewave": check_pausewave, "noisecheck": check_noisecheck, "calmcheck": check_calmcheck, "lungalarm": check_lungalarm, "mobilerefs": check_mobilerefs, "breathcard": check_breathcard,
+          "flatq": check_flatq, "crownpat": check_crownpat, "platemap": check_platemap, "pillowx": check_pillowx, "turnweek": check_turnweek, "tiltflag": check_tiltflag, "quiltrefs": check_quiltrefs, "cuddlecard": check_cuddlecard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 

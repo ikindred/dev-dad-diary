@@ -1,0 +1,346 @@
+{
+  "number": 216,
+  "title": "Dad Lesson #16: Unan na may butas para sa flat na ulo?",
+  "series": "dl",
+  "seriesNumber": 16,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Unan na may *butas?*",
+    "note": "Dad research · AAP, NIH, NHS"
+  },
+  "caption": "Medyo flat ang likod ng ulo ni baby, tapos may nagsabing bumili ng unan na may butas? Hinanap ko ang sinasabi ng AAP, NIH at NHS: bakit nafa-flat ang ulo, bakit hindi safe ang head-shaping pillow, ano ang gumagana, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Positional Skull Deformities and Torticollis: https://www.healthychildren.org/English/health-issues/conditions/Cleft-Craniofacial/Pages/Positional-Skull-Deformities-and-Torticollis.aspx\n- AAP HealthyChildren.org, A Parent's Guide to Safe Sleep: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx\n- NIH (NICHD) Safe to Sleep, Tummy Time: https://safetosleep.nichd.nih.gov/safesleepbasics/tummytime\n- NHS, Flat head syndrome: https://www.nhs.uk/conditions/plagiocephaly-brachycephaly/\n- Cleveland Clinic, Plagiocephaly (flat head syndrome): https://my.clevelandclinic.org/health/diseases/10691-plagiocephaly-flat-head-syndrome\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c1+2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.8", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["whoosh", "pillow-0.15", 0.3],
+    ["scribble-short", "pillow.c0+1.1", 0.3],
+    ["stamp", "pillow.c0+1.6", 0.5],
+    ["pop", "pillow.c1", 0.4],
+    ["pop", "pillow.c2", 0.4],
+    ["pop", "pillow.c3", 0.4],
+    ["whoosh", "prevent-0.15", 0.3],
+    ["pop", "prevent.c0+1", 0.4],
+    ["pop", "prevent.c1", 0.4],
+    ["pop", "prevent.c1+2.2", 0.4],
+    ["pop", "prevent.c2", 0.4],
+    ["ding", "prevent.c3", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+1.6", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["pop", "sources.c1+1.8", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-20",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Positional Skull Deformities and Torticollis",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/Cleft-Craniofacial/Pages/Positional-Skull-Deformities-and-Torticollis.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: A Parent's Guide to Safe Sleep",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+      },
+      {
+        "title": "NIH (NICHD) Safe to Sleep: Tummy Time",
+        "url": "https://safetosleep.nichd.nih.gov/safesleepbasics/tummytime"
+      },
+      {
+        "title": "NHS: Flat head syndrome (plagiocephaly and brachycephaly)",
+        "url": "https://www.nhs.uk/conditions/plagiocephaly-brachycephaly/"
+      },
+      {
+        "title": "Cleveland Clinic: Plagiocephaly (flat head syndrome) (cross-check)",
+        "url": "https://my.clevelandclinic.org/health/diseases/10691-plagiocephaly-flat-head-syndrome"
+      }
+    ],
+    "claims": [
+      "1. A baby's skull is soft, with bony plates that haven't fused yet [AAP Positional Skull Deformities: 'A baby's skull has soft, bony plates that haven't yet fused together'; Cleveland Clinic: babies' skulls are soft and somewhat moldable]",
+      "2. When the same spot keeps pressing on the mattress, the head can flatten [NHS: 'Their head can become flattened if pressure is placed on their skull... spending a lot of time sleeping with the back or side of their head pressed against the mattress'; Cleveland Clinic: the same section of their head may rest on a surface frequently]",
+      "3. It's common [NHS: 'It's common for young babies to have flat head syndrome'; AAP: more often happens in the first 4 to 12 weeks of life] (the Cleveland Clinic 'up to half' figure was dropped in review: primary sources don't give it)",
+      "4. It doesn't affect the brain or development [AAP: 'do not affect brain growth or intellectual development'; NHS: 'does not affect their brain or development'; Cleveland Clinic: doesn't cause any brain damage]",
+      "5. It usually gets better on its own as the baby grows [NHS: 'it will usually correct itself... often gets better in around 1 to 2 years'; Cleveland Clinic: 'Most infants with plagiocephaly grow out of the condition naturally'] ('kadalasan')",
+      "6. Head-shaping pillows are not safe [AAP: 'No, head-shaping support pillows for babies are not safe']",
+      "7. The FDA says there's no evidence they work [AAP, citing the FDA: 'there is no evidence to show that these products are effective for positional skull deformities']",
+      "8. No pillows or soft things in the crib, because they can block breathing [AAP Safe Sleep: no blankets, pillows, stuffed toys or bumper pads; babies can roll into these items and have their airflow blocked; soft objects increase the risk of suffocation]",
+      "9. Baby sleeps on her back for every sleep, even with a flat spot [AAP Safe Sleep: 'Place your baby on their back for all naps & at night'; AAP Positional Skull Deformities: important to put babies on their backs to sleep; NHS: always sleep on their back to reduce the risk of SIDS]",
+      "10. Change the direction she lies in the crib every week [NIH Safe to Sleep: 'Change the direction baby lies in the crib from one week to the next'; AAP: alternate which end of the crib you place your baby down for sleep]",
+      "11. Tummy time while awake and watched [AAP: tummy time is for babies who are awake and being watched; NHS: plenty of tummy time while awake, do not leave alone; NIH: tummy time prevents flat spots]",
+      "12. Hold her upright [NIH Safe to Sleep: 'Hold baby upright when they are not sleeping'; Cleveland Clinic: frequent holding limits time against a flat surface]",
+      "13. Take her out of the car seat once you arrive; less time in swings and bouncers [NHS: take them out as soon as you get to where you're going; AAP: avoid too much time in a car seat, bouncy seat, baby swing or other carrier; NIH: limit time in car seats, bouncers, swings and carriers; NHS: not too much time in a pram or car seat]",
+      "14. Repositioning works best early, especially before four months, while the skull is soft [Cleveland Clinic: repositioning works best before 4 months of age, when the skull is still soft]",
+      "15. Kausapin si pedia (non-urgent): worried about the shape or size of the head; head always tilted to one side or trouble turning it [NHS, non-urgent GP: 'concerned about the shape or size of your baby's head'; 'always tilted to one side, or they have difficulty turning their head']; no change with repositioning [Cleveland Clinic: call if repositioning isn't helping; AAP: if you notice any changes or have any concerns, talk to your pediatrician]",
+      "16. Left out on purpose: helmets, physical therapy, torticollis treatment, craniosynostosis and any diagnosis, timelines for helmets, side or tummy sleeping, wedges and positioners; the Kyra beat only says dad noticed the back of her head looked a bit flat and Lola suggested a pillow",
+      "17. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule; AAP: talk to your pediatrician]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-20",
+      "result": "PASS WITH FIXES, all three required fixes applied. A separate agent that did not write the episode fetched all five sources on 2026-12-20 (AAP HealthyChildren.org 'Positional Skull Deformities and Torticollis' and 'A Parent's Guide to Safe Sleep', NIH (NICHD) Safe to Sleep 'Tummy Time', NHS 'Flat head syndrome', Cleveland Clinic 'Plagiocephaly (flat head syndrome)') and checked every narration line, on-screen text, source chip, the post caption and all claims. Fixed: the 'up to half of babies' figure was dropped (only the Cleveland Clinic cross-check gives it as an upper bound; AAP gives about 20% from the womb or birth canal), so the line now says 'Common 'yan' (NHS: common); the last red-flag row now reads 'Walang pagbabago kahit iniba ang posisyon' so it can't be read as the baby not moving (Cleveland Clinic: call if repositioning isn't working); the car-seat line now says to take her out once you arrive and to cut time in swings and bouncers (NHS: take them out as soon as you get to where you're going; NIH: limit time in car seats, bouncers, swings and carriers), so it can't be read as using the car seat less when travelling. Also applied two suggestions: 'Mas epektibo 'to pag maaga, lalo na before four months' so parents of older babies don't think it's too late (Cleveland Clinic; AAP: works best when caught early), and the pillow chip says 'AAP (FDA) · NHS'. Confirmed: soft skull plates not yet fused (AAP); flattening from pressure on the mattress (NHS, Cleveland Clinic); no effect on brain growth or development (AAP, NHS, Cleveland Clinic); usually corrects itself (NHS; Cleveland Clinic: most grow out of it); head-shaping support pillows are not safe and the FDA says there is no evidence they work (AAP); no pillows or soft objects in the crib because they can block airflow (AAP Safe Sleep); back to sleep for every sleep (AAP, NHS); change the direction baby lies in the crib from one week to the next (NIH; AAP: alternate crib ends); awake, watched tummy time (AAP, NHS, NIH); hold baby upright (NIH, Cleveland Clinic); repositioning works best before four months (Cleveland Clinic); non-urgent pedia visit for concern about head shape or size, a head always tilted or difficulty turning it (NHS), or no change with repositioning (Cleveland Clinic). No medicines, doses, helmets, treatment talk, diagnosis or fear-bait. Script check passed: three plain takeaways with First/Second/Third markers, natural ~50/50 Taglish, numbers spoken in English words, no spoken web addresses, niya/siya for Kyra, the disclaimer said once, ends with the comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "flatq",
+      "tag": "ULO CHECK",
+      "ask": "Unan na may *butas?*",
+      "label": "Para hindi ma-flat ang ulo?",
+      "note": "AAP: hindi safe 'yan",
+      "noteAt": "c1",
+      "captions": [
+        "Unan na may butas, para hindi ma-flat ang ulo ni baby?",
+        "Ayon sa AAP, hindi safe 'yan. Here's what works."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "crownpat",
+      "name": "Kyra",
+      "chip": "Lola: \"Bili tayo ng unan!\"",
+      "chipAt": "c1",
+      "stop": "Teka, research muna",
+      "stopAt": "c1+2",
+      "captions": [
+        "Habang hinehele ko si Kyra, napansin ko, medyo flat ang likod ng ulo niya.",
+        "Sabi ni Lola, bili tayo ng unan. Research muna."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "platemap",
+      "title": "Bakit *nafa-flat?*",
+      "rows": [
+        {
+          "text": "Malambot pa ang bungo",
+          "at": "c0+0.8"
+        },
+        {
+          "text": "Same spot, laging nakadiin",
+          "at": "c1"
+        },
+        {
+          "text": "Common. Hindi apektado ang utak",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · NHS · Cleveland Clinic",
+      "captions": [
+        "First: malambot pa ang bungo ni baby, may mga plates na hindi pa dikit.",
+        "Pag laging same spot ang nakadiin sa kutson, puwedeng ma-flat.",
+        "Common 'yan, at hindi apektado ang utak o development.",
+        "Kadalasan, kusang gumaganda habang lumalaki siya."
+      ]
+    },
+    {
+      "id": "pillow",
+      "type": "pillowx",
+      "title": "Ang *unan?*",
+      "stamp": "HINDI SAFE",
+      "stampAt": "c0+1.6",
+      "rows": [
+        {
+          "text": "Head-shaping pillow: hindi safe",
+          "at": "c1"
+        },
+        {
+          "text": "Walang unan o malambot sa crib",
+          "at": "c2"
+        },
+        {
+          "text": "Laging nakatihaya sa tulog",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP (FDA) · NHS",
+      "captions": [
+        "Second: ang unan na may butas? Hindi safe, sabi ng AAP,",
+        "at ayon sa FDA, walang ebidensya na gumagana ang mga 'yan.",
+        "Sa crib, walang unan o malambot na gamit, delikado sa paghinga.",
+        "At laging nakatihaya si baby sa bawat tulog."
+      ]
+    },
+    {
+      "id": "prevent",
+      "type": "turnweek",
+      "title": "Ano ang *gumagana?*",
+      "tiles": [
+        {
+          "icon": "swap",
+          "text": "Palit-direksyon sa crib",
+          "at": "c0+1"
+        },
+        {
+          "icon": "tummy",
+          "text": "Tummy time, may bantay",
+          "at": "c1"
+        },
+        {
+          "icon": "hold",
+          "text": "Buhatin nang patayo",
+          "at": "c1+2.2"
+        },
+        {
+          "icon": "seat",
+          "text": "Bawas car seat, swing",
+          "at": "c2"
+        }
+      ],
+      "note": "Mas epektibo before 4 months",
+      "noteAt": "c3",
+      "src": "AAP · NIH · NHS · Cleveland Clinic",
+      "captions": [
+        "Third: every week, ibahin ang direksyon niya sa crib, para iba ang nakadiin.",
+        "Tummy time habang gising at may bantay, at buhatin siya nang patayo.",
+        "Ilabas na siya sa car seat pagdating, at bawasan ang oras sa swing at bouncer.",
+        "Mas epektibo 'to pag maaga, lalo na before four months."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "tiltflag",
+      "title": "Kailan *kakausapin?*",
+      "label": "KAUSAPIN SI PEDIA",
+      "rows": [
+        {
+          "icon": "shape",
+          "text": "Nag-aalala sa hugis o laki ng ulo",
+          "at": "c0+0.4"
+        },
+        {
+          "icon": "tilt",
+          "text": "Laging nakatagilid ang ulo",
+          "at": "c1"
+        },
+        {
+          "icon": "turn",
+          "text": "Hirap lumingon",
+          "at": "c1+1.6"
+        },
+        {
+          "icon": "same",
+          "text": "Walang pagbabago kahit iniba ang posisyon",
+          "at": "c2"
+        }
+      ],
+      "src": "NHS · Cleveland Clinic",
+      "captions": [
+        "Kausapin si pedia kung nag-aalala ka sa hugis o laki ng ulo niya,",
+        "kung laging nakatagilid ang ulo o hirap siyang lumingon,",
+        "o kung walang pagbabago kahit iniba n'yo na ang posisyon."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "quiltrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH",
+          "sub": "Safe to Sleep",
+          "at": "c1+0.6"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1.2"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+1.8"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NIH, NHS, plus Cleveland Clinic as cross-check.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "cuddlecard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

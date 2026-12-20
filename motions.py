@@ -1158,4 +1158,17 @@ SOUND_MOTIONS = {
     "mobilerefs": [],
     # breathcard: soft breath puffs float up from 1.2 s, every 2 s (BUILD.breathcard)
     "breathcard": [M("float", "puff", lambda s, L: _loop(1.2, L, 2.0))],
+    # ---- ep216 (Dad Lesson #16, flat head / unan na may butas): flatq, crownpat, platemap, pillowx, turnweek, tiltflag, quiltrefs, cuddlecard ----
+    # wobbling pillows, bobbing "?"s, rocking, pats, glows, swaps, sways and pulses are idle loops (no sound)
+    "flatq": [],
+    "crownpat": [],
+    # platemap: the skull seams draw in over 0.8 s from the first row's beat (BUILD.platemap)
+    "platemap": [M("draw", "seam", lambda s, L: (lambda a: (a, min(L, a + 0.8)))((_item_ats(s, L, "rows", 0.8, 0.6) or [0.8])[0]))],
+    # pillowx: the red X draws across the pillow 0.5 s before the stamp, for 0.4 s (BUILD.pillowx)
+    "pillowx": [M("draw", "xmark", lambda s, L: (lambda a: (max(0, a - 0.5), max(0, a - 0.1)))(num(s, "stampAt", L * 0.3)))],
+    "turnweek": [],
+    "tiltflag": [],
+    "quiltrefs": [],
+    # cuddlecard: hearts float up from 1.2 s, every 1.6 s (BUILD.cuddlecard)
+    "cuddlecard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
 }

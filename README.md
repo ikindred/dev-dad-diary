@@ -604,6 +604,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep213 (Dad Lesson #13, crossed eyes / duling) | `eyeq`, `crossnap`, `eyelearn`, `foldpeek`, `whycheck`, `eyealarm`, `eyerefs`, `peekcard` |
 | ep214 (Dad Lesson #14, bunbunan / soft spot) | `spotq`, `chestnap`, `skullmap`, `pulsefeel`, `spotclose`, `domealarm`, `bonnetrefs`, `palmcard` |
 | ep215 (Dad Lesson #15, hinga ni baby / newborn breathing) | `breathq`, `cribwatch`, `pausewave`, `noisecheck`, `calmcheck`, `lungalarm`, `mobilerefs`, `breathcard` |
+| ep216 (Dad Lesson #16, flat head / unan na may butas) | `flatq`, `crownpat`, `platemap`, `pillowx`, `turnweek`, `tiltflag`, `quiltrefs`, `cuddlecard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -4270,6 +4271,107 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 
 ```json
 {"id": "pedia", "type": "breathcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- ep216 components -->
+#### `flatq`: myth hook: a tag, the ask, a baby's head on a donut pillow that wobbles, a bobbing "?", a label, a note
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters, optional. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `label` | Up to 30, optional. |
+| `note` | Up to 30, optional; slams at `noteAt`. |
+
+```json
+{"id": "hook", "type": "flatq", "tag": "ULO CHECK", "ask": "Unan na may *butas?*", "label": "Para hindi ma-flat ang ulo?", "note": "AAP: hindi safe 'yan", "noteAt": "c1", "captions": ["Unan na may butas, para hindi ma-flat ang ulo ni baby?", "Ayon sa AAP, hindi safe 'yan. Here's what works."]}
+```
+
+#### `crownpat`: the dad moment: a dad (man) rocks the baby and pats the back of her head (a flat line glows), Lola (woman) holds up a donut pillow
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The baby's name tag, up to 12. |
+| `chip` | Lola's line, up to 32, at `chipAt` (Lola steps in just before). |
+| `stop` | A chip, up to 28, at `stopAt`. |
+
+```json
+{"id": "kyra", "type": "crownpat", "name": "Kyra", "chip": "Lola: \"Bili tayo ng unan!\"", "chipAt": "c1", "stop": "Teka, research muna", "stopAt": "c1+2", "captions": ["Habang hinehele ko si Kyra, napansin ko, medyo flat ang likod ng ulo niya.", "Sabi ni Lola, bili tayo ng unan. So nag-research muna ako."]}
+```
+
+#### `platemap`: why it flattens: skull plates seen from above draw their seams, a head on a mattress flattens and glows, a brain gets a tick
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 3 `{"text", "at"}`, text up to 34. The first row draws the seams, the second shows the mattress head, the third the brain tick. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "why", "type": "platemap", "title": "Bakit *nafa-flat?*", "rows": [{"text": "Malambot pa ang bungo", "at": "c0+0.8"}, {"text": "Same spot, laging nakadiin", "at": "c1"}, {"text": "Common. Hindi apektado ang utak", "at": "c2"}], "src": "AAP · NHS · Cleveland Clinic", "captions": ["First: malambot pa ang bungo ni baby, hindi pa dikit ang mga plates.", "Pag laging same spot ang nakadiin sa kutson, puwedeng ma-flat.", "Common 'yan sa mga baby, at hindi apektado ang utak o development.", "Kadalasan, kusang gumaganda habang lumalaki siya."]}
+```
+
+#### `pillowx`: the pillow myth: a donut pillow drops in, a red X draws across it, a stamp slams, a bare crib with the baby on her back gets a tick
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `stamp` | Up to 14, optional; slams at `stampAt` (the X draws 0.5 s before). |
+| `rows` | 1 to 3 `{"text", "at"}`, text up to 34; the first row gets a red ✕, the rest a green ✓. The second row shows the crib. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "pillow", "type": "pillowx", "title": "Ang *unan?*", "stamp": "HINDI SAFE", "stampAt": "c0+1.6", "rows": [{"text": "Head-shaping pillow: hindi safe", "at": "c1"}, {"text": "Walang unan o malambot sa crib", "at": "c2"}, {"text": "Laging nakatihaya sa tulog", "at": "c3"}], "src": "AAP (FDA) · NHS", "captions": ["Second: ang unan na may butas? Hindi safe, sabi ng AAP,", "at ayon sa FDA, walang ebidensya na gumagana ang head-shaping pillows.", "Sa crib, walang unan o malambot na gamit, delikado sa paghinga.", "At laging nakatihaya si baby sa bawat tulog."]}
+```
+
+#### `turnweek`: what works: tiles pop in with moving doodles (crib-end swap, tummy time, held upright, a car seat timer), an amber note
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `tiles` | 2 to 4 `{"icon", "text", "at"}`: icon `swap`, `tummy`, `hold` or `seat`, text up to 24. |
+| `note` | Up to 32, optional; slams at `noteAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "prevent", "type": "turnweek", "title": "Ano ang *gumagana?*", "tiles": [{"icon": "swap", "text": "Palit-direksyon sa crib", "at": "c0+1"}, {"icon": "tummy", "text": "Tummy time, may bantay", "at": "c1"}, {"icon": "hold", "text": "Buhatin nang patayo", "at": "c1+2.2"}, {"icon": "seat", "text": "Bawas car seat, swing", "at": "c2"}], "note": "Mas epektibo before 4 months", "noteAt": "c3", "src": "AAP · NIH · NHS · Cleveland Clinic", "captions": ["Third: every week, ibahin ang direksyon niya sa crib, para iba ang nakadiin.", "Tummy time habang gising at may bantay, at buhatin siya nang patayo.", "Pagdating sa pupuntahan, ilabas na siya sa car seat. Bawasan din ang oras sa swing at bouncer.", "Mas epektibo 'to pag maaga, lalo na before four months, habang malambot pa ang bungo."]}
+```
+
+#### `tiltflag`: when to talk to the pedia: an amber bar with a pulsing speech bubble, rows with moving icons (head shape, tilt, can't turn, no change)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `label` | Up to 22, optional (default KAUSAPIN SI PEDIA). |
+| `rows` | 1 to 4 `{"icon", "text", "at"}`: icon `shape`, `tilt`, `turn` or `same`, text up to 42. |
+| `src` | Up to 34, optional. |
+
+```json
+{"id": "flags", "type": "tiltflag", "title": "Kailan *kakausapin?*", "label": "KAUSAPIN SI PEDIA", "rows": [{"icon": "shape", "text": "Nag-aalala sa hugis o laki ng ulo", "at": "c0+0.4"}, {"icon": "tilt", "text": "Laging nakatagilid ang ulo", "at": "c1"}, {"icon": "turn", "text": "Hirap lumingon", "at": "c1+1.6"}, {"icon": "same", "text": "Walang pagbabago kahit iniba ang posisyon", "at": "c2"}], "src": "NHS · Cleveland Clinic", "captions": ["Kausapin si pedia kung nag-aalala ka sa hugis o laki ng ulo niya,", "kung laging nakatagilid ang ulo niya o hirap siyang lumingon,", "o kung walang pagbabago kahit iniba n'yo na ang posisyon."]}
+```
+
+#### `quiltrefs`: the sources: a headline, a checked tag, a baby quilt whose patches fill as each numbered source slides in with a tick, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 5 `{"name", "sub", "at"}`: name up to 18, sub up to 20. |
+| `chip` | Up to 28, optional, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "quiltrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NIH", "sub": "Safe to Sleep", "at": "c1+0.6"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+1.2"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+1.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NIH, NHS, plus Cleveland Clinic as cross-check.", "Links nasa description."]}
+```
+
+#### `cuddlecard`: the closing teal card; a dad (man) holds the baby upright on his chest and sways while hearts float up
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "cuddlecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 <!-- /ep215 components -->
 
