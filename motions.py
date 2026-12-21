@@ -1224,4 +1224,16 @@ SOUND_MOTIONS = {
     "verdictrefs": [],
     # lolahug: hearts float up from 1.2 s, every 1.6 s (BUILD.lolahug)
     "lolahug": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #18 (ep218, Myth or fact? sipon 'pag tag-ulan): ulanq, rainpane, dropscope, splashstamp, sinksuds, umbreltier, puddlerefs, payongcard ----
+    # falling rain, drips, swings, bubbles, bobbing icons and ripples are idle loops (no sound)
+    "ulanq": [],
+    "rainpane": [],
+    "dropscope": [],
+    # splashstamp: MYTH and FACT take turns swinging every 0.5 s until the stamp (BUILD.splashstamp)
+    "splashstamp": [M("timer", "options", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # sinksuds: soap bubbles float up from 0.8 s, every 1.4 s (BUILD.sinksuds)
+    "sinksuds": [M("float", "bubble", lambda s, L: _loop(0.8, L, 1.4))],
+    "umbreltier": [],
+    "puddlerefs": [],
+    "payongcard": [],
 }

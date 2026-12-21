@@ -47,6 +47,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "breathq", "cribwatch", "pausewave", "noisecheck", "calmcheck", "lungalarm", "mobilerefs", "breathcard",
                "flatq", "crownpat", "platemap", "pillowx", "turnweek", "tiltflag", "quiltrefs", "cuddlecard",
                "sabinila", "downup", "crymeter", "bigverdict", "cribbreak", "crytalk", "verdictrefs", "lolahug",
+               "ulanq", "rainpane", "dropscope", "splashstamp", "sinksuds", "umbreltier", "puddlerefs", "payongcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
@@ -316,6 +317,14 @@ REQUIRED = {
     "crytalk": ["groups"],
     "verdictrefs": ["refs", "checked"],
     "lolahug": ["tag", "lines"],
+    "ulanq": ["ask"],
+    "rainpane": ["rows"],
+    "dropscope": ["rows"],
+    "splashstamp": ["ask", "verdict"],
+    "sinksuds": ["rows"],
+    "umbreltier": ["groups"],
+    "puddlerefs": ["refs", "checked"],
+    "payongcard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -770,6 +779,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "crytalk.title": 30, "crytalk.groups": (2, 2), "crytalk.label": 22, "crytalk.rows": (1, 2), "crytalk.text": 34, "crytalk.src": 34,
     "verdictrefs.headline": 30, "verdictrefs.refs": (1, 3), "verdictrefs.name": 18, "verdictrefs.sub": 20, "verdictrefs.chip": 28,
     "lolahug.tag": 20, "lolahug.lines": (1, 3), "lolahug.line": 52,
+    "ulanq.tag": 22, "ulanq.ask": 26,
+    "rainpane.title": 24, "rainpane.rows": (2, 2), "rainpane.text": 20, "rainpane.note": 30,
+    "dropscope.title": 24, "dropscope.rows": (1, 3), "dropscope.text": 34, "dropscope.src": 12, "dropscope.blank": 20,
+    "splashstamp.ask": 26, "splashstamp.label": 60, "splashstamp.src": 40,
+    "sinksuds.title": 28, "sinksuds.rows": (1, 3), "sinksuds.text": 34, "sinksuds.warn": 34, "sinksuds.src": 40,
+    "umbreltier.title": 30, "umbreltier.groups": (2, 3), "umbreltier.label": 22, "umbreltier.rows": (1, 2), "umbreltier.text": 38, "umbreltier.src": 40,
+    "puddlerefs.headline": 30, "puddlerefs.refs": (1, 3), "puddlerefs.name": 18, "puddlerefs.sub": 20, "puddlerefs.chip": 28,
+    "payongcard.tag": 20, "payongcard.lines": (1, 3), "payongcard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -4975,6 +4992,78 @@ def check_lolahug(scene, c):
     _items(scene, c, "lines", LIMITS["lolahug.lines"], LIMITS["lolahug.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #18 (ep218, Myth or fact? sipon 'pag tag-ulan): ulanq, rainpane, dropscope, splashstamp, sinksuds, umbreltier, puddlerefs, payongcard ----------
+UMBRELTIER_ICONS = ("call", "fever", "diaper", "lungs", "ribs")
+
+
+def check_ulanq(scene, c):
+    """The belief hook: a tag, the belief as a question, a rain cloud dripping beside a sniffly baby (bow) with a tissue box; two empty myth / fact tags that swing at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "ulanq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["ulanq.ask"])
+
+
+def check_rainpane(scene, c):
+    """Why people say it: two panels, rain streaking down a window outside, a family indoors (dad a man, mom a woman, the baby) with an 'atchoo' bubble and tissues; a note at noteAt."""
+    _ka_texts(scene, c, "rainpane", ("title", "note"))
+    _tq_rows(scene, c, "rows", "rainpane")
+
+
+def check_dropscope(scene, c):
+    """What the sources say: a magnifier sweeps over a raindrop and finds spiky virus blobs inside the lens; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "dropscope", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "dropscope", src=True)
+
+
+def check_splashstamp(scene, c):
+    """The verdict: two hanging tags (MYTH, FACT) take turns swinging, then a round stamp lands at stampAt with a splash of drops; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["splashstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "splashstamp", ("label", "src"))
+
+
+def check_sinksuds(scene, c):
+    """What to do: two hands wash under a tap while soap bubbles rise; numbered rows; an amber note at warnAt; a source line."""
+    _ka_texts(scene, c, "sinksuds", ("title", "warn", "src"))
+    _tq_rows(scene, c, "rows", "sinksuds")
+
+
+def check_umbreltier(scene, c):
+    """When to get help: two or three stacked tiers under umbrella tabs (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'), rows with small moving icons."""
+    _ka_texts(scene, c, "umbreltier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["umbreltier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["umbreltier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["umbreltier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in UMBRELTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(UMBRELTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["umbreltier.text"])
+
+
+def check_puddlerefs(scene, c):
+    """The sources: a headline, a checked tag, numbered cards that drop in like raindrops and ripple, a chip at chipAt."""
+    _ka_texts(scene, c, "puddlerefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["puddlerefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "CDC", "sub": "cdc.gov", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["puddlerefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["puddlerefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_payongcard(scene, c):
+    """The closing teal card; under it a dad (man) holds an umbrella over the baby while rain falls around them."""
+    c.text(scene, "tag", "", LIMITS["payongcard.tag"])
+    _items(scene, c, "lines", LIMITS["payongcard.lines"], LIMITS["payongcard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -5038,6 +5127,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "breathq": check_breathq, "cribwatch": check_cribwatch, "pausewave": check_pausewave, "noisecheck": check_noisecheck, "calmcheck": check_calmcheck, "lungalarm": check_lungalarm, "mobilerefs": check_mobilerefs, "breathcard": check_breathcard,
           "flatq": check_flatq, "crownpat": check_crownpat, "platemap": check_platemap, "pillowx": check_pillowx, "turnweek": check_turnweek, "tiltflag": check_tiltflag, "quiltrefs": check_quiltrefs, "cuddlecard": check_cuddlecard,
           "sabinila": check_sabinila, "downup": check_downup, "crymeter": check_crymeter, "bigverdict": check_bigverdict, "cribbreak": check_cribbreak, "crytalk": check_crytalk, "verdictrefs": check_verdictrefs, "lolahug": check_lolahug,
+          "ulanq": check_ulanq, "rainpane": check_rainpane, "dropscope": check_dropscope, "splashstamp": check_splashstamp, "sinksuds": check_sinksuds, "umbreltier": check_umbreltier, "puddlerefs": check_puddlerefs, "payongcard": check_payongcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 

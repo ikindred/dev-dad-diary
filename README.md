@@ -608,6 +608,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep215 (Dad Lesson #15, hinga ni baby / newborn breathing) | `breathq`, `cribwatch`, `pausewave`, `noisecheck`, `calmcheck`, `lungalarm`, `mobilerefs`, `breathcard` |
 | ep216 (Dad Lesson #16, flat head / unan na may butas) | `flatq`, `crownpat`, `platemap`, `pillowx`, `turnweek`, `tiltflag`, `quiltrefs`, `cuddlecard` |
 | ep217 (Dad Lesson #17, Myth or fact? masasanay sa karga) | `sabinila`, `downup`, `crymeter`, `bigverdict`, `cribbreak`, `crytalk`, `verdictrefs`, `lolahug` |
+| ep218 (Dad Lesson #18, Myth or fact? sipon 'pag tag-ulan) | `ulanq`, `rainpane`, `dropscope`, `splashstamp`, `sinksuds`, `umbreltier`, `puddlerefs`, `payongcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -4633,6 +4634,105 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 
 ```json
 {"id": "pedia", "type": "lolahug", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": 0.4}, {"text": "Iba-iba ang bawat baby.", "at": 1.4}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": 2.2}], "captions": [{"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- ep218 components -->
+#### `ulanq`: the belief hook: a tag, the belief as a question, a rain cloud dripping beside a sniffly baby (bow) with a tissue box, two empty hanging MYTH / FACT tags that swing
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters, optional. |
+| `ask` | The belief as a question, up to 26, `*teal*` markup. |
+| `optsAt` | When the two empty tags drop in. |
+
+```json
+{"id": "hook", "type": "ulanq", "tag": "SABI NG MATATANDA", "ask": "Sipon 'pag *tag-ulan?*", "optsAt": "c1", "captions": [{"say": "\"Tag-ulan na, uso na naman ang sipon!\"", "show": "\"Tag-ulan na, uso na naman ang sipon!\""}, "Narinig mo na ba 'to? Myth or fact?"]}
+```
+
+#### `rainpane`: why people say it: two panels, rain streaking down a window outside, a family indoors (dad a man, mom a woman, the baby) with an "atchoo" bubble and a tissue, a note
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | Exactly 2 `{"text", "at"}` (outside, inside), text up to 20. |
+| `note` | Up to 30, optional, at `noteAt`. |
+
+```json
+{"id": "why", "type": "rainpane", "title": "Bakit *sinasabi?*", "rows": [{"text": "Sa labas: ulan", "at": "c0+0.4"}, {"text": "Sa loob: atchoo!", "at": "c1"}], "note": "Ano ba talaga ang sanhi?", "noteAt": "c1+2.2", "captions": ["Gets ko kung bakit nila sinasabi.", "Pag umuulan, parang sunod-sunod ang may sipon sa bahay."]}
+```
+
+#### `dropscope`: what the sources say: a magnifier slides over a raindrop and finds spiky virus blobs inside the lens (at the second row), rows with a source chip, an empty verdict box
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 3 `{"src", "text", "at"}`, src up to 12, text up to 34. |
+| `blank` | Up to 20, optional, at `blankAt`. |
+
+```json
+{"id": "check", "type": "dropscope", "title": "Sabi ng *research*", "rows": [{"src": "MedlinePlus", "text": "Most common: tag-ulan", "at": "c1"}, {"src": "CDC", "text": "Sanhi: virus, 200+ klase", "at": "c2"}, {"src": "MedlinePlus", "text": "Kalat: ubo, bahing, kamay", "at": "c3"}], "blank": "Verdict: ?", "blankAt": "c5+1", "captions": ["Sabi ng MedlinePlus ng NIH, pwedeng magka-sipon anytime,", "pero most common siya sa winter or rainy seasons.", "Ang sanhi, virus. More than two hundred klase, sabi ng CDC.", "Kumakalat siya sa ubo at bahing,", "at sa kamay na humawak ng laruan o doorknob,", "tapos humawak sa mata, ilong o bibig."]}
+```
+
+#### `splashstamp`: the verdict: MYTH and FACT hanging tags take turns swinging, then a round double-ring stamp lands with a splash of drops, a label and a source line
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 26, `*teal*` markup. |
+| `verdict` | `"MYTH"` (red) or `"FACT"` (green); lands at `stampAt`. |
+| `label` | Up to 60, `*teal*` markup, at `labelAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "verdict", "type": "splashstamp", "ask": "Sipon 'pag *tag-ulan?*", "verdict": "FACT", "stampAt": "c1", "label": "Mas uso nga, pero *virus* ang sanhi ng sipon", "labelAt": "c2", "src": "MedlinePlus (NIH) · CDC", "captions": ["So, mas uso ba ang sipon pag tag-ulan?", "Fact!", "Mas uso nga, pero virus ang sanhi ng sipon."]}
+```
+
+#### `sinksuds`: what to do: two hands rub under a running tap while soap bubbles float up, numbered rows, an amber note, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28, optional. |
+| `rows` | 1 to 3 `{"text", "at"}`, up to 34. |
+| `warn` | Up to 34, optional, at `warnAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "do", "type": "sinksuds", "title": "Ano ang *gagawin?*", "rows": [{"text": "Hugas-kamay: punas-sipon, diaper", "at": "c0+0.5"}, {"text": "Hugas din bago kumain o magluto", "at": "c1"}, {"text": "Under 3 months? Ilayo sa may sipon", "at": "c2"}], "warn": "Antibiotics: hindi para sa sipon", "warnAt": "c3", "src": "MedlinePlus (NIH) · AAP", "captions": ["Maghugas ng kamay after magpunas ng sipon at mag-diaper,", "at bago kumain o magluto.", "Kung wala pang three months si baby, ilayo muna siya sa mga may sipon.", "At tandaan, antibiotics don't help sa sipon, kasi virus 'yan."]}
+```
+
+#### `umbreltier`: when to get help: two or three stacked tiers under umbrella tabs, rows with small moving icons
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | 2 or 3 `{"label", "tone", "at", "rows"}`: label up to 22, tone `talk` (teal, kausapin si pedia), `now` (amber, pedia agad) or `er` (red, emergency agad); 1 or 2 rows `{"icon", "text", "at"}`, icon `call`, `fever`, `diaper`, `lungs` or `ribs`, text up to 38. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "flags", "type": "umbreltier", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "call", "text": "Wala pang 6 months, may sipon", "at": "c0+0.5"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c1", "rows": [{"icon": "fever", "text": "Lagnat, wala pang 12 weeks", "at": "c1+0.4"}, {"icon": "lungs", "text": "Hirap huminga, nalinis na ilong", "at": "c2"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c3", "rows": [{"icon": "lungs", "text": "Hirap na hirap huminga", "at": "c3+0.4"}, {"icon": "ribs", "text": "Humihila ang tadyang sa hinga", "at": "c4"}]}], "src": "AAP HealthyChildren.org", "captions": ["Wala pang six months at may sipon? Kausapin si pedia within a day.", "Pedia agad kung may lagnat at wala pang twelve weeks,", "or hirap huminga kahit nalinis na ang ilong.", "Pero kung hirap na hirap huminga, halos 'di makaiyak,", "or humihila ang tadyang, emergency agad."]}
+```
+
+#### `puddlerefs`: the sources: a headline, a checked tag, cards with raindrop number badges that drop in and ripple, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional, `*teal*` markup. |
+| `checked` | The month checked, `"MM/YYYY"`. |
+| `refs` | 1 to 3 `{"name", "sub", "at"}`, name up to 18, sub up to 20. |
+| `chip` | Up to 28, optional, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "puddlerefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "MedlinePlus", "sub": "NIH", "at": "c1"}, {"name": "CDC", "sub": "cdc.gov", "at": "c1+0.6"}, {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1+1.2"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "MedlinePlus, CDC, at AAP.", "Links nasa description."]}
+```
+
+#### `payongcard`: the closing teal card; under it a dad (man) holds an umbrella over the baby while rain falls around them
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "payongcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": 0.4}, {"text": "Iba-iba ang bawat baby.", "at": 1.4}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": 2.2}], "captions": [{"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 <!-- /ep215 components -->
 

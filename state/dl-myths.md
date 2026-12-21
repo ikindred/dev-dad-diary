@@ -17,7 +17,7 @@ Format (Kindred, 2026-12-20):
 | Order | Belief | Expected verdict | Brief | Status |
 | --- | --- | --- | --- | --- |
 | 1 | "Huwag laging kargahin, masasanay 'yan" | MYTH | `briefs/dl-myth-or-fact.md` | done ep217 |
-| 2 | "Mas uso ang sipon 'pag tag-ulan" | FACT (the cause is a virus) | sources in `briefs/dl-myth-or-fact.md` | queued |
+| 2 | "Mas uso ang sipon 'pag tag-ulan" | FACT (the cause is a virus) | sources in `briefs/dl-myth-or-fact.md` | done ep218 |
 | 3 | "Mag-andador para mabilis maglakad" | MYTH | sources in `briefs/dl-myth-or-fact.md` | queued |
 | 4 | Bigkis sa pusod | research first (cord care already covered in ep210) | none | queued |
 | 5 | Kalbuhin si baby para kumapal ang buhok | research first | none | queued |

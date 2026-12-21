@@ -1,0 +1,365 @@
+{
+  "number": 218,
+  "title": "Dad Lesson #18: Myth or fact? Sipon 'pag tag-ulan",
+  "series": "dl",
+  "seriesNumber": 18,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Sipon 'pag *tag-ulan?*",
+    "note": "Myth or fact? · NIH, CDC, AAP"
+  },
+  "caption": "\"Tag-ulan na, uso na naman ang sipon!\" Myth or fact? Hinanap ko ang sinasabi ng NIH MedlinePlus, CDC at AAP: kailan uso ang sipon, ano ang sanhi, paano protektahan si baby, at kailan kakausapin si pedia. 💛\n\nWalang ihi nang more than 8 hours, madilim ang ihi, tuyong-tuyo ang bibig o walang luha? Pedia agad. Parang wala sa sarili o hindi alert kahit gising? Emergency agad.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- NIH MedlinePlus, Common cold: https://medlineplus.gov/ency/article/000678.htm\n- CDC, About Common Cold: https://www.cdc.gov/common-cold/about/index.html\n- AAP HealthyChildren.org, Colds (0-12 Months): https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Colds+%280-12+Months%29\n- AAP HealthyChildren.org, Rhinovirus Infections: https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Rhinovirus-Infections.aspx\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.4", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["ding", "why.c1+2.2", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c1", 0.4],
+    ["pop", "check.c2", 0.4],
+    ["pop", "check.c3", 0.4],
+    ["pop", "check.c5+1", 0.4],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.5", 0.4],
+    ["bubble", "do.c0+0.62", 0.2],
+    ["bubble", "do.c0+2.02", 0.2],
+    ["bubble", "do.c0+3.42", 0.2],
+    ["pop", "do.c1", 0.4],
+    ["bubble", "do.c1+1.11", 0.2],
+    ["pop", "do.c2", 0.4],
+    ["bubble", "do.c2+0.82", 0.2],
+    ["bubble", "do.c2+2.22", 0.2],
+    ["bubble", "do.c2+3.62", 0.2],
+    ["pop", "do.c3", 0.4],
+    ["bubble", "do.c3+0.41", 0.2],
+    ["bubble", "do.c3+1.81", 0.2],
+    ["bubble", "do.c3+3.21", 0.2],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.5", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c3+0.4", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia+0.4", 0.4],
+    ["pop", "pedia+1.4", 0.4],
+    ["pop", "pedia+2.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-21",
+    "sources": [
+      {
+        "title": "NIH MedlinePlus: Common cold",
+        "url": "https://medlineplus.gov/ency/article/000678.htm"
+      },
+      {
+        "title": "CDC: About Common Cold",
+        "url": "https://www.cdc.gov/common-cold/about/index.html"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Colds (0-12 Months) symptom checker",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Colds+%280-12+Months%29"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Rhinovirus Infections",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Rhinovirus-Infections.aspx"
+      }
+    ],
+    "claims": [
+      "1. Colds can happen any time of year but are most common in the winter or rainy seasons [MedlinePlus Common cold: 'Colds can occur at any time of the year, but they are most common in the winter or rainy seasons'; CDC: 'You can get a cold any time of year']",
+      "2. Colds are caused by viruses; more than two hundred can cause them [CDC: 'More than 200 respiratory viruses can cause colds'; AAP Colds 0-12 Months: 'Colds are caused by many respiratory viruses']",
+      "3. Colds spread through droplets from coughs and sneezes and through hands that touched something contaminated, like a toy or doorknob [MedlinePlus: 'A cold virus spreads through tiny, air droplets' released when someone sneezes, coughs or blows their nose; 'You touch your nose, eyes, or mouth after you have touched something contaminated by the virus, such as a toy or doorknob'; CDC: droplets and contaminated surfaces]",
+      "4. Verdict FACT: colds are more common in the rainy season, and the cause is a virus [MedlinePlus as in 1; CDC as in 2]. The episode does not claim that rain, getting wet or cold air does or doesn't cause colds: none of the sources address it. AAP Rhinovirus says colds 'are most common during the fall and spring' and CDC says flu and RSV 'usually circulate during winter' while other cold viruses circulate in spring, summer or fall; neither addresses rainy seasons or contradicts MedlinePlus's 'winter or rainy seasons', which the verdict relies on.",
+      "5. Wash hands after wiping noses and changing diapers, and before eating or preparing food [MedlinePlus: 'Children and adults should wash hands after nose-wiping, diapering, and using the bathroom, and before eating and preparing food']",
+      "6. Keep a baby younger than three months away from people with colds [AAP Rhinovirus: 'Keep infants younger than 3 months away from children or adults who have colds']",
+      "7. Antibiotics don't help colds [AAP Colds 0-12 Months: 'Antibiotics are not helpful for colds'; AAP Rhinovirus: 'Antibiotics do not work for the common cold'; MedlinePlus: 'Antibiotics should not be used to treat a common cold']",
+      "8. Kausapin si pedia within a day: baby under six months with a cold [AAP Colds 0-12 Months, 'Contact Doctor Within 24 Hours': 'Age less than 6 months old'; AAP Rhinovirus: 3 months or younger with cold symptoms, talk with the doctor; the more cautious six months is used]",
+      "9. Pedia agad: fever in a baby under twelve weeks; trouble breathing that isn't severe and doesn't go away after cleaning out the nose [AAP Colds 0-12 Months, 'Call Doctor or Seek Care Now': 'Fever in baby less than 12 weeks old'; 'Trouble breathing, but not severe. Exception: gone after cleaning out the nose.']. No temperature numbers are given.",
+      "10. Emergency agad: severe trouble breathing, struggling for each breath, can barely cry; ribs pulling in with each breath [AAP Colds 0-12 Months, 'Call 911 Now': 'Severe trouble breathing (struggling for each breath, can barely cry)'; 'Go to ER Now': 'Ribs are pulling in with each breath (called retractions)']",
+      "11. Post caption: any of no urine in more than eight hours, dark urine, very dry mouth or no tears = pedia agad [AAP Colds 0-12 Months, 'Call Doctor or Seek Care Now': 'Dehydration suspected. No urine in more than 8 hours, dark urine, very dry mouth and no tears.']",
+      "12. The 'why people say it' beat only describes a household where colds seem to follow the rain; it is an observation, not a health claim, and no Kyra moment is claimed",
+      "11b. Post caption: not alert when awake ('out of it') = emergency agad [AAP Colds 0-12 Months, 'Go to ER Now': 'Not alert when awake (\"out of it\")']",
+      "13. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-21",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode opened the four source pages on 2026-12-21 (NIH MedlinePlus 'Common cold', AAP HealthyChildren.org 'Colds (0-12 Months)' symptom checker and 'Rhinovirus Infections' read as full page text; CDC 'About Common Cold' read only as a fetch-tool summary plus exact quotes, the site refused a raw download) and checked every narration line, card, source chip, the thumbnail, the caption and all claims. Verdict FACT confirmed: MedlinePlus says colds are most common in the winter or rainy seasons; nothing contradicts it; the episode doesn't claim rain or cold does or doesn't cause colds. Every number matches its source and tier (two hundred viruses CDC; three months keep-away AAP; six months within 24 hours, twelve weeks fever, breathing tiers and eight hours AAP symptom checker). Fixed: the emergency card now says 'Hirap na hirap huminga'; the caption's dehydration signs are any-of with dark urine added, plus 'not alert when awake' = emergency agad; claims record AAP's fall/spring and CDC's winter lines. Also applied: neutral 'why' note, full spread route (then eyes, nose or mouth), 'punas-sipon', 'nalinis na ilong'. No verdict leak; script check passed."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "ulanq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Sipon 'pag *tag-ulan?*",
+      "optsAt": "c1",
+      "captions": [
+        {
+          "say": "\"Tag-ulan na, uso na naman ang sipon!\"",
+          "show": "\"Tag-ulan na, uso na naman ang sipon!\""
+        },
+        "Narinig mo na ba 'to? Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "rainpane",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Sa labas: ulan",
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Sa loob: atchoo!",
+          "at": "c1"
+        }
+      ],
+      "note": "Ano ba talaga ang sanhi?",
+      "noteAt": "c1+2.2",
+      "captions": [
+        "Gets ko kung bakit nila sinasabi.",
+        "Pag umuulan, parang sunod-sunod ang may sipon sa bahay."
+      ]
+    },
+    {
+      "id": "check",
+      "type": "dropscope",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "MedlinePlus",
+          "text": "Most common: tag-ulan",
+          "at": "c1"
+        },
+        {
+          "src": "CDC",
+          "text": "Sanhi: virus, 200+ klase",
+          "at": "c2"
+        },
+        {
+          "src": "MedlinePlus",
+          "text": "Kalat: ubo, bahing, kamay",
+          "at": "c3"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c5+1",
+      "captions": [
+        "Sabi ng MedlinePlus ng NIH, pwedeng magka-sipon anytime,",
+        "pero most common siya sa winter or rainy seasons.",
+        "Ang sanhi, virus. More than two hundred klase, sabi ng CDC.",
+        "Kumakalat siya sa ubo at bahing,",
+        "at sa kamay na humawak ng laruan o doorknob,",
+        "tapos humawak sa mata, ilong o bibig."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "splashstamp",
+      "ask": "Sipon 'pag *tag-ulan?*",
+      "verdict": "FACT",
+      "stampAt": "c1",
+      "label": "Mas uso nga, pero *virus* ang sanhi ng sipon",
+      "labelAt": "c2",
+      "src": "MedlinePlus (NIH) · CDC",
+      "captions": [
+        "So, mas uso ba ang sipon pag tag-ulan?",
+        "Fact!",
+        "Mas uso nga, pero virus ang sanhi ng sipon."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "sinksuds",
+      "title": "Ano ang *gagawin?*",
+      "rows": [
+        {
+          "text": "Hugas-kamay: punas-sipon, diaper",
+          "at": "c0+0.5"
+        },
+        {
+          "text": "Hugas din bago kumain o magluto",
+          "at": "c1"
+        },
+        {
+          "text": "Under 3 months? Ilayo sa may sipon",
+          "at": "c2"
+        }
+      ],
+      "warn": "Antibiotics: hindi para sa sipon",
+      "warnAt": "c3",
+      "src": "MedlinePlus (NIH) · AAP",
+      "captions": [
+        "Maghugas ng kamay after magpunas ng sipon at mag-diaper,",
+        "at bago kumain o magluto.",
+        "Kung wala pang three months si baby, ilayo muna siya sa mga may sipon.",
+        "At tandaan, antibiotics don't help sa sipon, kasi virus 'yan."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "umbreltier",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "call",
+              "text": "Wala pang 6 months, may sipon",
+              "at": "c0+0.5"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "fever",
+              "text": "Lagnat, wala pang 12 weeks",
+              "at": "c1+0.4"
+            },
+            {
+              "icon": "lungs",
+              "text": "Hirap huminga, nalinis na ilong",
+              "at": "c2"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c3",
+          "rows": [
+            {
+              "icon": "lungs",
+              "text": "Hirap na hirap huminga",
+              "at": "c3+0.4"
+            },
+            {
+              "icon": "ribs",
+              "text": "Humihila ang tadyang sa hinga",
+              "at": "c4"
+            }
+          ]
+        }
+      ],
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "Wala pang six months at may sipon? Kausapin si pedia within a day.",
+        "Pedia agad kung may lagnat at wala pang twelve weeks,",
+        "or hirap huminga kahit nalinis na ang ilong.",
+        "Pero kung hirap na hirap huminga, halos 'di makaiyak,",
+        "or humihila ang tadyang, emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "puddlerefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1"
+        },
+        {
+          "name": "CDC",
+          "sub": "cdc.gov",
+          "at": "c1+0.6"
+        },
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "MedlinePlus, CDC, at AAP.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "payongcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": 0.4
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": 1.4
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": 2.2
+        }
+      ],
+      "captions": [
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong pamahiin sa tag-ulan ang alam mo?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong pamahiin sa tag-ulan ang alam mo? Comment mo.",
+          "show": "*Comment:* anong pamahiin sa tag-ulan ang alam mo?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}
