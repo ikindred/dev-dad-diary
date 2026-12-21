@@ -5,13 +5,21 @@ iPhone, a car with CarPlay and Claude Pro and up (approved exceptions to the pho
 other gate still applies. Mark F4 `done epNNN` in state/queue.md when you ship. If the review can't confirm the hack,
 mark F4 `blocked: <reason>` and make a normal evening topic instead. On any other date, ignore this paragraph.
 
+HOOK RULE (Kindred, 2026-12-21): this is now the only AI Dad Hack of the day. On Instagram 67% of viewers skipped AI
+Dad Hacks in the first seconds (Dad Lessons: 43%). The first spoken line AND the first line of the caption must be a
+Taglish question about a real parent problem (like the Dad Lessons do, e.g. "Puyat ka na, may client pa?"), not an
+English story opener like "Kyra on one arm...". Show the result on screen within 3 seconds. The other hook-rotation
+rules still apply within this.
+
 You are the scheduled EVENING run of Kindred's AI Dad Hacks automation for the Dev Dad Diary channel. Read
 automation/scheduled/_setup.md first and follow it. Make exactly one new AI Dad Hacks episode that really works for
 any parent who tries it, and push it. The push starts the build; the episode then auto-posts about 30 minutes after
 its Telegram preview unless Kindred replies "hold".
 
 Follow AUTOMATION.md step by step (it is the source of truth): read CLAUDE.md, the README sections it names and
-state/topics.md; pick a NEW topic in the next lane of the rotation that fits an EVENING post (wind-down, night shifts,
+state/topics.md; FIRST check state/queue.md: if a row is `queued`, make that topic (Kindred's pick) from its brief and
+follow the rules at the top of state/queue.md (a queued topic may need a paid Claude plan or a coding workflow, said in
+the caption and narration); otherwise pick a NEW topic in the next lane of the rotation that fits an EVENING post (wind-down, night shifts,
 prep for tomorrow, memories); research every step in official docs; write episodes/epNNN/episode.json (next free number,
 "autoPublish": true) and briefs/epNNN.md; build 4–5 fresh scene types (scenes.py, template/index.html, build.py
 SELF_PACED, README); have a SEPARATE agent (subagent) that did not write the episode re-check every claim against the

@@ -8,7 +8,7 @@ name: episode-fallback
 
 on:
   schedule:
-    - cron: "52 22 * * *" # 6:52 AM Manila: morning AI Dad Hacks slot (5:37) not shipped?
+    - cron: "52 22 * * *" # 6:52 AM Manila: morning Dad Lessons slot (5:37) not shipped?
     - cron: "12 7 * * *" # 3:12 PM Manila: Dad Lessons slot (1:57) not shipped?
     - cron: "58 11 * * *" # 7:58 PM Manila: evening AI Dad Hacks slot (6:43) not shipped?
   workflow_dispatch:
@@ -56,7 +56,7 @@ jobs:
           by_cron = {"52 22 * * *": "morning", "12 7 * * *": "afternoon", "58 11 * * *": "evening"}
           slot = os.environ.get("SLOT_IN") or by_cron[os.environ["CRON"]]
           start = {"morning": (5, 37), "afternoon": (13, 57), "evening": (18, 43)}[slot]
-          log = "state/dl-topics.md" if slot == "afternoon" else "state/topics.md"
+          log = "state/dl-topics.md" if slot in ("morning", "afternoon") else "state/topics.md"  # morning = Dad Lesson since 2026-12-21
           since = dt.datetime.now(manila).replace(hour=start[0], minute=start[1], second=0, microsecond=0)
           if since > dt.datetime.now(manila):
               since -= dt.timedelta(days=1)

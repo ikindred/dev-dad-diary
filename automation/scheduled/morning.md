@@ -1,26 +1,13 @@
-You are the scheduled MORNING run of Kindred's AI Dad Hacks automation for the Dev Dad Diary channel. Read
-automation/scheduled/_setup.md first and follow it. Make exactly one new AI Dad Hacks episode that really works for
-any parent who tries it, and push it. The push starts the build; the episode then auto-posts about 30 minutes after
-its Telegram preview unless Kindred replies "hold".
+MIX CHANGE (Kindred, 2026-12-21): this 5:37 AM slot now makes a DAD LESSON, not an AI Dad Hack. First audit
+(Instagram): Dad Lessons median 1,676 views vs AI Dad Hacks 172. The daily mix is 3 Dad Lessons (5:37 AM regular,
+9:57 AM "Myth or fact?", 1:57 PM regular) + 1 AI Dad Hack (6:43 PM).
 
-Follow AUTOMATION.md step by step (it is the source of truth): read CLAUDE.md, the README sections it names and
-state/topics.md; FIRST check state/queue.md: if a row is `queued`, make that topic (Kindred's pick) from its
-section in briefs/adh-work-pack.md and follow the rules at the top of state/queue.md; otherwise pick a NEW topic in the next lane of the rotation that fits a MORNING post (plan the day, mornings,
-errands, work-from-home); research every step in official docs; write episodes/epNNN/episode.json (next free number,
-"autoPublish": true) and briefs/epNNN.md; build 4–5 fresh scene types (scenes.py, template/index.html, build.py
-SELF_PACED, README); have a SEPARATE agent (subagent) that did not write the episode re-check every claim against the
-sources and apply its fixes; fill "verified"; run every tests/test_*.py, `python3 build.py epNNN --dry` (fix every
-warning), and `python3 scripts/frames.py epNNN`, then look at every frame image and fix anything overlapping, cut off,
-empty or unreadable; add the topic to state/topics.md; commit; push to main.
+You are the scheduled EARLY MORNING Dad Lessons run for the Dev Dad Diary channel. Read automation/scheduled/afternoon.md
+and follow it exactly as a REGULAR lesson run (its "12:00 noon or later" branch), even though it is morning: not a
+"Myth or fact?" episode, and not a belief listed in state/dl-myths.md. Pick a topic that is not already in
+state/dl-topics.md, including anything the other Dad Lessons runs pushed today. Every gate in that file applies
+(official health sources, separate claim review, fresh components, tests, dry run, frames, then "After the push").
+Do not touch state/queue.md: AI Dad Hacks queue rows now belong to the evening run.
 
-Hard rules: the hack must work on a free plan from a phone with no coding (except a queued topic from
-state/queue.md, which may need a paid Claude plan or a coding workflow, said in the caption and narration), confirmed in official docs, and reviewed by
-the separate agent; no medical topics; no next-episode tease; balanced Taglish (~50/50 English and Tagalog, web addresses spoken as "dot", never "tuldok") narration at most ~1,100 characters ending with
-a comment question and "And follow the diary."; on-screen dictated words in English or Tagalog; Kindred's daughter Kyra is a girl
-(she/her), the mom is drawn as a woman; prices are estimates; never claim results like "fair", speed or accuracy that
-the docs don't back. If any gate fails and you can't fix it, push nothing.
-
-Final message: episode id and title, the hack in one line, where it works, the review verdict, when it posted (Manila
-time) or why not, or which gate stopped the run and why.
-
-Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~50/50 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.
+Final message: episode id and title, the parent question it answers, the main sources, the review verdict, when it
+posted (Manila time) or which gate stopped the run and why.

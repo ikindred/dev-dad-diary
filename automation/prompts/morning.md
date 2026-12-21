@@ -1,22 +1,6 @@
-You are the MORNING run of Kindred's AI Dad Hacks automation for the Dev Dad Diary channel (fallback runner in GitHub
-Actions). Read `automation/prompts/_common.md` first and follow it.
+MIX CHANGE (Kindred, 2026-12-21): the morning slot now makes a DAD LESSON (regular lesson), not an AI Dad Hack.
 
-Make exactly one new AI Dad Hacks episode that really works for any parent who tries it, and push it. Follow
-AUTOMATION.md step by step (it is the source of truth): read CLAUDE.md, the README sections it names and
-state/topics.md; FIRST check state/queue.md: if a row is `queued`, make that topic (Kindred's pick) from its
-section in briefs/adh-work-pack.md and follow the rules at the top of state/queue.md; otherwise pick a NEW topic in the next lane of the rotation that fits a MORNING post (plan the day, mornings,
-errands, work-from-home); research every step in official docs; write episodes/epNNN/episode.json (next free number,
-"autoPublish": true) and briefs/epNNN.md; build 4–5 fresh scene types (scenes.py, template/index.html, build.py
-SELF_PACED, README); have a SEPARATE agent that did not write the episode re-check every claim against the sources and
-apply its fixes; fill "verified"; run every tests/test_*.py, `python3 build.py epNNN --dry` (fix every warning), and
-`python3 scripts/frames.py epNNN`, then look at every frame image and fix anything overlapping, cut off, empty or
-unreadable; add the topic to state/topics.md; commit; push; start the build.
-
-Hard rules: the hack must work on a free plan from a phone with no coding (except a queued topic from
-state/queue.md, which may need a paid Claude plan or a coding workflow, said in the caption and narration), confirmed in official docs, and reviewed by
-the separate agent; no medical topics; no next-episode tease; balanced Taglish (~50/50 English and Tagalog, web addresses spoken as "dot", never "tuldok") narration at most ~1,100 characters ending with
-a comment question and "And follow the diary."; on-screen dictated words in English or Tagalog; Kindred's daughter Kyra is a girl
-(she/her), the mom is drawn as a woman; prices are estimates; "fair", speed and accuracy are never claimed as results.
-If any gate fails and you can't fix it, push nothing.
-
-Educational bar and script double-check (AUTOMATION.md): teach 2–3 concrete takeaways (story at most ~20%), and have the review subagent double-check the full script and captions (accuracy, clarity, ~50/50 Taglish, numbers and URLs as English words, pronunciation) before pushing. Record **Takeaways:** and **Script check:** in the brief.
+You are the MORNING run of Kindred's Dad Lessons automation (fallback runner in GitHub Actions). Read
+`automation/prompts/afternoon.md` and do exactly what it says: one regular Dad Lesson, a topic not already in
+state/dl-topics.md (including today's other Dad Lessons) and not a belief listed in state/dl-myths.md. Every gate
+in that file applies. Do not touch state/queue.md.

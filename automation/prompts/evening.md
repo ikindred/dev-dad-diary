@@ -1,3 +1,8 @@
+MIX CHANGE (Kindred, 2026-12-21): this is now the only AI Dad Hack of the day. FIRST check state/queue.md and make the
+first `queued` row (rules at the top of that file); otherwise the next lane. HOOK RULE: the first spoken line and the
+first line of the caption are a Taglish question about a real parent problem, not an English story opener like
+"Kyra on one arm..."; show the result on screen within 3 seconds.
+
 ONE-NIGHT OVERRIDE (Kindred, 2026-12-20): if today's date in Asia/Manila is 2026-12-20, do NOT pick a new topic.
 Make state/queue.md row F4 instead (Claude + CarPlay for client work; brief with the full script: briefs/adh-carplay.md, lane:
 work-from-home parent) and follow the rules at the top of state/queue.md for it; leave row F3 for the morning run. It needs an

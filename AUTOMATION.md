@@ -1,6 +1,8 @@
 # AI Dad Hacks automation (scheduled runs)
 
-Two scheduled Claude runs a day make one AI Dad Hacks episode each and push it. GitHub builds it (voice, render),
+Mix since 2026-12-21: 3 Dad Lessons a day (5:37 AM regular, 9:57 AM Myth or fact, 1:57 PM regular) and 1 AI Dad Hack
+(6:43 PM, which also takes `state/queue.md` rows and opens with a Taglish parent-problem question). Each scheduled run
+makes one episode and pushes it. GitHub builds it (voice, render),
 the Telegram bot sends the preview, and the episode auto-posts to Facebook, Instagram and TikTok 30 minutes later
 unless Kindred replies `hold epNN` (one episode) or `pause` (everything, until `resume`). YouTube posts too when
 `PUBLISH_ROUTES` routes it to Upload-Post; otherwise it stays manual.

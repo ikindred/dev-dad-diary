@@ -1,8 +1,8 @@
 # AI Dad Hacks topic queue (Kindred's picks)
 
-MORNING runs check this file first (AUTOMATION.md step 2). Take the first row with status `queued`, use its section in
+EVENING runs check this file first (moved from the morning run on 2026-12-21, when the morning slot became a Dad Lesson) (AUTOMATION.md step 2). Take the first row with status `queued`, use its section in
 `briefs/adh-work-pack.md` (W rows), `briefs/adh-kindred-picks.md` (K rows) or the brief file named in the row (B and F rows) as the brief, and when you ship it set its status to `done epNNN` in the same commit as the
-`state/topics.md` line. Evening runs ignore this file. When no row is `queued`, go back to the normal lane rotation.
+`state/topics.md` line. When no row is `queued`, go back to the normal lane rotation.
 
 Queued topics are Kindred-approved exceptions to two step-2 rules only: they may need a paid Claude plan (Pro or
 higher), and W1/W2 involve a coding workflow (terminal command, GitHub repo). Every other gate still applies: research
