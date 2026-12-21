@@ -706,6 +706,21 @@ def test_a_failed_upload_post_job_is_that_networks_failure_and_a_rerun_retries_i
     assert posted["youtube"]["id"] == "req-youtube"
 
 
+def test_a_completed_job_with_a_failed_platform_reports_the_platforms_error_message():
+    # ep218: status "completed", YouTube refused for the channel's daily upload limit
+    reply = {"status": "completed", "results": [{"platform": "youtube", "success": False,
+             "error_message": "This YouTube channel has reached the number of videos it may upload.",
+             "error_code": "youtube_channel_daily_limit"}]}
+    world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP}, status_replies=[reply])
+    try:
+        assert publish.publish("ep01", world.video, publish.NOW) == 1
+        sent, posts = world.sent[0], world.state()["posts"]
+    finally:
+        world.close()
+    assert "youtube" not in posts and "upload-post: completed" not in sent
+    assert "reached the number of videos it may upload. (youtube_channel_daily_limit)" in sent
+
+
 def test_an_upload_still_processing_at_the_end_is_recorded_so_a_rerun_never_posts_twice():
     still = [{"status": "processing"}] * len(publish.ASSET_POLL_SECONDS)
     world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP}, status_replies=still)

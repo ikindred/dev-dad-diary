@@ -383,6 +383,17 @@ def upload_post(service, ep, episode, video_url, thumb_url, when, settings):
     return posted if wait_for_upload(service, job, settings) else {**posted, "status": "processing"}
 
 
+def upload_post_reason(result, reply):
+    """The reason a job failed. Upload-Post puts it in error_message / error_code (or error / message on older
+    replies), on the platform result or the job; the job status is the last resort."""
+    for source in (result, reply):
+        for key in ("error_message", "error", "message"):
+            if isinstance(source.get(key), str) and source[key].strip():
+                code = source.get("error_code")
+                return f"{source[key].strip()} ({code})" if isinstance(code, str) and code else source[key].strip()
+    return reply.get("status") or "unknown error"
+
+
 def wait_for_upload(service, request_id, settings):
     """Poll a "now" upload. -> True once posted, False if still unfinished at the end; raises if it failed.
     The upload was accepted, so a status call that errors is retried, never reported as a failure: a rerun would
@@ -400,7 +411,7 @@ def wait_for_upload(service, request_id, settings):
         results = reply.get("results") if isinstance(reply.get("results"), list) else []
         result = next((r for r in results if isinstance(r, dict) and r.get("platform") == service), {})
         if reply["status"] == "failed" or result.get("success") is False:
-            raise RuntimeError(f"upload-post: {result.get('message') or reply['status']}")
+            raise RuntimeError(f"upload-post: {upload_post_reason(result, reply)}")
         return True
     return False
 
