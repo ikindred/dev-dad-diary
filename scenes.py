@@ -49,6 +49,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "sabinila", "downup", "crymeter", "bigverdict", "cribbreak", "crytalk", "verdictrefs", "lolahug",
                "ulanq", "rainpane", "dropscope", "splashstamp", "sinksuds", "umbreltier", "puddlerefs", "payongcard",
                "bumpcount", "mirrorpeek", "twinbumps", "bumpclock", "dodont", "skinladder", "soaprefs", "kisscard",
+               "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
@@ -335,6 +336,15 @@ REQUIRED = {
     "skinladder": ["groups"],
     "soaprefs": ["refs", "checked"],
     "kisscard": ["tag", "lines"],
+    "flakepov": ["ask"],
+    "towelhair": ["name"],
+    "capnamed": ["name", "nots"],
+    "softbrush": ["steps"],
+    "nopickx": ["donts"],
+    "hairgrow": ["stages"],
+    "capflags": ["groups"],
+    "combrefs": ["refs", "checked"],
+    "brushcard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -815,6 +825,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "skinladder.title": 30, "skinladder.groups": (2, 3), "skinladder.label": 22, "skinladder.rows": (1, 3), "skinladder.text": 36, "skinladder.src": 46,
     "soaprefs.headline": 30, "soaprefs.refs": (1, 4), "soaprefs.name": 18, "soaprefs.sub": 20, "soaprefs.chip": 28,
     "kisscard.tag": 20, "kisscard.lines": (1, 3), "kisscard.line": 52,
+    "flakepov.tag": 12, "flakepov.ask": 24, "flakepov.stop": 28, "flakepov.note": 30,
+    "towelhair.name": 12, "towelhair.chip": 32, "towelhair.stop": 28,
+    "capnamed.title": 24, "capnamed.name": 16, "capnamed.stat": 5, "capnamed.statLabel": 26, "capnamed.nots": (1, 3), "capnamed.text": 22, "capnamed.note": 30, "capnamed.src": 40,
+    "softbrush.title": 24, "softbrush.steps": (2, 3), "softbrush.text": 34, "softbrush.src": 40,
+    "nopickx.title": 24, "nopickx.donts": (1, 3), "nopickx.text": 30, "nopickx.note": 34, "nopickx.hair": 34, "nopickx.src": 40,
+    "hairgrow.title": 24, "hairgrow.stages": (3, 3), "hairgrow.text": 18, "hairgrow.note": 36, "hairgrow.src": 40,
+    "capflags.title": 30, "capflags.groups": (2, 3), "capflags.label": 22, "capflags.rows": (1, 3), "capflags.text": 36, "capflags.src": 46,
+    "combrefs.headline": 30, "combrefs.refs": (1, 4), "combrefs.name": 18, "combrefs.sub": 20, "combrefs.chip": 28,
+    "brushcard.tag": 20, "brushcard.lines": (1, 3), "brushcard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -5248,6 +5267,85 @@ def check_kisscard(scene, c):
     _items(scene, c, "lines", LIMITS["kisscard.lines"], LIMITS["kisscard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #20 (ep220, cradle cap / parang balakubak): flakepov, towelhair, capnamed, softbrush, nopickx, hairgrow, capflags, combrefs, brushcard ----------
+SOFTBRUSH_ICONS = ("oil", "brush", "shampoo")
+NOPICKX_ICONS = ("pick", "bottle", "olive")
+CAPFLAGS_ICONS = ("slow", "spread", "ooze", "swell", "hurt")
+
+
+def check_flakepov(scene, c):
+    """POV hook: a POV tag, the ask, a baby's head from above with yellow-white flakes; a finger creeps toward them and a big stop hand pops up at stopAt with a coral chip; an optional note at noteAt."""
+    _ka_texts(scene, c, "flakepov", ("tag", "stop", "note"))
+    c.text(scene, "ask", "", LIMITS["flakepov.ask"])
+
+
+def check_towelhair(scene, c):
+    """The dad moment: after the bath a dad (man) dries the baby girl's (bow) hair with a towel, mom (a woman) leans in with a "?", a zoom circle shows flakes on her scalp; mom's chip at chipAt, the dad's stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["towelhair.name"])
+    _ka_texts(scene, c, "towelhair", ("chip", "stop"))
+
+
+def check_capnamed(scene, c):
+    """Names it: a name banner over a zoomed scalp circle whose greasy scales shimmer, a big stat with a label at statAt, "not" chips that land with a strike at their beats, a note at noteAt, a source line."""
+    _ka_texts(scene, c, "capnamed", ("title", "stat", "statLabel", "note", "src"))
+    c.text(scene, "name", "", LIMITS["capnamed.name"])
+    _tq_rows(scene, c, "nots", "capnamed")
+
+
+def check_softbrush(scene, c):
+    """Care steps: numbered step cards that drop in at their beats, each with a moving icon (an oil drop falls, a soft brush strokes, shampoo bubbles rise); a source line."""
+    _ka_texts(scene, c, "softbrush", ("title", "src"))
+    _tq_rows(scene, c, "steps", "softbrush", icons=SOFTBRUSH_ICONS)
+
+
+def check_nopickx(scene, c):
+    """What to avoid: a red IWASAN list whose icons get a red X drawn over them at their beats, a note at noteAt, a hair chip at hairAt (a small strand that regrows), a source line."""
+    _ka_texts(scene, c, "nopickx", ("title", "note", "hair", "src"))
+    _tq_rows(scene, c, "donts", "nopickx", icons=NOPICKX_ICONS)
+
+
+def check_hairgrow(scene, c):
+    """How long: three baby heads on a path, flakes fading and hair growing from one to the next, each with a label at its beat; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "hairgrow", ("title", "note", "src"))
+    _tq_rows(scene, c, "stages", "hairgrow")
+
+
+def check_capflags(scene, c):
+    """When to get help: a bath-towel board with two or three tiers (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'), rows with small moving icons; a source line."""
+    _ka_texts(scene, c, "capflags", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["capflags.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["capflags.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["capflags.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in CAPFLAGS_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(CAPFLAGS_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["capflags.text"])
+
+
+def check_combrefs(scene, c):
+    """The sources: a headline, a checked tag, cards with a comb-tooth number tab that swing in while a little comb slides along each card; a chip at chipAt."""
+    _ka_texts(scene, c, "combrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["combrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["combrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["combrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_brushcard(scene, c):
+    """The closing teal card; under it a dad (man) gently brushes the baby girl's (bow) hair with a soft brush while sparkles twinkle."""
+    c.text(scene, "tag", "", LIMITS["brushcard.tag"])
+    _items(scene, c, "lines", LIMITS["brushcard.lines"], LIMITS["brushcard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -5314,6 +5412,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "sabinila": check_sabinila, "downup": check_downup, "crymeter": check_crymeter, "bigverdict": check_bigverdict, "cribbreak": check_cribbreak, "crytalk": check_crytalk, "verdictrefs": check_verdictrefs, "lolahug": check_lolahug,
           "ulanq": check_ulanq, "rainpane": check_rainpane, "dropscope": check_dropscope, "splashstamp": check_splashstamp, "sinksuds": check_sinksuds, "umbreltier": check_umbreltier, "puddlerefs": check_puddlerefs, "payongcard": check_payongcard,
           "bumpcount": check_bumpcount, "mirrorpeek": check_mirrorpeek, "twinbumps": check_twinbumps, "bumpclock": check_bumpclock, "dodont": check_dodont, "skinladder": check_skinladder, "soaprefs": check_soaprefs, "kisscard": check_kisscard,
+          "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 

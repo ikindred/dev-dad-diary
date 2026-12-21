@@ -1,0 +1,403 @@
+{
+  "number": 220,
+  "title": "Dad Lesson #20: Parang balakubak sa ulo ni baby?",
+  "series": "dl",
+  "seriesNumber": 20,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Balakubak ni *baby?*",
+    "note": "Dad research · AAP, NHS"
+  },
+  "caption": "May parang balakubak sa ulo ni baby? Hinanap ko ang sinasabi ng AAP at NHS: ano ang cradle cap, paano ito alagaan nang gentle, ano ang iwasan, gaano katagal, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Cradle Cap: https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/pages/Cradle-Cap.aspx\n- NHS, Cradle cap: https://www.nhs.uk/conditions/cradle-cap/\n- Cleveland Clinic, Cradle Cap: https://my.clevelandclinic.org/health/articles/cradle-cap\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["swish", "hook.c0+0.45", 0.3],
+    ["pop", "hook.c1+0.6", 0.4],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c1+1.4", 0.4],
+    ["whoosh", "what-0.15", 0.3],
+    ["pop", "what.c0+0.5", 0.4],
+    ["pop", "what.c1", 0.4],
+    ["pop", "what.c2", 0.4],
+    ["pop", "what.c3", 0.4],
+    ["scribble-short", "what.c3+0.3", 0.3],
+    ["pop", "what.c3+0.8", 0.4],
+    ["scribble-short", "what.c3+1.1", 0.3],
+    ["pop", "what.c3+1.6", 0.4],
+    ["scribble-short", "what.c3+1.9", 0.3],
+    ["ding", "what.c4", 0.3],
+    ["whoosh", "care-0.15", 0.3],
+    ["pop", "care.c1", 0.4],
+    ["pop", "care.c3", 0.4],
+    ["pop", "care.c4", 0.4],
+    ["whoosh", "avoid-0.15", 0.3],
+    ["pop", "avoid.c0+0.4", 0.4],
+    ["scribble-short", "avoid.c0+0.7", 0.3],
+    ["pop", "avoid.c1", 0.4],
+    ["scribble-short", "avoid.c1+0.3", 0.3],
+    ["pop", "avoid.c1+1.6", 0.4],
+    ["scribble-short", "avoid.c1+1.9", 0.3],
+    ["ding", "avoid.c2", 0.3],
+    ["pop", "avoid.c3", 0.4],
+    ["whoosh", "fade-0.15", 0.3],
+    ["pop", "fade.c0+0.8", 0.4],
+    ["pop", "fade.c0+1.8", 0.4],
+    ["pop", "fade.c1", 0.4],
+    ["ding", "fade.c2", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.5", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+0.4", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Cradle Cap",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/pages/Cradle-Cap.aspx"
+      },
+      {
+        "title": "NHS: Cradle cap",
+        "url": "https://www.nhs.uk/conditions/cradle-cap/"
+      },
+      {
+        "title": "Cleveland Clinic: Cradle Cap (cross-check)",
+        "url": "https://my.clevelandclinic.org/health/articles/cradle-cap"
+      }
+    ],
+    "claims": [
+      "1. Cradle cap is an oily, scaly rash or greasy scaly patches on a baby's scalp, with white or yellow scales [AAP: oily, scaly rash on the scalp; NHS: greasy, scaly patches, scales white or yellow; Cleveland Clinic: yellow or white, greasy or flaky scales]",
+      "2. Very common: about seven in ten (roughly 70%) of three-month-olds, per AAP [AAP Cradle Cap]",
+      "3. It is not dirt (not a sign of poor hygiene), not an allergy, and not contagious [AAP: isn't an allergy, an infection, or a sign of poor hygiene; not contagious; NHS: not contagious; Cleveland Clinic: not contagious, parents didn't cause it]",
+      "4. It is rarely itchy or uncomfortable for the baby [AAP: rarely itchy or uncomfortable; NHS: not itchy or painful; Cleveland Clinic: doesn't cause itching or pain]",
+      "5. For thick or stubborn scales, soften them first with a little coconut oil or mineral oil [AAP: for stubborn scales apply mineral oil, coconut oil or petroleum jelly; NHS: massage an emollient or coconut oil into the scalp to loosen the scales]",
+      "6. Then gently brush with a soft baby brush [AAP: soft brush or baby comb; NHS: brush with a soft brush; Cleveland Clinic: a soft brush can help loosen scales]",
+      "7. Wash with a mild baby shampoo about every other day [AAP: wash about every other day with a mild baby shampoo; NHS: wash with baby shampoo; Cleveland Clinic: every other day with a mild, fragrance-free baby shampoo]",
+      "8. Don't pick or scratch the scales, because it can raise the risk of infection [AAP: don't scratch or pick, raises the risk of infection; NHS: picking can increase the chance of infection; Cleveland Clinic: can leave raw skin and raise the risk of infection]",
+      "9. Avoid adult or dandruff shampoo and olive oil [NHS: avoid adult shampoos and olive oil; Cleveland Clinic: don't use adult or dandruff shampoos, avoid olive oil]",
+      "10. Ask the pedia before using a medicated shampoo [AAP: check with your pediatrician before using a medicated shampoo]",
+      "11. Some hair may come off with the scales; it grows back [AAP; NHS]",
+      "12. It goes away on its own in weeks to months, usually by about age one [AAP: usually clears within weeks or months, in most cases cleared up by 1 year old; NHS: usually goes away on its own within a few months; Cleveland Clinic: typically goes away by the first birthday] ('kadalasan')",
+      "13. Keep washing the hair regularly after it clears to help keep it from coming back [AAP: once the scales are gone, keep washing frequently with a mild baby shampoo]",
+      "14. Kausapin si pedia: not improving after a few weeks, or spreading to other parts of the body [NHS: see a GP if it doesn't get better after a few weeks of treatment, or is all over the body; AAP: a rash in other places besides the scalp; Cleveland Clinic: a rash on other areas, or not improving after a few months (the more cautious few weeks is used)]",
+      "15. Pedia agad: fluid, blood or pus coming out; swollen, very red or hot; a bad smell or the baby seems in pain [AAP: crusted, weepy or pus bumps; oozing fluid or bleeding; looks swollen; has an odor; pain or discomfort; NHS: crusts bleed or leak fluid, look swollen; Cleveland Clinic: fluid or blood is leaking, smells bad, swollen or very red, skin on the scalp feels hot to the touch] (sources treat these as call-the-doctor signs; the more cautious 'pedia agad' is used, no emergency tier claimed)",
+      "16. Left out on purpose: medicated, antifungal or hydrocortisone products and their names, petroleum jelly and baby oil (only the oils AAP and NHS both list or AAP lists are named), causes (unknown; yeast and hormones are only theories), seborrheic dermatitis on the face or diaper area, barrier creams, fragrance and peanut oil details, any diagnosis; the Kyra beat only says dad saw yellow scales on her scalp and mom asked if it was dirt",
+      "17. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-22",
+      "result": "PASS, no required fixes; one optional safety suggestion applied. A separate agent that did not write the episode fetched AAP HealthyChildren.org 'Cradle Cap', NHS 'Cradle cap' and Cleveland Clinic 'Cradle Cap' on 2026-12-22 and checked every narration line, on-screen text, the thumbnail, title, post caption and every claim. Confirmed with source wording: AAP '70% of three-month-olds' (said as 'seven in ten babies at three months, sabi ng AAP'); not an allergy, infection or hygiene problem and not contagious (AAP, NHS, Cleveland Clinic); rarely itchy or uncomfortable (AAP, the most cautious wording); a little coconut or mineral oil for tough scales (AAP; NHS coconut oil), a soft brush, mild baby shampoo every other day (AAP, Cleveland Clinic); don't pick or scratch, infection risk (AAP, NHS); no adult or dandruff shampoo, no olive oil (NHS, Cleveland Clinic); ask the pedia before a medicated shampoo and hair grows back (AAP); clears in weeks to months, usually by age one, keep shampooing after (AAP, NHS, Cleveland Clinic); kausapin si pedia if not better after a few weeks (NHS, more cautious than Cleveland Clinic's few months) or if it spreads (AAP, Cleveland Clinic, NHS); pedia agad for fluid, blood or pus, swelling or strong redness, odor or pain, a cautious direct reading of the sources' see-the-doctor signs with no emergency tier claimed. Applied suggestion: added Cleveland Clinic's 'scalp feels hot to the touch' to the pedia agad row and narration ('namamaga, sobrang pula o mainit'). No medicines, doses, fever numbers, diagnosis, fear-bait or next-episode tease. Script check passed: three clear takeaways, natural ~50/50 Taglish, numbers spoken as English words, no spoken web addresses, niya for Kyra, the disclaimer said once, the comment ask then 'Follow the diary.' last."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "flakepov",
+      "tag": "POV",
+      "ask": "Parang *balakubak?*",
+      "stop": "Teka, huwag munang kutkutin",
+      "stopAt": "c1+0.6",
+      "captions": [
+        "POV: may nakita kang parang balakubak sa ulo ni baby.",
+        "Ang sarap kutkutin, 'di ba? Teka lang muna."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "towelhair",
+      "name": "Kyra",
+      "chip": "Misis: \"Dumi ba 'yan?\"",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c1+1.4",
+      "captions": [
+        "After maligo ni Kyra, may napansin akong dilaw na kaliskis sa anit niya.",
+        "Tanong ni misis, dumi ba 'yan? Research muna."
+      ]
+    },
+    {
+      "id": "what",
+      "type": "capnamed",
+      "title": "Ano *'yan?*",
+      "name": "Cradle cap",
+      "nameAt": "c0+0.5",
+      "scalesAt": "c1",
+      "stat": "7/10",
+      "statLabel": "babies at 3 months",
+      "statAt": "c2",
+      "nots": [
+        {
+          "text": "Hindi dumi",
+          "at": "c3"
+        },
+        {
+          "text": "Hindi allergy",
+          "at": "c3+0.8"
+        },
+        {
+          "text": "Hindi nakakahawa",
+          "at": "c3+1.6"
+        }
+      ],
+      "note": "Bihirang makati",
+      "noteAt": "c4",
+      "src": "AAP · NHS · Cleveland Clinic",
+      "captions": [
+        "First: cradle cap ang tawag diyan.",
+        "Oily, scaly patches sa anit, puti o dilaw.",
+        "Super common: mga seven in ten babies at three months, sabi ng AAP.",
+        "Hindi ito dumi, hindi allergy, at hindi nakakahawa.",
+        "Bihira din itong makati o masakit."
+      ]
+    },
+    {
+      "id": "care",
+      "type": "softbrush",
+      "title": "Paano *alagaan?*",
+      "steps": [
+        {
+          "icon": "oil",
+          "text": "Makapal? Coconut o mineral oil",
+          "at": "c1"
+        },
+        {
+          "icon": "brush",
+          "text": "Soft baby brush, dahan-dahan",
+          "at": "c3"
+        },
+        {
+          "icon": "shampoo",
+          "text": "Mild baby shampoo, every other day",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "Second: gentle na alaga.",
+        "Makapal ang kaliskis?",
+        "Palambutin muna sa kaunting coconut o mineral oil.",
+        "Tapos dahan-dahang i-brush gamit ang soft baby brush.",
+        "Then hugasan ng mild baby shampoo, mga every other day."
+      ]
+    },
+    {
+      "id": "avoid",
+      "type": "nopickx",
+      "title": "Iwasan *'to*",
+      "donts": [
+        {
+          "icon": "pick",
+          "text": "Kutkutin o kamutin",
+          "at": "c0+0.4"
+        },
+        {
+          "icon": "bottle",
+          "text": "Adult o dandruff shampoo",
+          "at": "c1"
+        },
+        {
+          "icon": "olive",
+          "text": "Olive oil",
+          "at": "c1+1.6"
+        }
+      ],
+      "note": "Medicated shampoo? Pedia muna",
+      "noteAt": "c2",
+      "hair": "May sumamang buhok? Tutubo ulit",
+      "hairAt": "c3",
+      "src": "AAP · NHS · Cleveland Clinic",
+      "captions": [
+        "Huwag kutkutin o kamutin, kasi pwedeng magka-infection.",
+        "Iwas din sa adult o dandruff shampoo, at sa olive oil.",
+        "Medicated shampoo? Tanungin muna si pedia.",
+        "May sumamang konting buhok? Normal 'yan, tutubo ulit."
+      ]
+    },
+    {
+      "id": "fade",
+      "type": "hairgrow",
+      "title": "Gaano *katagal?*",
+      "stages": [
+        {
+          "text": "Weeks",
+          "at": "c0+0.8"
+        },
+        {
+          "text": "Months",
+          "at": "c0+1.8"
+        },
+        {
+          "text": "Bago mag-1 year",
+          "at": "c1"
+        }
+      ],
+      "note": "Tuloy ang regular na shampoo",
+      "noteAt": "c2",
+      "src": "AAP · NHS · Cleveland Clinic",
+      "captions": [
+        "Third: kusa siyang nawawala, in weeks to months.",
+        "Kadalasan, wala na bago mag-one year old.",
+        "Kahit wala na, tuloy ang regular na shampoo para hindi bumalik."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "capflags",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "slow",
+              "text": "Hindi gumaganda after a few weeks",
+              "at": "c0+0.5"
+            },
+            {
+              "icon": "spread",
+              "text": "Kumalat sa ibang parte ng katawan",
+              "at": "c1"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c2",
+          "rows": [
+            {
+              "icon": "ooze",
+              "text": "May lumalabas na tubig, dugo o nana",
+              "at": "c2+0.4"
+            },
+            {
+              "icon": "swell",
+              "text": "Namamaga, sobrang pula o mainit",
+              "at": "c3"
+            },
+            {
+              "icon": "hurt",
+              "text": "Mabaho, o parang masakit kay baby",
+              "at": "c4"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NHS · Cleveland Clinic",
+      "captions": [
+        "Kausapin si pedia kung hindi gumaganda after a few weeks,",
+        "o kung kumalat na sa ibang parte ng katawan.",
+        "Pedia agad kung may lumalabas na tubig, dugo o nana,",
+        "kung namamaga, sobrang pula o mainit,",
+        "mabaho, o parang nasasaktan si baby."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "combrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.6"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, at Cleveland Clinic.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "brushcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

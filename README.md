@@ -611,6 +611,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep217 (Dad Lesson #17, Myth or fact? masasanay sa karga) | `sabinila`, `downup`, `crymeter`, `bigverdict`, `cribbreak`, `crytalk`, `verdictrefs`, `lolahug` |
 | ep218 (Dad Lesson #18, Myth or fact? sipon 'pag tag-ulan) | `ulanq`, `rainpane`, `dropscope`, `splashstamp`, `sinksuds`, `umbreltier`, `puddlerefs`, `payongcard` |
 | ep219 (Dad Lesson #19, butlig sa mukha: milia vs baby acne) | `bumpcount`, `mirrorpeek`, `twinbumps`, `bumpclock`, `dodont`, `skinladder`, `soaprefs`, `kisscard` |
+| ep220 (Dad Lesson #20, cradle cap / parang balakubak) | `flakepov`, `towelhair`, `capnamed`, `softbrush`, `nopickx`, `hairgrow`, `capflags`, `combrefs`, `brushcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -4713,6 +4714,123 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "pedia", "type": "lolahug", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": 0.4}, {"text": "Iba-iba ang bawat baby.", "at": 1.4}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": 2.2}], "captions": [{"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
+
+<!-- ep220 components -->
+#### `flakepov`: POV hook: a POV tag, the ask, a baby's head (bow) with yellow-white flakes that shimmer; a finger slides in toward them, then pulls back as a big stop hand pops up with a coral chip
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12, optional. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `stop` | The stop chip, up to 28, optional; slams at `stopAt`. |
+| `note` | Up to 30, optional; at `noteAt`. |
+
+```json
+{"id": "hook", "type": "flakepov", "tag": "POV", "ask": "Parang *balakubak?*", "stop": "Teka, huwag munang kutkutin", "stopAt": "c1+0.6", "captions": ["POV: may nakita kang parang balakubak sa ulo ni baby.", "Ang sarap kutkutin, 'di ba? Teka lang muna."]}
+```
+
+#### `towelhair`: the dad moment: after the bath a dad (man) holds the baby girl (bow) in a towel and rubs her hair, mom (a woman) leans in with a "?", a zoom circle shows flakes on her scalp, a name tag, mom's chip and the dad's chip
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The baby's name tag, up to 12. |
+| `chip` | Mom's line, up to 32, at `chipAt`. |
+| `stop` | The dad's chip, up to 28, at `stopAt`. |
+
+```json
+{"id": "kyra", "type": "towelhair", "name": "Kyra", "chip": "Misis: \"Dumi ba 'yan?\"", "chipAt": "c1", "stop": "Research muna", "stopAt": "c1+1.4", "captions": ["After maligo ni Kyra, may napansin akong dilaw na kaliskis sa anit niya.", "Tanong ni misis, dumi ba 'yan? Research muna."]}
+```
+
+#### `capnamed`: names it: a zoomed scalp circle with hair and greasy scales that shimmer (pop in at `scalesAt`), a name banner at `nameAt`, a big stat with a label at `statAt`, "not" chips that land with a red X drawn in, a note, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `name` | Up to 16. |
+| `stat` | Up to 5, optional; `statLabel` up to 26. |
+| `nots` | 1 to 3 `{"text", "at"}`, up to 22. |
+| `note` | Up to 30, optional; slams at `noteAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "what", "type": "capnamed", "title": "Ano *'yan?*", "name": "Cradle cap", "nameAt": "c0+0.5", "scalesAt": "c1", "stat": "7/10", "statLabel": "babies at 3 months", "statAt": "c2", "nots": [{"text": "Hindi dumi", "at": "c3"}, {"text": "Hindi allergy", "at": "c3+0.8"}, {"text": "Hindi nakakahawa", "at": "c3+1.6"}], "note": "Bihirang makati", "noteAt": "c4", "src": "AAP · NHS · Cleveland Clinic", "captions": ["First: cradle cap ang tawag diyan.", "Oily, scaly patches sa anit, puti o dilaw.", "Super common: mga seven in ten babies at three months, sabi ng AAP.", "Hindi ito dumi, hindi allergy, at hindi nakakahawa.", "Bihira din itong makati o masakit."]}
+```
+
+#### `softbrush`: care steps: numbered step cards drop in, each with a moving icon (oil drips, a soft brush strokes over flakes, shampoo bubbles rise), a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `steps` | 2 to 3 `{"icon", "text", "at"}`: icon `oil`, `brush` or `shampoo`, text up to 34. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "care", "type": "softbrush", "title": "Paano *alagaan?*", "steps": [{"icon": "oil", "text": "Makapal? Coconut o mineral oil", "at": "c1"}, {"icon": "brush", "text": "Soft baby brush, dahan-dahan", "at": "c3"}, {"icon": "shampoo", "text": "Mild baby shampoo, every other day", "at": "c4"}], "src": "AAP · NHS", "captions": ["Second: gentle na alaga.", "Makapal ang kaliskis?", "Palambutin muna sa kaunting coconut o mineral oil.", "Tapos dahan-dahang i-brush gamit ang soft baby brush.", "Then hugasan ng mild baby shampoo, mga every other day."]}
+```
+
+#### `nopickx`: what to avoid: a red IWASAN card; rows slide in and a red X draws over each icon (`pick`, `bottle`, `olive`), a note, a hair chip with a strand that regrows, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `donts` | 1 to 3 `{"icon", "text", "at"}`, text up to 30. |
+| `note` | Up to 34, optional; at `noteAt`. |
+| `hair` | Up to 34, optional; at `hairAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "avoid", "type": "nopickx", "title": "Iwasan *'to*", "donts": [{"icon": "pick", "text": "Kutkutin o kamutin", "at": "c0+0.4"}, {"icon": "bottle", "text": "Adult o dandruff shampoo", "at": "c1"}, {"icon": "olive", "text": "Olive oil", "at": "c1+1.6"}], "note": "Medicated shampoo? Pedia muna", "noteAt": "c2", "hair": "May sumamang buhok? Tutubo ulit", "hairAt": "c3", "src": "AAP · NHS · Cleveland Clinic", "captions": ["Huwag kutkutin o kamutin, kasi pwedeng magka-infection.", "Iwas din sa adult o dandruff shampoo, at sa olive oil.", "Medicated shampoo? Tanungin muna si pedia.", "May sumamang konting buhok? Normal 'yan, tutubo ulit."]}
+```
+
+#### `hairgrow`: how long: three baby heads (bow) on a dashed path; at each beat a head pops, its hair grows and its flakes thin out, the last gets sparkles; labels, a note, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `stages` | Exactly 3 `{"text", "at"}`, up to 18. |
+| `note` | Up to 36, optional; slams at `noteAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "fade", "type": "hairgrow", "title": "Gaano *katagal?*", "stages": [{"text": "Weeks", "at": "c0+0.8"}, {"text": "Months", "at": "c0+1.8"}, {"text": "Bago mag-1 year", "at": "c1"}], "note": "Tuloy ang regular na shampoo", "noteAt": "c2", "src": "AAP · NHS · Cleveland Clinic", "captions": ["Third: kusa siyang nawawala, in weeks to months.", "Kadalasan, wala na bago mag-one year old.", "Kahit wala na, tuloy ang regular na shampoo para hindi bumalik."]}
+```
+
+#### `capflags`: when to get help: a towel-blue board with stitched edges, two or three tiers (teal `talk`, amber `now`, red `er`) with a coloured top edge, rows with small moving icons, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | 2 to 3 `{"label", "tone", "at", "rows"}`: label up to 22, 1 to 3 rows `{"icon", "text", "at"}` (icon `slow`, `spread`, `ooze`, `swell`, `hurt`; text up to 36). |
+| `src` | Up to 46, optional. |
+
+```json
+{"id": "flags", "type": "capflags", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "slow", "text": "Hindi gumaganda after a few weeks", "at": "c0+0.5"}, {"icon": "spread", "text": "Kumalat sa ibang parte ng katawan", "at": "c1"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c2", "rows": [{"icon": "ooze", "text": "May lumalabas na tubig, dugo o nana", "at": "c2+0.4"}, {"icon": "swell", "text": "Namamaga, sobrang pula o mainit", "at": "c3"}, {"icon": "hurt", "text": "Mabaho, o parang masakit kay baby", "at": "c4"}]}], "src": "AAP · NHS · Cleveland Clinic", "captions": ["Kausapin si pedia kung hindi gumaganda after a few weeks,", "o kung kumalat na sa ibang parte ng katawan.", "Pedia agad kung may lumalabas na tubig, dugo o nana,", "kung namamaga, sobrang pula o mainit,", "mabaho, o parang nasasaktan si baby."]}
+```
+
+#### `combrefs`: the sources: a headline, a "📚 MGA PINAGBATAYAN · checked" tag, cards with a comb-tooth number tab swing in while a little comb slides along each, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | The month the sources were checked, `MM/YYYY`. |
+| `refs` | 1 to 4 `{"name", "sub", "at"}`: name up to 18, sub up to 20. |
+| `chip` | Up to 28, optional; slams at `chipAt`. |
+
+```json
+{"id": "sources", "type": "combrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.6"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+1.2"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, at Cleveland Clinic.", "Links nasa description."]}
+```
+
+#### `brushcard`: the closing teal card; under it a dad (man) gently brushes the baby girl's (bow) hair with a soft brush while sparkles float up
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "brushcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+<!-- /ep220 components -->
 
 <!-- ep219 components -->
 #### `bumpcount`: bold-number hook: a tag, the ask, a baby face (bow) where tiny white dots pop onto the nose and cheeks while a magnifier hovers, a big number slams in with a label, a note

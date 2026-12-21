@@ -1263,4 +1263,21 @@ SOUND_MOTIONS = {
     "soaprefs": [],
     # kisscard: hearts float up from 1.2 s, every 1.6 s (BUILD.kisscard)
     "kisscard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #20 (ep220, cradle cap): flakepov, towelhair, capnamed, softbrush, nopickx, hairgrow, capflags, combrefs, brushcard ----
+    # flakepov: the finger slides in toward the flakes from 0.6 s for 1.0 s (BUILD.flakepov); flakes shimmering is an idle loop
+    "flakepov": [M("scroll", "finger", lambda s, L: [(0.6, min(L, 1.6))])],
+    # towelhair: the towel rubbing, the zoom ring and the bobbing "?" are idle loops (no sound)
+    "towelhair": [],
+    # capnamed: a strike draws through each "not" chip 0.3 s after it lands, for 0.35 s (BUILD.capnamed)
+    "capnamed": [M("draw", "strike", lambda s, L: [(a + 0.3, min(L, a + 0.65)) for a in _item_ats(s, L, "nots", 0.8, 0.6)])],
+    # softbrush: icons bob, drip, stroke and bubble as idle loops (no sound)
+    "softbrush": [],
+    # nopickx: a red X draws over each icon 0.3 s after its row, for 0.35 s (BUILD.nopickx)
+    "nopickx": [M("draw", "xmark", lambda s, L: [(a + 0.3, min(L, a + 0.65)) for a in _item_ats(s, L, "donts", 0.8, 0.6)])],
+    # hairgrow: each head's hair grows over 0.8 s from its beat (BUILD.hairgrow)
+    "hairgrow": [M("fill", "hair", lambda s, L: [(a, min(L, a + 0.8)) for a in _item_ats(s, L, "stages", 0.6, 0.6)])],
+    "capflags": [],
+    "combrefs": [],
+    # brushcard: sparkles float up from 1.2 s, every 1.6 s (BUILD.brushcard); the brush stroke is an idle loop
+    "brushcard": [M("float", "sparkle", lambda s, L: _loop(1.2, L, 1.6))],
 }
