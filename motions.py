@@ -1236,4 +1236,17 @@ SOUND_MOTIONS = {
     "umbreltier": [],
     "puddlerefs": [],
     "payongcard": [],
+    # ---- Dad Lesson #19 (ep219, butlig sa mukha: milia vs baby acne): bumpcount, mirrorpeek, twinbumps, bumpclock, dodont, skinladder, soaprefs, kisscard ----
+    # pulsing bumps, bobbing icons, rocking, zoom rings, steam, ripples and rising bubbles are idle loops (no sound)
+    "bumpcount": [],
+    "mirrorpeek": [],
+    "twinbumps": [],
+    # bumpclock: each bar grows over 0.9 s from its own beat (BUILD.bumpclock)
+    "bumpclock": [M("fill", "bar", lambda s, L: [(a, min(L, a + 0.9)) for a in _item_ats(s, L, "bars", 0.8, 0.6)])],
+    # dodont: a red X draws over each "don't" icon 0.3 s after its row, for 0.35 s (BUILD.dodont)
+    "dodont": [M("draw", "xmark", lambda s, L: [(a + 0.3, min(L, a + 0.65)) for a in _item_ats(s, L, "donts", 0.8, 0.6)])],
+    "skinladder": [],
+    "soaprefs": [],
+    # kisscard: hearts float up from 1.2 s, every 1.6 s (BUILD.kisscard)
+    "kisscard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
 }

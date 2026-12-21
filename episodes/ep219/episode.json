@@ -1,0 +1,417 @@
+{
+  "number": 219,
+  "title": "Dad Lesson #19: Butlig sa mukha ni baby, normal ba?",
+  "series": "dl",
+  "seriesNumber": 19,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Butlig sa *mukha?*",
+    "note": "Dad research · AAP, NHS, NIH"
+  },
+  "caption": "May maliliit na butlig sa ilong at pisngi ni baby? Hinanap ko ang sinasabi ng AAP, NHS at NIH: milia vs baby acne, kailan sila nawawala, paano alagaan ang mukha, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Newborn Rashes and Birthmarks: https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Newborn+Rashes+and+Birthmarks\n- AAP HealthyChildren.org, Your Baby's First Month: Growth & Physical Appearance: https://www.healthychildren.org/English/ages-stages/baby/pages/First-Month-Physical-Appearance-and-Growth.aspx\n- NHS, Rashes in babies and children: https://www.nhs.uk/conditions/rashes-babies-and-children/\n- NIH MedlinePlus, Milia: https://medlineplus.gov/ency/article/001367.htm\n- Cleveland Clinic, Baby Acne: https://my.clevelandclinic.org/health/diseases/17822-baby-acne\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c0+0.6", 0.4],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c1+1.6", 0.4],
+    ["whoosh", "what-0.15", 0.3],
+    ["pop", "what.c1", 0.4],
+    ["pop", "what.c1+0.8", 0.4],
+    ["pop", "what.c1+1.6", 0.4],
+    ["pop", "what.c2", 0.4],
+    ["pop", "what.c3", 0.4],
+    ["pop", "what.c3+0.8", 0.4],
+    ["pop", "what.c3+1.6", 0.4],
+    ["pop", "what.c3+2.6", 0.4],
+    ["whoosh", "fade-0.15", 0.3],
+    ["pop", "fade.c1", 0.4],
+    ["pop", "fade.c2", 0.4],
+    ["ding", "fade.c3", 0.3],
+    ["whoosh", "care-0.15", 0.3],
+    ["pop", "care.c0+0.8", 0.4],
+    ["pop", "care.c1", 0.4],
+    ["pop", "care.c2", 0.4],
+    ["scribble-short", "care.c2+0.3", 0.3],
+    ["pop", "care.c3", 0.4],
+    ["scribble-short", "care.c3+0.3", 0.3],
+    ["ding", "care.c4", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.5", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["pop", "flags.c4+0.4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["pop", "sources.c1+1.8", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-21",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Symptom Checker, Newborn Rashes and Birthmarks",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Newborn+Rashes+and+Birthmarks"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Your Baby's First Month: Growth & Physical Appearance",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/pages/First-Month-Physical-Appearance-and-Growth.aspx"
+      },
+      {
+        "title": "NHS: Rashes in babies and children",
+        "url": "https://www.nhs.uk/conditions/rashes-babies-and-children/"
+      },
+      {
+        "title": "NIH MedlinePlus: Milia",
+        "url": "https://medlineplus.gov/ency/article/001367.htm"
+      },
+      {
+        "title": "Cleveland Clinic: Baby Acne (cross-check)",
+        "url": "https://my.clevelandclinic.org/health/diseases/17822-baby-acne"
+      }
+    ],
+    "claims": [
+      "1. Milia occur in about 40 percent of newborns (four in ten) [AAP Symptom Checker: 'Milia occur in 40% of newborns']",
+      "2. Milia are tiny white bumps on the nose, cheeks and chin [AAP Symptom Checker: tiny white bumps on the face, nose and cheeks most often; MedlinePlus: whitish pearly bumps across the cheeks, nose and chin; NHS: usually on the nose but can be on other parts of the face]",
+      "3. Milia are usually there from birth or the first days [AAP Symptom Checker: present at birth; NHS: often appear when they're a few days old] ('kadalasan')",
+      "4. Baby acne is small red bumps on the face (cheeks, forehead, chin) [AAP Symptom Checker: small red bumps, baby acne of the face; NHS: spots on cheeks, forehead and chin]",
+      "5. Baby acne shows up around two to five weeks [AAP Symptom Checker: starts at 2 to 4 weeks; AAP First Month: usually during the third to fifth week]",
+      "6. More than three in ten newborns get baby acne [AAP Symptom Checker: more than 30 percent of newborns]",
+      "7. Both go away on their own; milia usually by one to two months [AAP Symptom Checker: go away by 1 to 2 months; NHS and MedlinePlus: within a few weeks] ('kadalasan')",
+      "8. Baby acne lasts weeks to months, sometimes until four to six months [NHS: usually gets better after a few weeks or months; AAP Symptom Checker: lasts until 4 to 6 months of age]",
+      "9. They don't need treatment [NHS: 'You do not need to treat baby acne'; milia 'do not need treatment'; AAP: no treatment is needed; MedlinePlus: no treatment needed for babies]",
+      "10. Wash the face once a day with warm water and mild baby soap, then pat dry [AAP First Month: gently wash once a day with mild baby soap; Cleveland Clinic: gently wash at least once daily with warm water, then pat dry]",
+      "11. Don't squeeze or scrub [Cleveland Clinic: avoid scrubbing; don't squeeze or pop pimples]",
+      "12. Avoid baby oil, lotion and ointment because they can make it worse [AAP Symptom Checker: 'Baby oil or ointments make it worse'; 'Ointments or creams can make them worse'; Cleveland Clinic: don't use lotions or oils]",
+      "13. Ask the pedia before putting anything on it [Cleveland Clinic: talk to your baby's healthcare provider before using any products on your baby's acne]",
+      "14. Kausapin si pedia: not getting better or getting worse after a couple of weeks [Cleveland Clinic: if acne isn't going away or gets worse after a couple of weeks, contact their provider]",
+      "15. Pedia agad: tiny blisters with clear fluid; spreading redness, sores or pus; fever and under twelve weeks [AAP Symptom Checker, Call doctor or seek care now: 'Tiny blisters (little bumps that contain clear fluid)'; 'Skin looks infected (such as spreading redness, sores or pus)'; 'Fever in baby less than 12 weeks old']",
+      "16. Emergency agad: not moving or very weak [AAP Symptom Checker, Call 911 now: 'Not moving or very weak']",
+      "17. Left out on purpose: medicines, prescription creams, breast milk on the rash (an AAP 'may help' line), causes (sources differ: maternal hormones vs a reaction to skin bacteria and yeast), fever numbers, erythema toxicum, heat rash, infantile acne, any diagnosis; the Kyra beat only says dad noticed bumps on her cheek and mom asked if it was an allergy",
+      "18. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-21",
+      "result": "PASS WITH FIXES, the one required fix applied. A separate agent that did not write the episode fetched all five sources on 2026-12-21 (AAP HealthyChildren.org Symptom Checker 'Newborn Rashes and Birthmarks' and 'Your Baby's First Month: Growth & Physical Appearance', NHS 'Rashes in babies and children', NIH MedlinePlus 'Milia', Cleveland Clinic 'Baby Acne') and checked every narration line, on-screen text, source chip, the post caption and all claims. Fixed: the baby-acne rate now names its source ('Mahigit three in ten newborns ang nagkakaroon nito, sabi ng AAP'), because Cleveland Clinic gives a lower figure (nearly 20%). Applied suggestions: more English for balance ('tiny blisters na may clear fluid', 'it can make it worse'); 'dahan-dahang hugasan' (both AAP and Cleveland say gently); the onset row reads 'Around weeks 2-5'. Confirmed: milia in 40% of newborns, present at birth, nose and cheeks (also forehead and chin), gone by 1 to 2 months, no treatment, ointments or creams can make them worse (AAP; NHS; MedlinePlus); baby acne small red bumps, more than 30% (AAP), begins at 2 to 4 weeks (AAP Symptom Checker) or the third to fifth week (AAP First Month), lasts until 4 to 6 months (AAP), no treatment needed (NHS, AAP), baby oil or ointments make it worse (AAP); wash gently once a day with mild baby soap (AAP) and warm water, pat dry, no scrubbing, no squeezing, no lotions or oils, ask the provider before any product (Cleveland Clinic); kausapin si pedia if not going away or worse after a couple of weeks (Cleveland Clinic); pedia agad for tiny blisters with clear fluid, spreading redness, sores or pus, fever under 12 weeks, and emergency for not moving or very weak (AAP Symptom Checker tiers match). No medicines, doses, temperatures, treatments, diagnosis or fear-bait; the Kyra beat never answers the allergy question. Script check passed: three takeaways marked First/Second/Third, roughly balanced Taglish, numbers spoken as English words, no spoken web addresses, niya for Kyra, the disclaimer said once, ends with the comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "bumpcount",
+      "tag": "SKIN CHECK",
+      "ask": "Butlig sa *ilong?*",
+      "big": "4/10",
+      "label": "newborn, may milia",
+      "bigAt": "c0+0.6",
+      "note": "AAP: kadalasan, normal",
+      "noteAt": "c1",
+      "captions": [
+        "Four in ten newborns, may maliliit na puting butlig sa ilong.",
+        "Normal ba 'yan? Kadalasan, oo, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "mirrorpeek",
+      "name": "Kyra",
+      "chip": "Misis: \"Allergy ba 'yan?\"",
+      "chipAt": "c1",
+      "stop": "Teka, research muna",
+      "stopAt": "c1+1.6",
+      "captions": [
+        "Karga ko si Kyra nang mapansin ko: may butlig sa pisngi niya.",
+        "Tanong ni misis, allergy ba 'yan? Teka, research muna."
+      ]
+    },
+    {
+      "id": "what",
+      "type": "twinbumps",
+      "title": "Alin ang *alin?*",
+      "cards": [
+        {
+          "name": "Milia",
+          "look": "milia",
+          "at": "c1",
+          "rows": [
+            {
+              "text": "Tiny, puti",
+              "at": "c1+0.8"
+            },
+            {
+              "text": "Ilong, pisngi, baba",
+              "at": "c1+1.6"
+            },
+            {
+              "text": "Mula pagkasilang",
+              "at": "c2"
+            }
+          ]
+        },
+        {
+          "name": "Baby acne",
+          "look": "acne",
+          "at": "c3",
+          "rows": [
+            {
+              "text": "Maliliit, pula",
+              "at": "c3+0.8"
+            },
+            {
+              "text": "Pisngi, noo, baba",
+              "at": "c3+1.6"
+            },
+            {
+              "text": "Around weeks 2-5",
+              "at": "c3+2.6"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NHS · MedlinePlus (NIH)",
+      "captions": [
+        "First: dalawa ang madalas na butlig ng newborn.",
+        "Milia: tiny white bumps sa ilong, pisngi at baba,",
+        "kadalasan mula pagkapanganak.",
+        "Baby acne naman: maliliit na pulang butlig, lumalabas around two to five weeks.",
+        "Mahigit three in ten newborns ang nagkakaroon nito, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "fade",
+      "type": "bumpclock",
+      "title": "Kailan *nawawala?*",
+      "bars": [
+        {
+          "name": "Milia",
+          "from": 0,
+          "to": 2,
+          "label": "wala na by 1 to 2 months",
+          "at": "c1"
+        },
+        {
+          "name": "Baby acne",
+          "from": 0.5,
+          "to": 6,
+          "fade": true,
+          "label": "weeks to months, up to 4 to 6",
+          "at": "c2"
+        }
+      ],
+      "note": "Hindi kailangang gamutin",
+      "noteAt": "c3",
+      "src": "AAP · NHS · MedlinePlus (NIH)",
+      "captions": [
+        "Second: pareho silang kusang nawawala.",
+        "Ang milia, kadalasan wala na by one to two months.",
+        "Ang baby acne, weeks to months, minsan hanggang four to six months.",
+        "Hindi sila kailangang gamutin, sabi ng NHS."
+      ]
+    },
+    {
+      "id": "care",
+      "type": "dodont",
+      "title": "Paano *alagaan?*",
+      "dos": [
+        {
+          "text": "Hugas once a day, maligamgam",
+          "at": "c0+0.8"
+        },
+        {
+          "text": "Mild baby soap, tapos pat dry",
+          "at": "c1"
+        }
+      ],
+      "donts": [
+        {
+          "icon": "squeeze",
+          "text": "Pisilin o kuskusin",
+          "at": "c2"
+        },
+        {
+          "icon": "oil",
+          "text": "Baby oil, lotion, ointment",
+          "at": "c3"
+        }
+      ],
+      "note": "May ipapahid? Tanungin si pedia",
+      "noteAt": "c4",
+      "src": "AAP · Cleveland Clinic",
+      "captions": [
+        "Third: once a day, dahan-dahang hugasan ang mukha ng maligamgam na tubig",
+        "at mild baby soap, tapos pat dry.",
+        "Huwag pisilin o kuskusin.",
+        "Iwasan ang baby oil, lotion at ointment, it can make it worse.",
+        "May gusto kang ipahid? Tanungin muna si pedia."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "skinladder",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "worse",
+              "text": "Hindi gumagaling o lumalala",
+              "at": "c0+0.5"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "blister",
+              "text": "Maliliit na paltos na may tubig",
+              "at": "c1+0.4"
+            },
+            {
+              "icon": "infect",
+              "text": "Kumakalat na pula, sugat, nana",
+              "at": "c2"
+            },
+            {
+              "icon": "fever",
+              "text": "Lagnat, wala pang 12 weeks",
+              "at": "c3"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c4",
+          "rows": [
+            {
+              "icon": "weak",
+              "text": "Hindi gumagalaw o sobrang hina",
+              "at": "c4+0.4"
+            }
+          ]
+        }
+      ],
+      "src": "AAP HealthyChildren.org · Cleveland Clinic",
+      "captions": [
+        "Kausapin si pedia kung hindi gumagaling o lumalala after a couple of weeks.",
+        "Pedia agad kung may tiny blisters na may clear fluid,",
+        "kung kumakalat ang pamumula, may sugat o nana,",
+        "o may lagnat at wala pang twelve weeks.",
+        "Hindi gumagalaw o sobrang hina? Emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "soaprefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.6"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+1.2"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+1.8"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, MedlinePlus, at Cleveland Clinic.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "kisscard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong baby thing ang gusto mong ma-explain next? Comment mo.",
+          "show": "*Comment:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

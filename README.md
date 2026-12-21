@@ -609,6 +609,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep216 (Dad Lesson #16, flat head / unan na may butas) | `flatq`, `crownpat`, `platemap`, `pillowx`, `turnweek`, `tiltflag`, `quiltrefs`, `cuddlecard` |
 | ep217 (Dad Lesson #17, Myth or fact? masasanay sa karga) | `sabinila`, `downup`, `crymeter`, `bigverdict`, `cribbreak`, `crytalk`, `verdictrefs`, `lolahug` |
 | ep218 (Dad Lesson #18, Myth or fact? sipon 'pag tag-ulan) | `ulanq`, `rainpane`, `dropscope`, `splashstamp`, `sinksuds`, `umbreltier`, `puddlerefs`, `payongcard` |
+| ep219 (Dad Lesson #19, butlig sa mukha: milia vs baby acne) | `bumpcount`, `mirrorpeek`, `twinbumps`, `bumpclock`, `dodont`, `skinladder`, `soaprefs`, `kisscard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -4635,6 +4636,109 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 ```json
 {"id": "pedia", "type": "lolahug", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": 0.4}, {"text": "Iba-iba ang bawat baby.", "at": 1.4}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": 2.2}], "captions": [{"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
+
+<!-- ep219 components -->
+#### `bumpcount`: bold-number hook: a tag, the ask, a baby face (bow) where tiny white dots pop onto the nose and cheeks while a magnifier hovers, a big number slams in with a label, a note
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters, optional. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `big` | The number, up to 5 characters; slams at `bigAt`. |
+| `label` | Up to 32, optional. |
+| `note` | Up to 30, optional; slams at `noteAt`. |
+
+```json
+{"id": "hook", "type": "bumpcount", "tag": "SKIN CHECK", "ask": "Butlig sa *ilong?*", "big": "4/10", "label": "newborn, may milia", "bigAt": "c0+0.6", "note": "AAP: kadalasan, normal", "noteAt": "c1", "captions": ["Four in ten newborns, may maliliit na puting butlig sa ilong.", "Normal ba 'yan? Kadalasan, oo, sabi ng AAP."]}
+```
+
+#### `mirrorpeek`: the dad moment: a dad (man) holds the baby girl (bow), mom (a woman) leans in with a "?", a zoom circle with a dashed line shows tiny bumps on her cheek, a name tag, mom's chip and the dad's stop chip
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The baby's name tag, up to 12. |
+| `chip` | Mom's line, up to 32, at `chipAt`. |
+| `stop` | The dad's stop chip, up to 28, at `stopAt`. |
+
+```json
+{"id": "kyra", "type": "mirrorpeek", "name": "Kyra", "chip": "Misis: \"Allergy ba 'yan?\"", "chipAt": "c1", "stop": "Teka, research muna", "stopAt": "c1+1.6", "captions": ["Karga ko si Kyra nang mapansin ko: may butlig sa pisngi niya.", "Tanong ni misis, allergy ba 'yan? Teka, research muna."]}
+```
+
+#### `twinbumps`: side by side: two cards, each a zoomed skin circle (milia: white pearls; acne: small red bumps) whose bumps pulse, rows that tick in, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `cards` | Exactly 2 `{"name", "look", "at", "rows"}`: name up to 14, look `milia` or `acne`, 1 to 3 rows `{"text", "at"}` up to 20. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "what", "type": "twinbumps", "title": "Alin ang *alin?*", "cards": [{"name": "Milia", "look": "milia", "at": "c1", "rows": [{"text": "Tiny, puti", "at": "c1+0.8"}, {"text": "Ilong, pisngi, baba", "at": "c1+1.6"}, {"text": "Mula pagkasilang", "at": "c2"}]}, {"name": "Baby acne", "look": "acne", "at": "c3", "rows": [{"text": "Maliliit, pula", "at": "c3+0.8"}, {"text": "Pisngi, noo, baba", "at": "c3+1.6"}, {"text": "Around weeks 2-5", "at": "c3+2.6"}]}], "src": "AAP · NHS · MedlinePlus (NIH)", "captions": ["First: dalawa ang madalas na butlig ng newborn.", "Milia: tiny white bumps sa ilong, pisngi at baba,", "kadalasan mula pagkapanganak.", "Baby acne naman: maliliit na pulang butlig, lumalabas around two to five weeks.", "Mahigit three in ten newborns ang nagkakaroon nito, sabi ng AAP."]}
+```
+
+#### `bumpclock`: when they fade: a month ruler (birth to 6 months), a bar per item grows from its start to its end (a fading dashed tail when `fade` is true), labels, a calendar whose page flips, a note and a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `bars` | 1 to 3 `{"name", "from", "to", "fade", "label", "at"}`: name up to 12, from/to months with 0 <= from < to <= 6, label up to 30. |
+| `note` | Up to 30, optional; slams at `noteAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "fade", "type": "bumpclock", "title": "Kailan *nawawala?*", "bars": [{"name": "Milia", "from": 0, "to": 2, "label": "wala na by 1 to 2 months", "at": "c1"}, {"name": "Baby acne", "from": 0.5, "to": 6, "fade": true, "label": "weeks to months, up to 4 to 6", "at": "c2"}], "note": "Hindi kailangang gamutin", "noteAt": "c3", "src": "AAP · NHS · MedlinePlus (NIH)", "captions": ["Second: pareho silang kusang nawawala.", "Ang milia, kadalasan wala na by one to two months.", "Ang baby acne, weeks to months, minsan hanggang four to six months.", "Hindi sila kailangang gamutin, sabi ng NHS."]}
+```
+
+#### `dodont`: care: a washcloth dabs a baby's face beside a steaming basin with ripples, a green GAWIN card whose rows tick in, a red IWASAN card whose icons get a red X drawn over them, a note and a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `dos` | 1 to 3 `{"text", "at"}`, up to 30. |
+| `donts` | 1 to 3 `{"icon", "text", "at"}`: icon `squeeze`, `oil`, `scrub` or `cream`, text up to 30. |
+| `note` | Up to 34, optional, at `noteAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "care", "type": "dodont", "title": "Paano *alagaan?*", "dos": [{"text": "Hugas once a day, maligamgam", "at": "c0+0.8"}, {"text": "Mild baby soap, tapos pat dry", "at": "c1"}], "donts": [{"icon": "squeeze", "text": "Pisilin o kuskusin", "at": "c2"}, {"icon": "oil", "text": "Baby oil, lotion, ointment", "at": "c3"}], "note": "May ipapahid? Tanungin si pedia", "noteAt": "c4", "src": "AAP · Cleveland Clinic", "captions": ["Third: once a day, dahan-dahang hugasan ang mukha ng maligamgam na tubig", "at mild baby soap, tapos pat dry.", "Huwag pisilin o kuskusin.", "Iwasan ang baby oil, lotion at ointment, it can make it worse.", "May gusto kang ipahid? Tanungin muna si pedia."]}
+```
+
+#### `skinladder`: when to get help: a clipboard with two or three tiers with a coloured edge (teal kausapin si pedia, amber pedia agad, red emergency agad), rows with small moving skin icons
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | 2 or 3 `{"label", "tone", "at", "rows"}`: label up to 22, tone `talk`, `now` or `er`; 1 to 3 rows `{"icon", "text", "at"}`, icon `worse`, `blister`, `infect`, `fever` or `weak`, text up to 36. |
+| `src` | Up to 46, optional. |
+
+```json
+{"id": "flags", "type": "skinladder", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "worse", "text": "Hindi gumagaling o lumalala", "at": "c0+0.5"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c1", "rows": [{"icon": "blister", "text": "Maliliit na paltos na may tubig", "at": "c1+0.4"}, {"icon": "infect", "text": "Kumakalat na pula, sugat, nana", "at": "c2"}, {"icon": "fever", "text": "Lagnat, wala pang 12 weeks", "at": "c3"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c4", "rows": [{"icon": "weak", "text": "Hindi gumagalaw o sobrang hina", "at": "c4+0.4"}]}], "src": "AAP HealthyChildren.org · Cleveland Clinic", "captions": ["Kausapin si pedia kung hindi gumagaling o lumalala after a couple of weeks.", "Pedia agad kung may tiny blisters na may clear fluid,", "kung kumakalat ang pamumula, may sugat o nana,", "o may lagnat at wala pang twelve weeks.", "Hindi gumagalaw o sobrang hina? Emergency agad."]}
+```
+
+#### `soaprefs`: the sources: a headline, a checked tag, cards with a soap-bar number badge slide in while bubbles rise beside them, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional, `*teal*` markup. |
+| `checked` | The month checked, `"MM/YYYY"`. |
+| `refs` | 1 to 4 `{"name", "sub", "at"}`, name up to 18, sub up to 20. |
+| `chip` | Up to 28, optional, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "soaprefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.6"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+1.2"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+1.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, MedlinePlus, at Cleveland Clinic.", "Links nasa description."]}
+```
+
+#### `kisscard`: the closing teal card; under it a dad (man) gives the baby girl (bow) a cheek kiss while hearts float up
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "kisscard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+<!-- /ep219 components -->
 
 <!-- ep218 components -->
 #### `ulanq`: the belief hook: a tag, the belief as a question, a rain cloud dripping beside a sniffly baby (bow) with a tissue box, two empty hanging MYTH / FACT tags that swing
