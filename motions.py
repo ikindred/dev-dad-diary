@@ -1161,6 +1161,20 @@ SOUND_MOTIONS = {
     "antiscam": [M("typing", "dial", lambda s, L: (_asc_dial(s, L), _asc_dial(s, L) + 0.25 * len(str(s.get("dial") or "")), len(str(s.get("dial") or "")))),
                  M("ring", "phone", lambda s, L: _loop(_asc_dial(s, L) + 0.25 * len(str(s.get("dial") or "")) + 0.3,
                                                        min(L - 0.4, _asc_dial(s, L) + 0.25 * len(str(s.get("dial") or "")) + 3.3), 1.0))],
+    # ---- ep134 (the 9 PM client contract): ctrfirst, pdfpick, clauseask, pagecite, askclient ----
+    # ctrfirst: the three PDF sheets riffle one after another from 0.5 s (0.4 s each, 0.25 s apart)
+    "ctrfirst": [M("scroll", "sheets", lambda s, L: (0.5, 1.4))],
+    # pdfpick: the finger glides to the picked row (pickAt - 0.5, 0.5 s); the PDF card flies into the composer (pickAt + 0.45, 0.4 s)
+    "pdfpick": [M("scroll", "finger", lambda s, L: (num(s, "pickAt", L * 0.3) - 0.5, num(s, "pickAt", L * 0.3))),
+                M("drop", "file", lambda s, L: (num(s, "pickAt", L * 0.3) + 0.45, num(s, "pickAt", L * 0.3) + 0.85))],
+    # clauseask: each prompt line types in at its beat (itemAt 0.6, 0.6; min(1.4, 0.045 * length) s)
+    "clauseask": [M("typing", "prompt", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                      for a, x in zip(_item_ats(s, L, "prompt", 0.6, 0.6), items(s, "prompt"))])],
+    # pagecite: the finger glides to the page chip (openAt - 0.5, 0.5 s); the highlighter sweeps the clause (openAt + 0.8, 0.6 s)
+    "pagecite": [M("scroll", "finger", lambda s, L: (num(s, "openAt", L * 0.45) - 0.5, num(s, "openAt", L * 0.45))),
+                 M("draw", "highlight", lambda s, L: (num(s, "openAt", L * 0.45) + 0.8, num(s, "openAt", L * 0.45) + 1.4))],
+    # askclient: the paper plane flies off after send (min(L - 1.0, sendAt) + 0.3, 0.8 s)
+    "askclient": [M("scroll", "plane", lambda s, L: (min(L - 1.0, num(s, "sendAt", L * 0.45)) + 0.3, min(L - 1.0, num(s, "sendAt", L * 0.45)) + 1.1))],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

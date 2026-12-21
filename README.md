@@ -590,6 +590,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep131 (#31, quick write in the Claude desktop app: hold a key, talk, the client reply lands) | `qwcold`, `qwswitch`, `qwkeyhold`, `qwspeak`, `qwrules` |
 | ep132 (#32, Claude on CarPlay: the client concern talked through in traffic, a doc, the grocery list) | `cpjam`, `cpdash`, `cpask`, `cpdoc`, `cppark` |
 | ep133 (#33, "Scam ba 'to?": screenshot the parcel text, ask Claude for the red flags) | `scamq`, `shotguard`, `redask`, `flagpins`, `antiscam` |
+| ep134 (#34, the 9 PM client contract: one PDF, a summary with page numbers) | `ctrfirst`, `pdfpick`, `clauseask`, `pagecite`, `askclient` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -2974,6 +2975,82 @@ day; the new block spans the 2 PM to 4 PM rows of the first day.
 {"id": "report", "type": "antiscam", "paths": [{"q": "Natanggap lang?", "a": "📲 eReport", "sub": "sa eGovPH app"},
  {"q": "Nagbayad o nagbigay ng info?", "a": "📞 Call 1326", "sub": "National Anti-Scam Hotline"}], "dial": "1326",
  "note": "Official channels lang", "captions": ["Received only.", "Paid or shared details."]}
+```
+
+#### `ctrfirst`: a result-first hook; a thick PDF stack riffles its sheets, an arrow pops, a summary card's rows pop in with teal page chips, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 24 characters (`*teal*`, `_coral_`). |
+| `doc`, `pages` | The file name under the stack (up to 18) and an optional muted line (up to 12). |
+| `rows` | 3 to 4 `{"text", "page", "at"}`: text up to 20, page chip up to 6 (itemAt 1.6, 0.55); the chip pops 0.2 s after its row. |
+| `stamp`, `stampAt` | Optional coral stamp, up to 18 characters (L × 0.8). |
+
+The sheets riffle from 0.5 s to 1.4 s (a swish).
+
+```json
+{"id": "hook", "type": "ctrfirst", "head": "12 pages, *1 summary*", "doc": "Contract.pdf", "pages": "12 pages",
+ "rows": [{"text": "Pay: 30 days", "page": "p. 3"}, {"text": "Due: Jan 15", "page": "p. 5"}, {"text": "Revisions: 2 only", "page": "p. 7"}],
+ "stamp": "MAY PAGE NUMBER", "captions": ["The contract.", "The summary."]}
+```
+
+#### `pdfpick`: attach the PDF; a finger taps + and a bottom sheet slides up, the picked row is tapped, the PDF card flies into the composer, a note card and a plan chip
+
+| Field | Meaning |
+| --- | --- |
+| `menu`, `pick`, `pickAt` | 2 to 4 sheet rows (up to 10 each; Camera, Photos and Files get their icons) and the row tapped (L × 0.3; the finger glides there for 0.5 s). |
+| `file`, `size` | The file card: name (up to 18) and an optional sub line (up to 12, default "PDF"); it flies in at `pickAt` + 0.45 (a plop). |
+| `note`, `noteAt` | Optional note card, 1 to 2 lines up to 18 characters (`pickAt` + 1.2). |
+| `chip`, `chipAt` | Optional amber chip, up to 26 characters (`pickAt` + 0.8). |
+
+```json
+{"id": "pick", "type": "pdfpick", "menu": ["Camera", "Photos", "Files"], "pick": "Files", "file": "Contract.pdf",
+ "size": "12 pages", "note": ["Up to 100 pages:", "text + visuals"], "chip": "Claude app · Free plan", "captions": ["Plus, Files.", "The limit."]}
+```
+
+#### `clauseask`: the prompt; a wide composer with the file chip where the prompt types in, checklist tiles flip teal with a tick, send pulses
+
+| Field | Meaning |
+| --- | --- |
+| `file` | Optional file chip, up to 18 characters (default "Contract.pdf"). |
+| `prompt` | 3 to 6 lines, up to 34 characters each (strings or `{"text", "at"}`; itemAt 0.6, 0.6); each types in min(1.4, 0.045 × length) s. |
+| `tags` | 3 to 5 `{"icon", "text": up to 12, "at"}` tiles (itemAt 1.2, 0.8); gray until their beat. |
+| `sendAt` | When the send arrow pulses (L − 0.6). |
+
+```json
+{"id": "ask", "type": "clauseask", "prompt": ["Summarize this contract in plain", "English. List payment terms,", "deadlines, revisions, termination"],
+ "tags": [{"icon": "💰", "text": "Payment"}, {"icon": "📅", "text": "Deadlines"}, {"icon": "🔁", "text": "Revisions"}], "captions": ["The prompt.", "Page numbers."]}
+```
+
+#### `pagecite`: check the page; a sample-reply card with page chips, a finger taps one chip, the PDF page slides in and a highlighter sweeps the clause, a tip
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional tag on top, up to 16 characters (default "Sample reply"). |
+| `rows` | 2 to 3 `{"text": up to 20, "page": up to 6, "at"}` (itemAt 0.6, 0.35). |
+| `open`, `openAt` | The row whose chip is tapped (index, default the last) and when (L × 0.45); the page header reads "Page N" + `of` (optional, up to 14, e.g. "of 12"). |
+| `clause` | The highlighted clause on the page, up to 60 characters; the highlighter sweeps at `openAt` + 0.8 (0.6 s). |
+| `tip`, `tipAt` | Optional amber tip, up to 30 characters (L × 0.8). |
+
+```json
+{"id": "cite", "type": "pagecite", "rows": [{"text": "Pay: 30 days", "page": "p. 3"}, {"text": "Revisions: 2 only", "page": "p. 7"}],
+ "open": 1, "of": "of 12", "clause": "Fee covers two rounds of revisions. Extra rounds are billed.", "tip": "Page no. = sa PDF viewer",
+ "captions": ["The reply.", "Open page seven.", "The tip."]}
+```
+
+#### `askclient`: before you sign; an email card whose questions pop with "?" bullets, Send pulses and a paper plane flies off, warning banners pop
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The line on top, up to 24 characters. |
+| `to` | Optional recipient, up to 16 characters (default "Client"). |
+| `qs` | 2 to 3 questions, up to 30 characters each (itemAt 0.7, 0.35). |
+| `send`, `sendAt` | Optional button label, up to 12 (default "Send"), and when it pulses (L × 0.45); the plane flies 0.3 s later (a swish). |
+| `warns` | 1 to 2 banners, up to 30 characters each (itemAt L × 0.55, 0.3); the second is coral. |
+
+```json
+{"id": "client", "type": "askclient", "head": "Bago *pumirma*", "qs": ["What counts as one revision?", "Who owns the source files?"],
+ "warns": ["⚠️ Claude can make mistakes", "⚖️ Big contract? Ask a lawyer"], "captions": ["Ask first.", "Careful."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

@@ -1,0 +1,581 @@
+{
+  "number": 134,
+  "title": "AI Dad Hack #34: 12-page client contract at 9 PM? Attach the PDF and get a summary with page numbers",
+  "series": "adh",
+  "seriesNumber": 34,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "12 pages, *1 summary*",
+    "note": "Claude app, Free plan"
+  },
+  "caption": "9 PM, Kyra asleep, and a 12-page client contract to sign tomorrow. I attached the PDF in the Claude app (Free plan) and asked for a summary with page numbers, then checked each page myself. Claude can be wrong and isn't a lawyer.\n\nPrompt:\n\"Summarize this contract in plain English. List payment terms, deadlines, revisions, termination and anything unusual, each with its page number. Then list what to ask the client before I sign.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "ctrfirst",
+      "head": "12 pages, *1 summary*",
+      "doc": "Contract.pdf",
+      "pages": "12 pages",
+      "rows": [
+        {
+          "text": "Pay: 30 days",
+          "page": "p. 3",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "Due: Jan 15",
+          "page": "p. 5",
+          "at": "c1+1.3"
+        },
+        {
+          "text": "Revisions: 2 only",
+          "page": "p. 7",
+          "at": "c1+2.2"
+        },
+        {
+          "text": "Exit: 30-day notice",
+          "page": "p. 10",
+          "at": "c1+3.1"
+        }
+      ],
+      "stamp": "MAY PAGE NUMBER",
+      "stampAt": "c1+4.3",
+      "captions": [
+        {
+          "say": "[softly] Nine P.M., tulog na si Kyra. Nag-email si client: twelve-page contract, pipirmahan bukas.",
+          "show": "9 PM: *12-page contract*, pirma bukas"
+        },
+        {
+          "say": "Ito ang ginawa ko: isang summary, at bawat item may page number para ma-check ko mismo.",
+          "show": "Summary, *bawat item may page number*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.3"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+4.3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "type": "pdfpick",
+      "transition": "fade",
+      "menu": [
+        "Camera",
+        "Photos",
+        "Files"
+      ],
+      "pick": "Files",
+      "pickAt": "c0+2.2",
+      "file": "Contract.pdf",
+      "size": "12 pages",
+      "chip": "Claude app · Free plan",
+      "chipAt": "c0+4.2",
+      "note": [
+        "Up to 100 pages:",
+        "text + visuals"
+      ],
+      "noteAt": "c1+0.3",
+      "captions": [
+        {
+          "say": "Sa Claude app, tap plus, then Files, at piliin ang PDF. Gumagana 'to sa Free plan.",
+          "show": "+ → *Files* → PDF · Free plan"
+        },
+        {
+          "say": "Kung one hundred pages or less, binabasa niya pati charts at images.",
+          "show": "≤ 100 pages: *text + visuals*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+2.2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.3"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+0.3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "clauseask",
+      "transition": "fade",
+      "file": "Contract.pdf",
+      "prompt": [
+        {
+          "text": "Summarize this contract in plain",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "English. List payment terms,",
+          "at": "c0+1.7"
+        },
+        {
+          "text": "deadlines, revisions, termination",
+          "at": "c0+3.1"
+        },
+        {
+          "text": "and anything unusual, each with",
+          "at": "c0+4.6"
+        },
+        {
+          "text": "its page number. Then list what",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "to ask the client before I sign.",
+          "at": "c1+1.8"
+        }
+      ],
+      "tags": [
+        {
+          "icon": "💰",
+          "text": "Payment",
+          "at": "c0+2.4"
+        },
+        {
+          "icon": "📅",
+          "text": "Deadlines",
+          "at": "c0+3.4"
+        },
+        {
+          "icon": "🔁",
+          "text": "Revisions",
+          "at": "c0+4.3"
+        },
+        {
+          "icon": "🚪",
+          "text": "Termination",
+          "at": "c0+5.2"
+        },
+        {
+          "icon": "⚠️",
+          "text": "Unusual",
+          "at": "c0+6.2"
+        }
+      ],
+      "sendAt": "c1+3.6",
+      "captions": [
+        {
+          "say": "Prompt: summarize this contract in plain English. List payment terms, deadlines, revisions, termination and anything unusual,",
+          "show": "Pay, deadlines, revisions, *termination*"
+        },
+        {
+          "say": "each with its page number. Then list what to ask the client before I sign.",
+          "show": "*Each with its page number* + questions"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.4"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cite",
+      "type": "pagecite",
+      "transition": "fade",
+      "tag": "Sample reply",
+      "rows": [
+        {
+          "text": "Pay: 30 days",
+          "page": "p. 3",
+          "at": "c0+1.2"
+        },
+        {
+          "text": "Revisions: 2 only",
+          "page": "p. 7",
+          "at": "c0+3.6"
+        }
+      ],
+      "open": 1,
+      "openAt": "c1+0.4",
+      "of": "of 12",
+      "clause": "Fee covers two rounds of revisions. Extra rounds are billed.",
+      "tip": "Page no. = sa PDF viewer",
+      "tipAt": "c2+0.3",
+      "captions": [
+        {
+          "say": "Sample reply: payment, thirty days after invoice, page three. Revisions, two rounds lang, page seven.",
+          "show": "Sample: *Revisions, 2 rounds, p. 7*"
+        },
+        {
+          "say": "Ngayon, buksan ang PDF sa phone mo, punta sa page seven, at basahin mismo ang clause. Tugma ba?",
+          "show": "Buksan ang *page 7*. Tugma ba?"
+        },
+        {
+          "say": "Tip: gamitin ang page number sa PDF viewer, hindi yung naka-print sa document.",
+          "show": "Page no.: *sa PDF viewer*, hindi naka-print"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "type": "askclient",
+      "transition": "fade",
+      "head": "Bago *pumirma*",
+      "to": "Client",
+      "qs": [
+        {
+          "text": "What counts as one revision?",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Who owns the source files?",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "Late payment: what happens?",
+          "at": "c0+2.2"
+        }
+      ],
+      "send": "Send",
+      "sendAt": "c0+3.4",
+      "warns": [
+        {
+          "text": "⚠️ Claude can make mistakes",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "⚖️ Big contract? Ask a lawyer",
+          "at": "c1+2.6"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Yung mga tanong na binigay niya, i-email mo kay client bago ka pumirma.",
+          "show": "Tanong muna *bago pumirma*"
+        },
+        {
+          "say": "Tandaan: pwedeng magkamali si Claude, at hindi siya abogado. Malaking kontrata? Kumonsulta sa lawyer.",
+          "show": "Pwedeng magkamali. *Big contract? Lawyer.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.3"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1+0.3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment the clause you almost missed."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong clause ang muntik mo nang hindi mapansin?",
+          "show": "*Comment: the clause you almost missed?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-21",
+    "worksIn": "Claude app on iOS or Android, any plan including Free (the upload help article sets no plan restriction on PDFs; pricing lists Free chat on mobile): in a chat tap +, choose Files (some versions say Add files), pick the PDF (up to 20 files per chat; PDFs of 100 pages or fewer are read for text and visuals, 101 to 1000 pages for text only), type the prompt and send. Claude summarizes with page numbers; you open the PDF and check each page (use the page numbers in your PDF viewer, not the printed ones). Claude can make mistakes and is not a lawyer",
+    "sources": [
+      {
+        "title": "Claude help: Upload files to Claude (iOS and Android: tap + and choose Camera, Photos or Files; PDF supported; up to 20 files per chat; PDFs of 100 pages or fewer: text and visuals, 101 to 1000 pages: text only; use the page numbers shown in your PDF viewer, not those printed on the document)",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Claude pricing: Free plan (chat on web, desktop and mobile)",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses (Claude can make mistakes)",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "In the Claude app (iOS or Android) you tap +, choose Files and pick a PDF to attach it to the chat; this works on the Free plan (the upload help article lists no plan restriction for PDFs and the pricing page lists Free chat on mobile)",
+      "For PDFs of 100 pages or fewer Claude reads text and visual elements (images, charts, graphics); 101 to 1000 pages are read for text only",
+      "Asking for payment terms, deadlines, revisions, termination and anything unusual, each with its page number, plus questions to ask the client, is a prompt instruction, not a product feature",
+      "Page numbers: the help article says to use the page numbers shown in your PDF viewer, not those printed on the document",
+      "Claude can make mistakes, so open each cited page and read the clause yourself",
+      "Claude is not a lawyer; for a big contract consult a lawyer (general advice, not a product claim)",
+      "The contract, its 12 pages, Jan 15 deadline, 30 days, 2 revision rounds, 30-day notice, page numbers and the clause text are invented; the two rows shown are a sample reply, not real output",
+      "Not claimed: speed, accuracy, that Claude finds every risky clause, legal advice, ChatGPT support, that Kindred got this exact reply"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-21",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched Claude help 8241126 (Upload files: + then Camera, Photos or Files on iOS and Android; PDF supported; up to 20 files per chat; text and visuals for PDFs of 100 pages or fewer, text only from 101 to 1000; use the page numbers shown in your PDF viewer rather than those printed on the document; no Free vs paid upload restriction), claude.com/pricing (Free: chat on web, desktop and mobile) and 8525154 (Claude can produce incorrect or misleading responses; check the original content). Fixes applied: the page-number tip now matches the article ('gamitin ang page number sa PDF viewer, hindi yung naka-print sa document'); three on-screen captions shortened to about 40 characters; spoken prompt punctuation now matches the caption prompt. 'Not a lawyer, ask a lawyer for a big contract' kept as general advice. No speed, accuracy, legal-advice or ChatGPT claim; the contract and the reply rows are invented and labelled Sample reply. Script check passes: three actionable takeaways, natural ~50/50 Taglish, no digits or bare URLs spoken, no pronoun for Kyra, specific comment question then And follow the diary; on-screen prompt matches the caption prompt word for word."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["swish", "hook.c0+0.35", 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["pop", "hook.c1+0.4", 0.4],
+    ["pop", "hook.c1+1.3", 0.4],
+    ["pop", "hook.c1+2.2", 0.4],
+    ["pop", "hook.c1+3.1", 0.4],
+    ["stamp", "hook.c1+4.3", 0.5],
+    ["pop", "hook.c1+4.3", 0.4],
+    ["whoosh", "pick-0.15", 0.3],
+    ["pop", "pick+0.2", 0.4],
+    ["swish", "pick.c0+1.7", 0.3],
+    ["sparkle", "pick.c0+2.2", 0.35],
+    ["pop", "pick.c0+2.2", 0.4],
+    ["plop", "pick.c0+2.65", 0.35],
+    ["ding", "pick.c0+4.2", 0.3],
+    ["ding", "pick.c1+0.3", 0.3],
+    ["pop", "pick.c1+0.3", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["key", "ask.c0+0.43", 0.45],
+    ["key", "ask.c0+0.52", 0.45],
+    ["key", "ask.c0+0.61", 0.45],
+    ["key", "ask.c0+0.78", 0.45],
+    ["key", "ask.c0+0.86", 0.45],
+    ["key", "ask.c0+0.95", 0.45],
+    ["key", "ask.c0+1.13", 0.45],
+    ["key", "ask.c0+1.23", 0.45],
+    ["key", "ask.c0+1.3", 0.45],
+    ["key", "ask.c0+1.48", 0.45],
+    ["key", "ask.c0+1.56", 0.45],
+    ["key", "ask.c0+1.84", 0.45],
+    ["key", "ask.c0+1.93", 0.45],
+    ["key", "ask.c0+2.01", 0.45],
+    ["key", "ask.c0+2.19", 0.45],
+    ["key", "ask.c0+2.28", 0.45],
+    ["key", "ask.c0+2.47", 0.45],
+    ["key", "ask.c0+2.55", 0.45],
+    ["key", "ask.c0+2.66", 0.45],
+    ["key", "ask.c0+2.83", 0.45],
+    ["key", "ask.c0+2.9", 0.45],
+    ["pop", "ask.c0+3.1", 0.4],
+    ["key", "ask.c0+3.23", 0.45],
+    ["key", "ask.c0+3.32", 0.45],
+    ["key", "ask.c0+3.5", 0.45],
+    ["key", "ask.c0+3.58", 0.45],
+    ["key", "ask.c0+3.66", 0.45],
+    ["key", "ask.c0+3.85", 0.45],
+    ["key", "ask.c0+3.94", 0.45],
+    ["key", "ask.c0+4.02", 0.45],
+    ["key", "ask.c0+4.19", 0.45],
+    ["pop", "ask.c0+4.3", 0.4],
+    ["key", "ask.c0+4.44", 0.45],
+    ["key", "ask.c0+4.73", 0.45],
+    ["key", "ask.c0+4.83", 0.45],
+    ["key", "ask.c0+4.9", 0.45],
+    ["key", "ask.c0+5.07", 0.45],
+    ["pop", "ask.c0+5.2", 0.4],
+    ["key", "ask.c0+5.33", 0.45],
+    ["key", "ask.c0+5.44", 0.45],
+    ["key", "ask.c0+5.52", 0.45],
+    ["key", "ask.c0+5.69", 0.45],
+    ["key", "ask.c0+5.77", 0.45],
+    ["key", "ask.c0+5.87", 0.45],
+    ["pop", "ask.c0+6.2", 0.4],
+    ["key", "ask.c1+0.33", 0.45],
+    ["key", "ask.c1+0.42", 0.45],
+    ["key", "ask.c1+0.5", 0.45],
+    ["key", "ask.c1+0.68", 0.45],
+    ["key", "ask.c1+0.76", 0.45],
+    ["key", "ask.c1+0.84", 0.45],
+    ["key", "ask.c1+1.03", 0.45],
+    ["key", "ask.c1+1.11", 0.45],
+    ["key", "ask.c1+1.2", 0.45],
+    ["key", "ask.c1+1.37", 0.45],
+    ["key", "ask.c1+1.47", 0.45],
+    ["key", "ask.c1+1.55", 0.45],
+    ["key", "ask.c1+1.93", 0.45],
+    ["key", "ask.c1+2.02", 0.45],
+    ["key", "ask.c1+2.1", 0.45],
+    ["key", "ask.c1+2.29", 0.45],
+    ["key", "ask.c1+2.37", 0.45],
+    ["key", "ask.c1+2.46", 0.45],
+    ["key", "ask.c1+2.63", 0.45],
+    ["key", "ask.c1+2.71", 0.45],
+    ["key", "ask.c1+2.81", 0.45],
+    ["key", "ask.c1+2.97", 0.45],
+    ["key", "ask.c1+3.06", 0.45],
+    ["key", "ask.c1+3.17", 0.45],
+    ["pop", "ask.c1+3.6", 0.4],
+    ["whoosh", "cite-0.15", 0.3],
+    ["pop", "cite+0.2", 0.4],
+    ["pop", "cite.c0+1.2", 0.4],
+    ["pop", "cite.c0+3.6", 0.4],
+    ["swish", "cite.c0+6.53", 0.3],
+    ["pop", "cite.c1", 0.4],
+    ["pop", "cite.c1+0.4", 0.4],
+    ["scribble-short", "cite.c1+1.2", 0.3],
+    ["pop", "cite.c2", 0.4],
+    ["pop", "cite.c2+0.3", 0.4],
+    ["whoosh", "client-0.15", 0.3],
+    ["pop", "client+0.2", 0.4],
+    ["pop", "client.c0+0.6", 0.4],
+    ["pop", "client.c0+1.4", 0.4],
+    ["pop", "client.c0+2.2", 0.4],
+    ["pop", "client.c0+3.4", 0.4],
+    ["swish", "client.c0+3.7", 0.3],
+    ["pop", "client.c1+0.3", 0.4],
+    ["pop", "client.c1+2.6", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

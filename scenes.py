@@ -63,6 +63,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "qwcold", "qwswitch", "qwkeyhold", "qwspeak", "qwrules",
                "cpjam", "cpdash", "cpask", "cpdoc", "cppark",
                "scamq", "shotguard", "redask", "flagpins", "antiscam",
+               "ctrfirst", "pdfpick", "clauseask", "pagecite", "askclient",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -404,6 +405,11 @@ REQUIRED = {
     "redask": ["menu", "pick", "prompt"],
     "flagpins": ["text", "link", "flags", "verify", "warn"],
     "antiscam": ["paths", "dial"],
+    "ctrfirst": ["head", "doc", "rows"],
+    "pdfpick": ["menu", "pick", "file"],
+    "clauseask": ["prompt", "tags"],
+    "pagecite": ["rows", "clause"],
+    "askclient": ["head", "qs", "warns"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -523,6 +529,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "flagpins.tag": 16, "flagpins.sender": 16, "flagpins.text": 60, "flagpins.link": 24, "flagpins.flags": (2, 4), "flagpins.flag": 20,
     "flagpins.verify": (1, 3), "flagpins.vline": 30, "flagpins.warn": 30,
     "antiscam.paths": (2, 2), "antiscam.q": 30, "antiscam.a": 26, "antiscam.sub": 30, "antiscam.dial": 4, "antiscam.note": 32,
+    "ctrfirst.head": 24, "ctrfirst.doc": 18, "ctrfirst.pages": 12, "ctrfirst.rows": (3, 4), "ctrfirst.row": 20, "ctrfirst.page": 6, "ctrfirst.stamp": 18,
+    "pdfpick.menu": (2, 4), "pdfpick.item": 10, "pdfpick.pick": 10, "pdfpick.file": 18, "pdfpick.size": 12, "pdfpick.chip": 26, "pdfpick.note": (1, 2), "pdfpick.nline": 18,
+    "clauseask.file": 18, "clauseask.prompt": (3, 6), "clauseask.line": 34, "clauseask.tags": (3, 5), "clauseask.tag": 12, "clauseask.icon": 4,
+    "pagecite.tag": 16, "pagecite.rows": (2, 3), "pagecite.row": 20, "pagecite.page": 6, "pagecite.of": 14, "pagecite.clause": 60, "pagecite.tip": 30,
+    "askclient.head": 24, "askclient.to": 16, "askclient.qs": (2, 3), "askclient.q": 30, "askclient.send": 12, "askclient.warns": (1, 2), "askclient.warn": 30,
     "cppark.rule": 22, "cppark.law": 28, "cppark.chat": 14, "cppark.doc": 22, "cppark.check": 12, "cppark.send": 12, "cppark.home": 22,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
     "talkwave.name": 18, "talkwave.keys": (1, 3), "talkwave.key": 10, "talkwave.words": (2, 4), "talkwave.word": 24, "talkwave.action": 10,
@@ -4454,6 +4465,73 @@ def check_antiscam(scene, c):
     c.text(scene, "note", "", LIMITS["antiscam.note"], required=False)
 
 
+# ---------- AI Dad Hack #34 (ep134, the 9 PM client contract: one PDF, a summary with page numbers): ctrfirst, pdfpick, clauseask, pagecite, askclient ----------
+def _page_rows(c, scene, key, limits, text_limit, page_limit):
+    """Rows of {"text", "page", "at"}: a short line and its page chip."""
+    for i, item in enumerate(c.entries(scene, key, "", limits)):
+        if not isinstance(item, dict):
+            c.error(f"{key}[{i}]", 'must be {"text", "page", "at"}')
+            continue
+        c.text(item, "text", f"{key}[{i}].", text_limit)
+        c.text(item, "page", f"{key}[{i}].", page_limit)
+
+
+def check_ctrfirst(scene, c):
+    """A result-first hook: the head line; a thick PDF stack (doc, pages) riffles its sheets; an arrow pops; a summary
+    card's rows (rows, 3 to 4, {"text", "page", "at"}) pop in one by one, each with a teal page chip; an optional stamp."""
+    c.text(scene, "head", "", LIMITS["ctrfirst.head"])
+    c.text(scene, "doc", "", LIMITS["ctrfirst.doc"])
+    c.text(scene, "pages", "", LIMITS["ctrfirst.pages"], required=False)
+    _page_rows(c, scene, "rows", LIMITS["ctrfirst.rows"], LIMITS["ctrfirst.row"], LIMITS["ctrfirst.page"])
+    c.text(scene, "stamp", "", LIMITS["ctrfirst.stamp"], required=False)
+
+
+def check_pdfpick(scene, c):
+    """Attach the PDF: a Claude chat on a phone; a finger taps + and a bottom sheet (menu, 2 to 4) slides up; the finger
+    taps the picked row (pick, pickAt); a PDF file card (file, size) flies into the composer; a note card (note, 1 to 2
+    lines, noteAt) and an amber plan chip (chip, chipAt)."""
+    _line_items(c, scene, "menu", LIMITS["pdfpick.menu"], LIMITS["pdfpick.item"])
+    c.text(scene, "pick", "", LIMITS["pdfpick.pick"])
+    c.text(scene, "file", "", LIMITS["pdfpick.file"])
+    c.text(scene, "size", "", LIMITS["pdfpick.size"], required=False)
+    c.text(scene, "chip", "", LIMITS["pdfpick.chip"], required=False)
+    if "note" in scene:
+        _line_items(c, scene, "note", LIMITS["pdfpick.note"], LIMITS["pdfpick.nline"])
+
+
+def check_clauseask(scene, c):
+    """The prompt: a wide composer with the attached file (file) where the prompt lines (prompt, 3 to 6) type in; below,
+    gray checklist tiles (tags, 3 to 5, {"icon", "text", "at"}) flip teal with a tick at their beats; send pulses (sendAt)."""
+    c.text(scene, "file", "", LIMITS["clauseask.file"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["clauseask.prompt"], LIMITS["clauseask.line"])
+    _icon_items(c, scene, "tags", LIMITS["clauseask.tags"], "text", LIMITS["clauseask.tag"], LIMITS["clauseask.icon"])
+
+
+def check_pagecite(scene, c):
+    """Check the page: a sample-reply card (tag) with rows (rows, 2 to 3, {"text", "page", "at"}); a finger taps one
+    row's page chip (open, a row index; openAt); a PDF page slides in ("Page N of ...", of) and a highlighter sweeps the
+    clause (clause); an amber tip (tip, tipAt)."""
+    c.text(scene, "tag", "", LIMITS["pagecite.tag"], required=False)
+    _page_rows(c, scene, "rows", LIMITS["pagecite.rows"], LIMITS["pagecite.row"], LIMITS["pagecite.page"])
+    rows = scene.get("rows") if isinstance(scene.get("rows"), list) else []
+    op = scene.get("open", len(rows) - 1)
+    if not isinstance(op, int) or isinstance(op, bool) or not 0 <= op < max(1, len(rows)):
+        c.error("open", "must be the index of one of the rows")
+    c.text(scene, "of", "", LIMITS["pagecite.of"], required=False)
+    c.text(scene, "clause", "", LIMITS["pagecite.clause"])
+    c.text(scene, "tip", "", LIMITS["pagecite.tip"], required=False)
+
+
+def check_askclient(scene, c):
+    """Before you sign: the head line; an email card (to) whose question lines (qs, 2 to 3) pop with "?" bullets; the
+    send button (send, sendAt) pulses and a paper plane flies off; warning banners (warns, 1 to 2) pop below."""
+    c.text(scene, "head", "", LIMITS["askclient.head"])
+    c.text(scene, "to", "", LIMITS["askclient.to"], required=False)
+    _line_items(c, scene, "qs", LIMITS["askclient.qs"], LIMITS["askclient.q"])
+    c.text(scene, "send", "", LIMITS["askclient.send"], required=False)
+    _line_items(c, scene, "warns", LIMITS["askclient.warns"], LIMITS["askclient.warn"])
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -5223,6 +5301,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "qwcold": check_qwcold, "qwswitch": check_qwswitch, "qwkeyhold": check_qwkeyhold, "qwspeak": check_qwspeak, "qwrules": check_qwrules,
           "cpjam": check_cpjam, "cpdash": check_cpdash, "cpask": check_cpask, "cpdoc": check_cpdoc, "cppark": check_cppark,
           "scamq": check_scamq, "shotguard": check_shotguard, "redask": check_redask, "flagpins": check_flagpins, "antiscam": check_antiscam,
+          "ctrfirst": check_ctrfirst, "pdfpick": check_pdfpick, "clauseask": check_clauseask, "pagecite": check_pagecite, "askclient": check_askclient,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,
