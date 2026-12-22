@@ -51,6 +51,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "bumpcount", "mirrorpeek", "twinbumps", "bumpclock", "dodont", "skinladder", "soaprefs", "kisscard",
                "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
+               "tearq", "mutamorn", "ductmap", "cottonsteps", "swabmaybe", "ductyear", "eyetiers", "tissuerefs", "eyecard",
                "andq", "walkwhy", "walkcheck", "walkhazard", "walkstamp", "walkswap", "walktier", "wheelrefs", "walkcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
@@ -366,6 +367,15 @@ REQUIRED = {
     "tintflags": ["groups"],
     "lamprefs": ["refs", "checked"],
     "glowcard": ["tag", "lines"],
+    "tearq": ["ask"],
+    "mutamorn": ["name"],
+    "ductmap": ["name"],
+    "cottonsteps": ["steps"],
+    "swabmaybe": ["rules"],
+    "ductyear": ["big"],
+    "eyetiers": ["groups"],
+    "tissuerefs": ["refs", "checked"],
+    "eyecard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -883,6 +893,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tintflags.title": 30, "tintflags.groups": (2, 3), "tintflags.label": 22, "tintflags.rows": (1, 3), "tintflags.text": 38, "tintflags.src": 46,
     "lamprefs.headline": 30, "lamprefs.refs": (1, 4), "lamprefs.name": 18, "lamprefs.sub": 20, "lamprefs.chip": 28,
     "glowcard.tag": 20, "glowcard.lines": (1, 3), "glowcard.line": 52,
+    "tearq.tag": 12, "tearq.ask": 26, "tearq.chip": 34,
+    "mutamorn.name": 12, "mutamorn.chip": 30, "mutamorn.stop": 28,
+    "ductmap.title": 24, "ductmap.name": 24, "ductmap.stat": 28, "ductmap.note": 34, "ductmap.src": 40,
+    "cottonsteps.title": 24, "cottonsteps.steps": (2, 3), "cottonsteps.text": 34, "cottonsteps.note": 32, "cottonsteps.src": 40,
+    "swabmaybe.title": 24, "swabmaybe.badge": 20, "swabmaybe.rules": (1, 3), "swabmaybe.text": 34, "swabmaybe.src": 40,
+    "ductyear.title": 24, "ductyear.big": 5, "ductyear.bigLabel": 20, "ductyear.chip": 28, "ductyear.note": 40, "ductyear.src": 40,
+    "eyetiers.title": 30, "eyetiers.groups": (2, 3), "eyetiers.label": 22, "eyetiers.rows": (1, 3), "eyetiers.text": 38, "eyetiers.src": 46,
+    "tissuerefs.headline": 30, "tissuerefs.refs": (1, 4), "tissuerefs.name": 18, "tissuerefs.sub": 20, "tissuerefs.chip": 28,
+    "eyecard.tag": 20, "eyecard.lines": (1, 3), "eyecard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -5616,6 +5635,83 @@ def check_glowcard(scene, c):
     _items(scene, c, "lines", LIMITS["glowcard.lines"], LIMITS["glowcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #23 (ep223, blocked tear duct / luha at muta): tearq, mutamorn, ductmap, cottonsteps, swabmaybe, ductyear, eyetiers, tissuerefs, eyecard ----------
+COTTONSTEPS_ICONS = ("hands", "bowl", "wipe")
+EYETIERS_ICONS = ("pus", "lid", "lump", "month", "cloudy", "fever", "sick")
+
+
+def check_tearq(scene, c):
+    """Question hook: a tag, the ask, a smiling, wide-awake swaddled baby girl (bow) with a tear rolling down one cheek and a little crust at the eye's inner corner; a chip at chipAt."""
+    _ka_texts(scene, c, "tearq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["tearq.ask"])
+
+
+def check_mutamorn(scene, c):
+    """The dad moment: a sunrise window, a dad (man) holding the baby girl (bow) with a teary eye, a "?" over him at chipAt; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["mutamorn.name"])
+    _ka_texts(scene, c, "mutamorn", ("chip", "stop"))
+
+
+def check_ductmap(scene, c):
+    """Names it: a name banner, a face diagram whose tear duct fills, a plug pops at plugAt and tears spill down the cheek; a stat chip at statAt; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "ductmap", ("title", "stat", "note", "src"))
+    c.text(scene, "name", "", LIMITS["ductmap.name"])
+
+
+def check_cottonsteps(scene, c):
+    """How to clean: numbered steps on a dashed path, each with a moving icon (hands, bowl, wipe); a note at noteAt; a source line."""
+    _ka_texts(scene, c, "cottonsteps", ("title", "note", "src"))
+    _tq_rows(scene, c, "steps", "cottonsteps", icons=COTTONSTEPS_ICONS)
+
+
+def check_swabmaybe(scene, c):
+    """Massage? An "optional" badge at badgeAt, an eye with a cotton swab pressing gently at the inner corner, rule rows whose check marks draw in at their beats; a source line."""
+    _ka_texts(scene, c, "swabmaybe", ("title", "badge", "src"))
+    _tq_rows(scene, c, "rules", "swabmaybe")
+
+
+def check_ductyear(scene, c):
+    """How long: a twelve-month track filling one segment at a time, a big number at bigAt with a label, a smiling baby (bow), a chip at chipAt, a teal note at noteAt, a source line."""
+    _ka_texts(scene, c, "ductyear", ("title", "bigLabel", "chip", "note", "src"))
+    c.text(scene, "big", "", LIMITS["ductyear.big"])
+
+
+def check_eyetiers(scene, c):
+    """When to get help: an eye-chart blue board with two or three tiers (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'), rows with small moving icons; a source line."""
+    _ka_texts(scene, c, "eyetiers", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["eyetiers.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "now", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["eyetiers.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["eyetiers.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in EYETIERS_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(EYETIERS_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["eyetiers.text"])
+
+
+def check_tissuerefs(scene, c):
+    """The sources: a headline, a checked tag, cards with a teardrop number badge that rise in at their beats; a chip at chipAt."""
+    _ka_texts(scene, c, "tissuerefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["tissuerefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["tissuerefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["tissuerefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_eyecard(scene, c):
+    """The closing teal card; under it a dad (man) dabs the baby girl's (bow) eye with a cotton ball while little hearts float up."""
+    c.text(scene, "tag", "", LIMITS["eyecard.tag"])
+    _items(scene, c, "lines", LIMITS["eyecard.lines"], LIMITS["eyecard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -5685,6 +5781,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "bumpcount": check_bumpcount, "mirrorpeek": check_mirrorpeek, "twinbumps": check_twinbumps, "bumpclock": check_bumpclock, "dodont": check_dodont, "skinladder": check_skinladder, "soaprefs": check_soaprefs, "kisscard": check_kisscard,
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
+          "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 

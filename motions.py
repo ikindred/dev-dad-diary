@@ -1327,4 +1327,21 @@ SOUND_MOTIONS = {
     "lamprefs": [],
     # glowcard: hearts float up from 1.2 s, every 1.6 s (BUILD.glowcard); the bottle tilt is an idle loop
     "glowcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #23 (ep223, blocked tear duct / luha at muta): tearq, mutamorn, ductmap, cottonsteps, swabmaybe, ductyear, eyetiers, tissuerefs, eyecard ----
+    # tearq: the rolling tear and the glow are idle loops; the crust is a plain fade (no sound)
+    "tearq": [],
+    # mutamorn: the slow sunrise, the dad's sway and the rolling tear are idle loops (no sound)
+    "mutamorn": [],
+    # ductmap: the tear duct fills blue from 0.6 s over 1.2 s (BUILD.ductmap); the spilling tears are an idle loop
+    "ductmap": [M("fill", "duct", lambda s, L: [(0.6, min(L, 1.8))])],
+    # cottonsteps: bubbles, steam, the dipping and wiping cotton are idle loops (no sound)
+    "cottonsteps": [],
+    # swabmaybe: each rule's check mark draws for 0.3 s from 0.3 s after its beat (BUILD.swabmaybe); the swab press is an idle loop
+    "swabmaybe": [M("draw", "check", lambda s, L: [(a + 0.3, min(L, a + 0.6)) for a in _item_ats(s, L, "rules", 1.2, 0.7)])],
+    # ductyear: twelve month segments fill from 0.6 s, one every 0.15 s (BUILD.ductyear)
+    "ductyear": [M("countup", "months", lambda s, L: [(0.6, min(L, 2.4), 12)])],
+    "eyetiers": [],
+    "tissuerefs": [],
+    # eyecard: hearts float up from 1.2 s, every 1.6 s (BUILD.eyecard); the cotton dab is an idle loop
+    "eyecard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
 }

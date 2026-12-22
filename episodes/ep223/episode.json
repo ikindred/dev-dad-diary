@@ -1,0 +1,400 @@
+{
+  "number": 223,
+  "title": "Dad Lesson #23: Laging may luha at muta si baby?",
+  "series": "dl",
+  "seriesNumber": 23,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Luha at *muta?*",
+    "note": "Dad research · AAP, NHS, NIH"
+  },
+  "caption": "Laging may luha ang mata ni baby kahit hindi umiiyak, may muta pa pag-gising? Hinanap ko ang sinasabi ng AAP, NHS at NIH: ano ang blocked tear duct, paano linisin, kailangan ba ng masahe, hanggang kailan, at kailan pedia agad. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Tear Duct - Blocked: https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Tear+Duct+-+Blocked\n- AAP HealthyChildren.org, Eye Infections in Infants & Children: https://www.healthychildren.org/English/health-issues/conditions/eyes/Pages/Eye-Infections.aspx\n- NHS, Conjunctivitis: https://www.nhs.uk/conditions/conjunctivitis/\n- NIH MedlinePlus, Blocked tear duct: https://medlineplus.gov/ency/article/001016.htm\n- Seattle Children's, Tear Duct - Blocked: https://www.seattlechildrens.org/conditions/a-z/tear-duct---blocked/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c2", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c2", 0.4],
+    ["whoosh", "what-0.15", 0.3],
+    ["pop", "what.c0+0.4", 0.4],
+    ["pop", "what.c1", 0.4],
+    ["pop", "what.c1+0.4", 0.4],
+    ["ding", "what.c3", 0.3],
+    ["whoosh", "clean-0.15", 0.3],
+    ["pop", "clean.c0+1.2", 0.4],
+    ["pop", "clean.c1", 0.4],
+    ["pop", "clean.c2", 0.4],
+    ["ding", "clean.c3", 0.3],
+    ["whoosh", "massage-0.15", 0.3],
+    ["pop", "massage.c0+1.2", 0.4],
+    ["pop", "massage.c2", 0.4],
+    ["scribble-short", "massage.c2+0.3", 0.3],
+    ["pop", "massage.c2+1.2", 0.4],
+    ["scribble-short", "massage.c2+1.5", 0.3],
+    ["pop", "massage.c3", 0.4],
+    ["scribble-short", "massage.c3+0.3", 0.3],
+    ["whoosh", "year-0.15", 0.3],
+    ["pop", "year.c0+0.6", 0.4],
+    ["count", "year.c0+0.72", 0.3],
+    ["count-2", "year.c0+0.87", 0.3],
+    ["count-2", "year.c0+1.02", 0.3],
+    ["count-2", "year.c0+1.17", 0.3],
+    ["count-3", "year.c0+1.32", 0.3],
+    ["count-3", "year.c0+1.47", 0.3],
+    ["count-3", "year.c0+1.62", 0.3],
+    ["count-4", "year.c0+1.77", 0.3],
+    ["count-4", "year.c0+1.92", 0.3],
+    ["count-4", "year.c0+2.07", 0.3],
+    ["ding", "year.c0+2.22", 0.3],
+    ["ding", "year.c1", 0.3],
+    ["ding", "year.c2", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["pop", "flags.c4+0.4", 0.4],
+    ["pop", "flags.c5", 0.4],
+    ["pop", "flags.c6", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["pop", "sources.c1+1.5", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tearq",
+      "tag": "TANONG",
+      "ask": "Luha kahit *'di umiiyak?*",
+      "chip": "Common sa mga newborn",
+      "chipAt": "c2",
+      "captions": [
+        "Laging teary ang eye ni baby, kahit hindi siya umiiyak?",
+        "Tapos may muta pa pag-gising?",
+        "Baka barado ang tear duct niya, pero si pedia ang magko-confirm."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "mutamorn",
+      "name": "Kyra",
+      "chip": "Pink eye ba 'to?",
+      "chipAt": "c1",
+      "stop": "Pedia muna, tapos research",
+      "stopAt": "c2",
+      "captions": [
+        "Two weeks old pa lang si Kyra, laging watery ang isang eye niya.",
+        "May muta pa pag-gising, kaya kinabahan ako: pink eye ba 'to?",
+        "Pina-check ko kay pedia: blocked tear duct daw. Tapos nag-research ako."
+      ]
+    },
+    {
+      "id": "what",
+      "type": "ductmap",
+      "title": "Ano *'yan?*",
+      "name": "Blocked tear duct",
+      "nameAt": "c0+0.4",
+      "plugAt": "c1",
+      "stat": "About 1 sa 10 newborn",
+      "statAt": "c1+0.4",
+      "note": "Hindi pula ang mata",
+      "noteAt": "c3",
+      "src": "AAP · MedlinePlus (NIH)",
+      "captions": [
+        "First: may maliit na daluyan ang luha, from the eye papunta sa ilong.",
+        "Sa about one in ten newborns, barado pa ito.",
+        "Kaya umaapaw ang luha sa pisngi, at natutuyo bilang muta.",
+        "Sa blocked tear duct lang, hindi pula ang mata at hindi namamaga ang eyelid."
+      ]
+    },
+    {
+      "id": "clean",
+      "type": "cottonsteps",
+      "title": "Paano *linisin?*",
+      "steps": [
+        {
+          "icon": "hands",
+          "text": "Hugas-kamay, bago at pagkatapos",
+          "at": "c0+1.2"
+        },
+        {
+          "icon": "bowl",
+          "text": "Bulak + maligamgam na tubig",
+          "at": "c1"
+        },
+        {
+          "icon": "wipe",
+          "text": "Bagong bulak bawat punas",
+          "at": "c2"
+        }
+      ],
+      "note": "Kadalasan, walang gamot",
+      "noteAt": "c3",
+      "src": "AAP · NHS · Seattle Children's",
+      "captions": [
+        "Second: paano linisin? Hugas-kamay muna, bago at pagkatapos.",
+        "Basain ang malinis na bulak sa maligamgam na tubig, tapos punasan ang muta.",
+        "Fresh na cotton ball every wipe, tapos itapon.",
+        "Kadalasan, walang gamot na kailangan, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "massage",
+      "type": "swabmaybe",
+      "title": "Masahe *ba?*",
+      "badge": "OPTIONAL · AAP",
+      "badgeAt": "c0+1.2",
+      "rules": [
+        {
+          "text": "Kung ituro lang ni pedia",
+          "at": "c2"
+        },
+        {
+          "text": "Cotton swab, sobrang gentle",
+          "at": "c2+1.2"
+        },
+        {
+          "text": "Hindi lalagpas sa once a day",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · Seattle Children's",
+      "captions": [
+        "Third: masahe ba? Optional lang, sabi ng AAP.",
+        "Bumubukas ito kahit walang masahe.",
+        "Kung ituro ni pedia, cotton swab ang gamit, sobrang gentle,",
+        "at hindi lalagpas sa once a day."
+      ]
+    },
+    {
+      "id": "year",
+      "type": "ductyear",
+      "title": "Hanggang *kailan?*",
+      "big": "90%+",
+      "bigAt": "c0+0.6",
+      "bigLabel": "kusang bumubukas",
+      "chip": "Usually by 12 months",
+      "chipAt": "c1",
+      "note": "1 year na, basa pa? Kausapin si pedia",
+      "noteAt": "c2",
+      "src": "AAP · MedlinePlus (NIH)",
+      "captions": [
+        "Good news: more than ninety percent, kusang bumubukas,",
+        "usually by twelve months old.",
+        "Basa pa rin pagdating ng one year? Kausapin si pedia, baka i-refer sa eye doctor."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "eyetiers",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "pus",
+              "text": "May nana o dikit ang talukap",
+              "at": "c0+0.4"
+            },
+            {
+              "icon": "lid",
+              "text": "Pula/maga ang eyelid, o may bukol",
+              "at": "c1"
+            },
+            {
+              "icon": "month",
+              "text": "Pula at malagkit, wala pang 1 month",
+              "at": "c3"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c4",
+          "rows": [
+            {
+              "icon": "lid",
+              "text": "Sobrang pula/maga ang eyelid",
+              "at": "c4+0.4"
+            },
+            {
+              "icon": "cloudy",
+              "text": "Parang maulap ang gitna ng mata",
+              "at": "c5"
+            },
+            {
+              "icon": "fever",
+              "text": "Lagnat (under 12 weeks) o very sick",
+              "at": "c6"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NHS · Seattle Children's",
+      "captions": [
+        "Pedia agad, within the day, kung may nana o dikit ang talukap,",
+        "pula o namamaga ang eyelid,",
+        "o may pulang bukol sa sulok ng mata, malapit sa ilong,",
+        "o pula at malagkit ang mata ng baby na wala pang one month.",
+        "Emergency agad kung sobrang pula o sobrang maga ang eyelid,",
+        "parang maulap ang gitna ng mata,",
+        "o may lagnat ang baby na under twelve weeks,",
+        "o mukhang sobrang may sakit siya."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "tissuerefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+1.0"
+        },
+        {
+          "name": "Seattle Children's",
+          "sub": "cross-check",
+          "at": "c1+1.5"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, MedlinePlus ng NIH, at Seattle Children's.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "eyecard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-23",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Tear Duct - Blocked (symptom checker)",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Tear+Duct+-+Blocked"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Eye Infections in Infants & Children",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/eyes/Pages/Eye-Infections.aspx"
+      },
+      {
+        "title": "NHS: Conjunctivitis",
+        "url": "https://www.nhs.uk/conditions/conjunctivitis/"
+      },
+      {
+        "title": "NIH MedlinePlus: Blocked tear duct",
+        "url": "https://medlineplus.gov/ency/article/001016.htm"
+      },
+      {
+        "title": "Seattle Children's: Tear Duct - Blocked (cross-check)",
+        "url": "https://www.seattlechildrens.org/conditions/a-z/tear-duct---blocked/"
+      }
+    ],
+    "claims": [
+      "1. A blocked tear duct: the small tube that drains tears from the eye to the nose is blocked [AAP: a blocked tube that normally drains tears from the eye to the nose; MedlinePlus; Seattle Children's]",
+      "2. About one in ten newborns have it [AAP and Seattle Children's: about 10% of newborns]",
+      "3. Main signs: a watery eye with tears running down the face even when the baby isn't crying [AAP: a constant watery eye; Seattle Children's: tears run down the face even when not crying]; tears can dry into crusts (muta) [MedlinePlus: the tears may dry and become crusty]",
+      "4. With a plain blocked tear duct the eye is not red and the eyelid is not swollen [AAP: the eye is not red and the eyelid is not swollen]",
+      "5. Wash hands before and after touching the eye area [AAP Eye Infections: carefully wash your hands before and after touching the area around the infected eye]",
+      "6. Clean with a clean cotton ball wet with warm water, wipe off the crust, a fresh cotton ball each time and throw it away [AAP and Seattle Children's: warm water and wet cotton balls, throw the cotton away / fresh one each time; NHS: clean cotton wool pad, 1 piece for each eye; MedlinePlus: warm, wet washcloth]",
+      "7. Usually no medicine is needed [AAP: blocked tear ducts usually need no treatment unless they become infected]",
+      "8. Massage is optional; the duct opens without it [AAP: massage of the tear sac is optional, the duct opens without it]; if the pedia advises it: a cotton swab, very gentle, no more than once a day [AAP and Seattle Children's: cotton swab rather than a finger, press very gently, no more than once a day]. MedlinePlus suggests 2 to 3 times a day with a finger; the more cautious AAP wording is used and only when the pedia shows how",
+      "9. More than ninety percent open on their own, usually by twelve months [AAP and Seattle Children's: over 90% of tear ducts open on their own, usually by 12 months of age; MedlinePlus: open on its own by the time the infant is 1 year old]",
+      "10. Still watery at one year: talk to the pedia, who may refer to an eye doctor [AAP: older than 12 months, see the doctor, who may refer you to an eye doctor]",
+      "11. Pedia agad (within the day, stricter than the source's 24 hours): pus or eyelids stuck together; red or swollen eyelid; or a red lump at the inner corner near the nose [AAP within 24 hours: pus in the eye, eyelid is red or swollen, red lump at inner corner of eyelid; stuck-together eyelids suggest infection]",
+      "12. Pedia agad: red, sticky eyes in a baby under one month [NHS: a baby less than 30 days old with red, sticky eyes needs an urgent GP appointment or NHS 111; AAP Eye Infections: a red eye needs the pediatrician as soon as possible]",
+      "13. Emergency agad: eyelid very red or very swollen; the clear middle of the eye (cornea) looks cloudy ('parang maulap'); fever in a baby under twelve weeks, or she looks or acts very sick, each on its own [AAP 'call doctor or seek care now' list, taken the more cautious way as emergency agad] (no temperature number said)",
+      "14. Left out on purpose: eyedrops, antibiotics and any treatment detail, probing or surgery, breast milk or any home remedy in the eye, any diagnosis; the hook says it may be a blocked tear duct but the pedia confirms, and the Kyra beat has the pedia make the diagnosis first (AAP: use the guide only if a doctor has said it's a blocked tear duct; call if a diagnosis has never been made), then the dad researches",
+      "15. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-23",
+      "result": "PASS WITH FIXES, all four required fixes applied. A separate agent that did not write the episode fetched AAP HealthyChildren.org 'Tear Duct - Blocked' and 'Eye Infections in Infants & Children', NHS 'Conjunctivitis', NIH MedlinePlus 'Blocked tear duct' and Seattle Children's 'Tear Duct - Blocked' and checked every narration line, on-screen text, the title, thumbnail, post caption and every claim. Fixed: (1) the emergency fever row now reads 'Lagnat (under 12 weeks) o very sick' so the two signs stand on their own (AAP lists them separately); (2) 'malabo' (could mean blurry vision) is now 'parang maulap ang gitna ng mata' on screen and in the narration (AAP: the cornea is cloudy); (3) the lump is 'sa sulok ng mata, malapit sa ilong' (AAP: inner corner of the eyelid) and the screen row reads 'Pula/maga ang eyelid, o may bukol' as separate signs; (4) the hook no longer reassures before a diagnosis: 'Baka barado ang tear duct niya, pero si pedia ang magko-confirm' (AAP: use this guide only if a doctor has said it's a blocked tear duct). Applied suggestions: AAP Eye Infections added to the caption's sources (backs hand-washing); the first emergency row names the eyelid; more English in the hook, Kyra and cleaning lines for a closer ~50/50 mix; claim 3 trimmed to what the fetched pages say. Confirmed with source wording: blocked tube that drains tears from the eye to the nose (AAP, Seattle Children's, MedlinePlus); about 10% of newborns (AAP, Seattle Children's); constant watery eye, tears run down even when not crying (AAP, Seattle Children's); tears may dry and become crusty (MedlinePlus); eye not red, eyelid not swollen (AAP); wash hands before and after (AAP Eye Infections); warm water and wet cotton balls, a fresh one each time (AAP, Seattle Children's; NHS one piece for each eye); no treatment unless infected (AAP); massage optional, cotton swab, very gentle, no more than once a day (AAP; MedlinePlus's 2 to 3 times a day not used, the more cautious choice); over 90% open on their own by about 12 months (AAP, Seattle Children's, MedlinePlus); over 12 months see the doctor, may need an eye doctor (AAP); within 24 hours: pus, red or swollen eyelid, red lump at the inner corner (AAP); under 30 days with red, sticky eyes urgent (NHS); seek care now: very red or very swollen eyelid, cloudy cornea, fever under 12 weeks, looks very sick (AAP, raised to emergency agad). No medicines, doses, temperature numbers, treatments, diagnosis or fear-bait. Script check passed: numbers spoken as English words, no spoken web address, siya/niya for Kyra, the disclaimer said once, ends with the comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

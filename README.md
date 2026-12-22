@@ -615,6 +615,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep220 (Dad Lesson #20, cradle cap / parang balakubak) | `flakepov`, `towelhair`, `capnamed`, `softbrush`, `nopickx`, `hairgrow`, `capflags`, `combrefs`, `brushcard` |
 | ep221 (Dad Lesson #21, Myth or fact? andador para maglakad) | `andq`, `walkwhy`, `walkcheck`, `walkhazard`, `walkstamp`, `walkswap`, `walktier`, `wheelrefs`, `walkcard` |
 | ep222 (Dad Lesson #22, newborn jaundice / paninilaw) | `tintq`, `lolawindow`, `bilidown`, `lightlook`, `sunnope`, `feedclock`, `tintflags`, `lamprefs`, `glowcard` |
+| ep223 (Dad Lesson #23, blocked tear duct / luha at muta) | `tearq`, `mutamorn`, `ductmap`, `cottonsteps`, `swabmaybe`, `ductyear`, `eyetiers`, `tissuerefs`, `eyecard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -5142,6 +5143,126 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep222 components -->
+
+<!-- ep223 components -->
+
+#### `tearq`: the question hook: a tag, the ask, a smiling, wide-awake swaddled baby girl (bow) with a tear rolling down one cheek and a little crust at the inner corner, a chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12, optional. |
+| `ask` | Up to 26, `*amber*` markup. |
+| `chip` | Up to 34, optional; `chipAt` beat. |
+
+```json
+{"id": "hook", "type": "tearq", "tag": "TANONG", "ask": "Luha kahit *'di umiiyak?*", "chip": "Common sa mga newborn", "chipAt": "c2", "captions": ["Laging teary ang eye ni baby, kahit hindi siya umiiyak?", "Tapos may muta pa pag-gising?", "Baka barado ang tear duct niya, pero si pedia ang magko-confirm."]}
+```
+
+#### `mutamorn`: the dad moment: a sunrise window, a dad (man) holding the baby girl (bow) with a teary eye, a "?" over him, a name tag, his chip, the stop chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` | Up to 30, optional; `chipAt` beat (the "?" pops then too). |
+| `stop` | Up to 28, optional; `stopAt` beat. |
+
+```json
+{"id": "kyra", "type": "mutamorn", "name": "Kyra", "chip": "Pink eye ba 'to?", "chipAt": "c1", "stop": "Pedia muna, tapos research", "stopAt": "c2", "captions": ["Two weeks old pa lang si Kyra, laging watery ang isang eye niya.", "May muta pa pag-gising, kaya kinabahan ako: pink eye ba 'to?", "Pina-check ko kay pedia: blocked tear duct daw. Tapos nag-research ako."]}
+```
+
+#### `ductmap`: names it: a name banner, a face diagram whose tear duct fills blue, a plug pops at its end and tears spill down the cheek, a stat chip, a note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `name` | Up to 24; `nameAt` beat. |
+| `plugAt` | Beat for the plug (default 1.9 s); tears spill from 0.4 s later. |
+| `stat` | Up to 28, optional; `statAt` beat. |
+| `note` | Up to 34, optional; `noteAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "what", "type": "ductmap", "title": "Ano *'yan?*", "name": "Blocked tear duct", "nameAt": "c0+0.4", "plugAt": "c1", "stat": "About 1 sa 10 newborn", "statAt": "c1+0.4", "note": "Hindi pula ang mata", "noteAt": "c3", "src": "AAP · MedlinePlus (NIH)", "captions": ["First: may maliit na daluyan ang luha, from the eye papunta sa ilong.", "Sa about one in ten newborns, barado pa ito.", "Kaya umaapaw ang luha sa pisngi, at natutuyo bilang muta.", "Sa blocked tear duct lang, hindi pula ang mata at hindi namamaga ang eyelid."]}
+```
+
+#### `cottonsteps`: how to clean: numbered steps on a dashed path with moving icons (`hands` soap bubbles, `bowl` steam and a dipping cotton ball, `wipe` a cotton ball sweeping over a closed eye), a note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `steps` | 2 to 3 `{"icon", "text", "at"}`, icon `hands`, `bowl` or `wipe`, text up to 34. |
+| `note` | Up to 32, optional; `noteAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "clean", "type": "cottonsteps", "title": "Paano *linisin?*", "steps": [{"icon": "hands", "text": "Hugas-kamay, bago at pagkatapos", "at": "c0+1.2"}, {"icon": "bowl", "text": "Bulak + maligamgam na tubig", "at": "c1"}, {"icon": "wipe", "text": "Bagong bulak bawat punas", "at": "c2"}], "note": "Kadalasan, walang gamot", "noteAt": "c3", "src": "AAP · NHS · Seattle Children's", "captions": ["Second: paano linisin? Hugas-kamay muna, bago at pagkatapos.", "Basain ang malinis na bulak sa maligamgam na tubig, tapos punasan ang muta.", "Fresh na cotton ball every wipe, tapos itapon.", "Kadalasan, walang gamot na kailangan, sabi ng AAP."]}
+```
+
+#### `swabmaybe`: massage? an "optional" badge, an eye with a cotton swab pressing gently at the inner corner, rule rows whose check marks draw in (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `badge` | Up to 20, optional; `badgeAt` beat. |
+| `rules` | 1 to 3 `{"text", "at"}`, up to 34. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "massage", "type": "swabmaybe", "title": "Masahe *ba?*", "badge": "OPTIONAL · AAP", "badgeAt": "c0+1.2", "rules": [{"text": "Kung ituro lang ni pedia", "at": "c1"}, {"text": "Cotton swab, sobrang gentle", "at": "c1+1.2"}, {"text": "Hindi lalagpas sa once a day", "at": "c2"}], "src": "AAP · Seattle Children's", "captions": ["Third: masahe ba? Optional lang, sabi ng AAP. Bumubukas ito kahit walang masahe.", "Kung ituro ni pedia, cotton swab ang gamit, sobrang gentle,", "at hindi lalagpas sa once a day."]}
+```
+
+#### `ductyear`: how long: a twelve-month track filling segment by segment, a big number with a label, a smiling baby (bow), a chip, a teal note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `big` | Up to 5; `bigAt` beat. |
+| `bigLabel` | Up to 20, optional. |
+| `chip` | Up to 28, optional; `chipAt` beat. |
+| `note` | Up to 40, optional; `noteAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "year", "type": "ductyear", "title": "Hanggang *kailan?*", "big": "90%+", "bigAt": "c0+0.6", "bigLabel": "kusang bumubukas", "chip": "Usually by 12 months", "chipAt": "c1", "note": "1 year na, basa pa? Kausapin si pedia", "noteAt": "c2", "src": "AAP · MedlinePlus (NIH)", "captions": ["Good news: more than ninety percent, kusang bumubukas,", "usually by twelve months old.", "Basa pa rin pagdating ng one year? Kausapin si pedia, baka i-refer sa eye doctor."]}
+```
+
+#### `eyetiers`: when to get help: an eye-chart blue board of two or three tiers (`talk`, `now`, `er`) with moving icons (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | 2 to 3 `{"label" (up to 22), "tone", "at", "rows"}`; rows 1 to 3 `{"icon", "text" (up to 38), "at"}`, icon `pus`, `lid`, `lump`, `month`, `cloudy`, `fever` or `sick`. |
+| `src` | Up to 46, optional. |
+
+```json
+{"id": "flags", "type": "eyetiers", "title": "Kailan *tatawag?*", "groups": [{"label": "PEDIA AGAD", "tone": "now", "at": "c0", "rows": [{"icon": "pus", "text": "May nana o dikit ang talukap", "at": "c0+0.4"}, {"icon": "lid", "text": "Pula/maga ang eyelid, o may bukol", "at": "c1"}, {"icon": "month", "text": "Pula at malagkit, wala pang 1 month", "at": "c2"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c3", "rows": [{"icon": "lid", "text": "Sobrang pula/maga ang eyelid", "at": "c3+0.4"}, {"icon": "cloudy", "text": "Parang maulap ang gitna ng mata", "at": "c4"}, {"icon": "fever", "text": "Lagnat (under 12 weeks) o very sick", "at": "c4+1.4"}]}], "src": "AAP · NHS · Seattle Children's", "captions": ["Pedia agad, within the day, kung may nana o dikit ang talukap,", "pula o namamaga ang eyelid, o may pulang bukol sa sulok ng mata, malapit sa ilong,", "o pula at malagkit ang mata ng baby na wala pang one month.", "Emergency agad kung sobrang pula o sobrang maga ang eyelid,", "parang maulap ang gitna ng mata, o may lagnat ang baby na under twelve weeks,", "o mukhang sobrang may sakit siya."]}
+```
+
+#### `tissuerefs`: the sources: a headline, a checked tag, cards with a teardrop number badge, a chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 4 `{"name" (up to 18), "sub" (up to 20), "at"}`. |
+| `chip` | Up to 28, optional; `chipAt` beat. |
+
+```json
+{"id": "sources", "type": "tissuerefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.5"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+1.0"}, {"name": "Seattle Children's", "sub": "cross-check", "at": "c1+1.5"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, MedlinePlus ng NIH, at Seattle Children's.", "Links nasa description."]}
+```
+
+#### `eyecard`: the closing teal card; under it a dad (man) dabs the baby girl's (bow) eye with a cotton ball, hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "eyecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep223 components -->
 
 <!-- ep219 components -->
 #### `bumpcount`: bold-number hook: a tag, the ask, a baby face (bow) where tiny white dots pop onto the nose and cheeks while a magnifier hovers, a big number slams in with a label, a note
