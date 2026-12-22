@@ -1297,4 +1297,21 @@ SOUND_MOTIONS = {
     "wheelrefs": [],
     # walkcard: hearts float up from 1.2 s, every 1.6 s (BUILD.walkcard); the baby's bounce is an idle loop
     "walkcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #22 (ep222, newborn jaundice / paninilaw): tintq, lolawindow, bilidown, lightlook, sunnope, feedclock, tintflags, lamprefs, glowcard ----
+    # tintq: the baby's face tints yellow from 0.5 s over 1.6 s (BUILD.tintq); the sun-glow pulse is an idle loop
+    "tintq": [M("fill", "tint", lambda s, L: [(0.5, min(L, 2.1))])],
+    # lolawindow: the sun rays, lola's pointing arm and the dad's sway are idle loops (no sound)
+    "lolawindow": [],
+    # bilidown: the yellow tint slides down to each zone over 0.6 s from its beat (BUILD.bilidown)
+    "bilidown": [M("fill", "tint", lambda s, L: [(a, min(L, a + 0.6)) for a in _item_ats(s, L, "zones", 0.8, 0.6)])],
+    # lightlook: the icons glow, blink and press as idle loops (no sound)
+    "lightlook": [],
+    # sunnope: a red X draws over the window at xAt for 0.4 s (BUILD.sunnope)
+    "sunnope": [M("draw", "xmark", lambda s, L: [(num(s, "xAt", L * 0.4), min(L, num(s, "xAt", L * 0.4) + 0.4))])],
+    # feedclock: twelve milk drops fill the clock rim from 0.6 s, one every 0.15 s (BUILD.feedclock)
+    "feedclock": [M("countup", "drops", lambda s, L: [(0.6, min(L, 2.4))])],
+    "tintflags": [],
+    "lamprefs": [],
+    # glowcard: hearts float up from 1.2 s, every 1.6 s (BUILD.glowcard); the bottle tilt is an idle loop
+    "glowcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
 }

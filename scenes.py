@@ -50,6 +50,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "ulanq", "rainpane", "dropscope", "splashstamp", "sinksuds", "umbreltier", "puddlerefs", "payongcard",
                "bumpcount", "mirrorpeek", "twinbumps", "bumpclock", "dodont", "skinladder", "soaprefs", "kisscard",
                "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
+               "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "andq", "walkwhy", "walkcheck", "walkhazard", "walkstamp", "walkswap", "walktier", "wheelrefs", "walkcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
@@ -355,6 +356,15 @@ REQUIRED = {
     "capflags": ["groups"],
     "combrefs": ["refs", "checked"],
     "brushcard": ["tag", "lines"],
+    "tintq": ["ask"],
+    "lolawindow": ["name"],
+    "bilidown": ["name", "zones"],
+    "lightlook": ["looks"],
+    "sunnope": ["quote"],
+    "feedclock": ["count"],
+    "tintflags": ["groups"],
+    "lamprefs": ["refs", "checked"],
+    "glowcard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -853,6 +863,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "capflags.title": 30, "capflags.groups": (2, 3), "capflags.label": 22, "capflags.rows": (1, 3), "capflags.text": 36, "capflags.src": 46,
     "combrefs.headline": 30, "combrefs.refs": (1, 4), "combrefs.name": 18, "combrefs.sub": 20, "combrefs.chip": 28,
     "brushcard.tag": 20, "brushcard.lines": (1, 3), "brushcard.line": 52,
+    "tintq.tag": 12, "tintq.ask": 24, "tintq.chip": 38,
+    "lolawindow.name": 12, "lolawindow.chip": 32, "lolawindow.stop": 28,
+    "bilidown.title": 24, "bilidown.name": 24, "bilidown.day": 10, "bilidown.zones": (2, 4), "bilidown.text": 10, "bilidown.note": 30, "bilidown.src": 40,
+    "lightlook.title": 24, "lightlook.looks": (2, 3), "lightlook.text": 38, "lightlook.note": 32, "lightlook.src": 40,
+    "sunnope.title": 24, "sunnope.quote": 60, "sunnope.note": 34, "sunnope.src": 40,
+    "feedclock.title": 24, "feedclock.count": 6, "feedclock.countLabel": 16, "feedclock.chip": 28, "feedclock.src": 40,
+    "tintflags.title": 30, "tintflags.groups": (2, 3), "tintflags.label": 22, "tintflags.rows": (1, 3), "tintflags.text": 38, "tintflags.src": 46,
+    "lamprefs.headline": 30, "lamprefs.refs": (1, 4), "lamprefs.name": 18, "lamprefs.sub": 20, "lamprefs.chip": 28,
+    "glowcard.tag": 20, "glowcard.lines": (1, 3), "glowcard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -5445,6 +5464,84 @@ def check_walkcard(scene, c):
     _items(scene, c, "lines", LIMITS["walkcard.lines"], LIMITS["walkcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #22 (ep222, newborn jaundice / paninilaw): tintq, lolawindow, bilidown, lightlook, sunnope, feedclock, tintflags, lamprefs, glowcard ----------
+LIGHTLOOK_ICONS = ("light", "eye", "press")
+TINTFLAGS_ICONS = ("spread", "diaper", "calendar", "newborn", "sleepy", "floppy")
+
+
+def check_tintq(scene, c):
+    """Question hook: a tag, the ask, a baby's face (bow) whose skin slowly tints yellow from the face down while a little sun-glow pulses; a chip at chipAt."""
+    _ka_texts(scene, c, "tintq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["tintq.ask"])
+
+
+def check_lolawindow(scene, c):
+    """The dad moment: a window with a sun, lola (a woman, gray bun) points at it with a speech chip at chipAt, a dad (man) holds the baby girl (bow, a faint yellow face) and hesitates; a name tag; the dad's stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["lolawindow.name"])
+    _ka_texts(scene, c, "lolawindow", ("chip", "stop"))
+
+
+def check_bilidown(scene, c):
+    """Names it: a name banner, a baby outline whose yellow tint slides down from the face to the legs as zone labels land at their beats, a day chip at dayAt, a note at noteAt, a source line."""
+    _ka_texts(scene, c, "bilidown", ("title", "day", "note", "src"))
+    c.text(scene, "name", "", LIMITS["bilidown.name"])
+    _tq_rows(scene, c, "zones", "bilidown")
+
+
+def check_lightlook(scene, c):
+    """How to check: numbered cards drop in at their beats, each with a moving icon (a sun and lamp glow, an eye blinks with a tongue peek, a finger presses a nose and the spot pales); a note at noteAt; a source line."""
+    _ka_texts(scene, c, "lightlook", ("title", "note", "src"))
+    _tq_rows(scene, c, "looks", "lightlook", icons=LIGHTLOOK_ICONS)
+
+
+def check_sunnope(scene, c):
+    """Sunlight? A window with a bright sun and a crib in its light; a red X draws over the window at xAt; a source quote card at quoteAt; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "sunnope", ("title", "note", "src"))
+    c.text(scene, "quote", "", LIMITS["sunnope.quote"])
+
+
+def check_feedclock(scene, c):
+    """What helps: a clock face whose rim fills with twelve milk drops one by one, a big count with a label, a five-day calendar chip that ticks at chipAt, a source line."""
+    _ka_texts(scene, c, "feedclock", ("title", "countLabel", "chip", "src"))
+    c.text(scene, "count", "", LIMITS["feedclock.count"])
+
+
+def check_tintflags(scene, c):
+    """When to get help: a sun-yellow board with two or three tiers (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'), rows with small moving icons; a source line."""
+    _ka_texts(scene, c, "tintflags", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["tintflags.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "now", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["tintflags.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["tintflags.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in TINTFLAGS_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(TINTFLAGS_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["tintflags.text"])
+
+
+def check_lamprefs(scene, c):
+    """The sources: a headline, a checked tag, cards with a round sun-glow number badge that rise in at their beats; a chip at chipAt."""
+    _ka_texts(scene, c, "lamprefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["lamprefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["lamprefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["lamprefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_glowcard(scene, c):
+    """The closing teal card; under it a dad (man) feeds the baby girl (bow) with a bottle while little hearts float up."""
+    c.text(scene, "tag", "", LIMITS["glowcard.tag"])
+    _items(scene, c, "lines", LIMITS["glowcard.lines"], LIMITS["glowcard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -5512,6 +5609,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "ulanq": check_ulanq, "rainpane": check_rainpane, "dropscope": check_dropscope, "splashstamp": check_splashstamp, "sinksuds": check_sinksuds, "umbreltier": check_umbreltier, "puddlerefs": check_puddlerefs, "payongcard": check_payongcard,
           "bumpcount": check_bumpcount, "mirrorpeek": check_mirrorpeek, "twinbumps": check_twinbumps, "bumpclock": check_bumpclock, "dodont": check_dodont, "skinladder": check_skinladder, "soaprefs": check_soaprefs, "kisscard": check_kisscard,
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
+          "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 

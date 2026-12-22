@@ -1,0 +1,392 @@
+{
+  "number": 222,
+  "title": "Dad Lesson #22: Naninilaw si baby, paarawan ba?",
+  "series": "dl",
+  "seriesNumber": 22,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Paarawan si *baby?*",
+    "note": "Dad research · AAP, NHS, NIH"
+  },
+  "caption": "Dilaw ang mukha ni baby few days after birth? Hinanap ko ang sinasabi ng AAP, NHS at NIH: ano ang jaundice, paano i-check, bakit hindi sagot ang paarawan, ano ang nakakatulong, at kailan pedia agad. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Jaundice in Newborns: https://www.healthychildren.org/English/ages-stages/baby/Pages/Jaundice.aspx\n- NHS, Newborn jaundice: https://www.nhs.uk/conditions/jaundice-newborn/\n- NIH MedlinePlus, Newborn jaundice: https://medlineplus.gov/ency/article/001559.htm\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["fill-long", "hook.c0+0.35", 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c2", 0.4],
+    ["whoosh", "what-0.15", 0.3],
+    ["pop", "what.c0+0.4", 0.4],
+    ["pop", "what.c2", 0.4],
+    ["pop", "what.c3", 0.4],
+    ["pop", "what.c3+0.8", 0.4],
+    ["pop", "what.c3+1.5", 0.4],
+    ["pop", "what.c3+2.2", 0.4],
+    ["ding", "what.c4", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c0+1.2", 0.4],
+    ["pop", "check.c1", 0.4],
+    ["pop", "check.c3", 0.4],
+    ["ding", "check.c4", 0.3],
+    ["whoosh", "sun-0.15", 0.3],
+    ["pop", "sun.c1", 0.4],
+    ["pop", "sun.c1+0.4", 0.4],
+    ["ding", "sun.c2", 0.3],
+    ["whoosh", "feed-0.15", 0.3],
+    ["count", "feed.c0+0.5", 0.3],
+    ["count", "feed.c0+0.65", 0.3],
+    ["count", "feed.c0+0.8", 0.3],
+    ["count-2", "feed.c0+0.95", 0.3],
+    ["count-2", "feed.c0+1.09", 0.3],
+    ["count-2", "feed.c0+1.24", 0.3],
+    ["count-3", "feed.c0+1.4", 0.3],
+    ["count-3", "feed.c0+1.55", 0.3],
+    ["count-3", "feed.c0+1.7", 0.3],
+    ["count-4", "feed.c0+1.84", 0.3],
+    ["count-4", "feed.c0+1.99", 0.3],
+    ["count-4", "feed.c0+2.14", 0.3],
+    ["ding", "feed.c0+2.22", 0.3],
+    ["ding", "feed.c1", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["sparkle", "flags.c2", 0.35],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["pop", "flags.c4+0.4", 0.4],
+    ["pop", "flags.c5", 0.4],
+    ["pop", "flags.c6", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tintq",
+      "tag": "TANONG",
+      "ask": "Dilaw si *baby?*",
+      "chip": "Common sa mga newborn",
+      "chipAt": "c1",
+      "captions": [
+        "Dilaw ang mukha ni baby, few days after birth?",
+        "Karamihan ng newborn, dumadaan diyan."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "lolawindow",
+      "name": "Kyra",
+      "chip": "Lola: \"Paarawan mo!\"",
+      "chipAt": "c1",
+      "stop": "Pedia muna, tapos research",
+      "stopAt": "c2",
+      "captions": [
+        "Day three ni Kyra, napansin kong medyo dilaw ang mukha niya.",
+        "Sabi ni Lola, paarawan daw sa bintana.",
+        "Tinawagan ko muna si pedia, tapos nag-research."
+      ]
+    },
+    {
+      "id": "what",
+      "type": "bilidown",
+      "title": "Ano *'yan?*",
+      "name": "Jaundice · paninilaw",
+      "nameAt": "c0+0.4",
+      "day": "Day 2–4",
+      "dayAt": "c2",
+      "zones": [
+        {
+          "text": "Mukha",
+          "at": "c3"
+        },
+        {
+          "text": "Chest",
+          "at": "c3+0.8"
+        },
+        {
+          "text": "Tiyan",
+          "at": "c3+1.5"
+        },
+        {
+          "text": "Legs",
+          "at": "c3+2.2"
+        }
+      ],
+      "note": "Kadalasan mild at harmless",
+      "noteAt": "c4",
+      "src": "AAP · NHS · MedlinePlus (NIH)",
+      "captions": [
+        "First: jaundice o paninilaw ang tawag diyan.",
+        "Galing 'yan sa bilirubin na naiipon sa dugo ni baby.",
+        "Kadalasan, napapansin at two to four days old.",
+        "Nagsisimula sa mukha, tapos bumababa sa chest, tiyan at legs.",
+        "Most babies, mild lang at harmless, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "check",
+      "type": "lightlook",
+      "title": "Paano *i-check?*",
+      "looks": [
+        {
+          "icon": "light",
+          "text": "Sa daylight o maliwanag na ilaw",
+          "at": "c0+1.2"
+        },
+        {
+          "icon": "eye",
+          "text": "Mata, ilalim ng dila, loob ng pisngi",
+          "at": "c1"
+        },
+        {
+          "icon": "press",
+          "text": "I-press nang gentle ang ilong o noo",
+          "at": "c3"
+        }
+      ],
+      "note": "Dilaw? Sabihan agad si pedia",
+      "noteAt": "c4",
+      "src": "AAP · NHS · MedlinePlus (NIH)",
+      "captions": [
+        "Second: paano i-check? Sa daylight o maliwanag na ilaw.",
+        "Mas mahirap makita sa brown skin. Silipin ang puti ng mata,",
+        "sa ilalim ng dila, at sa loob ng pisngi.",
+        "Pwede ring i-press nang gentle ang dulo ng ilong o noo.",
+        "Napansin mong dilaw? Sabihan agad si pedia para ma-check."
+      ]
+    },
+    {
+      "id": "sun",
+      "type": "sunnope",
+      "title": "Paarawan *ba?*",
+      "xAt": "c1",
+      "quote": "Sunlight: hindi safe na paraan para gamutin ang jaundice",
+      "quoteAt": "c1+0.4",
+      "note": "Hindi bilad sa bintana ang sagot",
+      "noteAt": "c2",
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "Third: paarawan ba?",
+        "Sabi ng AAP, hindi safe na paraan ang sunlight para gamutin ang jaundice.",
+        "Kaya hindi bilad sa bintana ang sagot."
+      ]
+    },
+    {
+      "id": "feed",
+      "type": "feedclock",
+      "title": "Ang *nakakatulong*",
+      "count": "8–12",
+      "countLabel": "dede a day",
+      "chip": "First 5 days o mas maaga",
+      "chipAt": "c1",
+      "src": "NHS · AAP · MedlinePlus (NIH)",
+      "captions": [
+        "Ang nakakatulong: dede nang madalas, mga eight to twelve times a day.",
+        "At pa-check si baby kay pedia within her first five days,",
+        "o mas maaga kung sabi ni pedia."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "tintflags",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "spread",
+              "text": "Dumidilaw pa, umaabot sa tiyan o legs",
+              "at": "c1"
+            },
+            {
+              "icon": "diaper",
+              "text": "Dark na ihi o maputlang pupu",
+              "at": "c2"
+            },
+            {
+              "icon": "calendar",
+              "text": "Lagpas two weeks, o lumalala",
+              "at": "c3"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c4",
+          "rows": [
+            {
+              "icon": "newborn",
+              "text": "Dilaw sa first 24 hours",
+              "at": "c4+0.4"
+            },
+            {
+              "icon": "sleepy",
+              "text": "Mahirap gisingin, ayaw dumede, lagnat",
+              "at": "c5"
+            },
+            {
+              "icon": "floppy",
+              "text": "Lupaypay, naninigas, hirap huminga",
+              "at": "c6"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NHS · MedlinePlus (NIH)",
+      "captions": [
+        "Pedia agad kung lalong dumidilaw,",
+        "o umaabot na sa tiyan, braso, legs o talampakan,",
+        "kung dark ang ihi o maputla ang pupu,",
+        "o hindi nawawala after two weeks, o lumalala.",
+        "Emergency agad kung dilaw siya sa first twenty-four hours,",
+        "o mahirap gisingin, ayaw dumede, o may lagnat,",
+        "lupaypay, naninigas, o hirap huminga."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "lamprefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.6"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, at MedlinePlus ng NIH.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "glowcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Jaundice in Newborns",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Jaundice.aspx"
+      },
+      {
+        "title": "NHS: Newborn jaundice",
+        "url": "https://www.nhs.uk/conditions/jaundice-newborn/"
+      },
+      {
+        "title": "NIH MedlinePlus: Newborn jaundice",
+        "url": "https://medlineplus.gov/ency/article/001559.htm"
+      }
+    ],
+    "claims": [
+      "1. Jaundice (paninilaw) is the yellow colour of a newborn's skin and eyes, from bilirubin building up in the baby's blood [AAP: yellow color seen in the skin of many newborns, happens when bilirubin builds up in the baby's blood; NHS: yellowing of skin and eyes; MedlinePlus: high level of bilirubin in the blood]",
+      "2. Most newborns get some jaundice ('karamihan ng newborn') [AAP: most babies develop jaundice in the first few days after birth; MedlinePlus: most newborns have some jaundice; NHS: common]",
+      "3. It is usually noticed at two to four days old ('kadalasan') [MedlinePlus: usually noticeable when the baby is 2 to 4 days old; NHS: most noticeable around day 3]",
+      "4. It usually starts on the face, then moves down to the chest, belly and legs [AAP: usually appears first in the face; MedlinePlus: begins on the face and then moves down to the chest, belly area, legs and soles; NHS: starting on the face and head]",
+      "5. Most babies have mild jaundice that is harmless [AAP: most babies have mild jaundice that is harmless]",
+      "6. Check in daylight or bright light [AAP: best seen in white light, such as daylight or fluorescent lights; NHS: easier to see in bright light or sunlight]",
+      "7. It is harder to see on brown skin [NHS: harder to see yellow on black or brown skin; AAP: harder to see in babies with darker skin color]; places to look: the whites of the eyes, under the tongue, inside the cheeks [NHS symptoms list; AAP: whites of the eyes may also be yellow]",
+      "8. Gently pressing the tip of the nose or the forehead may make the yellow easier to see [NHS: 'Pressing gently on the tip of your baby's nose or forehead may also make the yellow easier to see']",
+      "9. If you notice yellowing, tell the pedia so it can be checked [NHS: baby over 24 hours old with suspected jaundice: urgent GP, midwife or NHS 111; MedlinePlus: any infant who appears jaundiced should have bilirubin levels measured right away; AAP: call if the whites of the eyes are yellow]",
+      "10. Sunlight is not a safe way to treat jaundice [AAP: 'Putting your baby into sunlight is not a safe way to treat jaundice.']",
+      "11. Feeding often, about eight to twelve times a day, helps [NHS: regular feeding, around 8 to 12 times a day, can help them get better more quickly; AAP: breastfeed at least 8 to 12 times a day for the first few days; MedlinePlus: feed often, up to 12 times a day]",
+      "12. Have the baby checked by the pedia within her first five days, or sooner if the pedia says so [MedlinePlus: all babies should be seen by a provider in the first 5 days of life to check for jaundice, sooner (by 72 or 96 hours) depending on discharge time; AAP: babies discharged before 48 hours should be seen within 2 days]",
+      "13. Pedia agad: more yellow, or reaching the belly, arms, legs or soles [AAP: skin turns more yellow; abdomen, arms or legs are yellow; MedlinePlus: soles yellow, jaundice continues to increase]",
+      "14. Pedia agad: dark pee or pale poo [NHS: dark yellow or brown pee, pale or creamy poo, urgent]",
+      "15. Pedia agad: still there after two weeks, or getting worse [MedlinePlus: lasts longer than 2 weeks, continues to increase; NHS: not improving or getting worse, urgent; AAP notes breastfed jaundice can last a month, the more cautious two weeks is used]",
+      "16. Emergency agad: yellow in the first twenty-four hours [NHS: a baby under 24 hours old with jaundice needs emergency care]",
+      "17. Emergency agad: hard to wake, not feeding, fever, floppy or stiff, trouble breathing [NHS 999/A&E: sleepier than normal or hard to wake, not feeding, floppy or stiff, high or low temperature, trouble breathing; MedlinePlus: emergency if fever, listless or not feeding well; AAP: hard to wake or not nursing well, call] (no temperature numbers said)",
+      "18. Left out on purpose: phototherapy and any treatment details, bilirubin numbers, temperature numbers, causes and risk types (breast milk jaundice, blood group, prematurity), kernicterus fear wording, any diagnosis; the Kyra beat says her face looked a little yellow on day three, Lola suggested sunning her, and the dad called the pedia first, then researched (so the story matches 'sabihan agad si pedia')",
+      "19. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-22",
+      "result": "PASS WITH FIXES, all five required fixes applied. A separate agent that did not write the episode fetched AAP HealthyChildren.org 'Jaundice in Newborns', NHS 'Newborn jaundice' and NIH MedlinePlus 'Newborn jaundice' on 2026-12-22 and checked every narration line, on-screen text, the title, thumbnail, post caption and every claim. Fixed: (1) the Kyra beat no longer shows the dad researching instead of calling; he calls the pedia first, then researches ('Pedia muna, tapos research'), matching NHS (urgent if over 24 hours and you think it's jaundice) and MedlinePlus (any baby who looks jaundiced should be measured right away); (2) the check-up line now says 'within her first five days, o mas maaga kung sabi ni pedia' (MedlinePlus first 5 days, sooner by discharge time; AAP within 2 days if discharged before 48 hours); (3) claim 11's MedlinePlus wording corrected to 'up to 12 times a day' (the spoken eight to twelve rests on NHS and AAP); (4) claims 7 and 8 reworded: brown skin harder to see (NHS, AAP), eyes, under the tongue and inside the cheeks are NHS's general places to look; (5) the CTA voice now matches its caption ('Comment mo: ...'). Applied suggestions: trimmed 'Here's what to know.', added arms to the spreading flag (AAP), the first flag row reads 'tiyan o legs'. Confirmed with source wording: bilirubin builds up (AAP); most newborns get some jaundice (AAP, MedlinePlus); noticeable at 2 to 4 days (MedlinePlus; NHS around day 3); starts on the face then moves down to chest, belly, legs, soles (MedlinePlus, AAP); most babies have mild jaundice that is harmless (AAP); daylight or bright light (AAP, NHS); gently pressing nose or forehead (NHS); 'Putting your baby into sunlight is not a safe way to treat jaundice' (AAP, word for word); 8 to 12 feeds a day (NHS, AAP); pedia agad tiers: more yellow or spreading (AAP, MedlinePlus), dark pee or pale poo (NHS urgent), over two weeks or worse (MedlinePlus, NHS; more cautious than AAP's one month for breastfed babies); emergency agad: under 24 hours (NHS 999), hard to wake, not feeding, fever, floppy or stiff, trouble breathing (NHS 999, MedlinePlus emergency; AAP's 'call' for hard to wake taken the more cautious way). No medicines, doses, temperature numbers, treatments, diagnosis or fear-bait. Script check passed: about 55/45 Tagalog/English mixed inside sentences, numbers spoken as English words, no spoken web addresses, niya/her for Kyra, the disclaimer said once, ends with the comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

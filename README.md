@@ -613,6 +613,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep219 (Dad Lesson #19, butlig sa mukha: milia vs baby acne) | `bumpcount`, `mirrorpeek`, `twinbumps`, `bumpclock`, `dodont`, `skinladder`, `soaprefs`, `kisscard` |
 | ep220 (Dad Lesson #20, cradle cap / parang balakubak) | `flakepov`, `towelhair`, `capnamed`, `softbrush`, `nopickx`, `hairgrow`, `capflags`, `combrefs`, `brushcard` |
 | ep221 (Dad Lesson #21, Myth or fact? andador para maglakad) | `andq`, `walkwhy`, `walkcheck`, `walkhazard`, `walkstamp`, `walkswap`, `walktier`, `wheelrefs`, `walkcard` |
+| ep222 (Dad Lesson #22, newborn jaundice / paninilaw) | `tintq`, `lolawindow`, `bilidown`, `lightlook`, `sunnope`, `feedclock`, `tintflags`, `lamprefs`, `glowcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -4947,6 +4948,125 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep221 components -->
+
+<!-- ep222 components -->
+
+#### `tintq`: the question hook: a tag, the ask, a swaddled baby girl (bow) whose face tints yellow under a pulsing sun-glow, a chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12, optional. |
+| `ask` | Up to 24, `*amber*` markup. |
+| `chip` | Up to 38, optional; `chipAt` beat. |
+
+```json
+{"id": "hook", "type": "tintq", "tag": "TANONG", "ask": "Dilaw si *baby?*", "chip": "Common sa mga newborn", "chipAt": 2.0, "captions": ["Dilaw ang mukha ni baby, few days after birth?", "Karamihan ng newborn, dumadaan diyan."]}
+```
+
+#### `lolawindow`: the dad moment: lola (a woman, gray bun) points at a sunny window while a dad (man) holds the baby girl (bow, a faint yellow face); a name tag, lola's chip, the dad's stop chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` | Up to 32, optional; `chipAt` beat. |
+| `stop` | Up to 28, optional; `stopAt` beat. |
+
+```json
+{"id": "kyra", "type": "lolawindow", "name": "Kyra", "chip": "Lola: \"Paarawan mo!\"", "chipAt": 2.0, "stop": "Pedia muna, tapos research", "stopAt": 3.6, "captions": ["Day three ni Kyra, napansin kong medyo dilaw ang mukha niya.", "Sabi ni Lola, paarawan daw sa bintana.", "Tinawagan ko muna si pedia, tapos nag-research."]}
+```
+
+#### `bilidown`: names it: a name banner, a baby outline whose yellow tint slides down from the face to the legs as zone cards land, a day chip, a note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `name` | Up to 24; `nameAt` beat. |
+| `day` | Up to 10, optional; `dayAt` beat. |
+| `zones` | 2 to 4 `{"text", "at"}`, up to 10 each. |
+| `note` | Up to 30, optional; `noteAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "what", "type": "bilidown", "title": "Ano *'yan?*", "name": "Jaundice · paninilaw", "nameAt": 0.8, "day": "Day 2–4", "dayAt": 3.6, "zones": [{"text": "Mukha", "at": 5.2}, {"text": "Chest", "at": 6.0}, {"text": "Tiyan", "at": 6.7}, {"text": "Legs", "at": 7.4}], "note": "Kadalasan mild at harmless", "noteAt": 6.8, "src": "AAP · NHS · MedlinePlus (NIH)", "captions": ["First: jaundice o paninilaw ang tawag diyan.", "Galing 'yan sa bilirubin na naiipon sa dugo ni baby.", "Kadalasan, napapansin at two to four days old.", "Nagsisimula sa mukha, tapos bumababa sa chest, tiyan at legs.", "Most babies, mild lang at harmless, sabi ng AAP."]}
+```
+
+#### `lightlook`: how to check: numbered cards with moving icons (`light` sun over a face, `eye` blinks, `press` a finger presses the nose), a note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `looks` | 2 to 3 `{"icon", "text", "at"}`, icon `light`, `eye` or `press`, text up to 38. |
+| `note` | Up to 32, optional; `noteAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "check", "type": "lightlook", "title": "Paano *i-check?*", "looks": [{"icon": "light", "text": "Sa daylight o maliwanag na ilaw", "at": 1.6}, {"icon": "eye", "text": "Mata, ilalim ng dila, loob ng pisngi", "at": 2.0}, {"icon": "press", "text": "I-press nang gentle ang ilong o noo", "at": 5.2}], "note": "Dilaw? Sabihan agad si pedia", "noteAt": 6.8, "src": "AAP · NHS · MedlinePlus (NIH)", "captions": ["Second: paano i-check? Sa daylight o maliwanag na ilaw.", "Mas mahirap makita sa brown skin. Silipin ang puti ng mata,", "sa ilalim ng dila, at sa loob ng pisngi.", "Pwede ring i-press nang gentle ang dulo ng ilong o noo.", "Napansin mong dilaw? Sabihan agad si pedia para ma-check."]}
+```
+
+#### `sunnope`: sunlight? a sunny window beaming onto a bassinet; a red X draws over it, a source quote card, a note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `quote` | Up to 60; `quoteAt` beat; `xAt` draws the X. |
+| `note` | Up to 34, optional; `noteAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "sun", "type": "sunnope", "title": "Paarawan *ba?*", "xAt": 2.0, "quote": "Sunlight: hindi safe na paraan para gamutin ang jaundice", "quoteAt": 2.4, "note": "Hindi bilad sa bintana ang sagot", "noteAt": 3.6, "src": "AAP HealthyChildren.org", "captions": ["Third: paarawan ba?", "Sabi ng AAP, hindi safe na paraan ang sunlight para gamutin ang jaundice.", "Kaya hindi bilad sa bintana ang sagot."]}
+```
+
+#### `feedclock`: what helps: a clock whose rim fills with twelve milk drops around a tilting bottle, a big count and label, a five-day calendar chip that ticks (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `count` | Up to 6. |
+| `countLabel` | Up to 16, optional. |
+| `chip` | Up to 28, optional; `chipAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "feed", "type": "feedclock", "title": "Ang *nakakatulong*", "count": "8–12", "countLabel": "dede a day", "chip": "First 5 days o mas maaga", "chipAt": 2.0, "src": "NHS · AAP · MedlinePlus (NIH)", "captions": ["Ang nakakatulong: dede nang madalas, mga eight to twelve times a day.", "At pa-check si baby kay pedia within her first five days,", "o mas maaga kung sabi ni pedia."]}
+```
+
+#### `tintflags`: when to get help: a sun-yellow board of two or three tiers (`talk`, `now`, `er`) with moving icons (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | 2 to 3 `{"label" (up to 22), "tone", "at", "rows"}`; rows 1 to 3 `{"icon", "text" (up to 38), "at"}`, icon `spread`, `diaper`, `calendar`, `newborn`, `sleepy` or `floppy`. |
+| `src` | Up to 46, optional. |
+
+```json
+{"id": "flags", "type": "tintflags", "title": "Kailan *tatawag?*", "groups": [{"label": "PEDIA AGAD", "tone": "now", "at": 0.4, "rows": [{"icon": "spread", "text": "Dumidilaw pa, umaabot sa tiyan o legs", "at": 2.0}, {"icon": "diaper", "text": "Dark na ihi o maputlang pupu", "at": 3.6}, {"icon": "calendar", "text": "Lagpas two weeks, o lumalala", "at": 5.2}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": 6.8, "rows": [{"icon": "newborn", "text": "Dilaw sa first 24 hours", "at": 7.2}, {"icon": "sleepy", "text": "Mahirap gisingin, ayaw dumede, lagnat", "at": 8.4}, {"icon": "floppy", "text": "Lupaypay, naninigas, hirap huminga", "at": 10.0}]}], "src": "AAP · NHS · MedlinePlus (NIH)", "captions": ["Pedia agad kung lalong dumidilaw,", "o umaabot na sa tiyan, braso, legs o talampakan,", "kung dark ang ihi o maputla ang pupu,", "o hindi nawawala after two weeks, o lumalala.", "Emergency agad kung dilaw siya sa first twenty-four hours,", "o mahirap gisingin, ayaw dumede, o may lagnat,", "lupaypay, naninigas, o hirap huminga."]}
+```
+
+#### `lamprefs`: the sources: a headline, a checked tag, cards with a sun-glow number badge, a chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 4 `{"name" (up to 18), "sub" (up to 20), "at"}`. |
+| `chip` | Up to 28, optional; `chipAt` beat. |
+
+```json
+{"id": "sources", "type": "lamprefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": 2.0}, {"name": "NHS", "sub": "nhs.uk", "at": 2.6}, {"name": "MedlinePlus", "sub": "NIH", "at": 3.2}], "chip": "📌 Links nasa description", "chipAt": 3.6, "captions": ["Hindi hula. Research 'to.", "AAP, NHS, at MedlinePlus ng NIH.", "Links nasa description."]}
+```
+
+#### `glowcard`: the closing teal card; under it a dad (man) bottle-feeds the baby girl (bow), hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "glowcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": 0.4}, {"text": "Iba-iba ang bawat baby.", "at": 2.0}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": 3.2}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep222 components -->
 
 <!-- ep219 components -->
 #### `bumpcount`: bold-number hook: a tag, the ask, a baby face (bow) where tiny white dots pop onto the nose and cheeks while a magnifier hovers, a big number slams in with a label, a note
