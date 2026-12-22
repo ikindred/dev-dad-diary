@@ -612,6 +612,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep218 (Dad Lesson #18, Myth or fact? sipon 'pag tag-ulan) | `ulanq`, `rainpane`, `dropscope`, `splashstamp`, `sinksuds`, `umbreltier`, `puddlerefs`, `payongcard` |
 | ep219 (Dad Lesson #19, butlig sa mukha: milia vs baby acne) | `bumpcount`, `mirrorpeek`, `twinbumps`, `bumpclock`, `dodont`, `skinladder`, `soaprefs`, `kisscard` |
 | ep220 (Dad Lesson #20, cradle cap / parang balakubak) | `flakepov`, `towelhair`, `capnamed`, `softbrush`, `nopickx`, `hairgrow`, `capflags`, `combrefs`, `brushcard` |
+| ep221 (Dad Lesson #21, Myth or fact? andador para maglakad) | `andq`, `walkwhy`, `walkcheck`, `walkhazard`, `walkstamp`, `walkswap`, `walktier`, `wheelrefs`, `walkcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -4831,6 +4832,121 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 {"id": "pedia", "type": "brushcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
 ```
 <!-- /ep220 components -->
+
+<!-- ep221 components -->
+#### `andq`: the belief hook: a tag, the belief as a question, a baby girl (bow) in a wheeled walker rolling side to side while lola (a woman) cheers, two empty MYTH / FACT tags that bounce in
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22 characters, optional. |
+| `ask` | The belief as a question, up to 26, `*teal*` markup. |
+| `optsAt` | When the two empty tags drop in. |
+
+```json
+{"id": "hook", "type": "andq", "tag": "SABI NG MATATANDA", "ask": "Andador para *maglakad?*", "optsAt": "c1", "captions": [{"say": "\"Mag-andador ka na, para mabilis maglakad!\"", "show": "\"Mag-andador ka na, para mabilis maglakad!\""}, "Narinig mo na ba 'to? Myth or fact?"]}
+```
+
+#### `walkwhy`: why people say it: two panels, the baby standing tall in a walker beside a ruler, the baby zooming across the floor with speed lines, a note
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | Exactly 2 `{"text", "at"}`, text up to 22. |
+| `note` | Up to 32, optional, at `noteAt`. |
+
+```json
+{"id": "why", "type": "walkwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Nakatayo na si baby", "at": "c0+0.4"}, {"text": "Ang bilis gumalaw!", "at": "c1"}], "note": "Pero natututo ba talaga siya?", "noteAt": "c1+2", "captions": ["Gets ko why nila sinasabi.", "Nakatayo si baby, moving around the house, parang naglalakad na talaga."]}
+```
+
+#### `walkcheck`: what the sources say: a walker races over a 3 ft tape past a spinning stopwatch, rows with a source chip, an empty verdict box
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 3 `{"src", "text", "at"}`, text up to 30, src up to 12. |
+| `blank` | Up to 20, optional, at `blankAt`. |
+
+```json
+{"id": "check", "type": "walkcheck", "title": "Sabi ng *research*", "rows": [{"src": "AAP", "text": "Hindi tumutulong maglakad", "at": "c0+0.5"}, {"src": "AAP", "text": "Pwede pang ma-delay", "at": "c1"}, {"src": "AAP", "text": "3+ feet in 1 second", "at": "c2"}], "blank": "Verdict: ?", "blankAt": "c2+1.8", "captions": ["Sabi ng AAP, hindi tumutulong ang walker para matutong maglakad.", "In fact, pwede pa nitong ma-delay ang paglakad niya.", "At ang bilis niya: more than three feet in one second!"]}
+```
+
+#### `walkhazard`: the dangers: four tiles (`stairs`, `hot`, `water`, `poison`) that flip in with moving icons, an amber warning, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `tiles` | Exactly 4 `{"icon", "text", "at"}`, text up to 14. |
+| `warn` | Up to 34, optional, at `warnAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "danger", "type": "walkhazard", "title": "Bakit *delikado?*", "tiles": [{"icon": "stairs", "text": "Hagdan", "at": "c0+0.3"}, {"icon": "hot", "text": "Paso", "at": "c0+1.6"}, {"icon": "water", "text": "Lunod", "at": "c1+0.2"}, {"icon": "poison", "text": "Lason", "at": "c1+1.6"}], "warn": "Kahit may bantay: hindi safe", "warnAt": "c3", "src": "AAP HealthyChildren.org", "captions": ["Pwede siyang mahulog sa hagdan, mapaso,", "malunod sa pool o bathtub, o makaabot ng lason.", "Sabi ng AAP, most walker injuries, nangyayari habang nakabantay ang adults.", "Kaya never safe ang walker, kahit katabi mo pa. Hindi ka aabot sa bilis niya."]}
+```
+
+#### `walkstamp`: the verdict: MYTH and FACT ride a wheeled cart that rolls left and right until `stampAt`, then the wheels pop off and a round stamp lands, a label and a source line
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 26, `*teal*` markup. |
+| `verdict` | "MYTH" or "FACT". |
+| `stampAt` | When the stamp lands. |
+| `label` | Up to 60, optional, at `labelAt`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "verdict", "type": "walkstamp", "ask": "Andador para *maglakad?*", "verdict": "MYTH", "stampAt": "c1", "label": "Hindi tumutulong, *delikado pa*", "labelAt": "c2", "src": "AAP HealthyChildren.org", "captions": ["So, nakakatulong ba ang andador para mabilis maglakad?", "Myth!", "Hindi tumutulong, at delikado pa."]}
+```
+
+#### `walkswap`: what to do: the walker tips into a bin at `warnAt` with an amber note, then safer swaps (`center`, `playpen`, `chair`) with moving icons, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `warn` | Up to 34, optional, at `warnAt`. |
+| `rows` | 1 to 3 `{"icon", "text", "at"}`, text up to 32. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "do", "type": "walkswap", "title": "Ano ang *gagawin?*", "warn": "Walker? Itapon na, sabi ng AAP", "warnAt": "c0+0.3", "rows": [{"icon": "center", "text": "Activity center, walang gulong", "at": "c1"}, {"icon": "playpen", "text": "Playpen o play yard", "at": "c2"}, {"icon": "chair", "text": "High chair (mas malaki na)", "at": "c3"}], "src": "AAP · Cleveland Clinic", "captions": ["Ang payo ng AAP? Itapon na ang walker.", "Mas safe ang stationary activity center, kasi walang gulong,", "ang playpen o play yard,", "o high chair na may laruan sa tray, pag mas malaki na siya."]}
+```
+
+#### `walktier`: when to get help: two or three floor-board tiers (`talk`, `now`, `er`), rows with icons `worry`, `bump`, `sleepy`, `zap`, a source line
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | 2 or 3 `{"label", "tone", "at", "rows"}`, label up to 22, 1 or 2 rows, text up to 34. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "flags", "type": "walktier", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "worry", "text": "Nag-aalala sa galaw o lakad", "at": "c0+0.4"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c2", "rows": [{"icon": "bump", "text": "Nauntog, wala pang 1 year", "at": "c2+0.4"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c3", "rows": [{"icon": "sleepy", "text": "Hirap gisingin", "at": "c4"}, {"icon": "zap", "text": "Nag-seizure", "at": "c4+1.2"}]}], "src": "CDC · AAP HealthyChildren.org", "captions": ["Nag-aalala ka sa galaw o lakad niya? Kausapin si pedia.", "Sabi ng CDC, huwag nang maghintay.", "Kung nauntog ang ulo at wala pang one year si baby, pedia agad.", "Pero kung pagkatapos mauntog,", "hirap gisingin o nag-seizure, emergency agad."]}
+```
+
+#### `wheelrefs`: the sources: a headline, a checked tag, cards that roll in with a turning wheel number badge, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | "MM/YYYY". |
+| `refs` | 1 to 3 `{"name", "sub", "at"}`, name up to 18, sub up to 20. |
+| `chip` | Up to 28, optional, at `chipAt`. |
+
+```json
+{"id": "sources", "type": "wheelrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "CDC", "sub": "cdc.gov", "at": "c1+0.6"}, {"name": "Cleveland Clinic", "sub": "clevelandclinic.org", "at": "c1+1.2"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, CDC, at Cleveland Clinic.", "Links nasa description."]}
+```
+
+#### `walkcard`: the closing teal card; under it a dad (man) on the floor holds the baby girl (bow) up on her feet while she bounces, hearts float up
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "walkcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": 0.4}, {"text": "Iba-iba ang bawat baby.", "at": 1.4}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": 2.2}], "captions": [{"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep221 components -->
 
 <!-- ep219 components -->
 #### `bumpcount`: bold-number hook: a tag, the ask, a baby face (bow) where tiny white dots pop onto the nose and cheeks while a magnifier hovers, a big number slams in with a label, a note

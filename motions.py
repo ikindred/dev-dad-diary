@@ -1280,4 +1280,21 @@ SOUND_MOTIONS = {
     "combrefs": [],
     # brushcard: sparkles float up from 1.2 s, every 1.6 s (BUILD.brushcard); the brush stroke is an idle loop
     "brushcard": [M("float", "sparkle", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #21 (ep221, Myth or fact? andador para maglakad): andq, walkwhy, walkcheck, walkhazard, walkstamp, walkswap, walktier, wheelrefs, walkcard ----
+    # andq: the walker rolling side to side, lola's cheering arm and the swinging tags are idle loops (no sound)
+    "andq": [],
+    # walkwhy: the ruler bob and the speed lines are idle loops (no sound)
+    "walkwhy": [],
+    # walkcheck: the stopwatch hand spins from 0.6 s to the end of the scene (BUILD.walkcheck)
+    "walkcheck": [M("clock", "stopwatch", lambda s, L: [(0.6, L)])],
+    # walkhazard: the tile icons wobble, flicker and ripple as idle loops (no sound)
+    "walkhazard": [],
+    # walkstamp: the MYTH / FACT cart rolls left or right every 0.5 s until the stamp (BUILD.walkstamp)
+    "walkstamp": [M("timer", "options", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # walkswap: the walker drops into the bin at warnAt over 0.5 s (BUILD.walkswap)
+    "walkswap": [M("drop", "walker", lambda s, L: [(num(s, "warnAt", L * 0.2), min(L, num(s, "warnAt", L * 0.2) + 0.5))])],
+    "walktier": [],
+    "wheelrefs": [],
+    # walkcard: hearts float up from 1.2 s, every 1.6 s (BUILD.walkcard); the baby's bounce is an idle loop
+    "walkcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
 }

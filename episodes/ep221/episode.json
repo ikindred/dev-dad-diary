@@ -1,0 +1,407 @@
+{
+  "number": 221,
+  "title": "Dad Lesson #21: Myth or fact? Andador para mabilis maglakad",
+  "series": "dl",
+  "seriesNumber": 21,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Andador para *maglakad?*",
+    "note": "Myth or fact? · AAP, CDC"
+  },
+  "caption": "\"Mag-andador ka na, para mabilis maglakad!\" Myth or fact? Hinanap ko ang sinasabi ng AAP, CDC at Cleveland Clinic: nakakatulong ba ang walker kay baby, bakit delikado, ano ang mas safe, at kailan kakausapin si pedia. 💛\n\nNauntog ang ulo at wala pang one year si baby? Pedia agad. Pagkatapos mauntog, hirap gisingin o nag-seizure? Emergency agad.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Baby Walkers: A Dangerous Choice: https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Baby-Walkers-A-Dangerous-Choice.aspx\n- AAP HealthyChildren.org, Head Injury: https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Head+Injury\n- CDC, Concerned About Development: https://www.cdc.gov/act-early/families/concerned.html\n- Cleveland Clinic, Are Infant Walkers Safe?: https://health.clevelandclinic.org/are-infant-walkers-safe\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.4", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["ding", "why.c1+2", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["tick", "check.c0+0.42", 0.35],
+    ["pop", "check.c0+0.5", 0.4],
+    ["tock", "check.c0+1.22", 0.35],
+    ["tick", "check.c0+2.02", 0.35],
+    ["tock", "check.c0+2.82", 0.35],
+    ["tick", "check.c0+3.62", 0.35],
+    ["pop", "check.c1", 0.4],
+    ["tock", "check.c1+0.19", 0.35],
+    ["tick", "check.c1+0.99", 0.35],
+    ["tock", "check.c1+1.79", 0.35],
+    ["tick", "check.c1+2.59", 0.35],
+    ["pop", "check.c2", 0.4],
+    ["tick", "check.c2+0.75", 0.35],
+    ["tock", "check.c2+1.55", 0.35],
+    ["pop", "check.c2+1.8", 0.4],
+    ["tick", "check.c2+2.35", 0.35],
+    ["tock", "check.c2+3.15", 0.35],
+    ["whoosh", "danger-0.15", 0.3],
+    ["pop", "danger.c0+0.3", 0.4],
+    ["pop", "danger.c0+1.6", 0.4],
+    ["pop", "danger.c1+0.2", 0.4],
+    ["pop", "danger.c1+1.6", 0.4],
+    ["pop", "danger.c3", 0.4],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["tick", "verdict.c0+2.32", 0.2],
+    ["tick", "verdict.c0+2.82", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.3", 0.4],
+    ["pop", "do.c1", 0.4],
+    ["pop", "do.c2", 0.4],
+    ["pop", "do.c3", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+0.4", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["pop", "flags.c4+1.2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia+0.4", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["pop", "pedia+1.4", 0.4],
+    ["pop", "pedia+2.2", 0.4],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Baby Walkers: A Dangerous Choice",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Baby-Walkers-A-Dangerous-Choice.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Head Injury symptom checker",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Head+Injury"
+      },
+      {
+        "title": "CDC: What to Know if You're Concerned About Your Child's Development",
+        "url": "https://www.cdc.gov/act-early/families/concerned.html"
+      },
+      {
+        "title": "Cleveland Clinic: Are Infant Walkers Safe? (cross-check)",
+        "url": "https://health.clevelandclinic.org/are-infant-walkers-safe"
+      }
+    ],
+    "claims": [
+      "1. Walkers don't help babies learn to walk [AAP Baby Walkers: 'Many parents think walkers will help their children learn to walk. But they don't.'; Cleveland Clinic: 'They can delay a child's motor development']",
+      "2. Walkers can delay when a baby starts to walk [AAP: 'In fact, walkers can actually delay when a child starts to walk.'; Cleveland Clinic: 'a child who walks in a walker may walk later than a child who's given the time to explore those muscle groups']",
+      "3. A child in a walker can move more than three feet in one second [AAP: 'A child in a walker can move more than 3 feet in 1 second!']",
+      "4. Children in walkers can roll down stairs, get burned, drown in a pool or bathtub, or be poisoned, because they move fast and reach higher [AAP: 'Roll down the stairs', 'Get burned—a child can reach higher in a walker', 'Drown—child can fall into a pool or bathtub while in a walker', 'Be poisoned—reaching high objects is easier in a walker']",
+      "5. Most walker injuries happen while adults are watching, so walkers are never safe, even with an adult close by; you can't react fast enough [AAP: 'Most walker injuries happen while adults are watching.' 'Parents or caregivers simply cannot respond quickly enough.' 'That is why walkers are never safe to use, even with an adult close by.']",
+      "6. Verdict MYTH: a walker does not help a baby walk sooner, and it is dangerous [AAP as in 1-5; Cleveland Clinic as in 1-2]",
+      "7. AAP advice: throw out the walker [AAP: 'Throw out your baby walkers!'; 'The AAP has called for a ban on the manufacture and sale of baby walkers with wheels.']",
+      "8. Safer: a stationary activity center (no wheels), a playpen or play yard, a high chair with toys on the tray for an older baby [AAP: 'Stationary activity centers—they look like walkers but have no wheels.' 'Play yards or playpens—these are great safety zones for children as they learn to sit, crawl, or walk.' 'High chairs—older children often enjoy sitting up in a high chair and playing with toys on the tray.'; Cleveland Clinic: stationary play devices, high chair, playpen]",
+      "9. Kausapin si pedia if you're worried about how she moves or walks; don't wait [CDC Act Early: 'talk to your child's doctor and share your concerns. Don't wait.'; concerns include 'how your child plays, learns, speaks, acts, and moves']",
+      "10. Pedia agad: a head injury in a baby under one year [AAP Head Injury symptom checker, 'Call Doctor or Seek Care Now': 'Age less than 1 year old']",
+      "11. Emergency agad after a head injury: hard to wake up, or a seizure [AAP Head Injury symptom checker, 'Call 911 Now': 'Hard to wake up'; 'Seizure occurred']",
+      "12. The 'why people say it' beat only describes what parents see (baby upright and moving around in the walker); it is an observation, not a health claim; no Kyra moment is claimed",
+      "13. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-22",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode read the AAP 'Baby Walkers: A Dangerous Choice' page, the AAP HealthyChildren.org Head Injury symptom checker (every triage list) and Cleveland Clinic 'Are Infant Walkers Safe?' as full raw page text on 2026-12-22; CDC 'What to Know if You're Concerned' only as a fetch-tool summary with exact quotes (the site refused a raw download; an earlier full fetch the same week returned the same lines). Verdict MYTH confirmed: AAP 'Many parents think walkers will help their children learn to walk. But they don't. In fact, walkers can actually delay when a child starts to walk.' (Cleveland Clinic agrees). Speed (more than three feet in one second), hazards, 'most injuries happen while adults are watching / never safe even with an adult close by', 'throw out your baby walkers' and the three safer options match AAP; every tier matches (CDC concern = kausapin si pedia; head injury under one year = Call Doctor or Seek Care Now = pedia agad; hard to wake up or seizure = Call 911 Now = emergency agad). Fixed: 'batya' to 'bathtub' (AAP says pool or bathtub). Also applied its suggestions: more English for a ~50/50 mix, the why behind 'never safe' (AAP: caregivers cannot respond quickly enough), the emergency line now says 'pagkatapos mauntog', high chair marked for an older baby (AAP: 'older children'), and a softer CTA ('payo ng matatanda', not 'pamahiin'). No verdict leak; script check passed."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "andq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Andador para *maglakad?*",
+      "optsAt": "c1",
+      "captions": [
+        {
+          "say": "\"Mag-andador ka na, para mabilis maglakad!\"",
+          "show": "\"Mag-andador ka na, para mabilis maglakad!\""
+        },
+        "Narinig mo na ba 'to? Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "walkwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Nakatayo na si baby",
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Ang bilis gumalaw!",
+          "at": "c1"
+        }
+      ],
+      "note": "Pero natututo ba talaga siya?",
+      "noteAt": "c1+2",
+      "captions": [
+        "Gets ko why nila sinasabi.",
+        "Nakatayo si baby, moving around the house, parang naglalakad na talaga."
+      ]
+    },
+    {
+      "id": "check",
+      "type": "walkcheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "AAP",
+          "text": "Hindi tumutulong maglakad",
+          "at": "c0+0.5"
+        },
+        {
+          "src": "AAP",
+          "text": "Pwede pang ma-delay",
+          "at": "c1"
+        },
+        {
+          "src": "AAP",
+          "text": "3+ feet in 1 second",
+          "at": "c2"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c2+1.8",
+      "captions": [
+        "Sabi ng AAP, hindi tumutulong ang walker para matutong maglakad.",
+        "In fact, pwede pa nitong ma-delay ang paglakad niya.",
+        "At ang bilis niya: more than three feet in one second!"
+      ]
+    },
+    {
+      "id": "danger",
+      "type": "walkhazard",
+      "title": "Bakit *delikado?*",
+      "tiles": [
+        {
+          "icon": "stairs",
+          "text": "Hagdan",
+          "at": "c0+0.3"
+        },
+        {
+          "icon": "hot",
+          "text": "Paso",
+          "at": "c0+1.6"
+        },
+        {
+          "icon": "water",
+          "text": "Lunod",
+          "at": "c1+0.2"
+        },
+        {
+          "icon": "poison",
+          "text": "Lason",
+          "at": "c1+1.6"
+        }
+      ],
+      "warn": "Kahit may bantay: hindi safe",
+      "warnAt": "c3",
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "Pwede siyang mahulog sa hagdan, mapaso,",
+        "malunod sa pool o bathtub, o makaabot ng lason.",
+        "Sabi ng AAP, most walker injuries, nangyayari habang nakabantay ang adults.",
+        "Kaya never safe ang walker, kahit katabi mo pa. Hindi ka aabot sa bilis niya."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "walkstamp",
+      "ask": "Andador para *maglakad?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "Hindi tumutulong, *delikado pa*",
+      "labelAt": "c2",
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "So, nakakatulong ba ang andador para mabilis maglakad?",
+        "Myth!",
+        "Hindi tumutulong, at delikado pa."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "walkswap",
+      "title": "Ano ang *gagawin?*",
+      "warn": "Walker? Itapon na, sabi ng AAP",
+      "warnAt": "c0+0.3",
+      "rows": [
+        {
+          "icon": "center",
+          "text": "Activity center, walang gulong",
+          "at": "c1"
+        },
+        {
+          "icon": "playpen",
+          "text": "Playpen o play yard",
+          "at": "c2"
+        },
+        {
+          "icon": "chair",
+          "text": "High chair (mas malaki na)",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · Cleveland Clinic",
+      "captions": [
+        "Ang payo ng AAP? Itapon na ang walker.",
+        "Mas safe ang stationary activity center, kasi walang gulong,",
+        "ang playpen o play yard,",
+        "o high chair na may laruan sa tray, pag mas malaki na siya."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "walktier",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "worry",
+              "text": "Nag-aalala sa galaw o lakad",
+              "at": "c0+0.4"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c2",
+          "rows": [
+            {
+              "icon": "bump",
+              "text": "Nauntog, wala pang 1 year",
+              "at": "c2+0.4"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c3",
+          "rows": [
+            {
+              "icon": "sleepy",
+              "text": "Hirap gisingin",
+              "at": "c4"
+            },
+            {
+              "icon": "zap",
+              "text": "Nag-seizure",
+              "at": "c4+1.2"
+            }
+          ]
+        }
+      ],
+      "src": "CDC · AAP HealthyChildren.org",
+      "captions": [
+        "Nag-aalala ka sa galaw o lakad niya? Kausapin si pedia.",
+        "Sabi ng CDC, huwag nang maghintay.",
+        "Kung nauntog ang ulo at wala pang one year si baby, pedia agad.",
+        "Pero kung pagkatapos mauntog,",
+        "hirap gisingin o nag-seizure, emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "wheelrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "CDC",
+          "sub": "cdc.gov",
+          "at": "c1+0.6"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "clevelandclinic.org",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, CDC, at Cleveland Clinic.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "walkcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": 0.4
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": 1.4
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": 2.2
+        }
+      ],
+      "captions": [
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong payo ng matatanda ang i-check natin?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong payo ng matatanda kay baby ang gusto mong i-check natin? Comment mo.",
+          "show": "*Comment:* anong payo ng matatanda ang i-check natin?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

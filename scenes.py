@@ -50,6 +50,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "ulanq", "rainpane", "dropscope", "splashstamp", "sinksuds", "umbreltier", "puddlerefs", "payongcard",
                "bumpcount", "mirrorpeek", "twinbumps", "bumpclock", "dodont", "skinladder", "soaprefs", "kisscard",
                "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
+               "andq", "walkwhy", "walkcheck", "walkhazard", "walkstamp", "walkswap", "walktier", "wheelrefs", "walkcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
                "printpage", "capswitch", "bookprompt", "qaloop", "pdfdrop",
@@ -337,6 +338,15 @@ REQUIRED = {
     "soaprefs": ["refs", "checked"],
     "kisscard": ["tag", "lines"],
     "flakepov": ["ask"],
+    "andq": ["ask"],
+    "walkwhy": ["rows"],
+    "walkcheck": ["rows"],
+    "walkhazard": ["tiles"],
+    "walkstamp": ["ask", "verdict"],
+    "walkswap": ["rows"],
+    "walktier": ["groups"],
+    "wheelrefs": ["refs", "checked"],
+    "walkcard": ["tag", "lines"],
     "towelhair": ["name"],
     "capnamed": ["name", "nots"],
     "softbrush": ["steps"],
@@ -825,6 +835,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "skinladder.title": 30, "skinladder.groups": (2, 3), "skinladder.label": 22, "skinladder.rows": (1, 3), "skinladder.text": 36, "skinladder.src": 46,
     "soaprefs.headline": 30, "soaprefs.refs": (1, 4), "soaprefs.name": 18, "soaprefs.sub": 20, "soaprefs.chip": 28,
     "kisscard.tag": 20, "kisscard.lines": (1, 3), "kisscard.line": 52,
+    "andq.tag": 22, "andq.ask": 26,
+    "walkwhy.title": 24, "walkwhy.rows": (2, 2), "walkwhy.text": 22, "walkwhy.note": 32,
+    "walkcheck.title": 24, "walkcheck.rows": (1, 3), "walkcheck.text": 30, "walkcheck.src": 12, "walkcheck.blank": 20,
+    "walkhazard.title": 26, "walkhazard.tiles": (4, 4), "walkhazard.text": 14, "walkhazard.warn": 34, "walkhazard.src": 40,
+    "walkstamp.ask": 26, "walkstamp.label": 60, "walkstamp.src": 40,
+    "walkswap.title": 26, "walkswap.rows": (1, 3), "walkswap.text": 32, "walkswap.warn": 34, "walkswap.src": 40,
+    "walktier.title": 30, "walktier.groups": (2, 3), "walktier.label": 22, "walktier.rows": (1, 2), "walktier.text": 34, "walktier.src": 40,
+    "wheelrefs.headline": 30, "wheelrefs.refs": (1, 3), "wheelrefs.name": 18, "wheelrefs.sub": 20, "wheelrefs.chip": 28,
+    "walkcard.tag": 20, "walkcard.lines": (1, 3), "walkcard.line": 52,
     "flakepov.tag": 12, "flakepov.ask": 24, "flakepov.stop": 28, "flakepov.note": 30,
     "towelhair.name": 12, "towelhair.chip": 32, "towelhair.stop": 28,
     "capnamed.title": 24, "capnamed.name": 16, "capnamed.stat": 5, "capnamed.statLabel": 26, "capnamed.nots": (1, 3), "capnamed.text": 22, "capnamed.note": 30, "capnamed.src": 40,
@@ -5346,6 +5365,86 @@ def check_brushcard(scene, c):
     _items(scene, c, "lines", LIMITS["brushcard.lines"], LIMITS["brushcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #21 (ep221, Myth or fact? andador para maglakad): andq, walkwhy, walkcheck, walkhazard, walkstamp, walkswap, walktier, wheelrefs, walkcard ----------
+WALKHAZARD_ICONS = ("stairs", "hot", "water", "poison")
+WALKSWAP_ICONS = ("center", "playpen", "chair")
+WALKTIER_ICONS = ("worry", "bump", "sleepy", "zap")
+
+
+def check_andq(scene, c):
+    """The belief hook: a tag, the belief as a question, a baby girl (bow) in a wheeled walker rolling side to side while a lola (a woman) points and cheers; two empty MYTH / FACT tags that bounce in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "andq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["andq.ask"])
+
+
+def check_walkwhy(scene, c):
+    """Why people say it: two panels, the baby standing tall in a walker (a ruler pops up beside her) and the baby zooming across the floor with speed lines; a note at noteAt."""
+    _ka_texts(scene, c, "walkwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "walkwhy")
+
+
+def check_walkcheck(scene, c):
+    """What the sources say: a walker races across a track past a stopwatch whose hand spins, a 3 ft tape stretches under it; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "walkcheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "walkcheck", src=True)
+
+
+def check_walkhazard(scene, c):
+    """The dangers: four tiles (stairs, hot, water, poison) that flip in at their beats, each with a moving icon; an amber warning at warnAt; a source line."""
+    _ka_texts(scene, c, "walkhazard", ("title", "warn", "src"))
+    _tq_rows(scene, c, "tiles", "walkhazard", icons=WALKHAZARD_ICONS)
+
+
+def check_walkstamp(scene, c):
+    """The verdict: two tags (MYTH, FACT) on a little wheeled cart roll left and right until stampAt, then a round stamp lands and the wheels pop off; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["walkstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "walkstamp", ("label", "src"))
+
+
+def check_walkswap(scene, c):
+    """What to do: the walker drops into a bin (amber note at warnAt), then rows with safer swaps (activity center without wheels, playpen, high chair), each with a small moving icon; a source line."""
+    _ka_texts(scene, c, "walkswap", ("title", "warn", "src"))
+    _tq_rows(scene, c, "rows", "walkswap", icons=WALKSWAP_ICONS)
+
+
+def check_walktier(scene, c):
+    """When to get help: two or three tiers on floor tiles (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'), rows with small moving icons; a source line."""
+    _ka_texts(scene, c, "walktier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["walktier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["walktier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["walktier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in WALKTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(WALKTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["walktier.text"])
+
+
+def check_wheelrefs(scene, c):
+    """The sources: a headline, a checked tag, cards with a wheel number badge that roll in from the left and keep turning; a chip at chipAt."""
+    _ka_texts(scene, c, "wheelrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["wheelrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["wheelrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["wheelrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_walkcard(scene, c):
+    """The closing teal card; under it a dad (man) sits on the floor holding the baby girl (bow) up on her feet while she bounces, hearts float up."""
+    c.text(scene, "tag", "", LIMITS["walkcard.tag"])
+    _items(scene, c, "lines", LIMITS["walkcard.lines"], LIMITS["walkcard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -5413,6 +5512,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "ulanq": check_ulanq, "rainpane": check_rainpane, "dropscope": check_dropscope, "splashstamp": check_splashstamp, "sinksuds": check_sinksuds, "umbreltier": check_umbreltier, "puddlerefs": check_puddlerefs, "payongcard": check_payongcard,
           "bumpcount": check_bumpcount, "mirrorpeek": check_mirrorpeek, "twinbumps": check_twinbumps, "bumpclock": check_bumpclock, "dodont": check_dodont, "skinladder": check_skinladder, "soaprefs": check_soaprefs, "kisscard": check_kisscard,
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
+          "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 
