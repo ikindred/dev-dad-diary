@@ -5653,7 +5653,7 @@ def check_mutamorn(scene, c):
 
 
 def check_ductmap(scene, c):
-    """Names it: a name banner, a face diagram whose tear duct fills, a plug pops at plugAt and tears spill down the cheek; a stat chip at statAt; a note at noteAt; a source line."""
+    """Names it: a name banner, a whole smiling baby with a round close-up of her eye whose tear duct fills, a plug pops at plugAt and tears spill down the cheek; a stat chip at statAt; a note at noteAt; a source line."""
     _ka_texts(scene, c, "ductmap", ("title", "stat", "note", "src"))
     c.text(scene, "name", "", LIMITS["ductmap.name"])
 

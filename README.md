@@ -5170,7 +5170,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 {"id": "kyra", "type": "mutamorn", "name": "Kyra", "chip": "Pink eye ba 'to?", "chipAt": "c1", "stop": "Pedia muna, tapos research", "stopAt": "c2", "captions": ["Two weeks old pa lang si Kyra, laging watery ang isang eye niya.", "May muta pa pag-gising, kaya kinabahan ako: pink eye ba 'to?", "Pina-check ko kay pedia: blocked tear duct daw. Tapos nag-research ako."]}
 ```
 
-#### `ductmap`: names it: a name banner, a face diagram whose tear duct fills blue, a plug pops at its end and tears spill down the cheek, a stat chip, a note, a source line (Dad Lessons)
+#### `ductmap`: names it: a name banner, a whole smiling baby with a round close-up of her eye whose tear duct fills blue, a plug pops at its end and tears spill down the cheek, a stat chip, a note, a source line (Dad Lessons)
 
 | Field | Meaning |
 | --- | --- |

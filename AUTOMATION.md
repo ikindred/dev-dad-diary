@@ -88,6 +88,11 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
    them in `template/index.html` (CSS + `BUILD.<type>`), add each to `SELF_PACED` in `build.py`, document each in
    README with a valid `{"id": ...}` example and the owners table. Give every scene a Clawd act (`clawd/acts/`),
    chain two acts when a scene runs over ~8 s. Keep content above y≈1180 where Clawd stands (default `char-*` spot), and leave the caption band (y≈1490–1620) and the bottom guard (below y 1660) clear. The main object of a scene snaps up under its headline on its own.
+   **Illustrations (every series; Kindred rejected the first ep223 `ductmap`, 2026-12-23):** no cropped or partial heads,
+   floating facial features or textbook-style anatomy cutaways. Show a complete, cute doodle baby with a full face; when a
+   body part needs explaining, put a simple close-up in a separate round inset beside her (`ductmap` is the reference).
+   Labels sit outside the drawing with a leader line, never on top of the art or across an outline. If the anatomy can't
+   be drawn cleanly, use an everyday metaphor (a clogged sink for a blocked tear duct). Check this on every frame in step 8.
 7. **Separate review.** A fresh agent that didn't write the episode re-checks every claim against the sources
    (and food safety or prices where relevant). Apply its fixes. Fill `"verified"` (checked, worksIn, sources,
    claims, review with `"by": "subagent"`). A review that can't confirm the hack = no push.
@@ -122,7 +127,7 @@ runner below only backs up the 1:57 PM slot.
    pedia pa rin ang best na kausap" + comment ask + "Follow the diary." balanced Taglish ~50/50, numbers and web addresses in English words ("dot", never "tuldok"),
    45–55 s, `"autoPublish": true`.
    **Sound effects:** run `python3 scripts/sfx_from_beats.py epNNN --write` once the scenes are final (see step 5 above).
-5. **Fresh components**, separate-agent review, tests, `--dry` with no warnings, `scripts/frames.py` and a look at
+5. **Fresh components** (follow the **Illustrations** rule in step 6 above), separate-agent review, tests, `--dry` with no warnings, `scripts/frames.py` and a look at
    every frame — exactly as steps 6–8 above (no Clawd).
 6. Add a line to `state/dl-topics.md`, commit and push to `main`. Report the episode, the parent question it answers
    (and where it was asked), the main sources and the review verdict, or the gate that stopped the run.

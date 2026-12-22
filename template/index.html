@@ -2189,7 +2189,7 @@
       .tdd-ti, .tdc-ti, .tdw-ti, .tdy-ti, .tdt-ti, .tdr-hl { position: absolute; left: 40px; right: 40px; top: 300px; text-align: center; font-size: 76px; white-space: nowrap; font-weight: 800; opacity: 0; }
       .tdd-nm { top: 420px; }
       .tdd-nm span { display: inline-block; padding: 10px 28px; border: 4px solid var(--ink); border-radius: 20px; background: #cfe6f5; font-size: 52px; font-weight: 800; box-shadow: 6px 8px 0 var(--ink); opacity: 0; }
-      .tdd-art { position: absolute; left: 240px; top: 530px; width: 600px; height: 500px; overflow: visible; opacity: 0; }
+      .tdd-art { position: absolute; left: 90px; top: 530px; width: 900px; height: 500px; overflow: visible; opacity: 0; }
       .tdd-stat { top: 1060px; }
       .tdd-stat span { display: inline-block; padding: 10px 28px; border: 4px solid var(--ink); border-radius: 40px; background: var(--amber); font-size: 44px; font-weight: 800; box-shadow: 6px 8px 0 var(--ink); opacity: 0; }
       .tdd-note { top: 1170px; }
@@ -15354,7 +15354,7 @@ __AUDIO__
       }
 
       // ---------- Dad Lesson #23 (ep223, blocked tear duct / luha at muta): a smiling baby with a tear rolling down her cheek, a dad
-      // holding the baby by a sunrise window, a face diagram whose tear duct fills and plugs so tears spill over, three cleaning steps
+      // holding the baby by a sunrise window, a whole baby with a round close-up whose tear duct fills and plugs so tears spill over, three cleaning steps
       // on a dashed path, an "optional" badge over a swab and an eye, a twelve-month track, an eye-chart board of tiers, teardrop
       // sources, a dad dabbing the baby's eye with cotton while hearts float ----------
       {
@@ -15429,29 +15429,41 @@ __AUDIO__
           if (sc.stop) pill(box, "tdm-stop", "🩺 " + sc.stop, sa, "slam");
         };
 
-        // ductmap: the name banner at nameAt; a face diagram (eye, nose, the tear duct from the eye's inner corner to the nose); the duct
-        // fills blue from 0.6 s over 1.2 s; a coral plug pops at the duct's end at plugAt; from then tears spill over the lower lid and
-        // roll down the cheek every 1.4 s (idle); labels; a stat chip at statAt; a note at noteAt; a source line
+        // ductmap: the name banner at nameAt; a whole smiling baby girl (bow, swaddle) with a ring on one eye, and a round close-up
+        // beside her (eye, button nose, the tear duct between them); the duct fills blue from 0.6 s over 1.2 s; a coral plug pops at the
+        // duct's end at plugAt; from then tears roll down the cheek every 1.4 s (idle), in the close-up and on the baby; labels sit
+        // outside the art with leader lines; a stat chip at statAt; a note at noteAt; a source line
         BUILD.ductmap = (sc, box, t) => {
           const L = sc.end - t, pa = t + (sc.plugAt ?? 1.9);
           if (sc.title) title(box, "tdd-ti", sc.title, t);
           pill(box, "tdd-nm", sc.name, t + (sc.nameAt ?? 0.4), "slam");
-          const duct = "M50 44 Q57 54 59 74";
-          box.insertAdjacentHTML("beforeend", '<svg class="tdd-art" viewBox="0 0 120 100">'
-            + '<path d="M8 100 Q4 40 20 18 Q40 -4 76 4 Q112 14 114 54 Q114 86 100 100 Z" fill="' + SK + '"' + S(2) + '/>'
-            + '<path d="M14 26 Q30 16 50 24" fill="none"' + S(2.2) + '/>' + eye(34, 40, 30)
-            + '<path d="M64 30 Q68 56 72 70 Q74 78 66 80 Q60 81 57 78" fill="none"' + S(2) + '/>'
-            + '<path d="' + duct + '" fill="none" stroke="' + K + '" stroke-width="7.6" stroke-linecap="round"/><path d="' + duct + '" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>'
-            + '<path class="tdd-fl" d="' + duct + '" fill="none" stroke="' + BL + '" stroke-width="4.4" stroke-linecap="round"/>'
-            + '<g class="tdd-pg"><circle cx="59" cy="73" r="5" fill="' + CO + '"' + S(1.4) + '/><path d="M56.6 70.6 l4.8 4.8 M61.4 70.6 l-4.8 4.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></g>'
-            + '<path d="M26 47 q-2 14 -4 26" fill="none" stroke="' + BL + '" stroke-width="2.4" stroke-linecap="round" class="tdd-wt"/>' + tear(28, 50, 1.2, "tdd-ov")
-            + '<g font-family="Shantell Sans" font-size="7.4" font-weight="800" fill="' + DB + '"><text x="20" y="16">mata</text><text x="78" y="72">ilong</text><text x="6" y="84">umaapaw</text></g>'
-            + '<path d="M78 60 Q68 55 58.4 58" fill="none" stroke="' + DB + '" stroke-width="1.2" stroke-dasharray="2 2"/><text x="80" y="58" font-family="Shantell Sans" font-size="7" font-weight="800" fill="' + DB + '">daluyan</text></svg>');
+          const duct = "M124.5 47 Q115 52 114.5 66";
+          const lab = (cls, x, y, anchor, text, line) => '<g class="' + cls + '"><path d="' + line + '" fill="none" stroke="' + DB + '" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 2"/><text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-family="Shantell Sans" font-size="7.4" font-weight="800" fill="' + DB + '">' + text + '</text></g>';
+          box.insertAdjacentHTML("beforeend", '<svg class="tdd-art" viewBox="0 0 180 100"><defs><clipPath id="tdd-cp"><circle cx="134" cy="51" r="34"/></clipPath></defs>'
+            + '<path d="M10 100 Q10 74 44 72 Q78 74 78 100 Z" fill="' + LV + '"' + S(1.8) + '/><path d="M22 86 q22 -9 44 0" fill="none" stroke="#9b8fd0" stroke-width="1.5" stroke-linecap="round"/>'
+            + '<circle cx="14.5" cy="46" r="4.6" fill="' + SK + '"' + S(1.6) + '/><circle cx="73.5" cy="46" r="4.6" fill="' + SK + '"' + S(1.6) + '/>'
+            + oface(44, 44, 30) + '<path d="M44 14 q-7 3 -3 8 q4 3 6 -1" fill="none"' + S(1.6) + '/><path d="M42 49 q2 2 4 0" fill="none"' + S(1.3) + '/>'
+            + tear(56.5, 49, 0.6, "tdd-bt")
+            + '<path d="M61 37.6 L112 25.6 M59.5 47.8 L108 73.3" fill="none" stroke="' + K + '" stroke-width="1.1" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="54.8" cy="42.2" r="7.4" fill="none"' + S(1.4) + '/>'
+            + '<g class="tdd-in"><circle cx="134" cy="51" r="34" fill="' + SK + '"/><g clip-path="url(#tdd-cp)">'
+            + '<circle cx="152" cy="74" r="10" fill="#f6b8b0" opacity=".6"/><path d="M129 31 Q143 22 158 31" fill="none"' + S(2.4) + '/>'
+            + eye(143, 46, 36, "", '<circle cx="146" cy="43" r="2" fill="#fff"/>') + '<path d="M158.5 41 l4.6 -3" fill="none"' + S(1.6) + '/>'
+            + '<path d="M103 66 Q103 78 112 76 Q121 78 120.5 69" fill="none"' + S(2.2) + '/>'
+            + '<path d="' + duct + '" fill="none" stroke="' + K + '" stroke-width="8" stroke-linecap="round"/><path d="' + duct + '" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
+            + '<path class="tdd-fl" d="' + duct + '" fill="none" stroke="' + BL + '" stroke-width="5" stroke-linecap="round"/>'
+            + '<path d="M141 55 q1 9 -1 19" fill="none" stroke="' + BL + '" stroke-width="2.6" stroke-linecap="round" class="tdd-wt"/>' + tear(140.6, 58, 1, "tdd-ov") + '</g>'
+            + '<circle cx="134" cy="51" r="34" fill="none"' + S(2.2) + '/>'
+            + '<g class="tdd-pg"><circle cx="114.5" cy="66" r="4.8" fill="' + CO + '"' + S(1.4) + '/><path d="M112.3 63.8 l4.4 4.4 M116.7 63.8 l-4.4 4.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></g></g>'
+            + lab("tdd-l1", 118, 10, "middle", "daluyan ng luha", "M117 13 L118 46")
+            + lab("tdd-l2", 105, 97, "middle", "barado", "M108 90 L112.6 73")
+            + lab("tdd-l3", 154, 97, "middle", "umaapaw", "M151 90 L143 77") + '</svg>');
           const art = part(box, "tdd-art"); tl.fromTo(art, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.3);
           tl.fromTo(art.querySelector(".tdd-fl"), { strokeDasharray: 40, strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 1.2, ease: "power1.inOut", ...NO }, t + 0.6);
-          const pg = art.querySelector(".tdd-pg"); tl.set(pg, { opacity: 0 }, t); tl.fromTo(pg, { opacity: 0, scale: 0.2, svgOrigin: "59 73" }, { opacity: 1, scale: 1, svgOrigin: "59 73", duration: 0.35, ease: "back.out(2.4)", ...NO }, pa);
-          const wt = art.querySelector(".tdd-wt"); tl.set(wt, { opacity: 0 }, t); tl.to(wt, { opacity: 0.7, duration: 0.4, ...NO }, pa + 0.4);
-          const ov = art.querySelector(".tdd-ov"); tl.set(ov, { opacity: 0 }, t); roll(ov, pa + 0.4, sc.end, 1.4, 24);
+          const pg = art.querySelector(".tdd-pg"); tl.set(pg, { opacity: 0 }, t); tl.fromTo(pg, { opacity: 0, scale: 0.2, svgOrigin: "114.5 66" }, { opacity: 1, scale: 1, svgOrigin: "114.5 66", duration: 0.35, ease: "back.out(2.4)", ...NO }, pa);
+          const show = (cls, at, to = 1) => { const n = art.querySelector(cls); tl.set(n, { opacity: 0 }, t); tl.to(n, { opacity: to, duration: 0.35, ...NO }, at); };
+          show(".tdd-l1", t + 0.8); show(".tdd-l2", pa + 0.1); show(".tdd-l3", pa + 0.6); show(".tdd-wt", pa + 0.4, 0.7);
+          const ov = art.querySelector(".tdd-ov"); tl.set(ov, { opacity: 0 }, t); roll(ov, pa + 0.4, sc.end, 1.4, 16);
+          const bt = art.querySelector(".tdd-bt"); tl.set(bt, { opacity: 0 }, t); roll(bt, pa + 0.4, sc.end, 1.4, 14);
           if (sc.stat) pill(box, "tdd-stat", "👶 " + sc.stat, t + (sc.statAt ?? L * 0.35), "slam");
           if (sc.note) pill(box, "tdd-note", "👀 " + sc.note, t + (sc.noteAt ?? L * 0.85), "slam");
           if (sc.src) src(box, "tdd-src", sc.src, t + (sc.noteAt ?? L * 0.85) + 0.4);
