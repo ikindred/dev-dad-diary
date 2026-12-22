@@ -591,6 +591,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep132 (#32, Claude on CarPlay: the client concern talked through in traffic, a doc, the grocery list) | `cpjam`, `cpdash`, `cpask`, `cpdoc`, `cppark` |
 | ep133 (#33, "Scam ba 'to?": screenshot the parcel text, ask Claude for the red flags) | `scamq`, `shotguard`, `redask`, `flagpins`, `antiscam` |
 | ep134 (#34, the 9 PM client contract: one PDF, a summary with page numbers) | `ctrfirst`, `pdfpick`, `clauseask`, `pagecite`, `askclient` |
+| ep135 (#35, palengke run: voice mode as a hands-free checklist) | `plkq`, `plkwave`, `plkplan`, `plkstall`, `plkleft` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3054,6 +3055,80 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "client", "type": "askclient", "head": "Bago *pumirma*", "qs": ["What counts as one revision?", "Who owns the source files?"],
  "warns": ["⚠️ Claude can make mistakes", "⚖️ Big contract? Ask a lawyer"], "captions": ["Ask first.", "Careful."]}
+```
+
+#### `plkq`: the question hook with the result on screen; a palengke checklist card whose rows pop and tick, a basket, a coral "still missing" pill, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 26 characters (`*teal*`, `_coral_`). |
+| `title` | Optional card header, up to 18 (default "Palengke list"). |
+| `rows` | 3 to 5 `{"text": up to 16, "done": true/false, "at"}` (itemAt 0.5, 0.4); a done row ticks green 0.25 s later and strikes through, a missing row's box turns coral. |
+| `left`, `leftAt` | The coral pill, up to 24 characters (L × 0.55). |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 characters (L × 0.8). |
+
+```json
+{"id": "hook", "type": "plkq", "head": "Pauwi na, *walang sitaw?*", "rows": [{"text": "Kangkong", "done": true}, {"text": "Kamatis", "done": true}, {"text": "Sitaw", "done": false}],
+ "left": "Kulang pa: sitaw", "stamp": "HANDS-FREE", "captions": ["The question.", "The fix."]}
+```
+
+#### `plkwave`: mic vs sound wave; a phone message box with both icons, a finger taps the sound wave and a voice orb grows and pulses, two label cards, a note and a plan chip
+
+| Field | Meaning |
+| --- | --- |
+| `labels` | Exactly 2 labels up to 26 characters: the mic first (gray, pops at 0.6 s or its `at`), then the sound wave (teal, pops with the tap). |
+| `tapAt` | When the finger taps the sound wave icon (L × 0.35); the orb pulses once a second from `tapAt` + 0.6 (a hum). |
+| `chip`, `chipAt` | Optional amber chip, up to 26 characters (`tapAt` + 1.0). |
+| `note`, `noteAt` | Optional dashed note, up to 48 characters (wraps) (`tapAt` + 1.4). |
+
+```json
+{"id": "wave", "type": "plkwave", "labels": ["Mic = dictation (text)", "Sound wave = voice mode"], "chip": "Claude app · Free plan",
+ "note": "Tagalog: sa Settings (beta)", "captions": ["The icon.", "Hands-free."]}
+```
+
+#### `plkplan`: tonight's plan; a moon tag, a dad speech bubble where the spoken prompt types in, a Claude list card whose items pop in two columns, a sample label
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Optional moon tag, up to 14 characters (default "Tonight"). |
+| `prompt` | 3 to 5 lines, up to 30 characters each (strings or `{"text", "at"}`; itemAt 0.5, 0.45); each types in min(1.4, 0.045 × length) s. |
+| `title` | Optional list card header, up to 18 (default "Your list"). |
+| `items` | 4 to 8 `{"icon", "text": up to 14, "at"}` (itemAt L × 0.5, 0.35); the card rises 0.3 s before the first. |
+| `sample` | Optional label on the card, up to 16 (default "Sample list"). |
+
+```json
+{"id": "plan", "type": "plkplan", "tag": "Mamayang gabi", "prompt": ["Be my palengke checklist for", "sinigang na baboy for two.", "Keep it short."],
+ "items": [{"icon": "🍖", "text": "Pork ribs"}, {"icon": "🥬", "text": "Kangkong"}, {"icon": "🍅", "text": "Kamatis"}, {"icon": "🥚", "text": "Eggs"}],
+ "captions": ["The prompt.", "The list."]}
+```
+
+#### `plkstall`: at the stall; a striped awning over a produce counter and a basket, each pick's speech bubble pops, the item drops into the basket and ticks on the side checklist, Claude's reply, a tip
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Optional line on top, up to 24 characters. |
+| `picks` | 2 to 3 `{"icon", "text": up to 12, "say": up to 20, "at"}` (itemAt 0.6, 0.6); the item falls into the basket at `at` + 0.5 (0.45 s, a plop) and its row ticks at `at` + 0.95. |
+| `reply`, `replyAt` | Claude's reply bubble under the checklist, up to 30 characters (L × 0.7). |
+| `tip`, `tipAt` | Optional amber tip, up to 28 characters (L × 0.85). |
+
+```json
+{"id": "stall", "type": "plkstall", "head": "Sa palengke, *same chat*", "picks": [{"icon": "🥬", "text": "Kangkong", "say": "Kangkong, done."}, {"icon": "🍅", "text": "Kamatis", "say": "Kamatis, done."}],
+ "reply": "Got it. 6 left, next: sibuyas.", "tip": "Maingay? Push-to-talk", "captions": ["Each pick.", "The reply."]}
+```
+
+#### `plkleft`: before you leave; a Voice/Text switch flips, the question types into the message box, a reply card pops the missing items in coral, warning banners
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Optional line on top, up to 24 characters. |
+| `switchAt` | When the knob slides to Text (0.8); the question types in from `switchAt` + 0.5 for min(1.6, 0.05 × length) s, then send pulses. |
+| `ask` | The typed question, up to 28 characters. |
+| `title`, `missing` | Optional card header, up to 18 (default "Still missing:"), and 1 to 3 items up to 14 (0.5 s after send, 0.35 s apart, or their `at`). |
+| `warns` | 1 to 2 banners up to 30 characters (itemAt L × 0.6, 0.3); the second is coral. |
+
+```json
+{"id": "left", "type": "plkleft", "head": "Bago *umuwi*", "ask": "What's still missing?", "missing": ["Sitaw", "Eggs"],
+ "warns": ["⚠️ Silipin pa rin ang basket", "🎙️ Voice counts toward usage"], "captions": ["Switch to text.", "Check."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

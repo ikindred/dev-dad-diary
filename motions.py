@@ -1175,6 +1175,19 @@ SOUND_MOTIONS = {
                  M("draw", "highlight", lambda s, L: (num(s, "openAt", L * 0.45) + 0.8, num(s, "openAt", L * 0.45) + 1.4))],
     # askclient: the paper plane flies off after send (min(L - 1.0, sendAt) + 0.3, 0.8 s)
     "askclient": [M("scroll", "plane", lambda s, L: (min(L - 1.0, num(s, "sendAt", L * 0.45)) + 0.3, min(L - 1.0, num(s, "sendAt", L * 0.45)) + 1.1))],
+    # ---- ep135 (palengke run with voice mode): plkq, plkwave, plkplan, plkstall, plkleft ----
+    # plkq: rows, ticks, the missing line and the stamp are entrances and beats (no continuous motion)
+    "plkq": [],
+    # plkwave: the voice orb pulses once a second from tapAt + 0.6 to the end (tapAt default L * 0.35)
+    "plkwave": [M("wave", "orb", lambda s, L: (num(s, "tapAt", L * 0.35) + 0.6, L - 0.2, 1.0))],
+    # plkplan: each prompt line types in at its beat (itemAt 0.5, 0.45; min(1.4, 0.045 * length) s)
+    "plkplan": [M("typing", "prompt", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                    for a, x in zip(_item_ats(s, L, "prompt", 0.5, 0.45), items(s, "prompt"))])],
+    # plkstall: each pick drops into the basket 0.5 s after its bubble (itemAt 0.6, 0.6; 0.45 s fall)
+    "plkstall": [M("drop", "basket", lambda s, L: [(a + 0.5, a + 0.95) for a in _item_ats(s, L, "picks", 0.6, 0.6)])],
+    # plkleft: the question types into the box after the switch (switchAt + 0.5, default 0.8; min(1.6, 0.05 * length) s)
+    "plkleft": [M("typing", "ask", lambda s, L: (num(s, "switchAt", 0.8) + 0.5, num(s, "switchAt", 0.8) + 0.5 + min(1.6, 0.05 * len(str(s.get("ask") or ""))),
+                                                 len(str(s.get("ask") or ""))))],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

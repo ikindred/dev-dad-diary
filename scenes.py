@@ -67,6 +67,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "cpjam", "cpdash", "cpask", "cpdoc", "cppark",
                "scamq", "shotguard", "redask", "flagpins", "antiscam",
                "ctrfirst", "pdfpick", "clauseask", "pagecite", "askclient",
+               "plkq", "plkwave", "plkplan", "plkstall", "plkleft",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -440,6 +441,11 @@ REQUIRED = {
     "clauseask": ["prompt", "tags"],
     "pagecite": ["rows", "clause"],
     "askclient": ["head", "qs", "warns"],
+    "plkq": ["head", "rows", "left"],
+    "plkwave": ["labels"],
+    "plkplan": ["prompt", "items"],
+    "plkstall": ["picks", "reply"],
+    "plkleft": ["ask", "missing"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -563,6 +569,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "pdfpick.menu": (2, 4), "pdfpick.item": 10, "pdfpick.pick": 10, "pdfpick.file": 18, "pdfpick.size": 12, "pdfpick.chip": 26, "pdfpick.note": (1, 2), "pdfpick.nline": 18,
     "clauseask.file": 18, "clauseask.prompt": (3, 6), "clauseask.line": 34, "clauseask.tags": (3, 5), "clauseask.tag": 12, "clauseask.icon": 4,
     "pagecite.tag": 16, "pagecite.rows": (2, 3), "pagecite.row": 20, "pagecite.page": 6, "pagecite.of": 14, "pagecite.clause": 60, "pagecite.tip": 30,
+    "plkq.head": 26, "plkq.title": 18, "plkq.rows": (3, 5), "plkq.row": 16, "plkq.left": 24, "plkq.stamp": 18,
+    "plkwave.labels": (2, 2), "plkwave.label": 26, "plkwave.chip": 26, "plkwave.note": 48,
+    "plkplan.tag": 14, "plkplan.prompt": (3, 5), "plkplan.line": 30, "plkplan.title": 18, "plkplan.items": (4, 8), "plkplan.item": 14, "plkplan.icon": 4, "plkplan.sample": 16,
+    "plkstall.head": 24, "plkstall.picks": (2, 3), "plkstall.say": 20, "plkstall.text": 12, "plkstall.icon": 4, "plkstall.reply": 30, "plkstall.tip": 28,
+    "plkleft.head": 24, "plkleft.ask": 28, "plkleft.title": 18, "plkleft.missing": (1, 3), "plkleft.item": 14, "plkleft.warns": (1, 2), "plkleft.warn": 30,
     "askclient.head": 24, "askclient.to": 16, "askclient.qs": (2, 3), "askclient.q": 30, "askclient.send": 12, "askclient.warns": (1, 2), "askclient.warn": 30,
     "cppark.rule": 22, "cppark.law": 28, "cppark.chat": 14, "cppark.doc": 22, "cppark.check": 12, "cppark.send": 12, "cppark.home": 22,
     "soloclick.line": 30, "soloclick.clicks": (2, 6), "soloclick.sheet": 18,
@@ -4589,6 +4600,69 @@ def check_askclient(scene, c):
     _line_items(c, scene, "warns", LIMITS["askclient.warns"], LIMITS["askclient.warn"])
 
 
+# ---------- AI Dad Hack #35 (ep135, palengke run with voice mode as a hands-free checklist): plkq, plkwave, plkplan, plkstall, plkleft ----------
+def check_plkq(scene, c):
+    """The question hook with the result on screen: the head question; a palengke checklist card (title) whose rows
+    (rows, 3 to 5, {"text", "done", "at"}) pop in, done rows ticked and struck through; a coral "still missing" line
+    (left, leftAt) and an optional stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["plkq.head"])
+    c.text(scene, "title", "", LIMITS["plkq.title"], required=False)
+    for i, item in enumerate(c.entries(scene, "rows", "", LIMITS["plkq.rows"])):
+        if not isinstance(item, dict):
+            c.error(f"rows[{i}]", 'must be {"text", "done": true or false, "at"}')
+            continue
+        c.text(item, "text", f"rows[{i}].", LIMITS["plkq.row"])
+        if "done" in item and not isinstance(item["done"], bool):
+            c.error(f"rows[{i}].done", "must be true or false")
+    c.text(scene, "left", "", LIMITS["plkq.left"])
+    c.text(scene, "stamp", "", LIMITS["plkq.stamp"], required=False)
+
+
+def check_plkwave(scene, c):
+    """Mic vs sound wave: a phone's message box with the mic and the sound wave icon; a finger taps the sound wave
+    (tapAt) and it grows into a pulsing voice orb; two label cards (labels, exactly 2: the mic first, then the sound
+    wave); an optional amber plan chip (chip, chipAt) and a note (note, noteAt)."""
+    _line_items(c, scene, "labels", LIMITS["plkwave.labels"], LIMITS["plkwave.label"])
+    c.text(scene, "chip", "", LIMITS["plkwave.chip"], required=False)
+    c.text(scene, "note", "", LIMITS["plkwave.note"], required=False)
+
+
+def check_plkplan(scene, c):
+    """Tonight's plan: a moon tag (tag); a dad speech bubble where the spoken prompt (prompt, 3 to 5 lines) types in;
+    a Claude list card (title) whose items (items, 4 to 8, {"icon", "text", "at"}) pop in two columns; a sample label."""
+    c.text(scene, "tag", "", LIMITS["plkplan.tag"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["plkplan.prompt"], LIMITS["plkplan.line"])
+    c.text(scene, "title", "", LIMITS["plkplan.title"], required=False)
+    _icon_items(c, scene, "items", LIMITS["plkplan.items"], "text", LIMITS["plkplan.item"], LIMITS["plkplan.icon"])
+    c.text(scene, "sample", "", LIMITS["plkplan.sample"], required=False)
+
+
+def check_plkstall(scene, c):
+    """At the stall: the head line; a striped palengke awning over a basket; for each pick (picks, 2 to 3,
+    {"icon", "text", "say", "at"}) a speech bubble pops with what dad says, the item drops into the basket and its row on
+    the side list ticks; Claude's reply bubble (reply, replyAt); an amber tip (tip, tipAt)."""
+    c.text(scene, "head", "", LIMITS["plkstall.head"], required=False)
+    for i, item in enumerate(c.entries(scene, "picks", "", LIMITS["plkstall.picks"])):
+        if not isinstance(item, dict):
+            c.error(f"picks[{i}]", 'must be {"icon", "text", "say", "at"}')
+            continue
+        c.text(item, "text", f"picks[{i}].", LIMITS["plkstall.text"])
+        c.text(item, "say", f"picks[{i}].", LIMITS["plkstall.say"])
+        c.text(item, "icon", f"picks[{i}].", LIMITS["plkstall.icon"], required=False)
+    c.text(scene, "reply", "", LIMITS["plkstall.reply"])
+    c.text(scene, "tip", "", LIMITS["plkstall.tip"], required=False)
+
+
+def check_plkleft(scene, c):
+    """Before you leave: the head line; a voice-to-text switch flips (switchAt); the question (ask) types into the
+    message box; a reply card (title) pops the missing items (missing, 1 to 3) in coral; warning banners (warns, 1 to 2)."""
+    c.text(scene, "head", "", LIMITS["plkleft.head"], required=False)
+    c.text(scene, "ask", "", LIMITS["plkleft.ask"])
+    c.text(scene, "title", "", LIMITS["plkleft.title"], required=False)
+    _line_items(c, scene, "missing", LIMITS["plkleft.missing"], LIMITS["plkleft.item"])
+    _line_items(c, scene, "warns", LIMITS["plkleft.warns"], LIMITS["plkleft.warn"])
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -5596,6 +5670,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "cpjam": check_cpjam, "cpdash": check_cpdash, "cpask": check_cpask, "cpdoc": check_cpdoc, "cppark": check_cppark,
           "scamq": check_scamq, "shotguard": check_shotguard, "redask": check_redask, "flagpins": check_flagpins, "antiscam": check_antiscam,
           "ctrfirst": check_ctrfirst, "pdfpick": check_pdfpick, "clauseask": check_clauseask, "pagecite": check_pagecite, "askclient": check_askclient,
+          "plkq": check_plkq, "plkwave": check_plkwave, "plkplan": check_plkplan, "plkstall": check_plkstall, "plkleft": check_plkleft,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

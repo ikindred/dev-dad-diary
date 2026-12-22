@@ -1,0 +1,605 @@
+{
+  "number": 135,
+  "title": "AI Dad Hack #35: Laging may nakakalimutan sa palengke? Claude voice mode as a hands-free checklist",
+  "series": "adh",
+  "seriesNumber": 35,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Hands-free *palengke list*",
+    "note": "Claude voice mode, Free plan"
+  },
+  "caption": "Pauwi ka na galing palengke, tsaka mo lang naalala na wala kang sitaw? Ginawa kong hands-free checklist ang voice mode sa Claude app (Free plan, sound wave icon): \"kangkong, done\" lang, at sasabihin niya ang kulang pa. Silipin pa rin ang basket.\n\nPrompt:\n\"Be my palengke checklist for sinigang na baboy for two. Add eggs. When I say an item is done, tick it and tell me what's left. Keep it short.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "plkq",
+      "head": "Pauwi na, *walang sitaw?*",
+      "title": "Palengke list",
+      "rows": [
+        {
+          "text": "Kangkong",
+          "done": true,
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Kamatis",
+          "done": true,
+          "at": "c0+0.9"
+        },
+        {
+          "text": "Pork ribs",
+          "done": true,
+          "at": "c0+1.4"
+        },
+        {
+          "text": "Sitaw",
+          "done": false,
+          "at": "c0+1.9"
+        },
+        {
+          "text": "Eggs",
+          "done": false,
+          "at": "c0+2.4"
+        }
+      ],
+      "left": "Kulang pa: sitaw, eggs",
+      "leftAt": "c0+3.0",
+      "stamp": "HANDS-FREE",
+      "stampAt": "c1+1.6",
+      "captions": [
+        {
+          "say": "[curious] Pauwi ka na galing palengke, tsaka mo lang naalala na wala kang sitaw?",
+          "show": "Pauwi na, *walang sitaw?*"
+        },
+        {
+          "say": "Ginawa kong hands-free checklist ang voice mode ni Claude.",
+          "show": "Voice mode = *hands-free checklist*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.0"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+3.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "wave",
+      "type": "plkwave",
+      "transition": "fade",
+      "labels": [
+        {
+          "text": "Mic = dictation (text)",
+          "at": "c0+0.6"
+        },
+        "Sound wave = voice mode"
+      ],
+      "tapAt": "c0+3.0",
+      "chip": "Claude app · Free plan",
+      "chipAt": "c1+0.2",
+      "note": "Tagalog: Settings › Voice and dictation (beta)",
+      "noteAt": "c1+2.2",
+      "captions": [
+        {
+          "say": "Sa Claude app, i-tap ang sound wave icon sa tabi ng mic. Ang mic, dictation lang; sa sound wave, sumasagot si Claude nang pasalita.",
+          "show": "Sound wave icon, *hindi ang mic*"
+        },
+        {
+          "say": "Kasama 'to sa Free plan, at hands-free by default: tuloy-tuloy siyang nakikinig, at sumasagot pag huminto ka.",
+          "show": "Free plan · *hands-free* by default"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.0"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+3.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+0.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "plkplan",
+      "transition": "fade",
+      "tag": "Mamayang gabi",
+      "prompt": [
+        {
+          "text": "Be my palengke checklist for",
+          "at": "c0+1.4"
+        },
+        {
+          "text": "sinigang na baboy for two.",
+          "at": "c0+2.9"
+        },
+        {
+          "text": "Add eggs. When I say an item",
+          "at": "c0+4.4"
+        },
+        {
+          "text": "is done, tick it and tell me",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "what's left. Keep it short.",
+          "at": "c1+1.9"
+        }
+      ],
+      "title": "Sinigang list",
+      "items": [
+        {
+          "icon": "🍖",
+          "text": "Pork ribs",
+          "at": "c2+0.2"
+        },
+        {
+          "icon": "🥬",
+          "text": "Kangkong",
+          "at": "c2+0.45"
+        },
+        {
+          "icon": "🍅",
+          "text": "Kamatis",
+          "at": "c2+0.7"
+        },
+        {
+          "icon": "🧅",
+          "text": "Sibuyas",
+          "at": "c2+0.95"
+        },
+        {
+          "icon": "🫛",
+          "text": "Sitaw",
+          "at": "c2+1.2"
+        },
+        {
+          "icon": "⚪",
+          "text": "Labanos",
+          "at": "c2+1.45"
+        },
+        {
+          "icon": "🌶️",
+          "text": "Sili",
+          "at": "c2+1.7"
+        },
+        {
+          "icon": "🥚",
+          "text": "Eggs",
+          "at": "c2+1.95"
+        }
+      ],
+      "sample": "Sample list",
+      "captions": [
+        {
+          "say": "Gabi pa lang, sabihin: be my palengke checklist for sinigang na baboy for two. Add eggs.",
+          "show": "*Palengke checklist* for sinigang"
+        },
+        {
+          "say": "When I say an item is done, tick it and tell me what's left. Keep it short.",
+          "show": "Done? *Tick it, tell me what's left*"
+        },
+        {
+          "say": "Sample list 'to; i-check pa rin sa recipe mo.",
+          "show": "Sample list: *i-check pa rin*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "stall",
+      "type": "plkstall",
+      "transition": "fade",
+      "head": "Sa palengke, *same chat*",
+      "picks": [
+        {
+          "icon": "🥬",
+          "text": "Kangkong",
+          "say": "Kangkong, done.",
+          "at": "c0+4.6"
+        },
+        {
+          "icon": "🍅",
+          "text": "Kamatis",
+          "say": "Kamatis, done.",
+          "at": "c0+6.0"
+        },
+        {
+          "icon": "🍖",
+          "text": "Pork ribs",
+          "say": "Pork ribs, done.",
+          "at": "c1+0.2"
+        }
+      ],
+      "reply": "Got it. 5 left, next: sibuyas.",
+      "replyAt": "c1+1.6",
+      "tip": "Maingay? Push-to-talk",
+      "tipAt": "c1+3.4",
+      "captions": [
+        {
+          "say": "Kinabukasan sa palengke, buksan ang same chat at i-tap ulit ang sound wave. Bawat damputin: kangkong, done.",
+          "show": "Same chat · *“Kangkong, done.”*"
+        },
+        {
+          "say": "Sasagot siya kung ilan pa ang kulang. Maingay sa palengke? Gamitin ang push-to-talk.",
+          "show": "Maingay? *Push-to-talk*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.6"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+4.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "left",
+      "type": "plkleft",
+      "transition": "fade",
+      "head": "Bago *umuwi*",
+      "switchAt": "c0+1.6",
+      "ask": "What's still missing?",
+      "title": "Still missing:",
+      "missing": [
+        "Sitaw",
+        "Eggs"
+      ],
+      "warns": [
+        {
+          "text": "⚠️ Silipin pa rin ang basket",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "🎙️ Voice counts toward usage",
+          "at": "c1+3.2"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Bago umuwi, mag-switch sa text sa same chat at i-type: what's still missing? Dala pa rin ang context.",
+          "show": "Text, same chat: *what's still missing?*"
+        },
+        {
+          "say": "Pwedeng magkamali si Claude, kaya silipin pa rin ang basket. At counted sa usage limits ang voice.",
+          "show": "Silipin ang basket · voice = *usage*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+1.6"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+0.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt is in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment what you always forget."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Prompt is in the caption.",
+          "show": "Prompt is in the caption."
+        },
+        {
+          "say": "Comment: anong ingredient ang lagi mong nakakalimutan sa palengke?",
+          "show": "*Comment: ano'ng lagi mong nakakalimutan?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-22",
+    "worksIn": "Claude app on iOS or Android, every plan including Free: tap the sound wave icon next to the microphone icon in the message box to start voice mode (the mic is dictation, which turns speech into text; in voice mode Claude talks back). Hands-free is the default (Claude listens continuously and responds to natural pauses); push-to-talk for noisy places. The prompt and the list live in the chat: the transcript is saved in chat history, and you can switch between text and voice in the same conversation with the context carried over, so the next day open the same chat, tap the sound wave again and say each item as you pick it up; before leaving switch to text and ask what's still missing. Voice language can be set to Tagalog in Settings > Voice and dictation > Language under Voice mode (beta). Voice conversations count toward usage limits. Claude can make mistakes, so check the basket",
+    "sources": [
+      {
+        "title": "Claude help: Use voice mode (all plans incl. Free on Claude Mobile iOS and Android; tap the sound wave symbol next to the microphone icon; hands-free is the default, Claude listens continuously and responds to natural pauses; push-to-talk if you're in a noisy environment; transcript saved in chat history like a typed chat; switch between text and voice in the same conversation, previous context carries over; Tagalog listed, languages other than English in beta, mobile: Settings > Voice and dictation > Language under Voice mode; voice counts toward usage limits)",
+        "url": "https://support.claude.com/en/articles/11101966-use-voice-mode"
+      },
+      {
+        "title": "Claude help: Use dictation on Claude mobile (microphone icon on the right of the chat input; dictation turns speech into text and Claude replies in text; voice mode is a full spoken conversation)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude pricing (Voice mode: Yes on Free; Free chat on web, desktop and mobile)",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses (Claude can occasionally be incorrect; don't rely on it as a single source of truth)",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "Voice mode is available on every plan including Free in the Claude app for iOS and Android",
+      "On mobile you start it with the sound wave icon next to the microphone icon in the message box; the mic is dictation (speech to text, Claude replies in text), in voice mode Claude talks back",
+      "Hands-free is the default: Claude listens continuously and responds to natural pauses",
+      "Push-to-talk (hold while speaking, release when done) is for noisy places such as a palengke; we don't show where the setting is",
+      "The transcript is saved in the chat; opening the same chat the next day and starting voice mode there keeps the earlier list in context (chat history plus 'switch between text and voice in the same conversation, previous context carries over')",
+      "Switching to text in the same chat and typing 'What's still missing?' uses the same context",
+      "Voice mode lists Tagalog, set in Settings > Voice and dictation > Language under Voice mode; languages other than English are in beta (the spoken lines on screen are English with Filipino food names)",
+      "Voice conversations count toward usage limits",
+      "Acting as a checklist (tick items, say what's left, keep answers short) is a prompt instruction, not a product feature; Claude can make mistakes, so check the basket",
+      "The sinigang list, the reply 'Got it. 5 left, next: sibuyas.' and the missing items are invented samples, labeled Sample list; no recipe or food-safety claim (no cooking or leftovers shown)",
+      "Not claimed: that voice mode keeps running with the screen locked or the app in the background, recognition accuracy, mixed Taglish recognition, speed, ChatGPT support, paid-only voice tasks"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-22",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched Claude help 11101966 (voice mode on all plans incl. Free on iOS and Android; sound wave symbol next to the microphone icon; hands-free default, listens continuously and responds to natural pauses; push-to-talk for noisy environments; transcript saved in chat history; switch between text and voice in the same conversation, context carries over; Tagalog listed, non-English in beta, Settings > Voice and dictation > Language under Voice mode; voice counts toward usage limits), 10065434 (mic = dictation, Claude replies in text; voice mode talks back), claude.com/pricing (Voice mode Yes on Free) and 8525154 (Claude can be incorrect). Nothing overclaimed; screen-locked or background use is not documented and not claimed. Fixes applied: wave line now says Claude answers out loud in voice mode ('sumasagot si Claude nang pasalita'); the Tagalog note gives the exact path 'Settings › Voice and dictation (beta)'; the hook's second line was trimmed to bring narration to about 1,090 characters. Script check passes: Taglish question opener in narration and caption, three actionable takeaways, natural ~50/50 Taglish, no digits or URLs spoken (the '5 left' reply is on screen only), prompt identical in the plan scene, the narration and the caption, caption story 245 characters, comment question then And follow the diary, no next-episode tease, no cooking so no food-safety claim needed."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook.c0+0.4", 0.4],
+    ["pop", "hook.c0+0.9", 0.4],
+    ["pop", "hook.c0+1.4", 0.4],
+    ["pop", "hook.c0+1.9", 0.4],
+    ["pop", "hook.c0+2.4", 0.4],
+    ["ding", "hook.c0+3", 0.3],
+    ["pop", "hook.c0+3", 0.4],
+    ["stamp", "hook.c1+1.6", 0.5],
+    ["pop", "hook.c1+1.6", 0.4],
+    ["whoosh", "wave-0.15", 0.3],
+    ["pop", "wave+0.2", 0.4],
+    ["pop", "wave.c0+0.6", 0.4],
+    ["pop", "wave.c0+3", 0.4],
+    ["hum", "wave.c0+3.6", 0.15],
+    ["hum", "wave.c0+4.6", 0.15],
+    ["hum", "wave.c0+5.6", 0.15],
+    ["hum", "wave.c0+6.6", 0.15],
+    ["hum", "wave.c0+7.6", 0.15],
+    ["hum", "wave.c1+0.02", 0.15],
+    ["ding", "wave.c1+0.2", 0.3],
+    ["pop", "wave.c1+0.2", 0.4],
+    ["hum", "wave.c1+1.02", 0.15],
+    ["hum", "wave.c1+2.02", 0.15],
+    ["ding", "wave.c1+2.2", 0.3],
+    ["hum", "wave.c1+3.02", 0.15],
+    ["hum", "wave.c1+4.02", 0.15],
+    ["hum", "wave.c1+5.02", 0.15],
+    ["hum", "wave.c1+6.02", 0.15],
+    ["whoosh", "plan-0.15", 0.3],
+    ["pop", "plan+0.2", 0.4],
+    ["key", "plan.c0+1.53", 0.45],
+    ["key", "plan.c0+1.64", 0.45],
+    ["key", "plan.c0+1.71", 0.45],
+    ["key", "plan.c0+1.91", 0.45],
+    ["key", "plan.c0+1.98", 0.45],
+    ["key", "plan.c0+2.09", 0.45],
+    ["key", "plan.c0+2.25", 0.45],
+    ["key", "plan.c0+2.36", 0.45],
+    ["key", "plan.c0+2.44", 0.45],
+    ["key", "plan.c0+2.6", 0.45],
+    ["key", "plan.c0+3.03", 0.45],
+    ["key", "plan.c0+3.12", 0.45],
+    ["key", "plan.c0+3.21", 0.45],
+    ["key", "plan.c0+3.41", 0.45],
+    ["key", "plan.c0+3.48", 0.45],
+    ["key", "plan.c0+3.57", 0.45],
+    ["key", "plan.c0+3.74", 0.45],
+    ["key", "plan.c0+3.84", 0.45],
+    ["key", "plan.c0+3.93", 0.45],
+    ["pop", "plan.c0+4.4", 0.4],
+    ["key", "plan.c0+4.54", 0.45],
+    ["key", "plan.c0+4.62", 0.45],
+    ["key", "plan.c0+4.72", 0.45],
+    ["key", "plan.c0+4.91", 0.45],
+    ["key", "plan.c0+4.98", 0.45],
+    ["key", "plan.c0+5.08", 0.45],
+    ["key", "plan.c0+5.24", 0.45],
+    ["key", "plan.c0+5.35", 0.45],
+    ["key", "plan.c0+5.43", 0.45],
+    ["key", "plan.c0+5.63", 0.45],
+    ["pop", "plan.c1", 0.4],
+    ["pop", "plan.c1+0.3", 0.4],
+    ["key", "plan.c1+0.43", 0.45],
+    ["key", "plan.c1+0.52", 0.45],
+    ["key", "plan.c1+0.63", 0.45],
+    ["key", "plan.c1+0.8", 0.45],
+    ["key", "plan.c1+0.88", 0.45],
+    ["key", "plan.c1+0.97", 0.45],
+    ["key", "plan.c1+1.14", 0.45],
+    ["key", "plan.c1+1.25", 0.45],
+    ["key", "plan.c1+1.33", 0.45],
+    ["key", "plan.c1+1.52", 0.45],
+    ["key", "plan.c1+2.02", 0.45],
+    ["key", "plan.c1+2.11", 0.45],
+    ["key", "plan.c1+2.21", 0.45],
+    ["key", "plan.c1+2.39", 0.45],
+    ["key", "plan.c1+2.47", 0.45],
+    ["key", "plan.c1+2.54", 0.45],
+    ["key", "plan.c1+2.74", 0.45],
+    ["key", "plan.c1+2.81", 0.45],
+    ["key", "plan.c1+2.89", 0.45],
+    ["key", "plan.c1+3.08", 0.45],
+    ["pop", "plan.c2", 0.4],
+    ["pop", "plan.c2+0.2", 0.4],
+    ["pop", "plan.c2+0.45", 0.4],
+    ["pop", "plan.c2+0.7", 0.4],
+    ["pop", "plan.c2+0.95", 0.4],
+    ["pop", "plan.c2+1.2", 0.4],
+    ["pop", "plan.c2+1.45", 0.4],
+    ["pop", "plan.c2+1.7", 0.4],
+    ["pop", "plan.c2+1.95", 0.4],
+    ["whoosh", "stall-0.15", 0.3],
+    ["pop", "stall+0.2", 0.4],
+    ["pop", "stall.c0+4.6", 0.4],
+    ["plop", "stall.c0+5.1", 0.35],
+    ["pop", "stall.c0+6", 0.4],
+    ["plop", "stall.c0+6.5", 0.35],
+    ["pop", "stall.c1+0.2", 0.4],
+    ["plop", "stall.c1+0.7", 0.35],
+    ["pop", "stall.c1+1.6", 0.4],
+    ["pop", "stall.c1+3.4", 0.4],
+    ["whoosh", "left-0.15", 0.3],
+    ["pop", "left+0.2", 0.4],
+    ["pop", "left.c0+1.6", 0.4],
+    ["key", "left.c0+2.15", 0.45],
+    ["key", "left.c0+2.27", 0.45],
+    ["key", "left.c0+2.35", 0.45],
+    ["key", "left.c0+2.46", 0.45],
+    ["key", "left.c0+2.68", 0.45],
+    ["key", "left.c0+2.8", 0.45],
+    ["key", "left.c0+2.89", 0.45],
+    ["key", "left.c0+3", 0.45],
+    ["key", "left.c0+3.1", 0.45],
+    ["pop", "left.c1+0.4", 0.4],
+    ["pop", "left.c1+3.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}
