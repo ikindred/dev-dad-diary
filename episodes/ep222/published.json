@@ -14,17 +14,11 @@
       "id": "2b8650adf6da42c39450c4eaac5f228a",
       "dueAt": "2026-12-22T07:02:06Z",
       "via": "upload-post"
-    },
-    "youtube": {
-      "id": "3126af08ae6544048f6d5c3460f07218",
-      "dueAt": "2026-12-22T07:04:24Z",
-      "via": "upload-post",
-      "status": "processing"
     }
   },
   "storage_path": "ep222/ep222.mp4",
   "uploaded_at": "2026-12-22T07:00:08+00:00",
   "deleted_at": null,
-  "delete_after": "2026-12-25T07:04:24Z",
+  "delete_after": "2026-12-25T07:02:06Z",
   "thumbnail_path": "ep222/ep222-thumbnail.jpg"
 }

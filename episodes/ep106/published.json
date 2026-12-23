@@ -14,13 +14,13 @@
     },
     "youtube": {
       "id": "db4905aaf7ce4796947af1cdb242085f",
-      "dueAt": "2026-12-23T12:00:00Z",
+      "dueAt": "2026-12-26T09:10:00Z",
       "via": "upload-post"
     }
   },
   "storage_path": "ep106/ep106.mp4",
   "uploaded_at": "2026-12-17T17:39:11+00:00",
   "deleted_at": null,
-  "delete_after": "2026-12-26T12:00:00Z",
+  "delete_after": "2026-12-29T09:10:00Z",
   "thumbnail_path": "ep106/ep106-thumbnail.jpg"
 }
