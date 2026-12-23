@@ -14,11 +14,16 @@
       "id": "4099583793bc49018ab768c14336b7ef",
       "dueAt": "2026-12-23T03:20:33Z",
       "via": "upload-post"
+    },
+    "youtube": {
+      "id": "02cc64b56f454511b030ab9191e2d883",
+      "dueAt": "2026-12-27T09:10:00Z",
+      "via": "upload-post"
     }
   },
   "storage_path": "ep224/ep224.mp4",
-  "uploaded_at": "2026-12-23T03:18:36+00:00",
+  "uploaded_at": "2026-12-23T03:47:05+00:00",
   "deleted_at": null,
-  "delete_after": "2026-12-26T03:20:33Z",
+  "delete_after": "2026-12-30T09:10:00Z",
   "thumbnail_path": "ep224/ep224-thumbnail.jpg"
 }
