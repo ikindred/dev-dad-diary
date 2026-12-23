@@ -598,6 +598,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep133 (#33, "Scam ba 'to?": screenshot the parcel text, ask Claude for the red flags) | `scamq`, `shotguard`, `redask`, `flagpins`, `antiscam` |
 | ep134 (#34, the 9 PM client contract: one PDF, a summary with page numbers) | `ctrfirst`, `pdfpick`, `clauseask`, `pagecite`, `askclient` |
 | ep135 (#35, palengke run: voice mode as a hands-free checklist) | `plkq`, `plkwave`, `plkplan`, `plkstall`, `plkleft` |
+| ep136 (#36, client work at night: Gmail connector, Engineering plugin, Word skill) | `kpq`, `kpconn`, `kpplug`, `kpslash`, `kpdocx` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3138,6 +3139,81 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "left", "type": "plkleft", "head": "Bago *umuwi*", "ask": "What's still missing?", "missing": ["Sitaw", "Eggs"],
  "warns": ["⚠️ Silipin pa rin ang basket", "🎙️ Voice counts toward usage"], "captions": ["Switch to text.", "Check."]}
+```
+
+#### `kpq`: the question hook with the result on screen; a client email card, an arrow, three result tiles that pop, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 26 characters (`*teal*`, `_coral_`). |
+| `from`, `subject`, `ask` | The email card: sender up to 14 (default "Client"), subject up to 28, optional quoted line up to 34. |
+| `outs` | Exactly 3 `{"icon", "text": up to 14, "at"}` result tiles (itemAt 0.7, 0.35); the third is teal. |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 characters (L × 0.8). |
+
+```json
+{"id": "hook", "type": "kpq", "head": "9 PM, *may client pa?*", "subject": "Add online payments?", "ask": "Can you quote by tomorrow?",
+ "outs": [{"icon": "📋", "text": "Ask, summed"}, {"icon": "🧩", "text": "2 options"}, {"icon": "📄", "text": "Proposal.docx"}],
+ "stamp": "1 CHAT, 3 TOOLS", "captions": ["The question.", "The fix."]}
+```
+
+#### `kpconn`: the connector; a Claude chat panel whose + menu opens on Connectors and the app's toggle slides on, a definition card, a wire that draws from Claude to the app, the prompt typed in a speech bubble
+
+| Field | Meaning |
+| --- | --- |
+| `def` | The definition card text, up to 34 characters (wraps). |
+| `app` | Optional app name on the toggle row, up to 12 (default "Gmail"). |
+| `toggleAt` | When the toggle slides on (L × 0.3, at least 1.6 s); the wire draws from `toggleAt` + 0.2 for 0.6 s (a scribble). |
+| `prompt` | 1 to 3 lines up to 34 characters (itemAt L × 0.5, 0.35); each types in min(1.4, 0.045 × length) s. |
+
+```json
+{"id": "conn", "type": "kpconn", "def": "Claude + your apps, like Gmail", "prompt": ["Find my client's latest email", "about payments."],
+ "captions": ["The connector.", "The prompt."]}
+```
+
+#### `kpplug`: the plugin; a Plugins page card whose Add button turns "Added ✓", a box that shakes open and skill chips that fly out of it, a definition banner
+
+| Field | Meaning |
+| --- | --- |
+| `name`, `by`, `desc` | The plugin card: name up to 16 (also the search text), optional by-line up to 28 and description up to 30. |
+| `skills` | 2 to 4 chips up to 16 characters; each flies out of the box at its `at`, else `addAt` + 0.5 + 0.3 × i (0.4 s, a plop). |
+| `addAt` | When Add is pressed (L × 0.4). |
+| `def`, `defAt` | The amber definition banner, up to 40 characters (0.5 s). |
+
+```json
+{"id": "plug", "type": "kpplug", "name": "Engineering", "by": "by Anthropic · Verified", "skills": ["/architecture", "/code-review", "/debug"],
+ "def": "Plugin = bundle ng skills (+ connectors)", "captions": ["The plugin.", "Its skills."]}
+```
+
+#### `kpslash`: the skill; a definition card, "/" typed into the message box opens a skills menu, the first is picked and the prompt types in, an options card with pros and cons and a sample label
+
+| Field | Meaning |
+| --- | --- |
+| `def` | The definition card, up to 34 characters (`*teal*`, `_coral_`). |
+| `menu`, `slashAt`, `pickAt` | Optional 2 to 3 skill names up to 16 (no slash needed); "/" types at `slashAt` (0.8), the menu pops 0.2 s later and the first item is picked at `pickAt` (L × 0.3), shown in teal after the slash. |
+| `prompt` | 1 to 3 lines up to 34 characters (itemAt L × 0.4, 0.3, never before `pickAt` + 0.3); each types in min(1.4, 0.045 × length) s. |
+| `title`, `cardAt` | Optional card header up to 24 (default "Options + trade-offs") and when the card rises (L × 0.65). |
+| `options` | Exactly 2 `{"name": up to 22, "pro": up to 24, "con": up to 24, "at"}` (default `cardAt` + 0.3 + 0.6 × i). |
+| `sample` | Optional label on the card, up to 16 (default "Sample"). |
+
+```json
+{"id": "slash", "type": "kpslash", "def": "Skill = *recipe card ni Claude*", "menu": ["architecture", "code-review"], "prompt": ["Add online payments", "to the booking app."],
+ "options": [{"name": "Hosted payment page", "pro": "Less code to build", "con": "Less design control"}, {"name": "Payment API in-app", "pro": "Full control of the UX", "con": "More dev and testing"}],
+ "captions": ["The skill.", "The options."]}
+```
+
+#### `kpdocx`: the Word file; the prompt types into a speech bubble, a DOCX page whose sections fill in one by one, review checks that tick, a settings note
+
+| Field | Meaning |
+| --- | --- |
+| `prompt` | 1 to 2 lines up to 34 characters (itemAt 0.4, 0.3); each types in min(1.4, 0.045 × length) s. |
+| `file` | Optional file name, up to 22 (default "Proposal.docx"). |
+| `sections` | 3 to 4 headings up to 18 (itemAt L × 0.4, 0.35); each one's bars fill for 0.5 s (a fill). |
+| `checks` | 2 to 3 review checks up to 26 (itemAt L × 0.6, 0.3); each ticks green 0.3 s after it pops. |
+| `note`, `noteAt` | Optional dashed settings note, up to 60 characters (wraps) (L × 0.8). |
+
+```json
+{"id": "docx", "type": "kpdocx", "prompt": ["Make it a one-page proposal in", "Word. Leave the price blank."], "sections": ["1. Scope", "2. Options A / B", "3. Price: ____"],
+ "checks": ["Basahin ang buong doc", "Ikaw ang magse-send"], "note": "Settings › Capabilities: file creation ON", "captions": ["The file.", "Check it."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

@@ -1,0 +1,587 @@
+{
+  "number": 136,
+  "title": "AI Dad Hack #36: May client request pa sa gabi? Claude connector, plugin and skills for client work",
+  "series": "adh",
+  "seriesNumber": 36,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Client request, *1 chat*",
+    "note": "Connector + plugin + skill, Free plan"
+  },
+  "caption": "Nine PM na, tulog na si Kyra, may client request pa para bukas? Isang chat sa claude.ai (Free plan, web o desktop app): Gmail connector para sa email, Engineering plugin para sa /architecture skill, at Word skill para sa proposal. Ikaw pa rin ang magbabasa at magse-send.\n\nPrompt:\n\"Find my client's latest email about payments. What exactly are they asking? Then: /architecture Add online payments to the booking app. Compare two options. Then: Make it a one-page proposal in Word. Leave the price blank.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kpq",
+      "head": "9 PM, *may client pa?*",
+      "from": "Client",
+      "subject": "Add online payments?",
+      "ask": "Can you quote by tomorrow?",
+      "outs": [
+        {
+          "icon": "📋",
+          "text": "Ask, summed",
+          "at": "c0+0.5"
+        },
+        {
+          "icon": "🧩",
+          "text": "2 options",
+          "at": "c0+1.1"
+        },
+        {
+          "icon": "📄",
+          "text": "Proposal.docx",
+          "at": "c0+1.7"
+        }
+      ],
+      "stamp": "1 CHAT, 3 TOOLS",
+      "stampAt": "c1+1.2",
+      "captions": [
+        {
+          "say": "[curious] Nine PM na, tulog na si Kyra, pero may client request pa para bukas?",
+          "show": "9 PM, tulog si Kyra, may *client request* pa?"
+        },
+        {
+          "say": "Isang chat lang: connector, plugin at skill ni Claude. Free plan, sa claude dot ai.",
+          "show": "Connector + plugin + skill · *Free plan*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+1.7"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+1.7",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "conn",
+      "type": "kpconn",
+      "transition": "fade",
+      "def": "Claude + your apps, like Gmail",
+      "app": "Gmail",
+      "toggleAt": "c0+3.6",
+      "prompt": [
+        {
+          "text": "Find my client's latest email",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "about payments. What exactly",
+          "at": "c1+1.6"
+        },
+        {
+          "text": "are they asking?",
+          "at": "c1+3.0"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Una, connector: tulay ni Claude sa apps mo. Unang beses, mag-sign in sa Google. Tapos sa chat, i-click ang plus, Connectors, i-on ang Gmail.",
+          "show": "Connector = *tulay sa apps mo*"
+        },
+        {
+          "say": "Find my client's latest email about payments. What exactly are they asking?",
+          "show": "*Find my client's latest email…*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.6"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "plug",
+      "type": "kpplug",
+      "transition": "fade",
+      "name": "Engineering",
+      "by": "by Anthropic · Verified",
+      "desc": "Standups, code review, docs",
+      "skills": [
+        "/architecture",
+        "/code-review",
+        "/debug",
+        "/documentation"
+      ],
+      "def": "Plugin = bundle ng skills (+ connectors)",
+      "defAt": "c0+0.6",
+      "addAt": "c0+3.8",
+      "captions": [
+        {
+          "say": "Pangalawa, plugin: bundle ng skills. Sa Plugins page, i-add ang Engineering plugin ng Anthropic.",
+          "show": "Plugin = *bundle ng skills*"
+        },
+        {
+          "say": "Kasama na ang architecture, code review at debug.",
+          "show": "/architecture · /code-review · /debug"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.8"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+3.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "slash",
+      "type": "kpslash",
+      "transition": "fade",
+      "def": "Skill = *recipe card ni Claude*",
+      "menu": [
+        "architecture",
+        "code-review",
+        "debug"
+      ],
+      "slashAt": "c0+3.6",
+      "pickAt": "c0+4.6",
+      "prompt": [
+        {
+          "text": "Add online payments",
+          "at": "c1+0.9"
+        },
+        {
+          "text": "to the booking app.",
+          "at": "c1+2.0"
+        },
+        {
+          "text": "Compare two options.",
+          "at": "c1+3.0"
+        }
+      ],
+      "title": "Options + trade-offs",
+      "cardAt": "c1+4.2",
+      "options": [
+        {
+          "name": "Hosted payment page",
+          "pro": "Less code to build",
+          "con": "Less design control"
+        },
+        {
+          "name": "Payment API in-app",
+          "pro": "Full control of the UX",
+          "con": "More dev and testing"
+        }
+      ],
+      "sample": "Sample",
+      "captions": [
+        {
+          "say": "Ang skill, parang recipe card ni Claude na binubuksan lang kapag kailangan. I-type ang slash.",
+          "show": "Skill = *recipe card ni Claude*"
+        },
+        {
+          "say": "Slash architecture: add online payments to the booking app. Compare two options.",
+          "show": "*/architecture* · compare two options"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.6"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+4.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "docx",
+      "type": "kpdocx",
+      "transition": "fade",
+      "prompt": [
+        {
+          "text": "Make it a one-page proposal in",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Word. Leave the price blank.",
+          "at": "c0+4.0"
+        }
+      ],
+      "file": "Proposal.docx",
+      "sections": [
+        {
+          "text": "1. Scope",
+          "at": "c0+5.4"
+        },
+        {
+          "text": "2. Options A / B",
+          "at": "c0+5.9"
+        },
+        {
+          "text": "3. Timeline",
+          "at": "c0+6.4"
+        },
+        {
+          "text": "4. Price: ____",
+          "at": "c0+6.9"
+        }
+      ],
+      "checks": [
+        {
+          "text": "Basahin ang buong doc",
+          "at": "c1+2.4"
+        },
+        {
+          "text": "Presyo: ikaw ang lalagay",
+          "at": "c1+3.4"
+        },
+        {
+          "text": "Ikaw ang magse-send",
+          "at": "c1+4.6"
+        }
+      ],
+      "note": "Settings › Capabilities: Code execution and file creation ON",
+      "noteAt": "c1+0.2",
+      "captions": [
+        {
+          "say": "Huli, built-in na Word skill: make it a one-page proposal in Word. Leave the price blank.",
+          "show": "*Word skill:* one-page proposal"
+        },
+        {
+          "say": "I-on muna sa Settings ang code execution and file creation; kailangan din ito ng plugin skills. Basahin, ikaw ang maglagay ng presyo at magpadala.",
+          "show": "Basahin, *ikaw ang mag-send*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+5.4"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+5.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompts are in the caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment your client task."
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang mga prompt.",
+          "show": "Nasa caption ang mga prompt."
+        },
+        {
+          "say": "Comment: anong client task ang gusto mong ipasa kay Claude?",
+          "show": "*Comment: anong client task ang ipapasa mo?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-23",
+    "worksIn": "Claude on the web (claude.ai) or the Chat tab of the Claude desktop app, every plan including Free; on a laptop, not shown on the phone (the Plugins page is documented for web and desktop only; queue row K2, client work, like F2's desktop episode). Gmail connector: available for all users on Claude and Claude Desktop; authenticate with Google the first time, then in a chat click +, hover Connectors and toggle Gmail on; Claude can search and read emails and draft (send, reply and forward ask for approval outside Auto mode). Engineering plugin by Anthropic (Verified) from the Plugins page in the sidebar (claude.ai/plugins; older layout Customize > Plugins > Discover), click Add; plugins are on all plans and their skills work in web and desktop chat; type / or click + to see a plugin's skills (architecture, code-review, debug, documentation and more). Built-in Word skill: Settings > Capabilities > Code execution and file creation on (called Create and edit files in the updated layout); Claude uses the Excel, Word, PowerPoint and PDF skills on its own. You read the proposal, fill in the price and send it yourself",
+    "sources": [
+      {
+        "title": "Claude help: Use Google Workspace connectors (Gmail, Calendar, Drive available for all users on Claude and Claude Desktop; click + in the chat, hover Connectors, toggle; search and read emails, draft, send/reply/forward with approval by default outside Auto mode)",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      },
+      {
+        "title": "Claude help: Use connectors to extend Claude's capabilities (web connectors available for all users; first time open the Connectors directory from +, click Connect and follow the authentication prompts; in a chat + or / > Connectors > toggle)",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Claude pricing (Free: Connectors Yes, Skills Yes, Create and edit files with code execution)",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "Claude help: Use plugins in Claude (a plugin bundles skills, connectors and sub-agents; all plans; web chat, Chat tab in Claude Desktop, Cowork; install from the plugins directory with Add; type / or click + to see skills from your plugins)",
+        "url": "https://support.claude.com/en/articles/13837440-use-plugins-in-claude"
+      },
+      {
+        "title": "Claude help: Manage plugins, skills, and connectors from one Plugins page (Customize renamed Plugins, claude.ai/plugins, Free/Pro/Max/Ultra now; web and desktop app)",
+        "url": "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page"
+      },
+      {
+        "title": "Claude plugins directory: Engineering (Anthropic, Verified; skills architecture, code-review, debug, deploy-checklist, documentation, incident-response and more)",
+        "url": "https://claude.com/marketplace/plugins/engineering"
+      },
+      {
+        "title": "Claude help: What are skills? (folders of instructions, scripts and resources loaded when relevant; Anthropic skills for Excel, Word, PowerPoint, PDF used automatically; Free and up)",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "Claude help: Use skills in Claude (Free, Pro, Max, Ultra: Settings > Capabilities > Code execution and file creation; Claude uses the Word skill automatically)",
+        "url": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+      },
+      {
+        "title": "Claude help: Claude is providing incorrect or misleading responses (Claude can occasionally be incorrect)",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "claims": [
+      "A connector links Claude to your apps; the Gmail connector is available for all users (Free included) on Claude and Claude Desktop; turn it on in a chat with + > Connectors (first time: sign in with Google)",
+      "With Gmail connected, Claude can search and read emails in natural language, so 'Find my client's latest email about payments. What exactly are they asking?' works",
+      "A plugin is a bundle of skills (plus connectors and sub-agents); plugins are on all plans and work in web chat and the desktop Chat tab",
+      "The Engineering plugin is made by Anthropic (Verified) and is added from the Plugins page with Add; it includes architecture, code-review and debug skills",
+      "A skill is a folder of instructions Claude loads only when the task needs it ('recipe card' is our metaphor); type / in chat to see and pick skills from your plugins",
+      "/architecture creates or evaluates an architecture decision record: options with trade-offs (the two options shown are an invented sample, labeled Sample)",
+      "Skills, including the plugin's /architecture and the built-in Word skill, need Settings > Capabilities > Code execution and file creation on; available on Free; the Word skill makes a .docx on its own",
+      "The proposal sections and options on screen are invented samples; Claude can make mistakes, so you read it, set the price and send it yourself",
+      "Not claimed: that these work in the mobile app, that Claude sends the email for you, the proposal's quality or speed, payment provider facts, ChatGPT support"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-23",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched Claude help 10166901 (Gmail available for all users on Claude and Claude Desktop; + > Connectors > toggle; authenticate with Google first; search and read emails; send/reply/forward ask for approval outside Auto mode), 11176164 (web connectors for all users; first-time Connect from the directory), claude.com/pricing (Free: Connectors, Skills, create and edit files with code execution), 13837440 (a plugin bundles skills, connectors and sub-agents; all plans; web chat, desktop Chat tab, Cowork; Add; type / or + to see plugin skills), 17740565 (Customize now reads Plugins in the sidebar, claude.ai/plugins, Free to Ultra, web and desktop), the Engineering plugin page and plugin.json (Anthropic, Verified; architecture, code-review, debug, documentation and more, 10 skills), the architecture SKILL.md (ADR with Options Considered, pros and cons, trade-off analysis), 12512176 and 12512180 (skills load when relevant; built-in Word skill used automatically; Free and up; needs Settings > Capabilities > Code execution and file creation). No mobile, sending, speed or quality overclaim; options labeled Sample. Fixes applied: the hook no longer speaks a Tagalog number ('Alas nuwebe' → 'Nine PM na', with Kyra asleep to make the parent problem clear, in the caption too); the CTA line is Tagalog ('Nasa caption ang mga prompt.') for a better 50/50 mix; the Google sign-in on first connect is said in the connector line; the docx note and narration give the documented setting name 'Code execution and file creation' and say plugin skills need it too; 'pag kailangan' → 'kapag kailangan'. Script check passes: Taglish question opener in narration and caption, three takeaways, URL spoken as claude dot ai, narration about 1,040 characters, caption story 271 characters then the exact prompts, comment question then And follow the diary, no tease."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook.c0+0.5", 0.4],
+    ["pop", "hook.c0+1.1", 0.4],
+    ["pop", "hook.c0+1.7", 0.4],
+    ["stamp", "hook.c1+1.2", 0.5],
+    ["pop", "hook.c1+1.2", 0.4],
+    ["whoosh", "conn-0.15", 0.3],
+    ["pop", "conn+0.2", 0.4],
+    ["pop", "conn.c0+3.6", 0.4],
+    ["scribble-short", "conn.c0+3.8", 0.3],
+    ["pop", "conn.c1+0.2", 0.4],
+    ["key", "conn.c1+0.33", 0.45],
+    ["key", "conn.c1+0.43", 0.45],
+    ["key", "conn.c1+0.54", 0.45],
+    ["key", "conn.c1+0.7", 0.45],
+    ["key", "conn.c1+0.81", 0.45],
+    ["key", "conn.c1+0.9", 0.45],
+    ["key", "conn.c1+1.07", 0.45],
+    ["key", "conn.c1+1.19", 0.45],
+    ["key", "conn.c1+1.26", 0.45],
+    ["key", "conn.c1+1.37", 0.45],
+    ["pop", "conn.c1+1.6", 0.4],
+    ["key", "conn.c1+1.73", 0.45],
+    ["key", "conn.c1+1.83", 0.45],
+    ["key", "conn.c1+1.93", 0.45],
+    ["key", "conn.c1+2.08", 0.45],
+    ["key", "conn.c1+2.27", 0.45],
+    ["key", "conn.c1+2.36", 0.45],
+    ["key", "conn.c1+2.44", 0.45],
+    ["key", "conn.c1+2.65", 0.45],
+    ["key", "conn.c1+2.72", 0.45],
+    ["key", "conn.c1+2.81", 0.45],
+    ["pop", "conn.c1+3", 0.4],
+    ["key", "conn.c1+3.13", 0.45],
+    ["key", "conn.c1+3.22", 0.45],
+    ["key", "conn.c1+3.32", 0.45],
+    ["key", "conn.c1+3.48", 0.45],
+    ["key", "conn.c1+3.59", 0.45],
+    ["key", "conn.c1+3.68", 0.45],
+    ["whoosh", "plug-0.15", 0.3],
+    ["pop", "plug+0.2", 0.4],
+    ["pop", "plug.c0+0.6", 0.4],
+    ["pop", "plug.c0+3.8", 0.4],
+    ["plop", "plug.c0+4.3", 0.35],
+    ["plop", "plug.c0+4.6", 0.35],
+    ["plop", "plug.c0+4.9", 0.35],
+    ["plop", "plug.c0+5.2", 0.35],
+    ["pop", "plug.c1", 0.4],
+    ["whoosh", "slash-0.15", 0.3],
+    ["pop", "slash+0.2", 0.4],
+    ["pop", "slash.c0+3.6", 0.4],
+    ["sparkle", "slash.c0+4.6", 0.35],
+    ["key", "slash.c1+1.02", 0.45],
+    ["key", "slash.c1+1.11", 0.45],
+    ["key", "slash.c1+1.21", 0.45],
+    ["key", "slash.c1+1.37", 0.45],
+    ["key", "slash.c1+1.47", 0.45],
+    ["key", "slash.c1+1.55", 0.45],
+    ["key", "slash.c1+1.71", 0.45],
+    ["key", "slash.c1+2.13", 0.45],
+    ["key", "slash.c1+2.21", 0.45],
+    ["key", "slash.c1+2.31", 0.45],
+    ["key", "slash.c1+2.46", 0.45],
+    ["key", "slash.c1+2.55", 0.45],
+    ["key", "slash.c1+2.65", 0.45],
+    ["key", "slash.c1+2.8", 0.45],
+    ["key", "slash.c1+3.13", 0.45],
+    ["key", "slash.c1+3.22", 0.45],
+    ["key", "slash.c1+3.31", 0.45],
+    ["key", "slash.c1+3.49", 0.45],
+    ["key", "slash.c1+3.59", 0.45],
+    ["key", "slash.c1+3.68", 0.45],
+    ["key", "slash.c1+3.84", 0.45],
+    ["pop", "slash.c1+4.2", 0.4],
+    ["whoosh", "docx-0.15", 0.3],
+    ["pop", "docx+0.2", 0.4],
+    ["key", "docx.c0+2.72", 0.45],
+    ["key", "docx.c0+2.82", 0.45],
+    ["key", "docx.c0+2.91", 0.45],
+    ["key", "docx.c0+3.08", 0.45],
+    ["key", "docx.c0+3.17", 0.45],
+    ["key", "docx.c0+3.27", 0.45],
+    ["key", "docx.c0+3.45", 0.45],
+    ["key", "docx.c0+3.56", 0.45],
+    ["key", "docx.c0+3.64", 0.45],
+    ["key", "docx.c0+3.82", 0.45],
+    ["key", "docx.c0+3.91", 0.45],
+    ["key", "docx.c0+4.13", 0.45],
+    ["key", "docx.c0+4.24", 0.45],
+    ["key", "docx.c0+4.31", 0.45],
+    ["key", "docx.c0+4.5", 0.45],
+    ["key", "docx.c0+4.57", 0.45],
+    ["key", "docx.c0+4.68", 0.45],
+    ["key", "docx.c0+4.86", 0.45],
+    ["key", "docx.c0+4.93", 0.45],
+    ["key", "docx.c0+5.03", 0.45],
+    ["key", "docx.c0+5.21", 0.45],
+    ["pop", "docx.c0+5.4", 0.4],
+    ["pop", "docx.c0+5.9", 0.4],
+    ["ding", "docx.c1+0.2", 0.3],
+    ["pop", "docx.c0+6.4", 0.4],
+    ["pop", "docx.c0+6.9", 0.4],
+    ["pop", "docx.c1+2.4", 0.4],
+    ["pop", "docx.c1+3.4", 0.4],
+    ["pop", "docx.c1+4.6", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

@@ -1188,6 +1188,26 @@ SOUND_MOTIONS = {
     # plkleft: the question types into the box after the switch (switchAt + 0.5, default 0.8; min(1.6, 0.05 * length) s)
     "plkleft": [M("typing", "ask", lambda s, L: (num(s, "switchAt", 0.8) + 0.5, num(s, "switchAt", 0.8) + 0.5 + min(1.6, 0.05 * len(str(s.get("ask") or ""))),
                                                  len(str(s.get("ask") or ""))))],
+    # ---- ep136 (client work with a connector, a plugin and skills): kpq, kpconn, kpplug, kpslash, kpdocx ----
+    # kpq: the mail card, arrow, result tiles and stamp are entrances and beats (no continuous motion)
+    "kpq": [],
+    # kpconn: the wire draws from Claude to the app at toggleAt + 0.2 for 0.6 s (toggleAt default L * 0.3); each prompt
+    # line types at its beat (itemAt L * 0.5, 0.35; min(1.4, 0.045 * length) s)
+    "kpconn": [M("draw", "wire", lambda s, L: (num(s, "toggleAt", L * 0.3) + 0.2, num(s, "toggleAt", L * 0.3) + 0.8)),
+               M("typing", "prompt", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                   for a, x in zip(_item_ats(s, L, "prompt", L * 0.5, 0.35), items(s, "prompt"))])],
+    # kpplug: each skill chip flies out of the box (its "at", else addAt + 0.5 + 0.3 * i; addAt default L * 0.4; 0.4 s)
+    "kpplug": [M("drop", "chips", lambda s, L: [((x["at"] if isinstance(x, dict) and isinstance(x.get("at"), (int, float)) else num(s, "addAt", L * 0.4) + 0.5 + 0.3 * i),
+                                                 (x["at"] if isinstance(x, dict) and isinstance(x.get("at"), (int, float)) else num(s, "addAt", L * 0.4) + 0.5 + 0.3 * i) + 0.4)
+                                                for i, x in enumerate(items(s, "skills"))])],
+    # kpslash: each prompt line types at its beat (itemAt L * 0.4, 0.3; min(1.4, 0.045 * length) s)
+    "kpslash": [M("typing", "prompt", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                    for a, x in zip(_item_ats(s, L, "prompt", L * 0.4, 0.3), items(s, "prompt"))])],
+    # kpdocx: each prompt line types at its beat (itemAt 0.4, 0.3; min(1.4, 0.045 * length) s); each section's bar fills
+    # for 0.5 s from its beat (itemAt L * 0.4, 0.35)
+    "kpdocx": [M("typing", "prompt", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                   for a, x in zip(_item_ats(s, L, "prompt", 0.4, 0.3), items(s, "prompt"))]),
+               M("fill", "sections", lambda s, L: [(a, a + 0.5) for a in _item_ats(s, L, "sections", L * 0.4, 0.35)])],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

@@ -71,6 +71,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "scamq", "shotguard", "redask", "flagpins", "antiscam",
                "ctrfirst", "pdfpick", "clauseask", "pagecite", "askclient",
                "plkq", "plkwave", "plkplan", "plkstall", "plkleft",
+               "kpq", "kpconn", "kpplug", "kpslash", "kpdocx",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -477,6 +478,11 @@ REQUIRED = {
     "plkplan": ["prompt", "items"],
     "plkstall": ["picks", "reply"],
     "plkleft": ["ask", "missing"],
+    "kpq": ["head", "subject", "outs"],
+    "kpconn": ["def", "prompt"],
+    "kpplug": ["name", "skills", "def"],
+    "kpslash": ["def", "prompt", "options"],
+    "kpdocx": ["prompt", "sections", "checks"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -604,6 +610,13 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "plkwave.labels": (2, 2), "plkwave.label": 26, "plkwave.chip": 26, "plkwave.note": 48,
     "plkplan.tag": 14, "plkplan.prompt": (3, 5), "plkplan.line": 30, "plkplan.title": 18, "plkplan.items": (4, 8), "plkplan.item": 14, "plkplan.icon": 4, "plkplan.sample": 16,
     "plkstall.head": 24, "plkstall.picks": (2, 3), "plkstall.say": 20, "plkstall.text": 12, "plkstall.icon": 4, "plkstall.reply": 30, "plkstall.tip": 28,
+    "kpq.head": 26, "kpq.from": 14, "kpq.subject": 28, "kpq.ask": 34, "kpq.outs": (3, 3), "kpq.out": 14, "kpq.icon": 4, "kpq.stamp": 18,
+    "kpconn.def": 34, "kpconn.app": 12, "kpconn.prompt": (1, 3), "kpconn.line": 34,
+    "kpplug.name": 16, "kpplug.by": 28, "kpplug.desc": 30, "kpplug.skills": (2, 4), "kpplug.skill": 16, "kpplug.def": 40,
+    "kpslash.def": 34, "kpslash.menu": (2, 3), "kpslash.item": 16, "kpslash.prompt": (1, 3), "kpslash.line": 34, "kpslash.title": 24,
+    "kpslash.options": (2, 2), "kpslash.oname": 22, "kpslash.pro": 24, "kpslash.con": 24, "kpslash.sample": 16,
+    "kpdocx.prompt": (1, 2), "kpdocx.line": 34, "kpdocx.file": 22, "kpdocx.sections": (3, 4), "kpdocx.section": 18,
+    "kpdocx.checks": (2, 3), "kpdocx.check": 26, "kpdocx.note": 60,
     "plkleft.head": 24, "plkleft.ask": 28, "plkleft.title": 18, "plkleft.missing": (1, 3), "plkleft.item": 14, "plkleft.warns": (1, 2), "plkleft.warn": 30,
     "askclient.head": 24, "askclient.to": 16, "askclient.qs": (2, 3), "askclient.q": 30, "askclient.send": 12, "askclient.warns": (1, 2), "askclient.warn": 30,
     "cppark.rule": 22, "cppark.law": 28, "cppark.chat": 14, "cppark.doc": 22, "cppark.check": 12, "cppark.send": 12, "cppark.home": 22,
@@ -4721,6 +4734,65 @@ def check_plkleft(scene, c):
     _line_items(c, scene, "missing", LIMITS["plkleft.missing"], LIMITS["plkleft.item"])
     _line_items(c, scene, "warns", LIMITS["plkleft.warns"], LIMITS["plkleft.warn"])
 
+# ---------- AI Dad Hack #36 (ep136, client work with a connector, a plugin and skills): kpq, kpconn, kpplug, kpslash, kpdocx ----------
+def check_kpq(scene, c):
+    """The question hook with the result on screen: the head question; a client email card (from, subject, ask); an
+    arrow; three result tiles (outs, exactly 3 {"icon", "text", "at"}) that pop in; an optional stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["kpq.head"])
+    c.text(scene, "from", "", LIMITS["kpq.from"], required=False)
+    c.text(scene, "subject", "", LIMITS["kpq.subject"])
+    c.text(scene, "ask", "", LIMITS["kpq.ask"], required=False)
+    _icon_items(c, scene, "outs", LIMITS["kpq.outs"], "text", LIMITS["kpq.out"], LIMITS["kpq.icon"])
+    c.text(scene, "stamp", "", LIMITS["kpq.stamp"], required=False)
+
+
+def check_kpconn(scene, c):
+    """The connector: a Claude chat panel whose + menu opens on Connectors and the app's toggle slides on (toggleAt); a
+    definition card (def); a wire draws from Claude to the app; the prompt types into a speech bubble (prompt, 1 to 3)."""
+    c.text(scene, "def", "", LIMITS["kpconn.def"])
+    c.text(scene, "app", "", LIMITS["kpconn.app"], required=False)
+    _line_items(c, scene, "prompt", LIMITS["kpconn.prompt"], LIMITS["kpconn.line"])
+
+
+def check_kpplug(scene, c):
+    """The plugin: a Plugins page card (name, by, desc) whose Add button is pressed (addAt); a box opens and the plugin's
+    skills fly out as chips (skills, 2 to 4); a definition banner (def, defAt)."""
+    c.text(scene, "name", "", LIMITS["kpplug.name"])
+    c.text(scene, "by", "", LIMITS["kpplug.by"], required=False)
+    c.text(scene, "desc", "", LIMITS["kpplug.desc"], required=False)
+    _line_items(c, scene, "skills", LIMITS["kpplug.skills"], LIMITS["kpplug.skill"])
+    c.text(scene, "def", "", LIMITS["kpplug.def"])
+
+
+def check_kpslash(scene, c):
+    """The skill: a definition card (def); "/" types into the message box and a skills menu (menu, 2 to 3) pops, the first
+    is picked (pickAt); the prompt types in (prompt, 1 to 3); an options card (title, options: exactly 2 {"name", "pro",
+    "con", "at"}) with a sample label."""
+    c.text(scene, "def", "", LIMITS["kpslash.def"])
+    if "menu" in scene:
+        _line_items(c, scene, "menu", LIMITS["kpslash.menu"], LIMITS["kpslash.item"])
+    _line_items(c, scene, "prompt", LIMITS["kpslash.prompt"], LIMITS["kpslash.line"])
+    c.text(scene, "title", "", LIMITS["kpslash.title"], required=False)
+    for i, o in enumerate(c.entries(scene, "options", "", LIMITS["kpslash.options"])):
+        if not isinstance(o, dict):
+            c.error(f"options[{i}]", 'must be {"name", "pro", "con", "at"}')
+            continue
+        c.text(o, "name", f"options[{i}].", LIMITS["kpslash.oname"])
+        c.text(o, "pro", f"options[{i}].", LIMITS["kpslash.pro"])
+        c.text(o, "con", f"options[{i}].", LIMITS["kpslash.con"])
+    c.text(scene, "sample", "", LIMITS["kpslash.sample"], required=False)
+
+
+def check_kpdocx(scene, c):
+    """The Word file: the prompt types into a speech bubble (prompt, 1 to 2); a document page (file) whose sections
+    (sections, 3 to 4) fill in one by one; review checks (checks, 2 to 3) tick on the right; an optional setting note."""
+    _line_items(c, scene, "prompt", LIMITS["kpdocx.prompt"], LIMITS["kpdocx.line"])
+    c.text(scene, "file", "", LIMITS["kpdocx.file"], required=False)
+    _line_items(c, scene, "sections", LIMITS["kpdocx.sections"], LIMITS["kpdocx.section"])
+    _line_items(c, scene, "checks", LIMITS["kpdocx.checks"], LIMITS["kpdocx.check"])
+    c.text(scene, "note", "", LIMITS["kpdocx.note"], required=False)
+
+
 
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
@@ -5985,6 +6057,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "scamq": check_scamq, "shotguard": check_shotguard, "redask": check_redask, "flagpins": check_flagpins, "antiscam": check_antiscam,
           "ctrfirst": check_ctrfirst, "pdfpick": check_pdfpick, "clauseask": check_clauseask, "pagecite": check_pagecite, "askclient": check_askclient,
           "plkq": check_plkq, "plkwave": check_plkwave, "plkplan": check_plkplan, "plkstall": check_plkstall, "plkleft": check_plkleft,
+          "kpq": check_kpq, "kpconn": check_kpconn, "kpplug": check_kpplug, "kpslash": check_kpslash, "kpdocx": check_kpdocx,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,
