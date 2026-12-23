@@ -625,6 +625,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep223 (Dad Lesson #23, blocked tear duct / luha at muta) | `tearq`, `mutamorn`, `ductmap`, `cottonsteps`, `swabmaybe`, `ductyear`, `eyetiers`, `tissuerefs`, `eyecard` |
 | ep224 (Dad Lesson #24, Myth or fact? bigkis para sa pusod) | `bigkisq`, `pusodwhy`, `holecheck`, `closeyears`, `bandstamp`, `letbe`, `bulgetier`, `sashrefs`, `pusodcard` |
 | ep225 (Dad Lesson #25, kuko ni baby / trimming baby's nails) | `kukoq`, `kukonap`, `wavehand`, `trimtools`, `naptrim`, `tippress`, `nailcal`, `nailtiers`, `clipperrefs`, `kukocard` |
+| ep226 (Dad Lesson #26, padapa o tihaya / safe sleep position) | `tihayaq`, `cribnight`, `posecards`, `pipeslide`, `barecrib`, `roomnear`, `rollboth`, `sleeptiers`, `moonrefs`, `tihayacard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -5588,6 +5589,135 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep225 components -->
+
+<!-- ep226 components -->
+#### `tihayaq`: bold-claim hook: a tag, the claim, three little sleeping baby girls (bow) in a row (on her tummy, on her side, on her back); at okAt the first two fade grey with a small X and the back one gets a glowing teal check; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `okAt` | When the back-sleeping baby gets the check and the other two fade. |
+| `chip` / `chipAt` | Up to 30; when it slams. |
+
+```json
+{"id": "hook", "type": "tihayaq", "tag": "SAFE SLEEP", "ask": "Isang *position* lang", "okAt": "c0+1.6", "chip": "Tihaya, sa bawat tulog", "chipAt": "c1", "captions": ["Padapa, patagilid, o tihaya? Isa lang ang recommended na sleep position ni baby.", "At hindi lang sa gabi, pati sa bawat nap."]}
+```
+
+#### `cribnight`: the dad moment: a night nursery (window, moon), the baby girl (bow) asleep on her back in a crib breathing gently, a dad (man) leaning over the rail; a thought bubble with a milk drop at chipAt; a name tag; his chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28; the thought bubble pops at the same beat. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "cribnight", "name": "Kyra", "chip": "Baka mabulunan siya?", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": ["Two a.m., kakatulog lang ni Kyra, nakatihaya siya sa crib.", "Sabi ng iba, padapain daw para hindi mabulunan sa lungad.", "Kaya nag-research muna ako."]}
+```
+
+#### `posecards`: positions: two or three cards slide in at their beats, each a little mattress with a whole sleeping baby girl (bow) on her back, side or tummy and a text; an `"ok": true` card gets a teal check, the others a red X; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `cards` | 2-3 of `{"pose": "back" | "side" | "tummy", "text": up to 30, "ok": true (optional), "at"}`. |
+| `note` / `noteAt` | Up to 34. |
+| `src` | Up to 40. |
+
+```json
+{"id": "pose", "type": "posecards", "title": "Tihaya, *every sleep*", "cards": [{"pose": "back", "text": "Tihaya: pinaka-safe", "ok": true, "at": "c0+0.8"}, {"pose": "side", "text": "Patagilid: delikado rin", "at": "c2"}, {"pose": "tummy", "text": "Padapa: mas mataas ang risk", "at": "c3"}], "note": "Nap at gabi, hanggang 1 year old", "noteAt": "c1", "src": "AAP · NIH Safe to Sleep", "captions": ["Sabi ng AAP at ng NIH: ihiga si baby nang nakatihaya sa bawat tulog,", "nap man o gabi, hanggang one year old.", "Ang patagilid, kasing-delikado ng padapa,", "kasi madali siyang gumulong padapa."]}
+```
+
+#### `pipeslide`: spit-up: a name banner at nameAt; a whole baby girl (bow) asleep on her back with a little milk drop by her mouth, dashed lines to a round inset: two straws, the air straw on top, a milk drop slides into the lower straw (a loop); labels outside with leader lines; a stat chip at statAt; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `name` / `nameAt` | Up to 24. |
+| `stat` / `statAt` | Up to 30. |
+| `note` / `noteAt` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "choke", "type": "pipeslide", "title": "Mabubulunan *ba?*", "name": "Hindi, sabi ng NIH", "nameAt": "c1", "stat": "Nilulunok o inuubo niya", "statAt": "c2", "note": "May reflux? Tihaya pa rin", "noteAt": "c5", "src": "NIH Safe to Sleep · AAP", "captions": ["Paano ang lungad?", "Hindi mabubulunan ang healthy na baby kahit nakatihaya, sabi ng NIH.", "Reflex niya na lunukin o i-ubo ang lungad.", "Kapag nakatihaya, nasa ibabaw ang daanan ng hangin,", "kaya hirap pumasok doon ang lungad.", "Kahit may reflux siya, tihaya pa rin, sabi ng AAP."]}
+```
+
+#### `barecrib`: the crib: a crib with a fitted sheet and the baby girl (bow) asleep on her back; a pillow, a blanket, a teddy, a bumper and a side pillow fly out with a red X at outAt; rule rows at their beats (a check, or a red X for "no": true); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rules` | 1-3 of `{"text": up to 34, "no": true (optional), "at"}`. |
+| `outAt` | When the soft things fly out. |
+| `src` | Up to 40. |
+
+```json
+{"id": "crib", "type": "barecrib", "title": "*Bare* ang crib", "rules": [{"text": "Firm at flat na kutson", "at": "c0+0.6"}, {"text": "Fitted sheet lang", "at": "c0+1.8"}, {"text": "Walang unan sa gilid o positioner", "no": true, "at": "c2"}], "outAt": "c1", "src": "AAP · NIH Safe to Sleep · NHS", "captions": ["Sa crib: firm at flat na kutson, fitted sheet lang.", "Walang unan, kumot, bumper o stuffed toy.", "Pati unan sa gilid o positioner para hindi siya gumulong,", "iwasan, sabi ng NIH."]}
+```
+
+#### `roomnear`: where: a bedroom, the parents' bed and the baby's crib right beside it, a heart pulses between them; rows with a moving icon (crib rocks, calendar flips, a crossed sofa) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rows` | 1-3 of `{"icon": "crib" | "cal" | "sofa", "text": up to 30, "no": true (optional), "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "room", "type": "roomnear", "title": "Kwarto, *hindi kama*", "rows": [{"icon": "crib", "text": "Same room, sariling crib", "at": "c0+0.8"}, {"icon": "cal", "text": "At least first 6 months", "at": "c1"}, {"icon": "sofa", "text": "Huwag sa sofa o armchair", "no": true, "at": "c2"}], "src": "AAP · NIH Safe to Sleep · NHS", "captions": ["Mas safe na kasama siya sa kwarto, pero sa sariling crib, malapit sa kama ninyo,", "for at least the first six months.", "At huwag matulog kasama si baby sa sofa o armchair."]}
+```
+
+#### `rollboth`: rolling: a whole baby girl (bow) on a mat rolls from her back to her tummy and back (a loop) between two curved arrows; numbered step rows at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `steps` | 1-3 of `{"text": up to 36, "at"}`, numbered. |
+| `src` | Up to 40. |
+
+```json
+{"id": "roll", "type": "rollboth", "title": "Gumugulong *na?*", "steps": [{"text": "Ihiga pa rin nang tihaya", "at": "c0+0.6"}, {"text": "Kaya na both ways? Okay na", "at": "c1"}, {"text": "Stop swaddle 'pag susubok gumulong", "at": "c3"}], "src": "AAP · NIH Safe to Sleep", "captions": ["Gumugulong na siya? Ihiga pa rin nang nakatihaya.", "Kapag kaya na niyang gumulong pabalik-balik nang mag-isa,", "okay na kung saan siya pumwesto.", "At itigil na ang swaddle kapag sinusubukan na niyang gumulong."]}
+```
+
+#### `sleeptiers`: when to get help: a night-blue board with one to three tiers (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'), rows with small moving icons; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1-3 of `{"label": up to 22, "tone": "talk" | "now" | "er", "at", "rows": 1-3 of {"icon": "ask" | "breath" | "lips" | "wake", "text": up to 36, "at"}}`. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "sleeptiers", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "ask", "text": "May tanong sa sleep position niya", "at": "c0+0.4"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c1", "rows": [{"icon": "breath", "text": "Hirap huminga o umuungol", "at": "c1+0.4"}, {"icon": "lips", "text": "Asul, gray o maputla ang labi", "at": "c2"}, {"icon": "wake", "text": "Hirap gisingin", "at": "c2+1.6"}]}], "src": "AAP · NHS", "captions": ["May tanong ka sa sleep position niya? Kausapin si pedia.", "Emergency agad kung hirap siyang huminga o umuungol,", "kung asul, gray o maputla ang labi niya, o kung hirap siyang gisingin."]}
+```
+
+#### `moonrefs`: the sources: a headline, a checked tag, cards with a crescent-moon number badge that rise in at their beats; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | MM/YYYY. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "moonrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NIH", "sub": "Safe to Sleep", "at": "c1+0.5"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, Safe to Sleep ng NIH, at NHS.", "Links nasa description."]}
+```
+
+#### `tihayacard`: the closing teal card; under it the baby girl (bow) sleeps on her back in a bare crib while a dad (man) watches over the rail and little hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "tihayacard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep226 components -->
+
 
 <!-- ep219 components -->
 #### `bumpcount`: bold-number hook: a tag, the ask, a baby face (bow) where tiny white dots pop onto the nose and cheeks while a magnifier hovers, a big number slams in with a label, a note

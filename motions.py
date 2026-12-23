@@ -1381,6 +1381,26 @@ SOUND_MOTIONS = {
     "sashrefs": [],
     # pusodcard: hearts float up from 1.2 s, every 1.6 s (BUILD.pusodcard); the cuddle sway is an idle loop
     "pusodcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #26 (ep226, padapa o tihaya / safe sleep position): tihayaq, cribnight, posecards, pipeslide, barecrib, roomnear, rollboth, sleeptiers, moonrefs, tihayacard ----
+    # tihayaq: the teal check on the back-sleeping baby draws for 0.35 s from okAt (BUILD.tihayaq); the glow and breathing are idle loops
+    "tihayaq": [M("draw", "check", lambda s, L: [(num(s, "okAt", L * 0.3), min(L, num(s, "okAt", L * 0.3) + 0.35))])],
+    # cribnight: the z's float up from 0.8 s, every 1.6 s (BUILD.cribnight); the breathing and the moon glow are idle loops
+    "cribnight": [M("float", "z", lambda s, L: _loop(0.8, L, 1.6))],
+    # posecards: each card's check or X draws for 0.3 s from 0.35 s after its beat (BUILD.posecards)
+    "posecards": [M("draw", "mark", lambda s, L: [(a + 0.35, min(L, a + 0.65)) for a in _item_ats(s, L, "cards", 0.8, 0.6)])],
+    # pipeslide: the milk drop slides down the lower straw from 1.0 s, every 1.6 s (BUILD.pipeslide)
+    "pipeslide": [M("drop", "milk", lambda s, L: _every(1.0, L - 0.3, 1.6))],
+    # barecrib: the five soft things fly out of the crib from outAt, 0.15 s apart (BUILD.barecrib); each rule's mark draws for 0.3 s from 0.3 s after its beat
+    "barecrib": [M("drop", "soft", lambda s, L: [(num(s, "outAt", L * 0.4) + k * 0.15,) * 2 for k in range(5)]),
+                 M("draw", "check", lambda s, L: [(a + 0.3, min(L, a + 0.6)) for a in _item_ats(s, L, "rules", 0.8, 0.6)])],
+    # roomnear: the heart pulse, the rocking crib and the calendar flip are idle loops (no sound)
+    "roomnear": [],
+    # rollboth: the baby rolls to her tummy or back to her back every 1.2 s from 0.8 s (BUILD.rollboth), a swish per roll
+    "rollboth": [M("scroll", "roll", lambda s, L: _every(0.8, L - 0.3, 1.2))],
+    "sleeptiers": [],
+    "moonrefs": [],
+    # tihayacard: hearts float up from 1.2 s, every 1.6 s (BUILD.tihayacard); the breathing is an idle loop
+    "tihayacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #25 (ep225, kuko ni baby / trimming baby's nails): kukoq, kukonap, wavehand, trimtools, naptrim, tippress, nailcal, nailtiers, clipperrefs, kukocard ----
     # kukoq: the waving hand and the glow are idle loops; the scratch is a plain fade (no sound)
     "kukoq": [],

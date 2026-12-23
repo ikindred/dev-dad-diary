@@ -1,0 +1,444 @@
+{
+  "number": 226,
+  "title": "Dad Lesson #26: Padapa o tihaya matulog si baby?",
+  "series": "dl",
+  "seriesNumber": 26,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Padapa o *tihaya?*",
+    "note": "Dad research · AAP, NIH, NHS"
+  },
+  "caption": "Padapa, patagilid o tihaya: alin ang safe na tulog ni baby? Hinanap ko ang sinasabi ng AAP, NIH at NHS: bakit tihaya sa bawat tulog, paano ang lungad, ano ang dapat nasa crib, saan siya matutulog, kapag gumugulong na siya, at kailan emergency agad. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, How to Keep Your Sleeping Baby Safe: AAP Policy Explained: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx\n- NIH Safe to Sleep, About Back Sleeping: https://safetosleep.nichd.nih.gov/reduce-risk/back-sleeping\n- NIH Safe to Sleep, Ways to Reduce Baby's Risk: https://safetosleep.nichd.nih.gov/reduce-risk/reduce\n- NHS, Sudden infant death syndrome (SIDS): https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/\n- NHS, Is your baby or toddler seriously ill?: https://www.nhs.uk/baby/health/is-your-baby-or-toddler-seriously-ill/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c0+1.6", 0.4],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["bubble", "kyra.c0+0.62", 0.2],
+    ["bubble", "kyra.c0+2.22", 0.2],
+    ["ding", "kyra.c1", 0.3],
+    ["bubble", "kyra.c1+1.58", 0.2],
+    ["bubble", "kyra.c1+3.18", 0.2],
+    ["pop", "kyra.c2", 0.4],
+    ["bubble", "kyra.c2+1.01", 0.2],
+    ["whoosh", "pose-0.15", 0.3],
+    ["pop", "pose.c0+0.8", 0.4],
+    ["scribble-short", "pose.c0+1.15", 0.3],
+    ["ding", "pose.c1", 0.3],
+    ["pop", "pose.c2", 0.4],
+    ["scribble-short", "pose.c2+0.35", 0.3],
+    ["pop", "pose.c3", 0.4],
+    ["scribble-short", "pose.c3+0.35", 0.3],
+    ["whoosh", "choke-0.15", 0.3],
+    ["plop", "choke.c0+0.82", 0.35],
+    ["pop", "choke.c1", 0.4],
+    ["plop", "choke.c1+1.25", 0.35],
+    ["plop", "choke.c1+2.85", 0.35],
+    ["pop", "choke.c2", 0.4],
+    ["plop", "choke.c2+1.56", 0.35],
+    ["plop", "choke.c3+0.37", 0.35],
+    ["plop", "choke.c3+1.97", 0.35],
+    ["plop", "choke.c4+0.19", 0.35],
+    ["plop", "choke.c4+1.79", 0.35],
+    ["ding", "choke.c5", 0.3],
+    ["plop", "choke.c5+1.05", 0.35],
+    ["plop", "choke.c5+2.65", 0.35],
+    ["whoosh", "crib-0.15", 0.3],
+    ["pop", "crib.c0+0.6", 0.4],
+    ["scribble-short", "crib.c0+0.9", 0.3],
+    ["pop", "crib.c0+1.8", 0.4],
+    ["scribble-short", "crib.c0+2.1", 0.3],
+    ["pop", "crib.c1", 0.4],
+    ["plop", "crib.c1+0.15", 0.35],
+    ["plop", "crib.c1+0.3", 0.35],
+    ["plop", "crib.c1+0.45", 0.35],
+    ["plop", "crib.c1+0.6", 0.35],
+    ["pop", "crib.c2", 0.4],
+    ["scribble-short", "crib.c2+0.3", 0.3],
+    ["whoosh", "room-0.15", 0.3],
+    ["pop", "room.c0+0.8", 0.4],
+    ["pop", "room.c1", 0.4],
+    ["pop", "room.c2", 0.4],
+    ["whoosh", "roll-0.15", 0.3],
+    ["pop", "roll.c0+0.6", 0.4],
+    ["swish", "roll.c0+1.82", 0.3],
+    ["swish", "roll.c0+3.02", 0.3],
+    ["pop", "roll.c1", 0.4],
+    ["swish", "roll.c1+0.97", 0.3],
+    ["swish", "roll.c1+2.17", 0.3],
+    ["swish", "roll.c1+3.37", 0.3],
+    ["swish", "roll.c2+0.8", 0.3],
+    ["swish", "roll.c2+2", 0.3],
+    ["pop", "roll.c3", 0.4],
+    ["swish", "roll.c3+1.05", 0.3],
+    ["swish", "roll.c3+2.25", 0.3],
+    ["swish", "roll.c3+3.45", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+1.6", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tihayaq",
+      "tag": "SAFE SLEEP",
+      "ask": "Isang *position* lang",
+      "okAt": "c0+1.6",
+      "chip": "Tihaya, sa bawat tulog",
+      "chipAt": "c1",
+      "captions": [
+        "Padapa, patagilid, o tihaya? Isa lang ang recommended na sleep position ni baby.",
+        "At hindi lang sa gabi, pati sa bawat nap."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "cribnight",
+      "name": "Kyra",
+      "chip": "Baka mabulunan siya?",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "Two a.m., kakatulog lang ni Kyra, nakatihaya siya sa crib.",
+        "Sabi ng iba, padapain daw para hindi mabulunan sa lungad.",
+        "Kaya nag-research muna ako."
+      ]
+    },
+    {
+      "id": "pose",
+      "type": "posecards",
+      "title": "Tihaya, *every sleep*",
+      "cards": [
+        {
+          "pose": "back",
+          "text": "Tihaya: pinaka-safe",
+          "ok": true,
+          "at": "c0+0.8"
+        },
+        {
+          "pose": "side",
+          "text": "Patagilid: delikado rin",
+          "at": "c2"
+        },
+        {
+          "pose": "tummy",
+          "text": "Padapa: mas mataas ang risk",
+          "at": "c3"
+        }
+      ],
+      "note": "Nap at gabi, hanggang 1 year old",
+      "noteAt": "c1",
+      "src": "AAP · NIH Safe to Sleep",
+      "captions": [
+        "Sabi ng AAP at ng NIH: ihiga si baby nang nakatihaya sa bawat tulog,",
+        "nap man o gabi, hanggang one year old.",
+        "Ang patagilid, kasing-delikado ng padapa,",
+        "kasi madali siyang gumulong padapa."
+      ]
+    },
+    {
+      "id": "choke",
+      "type": "pipeslide",
+      "title": "Mabubulunan *ba?*",
+      "name": "Hindi, sabi ng NIH",
+      "nameAt": "c1",
+      "stat": "Nilulunok o inuubo niya",
+      "statAt": "c2",
+      "note": "May reflux? Tihaya pa rin",
+      "noteAt": "c5",
+      "src": "NIH Safe to Sleep · AAP",
+      "captions": [
+        "Paano ang lungad?",
+        "Hindi mabubulunan ang healthy na baby kahit nakatihaya, sabi ng NIH.",
+        "Reflex niya na lunukin o i-ubo ang lungad.",
+        "Kapag nakatihaya, nasa ibabaw ang daanan ng hangin,",
+        "kaya hirap pumasok doon ang lungad.",
+        "Kahit may reflux siya, tihaya pa rin, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "crib",
+      "type": "barecrib",
+      "title": "*Bare* ang crib",
+      "rules": [
+        {
+          "text": "Firm at flat na kutson",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Fitted sheet lang",
+          "at": "c0+1.8"
+        },
+        {
+          "text": "Walang unan sa gilid o positioner",
+          "no": true,
+          "at": "c2"
+        }
+      ],
+      "outAt": "c1",
+      "src": "AAP · NIH Safe to Sleep · NHS",
+      "captions": [
+        "Sa crib: firm at flat na kutson, fitted sheet lang.",
+        "Walang unan, kumot, bumper o stuffed toy.",
+        "Pati unan sa gilid o positioner para hindi siya gumulong,",
+        "iwasan, sabi ng NIH."
+      ]
+    },
+    {
+      "id": "room",
+      "type": "roomnear",
+      "title": "Kwarto, *hindi kama*",
+      "rows": [
+        {
+          "icon": "crib",
+          "text": "Same room, sariling crib",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "cal",
+          "text": "At least first 6 months",
+          "at": "c1"
+        },
+        {
+          "icon": "sofa",
+          "text": "Huwag sa sofa o armchair",
+          "no": true,
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · NIH Safe to Sleep · NHS",
+      "captions": [
+        "Mas safe na kasama siya sa kwarto, pero sa sariling crib, malapit sa kama ninyo,",
+        "for at least the first six months.",
+        "At huwag matulog kasama si baby sa sofa o armchair."
+      ]
+    },
+    {
+      "id": "roll",
+      "type": "rollboth",
+      "title": "Gumugulong *na?*",
+      "steps": [
+        {
+          "text": "Ihiga pa rin nang tihaya",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Kaya na both ways? Okay na",
+          "at": "c1"
+        },
+        {
+          "text": "Stop swaddle 'pag susubok gumulong",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · NIH Safe to Sleep",
+      "captions": [
+        "Gumugulong na siya? Ihiga pa rin nang nakatihaya.",
+        "Kapag kaya na niyang gumulong pabalik-balik nang mag-isa,",
+        "okay na kung saan siya pumwesto.",
+        "At itigil na ang swaddle kapag sinusubukan na niyang gumulong."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "sleeptiers",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "ask",
+              "text": "May tanong sa sleep position niya",
+              "at": "c0+0.4"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "breath",
+              "text": "Hirap huminga o umuungol",
+              "at": "c1+0.4"
+            },
+            {
+              "icon": "lips",
+              "text": "Asul, gray o maputla ang labi",
+              "at": "c2"
+            },
+            {
+              "icon": "wake",
+              "text": "Hirap gisingin",
+              "at": "c2+1.6"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "May tanong ka sa sleep position niya? Kausapin si pedia.",
+        "Emergency agad kung hirap siyang huminga o umuungol,",
+        "kung asul, gray o maputla ang labi niya, o kung hirap siyang gisingin."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "moonrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH",
+          "sub": "Safe to Sleep",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, Safe to Sleep ng NIH, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "tihayacard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-24",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: How to Keep Your Sleeping Baby Safe: AAP Policy Explained (updated 9/11/2026)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+      },
+      {
+        "title": "NIH (NICHD) Safe to Sleep: About Back Sleeping",
+        "url": "https://safetosleep.nichd.nih.gov/reduce-risk/back-sleeping"
+      },
+      {
+        "title": "NIH (NICHD) Safe to Sleep: Ways to Reduce Baby's Risk",
+        "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+      },
+      {
+        "title": "NHS: Sudden infant death syndrome (SIDS)",
+        "url": "https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/"
+      },
+      {
+        "title": "NHS: Is your baby or toddler seriously ill?",
+        "url": "https://www.nhs.uk/baby/health/is-your-baby-or-toddler-seriously-ill/"
+      }
+    ],
+    "claims": [
+      "1. Place the baby on her back for every sleep, naps and at night [AAP: \"Place your baby on their back for all naps & at night.\"; NIH Safe to Sleep: \"Place babies on their backs to sleep for naps and at night.\"; NHS: always place your baby on their back to sleep; SIDS can happen anytime a baby is asleep, day or night]",
+      "2. Until one year old [NIH Safe to Sleep: \"Place all babies... on their backs to sleep until they are 1 year old.\"; AAP: the recommendations are for babies up to 1 year of age]",
+      "3. Side sleeping is just as dangerous as the stomach, because she can roll onto her stomach more easily [AAP: \"The side position is just as dangerous as the stomach position, partly because your baby can roll more easily\"; NIH: side position is unstable, babies placed on their sides are more likely to fall onto their stomach]",
+      "4. Stomach (and side) sleeping carries a higher risk [AAP: back sleepers are \"much less likely to die suddenly and unexpectedly\" than babies who sleep on their stomachs or sides]",
+      "5. A healthy baby won't choke on spit-up while on her back; healthy babies swallow or cough up fluids by reflex [NIH Safe to Sleep: \"Babies will not choke if they spit up or vomit while sleeping on their backs.\" \"Healthy babies naturally swallow or cough up fluids.\" \"It's a reflex all people have to keep the airway clear.\"; AAP: \"Babies will not choke when they're on their backs\"]",
+      "6. On her back, the airway sits on top, so spit-up has to work against gravity to get in [NIH Safe to Sleep: the windpipe \"sits on top\"; \"Fluids that come from the stomach have to work against gravity to get into the windpipe and cause choking.\"]",
+      "7. Even with reflux, still on her back [AAP: \"Even babies with GERD should sleep flat on their backs.\"; NIH: even babies with gastroesophageal reflux should be placed on their backs to sleep]",
+      "8. A firm, flat mattress with only a fitted sheet [AAP: firm surface that doesn't indent; \"Use a fitted sheet only\"; NIH: firm, flat, level surface covered only with a fitted sheet; NHS: use a firm, flat mattress]",
+      "9. No pillows, blankets, bumpers or stuffed toys in the crib [AAP: soft objects and loose bedding, pillows, quilts, comforters, bumper pads, stuffed toys out; NIH: keep comforters, quilts, pillows and blankets out, no soft objects or toys, crib bumpers; NHS: do not use pillows, duvets, cot bumpers, loose blankets, soft toys]",
+      "10. Avoid side pillows (bolsters) or positioners meant to keep her from rolling [NIH Safe to Sleep: \"Many wedges, positioners, or other products that claim to keep babies in one position\" do not meet federal sleep safety guidelines; NHS: do not use anything to keep your baby in place, like pods or nests; 'unan sa gilid' is a pillow, which AAP, NIH and NHS all keep out of the crib]",
+      "11. Room-share in her own sleep space near the parents' bed, not in it, for at least the first six months [AAP: share a room for at least the first 6 months, avoid bed sharing under any circumstances; NIH: baby's sleep space near but not in your bed, at least the first 6 months; NHS: same room for every sleep for at least the first 6 months]",
+      "12. Never sleep with the baby on a sofa or armchair [AAP: risk up to 67 times higher on a couch or soft armchair; NIH: couches and armchairs are never safe places for babies to sleep; NHS: do not sleep on a sofa or in an armchair with your baby]",
+      "13. When she starts rolling, still put her down on her back; once she rolls both ways on her own, she can stay in the position she rolls into [AAP: still place on back; if comfortable rolling both ways you don't need to keep turning her; NIH: once babies can roll back to stomach and stomach to back on their own they can stay; if only one way, reposition to back; NHS: move onto back until they can roll onto front and back again by themselves]",
+      "14. Stop swaddling once she tries to roll [AAP: \"When your baby looks like they're trying to roll over, you should stop swaddling them.\"; NIH: stop swaddling once they start rolling over on their own]",
+      "15. Kausapin si pedia with questions about her sleep position [AAP: \"Talk with your pediatrician if you have questions about any of these recommendations.\" and \"Don't hesitate to talk with your pediatrician if you have any questions or concerns\"]",
+      "16. Emergency agad: trouble breathing or grunting; blue, gray or pale lips; hard to wake [NHS 999/A&E: breathing very fast or difficulty breathing, may make grunting noises; blue, grey, pale or blotchy skin, lips or tongue; difficult to wake or cannot be woken]",
+      "17. Left out on purpose: SIDS statistics, the room-sharing percentage, pacifiers, overheating details, car seats and swings, any product, any medical condition that changes the advice",
+      "18. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-24",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode fetched all five sources (AAP HealthyChildren.org 'How to Keep Your Sleeping Baby Safe: AAP Policy Explained', NIH Safe to Sleep 'About Back Sleeping' and 'Ways to Reduce Baby's Risk', NHS 'Sudden infant death syndrome (SIDS)' and 'Is your baby or toddler seriously ill?') and checked every narration line, on-screen text, src chip, the thumbnail, the post caption and all 18 claims: all backed, translations faithful, no medicines, doses, fever numbers, treatments, diagnosis or fear-bait. Fixed: (1) the rolling step on screen now says 'Stop swaddle \\'pag susubok gumulong' (AAP: stop when baby looks like they're trying to roll over), matching the narration; (2) claim 10 now quotes NIH exactly (positioners do not meet federal sleep safety guidelines) plus NHS (nothing to keep baby in place, like pods or nests); (3) the review date was flagged as tomorrow: kept, because the run date is 2026-12-24 in Manila. Applied suggestions: hook says 'recommended' instead of an absolute 'safe' (rolling both ways later allows any position); 'iubo' written 'i-ubo' for the voice; claim 4 quotes AAP 'much less likely to die suddenly and unexpectedly'; claim 15 adds AAP's second pediatrician line. Script check passed: clear takeaways, natural ~50/50 Taglish, numbers spoken as English words, no spoken web address, siya/niya for Kyra, the disclaimer said once, ends with the comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

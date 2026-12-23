@@ -51,6 +51,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "bumpcount", "mirrorpeek", "twinbumps", "bumpclock", "dodont", "skinladder", "soaprefs", "kisscard",
                "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
+               "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
                "kukoq", "kukonap", "wavehand", "trimtools", "naptrim", "tippress", "nailcal", "nailtiers", "clipperrefs", "kukocard",
                "tearq", "mutamorn", "ductmap", "cottonsteps", "swabmaybe", "ductyear", "eyetiers", "tissuerefs", "eyecard",
                "bigkisq", "pusodwhy", "holecheck", "closeyears", "bandstamp", "letbe", "bulgetier", "sashrefs", "pusodcard",
@@ -370,6 +371,16 @@ REQUIRED = {
     "tintflags": ["groups"],
     "lamprefs": ["refs", "checked"],
     "glowcard": ["tag", "lines"],
+    "tihayaq": ["ask"],
+    "cribnight": ["name"],
+    "posecards": ["cards"],
+    "pipeslide": ["name"],
+    "barecrib": ["rules"],
+    "roomnear": ["rows"],
+    "rollboth": ["steps"],
+    "sleeptiers": ["groups"],
+    "moonrefs": ["refs", "checked"],
+    "tihayacard": ["tag", "lines"],
     "kukoq": ["ask"],
     "kukonap": ["name"],
     "wavehand": ["name"],
@@ -927,6 +938,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tintflags.title": 30, "tintflags.groups": (2, 3), "tintflags.label": 22, "tintflags.rows": (1, 3), "tintflags.text": 38, "tintflags.src": 46,
     "lamprefs.headline": 30, "lamprefs.refs": (1, 4), "lamprefs.name": 18, "lamprefs.sub": 20, "lamprefs.chip": 28,
     "glowcard.tag": 20, "glowcard.lines": (1, 3), "glowcard.line": 52,
+    "tihayaq.tag": 12, "tihayaq.ask": 24, "tihayaq.chip": 30,
+    "cribnight.name": 12, "cribnight.chip": 28, "cribnight.stop": 28,
+    "posecards.title": 24, "posecards.cards": (2, 3), "posecards.text": 30, "posecards.note": 34, "posecards.src": 40,
+    "pipeslide.title": 24, "pipeslide.name": 24, "pipeslide.stat": 30, "pipeslide.note": 30, "pipeslide.src": 40,
+    "barecrib.title": 24, "barecrib.rules": (1, 3), "barecrib.text": 34, "barecrib.src": 40,
+    "roomnear.title": 24, "roomnear.rows": (1, 3), "roomnear.text": 30, "roomnear.src": 40,
+    "rollboth.title": 24, "rollboth.steps": (1, 3), "rollboth.text": 36, "rollboth.src": 40,
+    "sleeptiers.title": 30, "sleeptiers.groups": (1, 3), "sleeptiers.label": 22, "sleeptiers.rows": (1, 3), "sleeptiers.text": 36, "sleeptiers.src": 46,
+    "moonrefs.headline": 30, "moonrefs.refs": (1, 4), "moonrefs.name": 18, "moonrefs.sub": 20, "moonrefs.chip": 28,
+    "tihayacard.tag": 20, "tihayacard.lines": (1, 3), "tihayacard.line": 52,
     "kukoq.tag": 12, "kukoq.ask": 24, "kukoq.chip": 34,
     "kukonap.name": 12, "kukonap.chip": 30, "kukonap.stop": 28,
     "wavehand.title": 24, "wavehand.name": 24, "wavehand.stat": 30, "wavehand.note": 34, "wavehand.src": 40,
@@ -5905,6 +5926,94 @@ def check_pusodcard(scene, c):
     _items(scene, c, "lines", LIMITS["pusodcard.lines"], LIMITS["pusodcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #26 (ep226, padapa o tihaya / safe sleep position): tihayaq, cribnight, posecards, pipeslide, barecrib, roomnear, rollboth, sleeptiers, moonrefs, tihayacard ----------
+POSECARDS_POSES = ("back", "side", "tummy")
+ROOMNEAR_ICONS = ("crib", "cal", "sofa")
+SLEEPTIERS_ICONS = ("ask", "breath", "lips", "wake")
+
+
+def check_tihayaq(scene, c):
+    """Bold-claim hook: a tag, the claim, three little sleeping baby girls (bow) in a row (on her tummy, on her side, on her back); at okAt the first two fade grey with a small X and the back one gets a glowing teal check; a chip at chipAt."""
+    _ka_texts(scene, c, "tihayaq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["tihayaq.ask"])
+
+
+def check_cribnight(scene, c):
+    """The dad moment: a night nursery (window, moon), the baby girl (bow) asleep on her back in a crib breathing gently, a dad (man) leaning over the rail; a thought bubble with a milk drop at chipAt; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["cribnight.name"])
+    _ka_texts(scene, c, "cribnight", ("chip", "stop"))
+
+
+def check_posecards(scene, c):
+    """Positions: two or three cards slide in at their beats, each a little mattress with a whole sleeping baby girl (bow) on her back, side or tummy and a text; an `"ok": true` card gets a teal check, the others a red X; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "posecards", ("title", "note", "src"))
+    for i, it in enumerate(c.entries(scene, "cards", "", LIMITS["posecards.cards"])):
+        if not isinstance(it, dict) or it.get("pose") not in POSECARDS_POSES:
+            c.error(f"cards[{i}]", f"must be an object with a pose from {', '.join(POSECARDS_POSES)}")
+            continue
+        c.text(it, "text", f"cards[{i}].", LIMITS["posecards.text"])
+
+
+def check_pipeslide(scene, c):
+    """Spit-up: a name banner at nameAt; a whole baby girl (bow) asleep on her back with a little milk drop by her mouth, dashed lines to a round inset: two straws, the air straw on top, a milk drop slides into the lower straw (a loop); labels outside with leader lines; a stat chip at statAt; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "pipeslide", ("title", "stat", "note", "src"))
+    c.text(scene, "name", "", LIMITS["pipeslide.name"])
+
+
+def check_barecrib(scene, c):
+    """The crib: a crib with a fitted sheet and the baby girl (bow) asleep on her back; a pillow, a blanket, a teddy, a bumper and a side pillow fly out with a red X at outAt; rule rows at their beats (a check, or a red X for "no": true); a source line."""
+    _ka_texts(scene, c, "barecrib", ("title", "src"))
+    _tq_rows(scene, c, "rules", "barecrib")
+
+
+def check_roomnear(scene, c):
+    """Where: a bedroom, the parents' bed and the baby's crib right beside it, a heart pulses between them; rows with a moving icon (crib rocks, calendar flips, a crossed sofa) at their beats; a source line."""
+    _ka_texts(scene, c, "roomnear", ("title", "src"))
+    _tq_rows(scene, c, "rows", "roomnear", icons=ROOMNEAR_ICONS)
+
+
+def check_rollboth(scene, c):
+    """Rolling: a whole baby girl (bow) on a mat rolls from her back to her tummy and back (a loop) between two curved arrows; numbered step rows at their beats; a source line."""
+    _ka_texts(scene, c, "rollboth", ("title", "src"))
+    _tq_rows(scene, c, "steps", "rollboth")
+
+
+def check_sleeptiers(scene, c):
+    """When to get help: a night-blue board with one to three tiers (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'), rows with small moving icons; a source line."""
+    _ka_texts(scene, c, "sleeptiers", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["sleeptiers.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "er", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["sleeptiers.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["sleeptiers.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in SLEEPTIERS_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(SLEEPTIERS_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["sleeptiers.text"])
+
+
+def check_moonrefs(scene, c):
+    """The sources: a headline, a checked tag, cards with a crescent-moon number badge that rise in at their beats; a chip at chipAt."""
+    _ka_texts(scene, c, "moonrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["moonrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["moonrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["moonrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_tihayacard(scene, c):
+    """The closing teal card; under it the baby girl (bow) sleeps on her back in a bare crib while a dad (man) watches over the rail and little hearts float up."""
+    c.text(scene, "tag", "", LIMITS["tihayacard.tag"])
+    _items(scene, c, "lines", LIMITS["tihayacard.lines"], LIMITS["tihayacard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #25 (ep225, kuko ni baby / trimming baby's nails): kukoq, kukonap, wavehand, trimtools, naptrim, tippress, nailcal, nailtiers, clipperrefs, kukocard ----------
 TRIMTOOLS_ICONS = ("file", "clip", "snip")
 NAPTRIM_ICONS = ("moon", "bath")
@@ -6072,6 +6181,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "bumpcount": check_bumpcount, "mirrorpeek": check_mirrorpeek, "twinbumps": check_twinbumps, "bumpclock": check_bumpclock, "dodont": check_dodont, "skinladder": check_skinladder, "soaprefs": check_soaprefs, "kisscard": check_kisscard,
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
+          "tihayaq": check_tihayaq, "cribnight": check_cribnight, "posecards": check_posecards, "pipeslide": check_pipeslide, "barecrib": check_barecrib, "roomnear": check_roomnear, "rollboth": check_rollboth, "sleeptiers": check_sleeptiers, "moonrefs": check_moonrefs, "tihayacard": check_tihayacard,
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
