@@ -1344,4 +1344,21 @@ SOUND_MOTIONS = {
     "tissuerefs": [],
     # eyecard: hearts float up from 1.2 s, every 1.6 s (BUILD.eyecard); the cotton dab is an idle loop
     "eyecard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #24 (ep224, Myth or fact? bigkis para sa pusod): bigkisq, pusodwhy, holecheck, closeyears, bandstamp, letbe, bulgetier, sashrefs, pusodcard ----
+    # bigkisq: the band's flutter, lola's wrapping arm and the swinging tags are idle loops (no sound)
+    "bigkisq": [],
+    # pusodwhy: the bump swelling and the dad's heart thump are idle loops (no sound)
+    "pusodwhy": [],
+    # holecheck: the bump pushing through the gap is an idle loop (no sound)
+    "holecheck": [],
+    # closeyears: the percent counts up from countAt over 1.2 s in pct steps (BUILD.closeyears); the baby walks the track over the same 1.2 s
+    "closeyears": [M("countup", "pct", lambda s, L: (num(s, "countAt", L * 0.4), num(s, "countAt", L * 0.4) + 1.2, s.get("pct", 90)))],
+    # bandstamp: the MYTH / FACT tags swing in turn every 0.5 s until the stamp (BUILD.bandstamp)
+    "bandstamp": [M("timer", "options", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # letbe: the sleeping baby's breathing and the row icons are idle loops (no sound)
+    "letbe": [],
+    "bulgetier": [],
+    "sashrefs": [],
+    # pusodcard: hearts float up from 1.2 s, every 1.6 s (BUILD.pusodcard); the cuddle sway is an idle loop
+    "pusodcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
 }

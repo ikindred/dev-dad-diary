@@ -616,6 +616,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep221 (Dad Lesson #21, Myth or fact? andador para maglakad) | `andq`, `walkwhy`, `walkcheck`, `walkhazard`, `walkstamp`, `walkswap`, `walktier`, `wheelrefs`, `walkcard` |
 | ep222 (Dad Lesson #22, newborn jaundice / paninilaw) | `tintq`, `lolawindow`, `bilidown`, `lightlook`, `sunnope`, `feedclock`, `tintflags`, `lamprefs`, `glowcard` |
 | ep223 (Dad Lesson #23, blocked tear duct / luha at muta) | `tearq`, `mutamorn`, `ductmap`, `cottonsteps`, `swabmaybe`, `ductyear`, `eyetiers`, `tissuerefs`, `eyecard` |
+| ep224 (Dad Lesson #24, Myth or fact? bigkis para sa pusod) | `bigkisq`, `pusodwhy`, `holecheck`, `closeyears`, `bandstamp`, `letbe`, `bulgetier`, `sashrefs`, `pusodcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -5263,6 +5264,120 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep223 components -->
+
+<!-- ep224 components -->
+#### `bigkisq`: the belief hook: a tag, the belief as a question, a smiling baby girl (bow) lying on a mat while lola (a woman) wraps a striped bigkis round her tummy, its loose end flutters; two empty MYTH / FACT tags (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22, optional. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `optsAt` | Beat when the empty MYTH / FACT tags drop in. Never shows the verdict. |
+
+```json
+{"id": "hook", "type": "bigkisq", "tag": "SABI NG MATATANDA", "ask": "Bigkis para sa *pusod?*", "optsAt": "c1", "captions": [{"say": "\"Lagyan mo ng bigkis si baby, para hindi lumuwa ang pusod!\"", "show": "\"Lagyan mo ng bigkis si baby, para hindi lumuwa ang pusod!\""}, "Narinig mo na ba 'to? Myth or fact?"]}
+```
+
+#### `pusodwhy`: why people say it: two panels, the whole baby girl crying with her belly-button bump swelling and settling, a worried dad (man) with a thumping heart; a note (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | Exactly 2 `{"text" (up to 22), "at"}`: panel 1 the crying baby, panel 2 the dad. |
+| `note` | Up to 32, optional; `noteAt` beat. |
+
+```json
+{"id": "why", "type": "pusodwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Umuumbok pag umiiyak", "at": "c1"}, {"text": "Nakakakaba!", "at": "c1+1.8"}], "note": "Pero kailangan ba ng bigkis?", "noteAt": "c1+3.2", "captions": ["Gets ko why nila sinasabi.", "Minsan, umuumbok ang pusod ni baby, lalo na pag umiiyak. Nakakakaba talaga."]}
+```
+
+#### `holecheck`: what the sources say: a whole sitting baby girl with a ring on her belly button and a round close-up beside her (skin over two muscle bands with a small gap, a bump pushing through and back); labels outside with leader lines; rows with a source chip; an empty verdict box (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 4 `{"src" (up to 12), "text" (up to 30), "at"}`. |
+| `blank` | Up to 20, optional; `blankAt` beat. |
+
+```json
+{"id": "check", "type": "holecheck", "title": "Sabi ng *research*", "rows": [{"src": "AAP", "text": "1 in 5 newborns", "at": "c0+1"}, {"src": "MedlinePlus", "text": "Kadalasan, hindi masakit", "at": "c1"}, {"src": "AAP", "text": "Binder: hindi gumagana", "at": "c2"}, {"src": "MedlinePlus", "text": "Tape: hindi rin nawawala", "at": "c3"}], "blank": "Verdict: ?", "blankAt": "c3+1.6", "captions": ["Sabi ng AAP, about one in five newborns, may maliit na butas sa muscle sa ilalim ng pusod.", "'Yan ang umbilical hernia. Kadalasan, hindi 'yan masakit.", "Pero ang bigkis? Sabi ng AAP, binders don't work, at pwede pang lumala o mairita ang skin.", "Sabi naman ng MedlinePlus, hindi rin ito mawawala sa tape o strapping."]}
+```
+
+#### `closeyears`: it closes on its own: a 0-4 year track; at `countAt` a little baby walks it while gap rings pop in above each year, each smaller, and a big percent counts up; a label, a note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `pct` | Whole number 1 to 100, shown as `~N%`; `countAt` beat (counts over 1.2 s). |
+| `label` | Up to 30, `*teal*` markup. |
+| `note` | Up to 34, optional; `noteAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "close", "type": "closeyears", "title": "Kusang *sumasara*", "pct": 90, "countAt": "c1", "label": "sarado na by *4 years old*", "note": "Kadalasan, walang treatment", "noteAt": "c1+3", "src": "AAP · MedlinePlus", "captions": ["Ang good news? Kusa itong sumasara, kahit walang ginagawa.", "Sabi ng AAP, about ninety percent, sarado na pagdating ng four years old."]}
+```
+
+#### `bandstamp`: the verdict: MYTH and FACT tags hang from a striped cloth band and swing in turn until `stampAt`, then the band snaps, the tags fall and a round stamp lands; a label and a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 26. |
+| `verdict` | `MYTH` or `FACT`; `stampAt` beat. |
+| `label` | Up to 60, optional; `labelAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "verdict", "type": "bandstamp", "ask": "Bigkis para sa *pusod?*", "verdict": "MYTH", "stampAt": "c1", "label": "Hindi tumutulong, *pwede pang makasama*", "labelAt": "c2", "src": "AAP HealthyChildren.org", "captions": ["So, kailangan ba ng bigkis para hindi lumuwa ang pusod?", "Myth!", "Hindi tumutulong, at pwede pang makasama."]}
+```
+
+#### `letbe`: what to do: a calm baby girl asleep on a mat, her tummy rising slowly; rows with moving icons (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `rows` | 1 to 3 `{"icon", "text" (up to 32), "at"}`, icon `cry` (a bump that grows and settles), `nopush` (a hand, crossed out) or `noband` (a striped band, crossed out). |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "do", "type": "letbe", "title": "Ano ang *gagawin?*", "rows": [{"icon": "cry", "text": "Normal: lumalaki pag umiiyak", "at": "c0+0.8"}, {"icon": "nopush", "text": "Huwag itulak pabalik", "at": "c1"}, {"icon": "noband", "text": "Walang bigkis, walang tape", "at": "c2"}], "src": "AAP · NIH · Cleveland Clinic", "captions": ["Ano'ng gagawin? Normal na lumalaki ang umbok pag umiiyak, at lumiliit pag relaxed siya.", "Huwag mong itulak pabalik, sabi ng Cleveland Clinic.", "At wala nang bigkis o tape."]}
+```
+
+#### `bulgetier`: when to get help: two or three tier cards with a coloured spine (`talk` teal, `now` amber, `er` red) and round icon badges (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | 2 to 3 `{"label" (up to 22), "tone", "at", "rows"}`; rows 1 to 3 `{"icon", "text" (up to 34), "at"}`, icon `calendar`, `worry`, `hard` or `vomit`. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "flags", "type": "bulgetier", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "calendar", "text": "May umbok pa sa 3 to 4 years", "at": "c0+0.5"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c1", "rows": [{"icon": "hard", "text": "Matigas, masakit o namumula", "at": "c1+0.4"}, {"icon": "vomit", "text": "Kasabay: sumusuka, ayaw dumede", "at": "c2"}]}], "src": "AAP · MedlinePlus · Seattle Children's", "captions": ["May umbok pa rin pagdating ng three to four years old? Kausapin si pedia.", "Pero kung ang umbok ay matigas, masakit, o namumula,", "o kasabay nito, sumusuka siya o ayaw dumede, emergency agad."]}
+```
+
+#### `sashrefs`: the sources: a headline, a checked tag, a striped ribbon down the left with cards hanging from it on knot number badges, a chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 4 `{"name" (up to 18), "sub" (up to 20), "at"}`. |
+| `chip` | Up to 28, optional; `chipAt` beat. |
+
+```json
+{"id": "sources", "type": "sashrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+0.5"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+1.0"}, {"name": "Seattle Children's", "sub": "cross-check", "at": "c1+1.5"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, MedlinePlus ng NIH, Cleveland Clinic, at Seattle Children's.", "Links nasa description."]}
+```
+
+#### `pusodcard`: the closing teal card; under it a dad (man) holds the baby girl (bow) up nose-to-nose, both sway, hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "pusodcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep224 components -->
 
 <!-- ep219 components -->
 #### `bumpcount`: bold-number hook: a tag, the ask, a baby face (bow) where tiny white dots pop onto the nose and cheeks while a magnifier hovers, a big number slams in with a label, a note

@@ -1,0 +1,398 @@
+{
+  "number": 224,
+  "title": "Dad Lesson #24: Myth or fact? Bigkis para sa pusod",
+  "series": "dl",
+  "seriesNumber": 24,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Bigkis sa *pusod?*",
+    "note": "Myth or fact? · AAP, NIH"
+  },
+  "caption": "\"Lagyan mo ng bigkis si baby, para hindi lumuwa ang pusod!\" Myth or fact? Hinanap ko ang sinasabi ng AAP, MedlinePlus ng NIH, Cleveland Clinic at Seattle Children's: bakit umuumbok ang pusod, nakakatulong ba ang bigkis, ano ang gagawin, at kailan kakausapin si pedia. 💛\n\nHindi lumiliit ang umbok kahit kalmado si baby, matigas, masakit o namumula, o kasabay nito sumusuka o ayaw dumede? Emergency agad.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Umbilical Hernia in Babies & Children: https://www.healthychildren.org/English/health-issues/conditions/abdominal/Pages/Umbilical-Hernia-in-Children.aspx\n- NIH MedlinePlus, Umbilical hernia: https://medlineplus.gov/ency/article/000987.htm\n- Cleveland Clinic, Umbilical Hernia: https://my.clevelandclinic.org/health/diseases/umbilical-hernia\n- Seattle Children's, Umbilical Hernia: https://www.seattlechildrens.org/conditions/umbilical/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["ding", "why.c2+1", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c0+1", 0.4],
+    ["pop", "check.c2", 0.4],
+    ["pop", "check.c3", 0.4],
+    ["pop", "check.c5", 0.4],
+    ["pop", "check.c5+1.6", 0.4],
+    ["whoosh", "close-0.15", 0.3],
+    ["tock", "close.c1", 0.35],
+    ["count", "close.c1+0.11", 0.3],
+    ["count", "close.c1+0.2", 0.3],
+    ["count", "close.c1+0.29", 0.3],
+    ["count-2", "close.c1+0.39", 0.3],
+    ["count-2", "close.c1+0.48", 0.3],
+    ["count-2", "close.c1+0.57", 0.3],
+    ["count-3", "close.c1+0.67", 0.3],
+    ["count-3", "close.c1+0.76", 0.3],
+    ["count-3", "close.c1+0.85", 0.3],
+    ["count-4", "close.c1+0.95", 0.3],
+    ["count-4", "close.c1+1.04", 0.3],
+    ["count-4", "close.c1+1.13", 0.3],
+    ["ding", "close.c1+1.2", 0.3],
+    ["ding", "close.c2+1", 0.3],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["tick", "verdict.c0+2.32", 0.2],
+    ["tick", "verdict.c0+2.82", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.8", 0.4],
+    ["pop", "do.c2", 0.4],
+    ["pop", "do.c3", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.5", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+0.3", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["pop", "sources.c1+1.5", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-23",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Umbilical Hernia in Babies & Children",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/abdominal/Pages/Umbilical-Hernia-in-Children.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus: Umbilical hernia",
+        "url": "https://medlineplus.gov/ency/article/000987.htm"
+      },
+      {
+        "title": "Cleveland Clinic: Umbilical Hernia (cross-check)",
+        "url": "https://my.clevelandclinic.org/health/diseases/umbilical-hernia"
+      },
+      {
+        "title": "Seattle Children's: Umbilical Hernia (cross-check)",
+        "url": "https://www.seattlechildrens.org/conditions/umbilical/"
+      }
+    ],
+    "claims": [
+      "1. About one in five newborns have a small opening in the muscle under the belly button; that is an umbilical hernia [AAP: 'In about 1 in 5 newborns, the muscle around the belly button doesn't close. The small opening that remains in the baby's abdominal wall under the belly button is called an umbilical hernia.'; Seattle Children's: 'About 1 in 5 babies in the United States will have an umbilical hernia.'; MedlinePlus: a weak spot when the area 'doesn't close completely']",
+      "2. The bulge comes and goes; it gets bigger when the baby cries or strains and goes down when she relaxes [AAP: 'The bulge will typically come and go. It may be large when your child is straining or crying. When your child relaxes, the bulge may go away.'; MedlinePlus: 'often bulges when your baby sits up, cries, or strains'; Seattle Children's; Cleveland Clinic]. The 'why people say it' beat only describes what parents see and feel (a bump when she cries, worry); no Kyra moment is claimed",
+      "3. It is usually painless [MedlinePlus: 'Umbilical hernias are usually painless.'; Cleveland Clinic: 'They're usually painless in children.'; AAP: 'Most of the time, umbilical hernias do not cause any problems.']",
+      "4. Binders do not work and may make the hernia worse or harm the skin [AAP: 'Binders and other things done to hold the hernia in do not work and may make the hernia worse or harm the skin.']. The bigkis is a cloth belly binder, so this is the AAP statement the verdict rests on",
+      "5. Taping or strapping will not make it go away; there is no known way to prevent it [MedlinePlus: 'There is no known way to prevent an umbilical hernia. Taping or strapping an umbilical hernia will not make it go away.']",
+      "6. Most close on their own: about 90% by four years old [AAP: 'Most umbilical hernias (about 90%) will close on their own by the time children are 4 years old.'; MedlinePlus: 'Most umbilical hernias get better without treatment by the time the child is 3 to 4 years old.'; Cleveland Clinic: more than 90% by 5]. Narration says 'Most of the time'; on-screen note 'Kadalasan, walang treatment' rests on MedlinePlus 'without treatment'",
+      "7. Verdict MYTH: a bigkis does not keep the belly button from bulging and can do harm [AAP as in 4; MedlinePlus as in 5]",
+      "8. Don't push the bulge back in [Cleveland Clinic: 'You should never attempt to put your child's hernia back into place... you may injure them instead.']",
+      "9. Kausapin si pedia if the bulge is still there at three to four years old [MedlinePlus: surgery is considered if 'The hernia does not heal after your child is 3 or 4 years old'; AAP: safe to wait until closer to 4 before thinking about surgery; Seattle Children's: at age 4 or 5 the doctor will talk with you about repairing it] (the earliest age, MedlinePlus 3 to 4, is used as the cautious one), or if the bulge keeps getting bigger [Cleveland Clinic: see a provider for 'A bulge that's getting bigger']",
+      "10. Emergency agad: the bulge no longer goes down even when she is calm [AAP: a trapped (incarcerated) hernia's bulge is 'present even when your child is calm' and can become strangulated, which needs to be 'seen right away. Call your doctor's office or go to the emergency room.'; Seattle Children's: signs that may signal a trapped hernia = call the provider or go to the ER; MedlinePlus: strangulation is an emergency]. The more cautious level is used",
+      "11. Emergency agad: the bulge is hard (firm), painful or tender, or red / discolored [AAP: severe pain, belly button very sensitive to the touch, bulge red: 'needs to be seen right away. Call your doctor's office or go to the emergency room.'; MedlinePlus: 'tender, swollen, or discolored' = contact provider or go to the ER; Cleveland Clinic: 'Bulge that's red, darkened, purple and firm'; Seattle Children's: call provider or go to the ER]",
+      "12. Emergency agad: with it, she vomits or refuses to feed [AAP: 'Your child may have a fever, throw up, or refuse to eat. If this happens, your child needs to be seen right away. Call your doctor's office or go to the emergency room.'; Seattle Children's: vomiting with pain or swelling at the hernia = call provider or go to the ER]. No fever number is said",
+      "13. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-23",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode fetched all four pages on 2026-12-23 (AAP HealthyChildren.org Umbilical Hernia in Babies & Children, NIH MedlinePlus Umbilical hernia, Cleveland Clinic Umbilical Hernia, Seattle Children's Umbilical Hernia); the fetch tool returned close summaries of each full page with short exact quotes, not the raw text (copyright), and the writer's earlier fetch the same day returned the same lines verbatim. Verdict MYTH confirmed: AAP 'Binders and other things done to hold the hernia in do not work and may make the hernia worse or harm the skin'; MedlinePlus 'Taping or strapping an umbilical hernia will not make it go away'. One in five newborns, bigger when crying, usually painless, about ninety percent closed by four, don't push it back (Cleveland Clinic) all confirmed; verdict hidden in title, thumbnail, hook and caption's first line. Fixed: 'Kusa itong sumasara' now 'Most of the time, kusa itong sumasara' (most, not all, close); check row 4 now 'Tape: hindi nito napapawala' (was ambiguous). Added on its advice: 'palaki nang palaki ang umbok' = kausapin si pedia (Cleveland Clinic, non-emergency visit) and 'hindi lumiliit kahit kalmado' = emergency agad (AAP trapped hernia; Seattle Children's: call the provider or go to the ER; the more cautious level, after a first draft put it at pedia agad). Applied its Taglish swaps ('and it can even make things worse', 'And no more bigkis or tape') and matched the verdict label to the voice ('Hindi nakakatulong'). Script check passed: numbers as English words, no spoken URLs, siya/niya for the baby, elders respected, disclaimer once, comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "bigkisq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Bigkis para sa *pusod?*",
+      "optsAt": "c1",
+      "captions": [
+        {
+          "say": "\"Lagyan mo ng bigkis si baby, para hindi lumuwa ang pusod!\"",
+          "show": "\"Lagyan mo ng bigkis si baby, para hindi lumuwa ang pusod!\""
+        },
+        "Narinig mo na ba 'to? Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "pusodwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Umuumbok pag umiiyak",
+          "at": "c1"
+        },
+        {
+          "text": "Nakakakaba!",
+          "at": "c2"
+        }
+      ],
+      "note": "Pero kailangan ba ng bigkis?",
+      "noteAt": "c2+1",
+      "captions": [
+        "Gets ko why nila sinasabi.",
+        "Minsan, umuumbok ang pusod ni baby, lalo na pag umiiyak.",
+        "Nakakakaba talaga."
+      ]
+    },
+    {
+      "id": "check",
+      "type": "holecheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "AAP",
+          "text": "1 in 5 newborns",
+          "at": "c0+1"
+        },
+        {
+          "src": "MedlinePlus",
+          "text": "Kadalasan, hindi masakit",
+          "at": "c2"
+        },
+        {
+          "src": "AAP",
+          "text": "Binder: hindi gumagana",
+          "at": "c3"
+        },
+        {
+          "src": "MedlinePlus",
+          "text": "Tape: hindi nito napapawala",
+          "at": "c5"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c5+1.6",
+      "captions": [
+        "Sabi ng AAP, about one in five newborns,",
+        "may maliit na butas sa muscle sa ilalim ng pusod.",
+        "'Yan ang umbilical hernia. Kadalasan, hindi 'yan masakit.",
+        "Pero ang bigkis? Sabi ng AAP, binders don't work,",
+        "at pwede pang lumala o mairita ang skin.",
+        "Sabi naman ng MedlinePlus, hindi rin ito mawawala sa tape o strapping."
+      ]
+    },
+    {
+      "id": "close",
+      "type": "closeyears",
+      "title": "Kusang *sumasara*",
+      "pct": 90,
+      "countAt": "c1",
+      "label": "sarado na by *4 years old*",
+      "note": "Kadalasan, walang treatment",
+      "noteAt": "c2+1",
+      "src": "AAP · MedlinePlus",
+      "captions": [
+        "Ang good news? Most of the time, kusa itong sumasara, kahit walang ginagawa.",
+        "Sabi ng AAP, about ninety percent,",
+        "sarado na pagdating ng four years old."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "bandstamp",
+      "ask": "Bigkis para sa *pusod?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "Hindi nakakatulong, *pwede pang makasama*",
+      "labelAt": "c2",
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "So, kailangan ba ng bigkis para hindi lumuwa ang pusod?",
+        "Myth!",
+        "Hindi nakakatulong, and it can even make things worse."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "letbe",
+      "title": "Ano ang *gagawin?*",
+      "rows": [
+        {
+          "icon": "cry",
+          "text": "Normal: lumalaki pag umiiyak",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "nopush",
+          "text": "Huwag itulak pabalik",
+          "at": "c2"
+        },
+        {
+          "icon": "noband",
+          "text": "Walang bigkis, walang tape",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · NIH · Cleveland Clinic",
+      "captions": [
+        "Ano'ng gagawin? Normal na lumalaki ang umbok pag umiiyak,",
+        "at lumiliit pag relaxed siya.",
+        "Huwag mong itulak pabalik, sabi ng Cleveland Clinic.",
+        "And no more bigkis or tape."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "bulgetier",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "calendar",
+              "text": "May umbok pa sa 3 to 4 years",
+              "at": "c0+0.5"
+            },
+            {
+              "icon": "worry",
+              "text": "Palaki nang palaki ang umbok",
+              "at": "c1"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c2",
+          "rows": [
+            {
+              "icon": "worry",
+              "text": "Hindi lumiliit kahit kalmado",
+              "at": "c2+0.3"
+            },
+            {
+              "icon": "hard",
+              "text": "Matigas, masakit o namumula",
+              "at": "c3"
+            },
+            {
+              "icon": "vomit",
+              "text": "Kasabay: sumusuka, ayaw dumede",
+              "at": "c4"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NIH · Cleveland · Seattle",
+      "captions": [
+        "May umbok pa rin pagdating ng three to four years old,",
+        "o palaki nang palaki? Kausapin si pedia.",
+        "Pero kung hindi na lumiliit ang umbok kahit kalmado siya,",
+        "o matigas, masakit, o namumula,",
+        "o kasabay nito, sumusuka siya o ayaw dumede, emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sashrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+1.0"
+        },
+        {
+          "name": "Seattle Children's",
+          "sub": "cross-check",
+          "at": "c1+1.5"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, MedlinePlus ng NIH, Cleveland Clinic, at Seattle Children's.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "pusodcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong payo ng matatanda ang i-check natin?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong payo ng matatanda kay baby ang gusto mong i-check natin? Comment mo.",
+          "show": "*Comment:* anong payo ng matatanda ang i-check natin?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

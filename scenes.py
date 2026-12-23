@@ -52,6 +52,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tearq", "mutamorn", "ductmap", "cottonsteps", "swabmaybe", "ductyear", "eyetiers", "tissuerefs", "eyecard",
+               "bigkisq", "pusodwhy", "holecheck", "closeyears", "bandstamp", "letbe", "bulgetier", "sashrefs", "pusodcard",
                "andq", "walkwhy", "walkcheck", "walkhazard", "walkstamp", "walkswap", "walktier", "wheelrefs", "walkcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
                "mcardq", "linkonce", "brewsend", "optpick", "exportduo",
@@ -376,6 +377,15 @@ REQUIRED = {
     "eyetiers": ["groups"],
     "tissuerefs": ["refs", "checked"],
     "eyecard": ["tag", "lines"],
+    "bigkisq": ["ask"],
+    "pusodwhy": ["rows"],
+    "holecheck": ["rows"],
+    "closeyears": ["pct", "label"],
+    "bandstamp": ["ask", "verdict"],
+    "letbe": ["rows"],
+    "bulgetier": ["groups"],
+    "sashrefs": ["refs", "checked"],
+    "pusodcard": ["tag", "lines"],
     "twominds": ["pov", "left", "right"],
     "twosetup": ["cols"],
     "nightsend": ["prompt"],
@@ -902,6 +912,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "eyetiers.title": 30, "eyetiers.groups": (2, 3), "eyetiers.label": 22, "eyetiers.rows": (1, 3), "eyetiers.text": 38, "eyetiers.src": 46,
     "tissuerefs.headline": 30, "tissuerefs.refs": (1, 4), "tissuerefs.name": 18, "tissuerefs.sub": 20, "tissuerefs.chip": 28,
     "eyecard.tag": 20, "eyecard.lines": (1, 3), "eyecard.line": 52,
+    "bigkisq.tag": 22, "bigkisq.ask": 26,
+    "pusodwhy.title": 24, "pusodwhy.rows": (2, 2), "pusodwhy.text": 22, "pusodwhy.note": 32,
+    "holecheck.title": 24, "holecheck.rows": (1, 4), "holecheck.text": 30, "holecheck.src": 12, "holecheck.blank": 20,
+    "closeyears.title": 24, "closeyears.label": 30, "closeyears.note": 34, "closeyears.src": 40,
+    "bandstamp.ask": 26, "bandstamp.label": 60, "bandstamp.src": 40,
+    "letbe.title": 26, "letbe.rows": (1, 3), "letbe.text": 32, "letbe.src": 40,
+    "bulgetier.title": 30, "bulgetier.groups": (2, 3), "bulgetier.label": 22, "bulgetier.rows": (1, 3), "bulgetier.text": 34, "bulgetier.src": 40,
+    "sashrefs.headline": 30, "sashrefs.refs": (1, 4), "sashrefs.name": 18, "sashrefs.sub": 20, "sashrefs.chip": 28,
+    "pusodcard.tag": 20, "pusodcard.lines": (1, 3), "pusodcard.line": 52,
     "laptopawake.sticky": 10, "laptopawake.screen": 14, "laptopawake.phone": 16, "laptopawake.rules": (1, 3), "laptopawake.rule": 30, "laptopawake.plan": 26,
     "packmyth.ask": 24, "packmyth.pack": 8, "packmyth.tag": 10, "packmyth.stamp": 14, "packmyth.chip": 26,
     "cartnight.badge": 22, "cartnight.items": (2, 4), "cartnight.name": 16, "cartnight.pcs": 8, "cartnight.price": 8, "cartnight.chip": 24,
@@ -5712,6 +5731,87 @@ def check_eyecard(scene, c):
     _items(scene, c, "lines", LIMITS["eyecard.lines"], LIMITS["eyecard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #24 (ep224, Myth or fact? bigkis para sa pusod): bigkisq, pusodwhy, holecheck, closeyears, bandstamp, letbe, bulgetier, sashrefs, pusodcard ----------
+LETBE_ICONS = ("cry", "nopush", "noband")
+BULGETIER_ICONS = ("calendar", "worry", "hard", "vomit")
+
+
+def check_bigkisq(scene, c):
+    """The belief hook: a tag, the belief as a question, a smiling baby girl (bow) lying on a mat while a lola (a woman) wraps a striped cloth band round her tummy, the band's loose end flutters; two empty MYTH / FACT tags drop in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "bigkisq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["bigkisq.ask"])
+
+
+def check_pusodwhy(scene, c):
+    """Why people say it: two panels, the whole baby girl crying with her belly button bump swelling and shrinking, and a dad (man) whose heart thumps with a sweat drop; a note at noteAt."""
+    _ka_texts(scene, c, "pusodwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "pusodwhy")
+
+
+def check_holecheck(scene, c):
+    """What the sources say: a whole sitting baby girl (bow, diaper) with a ring on her belly button and a round close-up beside her (two muscle bands with a small gap and a bump that pushes through and back); labels outside with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "holecheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "holecheck", src=True)
+
+
+def check_closeyears(scene, c):
+    """It closes on its own: a 0-4 year track with a gap ring that shrinks to a dot as a little baby walks along it; a big percent counts up at countAt; a label; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "closeyears", ("title", "note", "src"))
+    c.text(scene, "label", "", LIMITS["closeyears.label"])
+    if not (isinstance(scene["pct"], int) and 1 <= scene["pct"] <= 100):
+        c.error("pct", "must be a whole number from 1 to 100")
+
+
+def check_bandstamp(scene, c):
+    """The verdict: MYTH and FACT tags hang from a striped cloth band and swing in turn until stampAt, then the band snaps, the tags fall and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["bandstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "bandstamp", ("label", "src"))
+
+
+def check_letbe(scene, c):
+    """What to do: a calm sleeping baby girl (bow) breathing slowly on top; rows with moving icons (cry: a bump that grows and settles, nopush: a hand with a cross, noband: a band with a cross); a source line."""
+    _ka_texts(scene, c, "letbe", ("title", "src"))
+    _tq_rows(scene, c, "rows", "letbe", icons=LETBE_ICONS)
+
+
+def check_bulgetier(scene, c):
+    """When to get help: two or three tiers as cards with a coloured spine and a round icon badge (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'); rows with moving icons; a source line."""
+    _ka_texts(scene, c, "bulgetier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["bulgetier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["bulgetier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["bulgetier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in BULGETIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(BULGETIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["bulgetier.text"])
+
+
+def check_sashrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that drop in on a hanging striped ribbon with a knot number badge; a chip at chipAt."""
+    _ka_texts(scene, c, "sashrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["sashrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["sashrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["sashrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_pusodcard(scene, c):
+    """The closing teal card; under it a dad (man) holds the baby girl (bow) up for a nose-to-nose cuddle while little hearts float up."""
+    c.text(scene, "tag", "", LIMITS["pusodcard.tag"])
+    _items(scene, c, "lines", LIMITS["pusodcard.lines"], LIMITS["pusodcard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -5783,6 +5883,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
+          "bigkisq": check_bigkisq, "pusodwhy": check_pusodwhy, "holecheck": check_holecheck, "closeyears": check_closeyears, "bandstamp": check_bandstamp, "letbe": check_letbe, "bulgetier": check_bulgetier, "sashrefs": check_sashrefs, "pusodcard": check_pusodcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
 
 

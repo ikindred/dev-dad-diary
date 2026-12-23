@@ -19,6 +19,6 @@ Format (Kindred, 2026-12-20):
 | 1 | "Huwag laging kargahin, masasanay 'yan" | MYTH | `briefs/dl-myth-or-fact.md` | done ep217 |
 | 2 | "Mas uso ang sipon 'pag tag-ulan" | FACT (the cause is a virus) | sources in `briefs/dl-myth-or-fact.md` | done ep218 |
 | 3 | "Mag-andador para mabilis maglakad" | MYTH | sources in `briefs/dl-myth-or-fact.md` | done ep221 |
-| 4 | Bigkis sa pusod | research first (cord care already covered in ep210) | none | queued |
+| 4 | Bigkis sa pusod | MYTH (AAP: binders don't work, may make the hernia worse or harm the skin) | `briefs/ep224.md` | done ep224 |
 | 5 | Kalbuhin si baby para kumapal ang buhok | research first | none | queued |
 | 6 | Manzanilla sa tiyan ni baby | research first | none | queued |
