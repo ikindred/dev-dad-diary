@@ -617,6 +617,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep222 (Dad Lesson #22, newborn jaundice / paninilaw) | `tintq`, `lolawindow`, `bilidown`, `lightlook`, `sunnope`, `feedclock`, `tintflags`, `lamprefs`, `glowcard` |
 | ep223 (Dad Lesson #23, blocked tear duct / luha at muta) | `tearq`, `mutamorn`, `ductmap`, `cottonsteps`, `swabmaybe`, `ductyear`, `eyetiers`, `tissuerefs`, `eyecard` |
 | ep224 (Dad Lesson #24, Myth or fact? bigkis para sa pusod) | `bigkisq`, `pusodwhy`, `holecheck`, `closeyears`, `bandstamp`, `letbe`, `bulgetier`, `sashrefs`, `pusodcard` |
+| ep225 (Dad Lesson #25, kuko ni baby / trimming baby's nails) | `kukoq`, `kukonap`, `wavehand`, `trimtools`, `naptrim`, `tippress`, `nailcal`, `nailtiers`, `clipperrefs`, `kukocard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -5378,6 +5379,133 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep224 components -->
+
+<!-- ep225 components -->
+#### `kukoq`: the question hook: a tag, the ask, a smiling swaddled baby girl (bow) with a little pink scratch on her cheek, one tiny hand waving by her face, a chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `chip` / `chipAt` | Up to 34; when it slams. |
+
+```json
+{"id": "hook", "type": "kukoq", "tag": "TANONG", "ask": "Gasgas sa *mukha?*", "chip": "Nangyayari sa newborn", "chipAt": "c1", "captions": ["May gasgas sa mukha si baby, galing sa sarili niyang kuko?", "Nangyayari 'yan sa newborn. Pero paano gupitin ang ganito kaliit na kuko?"]}
+```
+
+#### `kukonap`: the dad moment: the baby girl (bow) on a play mat waving her hands, a dad (man) kneeling with a tiny nail clipper that shakes, sweat drops, a name tag, his chip, the stop chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 30. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "kukonap", "name": "Kyra", "chip": "Ang liit ng daliri niya!", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": ["Three weeks old si Kyra, may maliit na gasgas sa pisngi niya.", "Hawak ko na ang nail clipper, pero kinakabahan ako.", "Kaya nag-research muna ako."]}
+```
+
+#### `wavehand`: why: a name banner, a whole smiling baby girl (bow) whose arms wave, a round close-up of her tiny hand whose nail grows, labels outside with leader lines, a stat chip, a note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `name` / `nameAt` | Up to 24. |
+| `stat` / `statAt` | Up to 30. |
+| `note` / `noteAt` | Up to 34. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "wavehand", "title": "Bakit *nagagasgas?*", "name": "Wala pang control", "nameAt": "c0+0.6", "stat": "Mabilis humaba ang kuko", "statAt": "c1", "note": "Kaya i-trim nang regular", "noteAt": "c3", "src": "MedlinePlus (NIH) · NHS", "captions": ["Bakit? Wala pang control si baby sa galaw ng kamay niya.", "Malambot ang kuko niya, pero mabilis humaba,", "at kapag mahaba o matulis na, nakakagasgas pa rin.", "Kaya kailangan itong i-trim nang regular."]}
+```
+
+#### `trimtools`: which tool: tool cards with moving icons (`file` an emery board sweeps, `clip` a baby clipper clicks, `snip` round-tip scissors snip) and an optional tag, a dashed red card with an adult clipper crossed out, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `tools` | 2 to 3 `{"icon", "text", "tag"?, "at"}`; text up to 30, tag up to 14. |
+| `nope` / `nopeAt` | Up to 28; the red X draws 0.25 s later. |
+| `src` | Up to 40. |
+
+```json
+{"id": "tools", "type": "trimtools", "title": "Anong *gamit?*", "tools": [{"icon": "file", "text": "Nail file o emery board", "tag": "PINAKA-SAFE", "at": "c0+1.0"}, {"icon": "clip", "text": "Baby nail clipper", "at": "c1"}, {"icon": "snip", "text": "Baby scissors, bilog ang dulo", "at": "c1+1.2"}], "nope": "Pang-adult na clipper", "nopeAt": "c2", "src": "MedlinePlus (NIH) · NHS · AAP", "captions": ["Anong gamit? Pinaka-safe ang nail file o emery board, sabi ng NIH.", "Pwede rin ang baby nail clipper, o baby scissors na bilog ang dulo.", "Pero huwag ang pang-adult na nail clipper."]}
+```
+
+#### `naptrim`: when: a night window with a glowing moon and twinkling stars over a baby girl (bow) asleep in a crib, z's floating up, option cards with moving icons (`moon`, `bath`), a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `opts` | 1 to 3 `{"icon", "text", "at"}`; text up to 28. |
+| `src` | Up to 40. |
+
+```json
+{"id": "when", "type": "naptrim", "title": "*Kailan?*", "opts": [{"icon": "moon", "text": "Habang tulog o relaxed", "at": "c0+0.8"}, {"icon": "bath", "text": "After bath, kung kalmado", "at": "c2"}], "src": "AAP · NHS · MedlinePlus (NIH)", "captions": ["Kailan? Habang tulog o relaxed siya,", "para hindi masyadong gumagalaw ang kamay.", "Pwede rin after bath, kung kalmado siya."]}
+```
+
+#### `tippress`: how: a small sleeping baby girl (bow) with a ring on her hand and a round close-up of her fingertip where a thumb presses the skin down and away from the nail while an emery board sweeps, rule rows with a drawn check (or a red X for `"no": true`), a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rules` | 1 to 3 `{"text", "no"?, "at"}`; text up to 36. |
+| `src` | Up to 40. |
+
+```json
+{"id": "how", "type": "tippress", "title": "*Paano?*", "rules": [{"text": "I-press pababa ang balat ng daliri", "at": "c0+1.0"}, {"text": "Huwag kagatin ang kuko", "no": true, "at": "c2"}], "src": "AAP", "captions": ["Paano? I-press pababa ang balat ng daliri,", "palayo sa kuko, para hindi masugatan.", "At huwag kagatin ang kuko ni baby. Pwedeng magka-skin infection, sabi ng AAP."]}
+```
+
+#### `nailcal`: how often: rows with a hand or foot icon, a label, a strip of days (a week: 7, a month: 30) where `count` trim days tick pink, a text; a teal note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rows` | 1 to 2 `{"icon": hand/foot, "label", "per": week/month, "count": 1-3, "text", "at"}`; label up to 14, text up to 24. |
+| `note` / `noteAt` | Up to 52. |
+| `src` | Up to 40. |
+
+```json
+{"id": "often", "type": "nailcal", "title": "Gaano *kadalas?*", "rows": [{"icon": "hand", "label": "Fingernails", "per": "week", "count": 2, "text": "1 o 2 beses a week", "at": "c0+1.0"}, {"icon": "foot", "label": "Toenails", "per": "month", "count": 2, "text": "1 o 2 beses a month", "at": "c2"}], "note": "Mukhang ingrown? Okay lang kung walang pula o nana", "noteAt": "c3", "src": "AAP · MedlinePlus (NIH)", "captions": ["Gaano kadalas? Sa fingernails, at least once a week,", "minsan twice pa sa first weeks, kasi mabilis humaba.", "Sa toenails, once or twice a month lang.", "Mukhang ingrown ang toenail niya? Kadalasan, okay lang 'yan,", "basta walang pamumula o nana, sabi ng AAP."]}
+```
+
+#### `nailtiers`: when to get help: a nail-pink board of one to three tiers (`talk`, `now`, `er`) with moving fingertip icons (`red`, `hard`, `pus`, `worry`) (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1 to 3 `{"label", "tone", "at", "rows"}`; label up to 22; 1 to 3 rows `{"icon", "text", "at"}`, text up to 40. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "nailtiers", "title": "Kailan *tatawag?*", "groups": [{"label": "PEDIA AGAD", "tone": "now", "at": "c0", "rows": [{"icon": "red", "text": "Pula o maga ang balat sa gilid ng kuko", "at": "c0+0.5"}, {"icon": "hard", "text": "Tumitigas ang balat sa gilid ng kuko", "at": "c1"}, {"icon": "pus", "text": "May nana", "at": "c2"}]}], "src": "AAP", "captions": ["Pedia agad kung pula o namamaga ang balat sa gilid ng kuko,", "kung tumitigas ito,", "o kung may nana."]}
+```
+
+#### `clipperrefs`: the sources: a headline, a checked tag, cards with a fingernail-shaped number badge, a chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 4 `{"name", "sub"?, "at"}`; name up to 18, sub up to 20. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "clipperrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+0.5"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, MedlinePlus ng NIH, at NHS.", "Links nasa description."]}
+```
+
+#### `kukocard`: the closing teal card; under it a dad (man) holds the sleeping baby girl (bow) and gently files her tiny nails, hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "kukocard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep225 components -->
 
 <!-- ep219 components -->
 #### `bumpcount`: bold-number hook: a tag, the ask, a baby face (bow) where tiny white dots pop onto the nose and cheeks while a magnifier hovers, a big number slams in with a label, a note

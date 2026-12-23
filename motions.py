@@ -1361,4 +1361,23 @@ SOUND_MOTIONS = {
     "sashrefs": [],
     # pusodcard: hearts float up from 1.2 s, every 1.6 s (BUILD.pusodcard); the cuddle sway is an idle loop
     "pusodcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #25 (ep225, kuko ni baby / trimming baby's nails): kukoq, kukonap, wavehand, trimtools, naptrim, tippress, nailcal, nailtiers, clipperrefs, kukocard ----
+    # kukoq: the waving hand and the glow are idle loops; the scratch is a plain fade (no sound)
+    "kukoq": [],
+    # kukonap: the baby's waving hands and the shaking clipper are idle loops (no sound)
+    "kukonap": [],
+    # wavehand: the nail in the close-up grows from 0.8 s over 1.2 s (BUILD.wavehand); the waving arms are an idle loop
+    "wavehand": [M("fill", "nail", lambda s, L: [(0.8, min(L, 2.0))])],
+    # trimtools: the red X over the adult clipper draws for 0.35 s from 0.25 s after nopeAt (BUILD.trimtools); the tool icons are idle loops
+    "trimtools": [M("draw", "cross", lambda s, L: [(num(s, "nopeAt", L * 0.8) + 0.25, min(L, num(s, "nopeAt", L * 0.8) + 0.6))])],
+    # naptrim: the moon glow, the floating z's and the bubbles are idle loops (no sound)
+    "naptrim": [],
+    # tippress: each rule's check mark or X draws for 0.3 s from 0.3 s after its beat (BUILD.tippress); the press and file are idle loops
+    "tippress": [M("draw", "check", lambda s, L: [(a + 0.3, min(L, a + 0.6)) for a in _item_ats(s, L, "rules", 1.0, 0.7)])],
+    # nailcal: each row's trim days tick in from 0.4 s after its beat, one every 0.3 s (BUILD.nailcal)
+    "nailcal": [M("countup", "days", lambda s, L: [(a + 0.4, min(L, a + 0.4 + 0.3 * r.get("count", 1)), r.get("count", 1)) for a, r in zip(_item_ats(s, L, "rows", 0.8, 0.6), items(s, "rows"))])],
+    "nailtiers": [],
+    "clipperrefs": [],
+    # kukocard: hearts float up from 1.2 s, every 1.6 s (BUILD.kukocard); the file stroke is an idle loop
+    "kukocard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
 }

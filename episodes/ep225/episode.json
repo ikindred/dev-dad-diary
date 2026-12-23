@@ -1,0 +1,377 @@
+{
+  "number": 225,
+  "title": "Dad Lesson #25: Paano gupitin ang kuko ni baby?",
+  "series": "dl",
+  "seriesNumber": 25,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Kuko ni *baby?*",
+    "note": "Dad research · AAP, NIH, NHS"
+  },
+  "caption": "May gasgas sa mukha si baby galing sa sarili niyang kuko? Hinanap ko ang sinasabi ng AAP, NIH at NHS: bakit nangyayari, anong gamit ang pinaka-safe, kailan at paano mag-trim, gaano kadalas, at kailan pedia agad. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Nail Care: Fingers and Toes: https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Nail-Care-Fingers-and-Toes.aspx\n- NIH MedlinePlus, Nail care for newborns: https://medlineplus.gov/ency/article/001914.htm\n- NHS, Washing and bathing your baby: https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.6", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["ding", "why.c3", 0.3],
+    ["whoosh", "tools-0.15", 0.3],
+    ["pop", "tools.c0+1", 0.4],
+    ["pop", "tools.c1", 0.4],
+    ["pop", "tools.c1+1.2", 0.4],
+    ["pop", "tools.c2", 0.4],
+    ["scribble-short", "tools.c2+0.25", 0.3],
+    ["whoosh", "when-0.15", 0.3],
+    ["pop", "when.c0+0.8", 0.4],
+    ["pop", "when.c2", 0.4],
+    ["whoosh", "how-0.15", 0.3],
+    ["pop", "how.c0+1", 0.4],
+    ["scribble-short", "how.c0+1.3", 0.3],
+    ["pop", "how.c2", 0.4],
+    ["scribble-short", "how.c2+0.3", 0.3],
+    ["whoosh", "often-0.15", 0.3],
+    ["pop", "often.c0+1", 0.4],
+    ["count-3", "often.c0+1.7", 0.3],
+    ["ding", "often.c0+2", 0.3],
+    ["pop", "often.c2", 0.4],
+    ["count-3", "often.c2+0.7", 0.3],
+    ["ding", "often.c2+1", 0.3],
+    ["ding", "often.c3", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.5", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kukoq",
+      "tag": "TANONG",
+      "ask": "Gasgas sa *mukha?*",
+      "chip": "Nangyayari sa newborn",
+      "chipAt": "c1",
+      "captions": [
+        "May gasgas sa mukha si baby, galing sa sarili niyang kuko?",
+        "Nangyayari 'yan sa newborn. Pero paano gupitin ang ganito kaliit na kuko?"
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "kukonap",
+      "name": "Kyra",
+      "chip": "Ang liit ng daliri niya!",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "Three weeks old si Kyra, may maliit na gasgas sa pisngi niya.",
+        "Hawak ko na ang nail clipper, pero kinakabahan ako.",
+        "Kaya nag-research muna ako."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "wavehand",
+      "title": "Bakit *nagagasgas?*",
+      "name": "Wala pang control",
+      "nameAt": "c0+0.6",
+      "stat": "Mabilis humaba ang kuko",
+      "statAt": "c1",
+      "note": "Kaya i-trim nang regular",
+      "noteAt": "c3",
+      "src": "MedlinePlus (NIH) · NHS",
+      "captions": [
+        "Bakit? Wala pang control si baby sa galaw ng kamay niya.",
+        "Malambot ang kuko niya, pero mabilis humaba,",
+        "at kapag mahaba o matulis na, nakakagasgas pa rin.",
+        "Kaya kailangan itong i-trim nang regular."
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "trimtools",
+      "title": "Anong *gamit?*",
+      "tools": [
+        {
+          "icon": "file",
+          "text": "Nail file o emery board",
+          "tag": "PINAKA-SAFE",
+          "at": "c0+1.0"
+        },
+        {
+          "icon": "clip",
+          "text": "Baby nail clipper",
+          "at": "c1"
+        },
+        {
+          "icon": "snip",
+          "text": "Baby scissors, bilog ang dulo",
+          "at": "c1+1.2"
+        }
+      ],
+      "nope": "Pang-adult na clipper",
+      "nopeAt": "c2",
+      "src": "MedlinePlus (NIH) · NHS · AAP",
+      "captions": [
+        "Anong gamit? Pinaka-safe ang nail file o emery board, sabi ng NIH.",
+        "Pwede rin ang baby nail clipper, o baby scissors na bilog ang dulo.",
+        "Pero huwag ang pang-adult na nail clipper."
+      ]
+    },
+    {
+      "id": "when",
+      "type": "naptrim",
+      "title": "*Kailan?*",
+      "opts": [
+        {
+          "icon": "moon",
+          "text": "Habang tulog o relaxed",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "bath",
+          "text": "After bath, kung kalmado",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · NHS · MedlinePlus (NIH)",
+      "captions": [
+        "Kailan? Habang tulog o relaxed siya,",
+        "para hindi masyadong gumagalaw ang kamay.",
+        "Pwede rin after bath, kung kalmado siya."
+      ]
+    },
+    {
+      "id": "how",
+      "type": "tippress",
+      "title": "*Paano?*",
+      "rules": [
+        {
+          "text": "I-press pababa ang balat ng daliri",
+          "at": "c0+1.0"
+        },
+        {
+          "text": "Huwag kagatin ang kuko",
+          "no": true,
+          "at": "c2"
+        }
+      ],
+      "src": "AAP",
+      "captions": [
+        "Paano? I-press pababa ang balat ng daliri,",
+        "palayo sa kuko, para hindi masugatan.",
+        "At huwag kagatin ang kuko ni baby. Pwedeng magka-skin infection, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "often",
+      "type": "nailcal",
+      "title": "Gaano *kadalas?*",
+      "rows": [
+        {
+          "icon": "hand",
+          "label": "Fingernails",
+          "per": "week",
+          "count": 2,
+          "text": "1 o 2 beses a week",
+          "at": "c0+1.0"
+        },
+        {
+          "icon": "foot",
+          "label": "Toenails",
+          "per": "month",
+          "count": 2,
+          "text": "1 o 2 beses a month",
+          "at": "c2"
+        }
+      ],
+      "note": "Mukhang ingrown? Okay lang kung walang pula o nana",
+      "noteAt": "c3",
+      "src": "AAP · MedlinePlus (NIH)",
+      "captions": [
+        "Gaano kadalas? Sa fingernails, at least once a week,",
+        "minsan twice pa sa first weeks, kasi mabilis humaba.",
+        "Sa toenails, once or twice a month lang.",
+        "Mukhang ingrown ang toenail niya? Kadalasan, okay lang 'yan,",
+        "basta walang pamumula o nana, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "nailtiers",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "red",
+              "text": "Pula o maga ang balat sa gilid ng kuko",
+              "at": "c0+0.5"
+            },
+            {
+              "icon": "hard",
+              "text": "Tumitigas ang balat sa gilid ng kuko",
+              "at": "c1"
+            },
+            {
+              "icon": "pus",
+              "text": "May nana",
+              "at": "c2"
+            }
+          ]
+        }
+      ],
+      "src": "AAP",
+      "captions": [
+        "Pedia agad kung pula o namamaga ang balat sa gilid ng kuko,",
+        "kung tumitigas ito,",
+        "o kung may nana."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "clipperrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, MedlinePlus ng NIH, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "kukocard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-23",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Nail Care: Fingers and Toes (adapted from Caring for Your Baby and Young Child, 8th ed., updated 11/12/2026)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Nail-Care-Fingers-and-Toes.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus: Nail care for newborns (reviewed 10/7/2025)",
+        "url": "https://medlineplus.gov/ency/article/001914.htm"
+      },
+      {
+        "title": "NHS: Washing and bathing your baby",
+        "url": "https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/"
+      }
+    ],
+    "claims": [
+      "1. Newborns can't control their movements well yet and can scratch their faces with their nails [MedlinePlus: \"Newborns do not yet have control of their movements. They may scratch or claw at their face.\"; NHS: some babies are born with long nails, cut them in case they scratch themselves]",
+      "2. Baby nails are soft but grow quickly; long or ragged nails can still scratch, so they need regular trimming [MedlinePlus: newborn nails are usually soft and flexible, but long or ragged nails can injure the baby; baby nails grow quickly; AAP: nails just need regular trimming, keeps them from scratching]",
+      "3. A nail file or emery board is the safest way to shorten and smooth the nails [MedlinePlus: use a nail file or emery board, this is the safest method; AAP and NHS list a soft / fine emery board]",
+      "4. Baby nail clippers or baby scissors with blunt, round tips also work [MedlinePlus: baby nail scissors with blunt tips or baby nail clippers; NHS: special baby nail clippers or small, round-ended safety scissors; AAP: baby nail clippers or blunt-nosed scissors]",
+      "5. Don't use adult nail clippers [MedlinePlus: do not use adult clippers, they can clip the fingertip; NHS: baby clippers and round-ended scissors are safer than adult nail clippers or scissors]",
+      "6. Trim while she's asleep or relaxed, so she isn't moving much [NHS: best when they're asleep or relaxed so they're not moving too much; MedlinePlus: trim while asleep, less movement and less risk of injury; AAP: may be easiest when asleep]",
+      "7. After a bath also works, if she lies calmly [AAP: a good time is after a bath if your baby will lie quietly]",
+      "8. Press the fingertip skin down and away from the nail so you don't nick it [AAP: gently press the fingertip skin down and away from the nail]",
+      "9. Don't bite the baby's nails to trim them: it can lead to a skin infection [AAP: don't bite them to trim them, this habit can lead to a skin infection]",
+      "10. Fingernails at least once a week, sometimes twice in the first weeks, because they grow quickly [MedlinePlus: \"you may have to cut the fingernails at least once a week\"; AAP: in the early weeks you may have to trim them twice a week]; toenails once or twice a month [AAP: once or twice a month; MedlinePlus: a couple of times per month]",
+      "11. Toenails that look ingrown are usually fine as long as there is no redness or pus [AAP: \"Because they are so soft, they sometimes look ingrown. However, there's no cause for concern unless the skin alongside the nail gets red, inflamed or hard, or you see an area of pus.\"]",
+      "12. Pedia agad: the skin alongside the nail is red, swollen (inflamed) or hard, or there is pus [AAP: contact your pediatrician if the skin alongside the nail gets red, inflamed or hard, or you see an area of pus; AAP writes it about toenails, used here for all nails and said as 'pedia agad', the more cautious reading]",
+      "13. Left out on purpose: scratch mittens (no reachable HEALTH_HOSTS page backs them), what to do for a nicked fingertip, creams or treatments, and any belief about when the first trim may be done",
+      "14. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-23",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode fetched AAP HealthyChildren.org 'Nail Care: Fingers and Toes', NIH MedlinePlus 'Nail care for newborns' and NHS 'Washing and bathing your baby' (AAP and MedlinePlus wording also pulled verbatim) and checked every narration line, on-screen text, the thumbnail, post caption and every claim. Fixed: (1) 'Common sa mga newborn' was not in any source, now 'Nangyayari sa newborn' on the chip and in the hook narration (MedlinePlus: newborns may scratch or claw at their face); (2) claim 10 now quotes MedlinePlus 'at least once a week', and the narration says 'at least once a week, minsan twice pa sa first weeks' (the more cautious wording the reviewer offered); (3) claim 11 now quotes AAP 'sometimes look ingrown... no cause for concern unless...' and the narration and note add the exception ('basta walang pamumula o nana'); (4) claim 1 quotes MedlinePlus word for word. Applied suggestions: the soft-nail line follows MedlinePlus more closely ('kapag mahaba o matulis na'); the First/Second/Third ordinals were dropped so the numbering doesn't skip scenes. Kept the series' standard comment question ('anong baby thing ang gusto mong ma-explain next?') that the Dad Lessons format prescribes. Confirmed with source wording: may scratch or claw at their face (MedlinePlus), born with long nails, cut in case they scratch (NHS); soft and flexible, grow quickly, keep trimmed (MedlinePlus, AAP); nail file or emery board is the safest method (MedlinePlus); baby scissors with blunt rounded tips or baby clippers (MedlinePlus, NHS, AAP); don't use adult-sized clippers (MedlinePlus, NHS); asleep or relaxed so not moving much (NHS, MedlinePlus, AAP); after a bath if baby will lie quietly (AAP); press the fingertip skin down and away from the nail (AAP); don't bite, can lead to a skin infection (AAP); toenails once or twice a month (AAP, MedlinePlus); red, inflamed or hard skin beside the nail or pus: contact the pediatrician (AAP, said as 'pedia agad', the cautious reading). No medicines, doses, temperature numbers, treatments, diagnosis or fear-bait. Script check passed: numbers spoken as English words, no spoken web address, siya/niya for Kyra, the disclaimer said once, ends with the comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

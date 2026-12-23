@@ -51,6 +51,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "bumpcount", "mirrorpeek", "twinbumps", "bumpclock", "dodont", "skinladder", "soaprefs", "kisscard",
                "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
+               "kukoq", "kukonap", "wavehand", "trimtools", "naptrim", "tippress", "nailcal", "nailtiers", "clipperrefs", "kukocard",
                "tearq", "mutamorn", "ductmap", "cottonsteps", "swabmaybe", "ductyear", "eyetiers", "tissuerefs", "eyecard",
                "bigkisq", "pusodwhy", "holecheck", "closeyears", "bandstamp", "letbe", "bulgetier", "sashrefs", "pusodcard",
                "andq", "walkwhy", "walkcheck", "walkhazard", "walkstamp", "walkswap", "walktier", "wheelrefs", "walkcard",
@@ -368,6 +369,16 @@ REQUIRED = {
     "tintflags": ["groups"],
     "lamprefs": ["refs", "checked"],
     "glowcard": ["tag", "lines"],
+    "kukoq": ["ask"],
+    "kukonap": ["name"],
+    "wavehand": ["name"],
+    "trimtools": ["tools"],
+    "naptrim": ["opts"],
+    "tippress": ["rules"],
+    "nailcal": ["rows"],
+    "nailtiers": ["groups"],
+    "clipperrefs": ["refs", "checked"],
+    "kukocard": ["tag", "lines"],
     "tearq": ["ask"],
     "mutamorn": ["name"],
     "ductmap": ["name"],
@@ -903,6 +914,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tintflags.title": 30, "tintflags.groups": (2, 3), "tintflags.label": 22, "tintflags.rows": (1, 3), "tintflags.text": 38, "tintflags.src": 46,
     "lamprefs.headline": 30, "lamprefs.refs": (1, 4), "lamprefs.name": 18, "lamprefs.sub": 20, "lamprefs.chip": 28,
     "glowcard.tag": 20, "glowcard.lines": (1, 3), "glowcard.line": 52,
+    "kukoq.tag": 12, "kukoq.ask": 24, "kukoq.chip": 34,
+    "kukonap.name": 12, "kukonap.chip": 30, "kukonap.stop": 28,
+    "wavehand.title": 24, "wavehand.name": 24, "wavehand.stat": 30, "wavehand.note": 34, "wavehand.src": 40,
+    "trimtools.title": 24, "trimtools.tools": (2, 3), "trimtools.text": 30, "trimtools.tag": 14, "trimtools.nope": 28, "trimtools.src": 40,
+    "naptrim.title": 24, "naptrim.opts": (1, 3), "naptrim.text": 28, "naptrim.src": 40,
+    "tippress.title": 24, "tippress.rules": (1, 3), "tippress.text": 36, "tippress.src": 40,
+    "nailcal.title": 24, "nailcal.rows": (1, 2), "nailcal.label": 14, "nailcal.text": 24, "nailcal.note": 52, "nailcal.src": 40,
+    "nailtiers.title": 30, "nailtiers.groups": (1, 3), "nailtiers.label": 22, "nailtiers.rows": (1, 3), "nailtiers.text": 40, "nailtiers.src": 46,
+    "clipperrefs.headline": 30, "clipperrefs.refs": (1, 4), "clipperrefs.name": 18, "clipperrefs.sub": 20, "clipperrefs.chip": 28,
+    "kukocard.tag": 20, "kukocard.lines": (1, 3), "kukocard.line": 52,
     "tearq.tag": 12, "tearq.ask": 26, "tearq.chip": 34,
     "mutamorn.name": 12, "mutamorn.chip": 30, "mutamorn.stop": 28,
     "ductmap.title": 24, "ductmap.name": 24, "ductmap.stat": 28, "ductmap.note": 34, "ductmap.src": 40,
@@ -5812,6 +5833,103 @@ def check_pusodcard(scene, c):
     _items(scene, c, "lines", LIMITS["pusodcard.lines"], LIMITS["pusodcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #25 (ep225, kuko ni baby / trimming baby's nails): kukoq, kukonap, wavehand, trimtools, naptrim, tippress, nailcal, nailtiers, clipperrefs, kukocard ----------
+TRIMTOOLS_ICONS = ("file", "clip", "snip")
+NAPTRIM_ICONS = ("moon", "bath")
+NAILCAL_ICONS = ("hand", "foot")
+NAILTIERS_ICONS = ("red", "hard", "pus", "worry")
+
+
+def check_kukoq(scene, c):
+    """Question hook: a tag, the ask, a smiling baby girl (bow) with a little scratch on her cheek, one tiny hand waving by her face; a chip at chipAt."""
+    _ka_texts(scene, c, "kukoq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["kukoq.ask"])
+
+
+def check_kukonap(scene, c):
+    """The dad moment: the baby girl (bow) on a mat waving her hands, a dad (man) kneeling with a tiny baby nail clipper that shakes; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["kukonap.name"])
+    _ka_texts(scene, c, "kukonap", ("chip", "stop"))
+
+
+def check_wavehand(scene, c):
+    """Why: a name banner at nameAt, a whole smiling baby girl (bow) whose arms wave, a round close-up of her tiny hand with a nail that grows; labels outside with leader lines; a stat chip at statAt; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "wavehand", ("title", "stat", "note", "src"))
+    c.text(scene, "name", "", LIMITS["wavehand.name"])
+
+
+def check_trimtools(scene, c):
+    """Which tool: tool cards slide in at their beats, each with a moving icon (file sweeps, clipper clicks, scissors snip) and an optional tag; a crossed-out adult clipper card at nopeAt; a source line."""
+    _ka_texts(scene, c, "trimtools", ("title", "nope", "src"))
+    for i, it in enumerate(c.entries(scene, "tools", "", LIMITS["trimtools.tools"])):
+        if not isinstance(it, dict) or it.get("icon") not in TRIMTOOLS_ICONS:
+            c.error(f"tools[{i}]", f"must be an object with an icon from {', '.join(TRIMTOOLS_ICONS)}")
+            continue
+        c.text(it, "text", f"tools[{i}].", LIMITS["trimtools.text"])
+        c.text(it, "tag", f"tools[{i}].", LIMITS["trimtools.tag"], required=False)
+
+
+def check_naptrim(scene, c):
+    """When: a night window whose moon glows over a sleeping baby girl (bow) with floating z's; option cards with a moving icon (moon, bath) pop in at their beats; a source line."""
+    _ka_texts(scene, c, "naptrim", ("title", "src"))
+    _tq_rows(scene, c, "opts", "naptrim", icons=NAPTRIM_ICONS)
+
+
+def check_tippress(scene, c):
+    """How: a round close-up of a tiny fingertip, a thumb presses the skin down and away from the nail while a file sweeps; rule rows at their beats, a check mark draws for a do, a red X for a "no": true row; a source line."""
+    _ka_texts(scene, c, "tippress", ("title", "src"))
+    _tq_rows(scene, c, "rules", "tippress")
+
+
+def check_nailcal(scene, c):
+    """How often: one or two rows, each a hand or foot icon, a label, a strip of days (week: 7, month: 30 dots) where `count` trim days tick in, and a text; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "nailcal", ("title", "note", "src"))
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS["nailcal.rows"])):
+        if not isinstance(r, dict) or r.get("icon") not in NAILCAL_ICONS or r.get("per") not in ("week", "month"):
+            c.error(f"rows[{i}]", f"must be an object with an icon from {', '.join(NAILCAL_ICONS)} and per week or month")
+            continue
+        if not (isinstance(r.get("count"), int) and 1 <= r["count"] <= 3):
+            c.error(f"rows[{i}].count", "must be 1, 2 or 3 trim days")
+        c.text(r, "label", f"rows[{i}].", LIMITS["nailcal.label"])
+        c.text(r, "text", f"rows[{i}].", LIMITS["nailcal.text"])
+
+
+def check_nailtiers(scene, c):
+    """When to get help: a nail-pink board with one to three tiers (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'), rows with small moving icons; a source line."""
+    _ka_texts(scene, c, "nailtiers", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["nailtiers.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "now", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["nailtiers.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["nailtiers.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in NAILTIERS_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(NAILTIERS_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["nailtiers.text"])
+
+
+def check_clipperrefs(scene, c):
+    """The sources: a headline, a checked tag, cards with a fingernail-shaped number badge that rise in at their beats; a chip at chipAt."""
+    _ka_texts(scene, c, "clipperrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["clipperrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["clipperrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["clipperrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_kukocard(scene, c):
+    """The closing teal card; under it the baby girl (bow) sleeps on a dad's (man) arm while he files her nails gently and little hearts float up."""
+    c.text(scene, "tag", "", LIMITS["kukocard.tag"])
+    _items(scene, c, "lines", LIMITS["kukocard.lines"], LIMITS["kukocard.line"], "*amber* markup")
+
+
 CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check_quote, "compare": check_compare, "stat": check_stat,
           "code": check_code, "steps": check_steps, "chart": check_chart, "hook": check_hook, "chat": check_chat,
           "title": check_title, "counter": check_counter, "storybook": check_storybook, "payoff": check_payoff, "outro": check_outro,
@@ -5881,6 +5999,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "bumpcount": check_bumpcount, "mirrorpeek": check_mirrorpeek, "twinbumps": check_twinbumps, "bumpclock": check_bumpclock, "dodont": check_dodont, "skinladder": check_skinladder, "soaprefs": check_soaprefs, "kisscard": check_kisscard,
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
+          "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
           "bigkisq": check_bigkisq, "pusodwhy": check_pusodwhy, "holecheck": check_holecheck, "closeyears": check_closeyears, "bandstamp": check_bandstamp, "letbe": check_letbe, "bulgetier": check_bulgetier, "sashrefs": check_sashrefs, "pusodcard": check_pusodcard,
