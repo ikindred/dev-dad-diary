@@ -54,6 +54,45 @@ def test_poll_understands_hold_pause_resume():
     assert poll.classify("pause the music later")[0] == "idea"
 
 
+def test_commit_rebases_over_a_newer_main_without_a_git_identity():
+    """The runner has no user.name: on 2026-12-23 a publish commit landed mid-poll and the bare pull failed."""
+    import os
+    import subprocess
+    import tempfile
+    real, keep = (autopost.ROOT, autopost.STATE), dict(os.environ)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for name in [n for n in os.environ if n.startswith("GIT_") or n == "EMAIL"]:
+            del os.environ[name]
+        os.environ.update(GIT_CONFIG_GLOBAL=str(tmp / "gitconfig"), GIT_CONFIG_NOSYSTEM="1")
+        (tmp / "gitconfig").write_text("[user]\n\tuseConfigOnly = true\n[init]\n\tdefaultBranch = main\n")
+
+        def git(where, *args):
+            subprocess.run(["git", *autopost.BOT, *args], cwd=where, check=True, capture_output=True)
+        try:
+            git(tmp, "init", "--bare", "origin.git")
+            git(tmp, "clone", "origin.git", "other")
+            (tmp / "other" / "a").write_text("1")
+            git(tmp / "other", "add", "a")
+            git(tmp / "other", "commit", "-m", "one")
+            git(tmp / "other", "push", "origin", "HEAD:main")
+            git(tmp, "clone", "origin.git", "runner")
+            (tmp / "other" / "a").write_text("2")
+            git(tmp / "other", "commit", "-am", "publish state")
+            git(tmp / "other", "push", "origin", "HEAD:main")
+            autopost.ROOT = tmp / "runner"
+            autopost.STATE = autopost.ROOT / "state" / "autopost.json"
+            autopost.save({"paused": False, "episodes": {}})
+            autopost.commit("chore: auto-post ep99")
+            log = subprocess.run(["git", "log", "--format=%s", "main"], cwd=tmp / "origin.git", check=True,
+                                 capture_output=True, text=True).stdout.split("\n")
+        finally:
+            autopost.ROOT, autopost.STATE = real
+            os.environ.clear()
+            os.environ.update(keep)
+    assert log[:3] == ["chore: auto-post ep99", "publish state", "one"]
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

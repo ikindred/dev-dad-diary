@@ -81,7 +81,7 @@ def commit(message):
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         return
     subprocess.run(["git", *BOT, "commit", "-m", message], cwd=ROOT, check=True)
-    subprocess.run(["git", "pull", "--rebase"], cwd=ROOT, check=True)
+    subprocess.run(["git", *BOT, "pull", "--rebase"], cwd=ROOT, check=True)
     subprocess.run(["git", "push"], cwd=ROOT, check=True)
 
 
@@ -103,7 +103,7 @@ def main():
     import poll  # Telegram helpers
     import publish
     import schedule
-    subprocess.run(["git", "pull", "--rebase"], cwd=ROOT, check=True)
+    subprocess.run(["git", *BOT, "pull", "--rebase"], cwd=ROOT, check=True)
     state = load()
     when = queue(state, ep, datetime.now(timezone.utc))
     if when is None:

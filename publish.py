@@ -20,9 +20,12 @@ Needs SUPABASE_URL, SUPABASE_SERVICE_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, 
 When to post:
   no --when   the recommended slot per network from schedule.json: next free slot, weekends skipped, one post per
               network per day, counting what state/schedule.json already holds. Several episodes are placed in turn.
-  --when now  post immediately (Buffer shareNow; Upload-Post async upload, polled until it is done).
+  --when now  post immediately (Buffer shareNow; Upload-Post async upload, polled until it is done). A network with a
+              "now_windows" entry in schedule.json (YouTube) posts now only inside that window; outside it, it is
+              scheduled for the window's next free slot. Upload-Post's shared YouTube quota resets at midnight Pacific
+              (4 PM Manila, 3 PM in US summer time) and is often used up by the morning.
   --when T    that time, Manila time (the schedule.json timezone), on every routed network.
-Explicit times and "now" ignore the rules: they are scheduled anyway and the confirmation says which rule they break.
+Explicit times and "now" ignore the other rules: they are scheduled anyway and the confirmation says which rule they break.
 
 Flow: the mp4 (and, for YouTube on Upload-Post, epNN-thumbnail.jpg from the same folder) goes to the public Supabase
 bucket. Buffer downloads it from that URL as an asset; Upload-Post takes the URL in each request. Then one post per
@@ -455,8 +458,13 @@ def plan_times(ep, pending, when, rules, booked, moment):
         return {service: slot for _e, service, slot in schedule.recommend([ep], rules, others, moment, pending)}, []
     target = NOW if when == NOW else schedule.parse_when(when, rules, moment)
     stamp = moment if when == NOW else target
-    notes = [note for service in pending for note in schedule.rule_notes(service, stamp, rules, others, ep)]
-    return {service: target for service in pending}, notes
+    moved = {service: schedule.window_slot(service, rules, others, moment) for service in pending} if when == NOW else {}
+    moved = {service: slot for service, slot in moved.items() if slot}
+    notes = [note for service in pending if service not in moved
+             for note in schedule.rule_notes(service, stamp, rules, others, ep)]
+    notes += [f"{service.capitalize()} waits for its upload window ({schedule.label(slot, rules)})"
+              for service, slot in moved.items()]
+    return {service: moved.get(service, target) for service in pending}, notes
 
 
 def post_everywhere(ep, state, plan, post_to, booked):

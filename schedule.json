@@ -7,5 +7,13 @@
     "youtube": "18:00"
   },
   "max_per_platform_per_day": 2,
-  "skip_weekends": false
+  "skip_weekends": false,
+  "now_windows": {
+    "youtube": {
+      "from": "16:10",
+      "to": "22:30",
+      "slots": ["16:20", "17:10", "18:00", "18:30", "19:00", "21:00", "22:00"],
+      "max_per_day": 7
+    }
+  }
 }

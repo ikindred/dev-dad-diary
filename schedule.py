@@ -18,6 +18,7 @@ STATE_FILE = ROOT / "state" / "schedule.json"
 PLATFORMS = ("facebook", "instagram", "tiktok", "youtube")
 DEFAULT_PLATFORMS = PLATFORMS[:3]  # the networks the default PUBLISH_ROUTES posts
 MIN_LEAD = timedelta(minutes=5)  # a slot closer than this is treated as missed: publishers need a future time
+SLOT_GAP = timedelta(minutes=15)  # a window slot this close to a booked post counts as taken
 SEARCH_DAYS = 366  # a rule set that never yields a slot must not loop forever
 WHEN_FORMAT = re.compile(r"^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})$")
 TIME_FORMAT = re.compile(r"^(\d{1,2}):(\d{2})$")
@@ -32,6 +33,23 @@ def parse_clock(text):
     if not match or int(match[1]) > 23 or int(match[2]) > 59:
         raise ScheduleError(f"bad slot time {text!r}: expected HH:mm")
     return int(match[1]), int(match[2])
+
+
+def load_windows(raw):
+    """Optional "now_windows": when a network may take a "now" post, and the slots a post outside it moves to."""
+    windows = {}
+    for platform, w in raw.items():
+        if platform not in PLATFORMS or not isinstance(w, dict) or not w.get("slots"):
+            raise ScheduleError(f"schedule.json: bad now_windows entry for {platform}")
+        start, end = parse_clock(w.get("from")), parse_clock(w.get("to"))
+        slots = sorted(parse_clock(s) for s in w["slots"])
+        limit = w.get("max_per_day", len(slots))
+        if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+            raise ScheduleError(f"schedule.json: now_windows {platform} max_per_day must be an integer of at least 1")
+        if not all(start <= s <= end for s in slots):
+            raise ScheduleError(f"schedule.json: now_windows {platform} has a slot outside its window")
+        windows[platform] = {"from": start, "to": end, "slots": slots, "max_per_day": limit}
+    return windows
 
 
 def load_rules(path=None, platforms=DEFAULT_PLATFORMS):
@@ -58,6 +76,7 @@ def load_rules(path=None, platforms=DEFAULT_PLATFORMS):
         "slots": {p: parse_clock(slots[p]) for p in PLATFORMS if p in slots},
         "max_per_day": limit,
         "skip_weekends": bool(raw.get("skip_weekends", False)),
+        "windows": load_windows(raw.get("now_windows", {})),
     }
 
 
@@ -135,6 +154,25 @@ def next_slot(platform, rules, booked, now):
         moment = datetime(day.year, day.month, day.day, hour, minute, tzinfo=rules["zone"]).astimezone(timezone.utc)
         if moment >= now + MIN_LEAD:
             return moment
+    raise ScheduleError(f"no free {platform} slot in the next {SEARCH_DAYS} days")
+
+
+def window_slot(platform, rules, booked, now):
+    """Where a "now" post goes on a network with a now_window: None = inside the window (or no window), post now;
+    else the next slot of the window that no booked post is within SLOT_GAP of, on a day under the window's cap."""
+    window = rules.get("windows", {}).get(platform)
+    local = now.astimezone(rules["zone"])
+    if not window or window["from"] <= (local.hour, local.minute) <= window["to"]:
+        return None
+    taken = [as_utc(p["at"]) for p in booked if p["platform"] == platform]
+    for offset in range(SEARCH_DAYS):
+        day = local.date() + timedelta(days=offset)
+        if count_on_day(booked, platform, day, rules) >= window["max_per_day"]:
+            continue
+        for hour, minute in window["slots"]:
+            slot = datetime(day.year, day.month, day.day, hour, minute, tzinfo=rules["zone"]).astimezone(timezone.utc)
+            if slot >= now + MIN_LEAD and all(abs(slot - t) >= SLOT_GAP for t in taken):
+                return slot
     raise ScheduleError(f"no free {platform} slot in the next {SEARCH_DAYS} days")
 
 

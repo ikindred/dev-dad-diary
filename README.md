@@ -43,7 +43,7 @@ Reply to the bot in the configured chat. Anything that is not a command is saved
 | Message | What happens |
 | --- | --- |
 | `approve epNN` | Posts at the **recommended slot** per platform (see `schedule.json`). |
-| `approve epNN now` | Posts immediately (Buffer `shareNow`, or an Upload-Post upload polled until it is done). |
+| `approve epNN now` | Posts immediately (Buffer `shareNow`, or an Upload-Post upload polled until it is done). Outside its upload window, YouTube is booked for the next free slot instead (see Schedule). |
 | `approve epNN YYYY-MM-DD HH:mm` | Posts at that **Manila time** on every routed platform. Past times are refused with a reply. |
 | `approve epNN epMM ...` | Batch: each episode takes the next free slots, so they stagger one per platform per day. Send a batch as one message. A time or `now` is not allowed with a batch. |
 | `reject epNN: note` | Opens a GitHub issue titled `Rejected: epNN` carrying the note. |
@@ -72,13 +72,19 @@ twice. Nothing checks it again yet: `poll.py` should re-check those `request_id`
 
 ```json
 {"timezone": "Asia/Manila", "slots": {"facebook": "08:00", "instagram": "12:00", "tiktok": "20:00"},
- "max_per_platform_per_day": 2, "skip_weekends": false}
+ "max_per_platform_per_day": 2, "skip_weekends": false,
+ "now_windows": {"youtube": {"from": "16:10", "to": "22:30", "slots": ["16:20", "17:10"], "max_per_day": 7}}}
 ```
 
 These rules only drive **recommended** times: the next free slot per platform, later than now, not on a skipped
 weekend, with fewer than `max_per_platform_per_day` posts already on that local day. Booked posts live in
 `state/schedule.json` (written by the publish workflow, committed to the repo), so a batch or a later episode
 staggers correctly. Times in state files are UTC; messages show the `timezone` above.
+
+`now_windows` covers "now" posts, auto-posts included. Upload-Post shares one daily YouTube quota between all its
+customers; it resets at midnight Pacific (4 PM Manila) and is often gone by morning. A "now" post outside the window
+goes out on the other networks at once, and that network is booked for the next free slot, up to `max_per_day` posts a
+day. An explicit time ignores the window.
 
 ## `episodes/epNN/episode.json`
 

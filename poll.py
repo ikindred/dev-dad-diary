@@ -171,7 +171,7 @@ def reject(ep, note):
 
 
 def add_idea(text):
-    run("git pull", ["git", "pull", "--rebase"])
+    run("git pull", ["git", *BOT, "pull", "--rebase"])
     with IDEAS.open("a", encoding="utf-8") as ideas:
         ideas.write(f"- {' '.join(text.split())}\n")
     run("git add", ["git", "add", IDEAS.name])
@@ -181,7 +181,7 @@ def add_idea(text):
 
 
 def autopost_change(change, message):
-    run("git pull", ["git", "pull", "--rebase"])
+    run("git pull", ["git", *BOT, "pull", "--rebase"])
     state = autopost.load()
     answer = change(state)
     autopost.save(state)

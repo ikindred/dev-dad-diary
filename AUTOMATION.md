@@ -6,6 +6,9 @@ makes one episode and pushes it. GitHub builds it (voice, render),
 the Telegram bot sends the preview, and the episode auto-posts to Facebook, Instagram and TikTok 30 minutes later
 unless Kindred replies `hold epNN` (one episode) or `pause` (everything, until `resume`). YouTube posts too when
 `PUBLISH_ROUTES` routes it to Upload-Post; otherwise it stays manual.
+YouTube uploads only run inside `now_windows` in `schedule.json` (4:10-10:30 PM Manila, when Upload-Post's shared quota
+is fresh): an episode that goes out earlier is live on the other networks at once and its Short is booked for the next
+free slot, at most 7 booked a day.
 
 | Run (Manila) | Posts around | Topic mood |
 | --- | --- | --- |

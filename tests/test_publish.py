@@ -693,6 +693,54 @@ def test_now_on_upload_post_is_async_and_polled_until_done():
     assert polls == [f"{publish.UPLOAD_POST_API}/uploadposts/status?request_id=req-youtube"] * 2
 
 
+def windowed_world():
+    world = World(env={"PUBLISH_ROUTES": ALL_UPLOAD_POST, **UP})
+    rules = json.loads((world.root / "schedule.json").read_text())
+    rules["now_windows"] = {"youtube": {"from": "16:10", "to": "22:30", "slots": ["16:20", "18:00"], "max_per_day": 2}}
+    (world.root / "schedule.json").write_text(json.dumps(rules))
+    return world
+
+
+def test_now_outside_the_youtube_window_posts_the_rest_and_books_the_next_free_slot():
+    world = windowed_world()
+    try:
+        first = publish.publish("ep01", world.video, publish.NOW)  # Fri Dec 4, 6:00 AM Manila
+        for ep in ("ep02", "ep03"):
+            world.add_episode(ep)
+        bodies = world.uploads()
+        publish.publish("ep02", world.video, publish.NOW)
+        publish.publish("ep03", world.video, publish.NOW)
+        dues = [world.due(ep, "youtube") for ep in ("ep01", "ep02", "ep03")]
+    finally:
+        world.close()
+    assert first == 0
+    assert all(bodies[s].get("async_upload") is True for s in ("facebook", "instagram", "tiktok"))
+    assert bodies["youtube"]["scheduled_date"] == "2026-12-04T08:20:00Z" and "async_upload" not in bodies["youtube"]
+    assert dues == ["2026-12-04T08:20:00Z", "2026-12-04T10:00:00Z", "2026-12-05T08:20:00Z"]  # the day cap holds
+    assert "Youtube waits for its upload window (Fri Dec 4, 4:20 PM)" in world.sent[0]
+
+
+def test_now_inside_the_youtube_window_posts_everywhere_at_once():
+    world = windowed_world()
+    try:
+        world.moment = datetime(2026, 12, 4, 12, 0, tzinfo=timezone.utc)  # 8:00 PM Manila
+        publish.publish("ep01", world.video, publish.NOW)
+        body = world.uploads()["youtube"]
+    finally:
+        world.close()
+    assert body["async_upload"] is True and "scheduled_date" not in body
+
+
+def test_an_explicit_time_ignores_the_window():
+    world = windowed_world()
+    try:
+        publish.publish("ep01", world.video, "2026-12-04 09:00")
+        due = world.due("ep01", "youtube")
+    finally:
+        world.close()
+    assert due == "2026-12-04T01:00:00Z"
+
+
 def test_a_failed_upload_post_job_is_that_networks_failure_and_a_rerun_retries_it():
     failed = {"status": "failed", "results": [{"platform": "youtube", "success": False, "message": "quota"}]}
     world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP}, status_replies=[failed])
