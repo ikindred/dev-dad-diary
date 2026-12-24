@@ -1208,6 +1208,22 @@ SOUND_MOTIONS = {
     "kpdocx": [M("typing", "prompt", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
                                                    for a, x in zip(_item_ats(s, L, "prompt", 0.4, 0.3), items(s, "prompt"))]),
                M("fill", "sections", lambda s, L: [(a, a + 0.5) for a in _item_ats(s, L, "sections", L * 0.4, 0.35)])],
+    # ---- ep137 (a Claude Project as a nightly study shelf): pjq, pjshelf, pjrules, pjnight, pjcarry ----
+    # pjq: the card, file rows, quiz bubble, answer chip, moon and stamp are entrances and beats (no continuous motion)
+    "pjq": [],
+    # pjshelf: each slot drops into the folder at its beat (itemAt 0.5, 0.4; 0.45 s bounce)
+    "pjshelf": [M("drop", "slots", lambda s, L: [(a, a + 0.45) for a in _item_ats(s, L, "items", 0.5, 0.4)])],
+    # pjrules: each instruction line types at its beat (itemAt 0.6, 0.6; min(1.4, 0.045 * length) s)
+    "pjrules": [M("typing", "lines", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                   for a, x in zip(_item_ats(s, L, "lines", 0.6, 0.6), items(s, "lines"))])],
+    # pjnight: the message types at msgAt (newAt + 0.6, newAt default 0.9; min(1.4, 0.045 * length) s)
+    "pjnight": [M("typing", "msg", lambda s, L: (num(s, "msgAt", num(s, "newAt", 0.9) + 0.6),
+                                                 num(s, "msgAt", num(s, "newAt", 0.9) + 0.6) + min(1.4, 0.045 * len(str(s.get("msg") or ""))),
+                                                 len(str(s.get("msg") or ""))))],
+    # pjcarry: a page drops from the wrong-answers card into the project files tray at dropAt (L * 0.65, at least
+    # listAt + 0.8, at most L - 0.9; 0.5 s)
+    "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
+                                                max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

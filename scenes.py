@@ -75,6 +75,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "ctrfirst", "pdfpick", "clauseask", "pagecite", "askclient",
                "plkq", "plkwave", "plkplan", "plkstall", "plkleft",
                "kpq", "kpconn", "kpplug", "kpslash", "kpdocx",
+               "pjq", "pjshelf", "pjrules", "pjnight", "pjcarry",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -515,6 +516,11 @@ REQUIRED = {
     "kpplug": ["name", "skills", "def"],
     "kpslash": ["def", "prompt", "options"],
     "kpdocx": ["prompt", "sections", "checks"],
+    "pjq": ["head", "files", "q"],
+    "pjshelf": ["items", "def", "steps"],
+    "pjrules": ["lines"],
+    "pjnight": ["msg", "reply"],
+    "pjcarry": ["rule", "wrong"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -649,6 +655,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "kpslash.options": (2, 2), "kpslash.oname": 22, "kpslash.pro": 24, "kpslash.con": 24, "kpslash.sample": 16,
     "kpdocx.prompt": (1, 2), "kpdocx.line": 34, "kpdocx.file": 22, "kpdocx.sections": (3, 4), "kpdocx.section": 18,
     "kpdocx.checks": (2, 3), "kpdocx.check": 26, "kpdocx.note": 60,
+    "pjq.head": 26, "pjq.title": 18, "pjq.files": (2, 3), "pjq.file": 18, "pjq.q": 44, "pjq.ok": 22, "pjq.stamp": 18,
+    "pjshelf.title": 18, "pjshelf.items": (3, 3), "pjshelf.item": 14, "pjshelf.icon": 4, "pjshelf.def": 40, "pjshelf.chip": 26,
+    "pjshelf.steps": (2, 4), "pjshelf.step": 16,
+    "pjrules.title": 26, "pjrules.lines": (2, 5), "pjrules.line": 34, "pjrules.save": 18, "pjrules.toast": 36,
+    "pjnight.title": 18, "pjnight.time": 10, "pjnight.msg": 24, "pjnight.reply": (1, 3), "pjnight.rline": 24, "pjnight.sample": 16,
+    "pjnight.note": 44, "pjnight.chip": 26,
+    "pjcarry.rule": 34, "pjcarry.labels": (2, 2), "pjcarry.label": 12, "pjcarry.title": 20, "pjcarry.wrong": (2, 3), "pjcarry.item": 20,
+    "pjcarry.tray": 24, "pjcarry.tip": 44,
     "plkleft.head": 24, "plkleft.ask": 28, "plkleft.title": 18, "plkleft.missing": (1, 3), "plkleft.item": 14, "plkleft.warns": (1, 2), "plkleft.warn": 30,
     "askclient.head": 24, "askclient.to": 16, "askclient.qs": (2, 3), "askclient.q": 30, "askclient.send": 12, "askclient.warns": (1, 2), "askclient.warn": 30,
     "cppark.rule": 22, "cppark.law": 28, "cppark.chat": 14, "cppark.doc": 22, "cppark.check": 12, "cppark.send": 12, "cppark.home": 22,
@@ -4854,6 +4868,63 @@ def check_kpdocx(scene, c):
     c.text(scene, "note", "", LIMITS["kpdocx.note"], required=False)
 
 
+# ---------- AI Dad Hack #37 (ep137, a Claude Project as a nightly study shelf): pjq, pjshelf, pjrules, pjnight, pjcarry ----------
+def check_pjq(scene, c):
+    """The question hook with the result on screen: the head question; a project card (title) whose files (files, 2 to
+    3) pop in with an instructions row; a Claude quiz bubble (q, qAt); a green answer chip (ok, okAt); an optional stamp."""
+    c.text(scene, "head", "", LIMITS["pjq.head"])
+    c.text(scene, "title", "", LIMITS["pjq.title"], required=False)
+    _line_items(c, scene, "files", LIMITS["pjq.files"], LIMITS["pjq.file"])
+    c.text(scene, "q", "", LIMITS["pjq.q"])
+    c.text(scene, "ok", "", LIMITS["pjq.ok"], required=False)
+    c.text(scene, "stamp", "", LIMITS["pjq.stamp"], required=False)
+
+
+def check_pjshelf(scene, c):
+    """What a project is: a big folder (title) whose three slots (items, exactly 3 {"icon", "text", "at"}) drop in; a
+    definition banner (def, defAt); an optional plan chip (chip, chipAt); a setup path (steps, 2 to 4) that lights step by step."""
+    c.text(scene, "title", "", LIMITS["pjshelf.title"], required=False)
+    _icon_items(c, scene, "items", LIMITS["pjshelf.items"], "text", LIMITS["pjshelf.item"], LIMITS["pjshelf.icon"])
+    c.text(scene, "def", "", LIMITS["pjshelf.def"])
+    c.text(scene, "chip", "", LIMITS["pjshelf.chip"], required=False)
+    _line_items(c, scene, "steps", LIMITS["pjshelf.steps"], LIMITS["pjshelf.step"])
+
+
+def check_pjrules(scene, c):
+    """The project instructions: a "Set project instructions" card (title) whose lines (lines, 2 to 5) type in; the save
+    button (save) is pressed at saveAt; a green toast (toast, toastAt)."""
+    c.text(scene, "title", "", LIMITS["pjrules.title"], required=False)
+    _line_items(c, scene, "lines", LIMITS["pjrules.lines"], LIMITS["pjrules.line"])
+    c.text(scene, "save", "", LIMITS["pjrules.save"], required=False)
+    c.text(scene, "toast", "", LIMITS["pjrules.toast"], required=False)
+
+
+def check_pjnight(scene, c):
+    """Every night in the app: a phone (title) with a night clock (time); "+ New chat" pulses (newAt); the one-line message
+    (msg) types at msgAt; Claude's reply (reply, 1 to 3 lines) pops at replyAt with a sample label; a check note (note,
+    noteAt) and an optional plan chip (chip, chipAt)."""
+    c.text(scene, "title", "", LIMITS["pjnight.title"], required=False)
+    c.text(scene, "time", "", LIMITS["pjnight.time"], required=False)
+    c.text(scene, "msg", "", LIMITS["pjnight.msg"])
+    _line_items(c, scene, "reply", LIMITS["pjnight.reply"], LIMITS["pjnight.rline"])
+    c.text(scene, "sample", "", LIMITS["pjnight.sample"], required=False)
+    c.text(scene, "note", "", LIMITS["pjnight.note"], required=False)
+    c.text(scene, "chip", "", LIMITS["pjnight.chip"], required=False)
+
+
+def check_pjcarry(scene, c):
+    """Chats don't see each other: the rule banner (rule); two chat cards (labels, exactly 2) with a wall and a red X
+    between (wallAt); a wrong-answers list (title, wrong: 2 to 3) that drops into the project files tray (tray) at dropAt;
+    an optional tip (tip, tipAt)."""
+    c.text(scene, "rule", "", LIMITS["pjcarry.rule"])
+    if "labels" in scene:
+        _line_items(c, scene, "labels", LIMITS["pjcarry.labels"], LIMITS["pjcarry.label"])
+    c.text(scene, "title", "", LIMITS["pjcarry.title"], required=False)
+    _line_items(c, scene, "wrong", LIMITS["pjcarry.wrong"], LIMITS["pjcarry.item"])
+    c.text(scene, "tray", "", LIMITS["pjcarry.tray"], required=False)
+    c.text(scene, "tip", "", LIMITS["pjcarry.tip"], required=False)
+
+
 
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
@@ -6380,6 +6451,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "ctrfirst": check_ctrfirst, "pdfpick": check_pdfpick, "clauseask": check_clauseask, "pagecite": check_pagecite, "askclient": check_askclient,
           "plkq": check_plkq, "plkwave": check_plkwave, "plkplan": check_plkplan, "plkstall": check_plkstall, "plkleft": check_plkleft,
           "kpq": check_kpq, "kpconn": check_kpconn, "kpplug": check_kpplug, "kpslash": check_kpslash, "kpdocx": check_kpdocx,
+          "pjq": check_pjq, "pjshelf": check_pjshelf, "pjrules": check_pjrules, "pjnight": check_pjnight, "pjcarry": check_pjcarry,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

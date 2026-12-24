@@ -1,0 +1,524 @@
+{
+  "number": 137,
+  "title": "AI Dad Hack #37: Review gabi-gabi, upload ulit lagi? Gawin mong Claude Project ang notes mo",
+  "series": "adh",
+  "seriesNumber": 37,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Review, *1 setup lang*",
+    "note": "Claude Project, Free plan"
+  },
+  "caption": "Nag-re-review ka pag tulog na ang baby, pero tuwing bagong chat, upload ulit? Gawin mong Claude Project ang notes mo: files + instructions, isang setup lang sa claude.ai (Free plan, hanggang 5 projects). Tapos gabi-gabi, buksan ang project (app o web), isang linya lang.\n\nPrompt:\n\"Quiz me from my files. 5 questions, one at a time. After each answer, say right or wrong and where it is in my notes. At the end, list what I got wrong.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "pjq",
+      "head": "Review, *upload ulit?*",
+      "title": "Excel review",
+      "files": [
+        "Excel-notes.pdf",
+        "Chapter-3.pdf"
+      ],
+      "q": "Q1 of 5: What does VLOOKUP look for first?",
+      "ok": "Tama! Nasa notes, p. 4",
+      "okAt": "c0+2.4",
+      "stamp": "SET UP ONCE",
+      "stampAt": "c1+1.4",
+      "captions": [
+        {
+          "say": "[curious] Nagre-review ka ba pag tulog na ang baby, pero tuwing bagong chat, upload ulit, explain ulit?",
+          "show": "Tuwing bagong chat, *upload ulit?*"
+        },
+        {
+          "say": "Gawin mong Claude Project ang notes mo. Pwede sa Free plan, hanggang five projects.",
+          "show": "Claude Project · *Free plan, up to 5*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+2.4"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "shelf",
+      "type": "pjshelf",
+      "transition": "fade",
+      "title": "Excel review",
+      "items": [
+        {
+          "icon": "📄",
+          "text": "Files"
+        },
+        {
+          "icon": "📝",
+          "text": "Instructions"
+        },
+        {
+          "icon": "💬",
+          "text": "Chats"
+        }
+      ],
+      "def": "Project = *files + instructions*",
+      "defAt": "c0+2.6",
+      "chip": "Free: up to 5 projects",
+      "chipAt": "c0+4.6",
+      "steps": [
+        {
+          "text": "claude.ai",
+          "at": "c1+0.6"
+        },
+        {
+          "text": "Projects",
+          "at": "c1+1.8"
+        },
+        {
+          "text": "+ New Project",
+          "at": "c1+2.8"
+        },
+        {
+          "text": "+ add files",
+          "at": "c1+4.0"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Ang project, parang study shelf: files at instructions mo, gamit ng bawat chat sa loob.",
+          "show": "Project = *files + instructions*"
+        },
+        {
+          "say": "Isang beses lang ang setup sa claude dot ai: Projects, New Project, tapos plus para i-upload ang notes mo.",
+          "show": "claude.ai › Projects › *+ New Project*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.6"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+4.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+4.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "pjrules",
+      "transition": "fade",
+      "lines": [
+        {
+          "text": "Quiz me from my files.",
+          "at": "c0+2.9"
+        },
+        {
+          "text": "5 questions, one at a time.",
+          "at": "c0+4.2"
+        },
+        {
+          "text": "After each answer: right or wrong,",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "and where it is in my notes.",
+          "at": "c1+1.8"
+        },
+        {
+          "text": "At the end, list what I got wrong.",
+          "at": "c1+3.4"
+        }
+      ],
+      "toast": "Every chat in this project uses it",
+      "captions": [
+        {
+          "say": "Tapos, i-click ang Set project instructions: Quiz me from my files. Five questions, one at a time. Tapos Save.",
+          "show": "*Set project instructions*"
+        },
+        {
+          "say": "After each answer, right or wrong, and where it is in my notes. At the end, list what I got wrong.",
+          "show": "Right or wrong + *where in my notes*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.2"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+4.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "type": "pjnight",
+      "transition": "fade",
+      "title": "Excel review",
+      "time": "9:30 PM",
+      "newAt": "c0+3.0",
+      "msg": "Tonight: chapter 3.",
+      "msgAt": "c0+4.6",
+      "reply": [
+        "Q1 of 5:",
+        "What does VLOOKUP",
+        "look for first?"
+      ],
+      "replyAt": "c1+0.4",
+      "note": "I-check sa notes: pwedeng magkamali",
+      "noteAt": "c1+3.0",
+      "chip": "Claude app o claude.ai",
+      "chipAt": "c0+1.6",
+      "captions": [
+        {
+          "say": "Gabi na, tulog na si Kyra. Sa Claude app o claude dot ai, buksan ang project, new chat, isang linya: Tonight, chapter three.",
+          "show": "Buksan ang project › *New chat*"
+        },
+        {
+          "say": "Diretso na ang quiz, one question at a time. I-check ang sagot sa notes mo; pwedeng magkamali si Claude.",
+          "show": "I-check sa notes: *pwedeng magkamali*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.0"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+3.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "type": "pjcarry",
+      "transition": "fade",
+      "rule": "Hindi nagkikita ang *mga chat*",
+      "labels": [
+        "Gabi 1",
+        "Gabi 2"
+      ],
+      "wallAt": "c0+1.8",
+      "listAt": "c1",
+      "title": "Mali ko ngayon",
+      "wrong": [
+        "VLOOKUP order",
+        "$A$1 references"
+      ],
+      "tray": "Project files",
+      "dropAt": "c1+2.2",
+      "tip": "Bukas, *doon ka magsisimula*",
+      "tipAt": "c1+3.6",
+      "captions": [
+        {
+          "say": "Isang rule: ang bagong chat, hindi nakikita ang ibang chat sa project, kahit pareho ang files.",
+          "show": "Hindi nagkikita *ang mga chat*"
+        },
+        {
+          "say": "Kaya i-copy ang list ng mali mo, idagdag sa project files gamit ang plus. Bukas, doon ka magsisimula.",
+          "show": "List ng mali → *+ project files*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Instructions nasa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: anong pinag-aaralan mo?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang instructions.",
+          "show": "Nasa caption ang instructions."
+        },
+        {
+          "say": "Comment: anong pinag-aaralan mo ngayong gabi?",
+          "show": "*Comment: anong pinag-aaralan mo ngayong gabi?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-24",
+    "worksIn": "Claude Projects (classic), every plan including Free (Free: up to five projects; no RAG on Free, so the project's capacity bar limits how much it holds; 30MB per project file). Setup once on claude.ai: Projects > + New Project > name; + in the project knowledge panel to upload notes (or pasted text); Set project instructions > Save instructions (used by every chat in the project). Each night open the project in the Claude app (projects show in the side menu; indirect doc support) or on claude.ai, start a new chat, one line. Chats in a project don't share context unless it's added to project knowledge, so the user copies the wrong-answers list into the project files by hand",
+    "sources": [
+      {
+        "title": "Claude help: How can I create and manage projects? (Free: up to five projects; Projects > + New Project; + adds documents/text to project knowledge; Set project instructions > Save instructions, used for all chats in the project; context is not shared across chats unless added to the knowledge base; each project has its own memory; RAG only on paid plans)",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Claude help: What are projects? (available to all users incl. Free, max five; enhanced project knowledge with RAG only on paid plans)",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      },
+      {
+        "title": "Claude help: Upload files to Claude (iOS/Android + > Files; project files 30MB per file, capacity bar; pasted text accepted; persistent reference across conversations)",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Claude help: Chat search and memory (On Claude Mobile, start a new chat... 'This works the same way in projects')",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "title": "Claude help: Get started with the new look in Claude (projects appear in the Claude for iOS side menu)",
+        "url": "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
+      }
+    ],
+    "claims": [
+      "Claude Projects are available on the Free plan; Free users can create up to five projects",
+      "A project holds files and instructions, and every chat inside the project uses them",
+      "Setup on claude.ai: Projects > + New Project, then + to upload your notes to the project knowledge",
+      "Set project instructions (then Save) applies the quiz prompt to every chat in the project",
+      "Each night, open the project in the Claude app or on claude.ai, start a new chat and send one line; Claude quizzes per the instructions (the quiz and the 'Tama! Nasa notes, p. 4' reply are invented samples)",
+      "Chats inside a project don't see each other unless the information is added to the project knowledge, so copy the wrong-answers list into the project files with +",
+      "Claude can make mistakes, so check each answer in your notes",
+      "Not claimed: speed, accuracy, reliable page citations, RAG on Free, ChatGPT support, that Claude writes into project files by itself"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-24",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched Claude help 9519177, 9517075, 8241126, 11817273, 18694317, the iOS design-refresh changelog and others. Free plan with max five projects, the create steps, + to add files or pasted text to project knowledge, Set project instructions applying to all chats, and 'context is not shared across chats within a project unless added to the project knowledge base' are all confirmed word for word. Opening a project and starting a new chat in the mobile app is supported only indirectly (projects in the iOS side menu; the memory article's mobile steps 'work the same way in projects'), so the night line now says 'Sa Claude app o claude dot ai' and the caption says 'app o web'. Fixes applied: hook reframed to what a project fixes ('tuwing bagong chat, upload ulit at explain ulit?', head 'Review, upload ulit?', caption first line too); 'Tapos Save.' added to the instructions step; the carry rule softened to 'ang bagong chat, hindi nakikita ang ibang chat sa project' (project memory exists on Free); the carry step says to copy the list and add it with plus (the user adds it by hand); the CTA caption matches the spoken 'pinag-aaralan'. No speed or accuracy overclaim; sample answer covered by the 'pwedeng magkamali' note. Script check passes: Taglish question opener in narration and caption, three takeaways, URL spoken as claude dot ai, numbers as English words, comment question then And follow the diary, no tease, no pronoun for Kyra, caption story under 280 characters then the exact prompt."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook.c0+2.4", 0.4],
+    ["stamp", "hook.c1+1.4", 0.5],
+    ["pop", "hook.c1+1.4", 0.4],
+    ["whoosh", "shelf-0.15", 0.3],
+    ["pop", "shelf+0.2", 0.4],
+    ["plop", "shelf.c0+0.32", 0.35],
+    ["plop", "shelf.c0+1.87", 0.35],
+    ["pop", "shelf.c0+2.6", 0.4],
+    ["plop", "shelf.c0+3.42", 0.35],
+    ["ding", "shelf.c0+4.6", 0.3],
+    ["pop", "shelf.c0+4.6", 0.4],
+    ["pop", "shelf.c1+0.6", 0.4],
+    ["pop", "shelf.c1+1.8", 0.4],
+    ["pop", "shelf.c1+2.8", 0.4],
+    ["pop", "shelf.c1+4", 0.4],
+    ["whoosh", "rules-0.15", 0.3],
+    ["pop", "rules+0.2", 0.4],
+    ["key", "rules.c0+3.03", 0.45],
+    ["key", "rules.c0+3.12", 0.45],
+    ["key", "rules.c0+3.22", 0.45],
+    ["key", "rules.c0+3.38", 0.45],
+    ["key", "rules.c0+3.49", 0.45],
+    ["key", "rules.c0+3.57", 0.45],
+    ["key", "rules.c0+3.74", 0.45],
+    ["key", "rules.c0+3.84", 0.45],
+    ["key", "rules.c0+4.33", 0.45],
+    ["key", "rules.c0+4.42", 0.45],
+    ["key", "rules.c0+4.51", 0.45],
+    ["key", "rules.c0+4.69", 0.45],
+    ["key", "rules.c0+4.78", 0.45],
+    ["key", "rules.c0+4.84", 0.45],
+    ["key", "rules.c0+5.03", 0.45],
+    ["key", "rules.c0+5.1", 0.45],
+    ["key", "rules.c0+5.19", 0.45],
+    ["key", "rules.c0+5.36", 0.45],
+    ["key", "rules.c1+0.33", 0.45],
+    ["key", "rules.c1+0.41", 0.45],
+    ["key", "rules.c1+0.5", 0.45],
+    ["key", "rules.c1+0.68", 0.45],
+    ["key", "rules.c1+0.78", 0.45],
+    ["key", "rules.c1+0.87", 0.45],
+    ["key", "rules.c1+1.02", 0.45],
+    ["key", "rules.c1+1.13", 0.45],
+    ["key", "rules.c1+1.2", 0.45],
+    ["key", "rules.c1+1.39", 0.45],
+    ["key", "rules.c1+1.46", 0.45],
+    ["key", "rules.c1+1.55", 0.45],
+    ["pop", "rules.c1+1.8", 0.4],
+    ["key", "rules.c1+1.94", 0.45],
+    ["key", "rules.c1+2.03", 0.45],
+    ["key", "rules.c1+2.12", 0.45],
+    ["key", "rules.c1+2.29", 0.45],
+    ["key", "rules.c1+2.38", 0.45],
+    ["key", "rules.c1+2.48", 0.45],
+    ["key", "rules.c1+2.65", 0.45],
+    ["key", "rules.c1+2.75", 0.45],
+    ["key", "rules.c1+2.84", 0.45],
+    ["key", "rules.c1+3", 0.45],
+    ["key", "rules.c1+3.52", 0.45],
+    ["key", "rules.c1+3.61", 0.45],
+    ["key", "rules.c1+3.71", 0.45],
+    ["key", "rules.c1+3.88", 0.45],
+    ["key", "rules.c1+3.96", 0.45],
+    ["key", "rules.c1+4.05", 0.45],
+    ["key", "rules.c1+4.22", 0.45],
+    ["key", "rules.c1+4.31", 0.45],
+    ["key", "rules.c1+4.41", 0.45],
+    ["key", "rules.c1+4.58", 0.45],
+    ["key", "rules.c1+4.66", 0.45],
+    ["key", "rules.c1+4.76", 0.45],
+    ["whoosh", "night-0.15", 0.3],
+    ["pop", "night+0.2", 0.4],
+    ["ding", "night.c0+1.6", 0.3],
+    ["pop", "night.c0+3", 0.4],
+    ["key", "night.c0+4.72", 0.45],
+    ["key", "night.c0+4.82", 0.45],
+    ["key", "night.c0+4.9", 0.45],
+    ["key", "night.c0+5.07", 0.45],
+    ["key", "night.c0+5.16", 0.45],
+    ["key", "night.c0+5.25", 0.45],
+    ["key", "night.c0+5.41", 0.45],
+    ["pop", "night.c1+0.4", 0.4],
+    ["ding", "night.c1+3", 0.3],
+    ["pop", "night.c1+3", 0.4],
+    ["whoosh", "carry-0.15", 0.3],
+    ["pop", "carry+0.2", 0.4],
+    ["pop", "carry.c0+1.8", 0.4],
+    ["pop", "carry.c1", 0.4],
+    ["pop", "carry.c1+2.2", 0.4],
+    ["pop", "carry.c1+3.6", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

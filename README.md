@@ -599,6 +599,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep134 (#34, the 9 PM client contract: one PDF, a summary with page numbers) | `ctrfirst`, `pdfpick`, `clauseask`, `pagecite`, `askclient` |
 | ep135 (#35, palengke run: voice mode as a hands-free checklist) | `plkq`, `plkwave`, `plkplan`, `plkstall`, `plkleft` |
 | ep136 (#36, client work at night: Gmail connector, Engineering plugin, Word skill) | `kpq`, `kpconn`, `kpplug`, `kpslash`, `kpdocx` |
+| ep137 (#37, a Claude Project as a nightly study shelf: files + instructions once, one line a night) | `pjq`, `pjshelf`, `pjrules`, `pjnight`, `pjcarry` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3217,6 +3218,82 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "docx", "type": "kpdocx", "prompt": ["Make it a one-page proposal in", "Word. Leave the price blank."], "sections": ["1. Scope", "2. Options A / B", "3. Price: ____"],
  "checks": ["Basahin ang buong doc", "Ikaw ang magse-send"], "note": "Settings › Capabilities: file creation ON", "captions": ["The file.", "Check it."]}
+```
+
+#### `pjq`: the question hook with the result on screen; a project card whose files pop in with an instructions row, a Claude quiz bubble, a green answer chip, a moon, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 26 characters (`*teal*`, `_coral_`). |
+| `title` | Optional project name, up to 18 (default "My review"). |
+| `files` | 2 to 3 file names up to 18 (itemAt 0.4, 0.3); the "Instructions ✓" row follows 0.3 s after the last. |
+| `q`, `qAt` | The quiz bubble, up to 44 characters (wraps) (0.9 s). |
+| `ok`, `okAt` | Optional green answer chip, up to 22 (L × 0.5); the moon pops 0.2 s later. |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 characters (L × 0.8). |
+
+```json
+{"id": "hook", "type": "pjq", "head": "Review, *upload ulit?*", "title": "Excel review", "files": ["Excel-notes.pdf", "Chapter-3.pdf"],
+ "q": "Q1 of 5: What does VLOOKUP look for first?", "ok": "Tama! Nasa notes, p. 4", "stamp": "SET UP ONCE", "captions": ["The question.", "The fix."]}
+```
+
+#### `pjshelf`: what a project is; a folder whose three slots drop in, a definition banner, a setup path that lights step by step, a plan chip
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional folder tab name, up to 18 (default "Project"). |
+| `items` | Exactly 3 `{"icon", "text": up to 14, "at"}` slots (itemAt 0.5, 0.4); each drops in with a bounce (0.45 s, a plop); the third is teal. |
+| `def`, `defAt` | The definition banner, up to 40 characters (`*teal*`) (L × 0.45). |
+| `steps` | 2 to 4 setup steps up to 16 (itemAt L × 0.55, 0.3), joined by "›"; each lights teal as it lands. |
+| `chip`, `chipAt` | Optional amber plan chip, up to 26 (L × 0.35). |
+
+```json
+{"id": "shelf", "type": "pjshelf", "title": "Excel review", "items": [{"icon": "📄", "text": "Files"}, {"icon": "📝", "text": "Instructions"}, {"icon": "💬", "text": "Chats"}],
+ "def": "Project = *files + instructions*", "steps": ["claude.ai", "Projects", "+ New Project"], "chip": "Free: up to 5 projects", "captions": ["What it is.", "The setup."]}
+```
+
+#### `pjrules`: the project instructions; a "Set project instructions" card whose lines type in with a pencil riding along, a save button that turns green, a toast
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional card header, up to 26 (default "Set project instructions"). |
+| `lines` | 2 to 5 lines up to 34 characters (itemAt 0.6, 0.6); each types in min(1.4, 0.045 × length) s (keys). |
+| `save`, `saveAt` | Optional button text, up to 18 (default "Save instructions"); pressed at L × 0.85, never before the last line ends + 0.3. |
+| `toast`, `toastAt` | Optional green toast, up to 36 (0.3 s after the save). |
+
+```json
+{"id": "rules", "type": "pjrules", "lines": ["Quiz me from my files.", "5 questions, one at a time."], "toast": "Every chat in this project uses it",
+ "captions": ["The instructions.", "Saved."]}
+```
+
+#### `pjnight`: every night in the app; a phone where "+ New chat" pulses, the one-line message types in and Claude's reply pops with a sample label, a night card, a check note, a plan chip
+
+| Field | Meaning |
+| --- | --- |
+| `title`, `time` | Optional project name up to 18 (default "My review") and night-card time up to 10 (default "9:30 PM"). |
+| `newAt` | When "+ New chat" pulses (0.9). |
+| `msg`, `msgAt` | The message, up to 24; it types at `newAt` + 0.6 for min(1.4, 0.045 × length) s (keys). |
+| `reply`, `replyAt`, `sample` | 1 to 3 reply lines up to 24 (L × 0.45, at least `msgAt` + 1); the sample label up to 16 (default "Sample"). |
+| `note`, `noteAt` | Optional dashed check note, up to 44 (wraps) (L × 0.65). |
+| `chip`, `chipAt` | Optional amber chip, up to 26 (wraps) (L × 0.8). |
+
+```json
+{"id": "night", "type": "pjnight", "title": "Excel review", "msg": "Tonight: chapter 3.", "reply": ["Q1 of 5:", "What does VLOOKUP", "look for first?"],
+ "note": "I-check sa notes: pwedeng magkamali", "chip": "Claude app o claude.ai", "captions": ["Every night.", "Check it."]}
+```
+
+#### `pjcarry`: chats don't see each other; a rule banner, two chat cards split by a wall and a red X, a wrong-answers card whose page flies into the project files tray, an arrow up, a tip
+
+| Field | Meaning |
+| --- | --- |
+| `rule` | The coral rule banner, up to 34 characters (`*teal*`). |
+| `labels`, `wallAt` | Optional 2 chat labels up to 12 (default "Chat 1", "Chat 2"); the wall draws and the X pops and shakes at `wallAt` (0.9). |
+| `title`, `wrong`, `listAt` | The wrong-answers card: header up to 20 (default "Mali ko ngayon"), 2 to 3 items up to 20; it rises at `listAt` (L × 0.4). |
+| `tray`, `dropAt` | The tray label, up to 24 (default "Project files"); a page flies into it at `dropAt` (L × 0.65, a plop), it glows and the arrow up pops 0.2 s later. |
+| `tip`, `tipAt` | Optional dashed tip, up to 44 (`*teal*`) (L × 0.85). |
+
+```json
+{"id": "carry", "type": "pjcarry", "rule": "Hindi nagkikita ang *mga chat*", "labels": ["Gabi 1", "Gabi 2"], "wrong": ["VLOOKUP order", "$A$1 references"],
+ "tip": "Bukas, *doon ka magsisimula*", "captions": ["The rule.", "The fix."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)
