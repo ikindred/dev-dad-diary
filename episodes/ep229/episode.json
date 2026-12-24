@@ -1,0 +1,424 @@
+{
+  "number": 229,
+  "title": "Dad Lesson #29: Araw-araw ba dapat paliguan si baby?",
+  "series": "dl",
+  "seriesNumber": 29,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Araw-araw na *paligo*?",
+    "note": "Dad research · AAP, NHS, MedlinePlus"
+  },
+  "caption": "Araw-araw ba dapat paliguan si baby? Hinanap ko ang sinasabi ng AAP, NHS at MedlinePlus: gaano kadalas, ano ang gagawin sa mga araw na walang paligo, paano i-check ang tubig, bakit hindi siya pwedeng iwan kahit isang segundo, at kailan pedia agad. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Bathing Your Newborn: https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Bathing-Your-Newborn.aspx\n- NHS, Washing and bathing your baby: https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/\n- NIH MedlinePlus, Bathing an infant: https://medlineplus.gov/ency/patientinstructions/000020.htm\n- AAP HealthyChildren.org, Eczema in Babies and Children: https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Eczema.aspx\n- NIH MedlinePlus Medical Encyclopedia, Burns: https://medlineplus.gov/ency/article/000030.htm",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["plop", "hook.c0+0.35", 0.35],
+    ["plop", "hook.c0+0.65", 0.35],
+    ["plop", "hook.c0+0.95", 0.35],
+    ["pop", "hook.c1", 0.4],
+    ["ding", "hook.c1+0.6", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["plop", "kyra.c0+0.42", 0.35],
+    ["plop", "kyra.c0+1.62", 0.35],
+    ["ding", "kyra.c1", 0.3],
+    ["plop", "kyra.c1+0.09", 0.35],
+    ["plop", "kyra.c1+1.29", 0.35],
+    ["plop", "kyra.c1+2.49", 0.35],
+    ["plop", "kyra.c1+3.69", 0.35],
+    ["pop", "kyra.c2", 0.4],
+    ["plop", "kyra.c2+1.05", 0.35],
+    ["whoosh", "often-0.15", 0.3],
+    ["tock", "often.c0+0.4", 0.35],
+    ["plop", "often.c0+0.75", 0.35],
+    ["plop", "often.c0+1.1", 0.35],
+    ["ding", "often.c2", 0.3],
+    ["whoosh", "nobath-0.15", 0.3],
+    ["pop", "nobath.c1", 0.4],
+    ["pop", "nobath.c1+0.8", 0.4],
+    ["pop", "nobath.c1+1.6", 0.4],
+    ["pop", "nobath.c1+2.4", 0.4],
+    ["ding", "nobath.c4", 0.3],
+    ["whoosh", "water-0.15", 0.3],
+    ["pop", "water.c0+0.4", 0.4],
+    ["fill", "water.c0+0.82", 0.3],
+    ["plop", "water.c0+0.92", 0.35],
+    ["pop", "water.c1", 0.4],
+    ["pop", "water.c2", 0.4],
+    ["page", "water.c3", 0.3],
+    ["whoosh", "safe-0.15", 0.3],
+    ["pop", "safe.c0+0.4", 0.4],
+    ["pop", "safe.c0+0.8", 0.4],
+    ["page", "safe.c1", 0.3],
+    ["pop", "safe.c2", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.3", 0.4],
+    ["pop", "flags.c1+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+0.3", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c3+0.3", 0.4],
+    ["pop", "flags.c4+0.3", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "paligoq",
+      "tag": "PALIGO",
+      "ask": "Ilang *paligo* a week?",
+      "tiles": [
+        "7x",
+        "14x",
+        "3x"
+      ],
+      "pick": 2,
+      "okAt": "c1",
+      "chip": "Hindi kailangan araw-araw",
+      "chipAt": "c1+0.6",
+      "captions": [
+        "Araw-araw ba dapat paliguan si baby?",
+        "Sa first year niya, hindi kailangan araw-araw."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "pawisdad",
+      "name": "Kyra",
+      "chip": "Paliguan ko ulit?",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        {
+          "say": "Two PM, ang init, pawis na pawis si Kyra.",
+          "show": "Two p.m., ang init, pawis na pawis si Kyra."
+        },
+        "Naligo na siya kaninang umaga, pero paliguan ko kaya ulit?",
+        "Kaya nag-research muna ako."
+      ]
+    },
+    {
+      "id": "often",
+      "type": "tubweek",
+      "title": "Gaano *kadalas?*",
+      "count": 3,
+      "countAt": "c0+0.4",
+      "label": "a week, sa first year",
+      "note": "Madalas? Pwedeng matuyo ang skin",
+      "noteAt": "c2",
+      "src": "AAP · NIH MedlinePlus",
+      "captions": [
+        "Sabi ng AAP, three baths a week sa first year niya, pwede nang sapat.",
+        "Sa MedlinePlus naman, every three days.",
+        "Mas madalas pa diyan, pwedeng matuyo ang skin niya."
+      ]
+    },
+    {
+      "id": "nobath",
+      "type": "toptail",
+      "title": "Walang *paligo* days?",
+      "spots": [
+        {
+          "spot": "face",
+          "label": "Mukha",
+          "at": "c1"
+        },
+        {
+          "spot": "neck",
+          "label": "Leeg",
+          "at": "c1+0.8"
+        },
+        {
+          "spot": "hands",
+          "label": "Kamay",
+          "at": "c1+1.6"
+        },
+        {
+          "spot": "bottom",
+          "label": "Pwet",
+          "at": "c1+2.4"
+        }
+      ],
+      "note": "May pusod pa? Sponge bath muna",
+      "noteAt": "c4",
+      "src": "NHS · AAP HealthyChildren.org",
+      "captions": [
+        "Sa mga araw na walang paligo,",
+        "hugasan lang ang mukha, leeg, kamay at pwet niya.",
+        "Tawag dito ng NHS, top and tail.",
+        "Kaya kay Kyra, top and tail lang muna.",
+        "Kung hindi pa natatanggal ang pusod, sponge bath muna,",
+        "kadalasan hanggang one or two weeks old, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "water",
+      "type": "elbowdip",
+      "title": "Paano? *Warm, hindi hot*",
+      "rows": [
+        {
+          "icon": "tap",
+          "text": "Cold muna, saka hot, haluin",
+          "at": "c0+0.4"
+        },
+        {
+          "icon": "elbow",
+          "text": "I-test sa wrist o elbow mo",
+          "at": "c1"
+        },
+        {
+          "icon": "soap",
+          "text": "Tubig lang o mild baby cleanser",
+          "at": "c2"
+        },
+        {
+          "icon": "towel",
+          "text": "Pat dry, lalo sa singit-singit",
+          "at": "c3"
+        }
+      ],
+      "src": "NHS · AAP HealthyChildren.org",
+      "captions": [
+        "Sa paligo: cold water muna, saka hot, tapos haluin para walang mainit na parte.",
+        "I-test gamit ang wrist o elbow mo. Dapat warm, hindi hot.",
+        "Tubig lang, o konting mild na baby cleanser.",
+        "Tapos i-pat dry, lalo na sa mga singit-singit ng skin niya."
+      ]
+    },
+    {
+      "id": "safe",
+      "type": "handstay",
+      "title": "Huwag siyang *iwan*",
+      "xAt": "c0+0.4",
+      "rows": [
+        {
+          "icon": "door",
+          "text": "Huwag iwan, kahit isang segundo",
+          "no": true,
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "towel",
+          "text": "Towel at gamit, abot-kamay na",
+          "at": "c1"
+        },
+        {
+          "icon": "hand",
+          "text": "Laging may isang kamay sa kanya",
+          "at": "c2"
+        }
+      ],
+      "src": "NHS · AAP · NIH MedlinePlus",
+      "captions": [
+        "Pinakaimportante: huwag siyang iwan sa paligo, kahit isang segundo.",
+        "Ihanda na ang towel at lahat ng gamit bago magsimula,",
+        "para laging may isang kamay ka sa kanya, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "tubtiers",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "rash",
+              "text": "Rash na hindi gumagaling",
+              "at": "c0+0.3"
+            },
+            {
+              "icon": "blister",
+              "text": "Paltos, nana o madilaw na langib",
+              "at": "c1+0.4"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c2",
+          "rows": [
+            {
+              "icon": "burn",
+              "text": "Napaso ng mainit na tubig",
+              "at": "c2+0.3"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c3",
+          "rows": [
+            {
+              "icon": "palm",
+              "text": "Paso: palad o mas malaki",
+              "at": "c3+0.3"
+            },
+            {
+              "icon": "unsure",
+              "text": "Di sigurado kung gaano kalala",
+              "at": "c4+0.3"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NIH MedlinePlus",
+      "captions": [
+        "Rash na hindi gumagaling,",
+        "o may paltos, nana o madilaw na langib? Kausapin si pedia.",
+        "Napaso siya ng mainit na tubig? Pedia agad.",
+        "Kung kasing-laki ng palad mo o mas malaki ang paso,",
+        "o hindi ka sigurado kung gaano kalala, emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "bubblerefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NIH",
+          "sub": "MedlinePlus",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, at MedlinePlus ng NIH.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "towelcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-25",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Bathing Your Newborn",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Bathing-Your-Newborn.aspx"
+      },
+      {
+        "title": "NHS: Washing and bathing your baby",
+        "url": "https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/"
+      },
+      {
+        "title": "NIH MedlinePlus: Bathing an infant",
+        "url": "https://medlineplus.gov/ency/patientinstructions/000020.htm"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Eczema in Babies and Children",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Eczema.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus Medical Encyclopedia: Burns",
+        "url": "https://medlineplus.gov/ency/article/000030.htm"
+      }
+    ],
+    "claims": [
+      "1. In the first year, about three baths a week may be enough; a baby doesn't need a bath every day [AAP Bathing Your Newborn: \"Three baths per week during baby's first year may be enough.\"; NHS: \"You don't need to bathe your baby every day.\"]",
+      "2. MedlinePlus: bathe your baby every three days [MedlinePlus Bathing an infant: \"Bathe your baby every 3 days.\"]",
+      "3. Bathing more often can dry out her skin [AAP Bathing Your Newborn: \"Bathing more frequently can dry out your baby's skin.\"]",
+      "4. On days without a bath, wash her face, neck, hands and bottom; the NHS calls this topping and tailing [NHS: \"You may prefer to wash their face, neck, hands and bottom instead.\" \"This is often called 'topping and tailing'.\"]",
+      "5. Sponge baths only until the cord stump falls off, usually by about one or two weeks of age [AAP Bathing Your Newborn: \"Only give your newborn sponge baths until the stump of the umbilical cord falls off,\" \"which usually happens by about one or two weeks of age.\"]",
+      "6. Run the cold water first, then add hot, and mix it so there are no hot patches [NHS: \"Run the cold water first and then add hot water.\" \"mix it well so there are no hot patches\"]",
+      "7. Test the water with your wrist or elbow: warm, not hot [NHS: \"The water should be warm, not hot.\" \"Check it with your wrist or elbow\"; AAP: water that feels warm, not hot, to the inside of your wrist or elbow; MedlinePlus: \"Use warm, not hot, water. Place your elbow under the water to check temperature.\"]",
+      "8. Just water, or a little mild baby cleanser [NHS: \"You can use just water, or add a liquid cleanser that's suitable for babies.\"; AAP: \"Soaps can dry out your baby's skin.\" \"use only mild, neutral-pH soaps without additives\"]",
+      "9. Pat her dry, especially the creases in her skin [NHS: \"Lift your baby out and pat them dry, paying special attention to the creases in their skin.\"]",
+      "10. Never leave her alone in the bath, even for a second [NHS: \"Never leave your baby alone in the bath, even for a second.\"; AAP: \"Never leave a baby alone in the bath, even for an instant.\"; MedlinePlus: \"Do not leave your child alone around water, not even for a few seconds.\"]",
+      "11. Have the towel and supplies within reach before starting so you can keep a hand on her at all times [AAP: \"Have a towel and other bath supplies within reach so you can keep a hand on your baby at all times.\"]",
+      "12. A rash that is not getting better, or blisters, pus bumps or yellow (honey-colored) crusting: talk to the pediatrician (kausapin si pedia) [AAP Eczema: \"Talk to your child's doctor if you see:\" yellow or honey-colored crusting, weepy skin, blisters or pus bumps, or a rash that is not getting better even with the usual treatments]",
+      "13. A scald (burn from hot water) on a baby: have her seen right away (pedia agad) [MedlinePlus Burns, When to Contact a Medical Professional: \"Children, older people, and anyone with a weakened immune system ... should be seen right away.\" The page lists scalding from hot liquids as a cause of burns]",
+      "14. A burn about the size of your palm or larger, or you aren't sure how serious it is: emergency (emergency agad) [MedlinePlus Burns: \"Call 911 or the local emergency number if:\" \"The burn is very large, about the size of your palm or larger.\" \"You aren't sure how serious it is.\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-25",
+      "result": "PASS WITH FIXES, all fixes applied. A separate agent that did not write the episode fetched all five sources (AAP HealthyChildren.org 'Bathing Your Newborn' and 'Eczema'; NHS 'Washing and bathing your baby'; MedlinePlus 'Bathing an infant' and 'Burns') and checked every narration line, on-screen text, src chip, the thumbnail, the post caption and all 14 claims: every claim supported at the same or a more cautious level (AAP 'Three baths per week during baby's first year may be enough' kept as 'pwede nang sapat'; MedlinePlus 'Bathe your baby every 3 days'; AAP bathing more often can dry the skin; NHS face, neck, hands and bottom = topping and tailing; AAP sponge baths until the cord stump falls off, about one or two weeks; NHS cold water first, mix, wrist or elbow, warm not hot, just water or a baby cleanser, pat dry the creases, never alone even for a second; AAP towel and supplies within reach, a hand on her at all times; AAP Eczema talk-to-the-doctor list; MedlinePlus Burns: children seen right away, palm-size or larger or not sure how serious = call emergency). Required fix: the scenes block had been dropped from episode.json by a tooling slip; restored with identical wording. Suggestions applied: 'Two PM' in the spoken line, a tie-back line ('Kaya kay Kyra, top and tail lang muna.'), the emergency row now 'Paso: palad o mas malaki', claim 13 notes scalds from hot liquids. Script check passed: natural ~50/50 Taglish, numbers spoken as English words, no spoken web address, siya/niya for Kyra, the disclaimer once, ends with the comment ask then 'Follow the diary.', no medicines, treatments or fear-bait."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

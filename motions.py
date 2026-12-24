@@ -1415,6 +1415,25 @@ SOUND_MOTIONS = {
     "sashrefs": [],
     # pusodcard: hearts float up from 1.2 s, every 1.6 s (BUILD.pusodcard); the cuddle sway is an idle loop
     "pusodcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #29 (ep229, paligo / how often and how to bathe a baby): paligoq, pawisdad, tubweek, toptail, elbowdip, handstay, tubtiers, bubblerefs, towelcard ----
+    # paligoq: the three tub tiles drop in at 0.5, 0.8 and 1.1 s; the right tile's check draws for 0.35 s at okAt (BUILD.paligoq)
+    "paligoq": [M("drop", "tile", lambda s, L: [(0.5 + k * 0.3,) * 2 for k in range(3)]),
+                M("draw", "check", lambda s, L: [(num(s, "okAt", L * 0.5), min(L, num(s, "okAt", L * 0.5) + 0.35))])],
+    # pawisdad: a sweat drop falls from 0.6 s every 1.2 s (BUILD.pawisdad); the fan, sun and sway are idle loops
+    "pawisdad": [M("drop", "sweat", lambda s, L: _every(0.6, L - 0.3, 1.2))],
+    # tubweek: count tubs pop onto the week from countAt, 0.35 s apart (BUILD.tubweek)
+    "tubweek": [M("drop", "tub", lambda s, L: [(num(s, "countAt", L * 0.2) + k * 0.35,) * 2 for k in range(num(s, "count", 3))])],
+    # toptail: each spot's ring draws for 0.3 s at its beat (BUILD.toptail, itemAt lead 0.8, share 0.6)
+    "toptail": [M("draw", "ring", lambda s, L: [(a, min(L, a + 0.3)) for a in _item_ats(s, L, "spots", 0.8, 0.6)])],
+    # elbowdip: a blue drop falls at 0.6 s and a red one at 1.1 s; the warm gauge's needle swings from 1.0 to 1.6 s (BUILD.elbowdip)
+    "elbowdip": [M("drop", "drop", lambda s, L: [(0.6, 0.6), (1.1, 1.1)]),
+                 M("fill", "gauge", lambda s, L: (1.0, min(L, 1.6)))],
+    # handstay: the red X over the door draws for 0.4 s at xAt (BUILD.handstay); the splash, pat and towel sway are idle loops
+    "handstay": [M("draw", "x", lambda s, L: [(num(s, "xAt", L * 0.5), min(L, num(s, "xAt", L * 0.5) + 0.4))])],
+    "tubtiers": [],
+    "bubblerefs": [],
+    # towelcard: hearts and bubbles float up from 1.2 s, every 1.6 s (BUILD.towelcard); the sway is an idle loop
+    "towelcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #28 (ep228, tsupon / pacifier rules): tsupq, tsupcry, tsupwhen, tsupnap, tsupfeed, honeyx, tsupsafe, tsuptiers, tsuprefs, tsupcard ----
     # tsupq: the three pacifier cards drop in at 0.5, 0.8 and 1.1 s (BUILD.tsupq); the wobble is an idle loop
     "tsupq": [M("drop", "paci", lambda s, L: [(0.5 + k * 0.3,) * 2 for k in range(3)])],

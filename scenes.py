@@ -52,6 +52,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
+               "paligoq", "pawisdad", "tubweek", "toptail", "elbowdip", "handstay", "tubtiers", "bubblerefs", "towelcard",
                "tsupq", "tsupcry", "tsupwhen", "tsupnap", "tsupfeed", "honeyx", "tsupsafe", "tsuptiers", "tsuprefs", "tsupcard",
                "kukoq", "kukonap", "wavehand", "trimtools", "naptrim", "tippress", "nailcal", "nailtiers", "clipperrefs", "kukocard",
                "tearq", "mutamorn", "ductmap", "cottonsteps", "swabmaybe", "ductyear", "eyetiers", "tissuerefs", "eyecard",
@@ -374,6 +375,15 @@ REQUIRED = {
     "tintflags": ["groups"],
     "lamprefs": ["refs", "checked"],
     "glowcard": ["tag", "lines"],
+    "paligoq": ["ask", "tiles"],
+    "pawisdad": ["name"],
+    "tubweek": ["label"],
+    "toptail": ["spots"],
+    "elbowdip": ["rows"],
+    "handstay": ["rows"],
+    "tubtiers": ["groups"],
+    "bubblerefs": ["refs", "checked"],
+    "towelcard": ["tag", "lines"],
     "tsupq": ["ask"],
     "tsupcry": ["name"],
     "tsupwhen": ["cards"],
@@ -973,6 +983,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tintflags.title": 30, "tintflags.groups": (2, 3), "tintflags.label": 22, "tintflags.rows": (1, 3), "tintflags.text": 38, "tintflags.src": 46,
     "lamprefs.headline": 30, "lamprefs.refs": (1, 4), "lamprefs.name": 18, "lamprefs.sub": 20, "lamprefs.chip": 28,
     "glowcard.tag": 20, "glowcard.lines": (1, 3), "glowcard.line": 52,
+    "paligoq.tag": 12, "paligoq.ask": 24, "paligoq.tiles": (3, 3), "paligoq.tile": 4, "paligoq.chip": 30,
+    "pawisdad.name": 12, "pawisdad.chip": 28, "pawisdad.stop": 28,
+    "tubweek.title": 24, "tubweek.label": 26, "tubweek.note": 32, "tubweek.src": 40,
+    "toptail.title": 26, "toptail.spots": (1, 4), "toptail.label": 10, "toptail.note": 30, "toptail.src": 40,
+    "elbowdip.title": 26, "elbowdip.rows": (1, 4), "elbowdip.text": 34, "elbowdip.src": 40,
+    "handstay.title": 26, "handstay.rows": (1, 3), "handstay.text": 34, "handstay.src": 40,
+    "tubtiers.title": 30, "tubtiers.groups": (1, 3), "tubtiers.label": 22, "tubtiers.rows": (1, 2), "tubtiers.text": 34, "tubtiers.src": 46,
+    "bubblerefs.headline": 30, "bubblerefs.refs": (1, 4), "bubblerefs.name": 18, "bubblerefs.sub": 20, "bubblerefs.chip": 28,
+    "towelcard.tag": 20, "towelcard.lines": (1, 3), "towelcard.line": 52,
     "tsupq.tag": 12, "tsupq.ask": 24, "tsupq.chip": 30,
     "tsupcry.name": 12, "tsupcry.chip": 28, "tsupcry.stop": 28,
     "tsupwhen.title": 24, "tsupwhen.cards": (1, 2), "tsupwhen.text": 40, "tsupwhen.note": 30, "tsupwhen.src": 40,
@@ -6125,6 +6144,99 @@ def check_wikacard(scene, c):
     _items(scene, c, "lines", LIMITS["wikacard.lines"], LIMITS["wikacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #29 (ep229, paligo / how often and how to bathe a baby): paligoq, pawisdad, tubweek, toptail, elbowdip, handstay, tubtiers, bubblerefs, towelcard ----------
+TOPTAIL_SPOTS = ("face", "neck", "hands", "bottom")
+ELBOWDIP_ICONS = ("tap", "elbow", "soap", "towel")
+HANDSTAY_ICONS = ("hand", "towel", "door")
+TUBTIERS_ICONS = ("rash", "blister", "burn", "palm", "unsure")
+
+
+def check_paligoq(scene, c):
+    """Guess-the-number hook: a tag, the ask, three tub tiles with a count each drop in (0.5, 0.8, 1.1 s) and bob; at okAt the tile at pick glows teal with a check and the others fade grey; a chip at chipAt."""
+    _ka_texts(scene, c, "paligoq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["paligoq.ask"])
+    tiles = c.entries(scene, "tiles", "", LIMITS["paligoq.tiles"])
+    for i, x in enumerate(tiles):
+        if not isinstance(x, str) or not x.strip() or len(x) > LIMITS["paligoq.tile"]:
+            c.error(f"tiles[{i}]", f"must be a short count like \"3x\" (up to {LIMITS['paligoq.tile']} characters)")
+    pk = scene.get("pick", 2)
+    if not isinstance(pk, int) or isinstance(pk, bool) or not 0 <= pk < max(1, len(tiles)):
+        c.error("pick", "must be the index (0-2) of the right tile")
+
+
+def check_pawisdad(scene, c):
+    """The dad moment: a hot afternoon room with a sun in the window and an electric fan whose blades spin, a dad (man) holding the sweaty baby girl (bow), sweat drops fall; a thought bubble with a little tub at chipAt; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["pawisdad.name"])
+    _ka_texts(scene, c, "pawisdad", ("chip", "stop"))
+
+
+def check_tubweek(scene, c):
+    """How often: a seven-day strip where a little tub pops onto every other day (count tubs, 0.35 s apart) from countAt, a big count that ticks up with a label; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "tubweek", ("title", "note", "src"))
+    c.text(scene, "label", "", LIMITS["tubweek.label"])
+    n = scene.get("count", 3)
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= 4:
+        c.error("count", "must be a whole number from 1 to 4")
+
+
+def check_toptail(scene, c):
+    """Wash days in between: a whole smiling baby girl (bow) lying on a towel, a washcloth that wipes; at each spot's beat a ring pops on her face, neck, hands or bottom with a label outside on a leader line; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "toptail", ("title", "note", "src"))
+    for i, it in enumerate(c.entries(scene, "spots", "", LIMITS["toptail.spots"])):
+        if not isinstance(it, dict) or it.get("spot") not in TOPTAIL_SPOTS:
+            c.error(f"spots[{i}]", f"must be an object with a spot from {', '.join(TOPTAIL_SPOTS)}")
+            continue
+        c.text(it, "label", f"spots[{i}].", LIMITS["toptail.label"])
+
+
+def check_elbowdip(scene, c):
+    """How to: a baby tub under a tap (a blue drop then a red drop fall), an elbow dips into the water and ripples spread, a little warm gauge settles; numbered rows with a moving icon (tap, elbow, soap, towel) at their beats; a source line."""
+    _ka_texts(scene, c, "elbowdip", ("title", "src"))
+    _tq_rows(scene, c, "rows", "elbowdip", icons=ELBOWDIP_ICONS)
+
+
+def check_handstay(scene, c):
+    """Never leave her: the baby girl (bow) sitting in a tub, a grown-up's hand resting on her back, a towel on a rail within reach, a door with a red X; rows with a moving icon (hand, towel, door) at their beats, red-tinted for "no": true; a source line."""
+    _ka_texts(scene, c, "handstay", ("title", "src"))
+    _tq_rows(scene, c, "rows", "handstay", icons=HANDSTAY_ICONS)
+
+
+def check_tubtiers(scene, c):
+    """When to get help: a tile-blue board with one to three tier cards with a coloured left band (talk teal, now amber, er red) and rows with a round bobbing icon badge (rash, blister, burn, palm, unsure); a source line."""
+    _ka_texts(scene, c, "tubtiers", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["tubtiers.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "er", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["tubtiers.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["tubtiers.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in TUBTIERS_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(TUBTIERS_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["tubtiers.text"])
+
+
+def check_bubblerefs(scene, c):
+    """The sources: a headline, a checked tag, cards that float up at their beats with a soap-bubble number badge that wobbles; a chip at chipAt."""
+    _ka_texts(scene, c, "bubblerefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["bubblerefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["bubblerefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["bubblerefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_towelcard(scene, c):
+    """The closing teal card; under it a dad (man) holds the baby girl (bow) wrapped in a hooded towel, she sways, bubbles and hearts float up."""
+    c.text(scene, "tag", "", LIMITS["towelcard.tag"])
+    _items(scene, c, "lines", LIMITS["towelcard.lines"], LIMITS["towelcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #28 (ep228, tsupon / pacifier rules): tsupq, tsupcry, tsupwhen, tsupnap, tsupfeed, honeyx, tsupsafe, tsuptiers, tsuprefs, tsupcard ----------
 TSUPWHEN_ICONS = ("breast", "bottle")
 TSUPNAP_ICONS = ("moon", "drop", "nope")
@@ -6466,6 +6578,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "bumpcount": check_bumpcount, "mirrorpeek": check_mirrorpeek, "twinbumps": check_twinbumps, "bumpclock": check_bumpclock, "dodont": check_dodont, "skinladder": check_skinladder, "soaprefs": check_soaprefs, "kisscard": check_kisscard,
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
+          "paligoq": check_paligoq, "pawisdad": check_pawisdad, "tubweek": check_tubweek, "toptail": check_toptail, "elbowdip": check_elbowdip, "handstay": check_handstay, "tubtiers": check_tubtiers, "bubblerefs": check_bubblerefs, "towelcard": check_towelcard,
           "tsupq": check_tsupq, "tsupcry": check_tsupcry, "tsupwhen": check_tsupwhen, "tsupnap": check_tsupnap, "tsupfeed": check_tsupfeed, "honeyx": check_honeyx, "tsupsafe": check_tsupsafe, "tsuptiers": check_tsuptiers, "tsuprefs": check_tsuprefs, "tsupcard": check_tsupcard,
           "tihayaq": check_tihayaq, "cribnight": check_cribnight, "posecards": check_posecards, "pipeslide": check_pipeslide, "barecrib": check_barecrib, "roomnear": check_roomnear, "rollboth": check_rollboth, "sleeptiers": check_sleeptiers, "moonrefs": check_moonrefs, "tihayacard": check_tihayacard,
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,

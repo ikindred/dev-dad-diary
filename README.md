@@ -629,6 +629,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep226 (Dad Lesson #26, padapa o tihaya / safe sleep position) | `tihayaq`, `cribnight`, `posecards`, `pipeslide`, `barecrib`, `roomnear`, `rollboth`, `sleeptiers`, `moonrefs`, `tihayacard` |
 | ep227 (Dad Lesson #27, Myth or fact? dalawang language kay baby) | `wikaq`, `wikawhy`, `wikacheck`, `wikawords`, `wikastamp`, `wikatalk`, `wikatier`, `wikarefs`, `wikacard` |
 | ep228 (Dad Lesson #28, tsupon / pacifier rules) | `tsupq`, `tsupcry`, `tsupwhen`, `tsupnap`, `tsupfeed`, `honeyx`, `tsupsafe`, `tsuptiers`, `tsuprefs`, `tsupcard` |
+| ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -5779,6 +5780,123 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep225 components -->
+
+<!-- ep229 components -->
+#### `paligoq`: guess-the-number hook: a tag, the ask, three tub tiles with a count each drop in (0.5, 0.8, 1.1 s) and bob; at okAt the tile at `pick` glows teal with a check and the others fade grey; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `tiles` | Exactly 3 counts, up to 4 characters each ("3x"). |
+| `pick` / `okAt` | Index (0-2) of the right tile; when it lights up. |
+| `chip` / `chipAt` | Up to 30; when it slams. |
+
+```json
+{"id": "hook", "type": "paligoq", "tag": "PALIGO", "ask": "Ilang *paligo* a week?", "tiles": ["7x", "14x", "3x"], "pick": 2, "okAt": "c1", "chip": "Hindi kailangan araw-araw", "chipAt": "c1+0.6", "captions": ["Araw-araw ba dapat paliguan si baby?", "Sa first year niya, hindi kailangan araw-araw."]}
+```
+
+#### `pawisdad`: the dad moment: a hot afternoon, a sun in the window, a stand fan whose blades spin, a dad (man) holding the sweaty baby girl (bow), sweat drops fall; a thought bubble with a little tub and "2x?" and his chip at chipAt; a name tag; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "pawisdad", "name": "Kyra", "chip": "Paliguan ko ulit?", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": [{"say": "Two PM, ang init, pawis na pawis si Kyra.", "show": "Two p.m., ang init, pawis na pawis si Kyra."}, "Naligo na siya kaninang umaga, pero paliguan ko kaya ulit?", "Kaya nag-research muna ako."]}
+```
+
+#### `tubweek`: how often: a seven-day strip where `count` little tubs pop onto every other day from countAt (0.35 s apart), then a big count and its label; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `count` / `countAt` | 1-4 tubs; when they start. |
+| `label` | Up to 26. |
+| `note` / `noteAt` | Up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "often", "type": "tubweek", "title": "Gaano *kadalas?*", "count": 3, "countAt": "c0+0.4", "label": "a week, sa first year", "note": "Madalas? Pwedeng matuyo ang skin", "noteAt": "c2", "src": "AAP · NIH MedlinePlus", "captions": ["Sabi ng AAP, three baths a week sa first year niya, pwede nang sapat.", "Sa MedlinePlus naman, every three days.", "Mas madalas pa diyan, pwedeng matuyo ang skin niya."]}
+```
+
+#### `toptail`: wash days in between: a whole smiling baby girl (bow) lying on a towel; at each spot's beat a washcloth glides there, a ring draws round her face, neck, hands or bottom and its label pops outside on a leader line; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `spots` | 1-4 of `{"spot": face / neck / hands / bottom, "label": up to 10, "at"}`. |
+| `note` / `noteAt` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "nobath", "type": "toptail", "title": "Walang *paligo* days?", "spots": [{"spot": "face", "label": "Mukha", "at": "c1"}, {"spot": "neck", "label": "Leeg", "at": "c1+0.8"}, {"spot": "hands", "label": "Kamay", "at": "c1+1.6"}, {"spot": "bottom", "label": "Pwet", "at": "c1+2.4"}], "note": "May pusod pa? Sponge bath muna", "noteAt": "c4", "src": "NHS · AAP HealthyChildren.org", "captions": ["Sa mga araw na walang paligo,", "hugasan lang ang mukha, leeg, kamay at pwet niya.", "Tawag dito ng NHS, top and tail.", "Kaya kay Kyra, top and tail lang muna.", "Kung hindi pa natatanggal ang pusod, sponge bath muna,", "kadalasan hanggang one or two weeks old, sabi ng AAP."]}
+```
+
+#### `elbowdip`: how to: a tub under a tap (a blue then a red drop fall), an elbow dips in and ripples spread, a warm gauge's needle swings to the middle; numbered rows with a moving icon (`tap`, `elbow`, `soap`, `towel`) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1-4 of `{"icon", "text": up to 34, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "water", "type": "elbowdip", "title": "Paano? *Warm, hindi hot*", "rows": [{"icon": "tap", "text": "Cold muna, saka hot, haluin", "at": "c0+0.4"}, {"icon": "elbow", "text": "I-test sa wrist o elbow mo", "at": "c1"}, {"icon": "soap", "text": "Tubig lang o mild baby cleanser", "at": "c2"}, {"icon": "towel", "text": "Pat dry, lalo sa singit-singit", "at": "c3"}], "src": "NHS · AAP HealthyChildren.org", "captions": ["Sa paligo: cold water muna, saka hot, tapos haluin para walang mainit na parte.", "I-test gamit ang wrist o elbow mo. Dapat warm, hindi hot.", "Tubig lang, o konting mild na baby cleanser.", "Tapos i-pat dry, lalo na sa mga singit-singit ng skin niya."]}
+```
+
+#### `handstay`: never leave her: a tiled bathroom, the baby girl (bow) in a tub with a grown-up's hand on her shoulder, a towel on a rail within reach, a door with a red X drawn at xAt; rows with a moving icon (`hand`, `towel`, `door`) at their beats, red-tinted for `"no": true`; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `xAt` | When the X over the door draws. |
+| `rows` | 1-3 of `{"icon", "text": up to 34, "no", "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "safe", "type": "handstay", "title": "Huwag siyang *iwan*", "xAt": "c0+0.4", "rows": [{"icon": "door", "text": "Huwag iwan, kahit isang segundo", "no": true, "at": "c0+0.8"}, {"icon": "towel", "text": "Towel at gamit, abot-kamay na", "at": "c1"}, {"icon": "hand", "text": "Laging may isang kamay sa kanya", "at": "c2"}], "src": "NHS · AAP · NIH MedlinePlus", "captions": ["Pinakaimportante: huwag siyang iwan sa paligo, kahit isang segundo.", "Ihanda na ang towel at lahat ng gamit bago magsimula,", "para laging may isang kamay ka sa kanya, sabi ng AAP."]}
+```
+
+#### `tubtiers`: when to get help: a tile-blue board with one to three tier cards with a coloured left band (`talk` teal, `now` amber, `er` red) and rows with a round bobbing icon badge (`rash`, `blister`, `burn`, `palm`, `unsure`) (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1-3 of `{"label": up to 22, "tone", "at", "rows": 1-2 of {"icon", "text": up to 34, "at"}}`. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "tubtiers", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "rash", "text": "Rash na hindi gumagaling", "at": "c0+0.3"}, {"icon": "blister", "text": "Paltos, nana o madilaw na langib", "at": "c1+0.4"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c2", "rows": [{"icon": "burn", "text": "Napaso ng mainit na tubig", "at": "c2+0.3"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c3", "rows": [{"icon": "palm", "text": "Paso: palad o mas malaki", "at": "c3+0.3"}, {"icon": "unsure", "text": "Di sigurado kung gaano kalala", "at": "c4+0.3"}]}], "src": "AAP · NIH MedlinePlus", "captions": ["Rash na hindi gumagaling,", "o may paltos, nana o madilaw na langib? Kausapin si pedia.", "Napaso siya ng mainit na tubig? Pedia agad.", "Kung kasing-laki ng palad mo o mas malaki ang paso,", "o hindi ka sigurado kung gaano kalala, emergency agad."]}
+```
+
+#### `bubblerefs`: the sources: a headline, a checked tag, pill cards that float up at their beats with a soap-bubble number badge that wobbles; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | MM/YYYY. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "bubblerefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.5"}, {"name": "NIH", "sub": "MedlinePlus", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, at MedlinePlus ng NIH.", "Links nasa description."]}
+```
+
+#### `towelcard`: the closing teal card; under it a dad (man) holds the baby girl (bow) wrapped in a hooded towel, hearts and bubbles float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "towelcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep229 components -->
 
 <!-- ep228 components -->
 #### `tsupq`: number hook: a tag, the ask, three numbered cards with a pacifier each drop in (0.5, 0.8, 1.1 s) and wobble; a chip at chipAt (Dad Lessons)
