@@ -626,6 +626,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep224 (Dad Lesson #24, Myth or fact? bigkis para sa pusod) | `bigkisq`, `pusodwhy`, `holecheck`, `closeyears`, `bandstamp`, `letbe`, `bulgetier`, `sashrefs`, `pusodcard` |
 | ep225 (Dad Lesson #25, kuko ni baby / trimming baby's nails) | `kukoq`, `kukonap`, `wavehand`, `trimtools`, `naptrim`, `tippress`, `nailcal`, `nailtiers`, `clipperrefs`, `kukocard` |
 | ep226 (Dad Lesson #26, padapa o tihaya / safe sleep position) | `tihayaq`, `cribnight`, `posecards`, `pipeslide`, `barecrib`, `roomnear`, `rollboth`, `sleeptiers`, `moonrefs`, `tihayacard` |
+| ep227 (Dad Lesson #27, Myth or fact? dalawang language kay baby) | `wikaq`, `wikawhy`, `wikacheck`, `wikawords`, `wikastamp`, `wikatalk`, `wikatier`, `wikarefs`, `wikacard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -5350,6 +5351,117 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 <!-- /ep223 components -->
 
 <!-- ep224 components -->
+#### `wikaq`: the belief hook: a tag, the belief as a question; a dad (man) and a mom (woman) either side of the baby girl (bow) in a bouncer, an English and a Tagalog speech bubble pop in turn while she looks from one to the other; two empty speech-bubble MYTH / FACT tags (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22, optional. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `optsAt` | Beat when the empty MYTH / FACT tags drop in. Never shows the verdict. |
+
+```json
+{"id": "hook", "type": "wikaq", "tag": "SABI NG MATATANDA", "ask": "Dalawang *language?*", "optsAt": "c1", "captions": [{"say": "\"Isang language lang muna kay baby, baka malito at matagalang magsalita!\"", "show": "\"Isang language lang muna kay baby, baka malito at matagalang magsalita!\""}, "Narinig mo na ba 'to? Myth or fact?"]}
+```
+
+#### `wikawhy`: why people say it: two panels, the whole baby girl with two tangled word bubbles (milk / dede) and a spinning question mark, lola (a woman) with a sweat drop and a flipping hourglass; a note (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | Exactly 2 `{"text" (up to 24), "at"}`: panel 1 the baby, panel 2 lola. |
+| `note` | Up to 30, optional; `noteAt` beat. |
+
+```json
+{"id": "why", "type": "wikawhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Mix-mix ang words", "at": "c1"}, {"text": "Baka ma-late magsalita?", "at": "c2"}], "note": "Pero totoo ba?", "noteAt": "c2+1.2", "captions": ["Gets ko why nila sinasabi.", "Pag dalawa ang language sa bahay, minsan mix-mix ang words ni toddler.", "Mukhang nalilito siya, kaya nakakakaba."]}
+```
+
+#### `wikacheck`: what the sources say: a whole sitting baby girl, dashed lines to a round inset of one word jar with blue (English) and yellow (Tagalog) word chips that bob; labels outside with leader lines; rows with a source chip; an empty verdict box (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 4 `{"src" (up to 12), "text" (up to 30), "at"}`. |
+| `blank` | Up to 20, optional; `blankAt` beat. |
+
+```json
+{"id": "check", "type": "wikacheck", "title": "Sabi ng *research*", "rows": [{"src": "AAP", "text": "Hindi cause ng speech delay", "at": "c0+1"}, {"src": "AAP", "text": "Mix-mix na words: normal", "at": "c1"}, {"src": "AAP", "text": "Same milestones", "at": "c3"}], "blank": "Verdict: ?", "blankAt": "c4+1.2", "captions": ["Sabi ng AAP, speech or language problems are not caused by learning multiple languages.", "Normal din na mix ang words niya sa isang sentence.", "Usually by age three, napaghihiwalay na niya ang dalawa.", "Same milestones din: first word around twelve months,", "at two-word phrases by twenty-four months."]}
+```
+
+#### `wikawords`: words add up: three jars (language 1 + language 2 = total) fill at `countAt` while their numbers count up over 1.2 s; language labels; a label, a note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `pair` | Exactly 2 `{"lang" (up to 10), "n" (whole number 1 to 999)}`; the third jar shows their sum. `countAt` beat. |
+| `label` | Up to 34, `*teal*` markup. |
+| `note` | Up to 36, optional; `noteAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "words", "type": "wikawords", "title": "Paano ang *words?*", "pair": [{"lang": "English", "n": 25}, {"lang": "Tagalog", "n": 25}], "countAt": "c1", "label": "Total: *about the same*", "note": "Halimbawa lang ito ng AAP", "noteAt": "c2+1", "src": "AAP HealthyChildren.org", "captions": ["E paano ang vocabulary? Halimbawa ng AAP:", "twenty-five words sa English, twenty-five sa Tagalog.", "Ang total, about the same as a kid learning one language."]}
+```
+
+#### `wikastamp`: the verdict: two big speech bubbles, MYTH and FACT, bob in turn every 0.5 s until `stampAt`, then both pop with burst lines and a round stamp lands; a label and a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 26. |
+| `verdict` | `MYTH` or `FACT`; `stampAt` beat. |
+| `label` | Up to 60, optional; `labelAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "verdict", "type": "wikastamp", "ask": "Malilito ba si *baby?*", "verdict": "MYTH", "stampAt": "c1", "label": "Hindi nakakalito, *hindi cause ng speech delay*", "labelAt": "c2", "src": "AAP HealthyChildren.org", "captions": ["So, malilito ba si baby sa dalawang language?", "Myth!", "Hindi siya malilito, and it won't cause a speech delay."]}
+```
+
+#### `wikatalk`: what to do: a dad (man) reads a picture book to the baby girl (bow) on his lap, a page flips and music notes float up; rows with moving icons (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `rows` | 1 to 3 `{"icon", "text" (up to 32), "at"}`, icon `talk` (two speech bubbles), `bath` (a baby in a little tub with bubbles) or `sing` (music notes). |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "do", "type": "wikatalk", "title": "Ano ang *gagawin?*", "rows": [{"icon": "talk", "text": "Language na komportable ka", "at": "c0+0.8"}, {"icon": "bath", "text": "Kwentuhan habang nag-aalaga", "at": "c1"}, {"icon": "sing", "text": "Kanta, libro, ulitin sounds niya", "at": "c2"}], "src": "AAP · NHS", "captions": ["Ano'ng gagawin? Use the language na pinaka-komportable ka, sabi ng AAP at NHS.", "Kwentuhan siya habang nagpapadede, nagpapalit, o nagpapaligo.", "Kantahan, basahan ng libro, at ulitin ang sounds na ginagawa niya."]}
+```
+
+#### `wikatier`: when to get help: one to three speech-bubble tier cards with a coloured top band (`talk` teal, `now` amber, `er` red) and round icon badges (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | 1 to 3 `{"label" (up to 24), "tone", "at", "rows"}`; rows 1 to 3 `{"icon", "text" (up to 34), "at"}`, icon `cal18`, `cal2y`, `lost` (a fading word bubble) or `worry` (a parent with a question mark). |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "flags", "type": "wikatier", "title": "Kailan *kakausapin?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "cal18", "text": "Wala pang 3 words", "at": "c0+0.3"}, {"icon": "cal2y", "text": "Wala pang 2 words together", "at": "c1"}]}, {"label": "HUWAG MAGHINTAY", "tone": "now", "at": "c2", "rows": [{"icon": "lost", "text": "May nawalang words o skills", "at": "c2+0.3"}, {"icon": "worry", "text": "Worried ka? Sabihin agad", "at": "c3"}]}], "src": "CDC · AAP", "captions": ["By eighteen months, hindi pa sumusubok ng three words, bukod sa mama o dada?", "By two years, wala pang two words together? Kausapin si pedia.", "May nawalang words o skills na alam na niya?", "O worried ka lang? Don't wait, sabi ng CDC.", "Kung may speech problem, lalabas 'yan sa lahat ng language niya, sabi ng AAP."]}
+```
+
+#### `wikarefs`: the sources: a headline, a checked tag, cards that slide in from alternating sides with a speech-bubble number badge (blue and yellow in turn), a chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | Month the sources were checked, `MM/YYYY`. |
+| `refs` | 1 to 4 `{"name" (up to 18), "sub" (up to 22, optional), "at"}`. |
+| `chip` | Up to 28, optional; `chipAt` beat. |
+
+```json
+{"id": "sources", "type": "wikarefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "Learning to talk", "at": "c1+0.5"}, {"name": "CDC", "sub": "Milestones", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, at CDC.", "Links nasa description."]}
+```
+
+#### `wikacard`: the closing teal card; under it a mom (woman) holds the baby girl (bow) while a dad (man) leans in, both sway; hearts and letter bubbles float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text" (up to 52), "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "wikacard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
 #### `bigkisq`: the belief hook: a tag, the belief as a question, a smiling baby girl (bow) lying on a mat while lola (a woman) wraps a striped bigkis round her tummy, its loose end flutters; two empty MYTH / FACT tags (Dad Lessons)
 
 | Field | Meaning |

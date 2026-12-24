@@ -1,0 +1,394 @@
+{
+  "number": 227,
+  "title": "Dad Lesson #27: Myth or fact? Malilito si baby sa dalawang language",
+  "series": "dl",
+  "seriesNumber": 27,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Dalawang *language?*",
+    "note": "Myth or fact? · AAP, CDC"
+  },
+  "caption": "\"Isang language lang muna kay baby, baka malito at matagalang magsalita!\" Myth or fact? Hinanap ko ang sinasabi ng AAP, NHS at CDC: nakakalito ba ang Taglish sa bahay, normal ba ang mix-mix na words, ano ang gagawin, at kailan kakausapin si pedia. 💛\n\nBy eighteen months hindi pa sumusubok ng three words bukod sa mama o dada, by two years wala pang two words together, may nawalang words o skills, o may iba kang worry? Huwag maghintay, kausapin si pedia.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Young Children Learning Multiple Languages: Parent FAQs: https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/7-Myths-Facts-Bilingual-Children-Learning-Language.aspx\n- NHS, Help your baby learn to talk: https://www.nhs.uk/conditions/baby/babys-development/play-and-learning/help-your-baby-learn-to-talk/\n- CDC, Milestones by 18 Months: https://www.cdc.gov/act-early/milestones/18-months.html\n- CDC, Milestones by 2 Years: https://www.cdc.gov/act-early/milestones/2-years.html\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["ding", "why.c2+1.2", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c0+1", 0.4],
+    ["pop", "check.c2", 0.4],
+    ["pop", "check.c4", 0.4],
+    ["pop", "check.c5+1.2", 0.4],
+    ["whoosh", "words-0.15", 0.3],
+    ["tock", "words.c1", 0.35],
+    ["count", "words.c1+0.12", 0.3],
+    ["count", "words.c1+0.22", 0.3],
+    ["count-2", "words.c1+0.31", 0.3],
+    ["count-2", "words.c1+0.41", 0.3],
+    ["count-2", "words.c1+0.5", 0.3],
+    ["count-3", "words.c1+0.6", 0.3],
+    ["count-3", "words.c1+0.7", 0.3],
+    ["count-3", "words.c1+0.79", 0.3],
+    ["count-3", "words.c1+0.89", 0.3],
+    ["count-4", "words.c1+0.98", 0.3],
+    ["count-4", "words.c1+1.08", 0.3],
+    ["count-4", "words.c1+1.18", 0.3],
+    ["ding", "words.c1+1.2", 0.3],
+    ["ding", "words.c2+1", 0.3],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["tick", "verdict.c0+2.32", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.8", 0.4],
+    ["bubble", "do.c1+0.27", 0.2],
+    ["bubble", "do.c1+1.87", 0.2],
+    ["pop", "do.c2", 0.4],
+    ["bubble", "do.c2+0.48", 0.2],
+    ["bubble", "do.c2+2.08", 0.2],
+    ["bubble", "do.c2+3.68", 0.2],
+    ["pop", "do.c3", 0.4],
+    ["bubble", "do.c3+1.25", 0.2],
+    ["bubble", "do.c3+2.85", 0.2],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.3", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+0.3", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-24",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Young Children Learning Multiple Languages: Parent FAQs",
+        "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/7-Myths-Facts-Bilingual-Children-Learning-Language.aspx"
+      },
+      {
+        "title": "NHS: Help your baby learn to talk",
+        "url": "https://www.nhs.uk/conditions/baby/babys-development/play-and-learning/help-your-baby-learn-to-talk/"
+      },
+      {
+        "title": "CDC Learn the Signs. Act Early.: Milestones by 18 Months",
+        "url": "https://www.cdc.gov/act-early/milestones/18-months.html"
+      },
+      {
+        "title": "CDC Learn the Signs. Act Early.: Milestones by 2 Years",
+        "url": "https://www.cdc.gov/act-early/milestones/2-years.html"
+      }
+    ],
+    "claims": [
+      "1. Learning two or more languages does not cause speech or language problems [AAP: 'No. Speech or language problems are not caused by learning multiple languages.']. The 'why people say it' beat only describes what families see (mixed words) and the worry; elders are not mocked",
+      "2. Mixing words from both languages in one sentence is normal and does not mean the child is confused; usually by age three children can separate their languages [AAP: 'they might use words from all of their languages in the same sentence'; 'This is normal. It does not mean that your child is confused.'; 'Usually by age 3, multilingual children can separate their languages.']",
+      "3. Same milestones whatever the number of languages: first word around twelve months, two-word phrases by twenty-four months [AAP: 'Most children speak their first word around 12 months. By 24 months, most children use two-word phrases'; 'These are the same developmental milestones for children no matter how many languages they are exposed to.']",
+      "4. Vocabulary is split across languages but the total is about the same; AAP's example is twenty-five words in one language and twenty-five in the other [AAP: 'the total number of words should be about the same as the number used by a child of the same age who is learning one language'; 'may have 25 words in English and 25 words in Spanish']. AAP's example is English and Spanish; the episode says 'Base sa halimbawa ng AAP, sa atin' and applies it to English and Tagalog, never claiming AAP named Tagalog",
+      "5. Verdict MYTH: two languages at home do not confuse the baby or cause a speech delay [AAP: 'Does using more than one language with infants and toddlers cause delays in their communication development?' 'No.'; 'Speech or language problems are not caused by learning multiple languages.'; 'This is normal. It does not mean that your child is confused.']",
+      "6. Use the language you are most comfortable with [AAP: 'Parents and caregivers should use the language(s) they're most comfortable with when communicating with their child.'; NHS: 'talk to your child in whatever language feels comfortable to you']",
+      "7. Chat to the baby about what you're doing as you feed, change and bathe her [NHS: 'Chat about what you're doing as you feed, change and bathe them.']",
+      "8. Sing, look at books and repeat her sounds back [NHS: 'Sing to your baby'; 'Start looking at books with your baby' (the narration says 'tingnan ang libro kasama siya'); 'Repeat the sounds your baby makes back to them']",
+      "9. Don't wait, kausapin si pedia, for any of these: by eighteen months not yet trying to say three or more words besides mama or dada [CDC 18 months: 'Tries to say three or more words besides \"mama\" or \"dada\"'], by two years not yet saying two words together [CDC 2 years: 'Says at least two words together'], lost words or skills, or any other worry [CDC: 'Don't wait. If your child is not meeting one or more milestones, has lost skills he or she once had, or you have other concerns, act early. Talk with your child's doctor']. All signs sit at the same level, as CDC gives them",
+      "10. A speech or language problem shows up in all the languages a child uses, so two languages are not the thing to blame [AAP: 'If a child has a speech or language problem, it will show up in all languages that a child uses.']",
+      "11. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-24",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode fetched all four pages on 2026-12-24 (AAP HealthyChildren.org Young Children Learning Multiple Languages: Parent FAQs, NHS Help your baby learn to talk, CDC Milestones by 18 Months and by 2 Years); the fetch tool returned targeted extracts with short verbatim quotes, not the raw full text, and a second targeted fetch confirmed the AAP wording. Verdict MYTH confirmed: AAP asks whether using more than one language with infants and toddlers causes delays and answers 'No.'; 'Speech or language problems are not caused by learning multiple languages.'; mixing words 'does not mean that your child is confused'. All numbers confirmed (first word around twelve months, two-word phrases by twenty-four months, separating languages usually by age three, AAP's twenty-five plus twenty-five example, CDC eighteen-month three words besides mama or dada, CDC two-year two words together); the AAP page covers infants and toddlers despite its gradeschool path. Fixed: the red-flag scene no longer splits the signs into two urgency levels (CDC's 'Don't wait... act early. Talk with your child's doctor' covers missed milestones, lost skills and other concerns alike), so both groups are teal and the narration says 'Kahit isa lang dito, don't wait. Kausapin si pedia'; 'worried ka lang' became 'may iba kang worry' (no playing it down); the vocabulary example is now 'Base sa halimbawa ng AAP, sa atin' because AAP's example is English and Spanish; claim 5 now cites the infants-and-toddlers question instead of the school-age 'You will not confuse your child'. Applied suggestions: 'basahan ng libro' became 'tingnan ang libro kasama siya' (NHS: start looking at books), a Tagalog frame on the AAP quote for a better ~50/50 mix, ages on the red-flag rows. Script check passed: numbers as English words, no spoken URLs, siya/niya for the baby, elders respected, disclaimer once, comment ask then 'Follow the diary.', verdict hidden in title, thumbnail, hook and caption's first line."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "wikaq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Dalawang *language?*",
+      "optsAt": "c1",
+      "captions": [
+        {
+          "say": "\"Isang language lang muna kay baby, baka malito at matagalang magsalita!\"",
+          "show": "\"Isang language lang muna kay baby, baka malito at matagalang magsalita!\""
+        },
+        "Narinig mo na ba 'to? Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "wikawhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Mix-mix ang words",
+          "at": "c1"
+        },
+        {
+          "text": "Baka ma-late magsalita?",
+          "at": "c2"
+        }
+      ],
+      "note": "Pero totoo ba?",
+      "noteAt": "c2+1.2",
+      "captions": [
+        "Gets ko why nila sinasabi.",
+        "Pag dalawa ang language sa bahay, minsan mix-mix ang words ni toddler.",
+        "Mukhang nalilito siya, kaya nakakakaba."
+      ]
+    },
+    {
+      "id": "check",
+      "type": "wikacheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "AAP",
+          "text": "Hindi cause ng speech delay",
+          "at": "c0+1"
+        },
+        {
+          "src": "AAP",
+          "text": "Mix-mix na words: normal",
+          "at": "c2"
+        },
+        {
+          "src": "AAP",
+          "text": "Same milestones",
+          "at": "c4"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c5+1.2",
+      "captions": [
+        "Sabi ng AAP, hindi cause ng speech o language problems",
+        "ang pag-aaral ng dalawa o higit pang language.",
+        "Normal din na mix ang words niya sa isang sentence.",
+        "Usually by age three, napaghihiwalay na niya ang dalawa.",
+        "Same milestones din: first word around twelve months,",
+        "at two-word phrases by twenty-four months."
+      ]
+    },
+    {
+      "id": "words",
+      "type": "wikawords",
+      "title": "Paano ang *words?*",
+      "pair": [
+        {
+          "lang": "English",
+          "n": 25
+        },
+        {
+          "lang": "Tagalog",
+          "n": 25
+        }
+      ],
+      "countAt": "c1",
+      "label": "Total: *about the same*",
+      "note": "Base sa halimbawa ng AAP",
+      "noteAt": "c2+1",
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "E paano ang vocabulary? Base sa halimbawa ng AAP, sa atin:",
+        "twenty-five words sa English, twenty-five sa Tagalog.",
+        "Ang total, about the same as a kid learning one language."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "wikastamp",
+      "ask": "Malilito ba si *baby?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "Hindi nakakalito, *hindi cause ng speech delay*",
+      "labelAt": "c2",
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "So, malilito ba si baby sa dalawang language?",
+        "Myth!",
+        "Hindi siya malilito, and it won't cause a speech delay."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "wikatalk",
+      "title": "Ano ang *gagawin?*",
+      "rows": [
+        {
+          "icon": "talk",
+          "text": "Language na komportable ka",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "bath",
+          "text": "Kwentuhan habang nag-aalaga",
+          "at": "c2"
+        },
+        {
+          "icon": "sing",
+          "text": "Kanta, libro, ulitin sounds niya",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "Ano'ng gagawin? Use the language",
+        "na pinaka-komportable ka, sabi ng AAP at NHS.",
+        "Kwentuhan siya habang nagpapadede, nagpapalit, o nagpapaligo.",
+        "Kantahan, tingnan ang libro kasama siya, at ulitin ang sounds niya."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "wikatier",
+      "title": "Kailan *kakausapin?*",
+      "groups": [
+        {
+          "label": "HUWAG MAGHINTAY",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "cal18",
+              "text": "18 mos: wala pang 3 words",
+              "at": "c0+0.3"
+            },
+            {
+              "icon": "cal2y",
+              "text": "2 yrs: wala pang 2 words together",
+              "at": "c1"
+            }
+          ]
+        },
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c2",
+          "rows": [
+            {
+              "icon": "lost",
+              "text": "May nawalang words o skills",
+              "at": "c2+0.3"
+            },
+            {
+              "icon": "worry",
+              "text": "May iba kang worry",
+              "at": "c3"
+            }
+          ]
+        }
+      ],
+      "src": "CDC · AAP",
+      "captions": [
+        "By eighteen months, hindi pa sumusubok ng three words, bukod sa mama o dada?",
+        "By two years, wala pang two words together?",
+        "May nawalang words o skills na alam na niya?",
+        "O may iba kang worry? Kahit isa lang dito, don't wait.",
+        "Kausapin si pedia, sabi ng CDC.",
+        "Kung may speech problem, lalabas 'yan sa lahat ng language niya, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "wikarefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "Learning to talk",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "CDC",
+          "sub": "Milestones",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, at CDC.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "wikacard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Ilang language ang gamit niyo kay baby?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Ilang language ang gamit niyo sa bahay kay baby? Comment mo.",
+          "show": "*Comment:* ilang language ang gamit niyo kay baby?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

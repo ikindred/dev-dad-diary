@@ -20,5 +20,6 @@ Format (Kindred, 2026-12-20):
 | 2 | "Mas uso ang sipon 'pag tag-ulan" | FACT (the cause is a virus) | sources in `briefs/dl-myth-or-fact.md` | done ep218 |
 | 3 | "Mag-andador para mabilis maglakad" | MYTH | sources in `briefs/dl-myth-or-fact.md` | done ep221 |
 | 4 | Bigkis sa pusod | MYTH (AAP: binders don't work, may make the hernia worse or harm the skin) | `briefs/ep224.md` | done ep224 |
-| 5 | Kalbuhin si baby para kumapal ang buhok | research first | none | queued |
-| 6 | Manzanilla sa tiyan ni baby | research first | none | queued |
+| 5 | Kalbuhin si baby para kumapal ang buhok | research first | none | blocked: 2026-12-24, only Mayo Clinic and Cleveland Clinic adult-shaving pages say shaving doesn't change thickness (cross-check hosts only); no AAP/NIH/NHS/CDC page settles it for a baby's head, and the PubMed study (Lynfield 1970) has no abstract to quote |
+| 6 | Manzanilla sa tiyan ni baby | research first | none | blocked: 2026-12-24, Aceite de Manzanilla is a registered over-the-counter product (a treatment, which Dad Lessons skip) and no official source assesses it for kabag |
+| 7 | "Isang language lang kay baby, malilito siya at matatagalang magsalita" | MYTH (AAP: speech or language problems are not caused by learning multiple languages) | `briefs/ep227.md` | done ep227 |

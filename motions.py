@@ -1364,6 +1364,24 @@ SOUND_MOTIONS = {
     "tissuerefs": [],
     # eyecard: hearts float up from 1.2 s, every 1.6 s (BUILD.eyecard); the cotton dab is an idle loop
     "eyecard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #27 (ep227, Myth or fact? dalawang language kay baby): wikaq, wikawhy, wikacheck, wikawords, wikastamp, wikatalk, wikatier, wikarefs, wikacard ----
+    # wikaq: the two speech bubbles bob, the baby looks side to side, the tags wobble: idle loops (no sound)
+    "wikaq": [],
+    # wikawhy: the spinning question mark, the sweat drop and the hourglass flip are idle loops (no sound)
+    "wikawhy": [],
+    # wikacheck: the word chips bob in the jar (idle loop, no sound)
+    "wikacheck": [],
+    # wikawords: the three jars fill and the numbers count up from countAt over 1.2 s (BUILD.wikawords); steps = the total
+    "wikawords": [M("fill", "jars", lambda s, L: (num(s, "countAt", L * 0.35), num(s, "countAt", L * 0.35) + 1.2)),
+                  M("countup", "words", lambda s, L: (num(s, "countAt", L * 0.35), num(s, "countAt", L * 0.35) + 1.2, sum(p.get("n", 0) for p in items(s, "pair") if isinstance(p, dict)) or 1))],
+    # wikastamp: the MYTH / FACT bubbles bob in turn every 0.5 s until the stamp (BUILD.wikastamp)
+    "wikastamp": [M("timer", "options", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # wikatalk: music notes float up from 1.0 s, every 1.6 s (BUILD.wikatalk); the page flip and row icons are idle loops
+    "wikatalk": [M("float", "note", lambda s, L: _loop(1.0, L, 1.6))],
+    "wikatier": [],
+    "wikarefs": [],
+    # wikacard: hearts and letter bubbles float up from 1.2 s, every 1.6 s (BUILD.wikacard)
+    "wikacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #24 (ep224, Myth or fact? bigkis para sa pusod): bigkisq, pusodwhy, holecheck, closeyears, bandstamp, letbe, bulgetier, sashrefs, pusodcard ----
     # bigkisq: the band's flutter, lola's wrapping arm and the swinging tags are idle loops (no sound)
     "bigkisq": [],
