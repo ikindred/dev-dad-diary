@@ -1399,6 +1399,28 @@ SOUND_MOTIONS = {
     "sashrefs": [],
     # pusodcard: hearts float up from 1.2 s, every 1.6 s (BUILD.pusodcard); the cuddle sway is an idle loop
     "pusodcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #28 (ep228, tsupon / pacifier rules): tsupq, tsupcry, tsupwhen, tsupnap, tsupfeed, honeyx, tsupsafe, tsuptiers, tsuprefs, tsupcard ----
+    # tsupq: the three pacifier cards drop in at 0.5, 0.8 and 1.1 s (BUILD.tsupq); the wobble is an idle loop
+    "tsupq": [M("drop", "paci", lambda s, L: [(0.5 + k * 0.3,) * 2 for k in range(3)])],
+    # tsupcry: a tear drops from 0.6 s every 1.2 s (BUILD.tsupcry); the dad's sway is an idle loop
+    "tsupcry": [M("drop", "tear", lambda s, L: _every(0.6, L - 0.3, 1.2))],
+    # tsupwhen: the four weeks fill from fillAt, 0.3 s apart, 0.25 s each (BUILD.tsupwhen)
+    "tsupwhen": [M("fill", "weeks", lambda s, L: (num(s, "fillAt", L * 0.4), num(s, "fillAt", L * 0.4) + 1.15))],
+    # tsupnap: z's float up from 0.8 s every 1.6 s; the pacifier slips out at dropAt (BUILD.tsupnap)
+    "tsupnap": [M("float", "z", lambda s, L: _loop(0.8, L, 1.6)),
+                M("drop", "paci", lambda s, L: [(num(s, "dropAt", L * 0.35),) * 2])],
+    # tsupfeed: the bottle's milk drains from 1.0 to 2.2 s; each row's mark draws for 0.3 s from 0.3 s after its beat (BUILD.tsupfeed)
+    "tsupfeed": [M("drain", "milk", lambda s, L: (1.0, min(L, 2.2))),
+                 M("draw", "check", lambda s, L: [(a + 0.3, min(L, a + 0.6)) for a in _item_ats(s, L, "rows", 0.8, 0.6)])],
+    # honeyx: a honey drip falls from 0.6 s every 1.4 s until xAt; the red X draws for 0.4 s at xAt (BUILD.honeyx)
+    "honeyx": [M("drop", "drip", lambda s, L: _every(0.6, num(s, "xAt", L * 0.3), 1.4)),
+               M("draw", "x", lambda s, L: [(num(s, "xAt", L * 0.3), min(L, num(s, "xAt", L * 0.3) + 0.4))])],
+    # tsupsafe: bubbles float up from 0.6 s every 1.2 s (BUILD.tsupsafe); the icon moves are idle loops
+    "tsupsafe": [M("float", "bubble", lambda s, L: _loop(0.6, L, 1.2))],
+    "tsuptiers": [],
+    "tsuprefs": [],
+    # tsupcard: hearts float up from 1.2 s, every 1.6 s (BUILD.tsupcard); the sway is an idle loop
+    "tsupcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #26 (ep226, padapa o tihaya / safe sleep position): tihayaq, cribnight, posecards, pipeslide, barecrib, roomnear, rollboth, sleeptiers, moonrefs, tihayacard ----
     # tihayaq: the teal check on the back-sleeping baby draws for 0.35 s from okAt (BUILD.tihayaq); the glow and breathing are idle loops
     "tihayaq": [M("draw", "check", lambda s, L: [(num(s, "okAt", L * 0.3), min(L, num(s, "okAt", L * 0.3) + 0.35))])],

@@ -52,6 +52,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
+               "tsupq", "tsupcry", "tsupwhen", "tsupnap", "tsupfeed", "honeyx", "tsupsafe", "tsuptiers", "tsuprefs", "tsupcard",
                "kukoq", "kukonap", "wavehand", "trimtools", "naptrim", "tippress", "nailcal", "nailtiers", "clipperrefs", "kukocard",
                "tearq", "mutamorn", "ductmap", "cottonsteps", "swabmaybe", "ductyear", "eyetiers", "tissuerefs", "eyecard",
                "bigkisq", "pusodwhy", "holecheck", "closeyears", "bandstamp", "letbe", "bulgetier", "sashrefs", "pusodcard",
@@ -372,6 +373,16 @@ REQUIRED = {
     "tintflags": ["groups"],
     "lamprefs": ["refs", "checked"],
     "glowcard": ["tag", "lines"],
+    "tsupq": ["ask"],
+    "tsupcry": ["name"],
+    "tsupwhen": ["cards"],
+    "tsupnap": ["rows"],
+    "tsupfeed": ["rows"],
+    "honeyx": ["stat"],
+    "tsupsafe": ["rows"],
+    "tsuptiers": ["groups"],
+    "tsuprefs": ["refs", "checked"],
+    "tsupcard": ["tag", "lines"],
     "tihayaq": ["ask"],
     "cribnight": ["name"],
     "posecards": ["cards"],
@@ -948,6 +959,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tintflags.title": 30, "tintflags.groups": (2, 3), "tintflags.label": 22, "tintflags.rows": (1, 3), "tintflags.text": 38, "tintflags.src": 46,
     "lamprefs.headline": 30, "lamprefs.refs": (1, 4), "lamprefs.name": 18, "lamprefs.sub": 20, "lamprefs.chip": 28,
     "glowcard.tag": 20, "glowcard.lines": (1, 3), "glowcard.line": 52,
+    "tsupq.tag": 12, "tsupq.ask": 24, "tsupq.chip": 30,
+    "tsupcry.name": 12, "tsupcry.chip": 28, "tsupcry.stop": 28,
+    "tsupwhen.title": 24, "tsupwhen.cards": (1, 2), "tsupwhen.text": 40, "tsupwhen.note": 30, "tsupwhen.src": 40,
+    "tsupnap.title": 24, "tsupnap.rows": (1, 3), "tsupnap.text": 32, "tsupnap.src": 40,
+    "tsupfeed.title": 24, "tsupfeed.rows": (1, 3), "tsupfeed.text": 32, "tsupfeed.src": 40,
+    "honeyx.title": 24, "honeyx.stamp": 8, "honeyx.stat": 30, "honeyx.note": 32, "honeyx.src": 40,
+    "tsupsafe.title": 24, "tsupsafe.rows": (1, 4), "tsupsafe.text": 34, "tsupsafe.src": 40,
+    "tsuptiers.title": 30, "tsuptiers.groups": (1, 3), "tsuptiers.label": 22, "tsuptiers.rows": (1, 3), "tsuptiers.text": 34, "tsuptiers.src": 46,
+    "tsuprefs.headline": 30, "tsuprefs.refs": (1, 4), "tsuprefs.name": 18, "tsuprefs.sub": 20, "tsuprefs.chip": 28,
+    "tsupcard.tag": 20, "tsupcard.lines": (1, 3), "tsupcard.line": 52,
     "tihayaq.tag": 12, "tihayaq.ask": 24, "tihayaq.chip": 30,
     "cribnight.name": 12, "cribnight.chip": 28, "cribnight.stop": 28,
     "posecards.title": 24, "posecards.cards": (2, 3), "posecards.text": 30, "posecards.note": 34, "posecards.src": 40,
@@ -6033,6 +6054,91 @@ def check_wikacard(scene, c):
     _items(scene, c, "lines", LIMITS["wikacard.lines"], LIMITS["wikacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #28 (ep228, tsupon / pacifier rules): tsupq, tsupcry, tsupwhen, tsupnap, tsupfeed, honeyx, tsupsafe, tsuptiers, tsuprefs, tsupcard ----------
+TSUPWHEN_ICONS = ("breast", "bottle")
+TSUPNAP_ICONS = ("moon", "drop", "nope")
+TSUPSAFE_ICONS = ("cord", "nipple", "crack", "boil")
+TSUPTIERS_ICONS = ("ask", "suck", "floppy", "breath")
+
+
+def check_tsupq(scene, c):
+    """Number hook: a tag, the ask, three numbered cards with a pacifier each drop in (0.5, 0.8, 1.1 s) and wobble; a chip at chipAt."""
+    _ka_texts(scene, c, "tsupq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["tsupq.ask"])
+
+
+def check_tsupcry(scene, c):
+    """The dad moment: a night living room, a side table with a pacifier and a honey jar, a dad (man) rocking the crying baby girl (bow), tears drop; a thought bubble with a honey jar and his chip at chipAt; a name tag; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["tsupcry.name"])
+    _ka_texts(scene, c, "tsupcry", ("chip", "stop"))
+
+
+def check_tsupwhen(scene, c):
+    """When to start: one or two cards slide in at their beats with an icon (breast: a mom (woman) cradling the baby girl; bottle: a milk bottle) and a text; a four-week track fills at fillAt; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "tsupwhen", ("title", "note", "src"))
+    _tq_rows(scene, c, "cards", "tsupwhen", icons=TSUPWHEN_ICONS)
+
+
+def check_tsupnap(scene, c):
+    """Nap and bedtime: a night crib, the baby girl (bow) asleep with a pacifier, z's float; at dropAt the pacifier slips out and an "ok lang" tag pops; rows with a moving icon (moon, drop, nope) at their beats; a source line."""
+    _ka_texts(scene, c, "tsupnap", ("title", "src"))
+    _tq_rows(scene, c, "rows", "tsupnap", icons=TSUPNAP_ICONS)
+
+
+def check_tsupfeed(scene, c):
+    """Not instead of a feed: a hungry baby girl (bow) between a draining milk bottle (teal) and a crossed pacifier (red); rows with a check (or a red X for "no": true) at their beats; a source line."""
+    _ka_texts(scene, c, "tsupfeed", ("title", "src"))
+    _tq_rows(scene, c, "rows", "tsupfeed")
+
+
+def check_honeyx(scene, c):
+    """No honey: a dripping honey jar and a pacifier dipping toward it; at xAt a red X draws across both and a round stamp slams; a stat chip at statAt; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "honeyx", ("title", "stamp", "note", "src"))
+    c.text(scene, "stat", "", LIMITS["honeyx.stat"])
+
+
+def check_tsupsafe(scene, c):
+    """Safety: a pot with a pacifier bobbing in boiling water, bubbles float; rows with a moving icon (cord, nipple, crack, boil) at their beats, red-tinted for "no": true; a source line."""
+    _ka_texts(scene, c, "tsupsafe", ("title", "src"))
+    _tq_rows(scene, c, "rows", "tsupsafe", icons=TSUPSAFE_ICONS)
+
+
+def check_tsuptiers(scene, c):
+    """When to get help: an amber board with one to three tier cards with a coloured top band (talk teal, now amber, er red) and rows with a round pulsing icon badge (ask, suck, floppy, breath); a source line."""
+    _ka_texts(scene, c, "tsuptiers", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["tsuptiers.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "er", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["tsuptiers.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["tsuptiers.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in TSUPTIERS_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(TSUPTIERS_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["tsuptiers.text"])
+
+
+def check_tsuprefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in from the right with a pacifier-shield number badge; a chip at chipAt."""
+    _ka_texts(scene, c, "tsuprefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["tsuprefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["tsuprefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["tsuprefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_tsupcard(scene, c):
+    """The closing teal card; under it a dad (man) rocks the baby girl (bow) asleep with her pacifier, hearts float up."""
+    c.text(scene, "tag", "", LIMITS["tsupcard.tag"])
+    _items(scene, c, "lines", LIMITS["tsupcard.lines"], LIMITS["tsupcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #26 (ep226, padapa o tihaya / safe sleep position): tihayaq, cribnight, posecards, pipeslide, barecrib, roomnear, rollboth, sleeptiers, moonrefs, tihayacard ----------
 POSECARDS_POSES = ("back", "side", "tummy")
 ROOMNEAR_ICONS = ("crib", "cal", "sofa")
@@ -6288,6 +6394,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "bumpcount": check_bumpcount, "mirrorpeek": check_mirrorpeek, "twinbumps": check_twinbumps, "bumpclock": check_bumpclock, "dodont": check_dodont, "skinladder": check_skinladder, "soaprefs": check_soaprefs, "kisscard": check_kisscard,
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
+          "tsupq": check_tsupq, "tsupcry": check_tsupcry, "tsupwhen": check_tsupwhen, "tsupnap": check_tsupnap, "tsupfeed": check_tsupfeed, "honeyx": check_honeyx, "tsupsafe": check_tsupsafe, "tsuptiers": check_tsuptiers, "tsuprefs": check_tsuprefs, "tsupcard": check_tsupcard,
           "tihayaq": check_tihayaq, "cribnight": check_cribnight, "posecards": check_posecards, "pipeslide": check_pipeslide, "barecrib": check_barecrib, "roomnear": check_roomnear, "rollboth": check_rollboth, "sleeptiers": check_sleeptiers, "moonrefs": check_moonrefs, "tihayacard": check_tihayacard,
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,

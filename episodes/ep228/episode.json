@@ -1,0 +1,767 @@
+{
+  "number": 228,
+  "title": "Dad Lesson #28: Tsupon kay baby: 3 rules bago ibigay",
+  "series": "dl",
+  "seriesNumber": 28,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "3 *tsupon* rules",
+    "note": "Dad research · AAP, MedlinePlus, NHS"
+  },
+  "caption": "Tsupon o pacifier: okay ba kay baby? Hinanap ko ang sinasabi ng AAP, MedlinePlus at NHS: kailan pwedeng magsimula, bakit sa nap at bedtime, bakit bawal ang honey sa tsupon, paano ito gawing safe, at kailan emergency agad. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Baby Pacifiers & Thumb Sucking: https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Pacifiers-and-Thumb-Sucking.aspx\n- AAP HealthyChildren.org, How to Keep Your Sleeping Baby Safe: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx\n- AAP HealthyChildren.org, Pacifier Safety: https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Pacifier-safety.aspx\n- NIH MedlinePlus, Botulism: https://medlineplus.gov/ency/article/000598.htm\n- NIH MedlinePlus, Infant botulism: https://medlineplus.gov/ency/article/001384.htm\n- NHS, Sudden infant death syndrome (SIDS): https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "plop",
+      "hook.c0+0.35",
+      0.35
+    ],
+    [
+      "plop",
+      "hook.c0+0.65",
+      0.35
+    ],
+    [
+      "plop",
+      "hook.c0+0.95",
+      0.35
+    ],
+    [
+      "ding",
+      "hook.c1",
+      0.3
+    ],
+    [
+      "whoosh",
+      "kyra-0.15",
+      0.3
+    ],
+    [
+      "plop",
+      "kyra.c0+0.42",
+      0.35
+    ],
+    [
+      "plop",
+      "kyra.c0+1.62",
+      0.35
+    ],
+    [
+      "plop",
+      "kyra.c0+2.82",
+      0.35
+    ],
+    [
+      "ding",
+      "kyra.c1",
+      0.3
+    ],
+    [
+      "plop",
+      "kyra.c1+0.96",
+      0.35
+    ],
+    [
+      "plop",
+      "kyra.c1+2.16",
+      0.35
+    ],
+    [
+      "plop",
+      "kyra.c1+3.36",
+      0.35
+    ],
+    [
+      "pop",
+      "kyra.c2",
+      0.4
+    ],
+    [
+      "plop",
+      "kyra.c2+0.4",
+      0.35
+    ],
+    [
+      "whoosh",
+      "when-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "when.c0+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "when.c2",
+      0.4
+    ],
+    [
+      "ding",
+      "when.c2+0.8",
+      0.3
+    ],
+    [
+      "pop",
+      "when.c3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "nap-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "nap.c0+0.6",
+      0.4
+    ],
+    [
+      "bubble",
+      "nap.c0+2.22",
+      0.2
+    ],
+    [
+      "bubble",
+      "nap.c0+3.82",
+      0.2
+    ],
+    [
+      "pop",
+      "nap.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "nap.c1+0.4",
+      0.4
+    ],
+    [
+      "bubble",
+      "nap.c1+1.95",
+      0.2
+    ],
+    [
+      "bubble",
+      "nap.c1+3.55",
+      0.2
+    ],
+    [
+      "pop",
+      "nap.c2",
+      0.4
+    ],
+    [
+      "bubble",
+      "nap.c2+0.73",
+      0.2
+    ],
+    [
+      "whoosh",
+      "feed-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "feed.c0+0.6",
+      0.4
+    ],
+    [
+      "drain",
+      "feed.c0+0.82",
+      0.35
+    ],
+    [
+      "scribble-short",
+      "feed.c0+0.9",
+      0.3
+    ],
+    [
+      "pop",
+      "feed.c1",
+      0.4
+    ],
+    [
+      "scribble-short",
+      "feed.c1+0.3",
+      0.3
+    ],
+    [
+      "whoosh",
+      "honey-0.15",
+      0.3
+    ],
+    [
+      "plop",
+      "honey.c0+0.42",
+      0.35
+    ],
+    [
+      "pop",
+      "honey.c0+0.8",
+      0.4
+    ],
+    [
+      "pop",
+      "honey.c1",
+      0.4
+    ],
+    [
+      "ding",
+      "honey.c2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "safe-0.15",
+      0.3
+    ],
+    [
+      "bubble",
+      "safe.c0+0.42",
+      0.2
+    ],
+    [
+      "pop",
+      "safe.c0+0.6",
+      0.4
+    ],
+    [
+      "bubble",
+      "safe.c0+1.62",
+      0.2
+    ],
+    [
+      "bubble",
+      "safe.c0+2.82",
+      0.2
+    ],
+    [
+      "pop",
+      "safe.c1",
+      0.4
+    ],
+    [
+      "bubble",
+      "safe.c1+0.25",
+      0.2
+    ],
+    [
+      "bubble",
+      "safe.c1+1.45",
+      0.2
+    ],
+    [
+      "bubble",
+      "safe.c2+0.05",
+      0.2
+    ],
+    [
+      "bubble",
+      "safe.c2+1.25",
+      0.2
+    ],
+    [
+      "pop",
+      "safe.c3",
+      0.4
+    ],
+    [
+      "bubble",
+      "safe.c3+0.24",
+      0.2
+    ],
+    [
+      "bubble",
+      "safe.c3+1.44",
+      0.2
+    ],
+    [
+      "bubble",
+      "safe.c3+2.64",
+      0.2
+    ],
+    [
+      "pop",
+      "safe.c4",
+      0.4
+    ],
+    [
+      "bubble",
+      "safe.c4+0.91",
+      0.2
+    ],
+    [
+      "bubble",
+      "safe.c4+2.11",
+      0.2
+    ],
+    [
+      "whoosh",
+      "flags-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "flags.c0",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c0+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c2+1.4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "sources-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "sources.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+0.5",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+1",
+      0.4
+    ],
+    [
+      "ding",
+      "sources.c2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "pedia-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "pedia.c0",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c0+1.02",
+      0.2
+    ],
+    [
+      "bubble",
+      "pedia.c0+2.62",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+0.9",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1+1.2",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+2.5",
+      0.2
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ],
+    [
+      "scribble",
+      "cta.c0+1.22",
+      0.35
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tsupq",
+      "tag": "TSUPON",
+      "ask": "3 *tsupon* rules",
+      "chip": "Okay, basta may rules",
+      "chipAt": "c1",
+      "captions": [
+        "Tsupon o pacifier: okay ba kay baby?",
+        "Okay siya, pero may three rules na dapat alam mo."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "tsupcry",
+      "name": "Kyra",
+      "chip": "Isawsaw daw sa honey?",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "Nine p.m., iyak nang iyak si Kyra sa bisig ko.",
+        "May nagsabi, isawsaw daw ang tsupon sa honey para tumahan siya.",
+        "Kaya nag-research muna ako."
+      ]
+    },
+    {
+      "id": "when",
+      "type": "tsupwhen",
+      "title": "Rule 1: *Kailan?*",
+      "cards": [
+        {
+          "icon": "breast",
+          "text": "Breastfed: hintayin maayos na ang dede",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "bottle",
+          "text": "Formula: pwede kahit kailan",
+          "at": "c3"
+        }
+      ],
+      "fillAt": "c2",
+      "note": "Kadalasan, 3 to 4 weeks",
+      "noteAt": "c2+0.8",
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "Rule one: kung breastfed si baby,",
+        "hintayin munang maayos na ang breastfeeding,",
+        "kadalasan mga three to four weeks.",
+        "Kung formula, pwede na kahit kailan, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "nap",
+      "type": "tsupnap",
+      "title": "Sa *nap at bedtime*",
+      "rows": [
+        {
+          "icon": "moon",
+          "text": "Ialok sa nap at bedtime",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "drop",
+          "text": "Nalaglag? Huwag nang ibalik",
+          "at": "c1+0.4"
+        },
+        {
+          "icon": "nope",
+          "text": "Ayaw niya? Huwag pilitin",
+          "at": "c2"
+        }
+      ],
+      "dropAt": "c1",
+      "src": "AAP · NHS",
+      "captions": [
+        {
+          "say": "Ialok ito sa nap at bedtime. Nakakatulong itong pababain ang risk ng S-I-D-S,",
+          "show": "Ialok ito sa nap at bedtime. Nakakatulong itong pababain ang risk ng SIDS,"
+        },
+        "kahit malaglag pa habang tulog siya. Hindi mo na kailangang ibalik.",
+        "Ayaw niya? Okay lang, huwag pilitin."
+      ]
+    },
+    {
+      "id": "feed",
+      "type": "tsupfeed",
+      "title": "Gutom? *Dede muna*",
+      "rows": [
+        {
+          "text": "Hindi pamalit sa dede",
+          "no": true,
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Ialok lang 'pag hindi siya gutom",
+          "at": "c1"
+        }
+      ],
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "Pero hindi ito pamalit sa dede, at huwag gamitin para i-delay ang feeding.",
+        "Ialok lang kapag sigurado kang hindi siya gutom."
+      ]
+    },
+    {
+      "id": "honey",
+      "type": "honeyx",
+      "title": "Rule 2: *Walang honey*",
+      "xAt": "c0+0.8",
+      "stamp": "BAWAL",
+      "stat": "Under 1 year old: no honey",
+      "statAt": "c1",
+      "note": "Kahit konting tikim sa tsupon",
+      "noteAt": "c2",
+      "src": "NIH MedlinePlus",
+      "captions": [
+        "Rule two: huwag isawsaw sa honey.",
+        "Sabi ng MedlinePlus, bawal ang honey sa baby na under one year old,",
+        "kahit konting tikim lang sa tsupon,",
+        "kasi pwede itong magdulot ng infant botulism."
+      ]
+    },
+    {
+      "id": "safe",
+      "type": "tsupsafe",
+      "title": "Rule 3: *Safe na tsupon*",
+      "rows": [
+        {
+          "icon": "cord",
+          "text": "Huwag itali sa leeg, kamay o crib",
+          "no": true,
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "nipple",
+          "text": "Hindi tsupon ang nipple ng bote",
+          "no": true,
+          "at": "c1"
+        },
+        {
+          "icon": "crack",
+          "text": "Punit o iba ang kulay? Palitan",
+          "at": "c3"
+        },
+        {
+          "icon": "boil",
+          "text": "Pakuluan o i-dishwasher muna",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP HealthyChildren.org",
+      "captions": [
+        "Rule three: huwag itong itali sa leeg, kamay o crib niya.",
+        "Huwag gawing tsupon ang nipple ng bote,",
+        "baka matanggal at mabulunan siya.",
+        "Kapag punit o nag-iba ang kulay, palitan na.",
+        "At pakuluan o i-dishwasher muna bago niya gamitin."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "tsuptiers",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "ask",
+              "text": "Di sigurado kung anong tsupon",
+              "at": "c0+0.4"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "suck",
+              "text": "Mahinang sumuso o umiyak",
+              "at": "c1+0.4"
+            },
+            {
+              "icon": "floppy",
+              "text": "Lupaypay ang katawan",
+              "at": "c2"
+            },
+            {
+              "icon": "breath",
+              "text": "Bumagal o huminto ang hinga",
+              "at": "c2+1.4"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NIH MedlinePlus",
+      "captions": [
+        "Hindi sigurado kung anong tsupon ang bibilhin? Kausapin si pedia.",
+        "Kung mahina siyang sumuso o umiyak,",
+        "lupaypay ang katawan, o bumagal o huminto ang hinga niya,",
+        "emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "tsuprefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH",
+          "sub": "MedlinePlus",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, MedlinePlus ng NIH, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "tsupcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-24",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Baby Pacifiers & Thumb Sucking: What Parents Need to Know (updated 1/20/2026)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Pacifiers-and-Thumb-Sucking.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: How to Keep Your Sleeping Baby Safe: AAP Policy Explained (updated 9/11/2026)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Pacifier Safety (updated 11/19/2018)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Pacifier-safety.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus Medical Encyclopedia: Botulism",
+        "url": "https://medlineplus.gov/ency/article/000598.htm"
+      },
+      {
+        "title": "NIH MedlinePlus Medical Encyclopedia: Infant botulism",
+        "url": "https://medlineplus.gov/ency/article/001384.htm"
+      },
+      {
+        "title": "NHS: Sudden infant death syndrome (SIDS)",
+        "url": "https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/"
+      }
+    ],
+    "claims": [
+      "1. A pacifier is okay for a baby when used with a few rules; it can help soothe [AAP Pacifiers & Thumb Sucking: pacifiers can be helpful in soothing babies; AAP Safe Sleep: try giving your baby a pacifier at nap time and bedtime]",
+      "2. If breastfed, wait until breastfeeding is going well before offering a pacifier [AAP Pacifiers & Thumb Sucking: \"If you are breastfeeding, wait until breastfeeding is going well before offering a pacifier.\"; AAP Safe Sleep: \"If your baby is breastfed, wait until breastfeeding is established before offering a pacifier.\" (milk supply good, breastfeeding comfortable and consistent, latching well, gaining weight)]",
+      "3. Usually about three to four weeks [AAP Pacifiers & Thumb Sucking: \"wait until breastfeeding is going well before offering a pacifier... This usually takes about 3 to 4 weeks.\"]",
+      "4. If formula-fed, a pacifier can be started any time [AAP Safe Sleep: \"If you're not breastfeeding your baby, you can start the pacifier whenever you like.\"]",
+      "5. Offer it at nap time and bedtime; it helps reduce the risk of SIDS, even if it falls out after she's asleep [AAP Safe Sleep: \"Try giving your baby a pacifier at nap time and bedtime.\" \"Pacifiers help reduce the risk of SIDS, even if the pacifier falls out after your baby is asleep.\"; AAP Pacifiers & Thumb Sucking: offer at nap time and bedtime, helps reduce the risk of SIDS; NHS: some research suggests a dummy to settle your baby to sleep can help lower the risk of SIDS]",
+      "6. If it falls out after she falls asleep, you don't have to put it back in [AAP Safe Sleep: \"If the pacifier falls out after your baby falls asleep, you don't have to put it back in.\"]",
+      "7. If she doesn't want it, that's okay; don't force it [AAP Pacifiers & Thumb Sucking: \"Do not force your baby to take the pacifier if they don't want it.\"; AAP Safe Sleep: \"It's OK if your baby doesn't want a pacifier.\"]",
+      "8. Not a replacement for feeding; don't use it to delay a feed; offer it only when sure she's not hungry [AAP Pacifiers & Thumb Sucking: \"Do not use a pacifier to replace or delay meals.\" \"Only offer it when you are sure your baby is not hungry.\"]",
+      "9. Don't dip the pacifier in honey: no honey for babies under one year old, not even a little taste on a pacifier [MedlinePlus Botulism: \"NEVER give honey or corn syrup to infants younger than 1 year old. Never give even just a little taste on a pacifier.\"; MedlinePlus Infant botulism: honey should not be fed to infants less than 1 year old]",
+      "10. Honey can cause infant botulism [MedlinePlus Botulism: the most common cause of infant botulism is eating honey or corn syrup or using pacifiers coated with honey; MedlinePlus Infant botulism: Clostridium spores are found in honey]",
+      "11. Never tie a pacifier around her neck or hand or to the crib [AAP Pacifiers & Thumb Sucking and AAP Pacifier Safety: \"Never tie a pacifier to your child's crib or around your child's neck or hand.\"; AAP Safe Sleep: don't hang a pacifier around your baby's neck]",
+      "12. Don't use a bottle nipple as a pacifier; it can pop out and choke her [AAP Pacifiers & Thumb Sucking: \"Do not use the nipple from a baby bottle as a pacifier. If the baby sucks hard, the nipple may pop out of the ring and choke them.\"; AAP Pacifier Safety: same]",
+      "13. If it is torn or has changed colour, replace it [AAP Pacifiers & Thumb Sucking: inspect to see whether the rubber has changed color or has torn; if so, replace it; AAP Pacifier Safety: replace if discolored or torn]",
+      "14. Boil it or run it through the dishwasher before she uses it [AAP Pacifiers & Thumb Sucking: \"Follow the instructions on the pacifier and boil it or run it through the dishwasher before your baby uses it.\"]",
+      "15. Kausapin si pedia if unsure which pacifier to get [AAP Pacifier Safety: \"If you are in doubt, ask your pediatrician for a recommendation\"]",
+      "16. Emergency agad if she sucks or cries weakly, is floppy, or her breathing slows or stops [MedlinePlus Infant botulism: floppy body, weak cry, poor feeding and weak suckling, breathing that stops or slows; if an infant shows symptoms, go to the emergency room right away; MedlinePlus Botulism: poor feeding and weak sucking, weak cry; go to the ER if you suspect botulism]",
+      "17. Left out on purpose: SIDS statistics, brands and products, orthodontic or 'nipple confusion' debates, ear infections, weaning ages and teeth, any medicine or treatment for botulism",
+      "18. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-24",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode fetched all six sources (AAP HealthyChildren.org 'Baby Pacifiers & Thumb Sucking', 'How to Keep Your Sleeping Baby Safe' and 'Pacifier Safety'; MedlinePlus 'Botulism' and 'Infant botulism'; NHS 'Sudden infant death syndrome (SIDS)') and checked every narration line, on-screen text, src chip, the thumbnail, the post caption and all 18 claims. Confirmed: AAP says breastfeeding usually takes about 3 to 4 weeks to go well; formula 'whenever you like'; nap and bedtime, helps reduce SIDS even if it falls out, no need to put it back; don't force; not to replace or delay meals; never tie to crib, neck or hand; no bottle nipple; replace if torn or discolored; boil or dishwasher before use; ask the pediatrician if in doubt; MedlinePlus: never honey for under one, not even a taste on a pacifier. Fixed: (1) the emergency narration no longer starts 'Kung nakatikim siya ng honey' (MedlinePlus: go to the ER right away whenever an infant shows these signs) and now says 'bumagal o huminto ang hinga', matching the screen; claim 16 updated; (2) the boil row now says 'Pakuluan o i-dishwasher muna' (AAP: boil or dishwasher before baby uses it, not 'first use'). Applied suggestion: SIDS is spoken letter by letter. Script check passed: clear takeaways, natural ~50/50 Taglish, numbers spoken as English words, no spoken web address, siya/niya for Kyra, the disclaimer said once, ends with the comment ask then 'Follow the diary.'; no medicines, doses, fever numbers, treatments, diagnosis or fear-bait."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

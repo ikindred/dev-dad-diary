@@ -627,6 +627,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep225 (Dad Lesson #25, kuko ni baby / trimming baby's nails) | `kukoq`, `kukonap`, `wavehand`, `trimtools`, `naptrim`, `tippress`, `nailcal`, `nailtiers`, `clipperrefs`, `kukocard` |
 | ep226 (Dad Lesson #26, padapa o tihaya / safe sleep position) | `tihayaq`, `cribnight`, `posecards`, `pipeslide`, `barecrib`, `roomnear`, `rollboth`, `sleeptiers`, `moonrefs`, `tihayacard` |
 | ep227 (Dad Lesson #27, Myth or fact? dalawang language kay baby) | `wikaq`, `wikawhy`, `wikacheck`, `wikawords`, `wikastamp`, `wikatalk`, `wikatier`, `wikarefs`, `wikacard` |
+| ep228 (Dad Lesson #28, tsupon / pacifier rules) | `tsupq`, `tsupcry`, `tsupwhen`, `tsupnap`, `tsupfeed`, `honeyx`, `tsupsafe`, `tsuptiers`, `tsuprefs`, `tsupcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -5701,6 +5702,135 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep225 components -->
+
+<!-- ep228 components -->
+#### `tsupq`: number hook: a tag, the ask, three numbered cards with a pacifier each drop in (0.5, 0.8, 1.1 s) and wobble; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `chip` / `chipAt` | Up to 30; when it slams. |
+
+```json
+{"id": "hook", "type": "tsupq", "tag": "TSUPON", "ask": "3 *tsupon* rules", "chip": "Okay, basta may rules", "chipAt": "c1", "captions": ["Tsupon o pacifier: okay ba kay baby?", "Okay siya, pero may three rules na dapat alam mo."]}
+```
+
+#### `tsupcry`: the dad moment: a night living room, a side table with a pacifier and a honey jar, a dad (man) rocking the crying baby girl (bow) whose tears drop; a thought bubble with a honey jar and his chip at chipAt; a name tag; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28; the thought bubble pops at the same beat. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "tsupcry", "name": "Kyra", "chip": "Isawsaw daw sa honey?", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": ["Nine p.m., iyak nang iyak si Kyra sa bisig ko.", "May nagsabi, isawsaw daw ang tsupon sa honey para tumahan siya.", "Kaya nag-research muna ako."]}
+```
+
+#### `tsupwhen`: when to start: one or two cards slide in at their beats with an icon (`breast` a mom (woman) cradling the baby girl, `bottle` a milk bottle) and a text; a four-week track fills at fillAt; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `cards` | 1-2 of `{"icon": "breast" | "bottle", "text": up to 40, "at"}`. |
+| `fillAt` | When the four weeks fill (0.3 s apart). |
+| `note` / `noteAt` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "when", "type": "tsupwhen", "title": "Rule 1: *Kailan?*", "cards": [{"icon": "breast", "text": "Breastfed: hintayin maayos na ang dede", "at": "c0+0.6"}, {"icon": "bottle", "text": "Formula: pwede kahit kailan", "at": "c3"}], "fillAt": "c2", "note": "Kadalasan, 3 to 4 weeks", "noteAt": "c2+0.8", "src": "AAP HealthyChildren.org", "captions": ["Rule one: kung breastfed si baby,", "hintayin munang maayos na ang breastfeeding,", "kadalasan mga three to four weeks.", "Kung formula, pwede na kahit kailan, sabi ng AAP."]}
+```
+
+#### `tsupnap`: nap and bedtime: a night crib, the baby girl (bow) asleep with a pacifier, z's float; at dropAt the pacifier slips out and an "ok lang" tag pops; rows with a moving icon (`moon`, `drop`, `nope`) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rows` | 1-3 of `{"icon": "moon" | "drop" | "nope", "text": up to 32, "at"}`. |
+| `dropAt` | When the pacifier slips out. |
+| `src` | Up to 40. |
+
+```json
+{"id": "nap", "type": "tsupnap", "title": "Sa *nap at bedtime*", "rows": [{"icon": "moon", "text": "Ialok sa nap at bedtime", "at": "c0+0.6"}, {"icon": "drop", "text": "Nalaglag? Huwag nang ibalik", "at": "c1+0.4"}, {"icon": "nope", "text": "Ayaw niya? Huwag pilitin", "at": "c2"}], "dropAt": "c1", "src": "AAP · NHS", "captions": [{"say": "Ialok ito sa nap at bedtime. Nakakatulong itong pababain ang risk ng S-I-D-S,", "show": "Ialok ito sa nap at bedtime. Nakakatulong itong pababain ang risk ng SIDS,"}, "kahit malaglag pa habang tulog siya. Hindi mo na kailangang ibalik.", "Ayaw niya? Okay lang, huwag pilitin."]}
+```
+
+#### `tsupfeed`: not instead of a feed: a hungry baby girl (bow) between a milk bottle that drains and a crossed pacifier; rows with a check (or a red X for `"no": true`) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rows` | 1-3 of `{"text": up to 32, "no": true (optional), "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "feed", "type": "tsupfeed", "title": "Gutom? *Dede muna*", "rows": [{"text": "Hindi pamalit sa dede", "no": true, "at": "c0+0.6"}, {"text": "Ialok lang 'pag hindi siya gutom", "at": "c1"}], "src": "AAP HealthyChildren.org", "captions": ["Pero hindi ito pamalit sa dede, at huwag gamitin para i-delay ang feeding.", "Ialok lang kapag sigurado kang hindi siya gutom."]}
+```
+
+#### `honeyx`: no honey: a dripping honey jar and a pacifier dipping toward it; at xAt a red X draws across both and a round stamp slams; a stat chip at statAt; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `xAt` | When the X draws. |
+| `stamp` | Up to 8 (default BAWAL). |
+| `stat` / `statAt` | Up to 30. |
+| `note` / `noteAt` | Up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "honey", "type": "honeyx", "title": "Rule 2: *Walang honey*", "xAt": "c0+0.8", "stamp": "BAWAL", "stat": "Under 1 year old: no honey", "statAt": "c1", "note": "Kahit konting tikim sa tsupon", "noteAt": "c2", "src": "NIH MedlinePlus", "captions": ["Rule two: huwag isawsaw sa honey.", "Sabi ng MedlinePlus, bawal ang honey sa baby na under one year old,", "kahit konting tikim lang sa tsupon,", "kasi pwede itong magdulot ng infant botulism."]}
+```
+
+#### `tsupsafe`: safety: a pot with a pacifier bobbing in boiling water, bubbles float; rows with a moving icon (`cord`, `nipple`, `crack`, `boil`) at their beats, red-tinted for `"no": true`; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rows` | 1-4 of `{"icon": "cord" | "nipple" | "crack" | "boil", "text": up to 34, "no": true (optional), "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "safe", "type": "tsupsafe", "title": "Rule 3: *Safe na tsupon*", "rows": [{"icon": "cord", "text": "Huwag itali sa leeg, kamay o crib", "no": true, "at": "c0+0.6"}, {"icon": "nipple", "text": "Hindi tsupon ang nipple ng bote", "no": true, "at": "c1"}, {"icon": "crack", "text": "Punit o iba ang kulay? Palitan", "at": "c3"}, {"icon": "boil", "text": "Pakuluan o i-dishwasher muna", "at": "c4"}], "src": "AAP HealthyChildren.org", "captions": ["Rule three: huwag itong itali sa leeg, kamay o crib niya.", "Huwag gawing tsupon ang nipple ng bote,", "baka matanggal at mabulunan siya.", "Kapag punit o nag-iba ang kulay, palitan na.", "At pakuluan o i-dishwasher muna bago niya gamitin."]}
+```
+
+#### `tsuptiers`: when to get help: an amber board with one to three tier cards with a coloured top band (`talk` teal, `now` amber, `er` red) and rows with a round pulsing icon badge (`ask`, `suck`, `floppy`, `breath`) (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1-3 of `{"label": up to 22, "tone": "talk" | "now" | "er", "at", "rows": 1-3 of {"icon", "text": up to 34, "at"}}`. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "tsuptiers", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "ask", "text": "Di sigurado kung anong tsupon", "at": "c0+0.4"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c1", "rows": [{"icon": "suck", "text": "Mahinang sumuso o umiyak", "at": "c1+0.4"}, {"icon": "floppy", "text": "Lupaypay ang katawan", "at": "c2"}, {"icon": "breath", "text": "Bumagal o huminto ang hinga", "at": "c2+1.4"}]}], "src": "AAP · NIH MedlinePlus", "captions": ["Hindi sigurado kung anong tsupon ang bibilhin? Kausapin si pedia.", "Kung mahina siyang sumuso o umiyak,", "lupaypay ang katawan, o bumagal o huminto ang hinga niya,", "emergency agad."]}
+```
+
+#### `tsuprefs`: the sources: a headline, a checked tag, cards that slide in from the right with a pacifier-shield number badge; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | MM/YYYY. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "tsuprefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NIH", "sub": "MedlinePlus", "at": "c1+0.5"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, MedlinePlus ng NIH, at NHS.", "Links nasa description."]}
+```
+
+#### `tsupcard`: the closing teal card; under it a dad (man) rocks the baby girl (bow) asleep with her pacifier, hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "tsupcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep228 components -->
 
 <!-- ep226 components -->
 #### `tihayaq`: bold-claim hook: a tag, the claim, three little sleeping baby girls (bow) in a row (on her tummy, on her side, on her back); at okAt the first two fade grey with a small X and the back one gets a glowing teal check; a chip at chipAt (Dad Lessons)
