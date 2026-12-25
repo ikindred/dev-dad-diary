@@ -1,0 +1,561 @@
+{
+  "number": 138,
+  "title": "AI Dad Hack #38: Daming tira sa Noche Buena? Isang picture, ubos-tira menu with sources",
+  "series": "adh",
+  "seriesNumber": 38,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Tira sa Noche Buena, *may plano na*",
+    "note": "Claude app + web search, Free plan"
+  },
+  "caption": "Daming tira sa Noche Buena, pero hanggang kailan pa safe? Picture-an lahat, Claude app + › Photos, web search ON (Free plan). 3-day ubos-tira menu na may links sa official food-safety sites. Rule ng USDA: ref within 2 hrs, kainin within 3–4 days, reheat to 74°C.\n\nPrompt:\n\"Plan 3 days of meals from these leftovers, cooked tonight. Search official food-safety sites for how long leftovers keep, and give the links.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tiraq",
+      "head": "Daming tira, *kailan safe?*",
+      "foods": [
+        "🍖",
+        "🍝",
+        "🥘",
+        "🍮"
+      ],
+      "title": "Ubos-tira menu",
+      "days": [
+        "Dec 26 · Lechon paksiw",
+        "Dec 27 · Hamon fried rice",
+        "Dec 28 · Baked spaghetti"
+      ],
+      "chip": "Official sources",
+      "chipAt": 1.8,
+      "stamp": "MAY SOURCES ✓",
+      "stampAt": "c1+1.6",
+      "captions": [
+        {
+          "say": "[curious] Ang daming tira sa Noche Buena, pero hanggang kailan pa ba 'to safe kainin?",
+          "show": "Daming tira, *hanggang kailan safe?*"
+        },
+        {
+          "say": "Isang picture lang, tapos si Claude ang gagawa ng ubos-tira menu, with official sources.",
+          "show": "Picture → *ubos-tira menu + sources*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "snap",
+      "type": "tirasnap",
+      "transition": "fade",
+      "foods": [
+        "🍖",
+        "🍝",
+        "🥘",
+        "🍮",
+        "🥗",
+        "🍞"
+      ],
+      "steps": [
+        {
+          "text": "Claude app",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "+",
+          "at": "c0+3.6"
+        },
+        {
+          "text": "Photos",
+          "at": "c0+4.4"
+        }
+      ],
+      "snapAt": "c0+1.4",
+      "toggle": "Web search",
+      "toggleAt": "c1+0.8",
+      "paths": [
+        {
+          "text": "iPhone: Settings › Capabilities",
+          "at": "c1+1.8"
+        },
+        {
+          "text": "Android: + › Web search",
+          "at": "c1+3.6"
+        }
+      ],
+      "note": "Walang toggle? Kusa nang nagse-search",
+      "noteAt": "c1+5.0",
+      "captions": [
+        {
+          "say": "Bago mag-ref, picture-an ang lahat ng tira. Sa Claude app, i-tap ang plus, tapos Photos.",
+          "show": "Claude app › *+ › Photos*"
+        },
+        {
+          "say": "I-on ang web search: sa iPhone, Settings, Capabilities; sa Android, plus, tapos Web search.",
+          "show": "*Web search ON* · Free plan"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "tiraask",
+      "transition": "fade",
+      "photo": "noche-buena.jpg",
+      "foods": [
+        "🍖",
+        "🍝",
+        "🥘",
+        "🍮"
+      ],
+      "lines": [
+        {
+          "text": "Plan 3 days of meals from these",
+          "at": "c0+1.0"
+        },
+        {
+          "text": "leftovers, cooked tonight.",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Search official food-safety sites",
+          "at": "c1+0.2"
+        },
+        {
+          "text": "for how long leftovers keep,",
+          "at": "c1+1.8"
+        },
+        {
+          "text": "and give the links.",
+          "at": "c1+3.2"
+        }
+      ],
+      "search": "Searching the web…",
+      "captions": [
+        {
+          "say": "Ang prompt: Plan three days of meals from these leftovers, cooked tonight.",
+          "show": "Plan *3 days* from these leftovers"
+        },
+        {
+          "say": "Search official food-safety sites for how long leftovers keep, and give the links.",
+          "show": "Official sites + *give the links*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "type": "tiramenu",
+      "transition": "fade",
+      "days": [
+        {
+          "day": "Day 1",
+          "dish": "Lechon paksiw",
+          "at": "c0+1.6"
+        },
+        {
+          "day": "Day 2",
+          "dish": "Hamon fried rice",
+          "at": "c0+2.6"
+        },
+        {
+          "day": "Day 3",
+          "dish": "Baked spaghetti",
+          "at": "c0+3.8"
+        }
+      ],
+      "sample": "Sample",
+      "link": "fsis.usda.gov",
+      "ltitle": "Leftovers and Food Safety",
+      "linkAt": "c0+5.2",
+      "tapAt": "c1+0.6",
+      "note": "Pwedeng magkamali si Claude: *source ang final*",
+      "noteAt": "c1+2.8",
+      "captions": [
+        {
+          "say": "Halimbawang sagot: lechon paksiw bukas, hamon fried rice, tapos baked spaghetti, at may mga link sa sources.",
+          "show": "3-day menu + *links sa sources*"
+        },
+        {
+          "say": "I-tap ang link at basahin mismo. Pwedeng magkamali si Claude, kaya ang source ang final.",
+          "show": "I-tap ang link: *basahin mismo*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+5.2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+5.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.8"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "tirarules",
+      "transition": "fade",
+      "head": "Rules ng *USDA*",
+      "rules": [
+        {
+          "kind": "clock",
+          "big": "2 hrs",
+          "sub": "sa ref; 1 hr kung 32°C+",
+          "at": "c0+1.2"
+        },
+        {
+          "kind": "cal",
+          "big": "3–4 days",
+          "sub": "sa ref, o i-freeze",
+          "at": "c1+0.4"
+        },
+        {
+          "kind": "temp",
+          "big": "74°C",
+          "sub": "reheat (165°F), thermometer",
+          "at": "c1+3.0"
+        }
+      ],
+      "src": "Source: USDA FSIS",
+      "srcAt": "c0+3.6",
+      "tip": "Kapag duda, *itapon*",
+      "tipAt": "c1+5.4",
+      "captions": [
+        {
+          "say": "Ang sabi ng U S D A: ilagay sa ref within two hours, one hour lang kapag lagpas thirty-two degrees Celsius.",
+          "show": "Ref within *2 hours* (1 kung 32°C+)"
+        },
+        {
+          "say": "Kainin within three to four days, o i-freeze. I-reheat hanggang seventy-four degrees Celsius, sukatin sa thermometer. Kapag duda, itapon.",
+          "show": "*3–4 days* · reheat *74°C* · duda? itapon"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+5.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+5.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt sa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: anong tira niyo?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang prompt.",
+          "show": "Nasa caption ang prompt."
+        },
+        {
+          "say": "Comment: anong tira niyo ngayong Pasko?",
+          "show": "*Comment: anong tira niyo ngayong Pasko?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-25",
+    "worksIn": "Claude app on iOS and Android, Free plan and up. Photo: tap + and choose Photos (or Camera). Web search: iOS Settings > Capabilities; Android + (More) > Web search; in the new Claude experience there is no toggle and Claude searches when it helps. Responses with web search include citations and source links. Food-safety numbers are USDA FSIS guidance (verified via search results; fsis.usda.gov can't be fetched from the build sandbox)",
+    "sources": [
+      {
+        "title": "Claude help: Enable and use web search (iOS Settings > Capabilities; Android + > More > Web search; new experience has no toggle; every response includes citations; free accounts' usage limits)",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      },
+      {
+        "title": "Claude help: Upload files to Claude (iOS/Android: tap + and choose Camera, Photos or Files)",
+        "url": "https://support.claude.com/en/articles/8241126-uploading-files-to-claude"
+      },
+      {
+        "title": "Claude pricing (Free: search the web, chat on web, desktop and mobile)",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "title": "USDA FSIS: Keep Food Safe! Food Safety Basics (use most cooked leftovers within 3 to 4 days; reheat to 165 °F measured with a food thermometer)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe"
+      },
+      {
+        "title": "USDA FSIS: Leftovers and Food Safety (refrigerate within 2 hours; 3 to 4 days refrigerated or frozen 3 to 4 months)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+      },
+      {
+        "title": "USDA FSIS: How Dad Got Sick (within 2 hours; 1 hour above 90 °F / 32.2 °C; when in doubt, throw it out)",
+        "url": "https://www.fsis.usda.gov/sites/default/files/media_file/2020-12/How_Dad_Got_Sick.pdf"
+      }
+    ],
+    "claims": [
+      "In the Claude app (iOS/Android), tap + then Photos to attach a picture of the leftovers; works on the Free plan",
+      "Turn web search on: iPhone Settings > Capabilities, Android + > Web search; in the new Claude experience there is no toggle and Claude searches when it helps",
+      "With web search, Claude's answer includes links to its sources; tap the link and read it yourself, Claude can make mistakes (the menu and the fsis.usda.gov link are a sample reply)",
+      "USDA: refrigerate leftovers within 2 hours, 1 hour above 90 °F (32 °C)",
+      "USDA: use leftovers within 3 to 4 days or freeze them; reheat to 165 °F (74 °C) measured with a food thermometer; when in doubt, throw it out",
+      "Not claimed: that Claude can judge spoilage from a photo, that answers are always right, speed, ChatGPT support"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-25",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched Claude help 10684626 (web search toggles on iOS/Android, no toggle in the new experience, citations in every response, free-account usage), 8241126 (+ > Camera/Photos/Files on iOS and Android) and claude.com/pricing (Free: search the web, mobile). USDA FSIS rules were checked through search results (fsis.usda.gov is not reachable from the sandbox): 2 hours, 1 hour above 90 °F (32.2 °C), 3 to 4 days or freeze, reheat to 165 °F with a food thermometer, when in doubt throw it out; 165 °F = 73.9 °C. Fixes applied: 'may link sa bawat rule' softened to 'may mga link sa sources' (citations are guaranteed, not one per rule); the hot-weather rule now names 'lagpas thirty-two degrees Celsius'; USDA spoken as 'U S D A'; 'sukatin sa thermometer' added to the reheat line. Nothing implies Claude judges spoilage from a photo; no medical content. Script check passes: Taglish question opener in narration and caption, three takeaways, no digits or bare URLs in spoken text, numbers in English words, comment question then And follow the diary, caption story 262 characters then the exact prompt."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["plop", "hook.c0+0.2", 0.35],
+    ["plop", "hook.c0+0.35", 0.35],
+    ["plop", "hook.c0+0.5", 0.35],
+    ["ding", "hook+1.8", 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c1+1.6", 0.5],
+    ["pop", "hook.c1+1.6", 0.4],
+    ["whoosh", "snap-0.15", 0.3],
+    ["pop", "snap+0.2", 0.4],
+    ["pop", "snap.c0+1.4", 0.4],
+    ["pop", "snap.c0+2.6", 0.4],
+    ["pop", "snap.c0+3.6", 0.4],
+    ["pop", "snap.c0+4.4", 0.4],
+    ["pop", "snap.c1", 0.4],
+    ["pop", "snap.c1+0.8", 0.4],
+    ["pop", "snap.c1+1.8", 0.4],
+    ["pop", "snap.c1+3.6", 0.4],
+    ["ding", "snap.c1+5", 0.3],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["key", "ask.c0+1.12", 0.45],
+    ["key", "ask.c0+1.22", 0.45],
+    ["key", "ask.c0+1.3", 0.45],
+    ["key", "ask.c0+1.49", 0.45],
+    ["key", "ask.c0+1.56", 0.45],
+    ["key", "ask.c0+1.66", 0.45],
+    ["key", "ask.c0+1.82", 0.45],
+    ["key", "ask.c0+1.91", 0.45],
+    ["key", "ask.c0+2", 0.45],
+    ["key", "ask.c0+2.17", 0.45],
+    ["key", "ask.c0+2.26", 0.45],
+    ["key", "ask.c0+2.35", 0.45],
+    ["key", "ask.c0+2.75", 0.45],
+    ["key", "ask.c0+2.82", 0.45],
+    ["key", "ask.c0+2.9", 0.45],
+    ["key", "ask.c0+3.09", 0.45],
+    ["key", "ask.c0+3.18", 0.45],
+    ["key", "ask.c0+3.28", 0.45],
+    ["key", "ask.c0+3.45", 0.45],
+    ["key", "ask.c0+3.53", 0.45],
+    ["key", "ask.c0+3.63", 0.45],
+    ["pop", "ask.c1", 0.4],
+    ["pop", "ask.c1+0.2", 0.4],
+    ["key", "ask.c1+0.32", 0.45],
+    ["key", "ask.c1+0.43", 0.45],
+    ["key", "ask.c1+0.52", 0.45],
+    ["key", "ask.c1+0.67", 0.45],
+    ["key", "ask.c1+0.77", 0.45],
+    ["key", "ask.c1+0.87", 0.45],
+    ["key", "ask.c1+1.03", 0.45],
+    ["key", "ask.c1+1.13", 0.45],
+    ["key", "ask.c1+1.2", 0.45],
+    ["key", "ask.c1+1.37", 0.45],
+    ["key", "ask.c1+1.47", 0.45],
+    ["key", "ask.c1+1.56", 0.45],
+    ["key", "ask.c1+1.94", 0.45],
+    ["key", "ask.c1+2.02", 0.45],
+    ["key", "ask.c1+2.1", 0.45],
+    ["key", "ask.c1+2.28", 0.45],
+    ["key", "ask.c1+2.39", 0.45],
+    ["key", "ask.c1+2.48", 0.45],
+    ["key", "ask.c1+2.67", 0.45],
+    ["key", "ask.c1+2.75", 0.45],
+    ["key", "ask.c1+2.83", 0.45],
+    ["key", "ask.c1+3.01", 0.45],
+    ["key", "ask.c1+3.34", 0.45],
+    ["key", "ask.c1+3.4", 0.45],
+    ["key", "ask.c1+3.49", 0.45],
+    ["key", "ask.c1+3.67", 0.45],
+    ["key", "ask.c1+3.75", 0.45],
+    ["key", "ask.c1+3.85", 0.45],
+    ["key", "ask.c1+4.02", 0.45],
+    ["whoosh", "menu-0.15", 0.3],
+    ["pop", "menu+0.2", 0.4],
+    ["pop", "menu.c0+1.6", 0.4],
+    ["pop", "menu.c0+2.6", 0.4],
+    ["pop", "menu.c0+3.8", 0.4],
+    ["pop", "menu.c0+5.2", 0.4],
+    ["pop", "menu.c1+0.6", 0.4],
+    ["ding", "menu.c1+2.8", 0.3],
+    ["pop", "menu.c1+2.8", 0.4],
+    ["whoosh", "rules-0.15", 0.3],
+    ["pop", "rules+0.2", 0.4],
+    ["pop", "rules.c0+1.2", 0.4],
+    ["tock", "rules.c0+2", 0.35],
+    ["pop", "rules.c0+3.6", 0.4],
+    ["pop", "rules.c1", 0.4],
+    ["pop", "rules.c1+0.4", 0.4],
+    ["count-2", "rules.c1+0.7", 0.3],
+    ["count-3", "rules.c1+1", 0.3],
+    ["count-4", "rules.c1+1.3", 0.3],
+    ["ding", "rules.c1+1.6", 0.3],
+    ["pop", "rules.c1+3", 0.4],
+    ["pop", "rules.c1+5.4", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

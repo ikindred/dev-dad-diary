@@ -600,6 +600,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep135 (#35, palengke run: voice mode as a hands-free checklist) | `plkq`, `plkwave`, `plkplan`, `plkstall`, `plkleft` |
 | ep136 (#36, client work at night: Gmail connector, Engineering plugin, Word skill) | `kpq`, `kpconn`, `kpplug`, `kpslash`, `kpdocx` |
 | ep137 (#37, a Claude Project as a nightly study shelf: files + instructions once, one line a night) | `pjq`, `pjshelf`, `pjrules`, `pjnight`, `pjcarry` |
+| ep138 (#38, Christmas leftovers: one photo + web search → a 3-day menu with official sources, USDA rules) | `tiraq`, `tirasnap`, `tiraask`, `tiramenu`, `tirarules` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3297,6 +3298,79 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "carry", "type": "pjcarry", "rule": "Hindi nagkikita ang *mga chat*", "labels": ["Gabi 1", "Gabi 2"], "wrong": ["VLOOKUP order", "$A$1 references"],
  "tip": "Bukas, *doon ka magsisimula*", "captions": ["The rule.", "The fix."]}
+```
+
+#### `tiraq`: the question hook with the result on screen; food icons drop onto a table strip, a menu card whose day rows pop in with a link chip each, a sources chip, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 30 characters (`*teal*`, `_coral_`). |
+| `foods` | 3 to 5 food emoji (up to 4 characters each); each drops onto the table strip at 0.2 s + 0.15 s (a plop). |
+| `title` | Optional menu card header, up to 20 (default "Ubos-tira menu"). |
+| `days` | 2 to 3 day rows up to 26 characters (0.6 s + 0.35 s each, or their own `at`), each with a "🔗 link" chip. |
+| `chip`, `chipAt` | Optional sources chip, up to 26 (1.8 s). |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 (L × 0.8). |
+
+```json
+{"id": "hook", "type": "tiraq", "head": "Daming tira, *kailan safe?*", "foods": ["🍖", "🍝", "🥘", "🍮"], "days": ["Dec 26 · Lechon paksiw", "Dec 27 · Hamon fried rice"],
+ "chip": "Official sources", "stamp": "MAY SOURCES ✓", "captions": ["The question.", "The fix."]}
+```
+
+#### `tirasnap`: the photo and the web search switch; a phone viewfinder over the food with a shutter flash, the app path lighting step by step, a toggle that flips on, where the switch is per phone, a note
+
+| Field | Meaning |
+| --- | --- |
+| `foods` | 3 to 6 food emoji in the viewfinder. |
+| `snapAt` | The shutter flash (1.2); a "📷 Photo ✓" badge pops 0.3 s later. |
+| `steps` | 2 to 4 app steps up to 14 (itemAt 0.4, 0.35), joined by "›"; each lights teal as it lands. |
+| `toggle`, `toggleAt` | The toggle label, up to 16 (default "Web search"); the card pops 0.4 s before and the knob slides teal at `toggleAt` (L × 0.55). |
+| `paths`, `pathsAt` | 1 to 2 lines up to 32 (from `toggleAt` + 0.6, 0.5 s apart, or their own `at`). |
+| `note`, `noteAt` | Optional dashed note, up to 44 (wraps) (L × 0.85). |
+
+```json
+{"id": "snap", "type": "tirasnap", "foods": ["🍖", "🍝", "🥘", "🍮"], "steps": ["Claude app", "+", "Photos"], "toggle": "Web search",
+ "paths": ["iPhone: Settings › Capabilities", "Android: + › Web search"], "note": "Walang toggle? Kusa nang nagse-search", "captions": ["The photo.", "The switch."]}
+```
+
+#### `tiraask`: the prompt going in; a composer with the attached photo, the prompt lines typing, the send button pulsing, a "searching" pill with a turning magnifier
+
+| Field | Meaning |
+| --- | --- |
+| `photo`, `foods` | Optional photo label up to 18 (default "leftovers.jpg") and 2 to 4 emoji for the thumbnail. |
+| `lines` | 2 to 5 prompt lines up to 36 (itemAt 0.6, 0.6); each types in min(1.4, 0.045 × length) s (keys). |
+| `sendAt` | The send pulse (L × 0.8, never before the last line ends + 0.3). |
+| `search` | The pill text, up to 30 (default "Searching the web…"); it pops 0.3 s after the send. |
+
+```json
+{"id": "ask", "type": "tiraask", "photo": "noche-buena.jpg", "lines": ["Plan 3 days of meals from these", "leftovers, cooked tonight."], "captions": ["The prompt.", "Send."]}
+```
+
+#### `tiramenu`: the reply; a Claude card with a sample label whose day rows sweep in with a citation chip each, a source link card a finger taps, a check note
+
+| Field | Meaning |
+| --- | --- |
+| `days` | 2 to 3 `{"day": up to 8, "dish": up to 20, "at"}` rows (itemAt 0.5, 0.45); the highlight sweeps for 0.45 s (a fill), the "[n]" chip 0.3 s later. |
+| `sample` | The sample label, up to 12 (default "Sample"). |
+| `link`, `ltitle`, `linkAt`, `tapAt` | The link card: domain up to 30, title up to 30; it pops at `linkAt` (L × 0.55); the finger taps at `tapAt` (`linkAt` + 0.8). |
+| `note`, `noteAt` | Optional dashed note, up to 52 (`*teal*`) (L × 0.8). |
+
+```json
+{"id": "menu", "type": "tiramenu", "days": [{"day": "Day 1", "dish": "Lechon paksiw"}, {"day": "Day 2", "dish": "Hamon fried rice"}],
+ "link": "fsis.usda.gov", "ltitle": "Leftovers and Food Safety", "note": "Pwedeng magkamali si Claude: *source ang final*", "captions": ["The reply.", "Open the link."]}
+```
+
+#### `tirarules`: the sourced rules; three tiles whose clock hand sweeps, calendar counts up and thermometer fills, a source chip, a tip banner
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The head, up to 24 (`*teal*`). |
+| `rules` | Exactly 3 `{"kind": "clock" \| "cal" \| "temp", "big": up to 9, "sub": up to 28, "at"}` tiles (itemAt 0.5, 0.7); each animates for 1.2 s (clock ticks, count blips 1 to 4, a fill). |
+| `src`, `srcAt` | Optional amber source chip, up to 30 (L × 0.6). |
+| `tip`, `tipAt` | Optional coral tip banner, up to 30 (`*teal*`) (L × 0.8). |
+
+```json
+{"id": "rules", "type": "tirarules", "head": "Rules ng *USDA*", "rules": [{"kind": "clock", "big": "2 hrs", "sub": "sa ref"}, {"kind": "cal", "big": "3–4 days", "sub": "o i-freeze"},
+ {"kind": "temp", "big": "74°C", "sub": "reheat (165°F)"}], "src": "Source: USDA FSIS", "tip": "Kapag duda, *itapon*", "captions": ["Rule one.", "Rules two and three."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

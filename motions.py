@@ -1224,6 +1224,24 @@ SOUND_MOTIONS = {
     # listAt + 0.8, at most L - 0.9; 0.5 s)
     "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
                                                 max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
+    # ---- ep138 (Christmas leftovers: photo + web search -> a 3-day menu with official sources): tiraq, tirasnap, tiraask, tiramenu, tirarules ----
+    # tiraq: the food icons drop onto the table strip (0.2 s + 0.15 s each, 0.4 s bounce); rows and chips are beats
+    "tiraq": [M("drop", "foods", lambda s, L: [(0.2 + 0.15 * i, 0.6 + 0.15 * i) for i in range(len(items(s, "foods")))])],
+    # tirasnap: the toggle knob slides at toggleAt (L * 0.55); the flash and the path chips are beats
+    "tirasnap": [],
+    # tiraask: each prompt line types at its beat (itemAt 0.6, 0.6; min(1.4, 0.045 * length) s)
+    "tiraask": [M("typing", "lines", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                   for a, x in zip(_item_ats(s, L, "lines", 0.6, 0.6), items(s, "lines"))])],
+    # tiramenu: each day row's highlight sweeps in at its beat (itemAt 0.5, 0.45; 0.45 s)
+    "tiramenu": [M("fill", "rows", lambda s, L: [(a, a + 0.45) for a in _item_ats(s, L, "days", 0.5, 0.45)])],
+    # tirarules: each tile animates at its beat (itemAt 0.5, 0.7) for 1.2 s: a clock hand sweeps, a calendar counts 1 to 4,
+    # a thermometer fills
+    "tirarules": [M("clock", "hand", lambda s, L: [(a, a + 1.2, 0.8) for a, x in zip(_item_ats(s, L, "rules", 0.5, 0.7), items(s, "rules"))
+                                                   if isinstance(x, dict) and x.get("kind") == "clock"]),
+                  M("countup", "cal", lambda s, L: [(a, a + 1.2, 4) for a, x in zip(_item_ats(s, L, "rules", 0.5, 0.7), items(s, "rules"))
+                                                    if isinstance(x, dict) and x.get("kind") == "cal"]),
+                  M("fill", "temp", lambda s, L: [(a, a + 1.2) for a, x in zip(_item_ats(s, L, "rules", 0.5, 0.7), items(s, "rules"))
+                                                  if isinstance(x, dict) and x.get("kind") == "temp"])],
     # ---- ep213 (Dad Lesson #13, crossed eyes): eyeq, crossnap, eyelearn, foldpeek, whycheck, eyealarm, eyerefs, peekcard ----
     # eye crossings, blinks, bobbing "?"s, glows and swings are idle loops (no sound)
     "eyeq": [],

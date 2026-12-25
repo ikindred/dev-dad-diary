@@ -79,6 +79,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "plkq", "plkwave", "plkplan", "plkstall", "plkleft",
                "kpq", "kpconn", "kpplug", "kpslash", "kpdocx",
                "pjq", "pjshelf", "pjrules", "pjnight", "pjcarry",
+               "tiraq", "tirasnap", "tiraask", "tiramenu", "tirarules",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -551,6 +552,11 @@ REQUIRED = {
     "pjrules": ["lines"],
     "pjnight": ["msg", "reply"],
     "pjcarry": ["rule", "wrong"],
+    "tiraq": ["head", "foods", "days"],
+    "tirasnap": ["foods", "steps", "paths"],
+    "tiraask": ["lines"],
+    "tiramenu": ["days", "link"],
+    "tirarules": ["head", "rules"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -693,6 +699,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "pjnight.note": 44, "pjnight.chip": 26,
     "pjcarry.rule": 34, "pjcarry.labels": (2, 2), "pjcarry.label": 12, "pjcarry.title": 20, "pjcarry.wrong": (2, 3), "pjcarry.item": 20,
     "pjcarry.tray": 24, "pjcarry.tip": 44,
+    "tiraq.head": 30, "tiraq.foods": (3, 5), "tiraq.food": 4, "tiraq.title": 20, "tiraq.days": (2, 3), "tiraq.day": 26,
+    "tiraq.chip": 26, "tiraq.stamp": 18,
+    "tirasnap.foods": (3, 6), "tirasnap.food": 4, "tirasnap.steps": (2, 4), "tirasnap.step": 14, "tirasnap.toggle": 16,
+    "tirasnap.paths": (1, 2), "tirasnap.path": 32, "tirasnap.note": 44,
+    "tiraask.photo": 18, "tiraask.lines": (2, 5), "tiraask.line": 36, "tiraask.search": 30,
+    "tiramenu.days": (2, 3), "tiramenu.dtag": 8, "tiramenu.dish": 20, "tiramenu.sample": 12, "tiramenu.link": 30, "tiramenu.ltitle": 30,
+    "tiramenu.note": 52,
+    "tirarules.head": 24, "tirarules.rules": (3, 3), "tirarules.big": 9, "tirarules.sub": 28, "tirarules.tip": 30, "tirarules.src": 30,
     "plkleft.head": 24, "plkleft.ask": 28, "plkleft.title": 18, "plkleft.missing": (1, 3), "plkleft.item": 14, "plkleft.warns": (1, 2), "plkleft.warn": 30,
     "askclient.head": 24, "askclient.to": 16, "askclient.qs": (2, 3), "askclient.q": 30, "askclient.send": 12, "askclient.warns": (1, 2), "askclient.warn": 30,
     "cppark.rule": 22, "cppark.law": 28, "cppark.chat": 14, "cppark.doc": 22, "cppark.check": 12, "cppark.send": 12, "cppark.home": 22,
@@ -4983,6 +4997,74 @@ def check_pjcarry(scene, c):
 
 
 
+# ---------- AI Dad Hack #38 (ep138, Christmas leftovers: photo + web search -> a 3-day menu with official sources): tiraq, tirasnap, tiraask, tiramenu, tirarules ----------
+def _tira_rows(c, scene, key, limits, tag_limit, dish_limit):
+    for i, item in enumerate(c.entries(scene, key, "", limits)):
+        if not isinstance(item, dict):
+            c.error(f"{key}[{i}]", 'must be an object like {"day": "Dec 26", "dish": "Lechon paksiw"}')
+            continue
+        c.text(item, "day", f"{key}[{i}].", tag_limit)
+        c.text(item, "dish", f"{key}[{i}].", dish_limit)
+
+
+def check_tiraq(scene, c):
+    """The question hook with the result on screen: the head question; a table strip whose food icons (foods, 3 to 5)
+    drop on; a menu card (title) whose day rows (days, 2 to 3 texts) pop in with a link chip each; a sources chip; a stamp."""
+    c.text(scene, "head", "", LIMITS["tiraq.head"])
+    _line_items(c, scene, "foods", LIMITS["tiraq.foods"], LIMITS["tiraq.food"])
+    c.text(scene, "title", "", LIMITS["tiraq.title"], required=False)
+    _line_items(c, scene, "days", LIMITS["tiraq.days"], LIMITS["tiraq.day"])
+    c.text(scene, "chip", "", LIMITS["tiraq.chip"], required=False)
+    c.text(scene, "stamp", "", LIMITS["tiraq.stamp"], required=False)
+
+
+def check_tirasnap(scene, c):
+    """The photo and the web search switch: a phone viewfinder over the food icons (foods, 3 to 6) with a shutter flash at
+    snapAt; the app path (steps, 2 to 4) lights under the phone; a web search toggle card (toggle) flips on at toggleAt;
+    where the switch is (paths, 1 to 2) at pathsAt; an optional dashed note (note, noteAt)."""
+    _line_items(c, scene, "foods", LIMITS["tirasnap.foods"], LIMITS["tirasnap.food"])
+    _line_items(c, scene, "steps", LIMITS["tirasnap.steps"], LIMITS["tirasnap.step"])
+    c.text(scene, "toggle", "", LIMITS["tirasnap.toggle"], required=False)
+    _line_items(c, scene, "paths", LIMITS["tirasnap.paths"], LIMITS["tirasnap.path"])
+    c.text(scene, "note", "", LIMITS["tirasnap.note"], required=False)
+
+
+def check_tiraask(scene, c):
+    """The prompt going in: a composer with the attached photo (photo label); the prompt lines (lines, 2 to 4) type in; the
+    send button pulses at sendAt; a "searching" pill (search) with a turning magnifier at searchAt."""
+    c.text(scene, "photo", "", LIMITS["tiraask.photo"], required=False)
+    if "foods" in scene:
+        _line_items(c, scene, "foods", (2, 4), 4)
+    _line_items(c, scene, "lines", LIMITS["tiraask.lines"], LIMITS["tiraask.line"])
+    c.text(scene, "search", "", LIMITS["tiraask.search"], required=False)
+
+
+def check_tiramenu(scene, c):
+    """The reply: a Claude card (sample label) whose day rows (days, 2 to 3 {"day", "dish"}) sweep in with a citation chip
+    each; a source link card (link, ltitle) that a finger taps at tapAt; a dashed check note (note, noteAt)."""
+    _tira_rows(c, scene, "days", LIMITS["tiramenu.days"], LIMITS["tiramenu.dtag"], LIMITS["tiramenu.dish"])
+    c.text(scene, "sample", "", LIMITS["tiramenu.sample"], required=False)
+    c.text(scene, "link", "", LIMITS["tiramenu.link"])
+    c.text(scene, "ltitle", "", LIMITS["tiramenu.ltitle"], required=False)
+    c.text(scene, "note", "", LIMITS["tiramenu.note"], required=False)
+
+
+def check_tirarules(scene, c):
+    """The sourced rules: the head; exactly three tiles (rules: {"kind": "clock" | "cal" | "temp", "big", "sub", "at"})
+    whose clock hand sweeps, calendar counts up or thermometer fills at their beat; a tip banner (tip, tipAt); a source chip
+    (src, srcAt)."""
+    c.text(scene, "head", "", LIMITS["tirarules.head"])
+    for i, item in enumerate(c.entries(scene, "rules", "", LIMITS["tirarules.rules"])):
+        if not isinstance(item, dict) or item.get("kind") not in ("clock", "cal", "temp"):
+            c.error(f"rules[{i}]", 'must be an object like {"kind": "clock", "big": "2 hrs", "sub": "sa ref"} (kind clock, cal or temp)')
+            continue
+        c.text(item, "big", f"rules[{i}].", LIMITS["tirarules.big"])
+        c.text(item, "sub", f"rules[{i}].", LIMITS["tirarules.sub"], required=False)
+    c.text(scene, "tip", "", LIMITS["tirarules.tip"], required=False)
+    c.text(scene, "src", "", LIMITS["tirarules.src"], required=False)
+
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -6776,6 +6858,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "plkq": check_plkq, "plkwave": check_plkwave, "plkplan": check_plkplan, "plkstall": check_plkstall, "plkleft": check_plkleft,
           "kpq": check_kpq, "kpconn": check_kpconn, "kpplug": check_kpplug, "kpslash": check_kpslash, "kpdocx": check_kpdocx,
           "pjq": check_pjq, "pjshelf": check_pjshelf, "pjrules": check_pjrules, "pjnight": check_pjnight, "pjcarry": check_pjcarry,
+          "tiraq": check_tiraq, "tirasnap": check_tirasnap, "tiraask": check_tiraask, "tiramenu": check_tiramenu, "tirarules": check_tirarules,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,
