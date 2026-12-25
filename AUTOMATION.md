@@ -44,6 +44,12 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
   web addresses as English words ("claude dot ai", never "tuldok"); words the voice may mispronounce; she/her for
   Kyra; nothing vague, filler or repeated; comment ask then "Follow the diary". Record it in the brief as
   **Script check:** with what was changed.
+- **Tagalog stress (every series; Kindred, 2026-12-25: ep138 said "tira" as "shot", not "leftovers").** For every Tagalog
+  word whose meaning changes with stress, check that the voice will say the meaning in this line. `pronounce.json` fixes
+  words that always mean one thing here (`tira` = leftovers, ti-RÁ) in every new take; keep writing them normally.
+  For a word that goes both ways, put its IPA between slashes in `say` and the normal word in `show`: bukas = tomorrow
+  `/ˈbukas/`, open `/buˈkas/`; basa = read `/ˈbasa/`, wet `/baˈsaʔ/`. Unsure of the stress? Reword the line. List the
+  words checked under **Script check:**. When Kindred corrects a word, add it to `pronounce.json`.
 
 ## Steps for one run (follow in order, stop at any failed gate)
 

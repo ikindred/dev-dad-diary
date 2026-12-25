@@ -42,6 +42,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -238,10 +239,54 @@ def api_voice_settings(settings):
     return {**{VOICE_SETTINGS[k][0]: v for k, v in settings.items()}, "use_speaker_boost": True}
 
 
+PRONOUNCE = json.loads((ROOT / "pronounce.json").read_text(encoding="utf-8"))  # word -> IPA, for every new take
+PRONOUNCE_WORD = re.compile(r"(?<![\w/-])(" + "|".join(map(re.escape, sorted(PRONOUNCE, key=len, reverse=True))) + r")(?![\w/-])", re.I)
+
+
+def pronounced(text, model):
+    """The text sent to ElevenLabs: words in pronounce.json become inline /IPA/, which only TAG_MODELS read."""
+    return PRONOUNCE_WORD.sub(lambda m: f"/{PRONOUNCE[m.group(1).lower()]}/", text) if model in TAG_MODELS else text
+
+
+def script_alignment(alignment, text, model, audio):
+    """Timestamps of the pronounced text, mapped back onto the script so captions and scene cuts still line up."""
+    if pronounced(text, model) == text or not alignment:
+        return alignment
+    timed = "".join(alignment["characters"])
+    if timed in (text, untagged(text)):
+        return alignment
+    for base in (text, untagged(text)):
+        if timed != pronounced(base, model):
+            continue
+        starts, ends = alignment["character_start_times_seconds"], alignment["character_end_times_seconds"]
+        new_starts, new_ends, at, sent_at = [], [], 0, 0
+        for m in PRONOUNCE_WORD.finditer(base):
+            plain, size, word = m.start() - at, len(pronounced(m.group(), model)), len(m.group())
+            new_starts += starts[sent_at:sent_at + plain]
+            new_ends += ends[sent_at:sent_at + plain]
+            sent_at += plain
+            a, b = starts[sent_at], ends[sent_at + size - 1]
+            new_starts += [round(a + (b - a) * i / word, 3) for i in range(word)]
+            new_ends += [round(a + (b - a) * (i + 1) / word, 3) for i in range(word)]
+            at, sent_at = m.end(), sent_at + size
+        return {"characters": list(base), "character_start_times_seconds": new_starts + starts[sent_at:],
+                "character_end_times_seconds": new_ends + ends[sent_at:]}
+    # ElevenLabs timed some other form of the IPA: align the finished audio with the plain script instead
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "take.mp3"
+        path.write_bytes(audio)
+        return force_align(path, untagged_text(text))
+
+
+def voice_take(synth, text, settings, model):
+    audio, alignment = synth(pronounced(text, model), settings, model)
+    return audio, script_alignment(alignment, text, model, audio)
+
+
 def take_digest(scene, settings, model=ELEVENLABS_MODEL):
     """Changes when the spoken text, the voice settings or the model change, so the take is re-voiced. With the
     defaults it is the hash of the text alone, so takes voiced before these options existed stay valid."""
-    text = script(scene)
+    text = pronounced(script(scene), model)
     if settings:
         text += "\n" + json.dumps(settings, sort_keys=True)
     if model != ELEVENLABS_MODEL:
@@ -1030,7 +1075,7 @@ def ensure_voice(ep, ep_dir, need_alignment, voice_dir=None, synth=None):
         digest = take_digest(scene, cfg["settings"], cfg["model"])
         if not mp3.exists() or manifest.get(scene["id"]) != digest or (need_alignment and not alignment_file.exists()):
             print(f"voice: generating {scene['id']}")
-            audio, alignment = synth(script(scene), cfg["settings"], cfg["model"])
+            audio, alignment = voice_take(synth, script(scene), cfg["settings"], cfg["model"])
             mp3.write_bytes(audio)
             alignment_file.write_text(json.dumps(alignment) + "\n")
             manifest = {**manifest, scene["id"]: digest}
@@ -1047,7 +1092,7 @@ def ensure_single_take(ep, ep_dir, voice_dir, cfg, synth):
     if own is not None and not own.exists():
         fail(f"voiceFile {cfg['file']} not found next to episode.json")
     key = own.read_bytes() if own else json.dumps([cfg["model"], cfg["settings"]], sort_keys=True).encode()
-    digest = hashlib.sha256(b"single\n" + full.encode() + b"\n" + key).hexdigest()
+    digest = hashlib.sha256(b"single\n" + (full if own else pronounced(full, cfg["model"])).encode() + b"\n" + key).hexdigest()
     manifest_file, take_json = voice_dir / "voice.json", voice_dir / "take.json"
     manifest = json.loads(manifest_file.read_text()) if manifest_file.exists() else {}
     clips = [voice_dir / f"{scene['id']}.mp3" for scene in ep["scenes"]]
@@ -1057,7 +1102,7 @@ def ensure_single_take(ep, ep_dir, voice_dir, cfg, synth):
             audio_path, alignment = own, force_align(own, untagged_text(full))
         else:
             print("voice: generating one take for the whole script")
-            audio, alignment = synth(full, cfg["settings"], cfg["model"])
+            audio, alignment = voice_take(synth, full, cfg["settings"], cfg["model"])
             audio_path = voice_dir / "take.mp3"
             audio_path.write_bytes(audio)
         take_json.write_text(json.dumps(alignment) + "\n")

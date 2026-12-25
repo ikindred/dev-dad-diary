@@ -258,6 +258,29 @@ def test_v4_takes_stability_and_similarity_and_natural_language_tags():
     assert rejects(build.check_shape, {**ep, "voiceSettings": {"speed": 1.1}})
 
 
+def test_leftover_tira_is_sent_as_ipa_and_timed_as_the_script():
+    said = "[curious] Ang daming tira, ubos-tira menu. Tira? Nakatira, natitira."
+    sent = build.pronounced(said, "eleven_v4")
+    assert sent == "[curious] Ang daming /tiˈɾa/, /uˈbos tiˈɾa/ menu. /tiˈɾa/? Nakatira, natitira."
+    assert build.pronounced(sent, "eleven_v4") == sent
+    assert build.pronounced(said, "eleven_multilingual_v2") == said  # reads no IPA
+    for base in (said, build.untagged(said)):
+        timed = build.pronounced(base, "eleven_v4")
+        n = len(timed)
+        out = build.script_alignment({"characters": list(timed), "character_start_times_seconds": [float(i) for i in range(n)],
+                                      "character_end_times_seconds": [float(i + 1) for i in range(n)]}, said, "eleven_v4", b"")
+        starts, ends = out["character_start_times_seconds"], out["character_end_times_seconds"]
+        assert "".join(out["characters"]) == base and len(starts) == len(ends) == len(base)
+        assert starts == sorted(starts) and ends[-1] == n
+        assert starts[base.index("menu")] == timed.index("menu")
+    real, build.force_align = build.force_align, lambda _path, text: text
+    try:  # any other timing shape falls back to aligning the audio with the plain script
+        odd = {"characters": ["x"], "character_start_times_seconds": [0], "character_end_times_seconds": [1]}
+        assert build.script_alignment(odd, said, "eleven_v4", b"") == build.untagged_text(said)
+    finally:
+        build.force_align = real
+
+
 def test_model_changes_the_digest():
     scene = EP01["scenes"][0]
     assert build.take_digest(scene, None, "eleven_v3") != build.take_digest(scene, None)
