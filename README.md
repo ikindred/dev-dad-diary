@@ -632,6 +632,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep228 (Dad Lesson #28, tsupon / pacifier rules) | `tsupq`, `tsupcry`, `tsupwhen`, `tsupnap`, `tsupfeed`, `honeyx`, `tsupsafe`, `tsuptiers`, `tsuprefs`, `tsupcard` |
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
+| ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
 | ep230 (Dad Lesson #30, Myth or fact? bawal halikan si baby) | `halikq`, `halikwhy`, `halikcheck`, `halikheal`, `halikstamp`, `halikdo`, `haliktier`, `halikrefs`, `halikcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
@@ -6198,6 +6199,124 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep231 components -->
+
+<!-- ep232 components -->
+#### `sapatq`: hook: a tag, the ask, a hungry baby girl (bow, round open mouth) beside a tall milk gauge that fills (0.4-1.2 s) under a bobbing "?"; three check tags drop in (0.6, 0.9, 1.2 s); a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `checks` | Exactly 3 tags, up to 12 characters each. |
+| `chip` / `chipAt` | Up to 30; when it slams. |
+
+```json
+{"id": "hook", "type": "sapatq", "tag": "BUSOG BA?", "ask": "Sapat ba ang *dede*?", "checks": ["🍼 Feeds", "🧷 Diapers", "⚖️ Timbang"], "chip": "3 signs na pwedeng bantayan", "chipAt": "c1", "captions": ["Sapat ba ang dede ni baby? Paano mo malalaman?", "May three signs na pwede mong bantayan: feeds, diapers at timbang."]}
+```
+
+#### `sapatpov`: the dad moment at night: a window with a moon and twinkling stars, a wall clock at 3 AM whose minute hand turns from 0.6 s, a dad (man) rocking the sleeping baby girl (bow); a thought bubble's three dots drop in before chipAt; a name tag; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "sapatpov", "name": "Kyra", "chip": "Busog na ba siya?", "chipAt": "c0+1.2", "stop": "Research muna", "stopAt": "c1", "captions": ["Nung first week ni Kyra, every feed, pareho lagi ang tanong ko.", "Busog na ba siya? Kaya nag-research ako."]}
+```
+
+#### `sapatcue`: hunger cues: a 2x2 grid of tiles with a moving doodle (`hand`: a hand bobs to her mouth, `turn`: her head turns to a bottle, `lips`: her tongue licks, `fist`: a fist squeezes) at their beats; a red late-sign banner slams at lateAt and shakes; a dashed BUSOG strip with chips at fullAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `cues` | 1-4 of `{"icon", "text": up to 26, "at"}`. |
+| `late` / `lateAt` | Up to 30. |
+| `full` / `fullAt` | Optional, 1-3 chips up to 18. |
+| `src` | Up to 40. |
+
+```json
+{"id": "cues", "type": "sapatcue", "title": "Sign 1: *feeds*", "cues": [{"icon": "hand", "text": "Kamay sa bibig", "at": "c1"}, {"icon": "turn", "text": "Lumilingon sa dede o bote", "at": "c1+1.3"}, {"icon": "lips", "text": "Nagla-lick ng lips", "at": "c2"}, {"icon": "fist", "text": "Nakakuyom ang kamay", "at": "c2+1.3"}], "late": "Iyak = madalas late sign na", "lateAt": "c3", "full": ["Sarado ang bibig", "Umiiwas", "Relaxed na kamay"], "fullAt": "c4", "src": "CDC", "captions": ["Sign one: ang feeds. Bago pa umiyak, nagsasabi na si baby na gutom siya.", "Kamay sa bibig, lumilingon sa dede o bote,", "nagla-lick ng lips, o nakakuyom ang kamay.", "Ayon sa CDC, ang iyak ay often a late sign na ng gutom.", "Pag busog na, sinasara niya ang bibig, umiiwas, at relaxed na ang kamay."]}
+```
+
+#### `sapatfeed`: feeds a day: a twenty-four-hour dial (sun on top, moon below), ten milk drops drop onto the rim (0.5 s, 0.15 s apart), a rim pointer sweeps round from 2.2 s and the big count pops at 2.1 s; rows with a moving icon (`clock`, `moon`, `ear`) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `big` | Up to 10. |
+| `rows` | 1-3 of `{"icon", "text": up to 30, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "feeds", "type": "sapatfeed", "title": "Ilang *feeds* a day?", "big": "8–12", "rows": [{"icon": "clock", "text": "8–12 feeds kada 24 hours", "at": "c1"}, {"icon": "moon", "text": "Every 1–3 hours, pati gabi", "at": "c1+2"}, {"icon": "ear", "text": "Naririnig siyang lumulunok", "at": "c2"}], "src": "CDC · AAP · NHS", "captions": ["Sa breastfed newborn, normal ang eight to twelve feeds in twenty-four hours,", {"say": "sabi ng CDC at AAP. Minsan every one to three hours, pati sa /ɡɐˈbi/.", "show": "sabi ng CDC at AAP. Minsan every one to three hours, pati sa gabi."}, "At nakikita at naririnig mo siyang lumulunok habang dumedede."]}
+```
+
+#### `sapatdiaper`: diaper count: two or three day columns; up to six wet diapers (a blue drop) in two rows, then poops (dark, or yellow on a `goal` column) drop in 0.12 s apart from 0.3 s after the column, `extra` adds dashed maybe ones to both; a note per column; a pale-pee chip at peeAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `days` | 2-3 of `{"label": up to 10, "wet": 0-6, "poop": 0-4, "extra": 0-2, "goal": bool, "note": up to 18, "at"}` (wet + extra up to 6, poop + extra up to 4). |
+| `pee` / `peeAt` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "diapers", "type": "sapatdiaper", "title": "Sign 2: *diapers*", "days": [{"label": "Day 1–2", "wet": 2, "poop": 1, "extra": 1, "note": "2–3 wet sa 48 hrs", "at": "c1"}, {"label": "Day 5+", "wet": 6, "poop": 3, "goal": true, "note": "6+ wet · 3+ pupu", "at": "c2"}], "pee": "Maputla o halos walang kulay", "peeAt": "c4", "src": "NHS · CDC · AAP", "captions": ["Sign two: bilangin ang diapers.", "Sa first two days, two or three wet diapers lang. Normal 'yan.", "Pero by day five, dapat six or more wet diapers na kada araw,", "at kahit three na pupu kada araw.", "Ang ihi, maputla o halos walang kulay, sabi ng AAP.", "At ang pupu, nagiging yellow within the first week."]}
+```
+
+#### `sapatweigh`: weight: a baby girl (bow) on a baby scale beside a chart; a dashed birth-weight line, a curve that draws from 0.6 s for 1.2 s, dips (the dip label pops at 1.2 s) and climbs back; a flag drops at flagAt with its label; rows with a moving icon (`dip`, `flag`, `steth`) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `dip` | Up to 12. |
+| `flag` / `flagAt` | Up to 12. |
+| `rows` | 1-3 of `{"icon", "text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "weight", "type": "sapatweigh", "title": "Sign 3: *timbang*", "dip": "max 8–10%", "flag": "Day 10–14", "flagAt": "c4", "rows": [{"icon": "dip", "text": "Normal pumayat nang kaunti", "at": "c2"}, {"icon": "flag", "text": "Balik sa birth weight: day 10–14", "at": "c4+0.6"}, {"icon": "steth", "text": "Checkup within 48 hrs pag-uwi", "at": "c5"}], "src": "AAP · CDC", "captions": ["Sign three: ang timbang.", "Normal na pumayat nang kaunti si baby sa first few days.", "Sabi ng AAP, ang bawas ay hindi dapat lumampas", "sa eight to ten percent ng birth weight.", "At sabi ng CDC, balik na dapat siya sa birth weight by day ten to fourteen.", "Kaya ang first checkup, within forty-eight hours pag-uwi galing ospital."]}
+```
+
+#### `sapattiers`: when to get help: one to three ticket cards with a coloured header and a punched hole (`talk` teal, `now` amber, `er` red) and rows with a square icon badge that tilts (`chat`, `diaper`, `scale`, `bottle`, `drymouth`, `spot`, `sleepy`); a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, `*teal*` markup. |
+| `groups` | 1-3 of `{"label": up to 22, "tone", "at", "rows": 1-3 of {"icon", "text": up to 34, "at"}}`. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "sapattiers", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "chat", "text": "May tanong sa dede? Itanong early", "at": "c0+0.3"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c1", "rows": [{"icon": "diaper", "text": "Day 5: kulang sa 6 wet o 3 pupu", "at": "c1+0.3"}, {"icon": "scale", "text": "Pumapayat pa rin after day 5", "at": "c2"}, {"icon": "bottle", "text": "Kulang sa 8 feeds, most days", "at": "c3"}]}, {"label": "PEDIA O ER, NGAYON NA", "tone": "er", "at": "c4", "rows": [{"icon": "drymouth", "text": "Tuyong bibig, kaunting luha", "at": "c4+0.3"}, {"icon": "spot", "text": "Lubog ang bunbunan", "at": "c4+1.6"}, {"icon": "sleepy", "text": "Sobrang antok, 1–2 ihi a day", "at": "c5"}]}], "src": "NHS · CDC · AAP HealthyChildren.org", "captions": ["May tanong sa pagpapadede? Magtanong early kay pedia.", "By day five, kulang sa six wet diapers o three na pupu?", "Pumapayat pa rin after day five,", "o kulang sa eight feeds a day, most days? Pedia agad.", "Tuyong bibig, kaunting luha, o lubog ang bunbunan?", "Sobrang antok, o one or two times lang umiihi in a day?", {"say": "Pedia o E R, ngayon na.", "show": "Pedia o ER, ngayon na."}]}
+```
+
+#### `sapatrefs`: the sources: a headline, a checked tag, cards that rise at their beats with a little bottle number badge that tips; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | MM/YYYY. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "sapatrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "CDC", "sub": "cdc.gov", "at": "c1"}, {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1+0.5"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "CDC, AAP, at NHS.", "Links nasa description."]}
+```
+
+#### `sapatcard`: the closing teal card; under it a mom (woman) holds the sleeping baby girl (bow) beside a dad (man), both sway, hearts float up from 1.2 s every 1.6 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "sapatcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep232 components -->
 
 <!-- ep228 components -->
 #### `tsupq`: number hook: a tag, the ask, three numbered cards with a pacifier each drop in (0.5, 0.8, 1.1 s) and wobble; a chip at chipAt (Dad Lessons)

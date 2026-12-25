@@ -1469,6 +1469,27 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #32 (ep232, sapat ba ang dede / is baby getting enough milk): sapatq, sapatpov, sapatcue, sapatfeed, sapatdiaper, sapatweigh, sapattiers, sapatrefs, sapatcard ----
+    # sapatq: the milk gauge fills from 0.4 to 1.2 s; the three check tags drop in at 0.6, 0.9 and 1.2 s (BUILD.sapatq); the slosh is an idle loop
+    "sapatq": [M("fill", "gauge", lambda s, L: (0.4, min(L, 1.2))),
+               M("drop", "check", lambda s, L: [(0.6 + k * 0.3,) * 2 for k in range(len(items(s, "checks")))])],
+    # sapatpov: the wall clock's minute hand turns from 0.6 s; the thought dots drop in 0.45, 0.3 and 0.15 s before chipAt (BUILD.sapatpov)
+    "sapatpov": [M("clock", "clock", lambda s, L: (0.6, max(0.6, L))),
+                 M("drop", "dot", lambda s, L: [(max(0.3, num(s, "chipAt", L * 0.45) - 0.45 + k * 0.15),) * 2 for k in range(3)])],
+    "sapatcue": [],
+    # sapatfeed: ten milk drops drop onto the dial from 0.5 s, 0.15 s apart; the hand sweeps round from 2.2 s (BUILD.sapatfeed)
+    "sapatfeed": [M("drop", "drop", lambda s, L: [(0.5 + k * 0.15,) * 2 for k in range(10)]),
+                  M("clock", "hand", lambda s, L: _loop(2.2, L, 4))],
+    # sapatdiaper: each column's diapers and poops (dashed extras included) drop in 0.12 s apart from 0.3 s after the column (BUILD.sapatdiaper, itemAt lead 0.5, share 0.6)
+    "sapatdiaper": [M("drop", "diaper", lambda s, L: [(a + 0.3 + m * 0.12,) * 2 for a, d in _beats(s, L, "days", 0.5, 0.6)
+                                                       for m in range(int(d.get("wet", 0) or 0) + int(d.get("poop", 0) or 0) + 2 * int(d.get("extra", 0) or 0))])],
+    # sapatweigh: the weight curve draws from 0.6 s for 1.2 s; the flag drops at flagAt (BUILD.sapatweigh)
+    "sapatweigh": [M("draw", "curve", lambda s, L: (0.6, min(L, 1.8))),
+                   M("drop", "flag", lambda s, L: (num(s, "flagAt", L * 0.45),) * 2)],
+    "sapattiers": [],
+    "sapatrefs": [],
+    # sapatcard: hearts float up from 1.2 s, every 1.6 s (BUILD.sapatcard); the sways are idle loops
+    "sapatcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #29 (ep229, paligo / how often and how to bathe a baby): paligoq, pawisdad, tubweek, toptail, elbowdip, handstay, tubtiers, bubblerefs, towelcard ----
     # paligoq: the three tub tiles drop in at 0.5, 0.8 and 1.1 s; the right tile's check draws for 0.35 s at okAt (BUILD.paligoq)
     "paligoq": [M("drop", "tile", lambda s, L: [(0.5 + k * 0.3,) * 2 for k in range(3)]),

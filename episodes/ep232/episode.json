@@ -1,0 +1,867 @@
+{
+  "number": 232,
+  "title": "Dad Lesson #32: Sapat ba ang dede ni baby? 3 signs",
+  "series": "dl",
+  "seriesNumber": 32,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Sapat ba ang *dede*?",
+    "note": "Dad research · CDC, AAP, NHS"
+  },
+  "caption": "Sapat ba ang dede ni baby? Hinanap ko ang sinasabi ng CDC, AAP at NHS: ang feeding cues bago umiyak, ilang feeds a day, ilang wet diapers at pupu by day five, ang timbang hanggang day ten to fourteen, at kailan pedia agad. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- CDC, Newborn Breastfeeding Basics: https://www.cdc.gov/infant-toddler-nutrition/breastfeeding/newborn-basics.html\n- CDC, Signs Your Child Is Hungry or Full: https://www.cdc.gov/infant-toddler-nutrition/mealtime/signs-your-child-is-hungry-or-full.html\n- AAP HealthyChildren.org, How to Tell if Baby is Getting Enough Milk: https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-to-Tell-if-Baby-is-Getting-Enough-Milk.aspx\n- AAP HealthyChildren.org, Dehydration: https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Dehydration.aspx\n- NHS, Breastfeeding: is my baby getting enough milk?: https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "fill",
+      "hook.c0+0.25",
+      0.3
+    ],
+    [
+      "plop",
+      "hook.c0+0.45",
+      0.35
+    ],
+    [
+      "plop",
+      "hook.c0+0.75",
+      0.35
+    ],
+    [
+      "plop",
+      "hook.c0+1.05",
+      0.35
+    ],
+    [
+      "ding",
+      "hook.c1",
+      0.3
+    ],
+    [
+      "whoosh",
+      "kyra-0.15",
+      0.3
+    ],
+    [
+      "tick",
+      "kyra.c0+0.42",
+      0.35
+    ],
+    [
+      "plop",
+      "kyra.c0+0.75",
+      0.35
+    ],
+    [
+      "plop",
+      "kyra.c0+0.9",
+      0.35
+    ],
+    [
+      "plop",
+      "kyra.c0+1.05",
+      0.35
+    ],
+    [
+      "ding",
+      "kyra.c0+1.2",
+      0.3
+    ],
+    [
+      "tick",
+      "kyra.c0+2.02",
+      0.35
+    ],
+    [
+      "tock",
+      "kyra.c0+2.82",
+      0.35
+    ],
+    [
+      "tick",
+      "kyra.c0+3.62",
+      0.35
+    ],
+    [
+      "pop",
+      "kyra.c1",
+      0.4
+    ],
+    [
+      "tock",
+      "kyra.c1+0.26",
+      0.35
+    ],
+    [
+      "tick",
+      "kyra.c1+1.06",
+      0.35
+    ],
+    [
+      "tock",
+      "kyra.c1+1.86",
+      0.35
+    ],
+    [
+      "whoosh",
+      "cues-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cues.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "cues.c1+1.3",
+      0.4
+    ],
+    [
+      "pop",
+      "cues.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "cues.c2+1.3",
+      0.4
+    ],
+    [
+      "pop",
+      "cues.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "cues.c4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "feeds-0.15",
+      0.3
+    ],
+    [
+      "plop",
+      "feeds.c0+0.32",
+      0.35
+    ],
+    [
+      "plop",
+      "feeds.c0+0.47",
+      0.35
+    ],
+    [
+      "plop",
+      "feeds.c0+0.62",
+      0.35
+    ],
+    [
+      "plop",
+      "feeds.c0+0.77",
+      0.35
+    ],
+    [
+      "plop",
+      "feeds.c0+0.92",
+      0.35
+    ],
+    [
+      "plop",
+      "feeds.c0+1.07",
+      0.35
+    ],
+    [
+      "plop",
+      "feeds.c0+1.22",
+      0.35
+    ],
+    [
+      "plop",
+      "feeds.c0+1.37",
+      0.35
+    ],
+    [
+      "plop",
+      "feeds.c0+1.52",
+      0.35
+    ],
+    [
+      "plop",
+      "feeds.c0+1.67",
+      0.35
+    ],
+    [
+      "tick",
+      "feeds.c0+2.02",
+      0.35
+    ],
+    [
+      "pop",
+      "feeds.c1",
+      0.4
+    ],
+    [
+      "tock",
+      "feeds.c1+1.01",
+      0.35
+    ],
+    [
+      "pop",
+      "feeds.c1+2",
+      0.4
+    ],
+    [
+      "pop",
+      "feeds.c2",
+      0.4
+    ],
+    [
+      "tick",
+      "feeds.c2+0.46",
+      0.35
+    ],
+    [
+      "whoosh",
+      "diapers-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "diapers.c1",
+      0.4
+    ],
+    [
+      "plop",
+      "diapers.c1+0.3",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c1+0.42",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c1+0.54",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c1+0.66",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c1+0.78",
+      0.35
+    ],
+    [
+      "pop",
+      "diapers.c2",
+      0.4
+    ],
+    [
+      "plop",
+      "diapers.c2+0.3",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c2+0.42",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c2+0.54",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c2+0.66",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c2+0.78",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c2+0.9",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c2+1.02",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c2+1.14",
+      0.35
+    ],
+    [
+      "plop",
+      "diapers.c2+1.26",
+      0.35
+    ],
+    [
+      "pop",
+      "diapers.c4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "weight-0.15",
+      0.3
+    ],
+    [
+      "scribble",
+      "weight.c0+0.42",
+      0.35
+    ],
+    [
+      "pop",
+      "weight.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "weight.c4",
+      0.4
+    ],
+    [
+      "pop",
+      "weight.c4+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "weight.c5",
+      0.4
+    ],
+    [
+      "whoosh",
+      "flags-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "flags.c0",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c0+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c1",
+      0.4
+    ],
+    [
+      "sparkle",
+      "flags.c1+0.3",
+      0.35
+    ],
+    [
+      "pop",
+      "flags.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c4",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c4+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c4+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c5",
+      0.4
+    ],
+    [
+      "whoosh",
+      "sources-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "sources.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+0.5",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+1",
+      0.4
+    ],
+    [
+      "ding",
+      "sources.c2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "pedia-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "pedia.c0",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c0+1.02",
+      0.2
+    ],
+    [
+      "bubble",
+      "pedia.c0+2.62",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+0.9",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1+1.2",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+2.5",
+      0.2
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ],
+    [
+      "scribble",
+      "cta.c0+1.22",
+      0.35
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "sapatq",
+      "tag": "BUSOG BA?",
+      "ask": "Sapat ba ang *dede*?",
+      "checks": [
+        "🍼 Feeds",
+        "🧷 Diapers",
+        "⚖️ Timbang"
+      ],
+      "chip": "3 signs na pwedeng bantayan",
+      "chipAt": "c1",
+      "captions": [
+        "Sapat ba ang dede ni baby? Paano mo malalaman?",
+        "May three signs na pwede mong bantayan: feeds, diapers at timbang."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "sapatpov",
+      "name": "Kyra",
+      "chip": "Busog na ba siya?",
+      "chipAt": "c0+1.2",
+      "stop": "Research muna",
+      "stopAt": "c1",
+      "captions": [
+        "Nung first week ni Kyra, every feed, pareho lagi ang tanong ko.",
+        "Busog na ba siya? Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "cues",
+      "type": "sapatcue",
+      "title": "Sign 1: *feeds*",
+      "cues": [
+        {
+          "icon": "hand",
+          "text": "Kamay sa bibig",
+          "at": "c1"
+        },
+        {
+          "icon": "turn",
+          "text": "Lumilingon sa dede o bote",
+          "at": "c1+1.3"
+        },
+        {
+          "icon": "lips",
+          "text": "Nagla-lick ng lips",
+          "at": "c2"
+        },
+        {
+          "icon": "fist",
+          "text": "Nakakuyom ang kamay",
+          "at": "c2+1.3"
+        }
+      ],
+      "late": "Iyak = madalas late sign na",
+      "lateAt": "c3",
+      "full": [
+        "Sarado ang bibig",
+        "Umiiwas",
+        "Relaxed na kamay"
+      ],
+      "fullAt": "c4",
+      "src": "CDC",
+      "captions": [
+        "Sign one: ang feeds. Bago pa umiyak, nagsasabi na si baby na gutom siya.",
+        "Kamay sa bibig, lumilingon sa dede o bote,",
+        "nagla-lick ng lips, o nakakuyom ang kamay.",
+        "Ayon sa CDC, ang iyak ay often a late sign na ng gutom.",
+        "Pag busog na, sinasara niya ang bibig, umiiwas, at relaxed na ang kamay."
+      ]
+    },
+    {
+      "id": "feeds",
+      "type": "sapatfeed",
+      "title": "Ilang *feeds* a day?",
+      "big": "8–12",
+      "rows": [
+        {
+          "icon": "clock",
+          "text": "8–12 feeds kada 24 hours",
+          "at": "c1"
+        },
+        {
+          "icon": "moon",
+          "text": "Every 1–3 hours, pati gabi",
+          "at": "c1+2"
+        },
+        {
+          "icon": "ear",
+          "text": "Naririnig siyang lumulunok",
+          "at": "c2"
+        }
+      ],
+      "src": "CDC · AAP · NHS",
+      "captions": [
+        "Sa breastfed newborn, normal ang eight to twelve feeds in twenty-four hours,",
+        {
+          "say": "sabi ng CDC at AAP. Minsan every one to three hours, pati sa /ɡɐˈbi/.",
+          "show": "sabi ng CDC at AAP. Minsan every one to three hours, pati sa gabi."
+        },
+        "At nakikita at naririnig mo siyang lumulunok habang dumedede."
+      ]
+    },
+    {
+      "id": "diapers",
+      "type": "sapatdiaper",
+      "title": "Sign 2: *diapers*",
+      "days": [
+        {
+          "label": "Day 1–2",
+          "wet": 2,
+          "poop": 1,
+          "extra": 1,
+          "note": "2–3 wet sa 48 hrs",
+          "at": "c1"
+        },
+        {
+          "label": "Day 5+",
+          "wet": 6,
+          "poop": 3,
+          "goal": true,
+          "note": "6+ wet · 3+ pupu",
+          "at": "c2"
+        }
+      ],
+      "pee": "Maputla o halos walang kulay",
+      "peeAt": "c4",
+      "src": "NHS · CDC · AAP",
+      "captions": [
+        "Sign two: bilangin ang diapers.",
+        "Sa first two days, two or three wet diapers lang. Normal 'yan.",
+        "Pero by day five, dapat six or more wet diapers na kada araw,",
+        "at kahit three na pupu kada araw.",
+        "Ang ihi, maputla o halos walang kulay, sabi ng AAP.",
+        "At ang pupu, nagiging yellow within the first week."
+      ]
+    },
+    {
+      "id": "weight",
+      "type": "sapatweigh",
+      "title": "Sign 3: *timbang*",
+      "dip": "max 8–10%",
+      "flag": "Day 10–14",
+      "flagAt": "c4",
+      "rows": [
+        {
+          "icon": "dip",
+          "text": "Normal pumayat nang kaunti",
+          "at": "c2"
+        },
+        {
+          "icon": "flag",
+          "text": "Balik sa birth weight: day 10–14",
+          "at": "c4+0.6"
+        },
+        {
+          "icon": "steth",
+          "text": "Checkup within 48 hrs pag-uwi",
+          "at": "c5"
+        }
+      ],
+      "src": "AAP · CDC",
+      "captions": [
+        "Sign three: ang timbang.",
+        "Normal na pumayat nang kaunti si baby sa first few days.",
+        "Sabi ng AAP, ang bawas ay hindi dapat lumampas",
+        "sa eight to ten percent ng birth weight.",
+        "At sabi ng CDC, balik na dapat siya sa birth weight by day ten to fourteen.",
+        "Kaya ang first checkup, within forty-eight hours pag-uwi galing ospital."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "sapattiers",
+      "title": "Kailan *tatawag?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "chat",
+              "text": "May tanong sa dede? Itanong early",
+              "at": "c0+0.3"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "diaper",
+              "text": "Day 5: kulang sa 6 wet o 3 pupu",
+              "at": "c1+0.3"
+            },
+            {
+              "icon": "scale",
+              "text": "Pumapayat pa rin after day 5",
+              "at": "c2"
+            },
+            {
+              "icon": "bottle",
+              "text": "Kulang sa 8 feeds, most days",
+              "at": "c3"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA O ER, NGAYON NA",
+          "tone": "er",
+          "at": "c4",
+          "rows": [
+            {
+              "icon": "drymouth",
+              "text": "Tuyong bibig, kaunting luha",
+              "at": "c4+0.3"
+            },
+            {
+              "icon": "spot",
+              "text": "Lubog ang bunbunan",
+              "at": "c4+1.6"
+            },
+            {
+              "icon": "sleepy",
+              "text": "Sobrang antok, 1–2 ihi a day",
+              "at": "c5"
+            }
+          ]
+        }
+      ],
+      "src": "NHS · CDC · AAP HealthyChildren.org",
+      "captions": [
+        "May tanong sa pagpapadede? Magtanong early kay pedia.",
+        "By day five, kulang sa six wet diapers o three na pupu?",
+        "Pumapayat pa rin after day five,",
+        "o kulang sa eight feeds a day, most days? Pedia agad.",
+        "Tuyong bibig, kaunting luha, o lubog ang bunbunan?",
+        "Sobrang antok, o one or two times lang umiihi in a day?",
+        {
+          "say": "Pedia o E R, ngayon na.",
+          "show": "Pedia o ER, ngayon na."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sapatrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "CDC",
+          "sub": "cdc.gov",
+          "at": "c1"
+        },
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "CDC, AAP, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "sapatcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-26",
+    "sources": [
+      {
+        "title": "CDC: Newborn Breastfeeding Basics",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/breastfeeding/newborn-basics.html"
+      },
+      {
+        "title": "CDC: Signs Your Child Is Hungry or Full",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/mealtime/signs-your-child-is-hungry-or-full.html"
+      },
+      {
+        "title": "AAP HealthyChildren.org: How to Tell if Baby is Getting Enough Milk",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-to-Tell-if-Baby-is-Getting-Enough-Milk.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Dehydration",
+        "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Dehydration.aspx"
+      },
+      {
+        "title": "NHS: Breastfeeding, is my baby getting enough milk?",
+        "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/"
+      }
+    ],
+    "claims": [
+      "1. Hunger signs from birth to five months: hands to mouth, turns head toward the breast or bottle, puckers, smacks or licks lips, clenched hands [CDC Signs Your Child Is Hungry or Full: \"Puts their hands to their mouth.\" \"Turns their head toward your breast or the bottle.\" \"Puckers, smacks, or licks lips.\" \"Has clenched hands.\"]",
+      "2. Crying is often a late sign of hunger [CDC: \"Crying is often a late sign of hunger.\"]",
+      "3. Fullness signs: closes mouth, turns head away, relaxes hands [CDC: \"Close their mouth.\" \"Turn their head away from your breast or the bottle.\" \"Relax their hands.\"]",
+      "4. A breastfed newborn feeds about 8 to 12 times in 24 hours [CDC Newborn Breastfeeding Basics: \"Your baby is breastfeeding often, 8-12 times per day (24 hours).\"; AAP: \"Nursing 8 to 12 times in 24 hours\"]",
+      "5. May want to eat every 1 to 3 hours, including at night [CDC: \"Your baby may want to eat as often as every 1 to 3 hours, including during the night.\"]",
+      "6. You can see and hear baby swallowing [CDC: \"You can see and hear your baby swallowing while breastfeeding.\"; NHS: \"You can hear and see your baby swallowing.\"]",
+      "7. In the first two days, only 2 or 3 wet diapers is normal [NHS: \"In the first 48 hours, your baby is likely to have only 2 or 3 wet nappies.\"]",
+      "8. By day five: six or more wet diapers and at least three poops a day (three follows CDC and AAP, more cautious than NHS's two) [NHS: \"From day 5 onwards ... at least 6 heavy, wet nappies every 24 hours.\" \"From the fourth day, they should do at least 2 soft, yellow poos ... every day\"; AAP: \"6 or more wet diapers per day\", stools \"at least 3 to 4\"; CDC sign of not getting enough: \"fewer than 3 poops and fewer than 6 pees per day by 5 days old\"]",
+      "9. Urine pale or nearly colorless [AAP: wet diapers by 5-7 days \"with pale or nearly colorless urine\"]",
+      "10. Poop turns yellow within the first week [CDC: stool color changes from black or dark green to yellow in the first week; AAP days 1-2 dark tarry stools, by 5-7 days yellow]",
+      "11. Losing some weight in the first few days is normal [NHS: some early weight loss is normal; CDC: some weight loss in the first week is normal for breastfed babies]",
+      "12. No more than 8 to 10 percent of birth weight [AAP: \"Lose no more than 8%-10% of their birth weight in the first few days after birth\"]",
+      "13. Back to birth weight by day 10 to 14 [CDC: \"they should be back to their birth weight by day 10 to 14 of life\"]",
+      "14. First checkup no more than 48 hours after leaving the hospital, where a weight check shows whether baby is getting enough [AAP: schedule the first checkup no more than 48 hours after hospital discharge; a weight check can show whether the baby is getting enough milk]",
+      "15. Questions about breastfeeding: ask for help early (shown as kausapin si pedia) [NHS: \"If you have concerns about how much milk your baby is getting, it's important to ask for help early.\" \"Speak to your midwife, health visitor or a breastfeeding specialist.\"]",
+      "16. Fewer than six wet diapers or three poops by day five, still losing weight after day five, or fewer than eight feeds a day most days: speak to the provider right away (pedia agad) [CDC signs your baby might not be getting enough: \"Your baby continues to lose weight after day 5.\" \"fewer than 3 poops and fewer than 6 pees per day by 5 days old\" \"breastfeeding fewer than 8 times per day (24 hours) most days\"; \"Speak to your baby's health care provider right away if you are worried ... that they are not getting enough to eat\"]",
+      "17. Dehydration signs (dry mouth, fewer tears, sunken soft spot; severe: excessively sleepy, urinates only one to two times a day): notify the pediatrician immediately (shown as pedia o ER, ngayon na, more cautious) [AAP Dehydration: \"Parched, dry mouth\", \"Fewer tears when crying\", \"Sunken soft spot of the head in an infant or toddler\", severe: \"Excessively sleepy\", \"Urinates only one to two times per day\"; \"notify the pediatrician immediately if any of them develop\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-26",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode fetched all five sources (CDC Newborn Breastfeeding Basics; CDC Signs Your Child Is Hungry or Full; AAP HealthyChildren.org How to Tell if Baby is Getting Enough Milk; AAP HealthyChildren.org Dehydration; NHS Breastfeeding: is my baby getting enough milk?) and checked every narration line, on-screen text, src chip, the thumbnail, the post caption and all 17 claims: all supported; both red-flag tiers at least as cautious as the sources (CDC 'right away' = pedia agad; AAP 'notify the pediatrician immediately' shown as pedia o ER, ngayon na). Required fixes applied: (1) 'iisa' (a Tagalog number) replaced with 'pareho lagi ang tanong ko'; (2) 'gabi' (night) now carries inline IPA /ɡɐˈbi/ so it isn't read as taro; (3) late-sign card keeps CDC's 'often': 'Iyak = madalas late sign na'; (4) diaper counts now say 'kada araw' and the 'at at least' line was split; (5) weight line now says 'ang bawas ay hindi dapat lumampas' (the loss, not the weight); (6) the feeds red flag now says 'most days' on card and narration, matching CDC. Suggestions applied: claim 8 quotes NHS's poo count accurately (the episode keeps CDC/AAP's more cautious three); day 1-2 note '2–3 wet sa 48 hrs'; ER row 'Sobrang antok, 1–2 ihi a day'. Script check passed: ~50/50 Taglish, numbers spoken in English, no spoken web address, siya/niya for Kyra, stress words checked, the disclaimer once, the comment ask then 'Follow the diary.', no medicines, doses, fever numbers, treatments or fear-bait."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

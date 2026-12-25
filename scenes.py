@@ -53,6 +53,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
+               "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
                "paligoq", "pawisdad", "tubweek", "toptail", "elbowdip", "handstay", "tubtiers", "bubblerefs", "towelcard",
                "tsupq", "tsupcry", "tsupwhen", "tsupnap", "tsupfeed", "honeyx", "tsupsafe", "tsuptiers", "tsuprefs", "tsupcard",
                "kukoq", "kukonap", "wavehand", "trimtools", "naptrim", "tippress", "nailcal", "nailtiers", "clipperrefs", "kukocard",
@@ -387,6 +388,15 @@ REQUIRED = {
     "dilatiers": ["groups"],
     "dilarefs": ["refs", "checked"],
     "dilacard": ["tag", "lines"],
+    "sapatq": ["ask", "checks"],
+    "sapatpov": ["name"],
+    "sapatcue": ["cues"],
+    "sapatfeed": ["rows"],
+    "sapatdiaper": ["days"],
+    "sapatweigh": ["rows"],
+    "sapattiers": ["groups"],
+    "sapatrefs": ["refs", "checked"],
+    "sapatcard": ["tag", "lines"],
     "paligoq": ["ask", "tiles"],
     "pawisdad": ["name"],
     "tubweek": ["label"],
@@ -1026,6 +1036,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "dilatiers.title": 30, "dilatiers.groups": (1, 3), "dilatiers.label": 22, "dilatiers.rows": (1, 3), "dilatiers.text": 34, "dilatiers.src": 46,
     "dilarefs.headline": 30, "dilarefs.refs": (1, 4), "dilarefs.name": 18, "dilarefs.sub": 20, "dilarefs.chip": 28,
     "dilacard.tag": 20, "dilacard.lines": (1, 3), "dilacard.line": 52,
+    "sapatq.tag": 12, "sapatq.ask": 24, "sapatq.checks": (3, 3), "sapatq.check": 12, "sapatq.chip": 30,
+    "sapatpov.name": 12, "sapatpov.chip": 28, "sapatpov.stop": 28,
+    "sapatcue.title": 26, "sapatcue.cues": (1, 4), "sapatcue.text": 26, "sapatcue.late": 30, "sapatcue.full": (1, 3), "sapatcue.chip": 18, "sapatcue.src": 40,
+    "sapatfeed.title": 26, "sapatfeed.big": 10, "sapatfeed.rows": (1, 3), "sapatfeed.text": 30, "sapatfeed.src": 40,
+    "sapatdiaper.title": 26, "sapatdiaper.days": (2, 3), "sapatdiaper.label": 10, "sapatdiaper.note": 18, "sapatdiaper.pee": 30, "sapatdiaper.src": 40,
+    "sapatweigh.title": 26, "sapatweigh.dip": 12, "sapatweigh.flag": 12, "sapatweigh.rows": (1, 3), "sapatweigh.text": 32, "sapatweigh.src": 40,
+    "sapattiers.title": 30, "sapattiers.groups": (1, 3), "sapattiers.label": 22, "sapattiers.rows": (1, 3), "sapattiers.text": 34, "sapattiers.src": 46,
+    "sapatrefs.headline": 30, "sapatrefs.refs": (1, 4), "sapatrefs.name": 18, "sapatrefs.sub": 20, "sapatrefs.chip": 28,
+    "sapatcard.tag": 20, "sapatcard.lines": (1, 3), "sapatcard.line": 52,
     "paligoq.tag": 12, "paligoq.ask": 24, "paligoq.tiles": (3, 3), "paligoq.tile": 4, "paligoq.chip": 30,
     "pawisdad.name": 12, "pawisdad.chip": 28, "pawisdad.stop": 28,
     "tubweek.title": 24, "tubweek.label": 26, "tubweek.note": 32, "tubweek.src": 40,
@@ -6438,6 +6457,110 @@ def check_dilacard(scene, c):
     _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #32 (ep232, sapat ba ang dede / is baby getting enough milk): sapatq, sapatpov, sapatcue, sapatfeed, sapatdiaper, sapatweigh, sapattiers, sapatrefs, sapatcard ----------
+SAPATCUE_ICONS = ("hand", "turn", "lips", "fist")
+SAPATFEED_ICONS = ("clock", "moon", "ear")
+SAPATWEIGH_ICONS = ("dip", "flag", "steth")
+SAPATTIERS_ICONS = ("chat", "diaper", "scale", "bottle", "drymouth", "spot", "sleepy")
+
+
+def _sp_int(c, d, key, where, low, high):
+    v = d.get(key, 0)
+    if not (isinstance(v, int) and not isinstance(v, bool) and low <= v <= high):
+        c.error(f"{where}{key}", f"must be a whole number from {low} to {high}")
+        return 0
+    return v
+
+
+def check_sapatq(scene, c):
+    """Hook: a tag, the ask, a hungry baby girl (bow, round open mouth) beside a tall milk gauge that fills (0.4-1.2 s) under a bobbing "?"; three check tags drop in (0.6, 0.9, 1.2 s); a chip at chipAt."""
+    _ka_texts(scene, c, "sapatq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["sapatq.ask"])
+    for i, x in enumerate(c.entries(scene, "checks", "", LIMITS["sapatq.checks"])):
+        if not isinstance(x, str) or not x.strip() or len(x) > LIMITS["sapatq.check"]:
+            c.error(f"checks[{i}]", f"must be a short tag (up to {LIMITS['sapatq.check']} characters)")
+
+
+def check_sapatpov(scene, c):
+    """The dad moment at night: a window with a moon, a wall clock at 3 AM whose minute hand turns, a dad (man) rocking the baby girl (bow); a thought bubble's dots drop in before chipAt; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["sapatpov.name"])
+    _ka_texts(scene, c, "sapatpov", ("chip", "stop"))
+
+
+def check_sapatcue(scene, c):
+    """Hunger cues: a 2x2 grid of tiles with a moving doodle (hand, turn, lips, fist) at their beats; a red late-sign banner at lateAt; a dashed fullness strip with chips at fullAt; a source line."""
+    _ka_texts(scene, c, "sapatcue", ("title", "late", "src"))
+    _tq_rows(scene, c, "cues", "sapatcue", icons=SAPATCUE_ICONS)
+    if "full" in scene:
+        for i, x in enumerate(c.entries(scene, "full", "", LIMITS["sapatcue.full"])):
+            if not isinstance(x, str) or not x.strip() or len(x) > LIMITS["sapatcue.chip"]:
+                c.error(f"full[{i}]", f"must be a short chip (up to {LIMITS['sapatcue.chip']} characters)")
+
+
+def check_sapatfeed(scene, c):
+    """Feeds a day: a twenty-four-hour dial, ten milk drops drop onto the rim (0.5 s, 0.15 s apart), a hand sweeps from 2.2 s, the big count pops at 2.1 s; rows with a moving icon (clock, moon, ear) at their beats; a source line."""
+    _ka_texts(scene, c, "sapatfeed", ("title", "big", "src"))
+    _tq_rows(scene, c, "rows", "sapatfeed", icons=SAPATFEED_ICONS)
+
+
+def check_sapatdiaper(scene, c):
+    """Diaper count: two or three day columns; up to six wet diapers (a blue drop) in two rows, then poops (dark, or yellow on a goal column) drop in 0.12 s apart, dashed ones are a maybe (extra); a note per column; a pale-pee chip at peeAt; a source line."""
+    _ka_texts(scene, c, "sapatdiaper", ("title", "pee", "src"))
+    for i, d in enumerate(c.entries(scene, "days", "", LIMITS["sapatdiaper.days"])):
+        if not isinstance(d, dict):
+            c.error(f"days[{i}]", 'must be an object like {"label": "Day 5+", "wet": 6, "poop": 3, "goal": true, "note": "...", "at": "c1"}')
+            continue
+        c.text(d, "label", f"days[{i}].", LIMITS["sapatdiaper.label"])
+        c.text(d, "note", f"days[{i}].", LIMITS["sapatdiaper.note"], required=False)
+        ex = _sp_int(c, d, "extra", f"days[{i}].", 0, 2)
+        _sp_int(c, d, "wet", f"days[{i}].", 0, 6 - ex)
+        _sp_int(c, d, "poop", f"days[{i}].", 0, 4 - ex)
+        if "goal" in d and not isinstance(d["goal"], bool):
+            c.error(f"days[{i}].goal", "must be true or false")
+
+
+def check_sapatweigh(scene, c):
+    """Weight: a baby girl (bow) on a baby scale beside a chart; a dashed birth-weight line, a curve that draws (0.6 s for 1.2 s), dips (the dip label) and climbs back; a flag drops at flagAt with its label; rows with a moving icon (dip, flag, steth); a source line."""
+    _ka_texts(scene, c, "sapatweigh", ("title", "dip", "flag", "src"))
+    _tq_rows(scene, c, "rows", "sapatweigh", icons=SAPATWEIGH_ICONS)
+
+
+def check_sapattiers(scene, c):
+    """When to get help: one to three ticket cards with a coloured header and a punched hole (talk teal, now amber, er red) and rows with a square icon badge that tilts (chat, diaper, scale, bottle, drymouth, spot, sleepy); a source line."""
+    _ka_texts(scene, c, "sapattiers", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["sapattiers.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "now", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["sapattiers.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["sapattiers.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in SAPATTIERS_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(SAPATTIERS_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["sapattiers.text"])
+
+
+def check_sapatrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that rise at their beats with a little bottle number badge that tips; a chip at chipAt."""
+    _ka_texts(scene, c, "sapatrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["sapatrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "CDC", "sub": "cdc.gov", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["sapatrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["sapatrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_sapatcard(scene, c):
+    """The closing teal card; under it a mom (woman) holds the sleeping baby girl (bow) beside a dad (man), hearts float up."""
+    c.text(scene, "tag", "", LIMITS["sapatcard.tag"])
+    _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #29 (ep229, paligo / how often and how to bathe a baby): paligoq, pawisdad, tubweek, toptail, elbowdip, handstay, tubtiers, bubblerefs, towelcard ----------
 TOPTAIL_SPOTS = ("face", "neck", "hands", "bottom")
 ELBOWDIP_ICONS = ("tap", "elbow", "soap", "towel")
@@ -6874,6 +6997,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "sapatq": check_sapatq, "sapatpov": check_sapatpov, "sapatcue": check_sapatcue, "sapatfeed": check_sapatfeed, "sapatdiaper": check_sapatdiaper, "sapatweigh": check_sapatweigh, "sapattiers": check_sapattiers, "sapatrefs": check_sapatrefs, "sapatcard": check_sapatcard,
           "paligoq": check_paligoq, "pawisdad": check_pawisdad, "tubweek": check_tubweek, "toptail": check_toptail, "elbowdip": check_elbowdip, "handstay": check_handstay, "tubtiers": check_tubtiers, "bubblerefs": check_bubblerefs, "towelcard": check_towelcard,
           "tsupq": check_tsupq, "tsupcry": check_tsupcry, "tsupwhen": check_tsupwhen, "tsupnap": check_tsupnap, "tsupfeed": check_tsupfeed, "honeyx": check_honeyx, "tsupsafe": check_tsupsafe, "tsuptiers": check_tsuptiers, "tsuprefs": check_tsuprefs, "tsupcard": check_tsupcard,
           "tihayaq": check_tihayaq, "cribnight": check_cribnight, "posecards": check_posecards, "pipeslide": check_pipeslide, "barecrib": check_barecrib, "roomnear": check_roomnear, "rollboth": check_rollboth, "sleeptiers": check_sleeptiers, "moonrefs": check_moonrefs, "tihayacard": check_tihayacard,
