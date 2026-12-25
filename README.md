@@ -630,6 +630,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep227 (Dad Lesson #27, Myth or fact? dalawang language kay baby) | `wikaq`, `wikawhy`, `wikacheck`, `wikawords`, `wikastamp`, `wikatalk`, `wikatier`, `wikarefs`, `wikacard` |
 | ep228 (Dad Lesson #28, tsupon / pacifier rules) | `tsupq`, `tsupcry`, `tsupwhen`, `tsupnap`, `tsupfeed`, `honeyx`, `tsupsafe`, `tsuptiers`, `tsuprefs`, `tsupcard` |
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
+| ep230 (Dad Lesson #30, Myth or fact? bawal halikan si baby) | `halikq`, `halikwhy`, `halikcheck`, `halikheal`, `halikstamp`, `halikdo`, `haliktier`, `halikrefs`, `halikcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
 Every item below takes an optional `at` beat; without one the items spread across the scene.
@@ -5430,6 +5431,117 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 <!-- /ep223 components -->
 
 <!-- ep224 components -->
+#### `halikq`: the belief hook: a tag, the belief as a question; a Christmas room with a swinging parol, a mom (woman) holding the swaddled baby girl (bow), a tita (woman) and a tito (man) leaning in with puckered lips while kiss marks bob toward her; two empty gift-tag MYTH / FACT labels swing in (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22, optional. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `optsAt` | Beat when the empty MYTH / FACT gift tags swing in. Never shows the verdict. |
+
+```json
+{"id": "hook", "type": "halikq", "tag": "SABI NG MATATANDA", "ask": "Bawal *halikan* si baby?", "optsAt": "c1", "captions": [{"say": "\"Huwag basta halikan si baby, baka mahawa!\"", "show": "\"Huwag basta halikan si baby, baka mahawa!\""}, "Ngayong Pasko, lahat gustong humalik kay baby. Myth or fact?"]}
+```
+
+#### `halikwhy`: why people say it: two panels, the baby girl in a ring of four visitors' faces that lean in by turns, and a tiny swaddled newborn asleep (breathing, a floating z) beside a big adult hand; a note (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | Exactly 2 `{"text" (up to 24), "at"}`: panel 1 the visitors, panel 2 the newborn. |
+| `note` | Up to 30, optional; `noteAt` beat. |
+
+```json
+{"id": "why", "type": "halikwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Ang daming bisita", "at": "c1"}, {"text": "Ang liit pa niya", "at": "c2"}], "note": "Pero totoo ba?", "noteAt": "c2+1.2", "captions": ["Gets ko why sinasabi 'to ni Lola.", "Tuwing Pasko, ang daming bisita na gustong humalik.", "At ang liit pa ni baby, kaya parang ang dali niyang mahawa."]}
+```
+
+#### `halikcheck`: what the sources say: a whole sitting baby girl, dashed lines to a round inset of a tita's whole face with a small cold sore at the corner of her lips and drifting virus dots; labels outside with leader lines; rows with a source chip; an empty verdict box (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, optional. |
+| `rows` | 1 to 4 `{"src" (up to 12), "text" (up to 30), "at"}`. |
+| `blank` | Up to 20, optional; `blankAt` beat. |
+
+```json
+{"id": "check", "type": "halikcheck", "title": "Sabi ng *research*", "rows": [{"src": "NHS", "text": "Cold sore: naipapasa sa kiss", "at": "c0+1"}, {"src": "AAP", "text": "Delikado under 6 months", "at": "c2"}], "blank": "Verdict: ?", "blankAt": "c3+1.2", "captions": ["Sabi ng NHS, ang virus ng cold sore, herpes simplex,", "pwedeng maipasa kay baby kapag hinalikan siya ng may cold sore.", "Sabi ng AAP, delikado 'to sa babies under six months, lalo na sa newborns.", "Pinakadelikado daw sa first six weeks, sabi ng NHS."]}
+```
+
+#### `halikheal`: when a cold sore spreads: three round stage badges (whole faces: tingle, paltos, gumaling) on a dashed track; at `fillAt` a red NAKAKAHAWA bar fills across all three over 1.6 s; stage names, a label, a note, a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `steps` | Exactly 3 stage names, up to 10 each. `fillAt` beat. |
+| `label` | Up to 34, `*teal*` markup; shows when the bar is full. |
+| `note` | Up to 36, optional; `noteAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "heal", "type": "halikheal", "title": "Kailan *nakakahawa?*", "steps": ["Tingle", "Paltos", "Gumaling"], "fillAt": "c1", "label": "Mula tingle *hanggang gumaling*", "note": "Kakagaling lang? No kiss pa rin", "noteAt": "c3", "src": "NHS", "captions": ["Kailan nakakahawa ang cold sore?", "Sabi ng NHS, mula sa unang tingle, bago pa lumabas ang paltos,", "hanggang tuluyang gumaling ang sore.", "At kung nagka-cold sore ka recently, huwag pa ring halikan si baby."]}
+```
+
+#### `halikstamp`: the verdict: two Christmas gift boxes, MYTH and FACT, shake in turn every 0.5 s until `stampAt`, then both lids pop off with confetti and a round stamp lands; a label and a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 26. |
+| `verdict` | `MYTH` or `FACT`; `stampAt` beat. |
+| `label` | Up to 60, optional; `labelAt` beat. |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "verdict", "type": "halikstamp", "ask": "Bawal nga bang *humalik?*", "verdict": "FACT", "stampAt": "c1", "label": "Lalo na kung *may cold sore*", "labelAt": "c2", "src": "NHS · AAP", "captions": ["So, totoo bang huwag basta halikan si baby?", "Fact!", "Lalo na kung may cold sore ka, o kakagaling lang."]}
+```
+
+#### `halikdo`: what to do: a dad (man) holds the swaddled baby girl while a tita (woman) a step away (a dashed line) blows a flying kiss whose heart floats over and stops short of her; rows with moving icons (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, optional. |
+| `rows` | 1 to 3 `{"icon", "text" (up to 32), "at"}`, icon `nokiss` (crossed-out lips), `hands` (hands with soap bubbles) or `cover` (a face with a little patch over a lip sore, a fingertip that stops short). |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "do", "type": "halikdo", "title": "Ano ang *gagawin?*", "rows": [{"icon": "nokiss", "text": "Cold sore? Walang kiss muna", "at": "c0+0.8"}, {"icon": "hands", "text": "Hugas kamay bago kargahin", "at": "c1"}, {"icon": "cover", "text": "Takpan ang sore, huwag hawakan", "at": "c2"}], "src": "NHS", "captions": ["Ano'ng gagawin? May cold sore? Walang kiss muna kay baby.", "Lahat, maghugas ng kamay bago kargahin si baby, sabi ng NHS.", "Takpan ang cold sore, at huwag itong hawakan."]}
+```
+
+#### `haliktier`: when to get help: one to three tier cards with a coloured top band and a little bow (`talk` teal, `now` amber, `er` red) and round icon badges (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, optional. |
+| `groups` | 1 to 3 `{"label" (up to 24), "tone", "at", "rows"}`; rows 1 to 3 `{"icon", "text" (up to 34), "at"}`, icon `blister` (small blisters on skin), `bottle` (a bottle pushed away), `sleepy` (a sleepy baby face) or `lungs` (a pale-blue baby face with breath lines). |
+| `src` | Up to 40, optional. |
+
+```json
+{"id": "flags", "type": "haliktier", "title": "Kailan *magpapatingin?*", "groups": [{"label": "PEDIA AGAD", "tone": "now", "at": "c0", "rows": [{"icon": "blister", "text": "Paltos o sores: balat, mata, bibig", "at": "c0+0.3"}, {"icon": "bottle", "text": "Lagnat, mahina dumede, iritable", "at": "c1"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c4", "rows": [{"icon": "sleepy", "text": "Lupaypay o mahirap gisingin", "at": "c4+0.3"}, {"icon": "lungs", "text": "Hirap huminga o nangangasul", "at": "c5"}]}], "src": "NHS · AAP", "captions": ["May paltos o sores sa balat, mata, o bibig?", "May lagnat, mahina dumede, o iritable at ayaw kumalma? Pedia agad.", "Madalas walang paltos, sabi ng NHS,", "kaya bantayan ang buong itsura niya.", "Lupaypay, mahirap gisingin, nag-seizure, o iyak nang iyak na hindi mapatahan?", "Hirap huminga, o nangangasul ang dila o balat? Emergency agad."]}
+```
+
+#### `halikrefs`: the sources: a headline, a checked tag, a string of twinkling Christmas lights, cards that drop in at their beats with a round ornament number badge (red and green in turn), a chip (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, optional. |
+| `checked` | Month the sources were checked, `MM/YYYY`. |
+| `refs` | 1 to 4 `{"name" (up to 18), "sub" (up to 22, optional), "at"}`. |
+| `chip` | Up to 28, optional; `chipAt` beat. |
+
+```json
+{"id": "sources", "type": "halikrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "Cold sores, herpes", "at": "c1+0.6"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP at NHS.", "Links nasa description."]}
+```
+
+#### `halikcard`: the closing teal card; under it a swinging parol, a mom (woman) holding the swaddled baby girl (bow) and a dad (man) sway; hearts and stars float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 `{"text" (up to 52), "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "halikcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
 #### `wikaq`: the belief hook: a tag, the belief as a question; a dad (man) and a mom (woman) either side of the baby girl (bow) in a bouncer, an English and a Tagalog speech bubble pop in turn while she looks from one to the other; two empty speech-bubble MYTH / FACT tags (Dad Lessons)
 
 | Field | Meaning |

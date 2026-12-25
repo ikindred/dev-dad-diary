@@ -1,0 +1,358 @@
+{
+  "number": 230,
+  "title": "Dad Lesson #30: Myth or fact? Bawal halikan si baby",
+  "series": "dl",
+  "seriesNumber": 30,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Bawal *halikan?*",
+    "note": "Myth or fact? · NHS, AAP"
+  },
+  "caption": "\"Huwag basta halikan si baby, baka mahawa!\" Myth or fact? Ngayong Pasko, hinanap ko ang sinasabi ng AAP at NHS: cold sore, kailan nakakahawa, ano ang gagawin, at kailan magpapatingin. 💛\n\nMay paltos o sores sa balat, mata o bibig, lagnat, hindi dumedede nang maayos, o iritable at ayaw kumalma? Pedia agad. Lupaypay, mahirap gisingin, nag-seizure, iyak nang iyak na hindi mapatahan, hirap huminga, o nangangasul ang dila o balat? Emergency agad.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Herpes Simplex Virus (Cold Sores): https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Herpes-Simplex-Virus-Cold-Sores.aspx\n- NHS, Neonatal herpes: https://www.nhs.uk/conditions/neonatal-herpes/\n- NHS, Cold sores: https://www.nhs.uk/conditions/cold-sores/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["ding", "why.c2+1.2", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c0+1", 0.4],
+    ["pop", "check.c2", 0.4],
+    ["pop", "check.c3+1.2", 0.4],
+    ["whoosh", "heal-0.15", 0.3],
+    ["pop", "heal.c1", 0.4],
+    ["ding", "heal.c3", 0.3],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["tick", "verdict.c0+2.32", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.8", 0.4],
+    ["bubble", "do.c0+2.42", 0.2],
+    ["pop", "do.c1", 0.4],
+    ["bubble", "do.c1+0.25", 0.2],
+    ["bubble", "do.c1+1.85", 0.2],
+    ["bubble", "do.c1+3.45", 0.2],
+    ["pop", "do.c2", 0.4],
+    ["bubble", "do.c2+1.08", 0.2],
+    ["bubble", "do.c2+2.68", 0.2],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.3", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["pop", "flags.c4+0.3", 0.4],
+    ["pop", "flags.c5", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-25",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Herpes Simplex Virus (Cold Sores)",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Herpes-Simplex-Virus-Cold-Sores.aspx"
+      },
+      {
+        "title": "NHS: Neonatal herpes (herpes in a baby)",
+        "url": "https://www.nhs.uk/conditions/neonatal-herpes/"
+      },
+      {
+        "title": "NHS: Cold sores",
+        "url": "https://www.nhs.uk/conditions/cold-sores/"
+      }
+    ],
+    "claims": [
+      "1. The cold sore virus (herpes simplex) can be passed to a baby when someone with a cold sore kisses her [NHS neonatal herpes: 'The herpes simplex virus can be passed to a baby through a cold sore if a person has a cold sore and kisses the baby.'; NHS cold sores: 'Kissing a baby if you have a cold sore can lead to neonatal herpes, which is very dangerous to newborn babies.'; AAP: 'Parents or relatives with active cold sores should be especially careful not to kiss babies.']. The 'why people say it' beat only describes many visitors at Christmas and a tiny baby; elders are not mocked",
+      "2. HSV is dangerous to babies under six months, especially newborns [AAP: 'HSV is dangerous to babies under 6 months of age, especially newborns within the first few months of life.']",
+      "3. Babies are thought to be most at risk in the first six weeks after birth [NHS neonatal herpes: 'It is thought that your baby can be most at risk of getting a herpes infection in the first 6 weeks after birth.']",
+      "4. A cold sore is contagious from the first tingling, before the sore shows, until it has completely healed [NHS cold sores: 'Cold sores are contagious from the moment you first feel tingling or other signs of a cold sore coming on to when the cold sore has completely healed.']",
+      "5. People with a recent cold sore should still not kiss the baby [NHS neonatal herpes: 'People with a current cold sore, or a recent history of cold sores, should not kiss your baby.']",
+      "6. Verdict FACT: don't just kiss a baby, above all with a current or recent cold sore [claims 1 to 5; NHS neonatal herpes: 'Everyone should wash their hands before handling your baby.']",
+      "7. With a cold sore: no kisses for the baby; cover the sore and don't touch it [NHS neonatal herpes: 'should not kiss your baby'; 'cover up any cold sores, lesions or signs of a herpes infection anywhere on your body to avoid passing on the virus'; NHS cold sores: 'do not touch your cold sore (apart from applying antiviral cream) – and if you do wash your hands before and after']. No treatments are named",
+      "8. Everyone washes their hands before holding the baby [NHS neonatal herpes: 'Everyone should wash their hands before handling your baby.']",
+      "9. Pedia agad: sores or a rash on the skin, eyes or inside the mouth; fever; not feeding as well as usual; irritable and won't settle [NHS neonatal herpes, call a GP or NHS 111 straight away if the baby: 'is irritable and will not settle', 'is not feeding as well as usual', 'has a high temperature (fever)', 'has a rash or sores on their skin, eyes and inside their mouth'; AAP: 'If your newborn develops a blister-like rash or fever'; 'If concerning skin lesions occur, contact your pediatrician.']. No fever number is given",
+      "10. Often there are no blisters, so watch how the whole baby is [NHS neonatal herpes: 'Very often the baby will not have any specific herpes symptoms, such as a rash or blisters.']",
+      "11. Emergency agad: floppy or lacking energy, hard to wake, a seizure, crying constantly and can't be soothed, trouble breathing, a blue tongue or skin [NHS neonatal herpes, call 999 if the baby: 'is lacking in energy (lethargic and listless)', 'is becoming floppy', 'is difficult to wake up from sleep', 'has a seizure (fit)', 'is crying constantly and you cannot soothe or distract them', 'is breathing rapidly, has difficulty breathing, or makes noises when breathing (grunting)', 'has a blue tongue or skin']",
+      "12. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-25",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode fetched the AAP HealthyChildren.org Herpes Simplex Virus (Cold Sores), NHS Neonatal herpes and NHS Cold sores pages on 2026-12-25 (stored copies dated 2026-12-23/24) and confirmed the cold-sore claims word for word: spread by kissing, dangerous under six months especially newborns, most at risk in the first six weeks, contagious from the first tingling until completely healed, no kisses with a current or recent cold sore, cover sores and don't touch them, everyone washes hands before handling the baby, very often no blisters. FACT verdict confirmed for cold sores. Fixes: 'iyak nang iyak na hindi mapatahan' moved from pedia agad to emergency agad (NHS lists it under 999) and the pedia-agad line now says 'mahina dumede, o iritable at ayaw kumalma' (NHS GP/111 straight away); 'Minsan' became 'Madalas' to match NHS 'very often'; the AAP quote in the pedia-agad claim is now verbatim. The CDC RSV page could not be loaded by the reviewer, so every CDC/RSV and 'kapag may sakit' claim was dropped (check row, do row, verdict label now 'Lalo na kung may cold sore', sources and caption). Applied suggestions: 'Pinakadelikado daw sa first six weeks'. Script check passed: numbers spoken as English words, no spoken URLs, siya/niya for the baby, Lola not mocked, disclaimer once, comment ask then 'Follow the diary.', verdict hidden in title, thumbnail, hook and caption's first line; no medicines, doses, fever numbers or treatments."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "halikq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Bawal *halikan* si baby?",
+      "optsAt": "c1",
+      "captions": [
+        {
+          "say": "\"Huwag basta halikan si baby, baka mahawa!\"",
+          "show": "\"Huwag basta halikan si baby, baka mahawa!\""
+        },
+        "Ngayong Pasko, lahat gustong humalik kay baby. Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "halikwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Ang daming bisita",
+          "at": "c1"
+        },
+        {
+          "text": "Ang liit pa niya",
+          "at": "c2"
+        }
+      ],
+      "note": "Pero totoo ba?",
+      "noteAt": "c2+1.2",
+      "captions": [
+        "Gets ko why sinasabi 'to ni Lola.",
+        "Tuwing Pasko, ang daming bisita na gustong humalik.",
+        "At ang liit pa ni baby, kaya parang ang dali niyang mahawa."
+      ]
+    },
+    {
+      "id": "check",
+      "type": "halikcheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "NHS",
+          "text": "Cold sore: naipapasa sa kiss",
+          "at": "c0+1"
+        },
+        {
+          "src": "AAP",
+          "text": "Delikado under 6 months",
+          "at": "c2"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c3+1.2",
+      "captions": [
+        "Sabi ng NHS, ang virus ng cold sore, herpes simplex,",
+        "pwedeng maipasa kay baby kapag hinalikan siya ng may cold sore.",
+        "Sabi ng AAP, delikado 'to sa babies under six months, lalo na sa newborns.",
+        "Pinakadelikado daw sa first six weeks, sabi ng NHS."
+      ]
+    },
+    {
+      "id": "heal",
+      "type": "halikheal",
+      "title": "Kailan *nakakahawa?*",
+      "steps": [
+        "Tingle",
+        "Paltos",
+        "Gumaling"
+      ],
+      "fillAt": "c1",
+      "label": "Mula tingle *hanggang gumaling*",
+      "note": "Kakagaling lang? No kiss pa rin",
+      "noteAt": "c3",
+      "src": "NHS",
+      "captions": [
+        "Kailan nakakahawa ang cold sore?",
+        "Sabi ng NHS, mula sa unang tingle, bago pa lumabas ang paltos,",
+        "hanggang tuluyang gumaling ang sore.",
+        "At kung nagka-cold sore ka recently, huwag pa ring halikan si baby."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "halikstamp",
+      "ask": "Bawal nga bang *humalik?*",
+      "verdict": "FACT",
+      "stampAt": "c1",
+      "label": "Lalo na kung *may cold sore*",
+      "labelAt": "c2",
+      "src": "NHS · AAP",
+      "captions": [
+        "So, totoo bang huwag basta halikan si baby?",
+        "Fact!",
+        "Lalo na kung may cold sore ka, o kakagaling lang."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "halikdo",
+      "title": "Ano ang *gagawin?*",
+      "rows": [
+        {
+          "icon": "nokiss",
+          "text": "Cold sore? Walang kiss muna",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "hands",
+          "text": "Hugas kamay bago kargahin",
+          "at": "c1"
+        },
+        {
+          "icon": "cover",
+          "text": "Takpan, huwag hawakan",
+          "at": "c2"
+        }
+      ],
+      "src": "NHS",
+      "captions": [
+        "Ano'ng gagawin? May cold sore? Walang kiss muna kay baby.",
+        "Lahat, maghugas ng kamay bago kargahin si baby, sabi ng NHS.",
+        "Takpan ang cold sore, at huwag itong hawakan."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "haliktier",
+      "title": "Kailan *magpapatingin?*",
+      "groups": [
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "blister",
+              "text": "Paltos o sores: balat, mata, bibig",
+              "at": "c0+0.3"
+            },
+            {
+              "icon": "bottle",
+              "text": "Lagnat, mahina dumede, iritable",
+              "at": "c1"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c4",
+          "rows": [
+            {
+              "icon": "sleepy",
+              "text": "Lupaypay o mahirap gisingin",
+              "at": "c4+0.3"
+            },
+            {
+              "icon": "lungs",
+              "text": "Hirap huminga o nangangasul",
+              "at": "c5"
+            }
+          ]
+        }
+      ],
+      "src": "NHS · AAP",
+      "captions": [
+        "May paltos o sores sa balat, mata, o bibig?",
+        "May lagnat, mahina dumede, o iritable at ayaw kumalma? Pedia agad.",
+        "Madalas walang paltos, sabi ng NHS,",
+        "kaya bantayan ang buong itsura niya.",
+        "Lupaypay, mahirap gisingin, nag-seizure, o iyak nang iyak na hindi mapatahan?",
+        "Hirap huminga, o nangangasul ang dila o balat? Emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "halikrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "Cold sores, herpes",
+          "at": "c1+0.6"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "halikcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Paano mo sinasabing \"no kiss muna\"?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Paano mo sinasabihan si Tita na \"no kiss muna\"? Comment mo.",
+          "show": "*Comment:* paano mo sinasabing \"no kiss muna\" kay Tita?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

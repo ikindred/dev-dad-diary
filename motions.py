@@ -1380,6 +1380,23 @@ SOUND_MOTIONS = {
     "tissuerefs": [],
     # eyecard: hearts float up from 1.2 s, every 1.6 s (BUILD.eyecard); the cotton dab is an idle loop
     "eyecard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #30 (ep230, Myth or fact? bawal halikan si baby): halikq, halikwhy, halikcheck, halikheal, halikstamp, halikdo, haliktier, halikrefs, halikcard ----
+    # halikq: the parol swings, the kiss marks bob, the gift tags swing: idle loops (no sound)
+    "halikq": [],
+    # halikwhy: the visitors lean in by turns and the newborn breathes: idle loops (no sound)
+    "halikwhy": [],
+    # halikcheck: the virus dots drift in the inset (idle loop, no sound)
+    "halikcheck": [],
+    # halikheal: the red 'nakakahawa' bar fills across the three stages from fillAt over 1.6 s (BUILD.halikheal)
+    "halikheal": [M("fill", "bar", lambda s, L: (num(s, "fillAt", L * 0.3), num(s, "fillAt", L * 0.3) + 1.6))],
+    # halikstamp: the MYTH / FACT gift boxes shake in turn every 0.5 s until the stamp (BUILD.halikstamp)
+    "halikstamp": [M("timer", "boxes", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # halikdo: the flying-kiss heart floats over from 1.0 s, every 1.6 s (BUILD.halikdo); the row icons are idle loops
+    "halikdo": [M("float", "heart", lambda s, L: _loop(1.0, L, 1.6))],
+    "haliktier": [],
+    "halikrefs": [],
+    # halikcard: hearts and stars float up from 1.2 s, every 1.6 s (BUILD.halikcard)
+    "halikcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #27 (ep227, Myth or fact? dalawang language kay baby): wikaq, wikawhy, wikacheck, wikawords, wikastamp, wikatalk, wikatier, wikarefs, wikacard ----
     # wikaq: the two speech bubbles bob, the baby looks side to side, the tags wobble: idle loops (no sound)
     "wikaq": [],

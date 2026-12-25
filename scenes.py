@@ -57,6 +57,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "kukoq", "kukonap", "wavehand", "trimtools", "naptrim", "tippress", "nailcal", "nailtiers", "clipperrefs", "kukocard",
                "tearq", "mutamorn", "ductmap", "cottonsteps", "swabmaybe", "ductyear", "eyetiers", "tissuerefs", "eyecard",
                "bigkisq", "pusodwhy", "holecheck", "closeyears", "bandstamp", "letbe", "bulgetier", "sashrefs", "pusodcard",
+               "halikq", "halikwhy", "halikcheck", "halikheal", "halikstamp", "halikdo", "haliktier", "halikrefs", "halikcard",
                "wikaq", "wikawhy", "wikacheck", "wikawords", "wikastamp", "wikatalk", "wikatier", "wikarefs", "wikacard",
                "andq", "walkwhy", "walkcheck", "walkhazard", "walkstamp", "walkswap", "walktier", "wheelrefs", "walkcard",
                "twominds", "twosetup", "nightsend", "assignlist", "nightcheck",
@@ -423,6 +424,15 @@ REQUIRED = {
     "eyetiers": ["groups"],
     "tissuerefs": ["refs", "checked"],
     "eyecard": ["tag", "lines"],
+    "halikq": ["ask"],
+    "halikwhy": ["rows"],
+    "halikcheck": ["rows"],
+    "halikheal": ["steps", "label"],
+    "halikstamp": ["ask", "verdict"],
+    "halikdo": ["rows"],
+    "haliktier": ["groups"],
+    "halikrefs": ["refs", "checked"],
+    "halikcard": ["tag", "lines"],
     "wikaq": ["ask"],
     "wikawhy": ["rows"],
     "wikacheck": ["rows"],
@@ -1031,6 +1041,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "eyetiers.title": 30, "eyetiers.groups": (2, 3), "eyetiers.label": 22, "eyetiers.rows": (1, 3), "eyetiers.text": 38, "eyetiers.src": 46,
     "tissuerefs.headline": 30, "tissuerefs.refs": (1, 4), "tissuerefs.name": 18, "tissuerefs.sub": 20, "tissuerefs.chip": 28,
     "eyecard.tag": 20, "eyecard.lines": (1, 3), "eyecard.line": 52,
+    "halikq.tag": 22, "halikq.ask": 26,
+    "halikwhy.title": 24, "halikwhy.rows": (2, 2), "halikwhy.text": 24, "halikwhy.note": 30,
+    "halikcheck.title": 24, "halikcheck.rows": (1, 4), "halikcheck.text": 30, "halikcheck.src": 12, "halikcheck.blank": 20,
+    "halikheal.title": 26, "halikheal.steps": (3, 3), "halikheal.step": 10, "halikheal.label": 34, "halikheal.note": 36, "halikheal.src": 40,
+    "halikstamp.ask": 26, "halikstamp.label": 60, "halikstamp.src": 40,
+    "halikdo.title": 26, "halikdo.rows": (1, 3), "halikdo.text": 32, "halikdo.src": 40,
+    "haliktier.title": 30, "haliktier.groups": (1, 3), "haliktier.label": 24, "haliktier.rows": (1, 3), "haliktier.text": 34, "haliktier.src": 40,
+    "halikrefs.headline": 30, "halikrefs.refs": (1, 4), "halikrefs.name": 18, "halikrefs.sub": 22, "halikrefs.chip": 28,
+    "halikcard.tag": 20, "halikcard.lines": (1, 3), "halikcard.line": 52,
     "wikaq.tag": 22, "wikaq.ask": 24,
     "wikawhy.title": 24, "wikawhy.rows": (2, 2), "wikawhy.text": 24, "wikawhy.note": 30,
     "wikacheck.title": 24, "wikacheck.rows": (1, 4), "wikacheck.text": 30, "wikacheck.src": 12, "wikacheck.blank": 20,
@@ -6056,6 +6075,90 @@ def check_pusodcard(scene, c):
     _items(scene, c, "lines", LIMITS["pusodcard.lines"], LIMITS["pusodcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #30 (ep230, Myth or fact? bawal halikan si baby): halikq, halikwhy, halikcheck, halikheal, halikstamp, halikdo, haliktier, halikrefs, halikcard ----------
+HALIKDO_ICONS = ("nokiss", "hands", "cover")
+HALIKTIER_ICONS = ("blister", "bottle", "sleepy", "lungs")
+
+
+def check_halikq(scene, c):
+    """The belief hook: a tag, the belief as a question; a Christmas room with a swinging parol, a mom (woman) holding the baby girl (bow), a tita (woman) and a tito (man) leaning in with kiss marks floating toward her; two empty gift-tag MYTH / FACT labels swing in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "halikq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["halikq.ask"])
+
+
+def check_halikwhy(scene, c):
+    """Why people say it: two panels, the baby girl in the middle of a ring of visitors' faces that take turns leaning in, and a tiny swaddled newborn asleep next to a big adult hand for scale; a note at noteAt."""
+    _ka_texts(scene, c, "halikwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "halikwhy")
+
+
+def check_halikcheck(scene, c):
+    """What the sources say: a whole sitting baby girl (bow), dashed lines from her to a round inset of a simple pair of lips with a small cold sore and tiny virus dots that drift (idle); labels outside with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "halikcheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "halikcheck", src=True)
+
+
+def check_halikheal(scene, c):
+    """When a cold sore spreads: three round stage badges (tingle, paltos, gumaling) on a track; at fillAt a red 'nakakahawa' bar fills across all three over 1.6 s; a label, a note at noteAt and a source line."""
+    _ka_texts(scene, c, "halikheal", ("title", "note", "src"))
+    c.text(scene, "label", "", LIMITS["halikheal.label"])
+    for i, it in enumerate(c.entries(scene, "steps", "", LIMITS["halikheal.steps"])):
+        if not isinstance(it, str) or not it.strip():
+            c.error(f"steps[{i}]", "must be a short text")
+        elif len(it) > LIMITS["halikheal.step"]:
+            c.error(f"steps[{i}]", f"must be at most {LIMITS['halikheal.step']} characters")
+
+
+def check_halikstamp(scene, c):
+    """The verdict: two Christmas gift boxes labelled MYTH and FACT shake in turn every 0.5 s until stampAt, then both lids pop off with confetti and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["halikstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "halikstamp", ("label", "src"))
+
+
+def check_halikdo(scene, c):
+    """What to do: a tita (woman) blows a flying kiss from a step away while a dad (man) holds the baby girl (bow); the kiss heart floats over and stops short of her, again every 1.6 s; rows with moving icons (nokiss: crossed-out lips, hands: hands with soap bubbles, cover: a face with a little patch over a lip sore and a fingertip that stops short of it); a source line."""
+    _ka_texts(scene, c, "halikdo", ("title", "src"))
+    _tq_rows(scene, c, "rows", "halikdo", icons=HALIKDO_ICONS)
+
+
+def check_haliktier(scene, c):
+    """When to get help: one to three ribbon-topped tier cards (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad'); rows with round icon badges (blister: a small blister on skin, bottle: a milk bottle pushed away, sleepy: a floppy sleepy baby face, lungs: breath lines with a blue tint); a source line."""
+    _ka_texts(scene, c, "haliktier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["haliktier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "now", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["haliktier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["haliktier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in HALIKTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(HALIKTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["haliktier.text"])
+
+
+def check_halikrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that hang in from a string of Christmas lights with a round ornament number badge; a chip at chipAt."""
+    _ka_texts(scene, c, "halikrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["halikrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["halikrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["halikrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_halikcard(scene, c):
+    """The closing teal card; under it a mom (woman) and a dad (man) with the baby girl (bow) under a parol, little hearts and stars float up."""
+    c.text(scene, "tag", "", LIMITS["halikcard.tag"])
+    _items(scene, c, "lines", LIMITS["halikcard.lines"], LIMITS["halikcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #27 (ep227, Myth or fact? dalawang language kay baby): wikaq, wikawhy, wikacheck, wikawords, wikastamp, wikatalk, wikatier, wikarefs, wikacard ----------
 WIKATALK_ICONS = ("talk", "bath", "sing")
 WIKATIER_ICONS = ("cal18", "cal2y", "lost", "worry")
@@ -6584,6 +6687,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
+          "halikq": check_halikq, "halikwhy": check_halikwhy, "halikcheck": check_halikcheck, "halikheal": check_halikheal, "halikstamp": check_halikstamp, "halikdo": check_halikdo, "haliktier": check_haliktier, "halikrefs": check_halikrefs, "halikcard": check_halikcard,
           "wikaq": check_wikaq, "wikawhy": check_wikawhy, "wikacheck": check_wikacheck, "wikawords": check_wikawords, "wikastamp": check_wikastamp, "wikatalk": check_wikatalk, "wikatier": check_wikatier, "wikarefs": check_wikarefs, "wikacard": check_wikacard,
           "bigkisq": check_bigkisq, "pusodwhy": check_pusodwhy, "holecheck": check_holecheck, "closeyears": check_closeyears, "bandstamp": check_bandstamp, "letbe": check_letbe, "bulgetier": check_bulgetier, "sashrefs": check_sashrefs, "pusodcard": check_pusodcard,
           "triblame": check_triblame, "tapgrid": check_tapgrid, "triphone": check_triphone}
