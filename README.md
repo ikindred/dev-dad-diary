@@ -630,6 +630,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep227 (Dad Lesson #27, Myth or fact? dalawang language kay baby) | `wikaq`, `wikawhy`, `wikacheck`, `wikawords`, `wikastamp`, `wikatalk`, `wikatier`, `wikarefs`, `wikacard` |
 | ep228 (Dad Lesson #28, tsupon / pacifier rules) | `tsupq`, `tsupcry`, `tsupwhen`, `tsupnap`, `tsupfeed`, `honeyx`, `tsupsafe`, `tsuptiers`, `tsuprefs`, `tsupcard` |
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
+| ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep230 (Dad Lesson #30, Myth or fact? bawal halikan si baby) | `halikq`, `halikwhy`, `halikcheck`, `halikheal`, `halikstamp`, `halikdo`, `haliktier`, `halikrefs`, `halikcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
@@ -6009,6 +6010,120 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep229 components -->
+
+<!-- ep231 components -->
+#### `dilaq`: two-choice hook: a tag, the ask, a whole baby girl (bow) with her mouth open and a dashed leader to a round mouth close-up with a white tongue under a magnifier; two choice tags drop in (0.6, 0.9 s) and wobble; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12. |
+| `ask` | Up to 24, `*teal*` markup. |
+| `opts` | Exactly 2 choices, up to 14 characters each. |
+| `chip` / `chipAt` | Up to 30; when it slams. |
+
+```json
+{"id": "hook", "type": "dilaq", "tag": "PUTING DILA", "ask": "Puti ang *dila* ni baby?", "opts": ["🥛 Gatas lang?", "🔎 Thrush?"], "chip": "2 tanong para may idea", "chipAt": "c1", "captions": ["May puti sa dila ni baby. Gatas lang ba, o thrush?", "Two questions lang, para may idea ka bago kausapin si pedia."]}
+```
+
+#### `dilapov`: the dad moment after a feed: a dad (man, a burp cloth on his shoulder) holds the baby girl (bow) who opens her mouth; at chipAt a dashed leader draws to a round mouth close-up with a white tongue; a name tag; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "dilapov", "name": "Kyra", "chip": "Bakit puti ang dila niya?", "chipAt": "c0+1.2", "stop": "Research muna", "stopAt": "c1", "captions": ["Pagkatapos dumede ni Kyra, I noticed na puti ang dila niya.", "Kaya nag-research muna ako."]}
+```
+
+#### `dilavs`: side by side: two cards, each a header, a small whole baby face with a leader to a round mouth close-up (`milk`: a white film on the tongue only; `thrush`: seven white spots drop onto the tongue, inner cheeks and lips, 0.15 s apart) and rows at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `cards` | Exactly 2: `label` (up to 14), `kind` (milk or thrush), `at`, `rows` (1-3 of `{"text": up to 24, "at"}`). |
+| `src` | Up to 40. |
+
+```json
+{"id": "where", "type": "dilavs", "title": "Tanong 1: *saan?*", "cards": [{"label": "MALAMANG GATAS", "kind": "milk", "at": "c0+0.3", "rows": [{"text": "Dila lang ang puti", "at": "c1+0.5"}, {"text": "Normal sa milk diet", "at": "c2"}]}, {"label": "BAKA THRUSH", "kind": "thrush", "at": "c3", "rows": [{"text": "Pisngi, labi, gilagid", "at": "c3+1.4"}, {"text": "Parang cottage cheese", "at": "c4"}]}], "src": "AAP · NHS", "captions": ["First question: saan ang puti?", "Kung sa dila lang, sabi ng AAP, kadalasan hindi 'yan thrush.", "Normal 'yan sa milk diet, at nawawala pag nag-start na siya ng solids.", "Ang thrush, yeast infection sa bibig. Umaabot sa loob ng pisngi, labi o gilagid.", "At minsan, parang cottage cheese, sabi ng NHS."]}
+```
+
+#### `dilawipe`: the wipe test: two round mouth close-ups; at left.at a cloth on a fingertip wipes the milk tongue (a streak draws for 0.9 s) and the film fades; at right.at it wipes the thrush mouth, the spots stay and a tiny red dot shows; a label under each; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28, `*teal*` markup. |
+| `left` / `right` | `{"text": up to 30, "at"}`. |
+| `note` / `noteAt` | Up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "wipe", "type": "dilawipe", "title": "Tanong 2: *napupunasan?*", "left": {"text": "Natanggal: malamang gatas", "at": "c2"}, "right": {"text": "Naiwan: baka thrush", "at": "c3"}, "note": "Pwedeng dumugo 'pag pinunasan", "noteAt": "c4", "src": "AAP · NHS · NIH MedlinePlus", "captions": ["Second question: natatanggal ba 'pag pinunasan?", "Dahan-dahan lang ang pagpunas.", "Kung natanggal, malamang gatas lang 'yan.", "Kung hindi natatanggal, baka thrush.", "At ang thrush, pwedeng dumugo 'pag pinunasan."]}
+```
+
+#### `dilawhy`: what it means: seven small baby faces drop in (0.4 s, 0.12 s apart), a ring draws round one at ringAt and the big line pops; rows with a moving icon (clock, soap, feed, steth) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `big` / `ringAt` | Up to 24; when the ring draws. |
+| `rows` | 1-4, each `icon`, `text` (up to 32), `at`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "thrush", "type": "dilawhy", "title": "Kung *thrush* nga?", "big": "1 sa 7 babies", "ringAt": "c0+0.8", "rows": [{"icon": "clock", "text": "Mas madalas: under 10 weeks", "at": "c1"}, {"icon": "soap", "text": "Bihirang dahil sa hygiene", "at": "c1+1.8"}, {"icon": "feed", "text": "Pwedeng ayaw dumede, maselan", "at": "c2"}, {"icon": "steth", "text": "Si pedia: kailangan ba ng gamot?", "at": "c3"}], "src": "NHS · AAP · NIH MedlinePlus", "captions": ["Common ang thrush: mga one in seven babies, sabi ng isang NHS hospital sa UK.", "Mas madalas sa under ten weeks, at bihirang dahil sa hygiene.", "Pwedeng ayaw niyang dumede o maselan siya, pero kadalasan, mild lang.", "Si pedia ang titingin at magsasabi kung kailangan ng gamot."]}
+```
+
+#### `dilamom`: breastfeeding: a mom (woman, long hair) holds the sleeping baby girl (bow), a round swap arrow draws between them (0.8-1.3 s) then turns, a clean bottle and pacifier sparkle on a shelf; rows with a moving icon (swap, sore, both, clean) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `rows` | 1-4, each `icon`, `text` (up to 32), `at`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "mom", "type": "dilamom", "title": "Breastfed? *Mommy rin*", "rows": [{"icon": "swap", "text": "Nagpapasahan si mommy at baby", "at": "c0+0.6"}, {"icon": "sore", "text": "Sore nipple? Sabihin sa doctor", "at": "c1"}, {"icon": "both", "text": "Sabay gamutin, walang pasahan", "at": "c3"}, {"icon": "clean", "text": "Bote, tsupon: linis + sterilize", "at": "c4"}], "src": "NIH MedlinePlus · NHS", "captions": ["Kung breastfed si baby, pwedeng magpasahan ng thrush si mommy at si baby.", "Pink na pink, may crack, o masakit ang nipple habang nagpapadede?", "Sabihin din sa doctor.", "Kung pareho silang may thrush, sabay silang gagamutin.", "At ang bote at tsupon, linisin at i-sterilize."]}
+```
+
+#### `dilatiers`: when to get help: a pink board with one to three tier cards with a coloured left band (talk teal, now amber, er red) and rows with a round bobbing icon badge (patch, blood, feed, diaper, drymouth, sick); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, `*teal*` markup. |
+| `groups` | 1-3: `label` (up to 22), `tone` (talk, now, er), `at`, `rows` (1-3, each `icon`, `text` up to 34, `at`). |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "dilatiers", "title": "Kailan *tatawag?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "patch", "text": "Puti sa loob ng pisngi o labi", "at": "c0+0.3"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c1", "rows": [{"icon": "blood", "text": "May dugo sa bibig", "at": "c1+0.3"}, {"icon": "feed", "text": "Mas kaunti ang dede kaysa dati", "at": "c1+1.6"}]}, {"label": "PEDIA O ER, NGAYON NA", "tone": "er", "at": "c2", "rows": [{"icon": "diaper", "text": "Walang ihi 8+ hours, dark ihi", "at": "c2+0.3"}, {"icon": "drymouth", "text": "Tuyong-tuyo ang bibig, walang luha", "at": "c3"}, {"icon": "sick", "text": "Mukhang very sick si baby", "at": "c4"}]}], "src": "AAP HealthyChildren.org · NIH MedlinePlus", "captions": ["Puting patches sa loob ng pisngi o labi? Kausapin si pedia.", "May dugo sa bibig, o mas kaunti ang dede niya kaysa dati? Pedia agad.", "Walang ihi in more than eight hours, dark na ihi,", "tuyong-tuyo ang bibig at walang luha?", "O mukhang very sick si baby?", {"say": "Pedia o E R, ngayon na.", "show": "Pedia o ER, ngayon na."}]}
+```
+
+#### `dilarefs`: the sources: a headline, a "📚 MGA PINAGBATAYAN · checked MM/YYYY" tag, cards that rise at their beats with a milk-drop number badge that wobbles; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | "MM/YYYY". |
+| `refs` | 1-4, each `name` (up to 18), `sub` (up to 20), `at`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "dilarefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.5"}, {"name": "NIH", "sub": "MedlinePlus", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, at MedlinePlus ng NIH.", "Links nasa description."]}
+```
+
+#### `dilacard`: the closing teal card; under it a dad (man) holds the smiling baby girl (bow) on his shoulder, hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, `*amber*` markup, "at"}`. |
+
+```json
+{"id": "pedia", "type": "dilacard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep231 components -->
 
 <!-- ep228 components -->
 #### `tsupq`: number hook: a tag, the ask, three numbered cards with a pacifier each drop in (0.5, 0.8, 1.1 s) and wobble; a chip at chipAt (Dad Lessons)

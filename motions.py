@@ -1432,6 +1432,25 @@ SOUND_MOTIONS = {
     "sashrefs": [],
     # pusodcard: hearts float up from 1.2 s, every 1.6 s (BUILD.pusodcard); the cuddle sway is an idle loop
     "pusodcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #31 (ep231, puti sa dila / milk tongue vs oral thrush): dilaq, dilapov, dilavs, dilawipe, dilawhy, dilamom, dilatiers, dilarefs, dilacard ----
+    # dilaq: the two choice tags drop in at 0.6 and 0.9 s; the dashed leader draws from 0.4 s for 0.3 s (BUILD.dilaq)
+    "dilaq": [M("drop", "opt", lambda s, L: [(0.6, 0.6), (0.9, 0.9)]),
+              M("draw", "leader", lambda s, L: [(0.4, min(L, 0.7))])],
+    # dilapov: the dashed leader draws for 0.35 s at chipAt (BUILD.dilapov); the dad's sway and the inset bob are idle loops
+    "dilapov": [M("draw", "leader", lambda s, L: [(num(s, "chipAt", L * 0.45), min(L, num(s, "chipAt", L * 0.45) + 0.35))])],
+    # dilavs: on the thrush card seven white spots drop in from 0.4 s after the card, 0.15 s apart (BUILD.dilavs, itemAt lead 0.5, share 0.5)
+    "dilavs": [M("drop", "spot", lambda s, L: [(a + 0.4 + k * 0.15,) * 2 for a, c in _beats(s, L, "cards", 0.5, 0.5) if c.get("kind") == "thrush" for k in range(7)])],
+    # dilawipe: the wipe streak draws for 0.9 s at left.at and at right.at (BUILD.dilawipe)
+    "dilawipe": [M("draw", "wipe", lambda s, L: [(a, min(L, a + 0.9)) for a in (num(s.get("left") or {}, "at", L * 0.2), num(s.get("right") or {}, "at", L * 0.5))])],
+    # dilawhy: seven baby faces drop in from 0.4 s, 0.12 s apart; the ring draws for 0.4 s at ringAt (BUILD.dilawhy)
+    "dilawhy": [M("drop", "baby", lambda s, L: [(0.4 + k * 0.12,) * 2 for k in range(7)]),
+                M("draw", "ring", lambda s, L: [(num(s, "ringAt", 1.4), min(L, num(s, "ringAt", 1.4) + 0.4))])],
+    # dilamom: the swap arrows draw from 0.8 to 1.3 s (BUILD.dilamom); the turn, sway and sparkles are idle loops
+    "dilamom": [M("draw", "swap", lambda s, L: [(0.8, min(L, 1.3))])],
+    "dilatiers": [],
+    "dilarefs": [],
+    # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
+    "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #29 (ep229, paligo / how often and how to bathe a baby): paligoq, pawisdad, tubweek, toptail, elbowdip, handstay, tubtiers, bubblerefs, towelcard ----
     # paligoq: the three tub tiles drop in at 0.5, 0.8 and 1.1 s; the right tile's check draws for 0.35 s at okAt (BUILD.paligoq)
     "paligoq": [M("drop", "tile", lambda s, L: [(0.5 + k * 0.3,) * 2 for k in range(3)]),

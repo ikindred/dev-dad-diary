@@ -52,6 +52,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "flakepov", "towelhair", "capnamed", "softbrush", "nopickx", "hairgrow", "capflags", "combrefs", "brushcard",
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
+               "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
                "paligoq", "pawisdad", "tubweek", "toptail", "elbowdip", "handstay", "tubtiers", "bubblerefs", "towelcard",
                "tsupq", "tsupcry", "tsupwhen", "tsupnap", "tsupfeed", "honeyx", "tsupsafe", "tsuptiers", "tsuprefs", "tsupcard",
                "kukoq", "kukonap", "wavehand", "trimtools", "naptrim", "tippress", "nailcal", "nailtiers", "clipperrefs", "kukocard",
@@ -376,6 +377,15 @@ REQUIRED = {
     "tintflags": ["groups"],
     "lamprefs": ["refs", "checked"],
     "glowcard": ["tag", "lines"],
+    "dilaq": ["ask", "opts"],
+    "dilapov": ["name"],
+    "dilavs": ["cards"],
+    "dilawipe": ["left", "right"],
+    "dilawhy": ["rows"],
+    "dilamom": ["rows"],
+    "dilatiers": ["groups"],
+    "dilarefs": ["refs", "checked"],
+    "dilacard": ["tag", "lines"],
     "paligoq": ["ask", "tiles"],
     "pawisdad": ["name"],
     "tubweek": ["label"],
@@ -993,6 +1003,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tintflags.title": 30, "tintflags.groups": (2, 3), "tintflags.label": 22, "tintflags.rows": (1, 3), "tintflags.text": 38, "tintflags.src": 46,
     "lamprefs.headline": 30, "lamprefs.refs": (1, 4), "lamprefs.name": 18, "lamprefs.sub": 20, "lamprefs.chip": 28,
     "glowcard.tag": 20, "glowcard.lines": (1, 3), "glowcard.line": 52,
+    "dilaq.tag": 12, "dilaq.ask": 24, "dilaq.opts": (2, 2), "dilaq.opt": 14, "dilaq.chip": 30,
+    "dilapov.name": 12, "dilapov.chip": 28, "dilapov.stop": 28,
+    "dilavs.title": 26, "dilavs.cards": (2, 2), "dilavs.label": 14, "dilavs.rows": (1, 3), "dilavs.text": 24, "dilavs.src": 40,
+    "dilawipe.title": 28, "dilawipe.text": 30, "dilawipe.note": 32, "dilawipe.src": 40,
+    "dilawhy.title": 26, "dilawhy.big": 24, "dilawhy.rows": (1, 4), "dilawhy.text": 32, "dilawhy.src": 40,
+    "dilamom.title": 26, "dilamom.rows": (1, 4), "dilamom.text": 32, "dilamom.src": 40,
+    "dilatiers.title": 30, "dilatiers.groups": (1, 3), "dilatiers.label": 22, "dilatiers.rows": (1, 3), "dilatiers.text": 34, "dilatiers.src": 46,
+    "dilarefs.headline": 30, "dilarefs.refs": (1, 4), "dilarefs.name": 18, "dilarefs.sub": 20, "dilarefs.chip": 28,
+    "dilacard.tag": 20, "dilacard.lines": (1, 3), "dilacard.line": 52,
     "paligoq.tag": 12, "paligoq.ask": 24, "paligoq.tiles": (3, 3), "paligoq.tile": 4, "paligoq.chip": 30,
     "pawisdad.name": 12, "pawisdad.chip": 28, "pawisdad.stop": 28,
     "tubweek.title": 24, "tubweek.label": 26, "tubweek.note": 32, "tubweek.src": 40,
@@ -6247,6 +6266,96 @@ def check_wikacard(scene, c):
     _items(scene, c, "lines", LIMITS["wikacard.lines"], LIMITS["wikacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #31 (ep231, puti sa dila / milk tongue vs oral thrush): dilaq, dilapov, dilavs, dilawipe, dilawhy, dilamom, dilatiers, dilarefs, dilacard ----------
+DILAVS_KINDS = ("milk", "thrush")
+DILAWHY_ICONS = ("clock", "soap", "feed", "steth")
+DILAMOM_ICONS = ("swap", "sore", "both", "clean")
+DILATIERS_ICONS = ("patch", "blood", "feed", "diaper", "drymouth", "sick")
+
+
+def check_dilaq(scene, c):
+    """Two-choice hook: a tag, the ask, a whole baby girl (bow) with her mouth open and a dashed leader to a round mouth close-up with a white tongue under a magnifier; two choice tags drop in (0.6, 0.9 s) and wobble; a chip at chipAt."""
+    _ka_texts(scene, c, "dilaq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["dilaq.ask"])
+    for i, x in enumerate(c.entries(scene, "opts", "", LIMITS["dilaq.opts"])):
+        if not isinstance(x, str) or not x.strip() or len(x) > LIMITS["dilaq.opt"]:
+            c.error(f"opts[{i}]", f"must be a short choice (up to {LIMITS['dilaq.opt']} characters)")
+
+
+def check_dilapov(scene, c):
+    """The dad moment after a feed: a dad (man, a burp cloth on his shoulder) holds the baby girl (bow) who opens her mouth; at chipAt a dashed leader draws to a round mouth close-up with a white tongue; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["dilapov.name"])
+    _ka_texts(scene, c, "dilapov", ("chip", "stop"))
+
+
+def check_dilavs(scene, c):
+    """Side by side: two cards, each a header, a small whole baby face with a leader to a round mouth close-up (milk: a white film on the tongue only; thrush: white spots drop onto the tongue, inner cheeks and lips) and rows at their beats; a source line."""
+    _ka_texts(scene, c, "dilavs", ("title", "src"))
+    for i, cd in enumerate(c.entries(scene, "cards", "", LIMITS["dilavs.cards"])):
+        if not isinstance(cd, dict) or cd.get("kind") not in DILAVS_KINDS:
+            c.error(f"cards[{i}]", f"must be an object with a kind from {', '.join(DILAVS_KINDS)}")
+            continue
+        c.text(cd, "label", f"cards[{i}].", LIMITS["dilavs.label"])
+        _items(cd, c, "rows", LIMITS["dilavs.rows"], LIMITS["dilavs.text"], "a short line")
+
+
+def check_dilawipe(scene, c):
+    """The wipe test: two round mouth close-ups; at left.at a cloth on a fingertip wipes the milk tongue and the film fades; at right.at it wipes the thrush mouth, the spots stay and a tiny red dot shows; a label under each; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "dilawipe", ("title", "note", "src"))
+    for k in ("left", "right"):
+        side = scene.get(k)
+        if not (isinstance(side, dict) and is_text(side.get("text")) and len(side["text"]) <= LIMITS["dilawipe.text"]):
+            c.error(k, f'must be like {{"text": up to {LIMITS["dilawipe.text"]} characters, "at": "c1"}}')
+
+
+def check_dilawhy(scene, c):
+    """What thrush means: seven small baby faces drop in, a ring draws round one at ringAt and the big line pops; rows with a moving icon (clock, soap, feed, steth) at their beats; a source line."""
+    _ka_texts(scene, c, "dilawhy", ("title", "big", "src"))
+    _tq_rows(scene, c, "rows", "dilawhy", icons=DILAWHY_ICONS)
+
+
+def check_dilamom(scene, c):
+    """Breastfeeding: a mom (woman, long hair) holds the sleeping baby girl (bow), a round swap arrow draws between them, a clean bottle and pacifier sparkle on a shelf; rows with a moving icon (swap, sore, both, clean) at their beats; a source line."""
+    _ka_texts(scene, c, "dilamom", ("title", "src"))
+    _tq_rows(scene, c, "rows", "dilamom", icons=DILAMOM_ICONS)
+
+
+def check_dilatiers(scene, c):
+    """When to get help: a pink board with one to three tier cards with a coloured left band (talk teal, now amber, er red) and rows with a round bobbing icon badge (patch, blood, feed, diaper, drymouth, sick); a source line."""
+    _ka_texts(scene, c, "dilatiers", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["dilatiers.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "now", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["dilatiers.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["dilatiers.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in DILATIERS_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(DILATIERS_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["dilatiers.text"])
+
+
+def check_dilarefs(scene, c):
+    """The sources: a headline, a checked tag, cards that rise at their beats with a milk-drop number badge that wobbles; a chip at chipAt."""
+    _ka_texts(scene, c, "dilarefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["dilarefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["dilarefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["dilarefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_dilacard(scene, c):
+    """The closing teal card; under it a dad (man) holds the smiling baby girl (bow) on his shoulder, hearts float up."""
+    c.text(scene, "tag", "", LIMITS["dilacard.tag"])
+    _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #29 (ep229, paligo / how often and how to bathe a baby): paligoq, pawisdad, tubweek, toptail, elbowdip, handstay, tubtiers, bubblerefs, towelcard ----------
 TOPTAIL_SPOTS = ("face", "neck", "hands", "bottom")
 ELBOWDIP_ICONS = ("tap", "elbow", "soap", "towel")
@@ -6681,6 +6790,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "bumpcount": check_bumpcount, "mirrorpeek": check_mirrorpeek, "twinbumps": check_twinbumps, "bumpclock": check_bumpclock, "dodont": check_dodont, "skinladder": check_skinladder, "soaprefs": check_soaprefs, "kisscard": check_kisscard,
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
+          "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
           "paligoq": check_paligoq, "pawisdad": check_pawisdad, "tubweek": check_tubweek, "toptail": check_toptail, "elbowdip": check_elbowdip, "handstay": check_handstay, "tubtiers": check_tubtiers, "bubblerefs": check_bubblerefs, "towelcard": check_towelcard,
           "tsupq": check_tsupq, "tsupcry": check_tsupcry, "tsupwhen": check_tsupwhen, "tsupnap": check_tsupnap, "tsupfeed": check_tsupfeed, "honeyx": check_honeyx, "tsupsafe": check_tsupsafe, "tsuptiers": check_tsuptiers, "tsuprefs": check_tsuprefs, "tsupcard": check_tsupcard,
           "tihayaq": check_tihayaq, "cribnight": check_cribnight, "posecards": check_posecards, "pipeslide": check_pipeslide, "barecrib": check_barecrib, "roomnear": check_roomnear, "rollboth": check_rollboth, "sleeptiers": check_sleeptiers, "moonrefs": check_moonrefs, "tihayacard": check_tihayacard,
