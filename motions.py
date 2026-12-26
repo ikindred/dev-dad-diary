@@ -1504,6 +1504,25 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #35 (ep235, day-night reversal / baliktad ang tulog): puyatq, puyatpov, puyatwomb, puyatsun, puyatmoon, puyatnap, puyatweeks, puyattier, puyatrefs, puyatcard ----
+    # puyatq: the arrow from day to night draws for 0.5 s at flipAt (BUILD.puyatq); rays, z's, stars and motion marks are idle loops
+    "puyatq": [M("draw", "arrow", lambda s, L: (num(s, "flipAt", L * 0.5), min(L, num(s, "flipAt", L * 0.5) + 0.5)))],
+    # puyatpov: the nodding head, the kicking baby, z's and stars are idle loops
+    "puyatpov": [],
+    "puyatwomb": [],
+    # puyatsun: the curtains slide open for 0.6 s at openAt (BUILD.puyatsun)
+    "puyatsun": [M("scroll", "curtain", lambda s, L: (num(s, "openAt", 0.5), min(L, num(s, "openAt", 0.5) + 0.6)))],
+    # puyatmoon: the lamp's glow dims for 0.8 s at dimAt (BUILD.puyatmoon)
+    "puyatmoon": [M("drain", "glow", lambda s, L: (num(s, "dimAt", 0.6), min(L, num(s, "dimAt", 0.6) + 0.8)))],
+    # puyatnap: the overtired meter fills 0.4 s after the no card's beat, for 1.2 s (BUILD.puyatnap)
+    "puyatnap": [M("fill", "meter", lambda s, L: (num(s.get("no") or {}, "at", L * 0.25) + 0.4, min(L, num(s.get("no") or {}, "at", L * 0.25) + 1.6)))],
+    # puyatweeks: the month track draws from 0.4 s for 1 s; each mark's moon pin drops at its beat (BUILD.puyatweeks, itemAt lead 0.8, share 0.7)
+    "puyatweeks": [M("draw", "track", lambda s, L: (0.4, min(L, 1.4))),
+                   M("drop", "pin", lambda s, L: [(a, a) for a, m in _beats(s, L, "marks", 0.8, 0.7)])],
+    "puyattier": [],
+    "puyatrefs": [],
+    # puyatcard: hearts float up from 1.2 s, every 1.6 s (BUILD.puyatcard)
+    "puyatcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #34 (ep234, separation anxiety / umiiyak 'pag umaalis ka): layoq, layopov, layoage, layowhy, layopeek, layobye, layotier, layorefs, layocard ----
     # layoq: the dashed line between mom and baby draws for 0.5 s at heartAt (BUILD.layoq); tears and the heart's pulse are idle loops
     "layoq": [M("draw", "line", lambda s, L: (num(s, "heartAt", L * 0.5), min(L, num(s, "heartAt", L * 0.5) + 0.5)))],

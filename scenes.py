@@ -55,6 +55,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
+               "puyatq", "puyatpov", "puyatwomb", "puyatsun", "puyatmoon", "puyatnap", "puyatweeks", "puyattier", "puyatrefs", "puyatcard",
                "layoq", "layopov", "layoage", "layowhy", "layopeek", "layobye", "layotier", "layorefs", "layocard",
                "paligoq", "pawisdad", "tubweek", "toptail", "elbowdip", "handstay", "tubtiers", "bubblerefs", "towelcard",
                "tsupq", "tsupcry", "tsupwhen", "tsupnap", "tsupfeed", "honeyx", "tsupsafe", "tsuptiers", "tsuprefs", "tsupcard",
@@ -409,6 +410,16 @@ REQUIRED = {
     "sapattiers": ["groups"],
     "sapatrefs": ["refs", "checked"],
     "sapatcard": ["tag", "lines"],
+    "puyatq": ["ask"],
+    "puyatpov": ["name"],
+    "puyatwomb": ["rows"],
+    "puyatsun": ["rows"],
+    "puyatmoon": ["rows"],
+    "puyatnap": ["no", "ok"],
+    "puyatweeks": ["marks"],
+    "puyattier": ["groups"],
+    "puyatrefs": ["refs", "checked"],
+    "puyatcard": ["tag", "lines"],
     "layoq": ["ask"],
     "layopov": ["name"],
     "layoage": ["marks"],
@@ -1087,6 +1098,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sapattiers.title": 30, "sapattiers.groups": (1, 3), "sapattiers.label": 22, "sapattiers.rows": (1, 3), "sapattiers.text": 34, "sapattiers.src": 46,
     "sapatrefs.headline": 30, "sapatrefs.refs": (1, 4), "sapatrefs.name": 18, "sapatrefs.sub": 20, "sapatrefs.chip": 28,
     "sapatcard.tag": 20, "sapatcard.lines": (1, 3), "sapatcard.line": 52,
+    "puyatq.tag": 12, "puyatq.ask": 26, "puyatq.chip": 30,
+    "puyatpov.name": 12, "puyatpov.chip": 28, "puyatpov.stop": 28,
+    "puyatwomb.title": 26, "puyatwomb.rows": (1, 3), "puyatwomb.text": 36, "puyatwomb.src": 40,
+    "puyatsun.title": 26, "puyatsun.rows": (1, 4), "puyatsun.text": 32, "puyatsun.src": 40,
+    "puyatmoon.title": 26, "puyatmoon.rows": (1, 4), "puyatmoon.text": 32, "puyatmoon.src": 40,
+    "puyatnap.title": 26, "puyatnap.text": 30, "puyatnap.strip": 40, "puyatnap.src": 40,
+    "puyatweeks.title": 26, "puyatweeks.marks": (2, 3), "puyatweeks.label": 10, "puyatweeks.text": 22, "puyatweeks.note": 34, "puyatweeks.src": 40,
+    "puyattier.title": 30, "puyattier.groups": (1, 3), "puyattier.label": 22, "puyattier.rows": (1, 3), "puyattier.text": 32, "puyattier.note": 42, "puyattier.src": 46,
+    "puyatrefs.headline": 30, "puyatrefs.refs": (1, 4), "puyatrefs.name": 18, "puyatrefs.sub": 20, "puyatrefs.chip": 28,
+    "puyatcard.tag": 20, "puyatcard.lines": (1, 3), "puyatcard.line": 52,
     "layoq.tag": 12, "layoq.ask": 26, "layoq.chip": 30,
     "layopov.name": 12, "layopov.chip": 28, "layopov.stop": 28,
     "layoage.title": 26, "layoage.marks": (2, 4), "layoage.label": 8, "layoage.text": 20, "layoage.src": 40,
@@ -6772,6 +6793,107 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #35 (ep235, day-night reversal / baliktad ang tulog): puyatq, puyatpov, puyatwomb, puyatsun, puyatmoon, puyatnap, puyatweeks, puyattier, puyatrefs, puyatcard ----------
+PUYATWOMB_ICONS = ("walk", "rest", "clock")
+PUYATSUN_ICONS = ("sun", "talk", "noise", "walk")
+PUYATMOON_ICONS = ("lamp", "feed", "noplay", "diaper")
+PUYATWEEKS_PATTERNS = ("bits", "some", "night")
+PUYATTIER_ICONS = ("sleep", "routine", "wake", "worry")
+
+
+def check_puyatq(scene, c):
+    """Question hook: a tag, the question; two panels, ARAW (sun, the baby girl (bow) asleep on her back in a bare crib, z's float) and GABI (moon, twinkling stars, the same baby wide awake); at flipAt a curved arrow draws from day to night for 0.5 s; a chip at chipAt."""
+    _ka_texts(scene, c, "puyatq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["puyatq.ask"])
+
+
+def check_puyatpov(scene, c):
+    """The dad moment: a dark room at night, a window with the moon, a wall clock at 2:00 AM; a sleepy dad (man, droopy eyes, head nodding, idle) holds the wide-awake baby girl (bow); a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["puyatpov.name"])
+    _ka_texts(scene, c, "puyatpov", ("chip", "stop"))
+
+
+def check_puyatwomb(scene, c):
+    """Why: two panels, a pregnant mom (woman) walking under the sun with a round inset of the curled baby asleep, and the mom resting in an armchair under the moon with the inset baby awake and kicking (idle); rows with a moving icon (walk, rest, clock) at their beats; a source line."""
+    _ka_texts(scene, c, "puyatwomb", ("title", "src"))
+    _tq_rows(scene, c, "rows", "puyatwomb", icons=PUYATWOMB_ICONS)
+
+
+def check_puyatsun(scene, c):
+    """Daytime: a window whose curtains slide open at openAt (0.6 s) onto a sunny sky, the sun's rays turn (idle), the baby girl (bow) sits on a mat shaking a rattle (idle); rows with a moving icon (sun, talk, noise, walk) at their beats; a source line."""
+    _ka_texts(scene, c, "puyatsun", ("title", "src"))
+    _tq_rows(scene, c, "rows", "puyatsun", icons=PUYATSUN_ICONS)
+
+
+def check_puyatmoon(scene, c):
+    """Night-time: a dark room, a window with the moon and stars, a lamp whose glow dims at dimAt (0.8 s), the baby girl (bow) asleep on her back in a bare crib, z's float (idle); rows with a moving icon (lamp, feed, noplay, diaper) at their beats; a source line."""
+    _ka_texts(scene, c, "puyatmoon", ("title", "src"))
+    _tq_rows(scene, c, "rows", "puyatmoon", icons=PUYATMOON_ICONS)
+
+
+def check_puyatnap(scene, c):
+    """Don't keep her awake: a red X card (the baby girl (bow) crying, an overtired meter fills 0.4 s after its beat for 1.2 s) and a teal check card (a mom (woman) on a sofa next to a bassinet where the baby sleeps on her back); a safe-sleep strip at stripAt; a source line."""
+    _ka_texts(scene, c, "puyatnap", ("title", "strip", "src"))
+    for k in ("no", "ok"):
+        v = scene.get(k)
+        if not isinstance(v, dict):
+            c.error(k, 'must be an object like {"text": "...", "at": "c1"}')
+            continue
+        c.text(v, "text", f"{k}.", LIMITS["puyatnap.text"])
+
+
+def check_puyatweeks(scene, c):
+    """When it gets better: a 0-6 month track draws from 0.4 s for 1 s; at each mark's beat a pin drops at month m and a row pops in with its label, a 24-hour day/night strip with sleep blocks (bits: scattered, some: longer at night, night: a long night stretch) and its text; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "puyatweeks", ("title", "note", "src"))
+    for i, m in enumerate(c.entries(scene, "marks", "", LIMITS["puyatweeks.marks"])):
+        if not isinstance(m, dict):
+            c.error(f"marks[{i}]", 'must be an object like {"m": 3, "label": "~3 mo", "text": "...", "pattern": "some", "at": "c1"}')
+            continue
+        v = m.get("m")
+        if not (isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 6):
+            c.error(f"marks[{i}].m", "must be a month from 0 to 6")
+        if m.get("pattern") not in PUYATWEEKS_PATTERNS:
+            c.error(f"marks[{i}].pattern", f"must be one of {', '.join(PUYATWEEKS_PATTERNS)}")
+        c.text(m, "label", f"marks[{i}].", LIMITS["puyatweeks.label"])
+        c.text(m, "text", f"marks[{i}].", LIMITS["puyatweeks.text"])
+
+
+def check_puyattier(scene, c):
+    """When to get help: one to three pillow-shaped tier cards (a coloured top band with a moon: talk teal, now amber, er red) and rows with a round icon badge that bobs (sleep, routine, wake, worry); a note at noteAt; a source line."""
+    _ka_texts(scene, c, "puyattier", ("title", "note", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["puyattier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["puyattier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["puyattier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in PUYATTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(PUYATTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["puyattier.text"])
+
+
+def check_puyatrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that drop in at their beats with a star badge that twinkles; a chip at chipAt."""
+    _ka_texts(scene, c, "puyatrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["puyatrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["puyatrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["puyatrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_puyatcard(scene, c):
+    """The closing teal card; under it a calm night bedroom: a dad (man) and a mom (woman) smile beside a bare crib where the baby girl (bow) sleeps on her back, stars twinkle; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["puyatcard.tag"])
+    _items(scene, c, "lines", LIMITS["puyatcard.lines"], LIMITS["puyatcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #34 (ep234, separation anxiety / umiiyak 'pag umaalis ka): layoq, layopov, layoage, layowhy, layopeek, layobye, layotier, layorefs, layocard ----------
 LAYOWHY_ICONS = ("eye", "door", "heart")
 LAYOPEEK_ICONS = ("peek", "voice", "clock")
@@ -7296,6 +7418,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "puyatq": check_puyatq, "puyatpov": check_puyatpov, "puyatwomb": check_puyatwomb, "puyatsun": check_puyatsun, "puyatmoon": check_puyatmoon, "puyatnap": check_puyatnap, "puyatweeks": check_puyatweeks, "puyattier": check_puyattier, "puyatrefs": check_puyatrefs, "puyatcard": check_puyatcard,
           "layoq": check_layoq, "layopov": check_layopov, "layoage": check_layoage, "layowhy": check_layowhy, "layopeek": check_layopeek, "layobye": check_layobye, "layotier": check_layotier, "layorefs": check_layorefs, "layocard": check_layocard,
           "sapatq": check_sapatq, "sapatpov": check_sapatpov, "sapatcue": check_sapatcue, "sapatfeed": check_sapatfeed, "sapatdiaper": check_sapatdiaper, "sapatweigh": check_sapatweigh, "sapattiers": check_sapattiers, "sapatrefs": check_sapatrefs, "sapatcard": check_sapatcard,
           "paligoq": check_paligoq, "pawisdad": check_pawisdad, "tubweek": check_tubweek, "toptail": check_toptail, "elbowdip": check_elbowdip, "handstay": check_handstay, "tubtiers": check_tubtiers, "bubblerefs": check_bubblerefs, "towelcard": check_towelcard,

@@ -636,6 +636,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
 | ep233 (Dad Lesson #33, Myth or fact? cereal sa dede para mahimbing) | `cerq`, `cerwhy`, `cercheck`, `cerrisk`, `cerstamp`, `cerdo`, `certier`, `cerrefs`, `cercard` |
 | ep234 (Dad Lesson #34, separation anxiety / umiiyak 'pag umaalis ka) | `layoq`, `layopov`, `layoage`, `layowhy`, `layopeek`, `layobye`, `layotier`, `layorefs`, `layocard` |
+| ep235 (Dad Lesson #35, day-night reversal / baliktad ang tulog) | `puyatq`, `puyatpov`, `puyatwomb`, `puyatsun`, `puyatmoon`, `puyatnap`, `puyatweeks`, `puyattier`, `puyatrefs`, `puyatcard` |
 | ep230 (Dad Lesson #30, Myth or fact? bawal halikan si baby) | `halikq`, `halikwhy`, `halikcheck`, `halikheal`, `halikstamp`, `halikdo`, `haliktier`, `halikrefs`, `halikcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
@@ -6393,6 +6394,135 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep232 components -->
+
+<!-- ep235 components -->
+#### `puyatq`: question hook: a tag, the question; two panels, ARAW (sun, the baby girl (bow) asleep on her back in a bare crib, z's float) and GABI (moon, twinkling stars, the same baby wide awake); at flipAt a curved arrow draws from day to night for 0.5 s; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `flipAt` | When the day-to-night arrow draws. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "puyatq", "tag": "BALIKTAD?", "ask": "Gising buong *gabi?*", "flipAt": "c1", "chip": "AAP: usually temporary", "chipAt": "c1+1.4", "captions": [{"say": "Tulog si baby buong araw, pero gising na gising pagdating ng /ɡɐˈbi/?", "show": "Tulog si baby buong araw, pero gising na gising pagdating ng gabi?"}, "May tawag diyan: day-night reversal. At sabi ng AAP, usually temporary lang."]}
+```
+
+#### `puyatpov`: the dad moment: a dark room at night, a window with the moon, a wall clock at 2:00 AM; a sleepy dad (man, droopy eyes, head nodding, idle) holds the wide-awake baby girl (bow); a name tag; his chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "puyatpov", "name": "Kyra", "chip": "Bakit baliktad?", "chipAt": "c1+1.2", "stop": "Research muna", "stopAt": "c2", "captions": ["One month pa lang si Kyra.", "Two AM, gising na gising siya. Ako, antok na antok.", "Kaya nag-research ako kung bakit."]}
+```
+
+#### `puyatwomb`: why: two panels, a pregnant mom (woman) walking under the sun with a round inset of the curled baby asleep, and the mom resting in an armchair under the moon with the inset baby awake and kicking (idle); rows with a moving icon (walk, rest, clock) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1-3 of `{"icon": walk|rest|clock, "text": up to 36, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "puyatwomb", "title": "Bakit *baliktad?*", "rows": [{"icon": "walk", "text": "Galaw ni mommy sa araw: pampatulog", "at": "c1"}, {"icon": "rest", "text": "Pahinga si mommy: gising si baby", "at": "c2"}, {"icon": "clock", "text": "Dala niya 'yan paglabas", "at": "c3"}], "src": "AboutKidsHealth · AAP", "captions": ["Bakit? Sabi ng AboutKidsHealth, dala niya 'to mula sa tiyan.", "Sa tiyan, nakakatulog siya sa galaw ni mommy sa araw,", {"say": "tapos mas active siya sa /ɡɐˈbi/, habang nagpapahinga si mommy.", "show": "tapos mas active siya sa gabi, habang nagpapahinga si mommy."}, "Paglabas, dala pa rin niya 'yan. Kaya tip ng AAP: i-set ang body clock niya."]}
+```
+
+#### `puyatsun`: daytime: a window whose curtains slide open at openAt (0.6 s) onto a sunny sky, the sun's rays turn (idle), the baby girl (bow) sits on a mat shaking a rattle (idle); rows with a moving icon (sun, talk, noise, walk) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `openAt` | When the curtains open (default 0.5 s). |
+| `rows` | 1-4 of `{"icon": sun|talk|noise|walk, "text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "day", "type": "puyatsun", "title": "Sa araw: *maliwanag*", "openAt": "c0+0.5", "rows": [{"icon": "sun", "text": "Bukas ang kurtina, maliwanag", "at": "c0+1"}, {"icon": "talk", "text": "Kwentuhan at laro 'pag gising", "at": "c1"}, {"icon": "noise", "text": "Normal na ingay? Okay lang", "at": "c2"}, {"icon": "walk", "text": "Lakad sa daylight, may lilim", "at": "c3"}], "src": "NHS · AAP · AboutKidsHealth", "captions": ["Step one: sa araw, buksan ang kurtina para maliwanag.", "'Pag gising siya, kausapin at laruin, lalo na sa daytime feeds.", "Ang normal na ingay sa bahay, okay lang kahit tulog siya.", "At pwede ang lakad sa daylight, basta may lilim."]}
+```
+
+#### `puyatmoon`: night-time: a dark room, a window with the moon and stars, a lamp whose glow dims at dimAt (0.8 s), the baby girl (bow) asleep on her back in a bare crib, z's float (idle); rows with a moving icon (lamp, feed, noplay, diaper) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `dimAt` | When the lamp dims (default 0.6 s). |
+| `rows` | 1-4 of `{"icon": lamp|feed|noplay|diaper, "text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "night", "type": "puyatmoon", "title": "Sa gabi: *dim at tahimik*", "dimAt": "c0+0.6", "rows": [{"icon": "lamp", "text": "Dim ang ilaw, mahinang boses", "at": "c0+1.2"}, {"icon": "feed", "text": "Dede at burp, tapos higa agad", "at": "c1"}, {"icon": "diaper", "text": "Palit lang kung kailangan", "at": "c1+1.4"}, {"icon": "noplay", "text": "Walang laro sa gabi", "at": "c2"}], "src": "NHS · AAP", "captions": [{"say": "Step two: sa /ɡɐˈbi/, dim ang ilaw, mahina ang boses.", "show": "Step two: sa gabi, dim ang ilaw, mahina ang boses."}, "Dede, burp, palit lang kung kailangan, tapos higa agad.", {"say": "Walang laro, para unti-unti niyang matutunan na pang-tulog ang /ɡɐˈbi/.", "show": "Walang laro, para unti-unti niyang matutunan na pang-tulog ang gabi."}]}
+```
+
+#### `puyatnap`: don't keep her awake: a red X card (the baby girl (bow) crying, an overtired meter fills 0.4 s after its beat for 1.2 s) and a teal check card (a mom (woman) on a sofa next to a bassinet where the baby sleeps on her back); a safe-sleep strip at stripAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `no` / `ok` | `{"text": up to 30, "at"}` each: the red X card and the teal check card. |
+| `strip` / `stripAt` | Up to 40. |
+| `src` | Up to 40. |
+
+```json
+{"id": "nap", "type": "puyatnap", "title": "Huwag *puyatin* sa araw", "no": {"text": "Puyat kahit antok? Overtired", "at": "c1"}, "ok": {"text": "Nap sa sala, may kasama", "at": "c3"}, "strip": "Tihaya · sariling higaan · kasama ka", "stripAt": "c5", "src": "AboutKidsHealth · AAP · NHS", "captions": ["Pero huwag siyang puyatin sa araw kapag antok na siya.", "Sabi ng AboutKidsHealth, magiging overtired siya,", "at lalo pang mahihirapang matulog.", "Sa araw, pwede ang nap sa living room na may kasama.", {"say": "Ang tahimik na kwarto, para sa /ɡɐˈbi/.", "show": "Ang tahimik na kwarto, para sa gabi."}, "Basta laging nakatihaya, sa sariling higaan, at sa kwartong kasama ka."]}
+```
+
+#### `puyatweeks`: when it gets better: a 0-6 month track draws from 0.4 s for 1 s; at each mark's beat a pin drops at month m and a row pops in with its label, a 24-hour day/night strip with sleep blocks (bits: scattered, some: longer at night, night: a long night stretch) and its text; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `marks` | 2-3 of `{"m": 0-6, "label": up to 10, "text": up to 22, "pattern": bits|some|night, "at"}`; the last one is teal. |
+| `note` / `noteAt` | Up to 34. |
+| `src` | Up to 40. |
+
+```json
+{"id": "when", "type": "puyatweeks", "title": "Kailan *aayos?*", "marks": [{"m": 0, "label": "Newborn", "text": "16–18 hrs, putol-putol", "pattern": "bits", "at": "c1"}, {"m": 3, "label": "~3 mo", "text": "Mas predictable na", "pattern": "some", "at": "c3"}, {"m": 4, "label": "~4 mo", "text": "Regular sleep cycles", "pattern": "night", "at": "c4"}], "note": "Gising para dumede? Normal 'yan", "noteAt": "c5", "src": "AAP · NHS · AboutKidsHealth", "captions": ["Kailan aayos?", "Ang newborn, around sixteen to eighteen hours natutulog,", "pero madalas one to two hours lang bawat tulog.", "By around three months, mas predictable na ang tulog ng maraming baby,", "at around four months, may regular sleep cycles na, sabi ng AAP.", {"say": "Pero normal pa rin ang gising sa /ɡɐˈbi/ para dumede, sabi ng NHS.", "show": "Pero normal pa rin ang gising sa gabi para dumede, sabi ng NHS."}]}
+```
+
+#### `puyattier`: when to get help: one to three pillow-shaped tier cards (a coloured top band with a moon: talk teal, now amber, er red) and rows with a round icon badge that bobs (sleep, routine, wake, worry); a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1-3 of `{"label": up to 22, "tone": talk|now|er, "at", "rows": 1-3 of {"icon": sleep|routine|wake|worry, "text": up to 32, "at"}}`. |
+| `note` / `noteAt` | Up to 42. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "puyattier", "title": "Kailan kay *pedia?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "sleep", "text": "Hirap pa rin sa tulog", "at": "c1"}, {"icon": "routine", "text": "Kailangan ng routine tips", "at": "c1+1.6"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c2", "rows": [{"icon": "wake", "text": "Hirap gisingin o 'di magising", "at": "c2+0.6"}]}], "note": "May worry? Itanong agad kay pedia", "noteAt": "c3", "src": "NHS", "captions": ["Kailan kakausapin si pedia?", "Kung hirap pa rin sa tulog si baby, o kailangan mo ng tips sa routine.", "Pero kung hirap siyang gisingin, o hindi magising, emergency agad.", "At kung nag-aalala ka sa kahit anong sintomas, itanong agad kay pedia."]}
+```
+
+#### `puyatrefs`: the sources: a headline, a checked tag, cards that drop in at their beats with a star badge that twinkles; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "puyatrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.5"}, {"name": "AboutKidsHealth", "sub": "SickKids", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, at AboutKidsHealth.", "Links nasa description."]}
+```
+
+#### `puyatcard`: the closing teal card; under it a calm night bedroom: a dad (man) and a mom (woman) smile beside a bare crib where the baby girl (bow) sleeps on her back, stars twinkle; hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "puyatcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep235 components -->
 
 <!-- ep234 components -->
 #### `layoq`: bold-claim hook: a tag, the claim; a doorway where a mom (woman) waves bye, the baby girl (bow) sitting on a mat crying (tears drop, idle); at heartAt a dashed line draws between them for 0.5 s, a heart pops and pulses and she calms to a smile; a chip at chipAt (Dad Lessons)

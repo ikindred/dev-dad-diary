@@ -1,0 +1,459 @@
+{
+  "number": 235,
+  "title": "Dad Lesson #35: Baliktad ang tulog ni baby? Day-night reversal",
+  "series": "dl",
+  "seriesNumber": 35,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Gising buong *gabi?*",
+    "note": "Dad research · AAP, NHS, AboutKidsHealth"
+  },
+  "caption": "Tulog si baby buong araw, gising buong gabi? Hinanap ko ang sinasabi ng AAP, NHS at AboutKidsHealth: bakit nangyayari ang day-night reversal, ano ang gagawin sa araw at sa gabi, kailan ito umaayos, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Newborn Sleep Day-Night Reversal: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Reversing-Day-Night-Reversal.aspx\n- AAP HealthyChildren.org, Getting Your Baby to Sleep: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/getting-your-baby-to-sleep.aspx\n- NHS, Helping your baby to sleep: https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/\n- NHS, When to get urgent medical help for babies and children under 5: https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/\n- AboutKidsHealth (SickKids), Sleep time for newborns: https://www.aboutkidshealth.ca/sleep-time-for-newborns",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["ding", "hook.c1+1.4", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1+1.2", 0.3],
+    ["pop", "kyra.c2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["pop", "why.c3", 0.4],
+    ["whoosh", "day-0.15", 0.3],
+    ["pop", "day.c0+0.5", 0.4],
+    ["pop", "day.c0+1", 0.4],
+    ["pop", "day.c1", 0.4],
+    ["pop", "day.c2", 0.4],
+    ["pop", "day.c3", 0.4],
+    ["whoosh", "night-0.15", 0.3],
+    ["pop", "night.c0+0.6", 0.4],
+    ["pop", "night.c0+1.2", 0.4],
+    ["pop", "night.c1", 0.4],
+    ["sparkle", "night.c1+1.4", 0.35],
+    ["pop", "night.c2", 0.4],
+    ["whoosh", "nap-0.15", 0.3],
+    ["pop", "nap.c1", 0.4],
+    ["fill-long", "nap.c1+0.4", 0.3],
+    ["pop", "nap.c3", 0.4],
+    ["pop", "nap.c5", 0.4],
+    ["whoosh", "when-0.15", 0.3],
+    ["scribble", "when.c0+0.22", 0.35],
+    ["pop", "when.c1", 0.4],
+    ["pop", "when.c3", 0.4],
+    ["pop", "when.c4", 0.4],
+    ["ding", "when.c5", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+1.6", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+0.6", 0.4],
+    ["ding", "flags.c3", 0.3],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "puyatq",
+      "tag": "BALIKTAD?",
+      "ask": "Gising buong *gabi?*",
+      "flipAt": "c1",
+      "chip": "AAP: usually temporary",
+      "chipAt": "c1+1.4",
+      "captions": [
+        {
+          "say": "Tulog si baby buong araw, pero gising na gising pagdating ng /ɡɐˈbi/?",
+          "show": "Tulog si baby buong araw, pero gising na gising pagdating ng gabi?"
+        },
+        "May tawag diyan: day-night reversal. At sabi ng AAP, usually temporary lang."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "puyatpov",
+      "name": "Kyra",
+      "chip": "Bakit baliktad?",
+      "chipAt": "c1+1.2",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "One month pa lang si Kyra.",
+        "Two AM, gising na gising siya. Ako, antok na antok.",
+        "Kaya nag-research ako kung bakit."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "puyatwomb",
+      "title": "Bakit *baliktad?*",
+      "rows": [
+        {
+          "icon": "walk",
+          "text": "Galaw ni mommy sa araw: pampatulog",
+          "at": "c1"
+        },
+        {
+          "icon": "rest",
+          "text": "Pahinga si mommy: gising si baby",
+          "at": "c2"
+        },
+        {
+          "icon": "clock",
+          "text": "Dala niya 'yan paglabas",
+          "at": "c3"
+        }
+      ],
+      "src": "AboutKidsHealth · AAP",
+      "captions": [
+        "Bakit? Sabi ng AboutKidsHealth, dala niya 'to mula sa tiyan.",
+        "Sa tiyan, nakakatulog siya sa galaw ni mommy sa araw,",
+        {
+          "say": "tapos mas active siya sa /ɡɐˈbi/, habang nagpapahinga si mommy.",
+          "show": "tapos mas active siya sa gabi, habang nagpapahinga si mommy."
+        },
+        "Paglabas, dala pa rin niya 'yan. Kaya tip ng AAP: i-set ang body clock niya."
+      ]
+    },
+    {
+      "id": "day",
+      "type": "puyatsun",
+      "title": "Sa araw: *maliwanag*",
+      "openAt": "c0+0.5",
+      "rows": [
+        {
+          "icon": "sun",
+          "text": "Bukas ang kurtina, maliwanag",
+          "at": "c0+1"
+        },
+        {
+          "icon": "talk",
+          "text": "Kwentuhan at laro 'pag gising",
+          "at": "c1"
+        },
+        {
+          "icon": "noise",
+          "text": "Normal na ingay? Okay lang",
+          "at": "c2"
+        },
+        {
+          "icon": "walk",
+          "text": "Lakad sa daylight, may lilim",
+          "at": "c3"
+        }
+      ],
+      "src": "NHS · AAP · AboutKidsHealth",
+      "captions": [
+        "Step one: sa araw, buksan ang kurtina para maliwanag.",
+        "'Pag gising siya, kausapin at laruin, lalo na sa daytime feeds.",
+        "Ang normal na ingay sa bahay, okay lang kahit tulog siya.",
+        "At pwede ang lakad sa daylight, basta may lilim."
+      ]
+    },
+    {
+      "id": "night",
+      "type": "puyatmoon",
+      "title": "Sa gabi: *dim at tahimik*",
+      "dimAt": "c0+0.6",
+      "rows": [
+        {
+          "icon": "lamp",
+          "text": "Dim ang ilaw, mahinang boses",
+          "at": "c0+1.2"
+        },
+        {
+          "icon": "feed",
+          "text": "Dede at burp, tapos higa agad",
+          "at": "c1"
+        },
+        {
+          "icon": "diaper",
+          "text": "Palit lang kung kailangan",
+          "at": "c1+1.4"
+        },
+        {
+          "icon": "noplay",
+          "text": "Walang laro sa gabi",
+          "at": "c2"
+        }
+      ],
+      "src": "NHS · AAP",
+      "captions": [
+        {
+          "say": "Step two: sa /ɡɐˈbi/, dim ang ilaw, mahina ang boses.",
+          "show": "Step two: sa gabi, dim ang ilaw, mahina ang boses."
+        },
+        "Dede, burp, palit lang kung kailangan, tapos higa agad.",
+        {
+          "say": "Walang laro, para unti-unti niyang matutunan na pang-tulog ang /ɡɐˈbi/.",
+          "show": "Walang laro, para unti-unti niyang matutunan na pang-tulog ang gabi."
+        }
+      ]
+    },
+    {
+      "id": "nap",
+      "type": "puyatnap",
+      "title": "Huwag *puyatin* sa araw",
+      "no": {
+        "text": "Puyat kahit antok? Overtired",
+        "at": "c1"
+      },
+      "ok": {
+        "text": "Nap sa sala, may kasama",
+        "at": "c3"
+      },
+      "strip": "Tihaya · sariling higaan · kasama ka",
+      "stripAt": "c5",
+      "src": "AboutKidsHealth · AAP · NHS",
+      "captions": [
+        "Pero huwag siyang puyatin sa araw kapag antok na siya.",
+        "Sabi ng AboutKidsHealth, magiging overtired siya,",
+        "at lalo pang mahihirapang matulog.",
+        "Sa araw, pwede ang nap sa living room na may kasama.",
+        {
+          "say": "Ang tahimik na kwarto, para sa /ɡɐˈbi/.",
+          "show": "Ang tahimik na kwarto, para sa gabi."
+        },
+        "Basta laging nakatihaya, sa sariling higaan, at sa kwartong kasama ka."
+      ]
+    },
+    {
+      "id": "when",
+      "type": "puyatweeks",
+      "title": "Kailan *aayos?*",
+      "marks": [
+        {
+          "m": 0,
+          "label": "Newborn",
+          "text": "16–18 hrs, putol-putol",
+          "pattern": "bits",
+          "at": "c1"
+        },
+        {
+          "m": 3,
+          "label": "~3 mo",
+          "text": "Mas predictable na",
+          "pattern": "some",
+          "at": "c3"
+        },
+        {
+          "m": 4,
+          "label": "~4 mo",
+          "text": "Regular sleep cycles",
+          "pattern": "night",
+          "at": "c4"
+        }
+      ],
+      "note": "Gising para dumede? Normal 'yan",
+      "noteAt": "c5",
+      "src": "AAP · NHS · AboutKidsHealth",
+      "captions": [
+        "Kailan aayos?",
+        "Ang newborn, around sixteen to eighteen hours natutulog,",
+        "pero madalas one to two hours lang bawat tulog.",
+        "By around three months, mas predictable na ang tulog ng maraming baby,",
+        "at around four months, may regular sleep cycles na, sabi ng AAP.",
+        {
+          "say": "Pero normal pa rin ang gising sa /ɡɐˈbi/ para dumede, sabi ng NHS.",
+          "show": "Pero normal pa rin ang gising sa gabi para dumede, sabi ng NHS."
+        }
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "puyattier",
+      "title": "Kailan kay *pedia?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "sleep",
+              "text": "Hirap pa rin sa tulog",
+              "at": "c1"
+            },
+            {
+              "icon": "routine",
+              "text": "Kailangan ng routine tips",
+              "at": "c1+1.6"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c2",
+          "rows": [
+            {
+              "icon": "wake",
+              "text": "Hirap gisingin o 'di magising",
+              "at": "c2+0.6"
+            }
+          ]
+        }
+      ],
+      "note": "May worry? Itanong agad kay pedia",
+      "noteAt": "c3",
+      "src": "NHS",
+      "captions": [
+        "Kailan kakausapin si pedia?",
+        "Kung hirap pa rin sa tulog si baby, o kailangan mo ng tips sa routine.",
+        "Pero kung hirap siyang gisingin, o hindi magising, emergency agad.",
+        "At kung nag-aalala ka sa kahit anong sintomas, itanong agad kay pedia."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "puyatrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "AboutKidsHealth",
+          "sub": "SickKids",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, at AboutKidsHealth.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "puyatcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Newborn Sleep Day-Night Reversal: How to Help Your Baby Adjust",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Reversing-Day-Night-Reversal.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Getting Your Baby to Sleep",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/getting-your-baby-to-sleep.aspx"
+      },
+      {
+        "title": "NHS: Helping your baby to sleep",
+        "url": "https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/"
+      },
+      {
+        "title": "NHS: When to get urgent medical help for babies and children under 5",
+        "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/"
+      },
+      {
+        "title": "AboutKidsHealth (SickKids): Sleep time for newborns",
+        "url": "https://www.aboutkidshealth.ca/sleep-time-for-newborns"
+      }
+    ],
+    "claims": [
+      "1. Some newborns mix up days and nights (day-night reversal): sleeping in the day, awake at night [AAP Reversal: \"newborns are known on occasion to mix up their days and nights\"; AboutKidsHealth: \"Some newborn babies have their days and nights mixed up: they sleep during the day and want to play at night.\"]",
+      "2. It is usually temporary [AAP Reversal: \"These temporarily backward-sleeping babies\"; \"we can all but guarantee you that hope is not far away\"]",
+      "3. It carries over from the womb: the unborn baby is soothed to rest by mom's movement in the day and is more active when mom rests, usually at night [AboutKidsHealth: \"This is a carry-over from their days in the womb. During pregnancy, the unborn baby is most active when the mother is at rest, usually at night; they slow down when their mother is up and moving around, usually during the day. A mother's active motions soothe the unborn baby and help them to rest.\"]",
+      "4. Help set her body clock: bright in the day, dark at night [AAP Reversal: \"Set your baby's (internal) clock... You can help sync your baby's body clock with the rest of your world by keeping things bright during the day and dark at night.\"]",
+      "5. In the day open the curtains and play [NHS: \"During the day, open curtains, play games and do not worry too much about everyday noises when they sleep.\"]",
+      "6. More light, talk and play at daytime feeds [AboutKidsHealth: \"When your baby wakes for a day feeding, increase the light, conversation, and stimulation.\"]",
+      "7. Everyday noise in the day is fine even while she sleeps [NHS: \"do not worry too much about everyday noises when they sleep\"; AAP Reversal: \"don't spend much time worrying about background noises such as talking, telephones or music during daylight hours\"]",
+      "8. A walk in natural daylight, shaded, may help [AAP Reversal: \"Taking your baby for a walk in natural daylight (somewhat shaded, of course) may also help speed up the process.\"]",
+      "9. At night: lights low, quiet voice [NHS: \"keep the lights down low\"; \"not talk much and keep your voice quiet\"; AAP Reversal: \"in a dark room using a soft voice\"]",
+      "10. At night only feed, burp, change, then put her down; no play [AAP Reversal: \"limiting them to feeding, burping, changing, and gentle soothing when necessary\"; NHS: \"put your baby down as soon as they've been fed and changed\"; \"not play with your baby\"]",
+      "11. At night change the diaper only if needed [NHS: \"not change your baby unless they need it\"; NHS: \"Your baby will gradually learn that night-time is for sleeping.\"]",
+      "12. Don't keep her awake in the day when she's sleepy: she gets overtired and sleeps worse [AboutKidsHealth: \"You may be tempted to keep your newborn baby awake during the day, even when they want to sleep, so that they will sleep 'better' at night. This approach will not work, because it will make your newborn baby overtired. An overtired baby has more problems sleeping than a well-rested one.\"]",
+      "13. Day naps in busier parts of the house (with someone there), the quiet bedroom for night [AAP Reversal: \"During the day, you might try having your baby sleep in more 'active' areas of the house, saving the quiet of the bedroom or nursery for nighttime.\"; NHS: same room as you for every sleep, day and night]",
+      "14. Always on her back, in her own sleep space, in the same room as you [NHS: \"For at least the first 6 months your baby should be in the same room as you when they're asleep, both day and night.\"; AboutKidsHealth: \"Babies should sleep alone on their back, in a crib, cradle or bassinet\"; \"Keep your baby in the same room as you, but not in the same bed for the first 6 months of life.\"]",
+      "15. Newborns sleep around sixteen to eighteen hours a day, only one to two hours at a time [AAP Getting Your Baby to Sleep: \"Although newborns sleep about 16 to 17 hours per day, they may only sleep 1 or 2 hours at a time.\"; NHS: \"Their total daily sleep varies, but can be around 18 hours.\"]",
+      "16. By around three months many babies have more predictable sleep [AboutKidsHealth: \"By about 3 months of age, many infants also develop more predictable sleep schedules and bedtimes\"]",
+      "17. Around four months regular sleep cycles [AAP Getting Your Baby to Sleep: \"Babies do not have regular sleep cycles until about 4 months of age.\"]",
+      "18. Waking at night to feed is normal [NHS: \"Babies will wake during the night because they need to be fed.\"]",
+      "19. Talk to the pedia if she has problems sleeping or you need routine advice (NHS says health visitor; shown as kausapin si pedia) [NHS: \"If your baby is having problems sleeping or you need more advice about getting into a routine, speak to your health visitor.\"]",
+      "20. Hard to wake or can't be woken = emergency [NHS urgent help: \"Call 999 or go to A&E if: A baby or child under 5 years old: ... has fainted, is difficult to wake, or cannot be woken\"]",
+      "21. Worried about any symptom: ask the pedia right away (NHS: urgent advice) [NHS urgent help: \"Urgent advice: Call NHS 111 if: you're worried about any of your child's symptoms or do not know what to do\"; shown as itanong agad kay pedia]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-27",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode fetched all five sources (AAP HealthyChildren.org Newborn Sleep Day-Night Reversal; AAP HealthyChildren.org Getting Your Baby to Sleep; NHS Helping your baby to sleep; NHS When to get urgent medical help for babies and children under 5; AboutKidsHealth Sleep time for newborns) and checked every narration line, on-screen text, src chip, the thumbnail, the post caption and all 21 claims: all supported once fixed. Required fixes applied: (1) 'sa kwarto ninyo' (your bedroom) contradicted the living-room nap; now 'sa kwartong kasama ka' / 'kasama ka sa kwarto' (NHS: same room as you, day and night); (2) 'Huwag puyatin sa araw' now adds 'kapag antok na siya' and the card says 'Puyat kahit antok?', matching AboutKidsHealth ('even when they want to sleep') and not contradicting AAP's 'keep babies awake longer during the day'; (3) the worry line is urgent advice in NHS, so it now says 'itanong agad kay pedia'. Suggestions applied: 'madalas one to two hours' (AAP 'may only sleep'); the night lines merged to 'palit lang kung kailangan' so they don't contradict, plus NHS 'gradually learn that night-time is for sleeping'. Script check passed: natural ~50/50 Taglish, numbers spoken in English words, no spoken web address, every spoken gabi carries /ɡɐˈbi/, sala and bukas on screen only, siya/niya for Kyra, disclaimer once, comment ask then 'Follow the diary.'; tiers at least as cautious as NHS (999 = emergency agad, health visitor = kausapin si pedia); no medicines, treatments, diagnosing or fear-bait."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}
