@@ -24,3 +24,4 @@ Format (Kindred, 2026-12-20):
 | 6 | Manzanilla sa tiyan ni baby | research first | none | blocked: 2026-12-24, Aceite de Manzanilla is a registered over-the-counter product (a treatment, which Dad Lessons skip) and no official source assesses it for kabag |
 | 7 | "Isang language lang kay baby, malilito siya at matatagalang magsalita" | MYTH (AAP: speech or language problems are not caused by learning multiple languages) | `briefs/ep227.md` | done ep227 |
 | 8 | "Huwag basta halikan si baby, baka mahawa" | FACT (NHS, AAP: a cold sore passes to a baby through a kiss; no kisses with a current or recent cold sore) | `briefs/ep230.md` | done ep230 |
+| 9 | "Haluan ng cereal ang dede para mahimbing ang tulog" | MYTH (CDC: cereal in a bottle will not make babies sleep longer; AAP, CDC: choking risk; AAP: too much weight gain; NHS: only breast milk or formula in a bottle) | `briefs/ep233.md` | done ep233 |

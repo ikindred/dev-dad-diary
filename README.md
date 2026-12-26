@@ -633,6 +633,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep233 (Dad Lesson #33, Myth or fact? cereal sa dede para mahimbing) | `cerq`, `cerwhy`, `cercheck`, `cerrisk`, `cerstamp`, `cerdo`, `certier`, `cerrefs`, `cercard` |
 | ep230 (Dad Lesson #30, Myth or fact? bawal halikan si baby) | `halikq`, `halikwhy`, `halikcheck`, `halikheal`, `halikstamp`, `halikdo`, `haliktier`, `halikrefs`, `halikcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
@@ -6317,6 +6318,119 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep232 components -->
+
+<!-- ep233 components -->
+#### `cerq`: the belief hook: a tag, the belief as a question; night with a moon and twinkling stars, Lola (a woman with a grey bun and glasses) tips a cereal box over a bottle on a little table while cereal bits drop in (idle), a dad (man) holds the awake baby girl (bow); two empty bottle-shaped MYTH / FACT labels drop in at optsAt and wobble (Dad Lessons, Myth or fact?)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22. |
+| `ask` | Up to 28, `*teal*` markup. |
+| `optsAt` | When the two labels drop in. |
+
+```json
+{"id": "hook", "type": "cerq", "tag": "SABI NG MATATANDA", "ask": "Cereal sa *dede ni baby?*", "optsAt": "c1", "captions": [{"say": "\"Haluan mo ng cereal ang dede ni baby, para mahimbing ang tulog!\"", "show": "\"Haluan mo ng cereal ang dede ni baby, para mahimbing ang tulog!\""}, {"say": "Gising nang gising si baby sa /ɡɐˈbi/? Myth or fact?", "show": "Gising nang gising si baby sa gabi? Myth or fact?"}]}
+```
+
+#### `cerwhy`: why people say it: two panels at their beats (a big bottle with thick cereal bits that bob and an arrow to a sleeping sitting baby girl with a floating z; a tired mom (woman) and dad (man) under a wall clock whose minute hand turns from 0.3 s after the panel); a note at noteAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | Exactly 2 of `{"text": up to 22, "at"}`. |
+| `note` / `noteAt` | Up to 30. |
+
+```json
+{"id": "why", "type": "cerwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Malapot = busog?", "at": "c1"}, {"text": "Puyat na kami", "at": "c2"}], "note": "Pero totoo ba?", "noteAt": "c2+1.4", "captions": ["Gets ko why sinasabi 'to ni Lola.", "Parang mas malapot, mas busog, so mas mahaba raw ang sleep.", "At pagod na pagod na ang puyat na parents. Pero totoo ba?"]}
+```
+
+#### `cercheck`: what the sources say: night, a crib with the whole baby girl (bow) lying awake beside a lumpy bottle, dashed lines to a round clock inset whose minute hand turns from 0.8 s; labels outside with leader lines; rows with a source chip slide in at their beats; an empty verdict box at blankAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | 1-3 of `{"src": up to 12, "text": up to 30, "at"}`. |
+| `blank` / `blankAt` | Up to 20. |
+
+```json
+{"id": "check", "type": "cercheck", "title": "Sabi ng *research*", "rows": [{"src": "CDC", "text": "Hindi hahaba ang tulog", "at": "c0+0.8"}, {"src": "NHS", "text": "Baby rice: hindi pampatulog", "at": "c1"}], "blank": "Verdict: ?", "blankAt": "c2+1.2", "captions": ["Sabi ng CDC, cereal in the bottle won't make baby sleep longer.", "Sabi naman ng NHS, hindi kailangan ni baby ng baby rice para mas makatulog.", {"say": "At ang pag-start ng solids, hindi rin daw siya patutulugin buong /ɡɐˈbi/.", "show": "At ang pag-start ng solids, hindi rin daw siya patutulugin buong gabi."}]}
+```
+
+#### `cerrisk`: why not: exactly two risk cards at their beats (`choke`: a sitting baby girl beside a lumpy bottle under a pulsing warning sign; `weight`: a baby girl on a baby scale whose needle swings from green into red for 1 s from 0.4 s after the card), each with a source chip; a note at noteAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `items` | Exactly 2 of `{"icon", "text": up to 20, "src": up to 14, "at"}`. |
+| `note` / `noteAt` | Up to 36. |
+
+```json
+{"id": "risk", "type": "cerrisk", "title": "Bakit *hindi pwede?*", "items": [{"icon": "choke", "text": "Pwedeng mabulunan", "src": "AAP · CDC", "at": "c0+1"}, {"icon": "weight", "text": "Sumobra ang timbang", "src": "AAP", "at": "c1"}], "note": "Bilang niya: dami, hindi calories", "noteAt": "c2", "captions": ["Bakit hindi pwede? Sabi ng AAP at CDC, pwedeng mabulunan si baby.", "Sabi pa ng AAP, pwedeng dumami ang nakakain niya at sumobra ang timbang.", "Kasi by instinct, dami ng gatas ang binibilang ni baby, hindi calories."]}
+```
+
+#### `cerstamp`: the verdict: two bottles labelled MYTH and FACT shake in turn every 0.5 s until stampAt, then tip away with a milk splash and a round stamp lands (green for FACT); a label at labelAt and a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 28, `*teal*` markup. |
+| `verdict` | `MYTH` or `FACT`. |
+| `stampAt` | When the stamp lands. |
+| `label` / `labelAt` | Up to 40. |
+| `src` | Up to 40. |
+
+```json
+{"id": "verdict", "type": "cerstamp", "ask": "Pampatulog ba ang *cereal?*", "verdict": "MYTH", "stampAt": "c1", "label": "Sa bote: *gatas lang*", "labelAt": "c2", "src": "CDC · AAP · NHS", "captions": ["So, pampatulog ba ang cereal sa dede?", "Myth!", "Sa bote, breast milk o formula lang ang ilalagay, sabi ng NHS."]}
+```
+
+#### `cerdo`: what to do: a baby girl (bow) in a high chair with a bottle on the tray, a dad (man) brings a spoon toward her and back while she opens her mouth (idle); rows slide in at their beats with moving icons (`milk`: a bottle and a check, `more`: a bottle and a milk drop with a plus, `spoon`: a 6 calendar and a spoon, `sit`: a sitting baby on a straight dashed line); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `rows` | 1-4 of `{"icon", "text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "cerdo", "title": "Ano ang *gagawin?*", "rows": [{"icon": "milk", "text": "Bote: gatas lang, walang cereal", "at": "c0+0.8"}, {"icon": "more", "text": "Gutom pa? Minsan, dagdag gatas", "at": "c1"}, {"icon": "spoon", "text": "Solids: mga 6 months, kutsara", "at": "c2"}, {"icon": "sit", "text": "Ready: nakakaupo, steady ulo", "at": "c3"}], "src": "NHS · CDC · AAP", "captions": ["Ano'ng gagawin? Sa bote, gatas lang. Walang cereal, walang asukal.", "Gutom pa rin bago mag-solids? Minsan, konting dagdag na gatas ang tulong, sabi ng NHS.", "Ang solids, mga six months, sabi ng CDC at NHS. At sabi ng AAP, sa kutsara, hindi sa bote.", "Ready siya kapag nakakaupo, steady ang ulo, at nalulunok ang pagkain."]}
+```
+
+#### `certier`: when to get help: one to three side-striped cards (`talk` teal, `now` amber, `er` red) with a mono label; rows with a rounded-square badge whose icon nods (`reflux`, `cal`, `worry`, `spoon`); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, `*teal*` markup. |
+| `groups` | 1-3 of `{"label": up to 24, "tone", "at", "rows": 1-3 of {"icon", "text": up to 32, "at"}}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "flags", "type": "certier", "title": "Kailan *magtatanong?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "reflux", "text": "May reflux? Si pedia muna", "at": "c0+0.3"}, {"icon": "cal", "text": "Solids bago 6 months? Tanong", "at": "c1"}, {"icon": "worry", "text": "Worried sa tulog o timbang?", "at": "c3"}]}], "src": "AAP · CDC", "captions": ["May reflux si baby? Sabi ng AAP, minsan iba ang advice ni pedia, kaya siya muna ang tanungin.", "Gusto mo nang mag-solids nang maaga? Tanong muna kay pedia.", "Hindi recommended ang solids bago four months, sabi ng CDC.", "At kung nag-aalala ka sa tulog o timbang niya, kausapin si pedia."]}
+```
+
+#### `cerrefs`: the sources: a headline, a checked tag, cards that slide in from the right at their beats with a little bottle badge carrying the number that tips and settles; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | MM/YYYY. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 22, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "cerrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "CDC", "sub": "Infant nutrition", "at": "c1+0.5"}, {"name": "NHS", "sub": "First solid foods", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, CDC, at NHS.", "Links nasa description."]}
+```
+
+#### `cercard`: the closing teal card; under it a moon and twinkling stars, a mom (woman) holding the sleeping baby girl (bow) beside a dad (man), hearts float up from 1.2 s every 1.6 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "cercard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep233 components -->
 
 <!-- ep228 components -->
 #### `tsupq`: number hook: a tag, the ask, three numbered cards with a pacifier each drop in (0.5, 0.8, 1.1 s) and wobble; a chip at chipAt (Dad Lessons)

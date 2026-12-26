@@ -1,0 +1,394 @@
+{
+  "number": 233,
+  "title": "Dad Lesson #33: Myth or fact? Cereal sa dede para mahimbing",
+  "series": "dl",
+  "seriesNumber": 33,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Cereal sa *dede?*",
+    "note": "Myth or fact? · AAP, CDC, NHS"
+  },
+  "caption": "\"Haluan mo ng cereal ang dede, para mahimbing ang tulog!\" Myth or fact? Hinanap ko ang sinasabi ng AAP, CDC at NHS: hahaba ba talaga ang tulog, may risk ba, ano ang ilalagay sa bote, at kailan pwede ang solids. 💛\n\nMay reflux si baby, o gusto mo nang mag-solids nang maaga? Kausapin muna si pedia.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Starting Solid Foods: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx\n- AAP HealthyChildren.org, Cereal in a Bottle: Solid Food Shortcuts to Avoid: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/pages/Cereal-in-a-Bottle-Solid-Food-Shortcuts-to-Avoid.aspx\n- CDC, Infant and Toddler Nutrition FAQs: https://www.cdc.gov/infant-toddler-nutrition/faqs/index.html\n- CDC, When, What, and How to Introduce Solid Foods: https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html\n- NHS, Your baby's first solid foods: https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["tick", "why.c2+0.3", 0.35],
+    ["tock", "why.c2+1.1", 0.35],
+    ["ding", "why.c2+1.4", 0.3],
+    ["tick", "why.c2+1.9", 0.35],
+    ["tock", "why.c2+2.7", 0.35],
+    ["tick", "why.c2+3.5", 0.35],
+    ["whoosh", "check-0.15", 0.3],
+    ["tick", "check.c0+0.62", 0.35],
+    ["pop", "check.c0+0.8", 0.4],
+    ["tock", "check.c0+1.42", 0.35],
+    ["tick", "check.c0+2.22", 0.35],
+    ["tock", "check.c0+3.02", 0.35],
+    ["tick", "check.c0+3.82", 0.35],
+    ["pop", "check.c1", 0.4],
+    ["tock", "check.c1+0.46", 0.35],
+    ["tick", "check.c1+1.26", 0.35],
+    ["tock", "check.c1+2.06", 0.35],
+    ["tick", "check.c1+2.86", 0.35],
+    ["tock", "check.c1+3.66", 0.35],
+    ["tick", "check.c1+4.46", 0.35],
+    ["tock", "check.c2+0.32", 0.35],
+    ["tick", "check.c2+1.12", 0.35],
+    ["pop", "check.c2+1.2", 0.4],
+    ["tock", "check.c2+1.92", 0.35],
+    ["tick", "check.c2+2.72", 0.35],
+    ["tock", "check.c2+3.52", 0.35],
+    ["tick", "check.c2+4.32", 0.35],
+    ["whoosh", "risk-0.15", 0.3],
+    ["pop", "risk.c0+1", 0.4],
+    ["pop", "risk.c1", 0.4],
+    ["fill-long", "risk.c1+0.4", 0.3],
+    ["ding", "risk.c2", 0.3],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.8", 0.4],
+    ["pop", "do.c1", 0.4],
+    ["pop", "do.c3", 0.4],
+    ["pop", "do.c5", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.3", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-26",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Starting Solid Foods",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Cereal in a Bottle: Solid Food Shortcuts to Avoid",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/pages/Cereal-in-a-Bottle-Solid-Food-Shortcuts-to-Avoid.aspx"
+      },
+      {
+        "title": "CDC: Infant and Toddler Nutrition, Frequently Asked Questions",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/faqs/index.html"
+      },
+      {
+        "title": "CDC: When, What, and How to Introduce Solid Foods",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html"
+      },
+      {
+        "title": "NHS: Your baby's first solid foods",
+        "url": "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/"
+      }
+    ],
+    "claims": [
+      "1. Belief framed fairly: elders say thicker milk fills the baby up so she sleeps longer, and tired parents want sleep; Lola is not mocked [framing only, no health claim]",
+      "2. Cereal in a bottle will not make a baby sleep longer [CDC FAQ: 'No. Putting infant cereal or other solid foods in your baby's bottle will not make them sleep longer.']",
+      "3. Babies do not need baby rice to sleep better; starting solids won't make a baby sleep through the night [NHS first solid foods: 'Babies do not need baby rice to help them move to solid foods or sleep better.'; 'Starting solid foods will not make your baby any more likely to sleep through the night.']",
+      "4. Cereal in a bottle can make a baby choke [CDC FAQ: 'It could increase your baby's risk of choking.'; AAP Starting Solid Foods: 'Do not put baby cereal in a bottle because your baby could choke.']",
+      "5. It may increase how much the baby eats and can cause too much weight gain [AAP Starting Solid Foods: 'It may also increase the amount of food your baby eats and can cause your baby to gain too much weight.']",
+      "6. By instinct a baby goes by the volume of milk, not calories [AAP Cereal in a Bottle: 'By instinct, your baby knows how much breast milk or formula to drink based on volume, not calories.']",
+      "7. Verdict MYTH; in a bottle, only breast milk or infant formula, no cereal or sugar [claims 2-6; NHS first solid foods: 'When using a bottle, do not put anything (such as sugar or cereals) in it other than breast milk or infant formula.']",
+      "8. Still hungry before solids: sometimes a little extra milk helps [NHS first solid foods: 'Sometimes a little extra milk will help until they're ready for solid foods.']",
+      "9. Solids start at about six months [CDC: 'Your child can begin eating solid foods at about 6 months.'; NHS: 'should start when your baby is around 6 months old.'], from a spoon, not a bottle (attributed to AAP in the narration) [AAP Cereal in a Bottle: 'When he is old enough to digest cereal, he should also be ready to eat it from a spoon.'; NHS: 'If you're using a spoon, wait for your baby to open their mouth']",
+      "10. Readiness signs: sits (alone or with support), controls her head, swallows food rather than pushing it out [CDC: 'Sits up alone or with support.' 'Can control their head and neck.' 'Swallows food rather than pushes it back out onto their chin.'; NHS: 'stay in a sitting position and hold their head steady', 'swallow food (rather than spit it back out)']",
+      "11. Kausapin si pedia if baby has reflux: the pediatrician may advise differently [AAP Starting Solid Foods: 'However, cereal in a bottle may be recommended if your baby has reflux. Be sure to check with your child's doctor.'; AAP Cereal in a Bottle: 'Unless there's a medical reason for giving it early, it's not worth jumping the gun.']",
+      "12. Solids before four months are not recommended; ask the pedia before starting early [CDC: 'Introducing foods before 4 months is not recommended.']; worries about sleep or weight go to the pedia [light-delivery rule]",
+      "13. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-26",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode read the full AAP HealthyChildren.org Starting Solid Foods and Cereal in a Bottle pages, the CDC Infant and Toddler Nutrition FAQs and When, What, and How to Introduce Solid Foods pages and the NHS Your baby's first solid foods page on 2026-12-26 (stored copies dated 2026-12-24/25) and confirmed all 13 claims with verbatim quotes; MYTH verdict settled (CDC: cereal in a bottle will not make babies sleep longer). Required fixes: (1) caption's first paragraph 'bakit delikado' changed to 'may risk ba' so the verdict isn't given away and nothing reads as fear-bait; (2) the spoon line now says 'At sabi ng AAP, sa kutsara, hindi sa bote' (CDC and NHS don't require a spoon); (3) claim 10's CDC quotes now match the live page wording. Suggestions applied: claim 11 now quotes AAP verbatim ('Unless there's a medical reason...'); the extra-milk card keeps NHS's 'sometimes' ('Gutom pa? Minsan, dagdag gatas'); two lines moved toward English for a ~50/50 balance. Script check passed: numbers spoken as English words, no spoken web address, gabi carries IPA /ɡɐˈbi/ (no other stress-sensitive words), siya/niya for the baby, Lola respected, disclaimer once, comment ask then 'Follow the diary.', verdict hidden in title, thumbnail, hook and caption's first line; no medicines, doses, fever numbers, treatments or diagnosing."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "cerq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Cereal sa *dede ni baby?*",
+      "optsAt": "c1",
+      "captions": [
+        {
+          "say": "\"Haluan mo ng cereal ang dede ni baby, para mahimbing ang tulog!\"",
+          "show": "\"Haluan mo ng cereal ang dede ni baby, para mahimbing ang tulog!\""
+        },
+        {
+          "say": "Gising nang gising si baby sa /ɡɐˈbi/? Myth or fact?",
+          "show": "Gising nang gising si baby sa gabi? Myth or fact?"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "cerwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Malapot = busog?",
+          "at": "c1"
+        },
+        {
+          "text": "Puyat na kami",
+          "at": "c2"
+        }
+      ],
+      "note": "Pero totoo ba?",
+      "noteAt": "c2+1.4",
+      "captions": [
+        "Gets ko why sinasabi 'to ni Lola.",
+        "Parang mas malapot, mas busog, so mas mahaba raw ang sleep.",
+        "At pagod na pagod na ang puyat na parents. Pero totoo ba?"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "cercheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "CDC",
+          "text": "Hindi hahaba ang tulog",
+          "at": "c0+0.8"
+        },
+        {
+          "src": "NHS",
+          "text": "Baby rice: hindi pampatulog",
+          "at": "c1"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c2+1.2",
+      "captions": [
+        "Sabi ng CDC, cereal in the bottle won't make baby sleep longer.",
+        "Sabi naman ng NHS, hindi kailangan ni baby ng baby rice para mas makatulog.",
+        {
+          "say": "At ang pag-start ng solids, hindi rin daw siya patutulugin buong /ɡɐˈbi/.",
+          "show": "At ang pag-start ng solids, hindi rin daw siya patutulugin buong gabi."
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "type": "cerrisk",
+      "title": "Bakit *hindi pwede?*",
+      "items": [
+        {
+          "icon": "choke",
+          "text": "Pwedeng mabulunan",
+          "src": "AAP · CDC",
+          "at": "c0+1"
+        },
+        {
+          "icon": "weight",
+          "text": "Sumobra ang timbang",
+          "src": "AAP",
+          "at": "c1"
+        }
+      ],
+      "note": "Bilang niya: dami, hindi calories",
+      "noteAt": "c2",
+      "captions": [
+        "Bakit hindi pwede? Sabi ng AAP at CDC, pwedeng mabulunan si baby.",
+        "Sabi pa ng AAP, pwedeng dumami ang nakakain niya at sumobra ang timbang.",
+        "Kasi by instinct, dami ng gatas ang binibilang ni baby, hindi calories."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "cerstamp",
+      "ask": "Pampatulog ba ang *cereal?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "Sa bote: *gatas lang*",
+      "labelAt": "c2",
+      "src": "CDC · AAP · NHS",
+      "captions": [
+        "So, pampatulog ba ang cereal sa dede?",
+        "Myth!",
+        "Sa bote, breast milk o formula lang ang ilalagay, sabi ng NHS."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "cerdo",
+      "title": "Ano ang *gagawin?*",
+      "rows": [
+        {
+          "icon": "milk",
+          "text": "Bote: gatas lang, walang cereal",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "more",
+          "text": "Gutom pa? Minsan, dagdag gatas",
+          "at": "c1"
+        },
+        {
+          "icon": "spoon",
+          "text": "Solids: mga 6 months, kutsara",
+          "at": "c3"
+        },
+        {
+          "icon": "sit",
+          "text": "Ready: nakakaupo, steady ulo",
+          "at": "c5"
+        }
+      ],
+      "src": "NHS · CDC · AAP",
+      "captions": [
+        "Ano'ng gagawin? Sa bote, gatas lang. Walang cereal, walang asukal.",
+        "Gutom pa rin bago mag-solids?",
+        "Minsan, konting dagdag na gatas ang tulong, sabi ng NHS.",
+        "Ang solids, mga six months, sabi ng CDC at NHS.",
+        "At sabi ng AAP, sa kutsara, hindi sa bote.",
+        "Ready siya kapag nakakaupo, steady ang ulo, at nalulunok ang pagkain."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "certier",
+      "title": "Kailan *magtatanong?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "reflux",
+              "text": "May reflux? Si pedia muna",
+              "at": "c0+0.3"
+            },
+            {
+              "icon": "cal",
+              "text": "Solids bago 6 months? Tanong",
+              "at": "c2"
+            },
+            {
+              "icon": "worry",
+              "text": "Worried sa tulog o timbang?",
+              "at": "c4"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · CDC",
+      "captions": [
+        "May reflux si baby?",
+        "Sabi ng AAP, minsan iba ang advice ni pedia, kaya siya muna ang tanungin.",
+        "Gusto mo nang mag-solids nang maaga? Tanong muna kay pedia.",
+        "Hindi recommended ang solids bago four months, sabi ng CDC.",
+        "At kung nag-aalala ka sa tulog o timbang niya, kausapin si pedia."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "cerrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "CDC",
+          "sub": "Infant nutrition",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "First solid foods",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, CDC, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "cercard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong pampatulog tip ang narinig mo?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong pampatulog tip ang narinig mo kay Lola? Comment mo.",
+          "show": "*Comment:* anong pampatulog tip ang narinig mo kay Lola?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

@@ -53,6 +53,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
+               "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
                "paligoq", "pawisdad", "tubweek", "toptail", "elbowdip", "handstay", "tubtiers", "bubblerefs", "towelcard",
                "tsupq", "tsupcry", "tsupwhen", "tsupnap", "tsupfeed", "honeyx", "tsupsafe", "tsuptiers", "tsuprefs", "tsupcard",
@@ -388,6 +389,15 @@ REQUIRED = {
     "dilatiers": ["groups"],
     "dilarefs": ["refs", "checked"],
     "dilacard": ["tag", "lines"],
+    "cerq": ["ask"],
+    "cerwhy": ["rows"],
+    "cercheck": ["rows"],
+    "cerrisk": ["items"],
+    "cerstamp": ["ask", "verdict"],
+    "cerdo": ["rows"],
+    "certier": ["groups"],
+    "cerrefs": ["refs", "checked"],
+    "cercard": ["tag", "lines"],
     "sapatq": ["ask", "checks"],
     "sapatpov": ["name"],
     "sapatcue": ["cues"],
@@ -1036,6 +1046,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "dilatiers.title": 30, "dilatiers.groups": (1, 3), "dilatiers.label": 22, "dilatiers.rows": (1, 3), "dilatiers.text": 34, "dilatiers.src": 46,
     "dilarefs.headline": 30, "dilarefs.refs": (1, 4), "dilarefs.name": 18, "dilarefs.sub": 20, "dilarefs.chip": 28,
     "dilacard.tag": 20, "dilacard.lines": (1, 3), "dilacard.line": 52,
+    "cerq.tag": 22, "cerq.ask": 28,
+    "cerwhy.title": 24, "cerwhy.rows": (2, 2), "cerwhy.text": 22, "cerwhy.note": 30,
+    "cercheck.title": 24, "cercheck.rows": (1, 3), "cercheck.text": 30, "cercheck.src": 12, "cercheck.blank": 20,
+    "cerrisk.title": 26, "cerrisk.items": (2, 2), "cerrisk.text": 20, "cerrisk.src": 14, "cerrisk.note": 36,
+    "cerstamp.ask": 28, "cerstamp.label": 40, "cerstamp.src": 40,
+    "cerdo.title": 26, "cerdo.rows": (1, 4), "cerdo.text": 32, "cerdo.src": 40,
+    "certier.title": 30, "certier.groups": (1, 3), "certier.label": 24, "certier.rows": (1, 3), "certier.text": 32, "certier.src": 40,
+    "cerrefs.headline": 30, "cerrefs.refs": (1, 4), "cerrefs.name": 18, "cerrefs.sub": 22, "cerrefs.chip": 28,
+    "cercard.tag": 20, "cercard.lines": (1, 3), "cercard.line": 52,
     "sapatq.tag": 12, "sapatq.ask": 24, "sapatq.checks": (3, 3), "sapatq.check": 12, "sapatq.chip": 30,
     "sapatpov.name": 12, "sapatpov.chip": 28, "sapatpov.stop": 28,
     "sapatcue.title": 26, "sapatcue.cues": (1, 4), "sapatcue.text": 26, "sapatcue.late": 30, "sapatcue.full": (1, 3), "sapatcue.chip": 18, "sapatcue.src": 40,
@@ -6457,6 +6476,86 @@ def check_dilacard(scene, c):
     _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #33 (ep233, Myth or fact? cereal sa dede para mahimbing): cerq, cerwhy, cercheck, cerrisk, cerstamp, cerdo, certier, cerrefs, cercard ----------
+CERRISK_ICONS = ("choke", "weight")
+CERDO_ICONS = ("milk", "more", "spoon", "sit")
+CERTIER_ICONS = ("reflux", "cal", "worry", "spoon")
+
+
+def check_cerq(scene, c):
+    """The belief hook: a tag, the belief as a question; night with a moon and twinkling stars, Lola (a woman, grey bun) tips a cereal box over a bottle on a little table while cereal bits drop in, a dad (man) holds the awake baby girl (bow); two empty bottle-shaped MYTH / FACT labels drop in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "cerq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["cerq.ask"])
+
+
+def check_cerwhy(scene, c):
+    """Why people say it: two panels at their beats (a big bottle with thick cereal bits that bob and an arrow to a sleeping sitting baby girl; a tired mom (woman) and dad (man) under a wall clock whose minute hand turns); a note at noteAt."""
+    _ka_texts(scene, c, "cerwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "cerwhy")
+
+
+def check_cercheck(scene, c):
+    """What the sources say: night, a crib with the whole baby girl (bow) lying awake beside a lumpy bottle, dashed lines to a round clock inset whose minute hand turns; labels outside with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "cercheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "cercheck", src=True)
+
+
+def check_cerrisk(scene, c):
+    """Why not: exactly two risk cards at their beats (choke: a sitting baby girl beside a lumpy bottle under a pulsing warning sign; weight: a baby girl on a baby scale whose needle swings into the red), each with a source chip; a note at noteAt."""
+    _ka_texts(scene, c, "cerrisk", ("title", "note"))
+    _tq_rows(scene, c, "items", "cerrisk", icons=CERRISK_ICONS, src=True)
+
+
+def check_cerstamp(scene, c):
+    """The verdict: two bottles labelled MYTH and FACT shake in turn every 0.5 s until stampAt, then tip away with a milk splash and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["cerstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "cerstamp", ("label", "src"))
+
+
+def check_cerdo(scene, c):
+    """What to do: a baby girl (bow) in a high chair with a bottle on the tray, a dad (man) brings a spoon toward her and back while she opens her mouth (idle); rows with moving icons (milk: a bottle and a check, more: a bottle and a milk drop with a plus, spoon: a 6 calendar and a spoon, sit: a sitting baby on a straight dashed line); a source line."""
+    _ka_texts(scene, c, "cerdo", ("title", "src"))
+    _tq_rows(scene, c, "rows", "cerdo", icons=CERDO_ICONS)
+
+
+def check_certier(scene, c):
+    """When to get help: one to three side-striped cards (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad') with a mono label; rows with a rounded-square badge whose icon nods (reflux, cal, worry, spoon); a source line."""
+    _ka_texts(scene, c, "certier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["certier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["certier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["certier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in CERTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(CERTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["certier.text"])
+
+
+def check_cerrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in from the right with a little bottle badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "cerrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["cerrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["cerrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["cerrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_cercard(scene, c):
+    """The closing teal card; under it a moon and stars, a mom (woman) holding the sleeping baby girl (bow) beside a dad (man), hearts float up."""
+    c.text(scene, "tag", "", LIMITS["cercard.tag"])
+    _items(scene, c, "lines", LIMITS["cercard.lines"], LIMITS["cercard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #32 (ep232, sapat ba ang dede / is baby getting enough milk): sapatq, sapatpov, sapatcue, sapatfeed, sapatdiaper, sapatweigh, sapattiers, sapatrefs, sapatcard ----------
 SAPATCUE_ICONS = ("hand", "turn", "lips", "fist")
 SAPATFEED_ICONS = ("clock", "moon", "ear")
@@ -7004,6 +7103,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
+          "cerq": check_cerq, "cerwhy": check_cerwhy, "cercheck": check_cercheck, "cerrisk": check_cerrisk, "cerstamp": check_cerstamp, "cerdo": check_cerdo, "certier": check_certier, "cerrefs": check_cerrefs, "cercard": check_cercard,
           "halikq": check_halikq, "halikwhy": check_halikwhy, "halikcheck": check_halikcheck, "halikheal": check_halikheal, "halikstamp": check_halikstamp, "halikdo": check_halikdo, "haliktier": check_haliktier, "halikrefs": check_halikrefs, "halikcard": check_halikcard,
           "wikaq": check_wikaq, "wikawhy": check_wikawhy, "wikacheck": check_wikacheck, "wikawords": check_wikawords, "wikastamp": check_wikastamp, "wikatalk": check_wikatalk, "wikatier": check_wikatier, "wikarefs": check_wikarefs, "wikacard": check_wikacard,
           "bigkisq": check_bigkisq, "pusodwhy": check_pusodwhy, "holecheck": check_holecheck, "closeyears": check_closeyears, "bandstamp": check_bandstamp, "letbe": check_letbe, "bulgetier": check_bulgetier, "sashrefs": check_sashrefs, "pusodcard": check_pusodcard,

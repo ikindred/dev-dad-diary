@@ -1469,6 +1469,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #33 (ep233, Myth or fact? cereal sa dede para mahimbing): cerq, cerwhy, cercheck, cerrisk, cerstamp, cerdo, certier, cerrefs, cercard ----
+    # cerq: the stars twinkle, the cereal bits drop from the box in an endless loop: idle loops (no sound)
+    "cerq": [],
+    # cerwhy: the second panel's wall-clock minute hand turns from 0.3 s after its beat (BUILD.cerwhy, itemAt lead 0.8, share 0.6); the lumps bob and the z floats (idle)
+    "cerwhy": [M("clock", "clock", lambda s, L: [(a + 0.3, max(a + 0.3, L)) for i, (a, r) in enumerate(_beats(s, L, "rows", 0.8, 0.6)) if i == 1])],
+    # cercheck: the clock inset's minute hand turns from 0.8 s (BUILD.cercheck)
+    "cercheck": [M("clock", "clock", lambda s, L: (0.8, max(0.8, L)))],
+    # cerrisk: the scale's needle swings into the red for 1 s from 0.4 s after the weight card (BUILD.cerrisk, itemAt lead 0.6, share 0.6)
+    "cerrisk": [M("fill", "needle", lambda s, L: [(a + 0.4, a + 1.4) for a, r in _beats(s, L, "items", 0.6, 0.6) if isinstance(r, dict) and r.get("icon") == "weight"])],
+    # cerstamp: the MYTH / FACT bottles shake in turn every 0.5 s until the stamp (BUILD.cerstamp)
+    "cerstamp": [M("timer", "bottles", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # cerdo: the spoon comes and goes and the row icons nod: idle loops (no sound)
+    "cerdo": [],
+    "certier": [],
+    "cerrefs": [],
+    # cercard: hearts float up from 1.2 s, every 1.6 s (BUILD.cercard)
+    "cercard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #32 (ep232, sapat ba ang dede / is baby getting enough milk): sapatq, sapatpov, sapatcue, sapatfeed, sapatdiaper, sapatweigh, sapattiers, sapatrefs, sapatcard ----
     # sapatq: the milk gauge fills from 0.4 to 1.2 s; the three check tags drop in at 0.6, 0.9 and 1.2 s (BUILD.sapatq); the slosh is an idle loop
     "sapatq": [M("fill", "gauge", lambda s, L: (0.4, min(L, 1.2))),
