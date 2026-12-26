@@ -205,6 +205,11 @@ def toggle(kind):
 
 def post_due(chat):
     """Publish every queued auto-post whose hold window has passed (one dispatch per episode, 'now')."""
+    if not autopost.due(autopost.load(), now()):
+        return
+    # The checkout is minutes old by now (the self-check runs first). Decide on the newest state, so an episode
+    # another run already posted, held or paused is not dispatched again.
+    run("git pull", ["git", *BOT, "pull", "--rebase"])
     state = autopost.load()
     for ep in autopost.due(state, now()):
         try:

@@ -324,6 +324,35 @@ def test_an_approve_repeated_in_one_poll_dispatches_once():
     assert "ignoring the repeat" in sent[1]
 
 
+def test_post_due_rereads_the_state_after_a_pull_so_a_posted_episode_is_not_dispatched_again():
+    """2026-12-25: a poll queued behind another still saw ep138 as queued, dispatched it twice and hit a conflict."""
+    dispatched = []
+    saved = (poll.run, poll.reply, poll.now, poll.autopost.STATE, poll.autopost.commit)
+    queued = {"status": "queued", "due": "2026-12-03T21:00:00Z"}
+    with tempfile.TemporaryDirectory() as tmp:
+        poll.autopost.STATE = Path(tmp) / "autopost.json"
+        poll.autopost.commit = lambda message: None
+        poll.reply = lambda chat, text: None
+        poll.now = lambda: NOW
+        remote = {}
+
+        def fake_run(label, cmd):
+            if label == "git pull":
+                poll.autopost.save(remote)
+            else:
+                dispatched.append(cmd)
+        poll.run = fake_run
+        try:
+            for newer in ({"status": "posted"}, {"status": "held"}, {}):
+                poll.autopost.save({"paused": False, "episodes": {"ep01": dict(queued)}})
+                remote = {"paused": False, "episodes": {"ep01": {**queued, **newer}}}
+                poll.post_due("42")
+                assert len(dispatched) == (0 if newer else 1), (newer, dispatched)
+            assert poll.autopost.load()["episodes"]["ep01"]["status"] == "posted"
+        finally:
+            poll.run, poll.reply, poll.now, poll.autopost.STATE, poll.autopost.commit = saved
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):
