@@ -1469,6 +1469,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #34 (ep234, separation anxiety / umiiyak 'pag umaalis ka): layoq, layopov, layoage, layowhy, layopeek, layobye, layotier, layorefs, layocard ----
+    # layoq: the dashed line between mom and baby draws for 0.5 s at heartAt (BUILD.layoq); tears and the heart's pulse are idle loops
+    "layoq": [M("draw", "line", lambda s, L: (num(s, "heartAt", L * 0.5), min(L, num(s, "heartAt", L * 0.5) + 0.5)))],
+    # layopov: the thought dots drop in 0.45, 0.3 and 0.15 s before chipAt (BUILD.layopov); the wave is an idle loop
+    "layopov": [M("drop", "dot", lambda s, L: [(max(0.3, num(s, "chipAt", L * 0.45) - 0.45 + k * 0.15),) * 2 for k in range(3)])],
+    # layoage: the hump curve draws from 0.4 s for 1.4 s; each mark's pin drops at its beat (BUILD.layoage, itemAt lead 0.8, share 0.7)
+    "layoage": [M("draw", "curve", lambda s, L: (0.4, min(L, 1.8))),
+                M("drop", "pin", lambda s, L: [(a, a) for a, m in _beats(s, L, "marks", 0.8, 0.7)])],
+    "layowhy": [],
+    # layopeek: a clock row's bar fills once, 0.4 s after the row for 1 s (BUILD.layopeek, itemAt lead 0.8, share 0.6); peek-a-boo is an idle loop
+    "layopeek": [M("fill", "bar", lambda s, L: [(a + 0.4, min(L, a + 1.4)) for a, r in _beats(s, L, "rows", 0.8, 0.6) if r.get("icon") == "clock"])],
+    # layobye: the wall clock's hand turns from closeAt until backAt (BUILD.layobye)
+    "layobye": [M("clock", "clock", lambda s, L: (num(s, "closeAt", L * 0.4), max(num(s, "closeAt", L * 0.4), num(s, "backAt", L * 0.7))))],
+    "layotier": [],
+    "layorefs": [],
+    # layocard: hearts float up from 1.2 s, every 1.6 s (BUILD.layocard)
+    "layocard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #33 (ep233, Myth or fact? cereal sa dede para mahimbing): cerq, cerwhy, cercheck, cerrisk, cerstamp, cerdo, certier, cerrefs, cercard ----
     # cerq: the stars twinkle, the cereal bits drop from the box in an endless loop: idle loops (no sound)
     "cerq": [],

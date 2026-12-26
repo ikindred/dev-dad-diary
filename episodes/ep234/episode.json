@@ -1,0 +1,408 @@
+{
+  "number": 234,
+  "title": "Dad Lesson #34: Umiiyak si baby 'pag umaalis ka? Separation anxiety",
+  "series": "dl",
+  "seriesNumber": 34,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Iyak 'pag *umalis* ka?",
+    "note": "Dad research · AAP, NHS, MedlinePlus"
+  },
+  "caption": "Umiiyak si baby tuwing aalis ka? Hinanap ko ang sinasabi ng AAP, NHS at MedlinePlus: kailan nagsisimula ang separation anxiety, bakit ito nangyayari, paano mag-practice at mag-goodbye, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Soothing Your Child's Separation Anxiety: https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx\n- AAP HealthyChildren.org, Separation Anxiety and Sleeping: https://www.healthychildren.org/English/healthy-living/sleep/Pages/Separation-Anxiety-and-Sleeping.aspx\n- NHS, Separation anxiety: https://www.nhs.uk/baby/babys-development/behaviour/separation-anxiety/\n- NIH MedlinePlus, Separation anxiety in children: https://medlineplus.gov/ency/article/001542.htm",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c1", 0.4],
+    ["ding", "hook.c1+1.4", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["plop", "kyra.c1+1.05", 0.35],
+    ["plop", "kyra.c1+1.2", 0.35],
+    ["plop", "kyra.c1+1.35", 0.35],
+    ["ding", "kyra.c1+1.5", 0.3],
+    ["pop", "kyra.c2", 0.4],
+    ["whoosh", "when-0.15", 0.3],
+    ["scribble", "when.c0+0.22", 0.35],
+    ["pop", "when.c1", 0.4],
+    ["pop", "when.c2", 0.4],
+    ["pop", "when.c3", 0.4],
+    ["pop", "when.c4", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["pop", "why.c4", 0.4],
+    ["whoosh", "practice-0.15", 0.3],
+    ["pop", "practice.c1", 0.4],
+    ["pop", "practice.c2", 0.4],
+    ["pop", "practice.c3", 0.4],
+    ["fill-long", "practice.c3+0.4", 0.3],
+    ["whoosh", "goodbye-0.15", 0.3],
+    ["pop", "goodbye.c1", 0.4],
+    ["pop", "goodbye.c2", 0.4],
+    ["pop", "goodbye.c3", 0.4],
+    ["tock", "goodbye.c3+0.8", 0.35],
+    ["tick", "goodbye.c3+1.6", 0.35],
+    ["tock", "goodbye.c3+2.4", 0.35],
+    ["tick", "goodbye.c3+3.2", 0.35],
+    ["pop", "goodbye.c4", 0.4],
+    ["pop", "goodbye.c5", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c3+2.2", 0.4],
+    ["ding", "flags.c4", 0.3],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "layoq",
+      "tag": "BYE-BYE?",
+      "ask": "Iyak 'pag *umalis* ka?",
+      "heartAt": "c1",
+      "chip": "NHS: sign ng bonding",
+      "chipAt": "c1+1.4",
+      "captions": [
+        "Umiiyak si baby every time na umaalis ka? Kahit saglit lang?",
+        "Usually, good sign 'yan. Sabi ng NHS, sign 'yan ng magandang bonding ninyo."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "layopov",
+      "name": "Kyra",
+      "chip": "Iiyak din kaya siya?",
+      "chipAt": "c1+1.5",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "One month pa lang si Kyra.",
+        "Pero sabi ng barkada, iiyak daw siya balang araw tuwing aalis ako.",
+        "Kaya nag-research na ako in advance."
+      ]
+    },
+    {
+      "id": "when",
+      "type": "layoage",
+      "title": "Kailan *nagsisimula?*",
+      "marks": [
+        {
+          "m": 4.5,
+          "label": "4–5 mo",
+          "text": "Pwedeng magsimula",
+          "at": "c1"
+        },
+        {
+          "m": 9,
+          "label": "~9 mo",
+          "text": "Mas lumalakas",
+          "at": "c2"
+        },
+        {
+          "m": 24,
+          "label": "~2 yrs",
+          "text": "Madalas nawawala",
+          "at": "c3"
+        },
+        {
+          "m": 36,
+          "label": "3 yrs",
+          "text": "Minsan hanggang 3",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP · MedlinePlus · NHS",
+      "captions": [
+        "Kailan ito? Sabi ng AAP, pwedeng magsimula",
+        "as early as four to five months,",
+        "pero mas lumalakas siya around nine months.",
+        "Madalas nawawala around two years old.",
+        "Sa iba, umaabot hanggang three, sabi ng NHS."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "layowhy",
+      "title": "Bakit *umiiyak?*",
+      "rows": [
+        {
+          "icon": "eye",
+          "text": "Alam na niya: nandiyan ka pa rin",
+          "at": "c1"
+        },
+        {
+          "icon": "door",
+          "text": "Pero 'di pa niya alam na babalik ka",
+          "at": "c2"
+        },
+        {
+          "icon": "heart",
+          "text": "Normal stage, walang guilt",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP · NHS · MedlinePlus",
+      "captions": [
+        "Bakit? Sabi ng AAP, nagsisimula ito 'pag na-gets na ni baby",
+        "na nandiyan ka pa rin kahit hindi ka niya nakikita.",
+        "Pero hindi pa niya alam na babalik ka,",
+        "kaya hindi siya feel safe 'pag wala ka.",
+        "Normal stage 'to ng paglaki, kaya walang dapat i-guilty."
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "layopeek",
+      "title": "Step 1: *practice*",
+      "rows": [
+        {
+          "icon": "peek",
+          "text": "Peek-a-boo: lagi kang bumabalik",
+          "at": "c1"
+        },
+        {
+          "icon": "voice",
+          "text": "Labas ng kwarto? Magsalita ka",
+          "at": "c2"
+        },
+        {
+          "icon": "clock",
+          "text": "Ilang minuto muna, tapos pahabain",
+          "at": "c3"
+        }
+      ],
+      "src": "NHS",
+      "captions": [
+        "Paano tutulungan si baby? Una, i-practice.",
+        "Laro kayo ng peek-a-boo, para makita niyang lagi kang bumabalik.",
+        "'Pag lalabas ka ng kwarto, magsalita ka, para marinig ka pa rin niya.",
+        "At mag-start sa ilang minuto lang, kasama ang taong kilala niya.",
+        "Tapos pahabain unti-unti."
+      ]
+    },
+    {
+      "id": "goodbye",
+      "type": "layobye",
+      "title": "Step 2: *ang goodbye*",
+      "steps": [
+        {
+          "icon": "hug",
+          "text": "Short and sweet, same routine",
+          "at": "c1"
+        },
+        {
+          "icon": "wave",
+          "text": "Smile at kaway, confident",
+          "at": "c2"
+        },
+        {
+          "icon": "back",
+          "text": "Bumalik kung kailan mo sinabi",
+          "at": "c4"
+        }
+      ],
+      "closeAt": "c3",
+      "backAt": "c4",
+      "tip": "Gutom, pagod, may sakit? Mas mahirap",
+      "tipAt": "c5",
+      "src": "AAP · NHS",
+      "captions": [
+        "Pangalawa, ang goodbye.",
+        "Short and sweet, same routine every time, sabi ng AAP.",
+        "Smile at kumaway nang confident,",
+        "kasi nararamdaman ni baby ang tension mo, sabi ng NHS.",
+        "Bumalik ka kung kailan mo sinabi. Dito nabubuo ang tiwala niya.",
+        "Mas mahirap ang goodbye 'pag gutom, pagod o may sakit siya.",
+        "Sa ganung araw, lalo pang paikliin."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "layotier",
+      "title": "Kailan kay *pedia?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "cry",
+              "text": "Sobrang distressed si baby",
+              "at": "c1"
+            },
+            {
+              "icon": "long",
+              "text": "Matagal umiiyak after mo umalis",
+              "at": "c2"
+            },
+            {
+              "icon": "weeks",
+              "text": "Ilang linggo na itong ganito",
+              "at": "c3"
+            },
+            {
+              "icon": "age",
+              "text": "Severe pa rin after 2 years old",
+              "at": "c3+2.2"
+            }
+          ]
+        }
+      ],
+      "note": "May worry? Itanong kay pedia",
+      "noteAt": "c4",
+      "src": "NHS · MedlinePlus · AAP HealthyChildren.org",
+      "captions": [
+        "Kailan kakausapin si pedia?",
+        "Kung sobrang distressed si baby,",
+        "o matagal pa ring umiiyak after mo umalis,",
+        "kung ilang linggo na itong ganito, o severe pa rin after two years old.",
+        "At kahit anong worry mo, pwede mong itanong kay pedia."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "layorefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, at MedlinePlus.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "layocard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-26",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Soothing Your Child's Separation Anxiety",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Separation Anxiety and Sleeping",
+        "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Separation-Anxiety-and-Sleeping.aspx"
+      },
+      {
+        "title": "NHS: Separation anxiety",
+        "url": "https://www.nhs.uk/baby/babys-development/behaviour/separation-anxiety/"
+      },
+      {
+        "title": "NIH MedlinePlus: Separation anxiety in children",
+        "url": "https://medlineplus.gov/ency/article/001542.htm"
+      }
+    ],
+    "claims": [
+      "1. Separation anxiety is usually a sign of how well you have bonded [NHS: \"In fact, separation anxiety is usually a sign of how well you have bonded with them.\"]",
+      "2. It can start as early as four to five months [AAP Soothing: some babies display object permanence and separation anxiety as early as 4 to 5 months of age]",
+      "3. Most develop stronger separation anxiety around nine months [AAP Soothing: \"most develop more robust separation anxiety at around 9 months\"]",
+      "4. It often fades around two years old [AAP Separation Anxiety and Sleeping: \"Separation anxiety usually fades away somewhere around the second birthday.\"; MedlinePlus: \"It usually ends when the child is around 2 years old.\"]",
+      "5. For some it lasts up to three (or longer) [NHS: \"common in young children between the ages of 6 months and 3 years, although it can last longer\"]",
+      "6. It starts once baby understands you still exist when out of sight (object permanence) [AAP Soothing: \"Separation anxiety develops after a child gains an understanding of object permanence.\"]",
+      "7. Baby doesn't yet know you'll come back, so doesn't feel safe without you [NHS: \"your baby's strong relationship with this small group means they do not feel so safe without you\"; \"They'll learn that if you leave them, they will be OK and you will come back.\"; MedlinePlus: around 2, toddlers \"begin to understand that parents may be out of sight now, but will return later\"]",
+      "8. It is a normal stage of development; no reason to feel guilty [MedlinePlus: \"Separation anxiety is a normal stage as a child grows and develops.\"; NHS: \"there's no reason to feel guilty\"; AAP Sleeping: \"This is a normal stage in children's emotional development\"]",
+      "9. Peek-a-boo shows baby you always come back [NHS: \"Playing games of peek-a-boo are a good way to show your baby you always come back.\"]",
+      "10. If you leave the room, talking lets baby hear you [NHS: \"If you need to leave the room, hearing your voice can reassure them you have not gone even if they cannot see you.\"]",
+      "11. Start with a few minutes with someone baby knows well, then gradually longer [NHS: \"You could start by leaving them in someone else's care for a few minutes\"; \"Leave your baby with someone they know well\"; \"Gradually work towards longer separations\"]",
+      "12. Goodbyes short and sweet, the same routine each time [AAP Soothing: \"keep the goodbye short and sweet\"; \"Try to do the same drop-off with the same ritual at the same time each day you separate\"]",
+      "13. Smile and wave confidently; baby picks up on your tension [NHS: \"smile and wave goodbye confidently and happily, otherwise they will pick up on your tension.\"]",
+      "14. Come back when you said you would; this builds trust [AAP Soothing: \"Your ongoing consistency, explanations and diligence to return when you say you will are key.\"; \"You'll build trust and independence\"]",
+      "15. Goodbyes are harder when baby is hungry, tired or sick; keep it short that day [AAP Soothing: \"The leave-taking can be worse if your infant is hungry, tired or not feeling well.\"; \"Keep transitions short and routine if it's a tough day.\"]",
+      "16. Talk to the pedia if baby is very distressed, upset for a long time after you leave, or it has gone on for more than a few weeks (NHS says health visitor; shown as kausapin si pedia) [NHS: \"If your child's separation anxiety is causing them a lot of distress, they are upset for a long time after you have left them or it has been going on for more than a few weeks, talk to your health visitor.\"]",
+      "17. Severe separation anxiety after age two: talk to the pedia [MedlinePlus: \"Contact your child's provider if your child has severe separation anxiety after age 2.\"]",
+      "18. Any worry that baby isn't adjusting: ask the pedia [AAP Soothing: \"If you're concerned that your child isn't adapting to being without you, chat with the pediatrician.\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-26",
+      "result": "PASS, no required fixes. A separate agent that did not write the episode fetched all four sources (AAP HealthyChildren.org Soothing Your Child's Separation Anxiety; AAP HealthyChildren.org Separation Anxiety and Sleeping; NHS Separation anxiety; NIH MedlinePlus Separation anxiety in children) and checked every narration line, on-screen text, src chip, the thumbnail, the post caption and all 18 claims: all supported. Claim 2 confirmed verbatim on the AAP Soothing page ('Although some babies display object permanence and separation anxiety as early as 4 to 5 months of age, most develop more robust separation anxiety at around 9 months'). NHS 'talk to your health visitor' shown as 'kausapin si pedia' judged fine and at least as cautious (no health visitors in the Philippines); the tier includes every NHS and MedlinePlus trigger. Script check passed: natural ~50/50 Taglish, numbers spoken in English words, no spoken web address, siya/niya for Kyra, the disclaimer once, the comment ask then 'Follow the diary.' last; no medicines, treatments, diagnosing or fear-bait. Stress words checked (araw, tiwala, paglaki, kaya, hula): none ambiguous in context, no IPA needed. Optional style suggestion ('hindi siya nakakaramdam ng safe') not applied: the original reads more naturally spoken."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

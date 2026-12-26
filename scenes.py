@@ -55,6 +55,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
+               "layoq", "layopov", "layoage", "layowhy", "layopeek", "layobye", "layotier", "layorefs", "layocard",
                "paligoq", "pawisdad", "tubweek", "toptail", "elbowdip", "handstay", "tubtiers", "bubblerefs", "towelcard",
                "tsupq", "tsupcry", "tsupwhen", "tsupnap", "tsupfeed", "honeyx", "tsupsafe", "tsuptiers", "tsuprefs", "tsupcard",
                "kukoq", "kukonap", "wavehand", "trimtools", "naptrim", "tippress", "nailcal", "nailtiers", "clipperrefs", "kukocard",
@@ -407,6 +408,15 @@ REQUIRED = {
     "sapattiers": ["groups"],
     "sapatrefs": ["refs", "checked"],
     "sapatcard": ["tag", "lines"],
+    "layoq": ["ask"],
+    "layopov": ["name"],
+    "layoage": ["marks"],
+    "layowhy": ["rows"],
+    "layopeek": ["rows"],
+    "layobye": ["steps"],
+    "layotier": ["groups"],
+    "layorefs": ["refs", "checked"],
+    "layocard": ["tag", "lines"],
     "paligoq": ["ask", "tiles"],
     "pawisdad": ["name"],
     "tubweek": ["label"],
@@ -1064,6 +1074,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sapattiers.title": 30, "sapattiers.groups": (1, 3), "sapattiers.label": 22, "sapattiers.rows": (1, 3), "sapattiers.text": 34, "sapattiers.src": 46,
     "sapatrefs.headline": 30, "sapatrefs.refs": (1, 4), "sapatrefs.name": 18, "sapatrefs.sub": 20, "sapatrefs.chip": 28,
     "sapatcard.tag": 20, "sapatcard.lines": (1, 3), "sapatcard.line": 52,
+    "layoq.tag": 12, "layoq.ask": 26, "layoq.chip": 30,
+    "layopov.name": 12, "layopov.chip": 28, "layopov.stop": 28,
+    "layoage.title": 26, "layoage.marks": (2, 4), "layoage.label": 8, "layoage.text": 20, "layoage.src": 40,
+    "layowhy.title": 26, "layowhy.rows": (1, 3), "layowhy.text": 36, "layowhy.src": 40,
+    "layopeek.title": 26, "layopeek.rows": (1, 3), "layopeek.text": 34, "layopeek.src": 40,
+    "layobye.title": 26, "layobye.steps": (1, 3), "layobye.text": 32, "layobye.tip": 38, "layobye.src": 40,
+    "layotier.title": 30, "layotier.groups": (1, 3), "layotier.label": 22, "layotier.rows": (1, 4), "layotier.text": 34, "layotier.note": 42, "layotier.src": 46,
+    "layorefs.headline": 30, "layorefs.refs": (1, 4), "layorefs.name": 18, "layorefs.sub": 20, "layorefs.chip": 28,
+    "layocard.tag": 20, "layocard.lines": (1, 3), "layocard.line": 52,
     "paligoq.tag": 12, "paligoq.ask": 24, "paligoq.tiles": (3, 3), "paligoq.tile": 4, "paligoq.chip": 30,
     "pawisdad.name": 12, "pawisdad.chip": 28, "pawisdad.stop": 28,
     "tubweek.title": 24, "tubweek.label": 26, "tubweek.note": 32, "tubweek.src": 40,
@@ -6660,6 +6679,93 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #34 (ep234, separation anxiety / umiiyak 'pag umaalis ka): layoq, layopov, layoage, layowhy, layopeek, layobye, layotier, layorefs, layocard ----------
+LAYOWHY_ICONS = ("eye", "door", "heart")
+LAYOPEEK_ICONS = ("peek", "voice", "clock")
+LAYOBYE_ICONS = ("hug", "wave", "back")
+LAYOTIER_ICONS = ("cry", "long", "weeks", "age", "worry")
+
+
+def check_layoq(scene, c):
+    """Bold-claim hook: a tag, the claim; a doorway where a mom (woman) waves bye, the baby girl (bow) sitting on a mat crying (tears drop, idle); at heartAt a dashed line draws between them and a heart pops and pulses; a chip at chipAt."""
+    _ka_texts(scene, c, "layoq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["layoq.ask"])
+
+
+def check_layopov(scene, c):
+    """The dad moment: a front door, a dad (man) with a backpack waving (idle), a mom (woman) holding the sleeping baby girl (bow), a wall calendar page "1 MO"; thought dots drop in before chipAt; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["layopov.name"])
+    _ka_texts(scene, c, "layopov", ("chip", "stop"))
+
+
+def check_layoage(scene, c):
+    """When: a 0-36 month track with year ticks; a hump curve draws from 0.4 s for 1.4 s; at each mark's beat a pin drops onto the track at month m with its label, and a card with its text pops into a 2x2 grid below; a source line."""
+    _ka_texts(scene, c, "layoage", ("title", "src"))
+    for i, m in enumerate(c.entries(scene, "marks", "", LIMITS["layoage.marks"])):
+        if not isinstance(m, dict):
+            c.error(f"marks[{i}]", 'must be an object like {"m": 9, "label": "~9 mo", "text": "...", "at": "c1"}')
+            continue
+        v = m.get("m")
+        if not (isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 36):
+            c.error(f"marks[{i}].m", "must be a month from 0 to 36")
+        c.text(m, "label", f"marks[{i}].", LIMITS["layoage.label"])
+        c.text(m, "text", f"marks[{i}].", LIMITS["layoage.text"])
+
+
+def check_layowhy(scene, c):
+    """Why: a whole sitting baby girl (bow) looking at a half-open door that swings (idle); a dashed thought bubble with a dad's whole face peeking and a bobbing "?"; rows with a moving icon (eye, door, heart) at their beats; a source line."""
+    _ka_texts(scene, c, "layowhy", ("title", "src"))
+    _tq_rows(scene, c, "rows", "layowhy", icons=LAYOWHY_ICONS)
+
+
+def check_layopeek(scene, c):
+    """Practice: a dad (man) plays peek-a-boo with the baby girl (bow) on a mat, his hands cover his face and open every 1.6 s from 0.6 s (idle) and she giggles; rows with a moving icon (peek, voice, clock: a bar fills short to long once, 0.4 s after its row for 1 s) at their beats; a source line."""
+    _ka_texts(scene, c, "layopeek", ("title", "src"))
+    _tq_rows(scene, c, "rows", "layopeek", icons=LAYOPEEK_ICONS)
+
+
+def check_layobye(scene, c):
+    """The goodbye: a door and a wall clock; at closeAt the door swings shut and the clock's hand turns until backAt, when the door opens and a heart pops; numbered steps with a moving icon (hug, wave, back) at their beats; a tip at tipAt; a source line."""
+    _ka_texts(scene, c, "layobye", ("title", "tip", "src"))
+    _tq_rows(scene, c, "steps", "layobye", icons=LAYOBYE_ICONS)
+
+
+def check_layotier(scene, c):
+    """When to get help: one to three door-shaped tier cards (a coloured door panel with a knob on the left: talk teal, now amber, er red) and rows with a round icon badge that swings (cry, long, weeks, age, worry); a note at noteAt; a source line."""
+    _ka_texts(scene, c, "layotier", ("title", "note", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["layotier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["layotier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["layotier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in LAYOTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(LAYOTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["layotier.text"])
+
+
+def check_layorefs(scene, c):
+    """The sources: a headline, a checked tag, cards that drop in at their beats with a door-hanger number badge that swings; a chip at chipAt."""
+    _ka_texts(scene, c, "layorefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["layorefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["layorefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["layorefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_layocard(scene, c):
+    """The closing teal card; under it a dad (man) comes back through an open door, arms open, to a mom (woman) holding the baby girl (bow) who reaches for him; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["layocard.tag"])
+    _items(scene, c, "lines", LIMITS["layocard.lines"], LIMITS["layocard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #29 (ep229, paligo / how often and how to bathe a baby): paligoq, pawisdad, tubweek, toptail, elbowdip, handstay, tubtiers, bubblerefs, towelcard ----------
 TOPTAIL_SPOTS = ("face", "neck", "hands", "bottom")
 ELBOWDIP_ICONS = ("tap", "elbow", "soap", "towel")
@@ -7096,6 +7202,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "layoq": check_layoq, "layopov": check_layopov, "layoage": check_layoage, "layowhy": check_layowhy, "layopeek": check_layopeek, "layobye": check_layobye, "layotier": check_layotier, "layorefs": check_layorefs, "layocard": check_layocard,
           "sapatq": check_sapatq, "sapatpov": check_sapatpov, "sapatcue": check_sapatcue, "sapatfeed": check_sapatfeed, "sapatdiaper": check_sapatdiaper, "sapatweigh": check_sapatweigh, "sapattiers": check_sapattiers, "sapatrefs": check_sapatrefs, "sapatcard": check_sapatcard,
           "paligoq": check_paligoq, "pawisdad": check_pawisdad, "tubweek": check_tubweek, "toptail": check_toptail, "elbowdip": check_elbowdip, "handstay": check_handstay, "tubtiers": check_tubtiers, "bubblerefs": check_bubblerefs, "towelcard": check_towelcard,
           "tsupq": check_tsupq, "tsupcry": check_tsupcry, "tsupwhen": check_tsupwhen, "tsupnap": check_tsupnap, "tsupfeed": check_tsupfeed, "honeyx": check_honeyx, "tsupsafe": check_tsupsafe, "tsuptiers": check_tsuptiers, "tsuprefs": check_tsuprefs, "tsupcard": check_tsupcard,

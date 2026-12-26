@@ -634,6 +634,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
 | ep233 (Dad Lesson #33, Myth or fact? cereal sa dede para mahimbing) | `cerq`, `cerwhy`, `cercheck`, `cerrisk`, `cerstamp`, `cerdo`, `certier`, `cerrefs`, `cercard` |
+| ep234 (Dad Lesson #34, separation anxiety / umiiyak 'pag umaalis ka) | `layoq`, `layopov`, `layoage`, `layowhy`, `layopeek`, `layobye`, `layotier`, `layorefs`, `layocard` |
 | ep230 (Dad Lesson #30, Myth or fact? bawal halikan si baby) | `halikq`, `halikwhy`, `halikcheck`, `halikheal`, `halikstamp`, `halikdo`, `haliktier`, `halikrefs`, `halikcard` |
 | ep05 (Tiny Toes #5, family sync) | `triblame`, `tapgrid`, `triphone` |
 
@@ -6318,6 +6319,121 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep232 components -->
+
+<!-- ep234 components -->
+#### `layoq`: bold-claim hook: a tag, the claim; a doorway where a mom (woman) waves bye, the baby girl (bow) sitting on a mat crying (tears drop, idle); at heartAt a dashed line draws between them for 0.5 s, a heart pops and pulses and she calms to a smile; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 12. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `heartAt` | When the line and heart appear. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "layoq", "tag": "BYE-BYE?", "ask": "Iyak 'pag *umalis* ka?", "heartAt": "c1", "chip": "NHS: sign ng bonding", "chipAt": "c1+1.4", "captions": ["Umiiyak si baby every time na umaalis ka? Kahit saglit lang?", "Usually, good sign 'yan. Sabi ng NHS, sign 'yan ng magandang bonding ninyo."]}
+```
+
+#### `layopov`: the dad moment: a front door with a dad (man, a backpack) waving (idle), a mom (woman) holding the sleeping baby girl (bow), a wall calendar page "1 MO"; thought dots drop in before chipAt; a name tag; his chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "layopov", "name": "Kyra", "chip": "Iiyak din kaya siya?", "chipAt": "c1+1.5", "stop": "Research muna", "stopAt": "c2", "captions": ["One month pa lang si Kyra.", "Pero sabi ng barkada, iiyak daw siya balang araw tuwing aalis ako.", "Kaya nag-research na ako in advance."]}
+```
+
+#### `layoage`: when: a 0-36 month track with year ticks; a hump curve draws from 0.4 s for 1.4 s; at each mark's beat a pin drops at month `m` with its label, a little baby face slides to it and a card pops into a 2x2 grid below; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `marks` | 2-4 of `{"m": 0-36, "label": up to 8, "text": up to 20, "at"}`; the last one is teal. |
+| `src` | Up to 40. |
+
+```json
+{"id": "when", "type": "layoage", "title": "Kailan *nagsisimula?*", "marks": [{"m": 4.5, "label": "4–5 mo", "text": "Pwedeng magsimula", "at": "c1"}, {"m": 9, "label": "~9 mo", "text": "Mas lumalakas", "at": "c2"}, {"m": 24, "label": "~2 yrs", "text": "Madalas nawawala", "at": "c3"}, {"m": 36, "label": "3 yrs", "text": "Minsan hanggang 3", "at": "c4"}], "src": "AAP · MedlinePlus · NHS", "captions": ["Kailan ito? Sabi ng AAP, pwedeng magsimula", "as early as four to five months,", "pero mas lumalakas siya around nine months.", "Madalas nawawala around two years old.", "Sa iba, umaabot hanggang three, sabi ng NHS."]}
+```
+
+#### `layowhy`: why: a whole sitting baby girl (bow) looking at a half-open door that swings (idle), a dashed thought bubble with a dad's whole face peeking and a bobbing "?"; rows with a moving icon (`eye` blinks, `door` swings, `heart` pulses) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1-3 of `{"icon", "text": up to 36, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "layowhy", "title": "Bakit *umiiyak?*", "rows": [{"icon": "eye", "text": "Alam na niya: nandiyan ka pa rin", "at": "c1"}, {"icon": "door", "text": "Pero 'di pa niya alam na babalik ka", "at": "c2"}, {"icon": "heart", "text": "Normal stage, walang guilt", "at": "c4"}], "src": "AAP · NHS · MedlinePlus", "captions": ["Bakit? Sabi ng AAP, nagsisimula ito 'pag na-gets na ni baby", "na nandiyan ka pa rin kahit hindi ka niya nakikita.", "Pero hindi pa niya alam na babalik ka,", "kaya hindi siya feel safe 'pag wala ka.", "Normal stage 'to ng paglaki, kaya walang dapat i-guilty."]}
+```
+
+#### `layopeek`: practice: a dad (man) plays peek-a-boo with the baby girl (bow) on a mat, his hands drop from his face every 1.6 s from 0.6 s with a BOO! while she giggles (idle); rows with a moving icon (`peek` hands part, `voice` sound rings, `clock` a bar fills once 0.4 s after its row for 1 s); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1-3 of `{"icon", "text": up to 34, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "practice", "type": "layopeek", "title": "Step 1: *practice*", "rows": [{"icon": "peek", "text": "Peek-a-boo: lagi kang bumabalik", "at": "c1"}, {"icon": "voice", "text": "Labas ng kwarto? Magsalita ka", "at": "c2"}, {"icon": "clock", "text": "Ilang minuto muna, tapos pahabain", "at": "c3"}], "src": "NHS", "captions": ["Paano tutulungan si baby? Una, i-practice.", "Laro kayo ng peek-a-boo, para makita niyang lagi kang bumabalik.", "'Pag lalabas ka ng kwarto, magsalita ka, para marinig ka pa rin niya.", "At mag-start sa ilang minuto lang, kasama ang taong kilala niya.", "Tapos pahabain unti-unti."]}
+```
+
+#### `layobye`: the goodbye: a door (ajar, a waving hand) and a wall clock; at closeAt the door swings shut and the clock's hand turns until backAt, when the door opens and a heart pops; numbered steps with a moving icon (`hug`, `wave`, `back`) at their beats; a tip at tipAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `steps` | 1-3 of `{"icon", "text": up to 32, "at"}`. |
+| `closeAt` / `backAt` | Door shuts / opens again. |
+| `tip` / `tipAt` | Up to 38. |
+| `src` | Up to 40. |
+
+```json
+{"id": "goodbye", "type": "layobye", "title": "Step 2: *ang goodbye*", "steps": [{"icon": "hug", "text": "Short and sweet, same routine", "at": "c1"}, {"icon": "wave", "text": "Smile at kaway, confident", "at": "c2"}, {"icon": "back", "text": "Bumalik kung kailan mo sinabi", "at": "c4"}], "closeAt": "c3", "backAt": "c4", "tip": "Gutom, pagod, may sakit? Mas mahirap", "tipAt": "c5", "src": "AAP · NHS", "captions": ["Pangalawa, ang goodbye.", "Short and sweet, same routine every time, sabi ng AAP.", "Smile at kumaway nang confident,", "kasi nararamdaman ni baby ang tension mo, sabi ng NHS.", "Bumalik ka kung kailan mo sinabi. Dito nabubuo ang tiwala niya.", "Mas mahirap ang goodbye 'pag gutom, pagod o may sakit siya.", "Sa ganung araw, lalo pang paikliin."]}
+```
+
+#### `layotier`: when to get help: one to three door-shaped tier cards (a coloured door panel with a knob: `talk` teal, `now` amber, `er` red) and rows with a round icon badge that swings (`cry`, `long`, `weeks`, `age`, `worry`); a note at noteAt; a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1-3 of `{"label": up to 22, "tone", "at", "rows": 1-4 of {"icon", "text": up to 34, "at"}}`. |
+| `note` / `noteAt` | Up to 42. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "layotier", "title": "Kailan kay *pedia?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "cry", "text": "Sobrang distressed si baby", "at": "c1"}, {"icon": "long", "text": "Matagal umiiyak after mo umalis", "at": "c2"}, {"icon": "weeks", "text": "Ilang linggo na itong ganito", "at": "c3"}, {"icon": "age", "text": "Severe pa rin after 2 years old", "at": "c3+2.2"}]}], "note": "May worry? Itanong kay pedia", "noteAt": "c4", "src": "NHS · MedlinePlus · AAP HealthyChildren.org", "captions": ["Kailan kakausapin si pedia?", "Kung sobrang distressed si baby,", "o matagal pa ring umiiyak after mo umalis,", "kung ilang linggo na itong ganito, o severe pa rin after two years old.", "At kahit anong worry mo, pwede mong itanong kay pedia."]}
+```
+
+#### `layorefs`: the sources: a headline, a checked tag, cards that drop in at their beats with a door-hanger number badge that swings; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | MM/YYYY. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "layorefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.5"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, at MedlinePlus.", "Links nasa description."]}
+```
+
+#### `layocard`: the closing teal card; under it a dad (man) comes home through an open door with his arms open to a mom (woman) holding the baby girl (bow) who reaches for him; hearts float up from 1.2 s every 1.6 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "layocard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep234 components -->
 
 <!-- ep233 components -->
 #### `cerq`: the belief hook: a tag, the belief as a question; night with a moon and twinkling stars, Lola (a woman with a grey bun and glasses) tips a cereal box over a bottle on a little table while cereal bits drop in (idle), a dad (man) holds the awake baby girl (bow); two empty bottle-shaped MYTH / FACT labels drop in at optsAt and wobble (Dad Lessons, Myth or fact?)
