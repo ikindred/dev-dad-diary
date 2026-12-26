@@ -24,8 +24,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+      # test_build.py takes minutes and covers rendering, which poll never does; build.yml and publish.yml run it.
       - name: Self-check
-        run: for t in tests/test_*.py; do python3 "$t" > /dev/null || { echo "FAILED $t"; exit 1; }; done
+        run: |
+          for t in tests/test_*.py; do
+            [ "$t" = tests/test_build.py ] && continue
+            python3 "$t" > /dev/null || { echo "FAILED $t"; exit 1; }
+          done
       - name: Poll Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
