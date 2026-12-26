@@ -83,6 +83,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "kpq", "kpconn", "kpplug", "kpslash", "kpdocx",
                "pjq", "pjshelf", "pjrules", "pjnight", "pjcarry",
                "tiraq", "tirasnap", "tiraask", "tiramenu", "tirarules",
+               "phxq", "phxapps", "phxalarm", "phxcards", "phxtips",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -587,6 +588,11 @@ REQUIRED = {
     "tiraask": ["lines"],
     "tiramenu": ["days", "link"],
     "tirarules": ["head", "rules"],
+    "phxq": ["head", "cards"],
+    "phxapps": ["apps"],
+    "phxalarm": ["lines", "time"],
+    "phxcards": ["event", "msg"],
+    "phxtips": ["head", "tips"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -737,6 +743,13 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tiramenu.days": (2, 3), "tiramenu.dtag": 8, "tiramenu.dish": 20, "tiramenu.sample": 12, "tiramenu.link": 30, "tiramenu.ltitle": 30,
     "tiramenu.note": 52,
     "tirarules.head": 24, "tirarules.rules": (3, 3), "tirarules.big": 9, "tirarules.sub": 28, "tirarules.tip": 30, "tirarules.src": 30,
+    "phxq.head": 30, "phxq.time": 10, "phxq.cards": (2, 3), "phxq.icon": 4, "phxq.title": 18, "phxq.sub": 20, "phxq.ask": 44, "phxq.stamp": 18,
+    "phxapps.title": 16, "phxapps.apps": (4, 4), "phxapps.icon": 4, "phxapps.name": 12, "phxapps.tag": 12, "phxapps.chip": 24,
+    "phxapps.perm": 30,
+    "phxalarm.lines": (1, 3), "phxalarm.line": 36, "phxalarm.time": 8, "phxalarm.label": 18, "phxalarm.paths": (1, 2), "phxalarm.path": 34,
+    "phxcards.ask": 52, "phxcards.date": 12, "phxcards.etime": 10, "phxcards.etitle": 16, "phxcards.app": 12, "phxcards.to": 16,
+    "phxcards.lines": (1, 3), "phxcards.mline": 30, "phxcards.note": 40,
+    "phxtips.head": 24, "phxtips.tips": (3, 3), "phxtips.icon": 4, "phxtips.big": 12, "phxtips.sub": 30, "phxtips.paths": (1, 2), "phxtips.path": 34,
     "plkleft.head": 24, "plkleft.ask": 28, "plkleft.title": 18, "plkleft.missing": (1, 3), "plkleft.item": 14, "plkleft.warns": (1, 2), "plkleft.warn": 30,
     "askclient.head": 24, "askclient.to": 16, "askclient.qs": (2, 3), "askclient.q": 30, "askclient.send": 12, "askclient.warns": (1, 2), "askclient.warn": 30,
     "cppark.rule": 22, "cppark.law": 28, "cppark.chat": 14, "cppark.doc": 22, "cppark.check": 12, "cppark.send": 12, "cppark.home": 22,
@@ -5122,6 +5135,86 @@ def check_tirarules(scene, c):
 
 
 
+# ---------- AI Dad Hack #39 (ep139, night shift set up from one chat: Claude app + the phone's own apps): phxq, phxapps, phxalarm, phxcards, phxtips ----------
+def check_phxq(scene, c):
+    """The question hook with the result on screen: the head question; a night lock screen (time) whose notification cards
+    (cards, 2 to 3 {"icon", "title", "sub", "at"}) pop in; an optional Claude bubble with the one ask (ask, askAt); a stamp."""
+    c.text(scene, "head", "", LIMITS["phxq.head"])
+    c.text(scene, "time", "", LIMITS["phxq.time"], required=False)
+    for i, item in enumerate(c.entries(scene, "cards", "", LIMITS["phxq.cards"])):
+        if not isinstance(item, dict):
+            c.error(f"cards[{i}]", 'must be an object like {"icon": "⏰", "title": "1:55 AM", "sub": "Shift ko na"}')
+            continue
+        c.text(item, "icon", f"cards[{i}].", LIMITS["phxq.icon"])
+        c.text(item, "title", f"cards[{i}].", LIMITS["phxq.title"])
+        c.text(item, "sub", f"cards[{i}].", LIMITS["phxq.sub"], required=False)
+    c.text(scene, "ask", "", LIMITS["phxq.ask"], required=False)
+    c.text(scene, "stamp", "", LIMITS["phxq.stamp"], required=False)
+
+
+def check_phxapps(scene, c):
+    """Which phone apps Claude reaches: a Claude hub (title) with four app tiles (apps, exactly 4 {"icon", "name", "tag",
+    "at"}) whose links draw to the hub; a plan chip (chip, chipAt); a permission sheet (perm, permAt) whose "Allow once"
+    button a finger taps at tapAt."""
+    c.text(scene, "title", "", LIMITS["phxapps.title"], required=False)
+    for i, item in enumerate(c.entries(scene, "apps", "", LIMITS["phxapps.apps"])):
+        if not isinstance(item, dict):
+            c.error(f"apps[{i}]", 'must be an object like {"icon": "⏰", "name": "Clock", "tag": "Android"}')
+            continue
+        c.text(item, "icon", f"apps[{i}].", LIMITS["phxapps.icon"])
+        c.text(item, "name", f"apps[{i}].", LIMITS["phxapps.name"])
+        c.text(item, "tag", f"apps[{i}].", LIMITS["phxapps.tag"], required=False)
+    c.text(scene, "chip", "", LIMITS["phxapps.chip"], required=False)
+    c.text(scene, "perm", "", LIMITS["phxapps.perm"], required=False)
+
+
+def check_phxalarm(scene, c):
+    """The first ask and the alarm it makes: a composer whose prompt lines (lines, 1 to 3) type in; send pulses at sendAt;
+    an alarm card (time, label) rises at alarmAt, its switch flips on and its bell rings; per-phone badges (paths, 1 to 2)."""
+    _line_items(c, scene, "lines", LIMITS["phxalarm.lines"], LIMITS["phxalarm.line"])
+    c.text(scene, "time", "", LIMITS["phxalarm.time"])
+    c.text(scene, "label", "", LIMITS["phxalarm.label"], required=False)
+    if "paths" in scene:
+        _line_items(c, scene, "paths", LIMITS["phxalarm.paths"], LIMITS["phxalarm.path"])
+
+
+def check_phxcards(scene, c):
+    """Two more asks in the same chat and their action cards: a calendar event card (event: {"ask", "date", "time",
+    "title", "at"}) whose Save turns green at saveAt; a message draft card (msg: {"ask", "app", "to", "lines", "at"}) whose
+    open button a finger taps at openAt; a note (note, noteAt)."""
+    ev, msg = scene.get("event"), scene.get("msg")
+    if not isinstance(ev, dict):
+        c.error("event", 'must be an object like {"ask": "...", "date": "Tomorrow", "time": "10:00 AM", "title": "Client call"}')
+    else:
+        c.text(ev, "ask", "event.", LIMITS["phxcards.ask"], required=False)
+        c.text(ev, "date", "event.", LIMITS["phxcards.date"])
+        c.text(ev, "time", "event.", LIMITS["phxcards.etime"])
+        c.text(ev, "title", "event.", LIMITS["phxcards.etitle"])
+    if not isinstance(msg, dict):
+        c.error("msg", 'must be an object like {"ask": "...", "app": "WhatsApp", "to": "Misis", "lines": ["..."]}')
+    else:
+        c.text(msg, "ask", "msg.", LIMITS["phxcards.ask"], required=False)
+        c.text(msg, "app", "msg.", LIMITS["phxcards.app"])
+        c.text(msg, "to", "msg.", LIMITS["phxcards.to"], required=False)
+        _line_items(c, msg, "lines", LIMITS["phxcards.lines"], LIMITS["phxcards.mline"])
+    c.text(scene, "note", "", LIMITS["phxcards.note"], required=False)
+
+
+def check_phxtips(scene, c):
+    """The rules that make it work: the head; exactly three tip tiles (tips: {"icon", "big", "sub", "at"}) that pop at their
+    beat; a settings bar with a turning gear whose paths (paths, 1 to 2) slide in."""
+    c.text(scene, "head", "", LIMITS["phxtips.head"])
+    for i, item in enumerate(c.entries(scene, "tips", "", LIMITS["phxtips.tips"])):
+        if not isinstance(item, dict):
+            c.error(f"tips[{i}]", 'must be an object like {"icon": "🕐", "big": "AM o PM", "sub": "laging sabihin"}')
+            continue
+        c.text(item, "icon", f"tips[{i}].", LIMITS["phxtips.icon"])
+        c.text(item, "big", f"tips[{i}].", LIMITS["phxtips.big"])
+        c.text(item, "sub", f"tips[{i}].", LIMITS["phxtips.sub"], required=False)
+    if "paths" in scene:
+        _line_items(c, scene, "paths", LIMITS["phxtips.paths"], LIMITS["phxtips.path"])
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -7187,6 +7280,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "kpq": check_kpq, "kpconn": check_kpconn, "kpplug": check_kpplug, "kpslash": check_kpslash, "kpdocx": check_kpdocx,
           "pjq": check_pjq, "pjshelf": check_pjshelf, "pjrules": check_pjrules, "pjnight": check_pjnight, "pjcarry": check_pjcarry,
           "tiraq": check_tiraq, "tirasnap": check_tirasnap, "tiraask": check_tiraask, "tiramenu": check_tiramenu, "tirarules": check_tirarules,
+          "phxq": check_phxq, "phxapps": check_phxapps, "phxalarm": check_phxalarm, "phxcards": check_phxcards, "phxtips": check_phxtips,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

@@ -543,6 +543,27 @@ def _asc_dial(s, L):
     return num(s, "dialAt", (ats[1] if len(ats) > 1 else 0.3) + 1.0)
 
 
+def _phx_alarm_at(s, L):
+    """phxalarm (template): send = last line's typing end + 0.3 (or sendAt, never before the last line + 0.1), capped at
+    L - 1.4; the alarm card at alarmAt or send + 0.5, capped at L - 0.9."""
+    xs = items(s, "lines")
+    last = max([0.5] + [a + min(1.4, 0.045 * len(text_of(x))) for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.5), xs)])
+    send = min(L - 1.4, max(last + 0.1, s["sendAt"]) if isinstance(s.get("sendAt"), (int, float)) else last + 0.3)
+    return min(L - 0.9, s["alarmAt"] if isinstance(s.get("alarmAt"), (int, float)) else send + 0.5)
+
+
+def _phx_msg_typing(s, L):
+    """phxcards (template): msg.at (L * 0.45, capped at L - 1.6), then each draft line types for min(1.4, 0.045 * len) s."""
+    g = s.get("msg") if isinstance(s.get("msg"), dict) else {}
+    g_at = min(L - 1.6, g["at"] if isinstance(g.get("at"), (int, float)) else L * 0.45)
+    at, out = g_at + 0.7, []
+    for x in items(g, "lines"):
+        n = len(text_of(x))
+        out.append((at, at + min(1.4, 0.045 * n), n))
+        at += min(1.4, 0.045 * n) + 0.05
+    return out
+
+
 SOUND_MOTIONS = {
     # hook: the command types in 1.2 s at typeAt; an output time counts down second by second to the scene end
     "hook": [M("typing", "command", lambda s, L: (num(s, "typeAt", 0), num(s, "typeAt", 0) + 1.2, len(s.get("command", "")))),
@@ -1224,6 +1245,20 @@ SOUND_MOTIONS = {
     # listAt + 0.8, at most L - 0.9; 0.5 s)
     "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
                                                 max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
+    # ---- ep139 (night shift set up from one chat: Claude app + the phone's own apps): phxq, phxapps, phxalarm, phxcards, phxtips ----
+    # phxq: the notification cards, the bubble, the moon and the stamp are beats
+    "phxq": [],
+    # phxapps: each tile's link to the hub draws at its beat + 0.1 s for 0.3 s (itemAt 0.5, 0.45)
+    "phxapps": [M("draw", "links", lambda s, L: [(a + 0.1, a + 0.4) for a in _item_ats(s, L, "apps", 0.5, 0.45)])],
+    # phxalarm: each prompt line types at its beat (itemAt 0.5, 0.5; min(1.4, 0.045 * length) s); the bell rings for 1.2 s from
+    # alarmAt + 0.4 (alarmAt = send + 0.5, send = last line's end + 0.3)
+    "phxalarm": [M("typing", "lines", lambda s, L: [(a, a + min(1.4, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                    for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.5), items(s, "lines"))]),
+                 M("ring", "bell", lambda s, L: (lambda a: (a + 0.4, a + 1.6, 1.0))(_phx_alarm_at(s, L)))],
+    # phxcards: the draft lines type in turn from msg.at + 0.7 (msg.at default L * 0.45), min(1.4, 0.045 * length) + 0.05 s each
+    "phxcards": [M("typing", "msg", _phx_msg_typing)],
+    # phxtips: the gear turns as an idle loop; tiles and path lines are beats
+    "phxtips": [],
     # ---- ep138 (Christmas leftovers: photo + web search -> a 3-day menu with official sources): tiraq, tirasnap, tiraask, tiramenu, tirarules ----
     # tiraq: the food icons drop onto the table strip (0.2 s + 0.15 s each, 0.4 s bounce); rows and chips are beats
     "tiraq": [M("drop", "foods", lambda s, L: [(0.2 + 0.15 * i, 0.6 + 0.15 * i) for i in range(len(items(s, "foods")))])],

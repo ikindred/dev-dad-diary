@@ -601,6 +601,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep136 (#36, client work at night: Gmail connector, Engineering plugin, Word skill) | `kpq`, `kpconn`, `kpplug`, `kpslash`, `kpdocx` |
 | ep137 (#37, a Claude Project as a nightly study shelf: files + instructions once, one line a night) | `pjq`, `pjshelf`, `pjrules`, `pjnight`, `pjcarry` |
 | ep138 (#38, Christmas leftovers: one photo + web search → a 3-day menu with official sources, USDA rules) | `tiraq`, `tirasnap`, `tiraask`, `tiramenu`, `tirarules` |
+| ep139 (#39, night shift set up from one chat: the Claude app sets the alarm, the calendar event and the message draft through the phone's own apps) | `phxq`, `phxapps`, `phxalarm`, `phxcards`, `phxtips` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3374,6 +3375,79 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "rules", "type": "tirarules", "head": "Rules ng *USDA*", "rules": [{"kind": "clock", "big": "2 hrs", "sub": "sa ref"}, {"kind": "cal", "big": "3–4 days", "sub": "o i-freeze"},
  {"kind": "temp", "big": "74°C", "sub": "reheat (165°F)"}], "src": "Source: USDA FSIS", "tip": "Kapag duda, *itapon*", "captions": ["Rule one.", "Rules two and three."]}
+```
+
+#### `phxq`: the question hook with the result on screen; a night lock screen whose notification cards slide in, a Claude bubble with the one ask, a moon, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 30 characters (`*teal*`, `_coral_`). |
+| `time` | Optional lock-screen time, up to 10 (default "9:42"). |
+| `cards` | 2 to 3 `{"icon": up to 4, "title": up to 18, "sub": up to 20, "at"}` notification cards (itemAt 0.5, 0.4). |
+| `ask`, `askAt` | Optional Claude bubble, up to 44 (wraps) (1.6 s); the moon pops 0.3 s later. |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 (L × 0.8). |
+
+```json
+{"id": "hook", "type": "phxq", "head": "Night shift mo *mamaya?*", "cards": [{"icon": "⏰", "title": "1:55 AM", "sub": "Shift ko na"}, {"icon": "📅", "title": "10:00 AM", "sub": "Client call"}],
+ "ask": "Set it all from one chat", "stamp": "NAKA-SET ✓", "captions": ["The question.", "The fix."]}
+```
+
+#### `phxapps`: which phone apps Claude reaches; a Claude hub, four app tiles whose links draw to it, a plan chip, a permission sheet whose "Allow once" a finger taps
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional hub label, up to 16 (default "Claude app"). |
+| `apps` | Exactly 4 `{"icon": up to 4, "name": up to 12, "tag": up to 12, "at"}` tiles (itemAt 0.5, 0.45); each link draws for 0.3 s (a scribble). |
+| `chip`, `chipAt` | Optional amber plan chip, up to 24 (L × 0.5). |
+| `perm`, `permAt`, `tapAt` | Optional permission sheet title, up to 30 (L × 0.62), with Allow once / Always allow / Don't allow; the finger taps Allow once at `tapAt` (`permAt` + 0.7). |
+
+```json
+{"id": "apps", "type": "phxapps", "apps": [{"icon": "⏰", "name": "Clock", "tag": "Android"}, {"icon": "✅", "name": "Reminders", "tag": "iPhone"},
+ {"icon": "📅", "name": "Calendar", "tag": "both"}, {"icon": "💬", "name": "Messages", "tag": "both"}], "chip": "All plans, Free ✓", "perm": "Claude wants your calendar",
+ "captions": ["The apps.", "The permission."]}
+```
+
+#### `phxalarm`: the first ask and the alarm it makes; a composer whose prompt lines type, send, an alarm card whose switch flips on and bell rings, per-phone badges
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 3 prompt lines up to 36 (itemAt 0.5, 0.5); each types in min(1.4, 0.045 × length) s (keys). |
+| `sendAt` | Optional send pulse (after the last line + 0.3). |
+| `time`, `label`, `alarmAt` | The alarm: time up to 8, label up to 18; the card rises at `alarmAt` (send + 0.5), the switch slides on 0.3 s later and the bell rings for 1.2 s. |
+| `paths`, `pathsAt` | Optional 1 to 2 badges up to 34 (wraps) (`alarmAt` + 1.2, 0.6 s apart, or their own `at`). |
+
+```json
+{"id": "alarm", "type": "phxalarm", "lines": ["I take the 2 to 6 AM shift.", "Set an alarm for 1:55 AM."], "time": "1:55 AM", "label": "Shift ko na",
+ "paths": ["🤖 Android: Clock alarm", "🍎 iPhone: a reminder"], "captions": ["The ask.", "The alarm."]}
+```
+
+#### `phxcards`: two more asks in the same chat and their action cards; a calendar event card whose Save turns green, a message draft card whose open button a finger taps, a note
+
+| Field | Meaning |
+| --- | --- |
+| `event` | `{"ask": up to 52, "date": up to 12, "time": up to 10, "title": up to 16, "at"}`: the ask bubble pops at `at` (0.3), the card 0.4 s later. |
+| `saveAt` | Save presses and turns green, "✓ Saved" pops (`event.at` + 1.4). |
+| `msg` | `{"ask": up to 52, "app": up to 12, "to": up to 16, "lines": 1 to 3 up to 30, "at"}`: the ask bubble at `at` (L × 0.45), the card 0.4 s later, the lines typing in turn from `at` + 0.7 (keys). |
+| `openAt` | The finger taps "Open <app> ↗" (`msg.at` + 1.8). |
+| `note`, `noteAt` | Optional dashed note, up to 40 (`*teal*`) (L × 0.85). |
+
+```json
+{"id": "cards", "type": "phxcards", "event": {"ask": "Add client call, tomorrow 10 AM", "date": "Tomorrow", "time": "10:00 AM", "title": "Client call"},
+ "msg": {"ask": "Draft a WhatsApp to my wife", "app": "WhatsApp", "to": "ikaw ang pipili", "lines": ["Ako sa 2–6 AM shift mamaya."]}, "note": "Ikaw ang *magse-send*",
+ "captions": ["The event.", "The message."]}
+```
+
+#### `phxtips`: the rules that make it work; three tip tiles that pop in, a settings bar with a turning gear and the permission paths
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The head, up to 24 (`*teal*`). |
+| `tips` | Exactly 3 `{"icon": up to 4, "big": up to 12, "sub": up to 30, "at"}` tiles (itemAt 0.5, 0.6). |
+| `paths`, `pathsAt` | Optional 1 to 2 settings lines up to 34; the bar rises 0.3 s before `pathsAt` (L × 0.6), lines 0.5 s apart (or their own `at`). |
+
+```json
+{"id": "tips", "type": "phxtips", "head": "Para *gumana*", "tips": [{"icon": "🕐", "big": "AM o PM", "sub": "laging sabihin"}, {"icon": "👀", "big": "I-check", "sub": "bago i-save o i-send"},
+ {"icon": "🔒", "big": "Allow once", "sub": "kung ayaw ng always"}], "paths": ["iPhone: Settings › Claude"], "captions": ["Tips.", "Settings."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

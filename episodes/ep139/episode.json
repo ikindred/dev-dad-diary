@@ -1,0 +1,916 @@
+{
+  "number": 139,
+  "title": "AI Dad Hack #39: Night shift mo mamaya? Isang chat, naka-set na ang alarm, calendar at message",
+  "series": "adh",
+  "seriesNumber": 39,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Night shift, *isang chat lang*",
+    "note": "Claude app + phone apps, Free plan"
+  },
+  "caption": "Night shift mo mamaya? Habang pinapatulog si Kyra, isang chat sa Claude app (Free plan): alarm sa Clock app (Android) o reminder (iPhone), client call sa Calendar, at WhatsApp draft kay misis na ikaw pa rin ang magse-send.\n\nPrompt:\n\"I take the 2 to 6 AM shift tonight. Set an alarm for 1:55 AM.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "phxq",
+      "head": "Night shift mo *mamaya?*",
+      "time": "9:42",
+      "cards": [
+        {
+          "icon": "⏰",
+          "title": "1:55 AM",
+          "sub": "Shift ko na",
+          "at": 0.5
+        },
+        {
+          "icon": "📅",
+          "title": "Tomorrow 10 AM",
+          "sub": "Client call",
+          "at": 0.9
+        },
+        {
+          "icon": "💬",
+          "title": "Draft kay Misis",
+          "sub": "WhatsApp",
+          "at": 1.3
+        }
+      ],
+      "ask": "Alarm, calendar, message: isang chat lang",
+      "askAt": "c1",
+      "stamp": "NAKA-SET ✓",
+      "stampAt": "c1+2.4",
+      "captions": [
+        {
+          "say": "[curious] Night shift ka mamaya, at isa-isa mo pang ise-set ang alarms?",
+          "show": "Night shift mo? *Isa-isa pa ang alarms?*"
+        },
+        {
+          "say": "Habang pinapatulog ko si Kyra, isang chat lang sa Claude app.",
+          "show": "Isang chat: *alarm, calendar, message*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "type": "phxapps",
+      "transition": "fade",
+      "title": "Claude app",
+      "apps": [
+        {
+          "icon": "⏰",
+          "name": "Clock",
+          "tag": "Android",
+          "at": "c0+3.6"
+        },
+        {
+          "icon": "✅",
+          "name": "Reminders",
+          "tag": "iPhone",
+          "at": "c0+4.4"
+        },
+        {
+          "icon": "📅",
+          "name": "Calendar",
+          "tag": "both",
+          "at": "c0+5.2"
+        },
+        {
+          "icon": "💬",
+          "name": "Messages",
+          "tag": "+ WhatsApp",
+          "at": "c0+6.0"
+        }
+      ],
+      "chip": "All plans, Free ✓",
+      "chipAt": "c0+2.6",
+      "perm": "Claude wants your calendar",
+      "permAt": "c1+1.6",
+      "tapAt": "c1+4.0",
+      "captions": [
+        {
+          "say": "Kayang-kaya na ng Claude app gamitin ang apps ng phone mo, kahit Free plan: Clock, Reminders, Calendar, at Messages.",
+          "show": "Claude app + *phone apps* · Free plan"
+        },
+        {
+          "say": "Walang setup. May lalabas na card sa chat; kapag humingi ng permission, gaya ng calendar, pwede ang Allow once.",
+          "show": "Permission? *Allow once* pwede"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+4.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "alarm",
+      "type": "phxalarm",
+      "transition": "fade",
+      "lines": [
+        {
+          "text": "I take the 2 to 6 AM shift tonight.",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Set an alarm for 1:55 AM.",
+          "at": "c0+3.0"
+        }
+      ],
+      "time": "1:55 AM",
+      "label": "Shift ko na",
+      "paths": [
+        {
+          "text": "🤖 Android: alarm sa Clock app",
+          "at": "c1+0.4"
+        },
+        {
+          "text": "🍎 iPhone: reminder, hindi alarm",
+          "at": "c1+2.6"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Una: I take the two to six A M shift tonight. Set an alarm for one fifty-five A M.",
+          "show": "*Set an alarm for 1:55 AM*"
+        },
+        {
+          "say": "Sa Android, diretso sa Clock app. Sa iPhone, remind me at one fifty-five A M: notification ito, hindi alarm, kaya i-check ang sound.",
+          "show": "Android: *alarm* · iPhone: *reminder*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "type": "phxcards",
+      "transition": "fade",
+      "event": {
+        "ask": "Add a client call tomorrow at 10 AM to my calendar",
+        "date": "Tomorrow",
+        "time": "10:00 AM",
+        "title": "Client call",
+        "at": "c0+0.2"
+      },
+      "saveAt": "c0+4.4",
+      "msg": {
+        "ask": "Draft a WhatsApp to my wife with tonight's plan",
+        "app": "WhatsApp",
+        "to": "ikaw ang pipili",
+        "lines": [
+          "Ako sa 2 to 6 AM shift mamaya.",
+          "Ikaw muna hanggang 2. 💛"
+        ],
+        "at": "c1+0.2"
+      },
+      "openAt": "c1+3.8",
+      "note": "Piliin si misis, *ikaw ang magse-send*",
+      "noteAt": "c1+5.2",
+      "captions": [
+        {
+          "say": "Same chat: add a client call tomorrow at ten A M to my calendar. I-check ang details ng event.",
+          "show": "Client call *10 AM* → Calendar"
+        },
+        {
+          "say": "Pagkatapos: draft a WhatsApp to my wife with tonight's plan. I-tap ang card, piliin si misis, ikaw ang magse-send.",
+          "show": "Draft → WhatsApp → *ikaw ang mag-send*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.8"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "type": "phxtips",
+      "transition": "fade",
+      "head": "Para *gumana*",
+      "tips": [
+        {
+          "icon": "🕐",
+          "big": "AM o PM",
+          "sub": "laging sabihin",
+          "at": "c0+1.0"
+        },
+        {
+          "icon": "🙈",
+          "big": "Di binabasa",
+          "sub": "ang messages mo",
+          "at": "c0+3.4"
+        },
+        {
+          "icon": "📇",
+          "big": "No contacts",
+          "sub": "walang access sa contacts",
+          "at": "c0+5.6"
+        }
+      ],
+      "paths": [
+        {
+          "text": "iPhone: Settings › Claude",
+          "at": "c1+1.6"
+        },
+        {
+          "text": "Android: Settings › Apps › Claude",
+          "at": "c1+3.4"
+        }
+      ],
+      "pathsAt": "c1+1.6",
+      "captions": [
+        {
+          "say": "[thoughtful] Tips: laging sabihin ang A M o P M. Hindi binabasa ni Claude ang messages mo, at walang access sa contacts.",
+          "show": "*AM o PM* · hindi binabasa ang messages"
+        },
+        {
+          "say": "Permissions, pwedeng palitan: sa iPhone, Settings, Claude; sa Android, Settings, Apps, Claude.",
+          "show": "Permissions: *Settings › Claude*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt sa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: anong oras ang shift mo?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang prompt.",
+          "show": "Nasa caption ang prompt."
+        },
+        {
+          "say": "Comment: anong oras ang shift mo mamaya?",
+          "show": "*Comment: anong oras ang shift mo mamaya?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-26",
+    "worksIn": "Claude app on Android and iOS, every Claude plan including Free; no setup, Claude offers the action as a card in the chat and asks for permission in context (Allow once / Always allow / Don't allow). Android: alarms and timers through the device's Clock app, calendar events, message drafts that open in the messaging app (WhatsApp, Messenger...). iPhone: reminders (items in existing lists, with due dates), calendar events, message drafts (Messages, WhatsApp...). Reminders are iOS only; alarms are documented for Android only",
+    "sources": [
+      {
+        "title": "Claude help: Use Claude with Android apps (all plans; alarms through the Clock app; calendar; messages open pre-filled; reminders are iOS only; no contacts access; doesn't read existing messages; specify AM/PM; Settings > Apps > Claude)",
+        "url": "https://support.claude.com/en/articles/11869629-use-claude-with-android-apps"
+      },
+      {
+        "title": "Claude help: Use Claude with iOS apps (all plans; reminders with due dates in existing lists; calendar events; Messages/WhatsApp drafts; no contacts access; doesn't read existing messages; Settings > Claude)",
+        "url": "https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps"
+      }
+    ],
+    "claims": [
+      "The Claude app on Android and iPhone can use the phone's own apps on every plan, Free included; no setup, Claude shows a card in the chat, and when it needs a permission (like reading the calendar) Allow once is an option",
+      "Android: asking 'Set an alarm for 1:55 AM' makes the alarm in the phone's Clock app",
+      "iPhone: alarms aren't in Claude's iOS doc, so use a reminder ('Remind me at 1:55 AM'); a reminder is a notification, not an alarm, so check the sound (reminders are iOS only)",
+      "In the same chat, Claude can add a calendar event (client call tomorrow 10 AM); check the event details",
+      "Claude can draft a WhatsApp message; tapping the card opens WhatsApp with the text pre-filled, you choose the chat (Claude has no contacts access), review and send it yourself",
+      "Say AM or PM for times; Claude doesn't read your existing messages and has no direct access to your contacts",
+      "Permissions can be changed: iPhone Settings > Claude; Android Settings > Apps > Claude",
+      "Not claimed: that one message does all three actions at once, that Claude sends messages for you, alarms on iPhone, ChatGPT support"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-26",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched Claude help 11869629 (Android apps: all plans; alarms through the Clock app, created automatically; calendar events; message drafts open pre-filled in the messaging app incl. WhatsApp and you send; reminders iOS only; no contacts access; doesn't read existing messages; specify AM/PM; Allow once / Always allow / Don't allow; Settings > Apps > Claude) and 11869619 (iOS apps: all plans; reminders with due dates; calendar events; Messages/WhatsApp drafts; no alarms on the page; Settings > Claude). Fixes applied: the WhatsApp recipient is no longer shown as filled in (Claude has no contacts access; you pick the chat: 'piliin si misis', header 'ikaw ang pipili'); 'Allow once' is now said only for permissions like the calendar (alarms and messages need none); iPhone line warns a reminder is a notification, not an alarm, so check the sound; 'I-check ang details ng event' instead of a save step; Messages tile tagged '+ WhatsApp'; on-screen asks now match the spoken prompts; stress-safe rewording 'Kayang-kaya' and 'Pagkatapos'. Script check passes: Taglish question opener in narration and caption, three takeaways, no digits or bare URLs in spoken text, Kyra has no pronoun, comment question then And follow the diary, caption story under 280 characters then the exact prompt typed on screen."
+    }
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+0.5",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+0.9",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+1.3",
+      0.4
+    ],
+    [
+      "ding",
+      "hook.c1",
+      0.3
+    ],
+    [
+      "pop",
+      "hook.c1",
+      0.4
+    ],
+    [
+      "stamp",
+      "hook.c1+2.4",
+      0.5
+    ],
+    [
+      "pop",
+      "hook.c1+2.4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "apps-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "apps+0.2",
+      0.4
+    ],
+    [
+      "ding",
+      "apps.c0+2.6",
+      0.3
+    ],
+    [
+      "pop",
+      "apps.c0+3.6",
+      0.4
+    ],
+    [
+      "scribble-short",
+      "apps.c0+3.7",
+      0.3
+    ],
+    [
+      "pop",
+      "apps.c0+4.4",
+      0.4
+    ],
+    [
+      "scribble-short",
+      "apps.c0+4.5",
+      0.3
+    ],
+    [
+      "pop",
+      "apps.c0+5.2",
+      0.4
+    ],
+    [
+      "scribble-short",
+      "apps.c0+5.3",
+      0.3
+    ],
+    [
+      "pop",
+      "apps.c0+6",
+      0.4
+    ],
+    [
+      "scribble-short",
+      "apps.c0+6.1",
+      0.3
+    ],
+    [
+      "pop",
+      "apps.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "apps.c1+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "apps.c1+4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "alarm-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "alarm+0.2",
+      0.4
+    ],
+    [
+      "key",
+      "alarm.c0+0.72",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+0.81",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+0.91",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+1.09",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+1.18",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+1.25",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+1.44",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+1.53",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+1.61",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+1.77",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+1.87",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+1.95",
+      0.45
+    ],
+    [
+      "pop",
+      "alarm.c0+3",
+      0.4
+    ],
+    [
+      "key",
+      "alarm.c0+3.13",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+3.24",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+3.32",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+3.52",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+3.6",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+3.7",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+3.9",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+3.98",
+      0.45
+    ],
+    [
+      "key",
+      "alarm.c0+4.09",
+      0.45
+    ],
+    [
+      "ring",
+      "alarm.c0+5.32",
+      0.35
+    ],
+    [
+      "pop",
+      "alarm.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "alarm.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "alarm.c1+2.6",
+      0.4
+    ],
+    [
+      "pop",
+      "alarm.c1+3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cards-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cards+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "cards.c0+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "cards.c0+4.4",
+      0.4
+    ],
+    [
+      "pop",
+      "cards.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "cards.c1+0.2",
+      0.4
+    ],
+    [
+      "key",
+      "cards.c1+0.95",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+1.02",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+1.12",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+1.31",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+1.39",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+1.49",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+1.66",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+1.75",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+1.83",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+2.01",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+2.11",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+2.21",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+2.33",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+2.42",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+2.51",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+2.68",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+2.78",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+2.85",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+3.03",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+3.12",
+      0.45
+    ],
+    [
+      "key",
+      "cards.c1+3.21",
+      0.45
+    ],
+    [
+      "pop",
+      "cards.c1+3.8",
+      0.4
+    ],
+    [
+      "ding",
+      "cards.c1+5.2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "tips-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "tips+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c0+1",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c0+3.4",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c0+5.6",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c1+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c1+3.4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ],
+    [
+      "scribble",
+      "cta.c0+1.22",
+      0.35
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ]
+  ]
+}
