@@ -19,7 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Latest main, not the commit the run was created at: a run queued behind another poll must see the
+      # state/autopost.json that run pushed, or it dispatches the same episode again and conflicts on the push.
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - name: Self-check
         run: for t in tests/test_*.py; do python3 "$t" > /dev/null || { echo "FAILED $t"; exit 1; }; done
       - name: Poll Telegram
