@@ -1,0 +1,591 @@
+{
+  "number": 140,
+  "title": "AI Dad Hack #40: Ubos ang pera after Pasko? January baby budget sa Claude Sheets, may formulas na",
+  "series": "adh",
+  "seriesNumber": 40,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "January baby budget, *isang prompt*",
+    "note": "Claude Sheets, Free plan"
+  },
+  "caption": "Ubos na ang pera after Pasko, pero paano ang baby budget sa January? Pagkatulog ni Kyra, isang prompt sa Claude app (Free plan): isang Claude Sheet na may Budget, Spent at Left, formulas, red kapag over, at pie chart (sample amounts, palitan). Isang linya na lang every night.\n\nPrompt:\n\"Make a sheet for our January baby budget. Diapers 2,000, Wipes 600, Labada 800, Damit 1,000. Columns: Budget, Spent, Left. Left = Budget minus Spent, red if over. Add a pie chart of spending.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "bshq",
+      "head": "Ubos na ang *pera?*",
+      "title": "January baby budget",
+      "tag": "Sample · Jan 15",
+      "rows": [
+        {
+          "name": "Diapers",
+          "left": "₱450",
+          "at": 0.4
+        },
+        {
+          "name": "Wipes",
+          "left": "₱220",
+          "at": 0.65
+        },
+        {
+          "name": "Labada",
+          "left": "₱280",
+          "at": 0.9
+        },
+        {
+          "name": "Damit",
+          "left": "−₱150",
+          "over": true,
+          "at": 1.15
+        }
+      ],
+      "pieAt": 1.9,
+      "stamp": "MAY PLANO NA ✓",
+      "stampAt": "c1+2.2",
+      "captions": [
+        {
+          "say": "[curious] Ubos na ang pera after Pasko, pero paano ang baby budget ni Kyra sa January?",
+          "show": "Ubos ang pera? *Paano ang January?*"
+        },
+        {
+          "say": "Pagkatulog niya, isang prompt lang sa Claude: budget sheet na may formulas.",
+          "show": "Isang prompt: *budget sheet na may formulas*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "bshask",
+      "transition": "fade",
+      "lines": [
+        {
+          "text": "Make a sheet for our January baby budget.",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "Diapers 2,000, Wipes 600, Labada 800,",
+          "at": "c0+2.1"
+        },
+        {
+          "text": "Damit 1,000. Columns: Budget, Spent, Left.",
+          "at": "c0+3.9"
+        },
+        {
+          "text": "Left = Budget minus Spent, red if over.",
+          "at": "c0+5.7"
+        },
+        {
+          "text": "Add a pie chart of spending.",
+          "at": "c0+7.4"
+        }
+      ],
+      "card": "January baby budget",
+      "cardAt": "c1",
+      "chips": [
+        {
+          "text": "🆓 Free plan ✓",
+          "at": "c1+0.8"
+        },
+        {
+          "text": "📱 iPhone + Android",
+          "at": "c1+1.6"
+        },
+        {
+          "text": "⏳ Rolling out pa",
+          "at": "c1+3.0"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Sa Claude app, kahit Free plan: make a sheet for our January baby budget, with categories at columns na Budget, Spent at Left.",
+          "show": "*Make a sheet* for our January baby budget"
+        },
+        {
+          "say": "Ito ang Claude Sheets, spreadsheet sa loob mismo ng Claude. Rolling out pa, so posibleng wala pa sa app mo.",
+          "show": "Claude Sheets · *Free plan* · rolling out"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "grid",
+      "type": "bshgrid",
+      "transition": "fade",
+      "title": "January baby budget",
+      "tag": "Sample · Jan 15",
+      "cols": [
+        "Budget",
+        "Spent",
+        "Left"
+      ],
+      "rows": [
+        {
+          "name": "Diapers",
+          "budget": "₱2,000",
+          "spent": "₱1,550",
+          "left": "₱450",
+          "at": "c0+0.6"
+        },
+        {
+          "name": "Wipes",
+          "budget": "₱600",
+          "spent": "₱380",
+          "left": "₱220",
+          "at": "c0+1.1"
+        },
+        {
+          "name": "Labada",
+          "budget": "₱800",
+          "spent": "₱520",
+          "left": "₱280",
+          "at": "c0+1.6"
+        },
+        {
+          "name": "Damit",
+          "budget": "₱1,000",
+          "spent": "₱1,150",
+          "left": "−₱150",
+          "over": true,
+          "at": "c0+2.1"
+        }
+      ],
+      "formula": "=B2-C2",
+      "formulaAt": "c0+3.6",
+      "rule": "Red kapag over budget",
+      "ruleAt": "c1+2.6",
+      "pieAt": "c1+4.4",
+      "captions": [
+        {
+          "say": "Gumawa si Claude ng totoong sheet. Ang Left ay formula: Budget minus Spent.",
+          "show": "Left = *Budget − Spent*"
+        },
+        {
+          "say": "Nasa cells ang formulas, so ma-che-check mo ang bawat total. Red kapag lumampas, may pie chart pa.",
+          "show": "Formulas sa cells · *red kapag over*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+4.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "type": "bshnight",
+      "transition": "fade",
+      "time": "9:40 PM",
+      "ask": "Add 450 to Diapers spent.",
+      "askAt": "c0+0.3",
+      "row": {
+        "name": "Diapers",
+        "spent": "₱1,550",
+        "spentTo": "₱2,000",
+        "left": "₱450",
+        "leftTo": "₱0"
+      },
+      "editAt": "c0+3.4",
+      "card": "Updated: Diapers",
+      "cardAt": "c1",
+      "undoAt": "c1+1.6",
+      "captions": [
+        {
+          "say": "Every night, sa parehong chat, isang linya lang: add four fifty to Diapers spent.",
+          "show": "Every night: *isang linya lang*"
+        },
+        {
+          "say": "Naka-outline ang bawat edit ni Claude. Mali? Kung may Undo sa card, i-tap agad, mabilis itong nawawala.",
+          "show": "Naka-outline ang edit · *Undo* agad kung mali"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-sleepy.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.4"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "type": "bshtips",
+      "transition": "fade",
+      "head": "Para *sulit*",
+      "tips": [
+        {
+          "icon": "📂",
+          "big": "Artifacts",
+          "sub": "nandoon ang sheet, balikan anytime",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "🔗",
+          "big": "Share link",
+          "sub": "view only, naka-sign in sa Claude",
+          "at": "c0+3.4"
+        },
+        {
+          "icon": "⬇️",
+          "big": ".xlsx / CSV",
+          "sub": "i-export sa web o desktop",
+          "at": "c1+0.4"
+        }
+      ],
+      "warn": "Free: account 30+ days · sample amounts lang",
+      "warnAt": "c1+2.4",
+      "captions": [
+        {
+          "say": "[thoughtful] Nasa Artifacts tab ang sheet. Para makita ni misis, sa web o desktop: Share, Anyone with the link, view only, naka-sign in dapat siya sa Claude.",
+          "show": "Artifacts tab · *Share link, view only*"
+        },
+        {
+          "say": "Pwede ring i-export as x l s x file or C S V file. Sample lang ang amounts, ilagay ang totoong gastos n'yo.",
+          "show": "Export *.xlsx o CSV* · sample amounts"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.0"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+4.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt sa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: diaper budget n'yo?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang prompt.",
+          "show": "Nasa caption ang prompt."
+        },
+        {
+          "say": "Comment: magkano ang diaper budget n'yo kada buwan?",
+          "show": "*Comment: magkano ang diaper budget n'yo?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-27",
+    "worksIn": "Claude app on iPhone and Android (also web and desktop), every plan including Free; Claude Sheets is rolling out, so some accounts may not see it yet. Needs Settings › Capabilities › Code execution and file creation (Create and edit files), on by default on Free. Sharing settings only on web or desktop; on Free a sheet can be shared as Anyone with the link (view only, viewer signed in to Claude, your account at least 30 days old)",
+    "sources": [
+      {
+        "title": "Claude help: Get started with Claude Sheets (all plans incl. Free, rolling out; ask for a budget in any chat; formulas stay in the cells; conditional formatting like red if over budget; bar, line and pie charts; each edit outlined; Undo card; saved in the Artifacts tab; export .xlsx or CSV; Anyone with the link = signed-in viewers, view only; web, desktop, iOS, Android)",
+        "url": "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
+      },
+      {
+        "title": "Claude help: What are artifacts and how do I use them? (Sheets template on all plans; mobile: ask in any chat, view in the Artifacts tab, edit; sharing settings on web or desktop only; needs Code execution and file creation)",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      },
+      {
+        "title": "Claude help: Share artifacts (Free: Anyone with the link for docs, slides and sheets, account at least 30 days old; can't change sharing in the iOS or Android app)",
+        "url": "https://support.claude.com/en/articles/9547008-share-artifacts"
+      },
+      {
+        "title": "Claude help: Create and edit files with Claude (Code execution and file creation on by default on Free, Pro, Max, Ultra; mobile Settings › Capabilities)",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "claims": [
+      "In the Claude app, Free plan included, asking 'Make a sheet for our January baby budget...' makes a Claude Sheet: a working spreadsheet inside Claude (rolling out, may not show yet)",
+      "Claude writes the Left column as a formula (Budget minus Spent); formulas stay in the cells so you can check how each total was calculated",
+      "Claude can color cells by a rule like red if over budget (conditional formatting) and add a pie chart",
+      "Later, asking in the same chat ('Add 450 to Diapers spent') changes the sheet; each edit is outlined as it lands; if the card that says what Claude updated shows Undo, tapping it right away takes back that change (the card goes away after a few seconds)",
+      "The sheet is saved in the Artifacts tab; it can be exported as .xlsx or CSV (said as on the web or desktop)",
+      "To let your partner see it: on the web or desktop (not the app), Share, Anyone with the link: view only, she must be signed in to Claude; on Free your account must be at least 30 days old (on screen)",
+      "Amounts are samples (estimates), not advice; sheet work counts toward usage limits",
+      "Not claimed: that the partner can edit on Free (email invites with Editor access are Pro and up), that Claude reads receipts or bank data here, ChatGPT support"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-27",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched and read Claude help 18324300 (Claude Sheets: all plans incl. Free, rolling out; web, desktop, iOS, Android; ask in any chat; formulas stay in cells; conditional formatting e.g. red if over budget; pie charts; each edit outlined; Undo card only sometimes and it disappears; Artifacts tab; export .xlsx/CSV; Anyone with the link opens only for signed-in viewers, view only), 17153992 (artifacts; Sheets template all plans; mobile: ask in a chat, view in Artifacts tab, edit; sharing settings web/desktop only; needs Code execution and file creation), 9547008 (Free: Anyone with the link for sheets, account 30+ days; no sharing changes in the mobile apps) and 12111783 (Code execution and file creation on by default on Free). Fixes applied: Undo line now says 'Kung may Undo sa card, i-tap agad' because it shows only sometimes and disappears; sharing line adds view only and that misis must be signed in to Claude, and the on-screen strip adds 'Free: account 30+ days'; export said as web or desktop; 'x l s x file or C S V file' so the voice doesn't read Tagalog 'o' as a letter; stress-risky 'baka' and 'kaya' replaced with 'posibleng' and 'so'; caption labels the amounts as samples. Script check passes: Taglish question opener in narration and caption, three takeaways, no digits in spoken text, Kyra only as 'niya', comment question then And follow the diary, caption story under 280 characters then the exact prompt typed on screen, math checks (1,550 + 450 = 2,000; Left 450 to 0; Damit -150)."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook+0.4", 0.4],
+    ["pop", "hook+0.65", 0.4],
+    ["pop", "hook+0.9", 0.4],
+    ["pop", "hook+1.15", 0.4],
+    ["pop", "hook+1.9", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c1+2.2", 0.5],
+    ["pop", "hook.c1+2.2", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["key", "ask.c0+0.43", 0.45],
+    ["key", "ask.c0+0.52", 0.45],
+    ["key", "ask.c0+0.58", 0.45],
+    ["key", "ask.c0+0.76", 0.45],
+    ["key", "ask.c0+0.85", 0.45],
+    ["key", "ask.c0+0.94", 0.45],
+    ["key", "ask.c0+1.09", 0.45],
+    ["key", "ask.c0+1.19", 0.45],
+    ["key", "ask.c0+1.27", 0.45],
+    ["key", "ask.c0+1.43", 0.45],
+    ["key", "ask.c0+1.51", 0.45],
+    ["key", "ask.c0+1.6", 0.45],
+    ["key", "ask.c0+1.79", 0.45],
+    ["key", "ask.c0+1.86", 0.45],
+    ["key", "ask.c0+2.24", 0.45],
+    ["key", "ask.c0+2.33", 0.45],
+    ["key", "ask.c0+2.41", 0.45],
+    ["key", "ask.c0+2.6", 0.45],
+    ["key", "ask.c0+2.68", 0.45],
+    ["key", "ask.c0+2.76", 0.45],
+    ["key", "ask.c0+2.94", 0.45],
+    ["key", "ask.c0+3.02", 0.45],
+    ["key", "ask.c0+3.11", 0.45],
+    ["key", "ask.c0+3.3", 0.45],
+    ["key", "ask.c0+3.4", 0.45],
+    ["key", "ask.c0+3.48", 0.45],
+    ["key", "ask.c0+3.67", 0.45],
+    ["key", "ask.c0+4.03", 0.45],
+    ["key", "ask.c0+4.11", 0.45],
+    ["key", "ask.c0+4.19", 0.45],
+    ["key", "ask.c0+4.37", 0.45],
+    ["key", "ask.c0+4.44", 0.45],
+    ["key", "ask.c0+4.52", 0.45],
+    ["key", "ask.c0+4.69", 0.45],
+    ["key", "ask.c0+4.79", 0.45],
+    ["key", "ask.c0+4.87", 0.45],
+    ["key", "ask.c0+5.04", 0.45],
+    ["key", "ask.c0+5.13", 0.45],
+    ["key", "ask.c0+5.19", 0.45],
+    ["key", "ask.c0+5.38", 0.45],
+    ["key", "ask.c0+5.46", 0.45],
+    ["key", "ask.c0+5.83", 0.45],
+    ["key", "ask.c0+5.92", 0.45],
+    ["key", "ask.c0+5.99", 0.45],
+    ["key", "ask.c0+6.15", 0.45],
+    ["key", "ask.c0+6.24", 0.45],
+    ["key", "ask.c0+6.33", 0.45],
+    ["key", "ask.c0+6.5", 0.45],
+    ["key", "ask.c0+6.59", 0.45],
+    ["key", "ask.c0+6.66", 0.45],
+    ["key", "ask.c0+6.84", 0.45],
+    ["key", "ask.c0+6.92", 0.45],
+    ["key", "ask.c0+7.01", 0.45],
+    ["key", "ask.c0+7.18", 0.45],
+    ["key", "ask.c0+7.26", 0.45],
+    ["key", "ask.c0+7.52", 0.45],
+    ["key", "ask.c0+7.62", 0.45],
+    ["key", "ask.c0+7.7", 0.45],
+    ["key", "ask.c0+7.89", 0.45],
+    ["key", "ask.c0+8", 0.45],
+    ["key", "ask.c0+8.07", 0.45],
+    ["key", "ask.c1+0.08", 0.45],
+    ["key", "ask.c1+0.18", 0.45],
+    ["key", "ask.c1+0.27", 0.45],
+    ["pop", "ask.c1+0.8", 0.4],
+    ["pop", "ask.c1+1.6", 0.4],
+    ["pop", "ask.c1+2", 0.4],
+    ["pop", "ask.c1+3", 0.4],
+    ["whoosh", "grid-0.15", 0.3],
+    ["pop", "grid+0.2", 0.4],
+    ["pop", "grid.c0+0.6", 0.4],
+    ["pop", "grid.c0+1.1", 0.4],
+    ["pop", "grid.c0+1.6", 0.4],
+    ["pop", "grid.c0+2.1", 0.4],
+    ["pop", "grid.c0+3.6", 0.4],
+    ["key", "grid.c0+3.73", 0.45],
+    ["key", "grid.c0+3.83", 0.45],
+    ["pop", "grid.c1", 0.4],
+    ["pop", "grid.c1+2.6", 0.4],
+    ["pop", "grid.c1+4.4", 0.4],
+    ["scribble-short", "grid.c1+4.6", 0.3],
+    ["scribble-short", "grid.c1+4.85", 0.3],
+    ["scribble-short", "grid.c1+5.1", 0.3],
+    ["scribble-short", "grid.c1+5.35", 0.3],
+    ["whoosh", "night-0.15", 0.3],
+    ["pop", "night+0.2", 0.4],
+    ["key", "night.c0+0.65", 0.45],
+    ["key", "night.c0+0.73", 0.45],
+    ["key", "night.c0+0.83", 0.45],
+    ["key", "night.c0+1.04", 0.45],
+    ["key", "night.c0+1.11", 0.45],
+    ["key", "night.c0+1.21", 0.45],
+    ["key", "night.c0+1.39", 0.45],
+    ["key", "night.c0+1.48", 0.45],
+    ["key", "night.c0+1.59", 0.45],
+    ["page", "night.c0+3.4", 0.3],
+    ["pop", "night.c0+3.4", 0.4],
+    ["pop", "night.c1", 0.4],
+    ["pop", "night.c1+1.6", 0.4],
+    ["whoosh", "tips-0.15", 0.3],
+    ["pop", "tips+0.2", 0.4],
+    ["pop", "tips.c0+0.8", 0.4],
+    ["pop", "tips.c0+3.4", 0.4],
+    ["pop", "tips.c0+4", 0.4],
+    ["pop", "tips.c1+0.4", 0.4],
+    ["pop", "tips.c1+2.4", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

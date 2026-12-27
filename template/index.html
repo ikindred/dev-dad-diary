@@ -4296,6 +4296,75 @@
       .mof-tg { position: absolute; right: 0; top: 15px; width: 104px; height: 54px; border: 4px solid var(--ink); border-radius: 27px; box-sizing: border-box; background: #5fd38a; }
       .mof-tg u { position: absolute; left: 52px; top: 4px; width: 38px; height: 38px; border: 3px solid var(--ink); border-radius: 50%; box-sizing: border-box; background: #fff; }
       .mof-tip { position: absolute; left: 0; right: 0; top: 1056px; margin: 0 auto; width: max-content; padding: 10px 28px; border: 5px solid var(--ink); border-radius: 26px; background: var(--amber); font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      /* ---------- AI Dad Hack #40 (ep140, January baby budget in Claude Sheets: one prompt, formulas, red if over, a nightly line): bshq, bshask, bshgrid, bshnight, bshtips ---------- */
+      .bsq-hd { position: absolute; left: 20px; right: 20px; top: 300px; text-align: center; font-size: 58px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .bsq-hd b.ac { color: var(--teal); } .bsq-hd b.it { color: var(--coral); }
+      .bsq-sh { position: absolute; left: 60px; top: 400px; width: 640px; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 30px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .bsq-tt { padding: 14px 22px; border-bottom: 5px solid var(--ink); background: #2f8a55; color: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; }
+      .bsq-tg { display: inline-block; margin: 12px 22px 0; padding: 2px 14px; border: 3px solid var(--ink); border-radius: 14px; background: #f2eee5; font-size: 22px; font-weight: 800; white-space: nowrap; }
+      .bsq-hr { display: flex; margin: 10px 0 0; padding: 0 22px; font-size: 24px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+      .bsq-hr span:first-child, .bsq-rw span:first-child { flex: 1; }
+      .bsq-hr span:last-child, .bsq-rw span:last-child { width: 190px; text-align: right; }
+      .bsq-rw { display: flex; align-items: center; height: 86px; margin: 0 14px; padding: 0 12px; border-bottom: 3px solid #d9d2c3; font-size: 36px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .bsq-rw:last-child { border-bottom: 0; margin-bottom: 10px; }
+      .bsq-rw span:last-child { padding: 4px 10px; border-radius: 14px; }
+      .bsq-pie { position: absolute; left: 740px; top: 430px; width: 280px; height: 280px; opacity: 0; }
+      .bsq-pl { position: absolute; left: 740px; top: 720px; width: 280px; text-align: center; font-size: 26px; font-weight: 800; color: var(--muted); white-space: nowrap; opacity: 0; }
+      .bsq-st { position: absolute; left: 0; right: 0; top: 1066px; margin: 0 auto; width: max-content; padding: 4px 28px; border: 8px solid var(--teal); border-radius: 22px; background: rgba(255, 253, 246, .95); color: var(--teal); font-size: 46px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 6; }
+      .bsa-cd { position: absolute; left: 60px; top: 400px; width: 960px; box-sizing: border-box; padding: 0 0 24px; border: 7px solid var(--ink); border-radius: 28px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .bsa-cd h5 { margin: 0; padding: 12px 26px; border-bottom: 5px solid var(--ink); background: #e6def3; font-size: 36px; font-weight: 800; white-space: nowrap; }
+      .bsa-tx { margin: 20px 110px 0 26px; padding: 12px 20px; border: 4px solid #d9d2c3; border-radius: 20px; background: #fff; }
+      .bsa-ln { font-size: 30px; font-weight: 800; line-height: 44px; white-space: nowrap; }
+      .bsa-sd { position: absolute; right: 26px; bottom: 28px; width: 70px; height: 70px; border: 5px solid var(--ink); border-radius: 50%; background: var(--teal); color: #fff; font-size: 40px; font-weight: 800; line-height: 60px; text-align: center; box-sizing: border-box; }
+      .bsa-ac { position: absolute; left: 60px; top: 800px; width: 760px; height: 150px; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 28px; background: #fff; box-shadow: 8px 10px 0 var(--ink); opacity: 0; }
+      .bsa-ic { position: absolute; left: 20px; top: 18px; width: 100px; height: 100px; box-sizing: border-box; border: 5px solid var(--ink); border-radius: 22px; background: #2f8a55; font-size: 56px; line-height: 90px; text-align: center; }
+      .bsa-an { position: absolute; left: 144px; top: 20px; font-size: 38px; font-weight: 800; white-space: nowrap; }
+      .bsa-as { position: absolute; left: 144px; top: 74px; font-size: 26px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+      .bsa-cs { position: absolute; left: 60px; top: 990px; width: 960px; display: flex; flex-wrap: wrap; gap: 16px; }
+      .bsa-cp { padding: 8px 24px; border: 5px solid var(--ink); border-radius: 26px; background: var(--amber); font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .bsa-cp:nth-child(2) { background: #dcebe9; } .bsa-cp:nth-child(3) { background: #f2eee5; }
+      .bsg-sh { position: absolute; left: 60px; top: 400px; width: 960px; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 28px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .bsg-tt { position: relative; padding: 12px 22px; border-bottom: 5px solid var(--ink); background: #2f8a55; color: #fff; font-size: 34px; font-weight: 800; white-space: nowrap; }
+      .bsg-tt u { position: absolute; right: 20px; top: 14px; padding: 0 14px; border: 3px solid var(--ink); border-radius: 14px; background: #f2eee5; color: var(--ink); font-size: 22px; line-height: 36px; text-decoration: none; }
+      .bsg-fx { display: flex; align-items: center; height: 64px; border-bottom: 4px solid var(--ink); background: #fff; font-size: 30px; font-weight: 800; white-space: nowrap; }
+      .bsg-fx i { width: 80px; height: 64px; border-right: 4px solid var(--ink); font-style: italic; line-height: 64px; text-align: center; color: var(--muted); }
+      .bsg-fx b { margin-left: 20px; color: var(--teal); font-family: "Courier New", monospace; font-size: 32px; }
+      .bsg-hr, .bsg-rw { display: flex; height: 80px; border-bottom: 3px solid #d9d2c3; font-size: 34px; font-weight: 800; white-space: nowrap; }
+      .bsg-hr { height: 58px; background: #f2eee5; font-size: 26px; color: var(--muted); }
+      .bsg-hr span, .bsg-rw span { position: relative; width: 210px; box-sizing: border-box; padding: 0 18px; border-left: 3px solid #d9d2c3; text-align: right; line-height: 80px; }
+      .bsg-hr span { line-height: 58px; }
+      .bsg-hr span:first-child, .bsg-rw span:first-child { width: 316px; border-left: 0; text-align: left; }
+      .bsg-rw { opacity: 0; } .bsg-rw:last-child { border-bottom: 0; }
+      .bsg-ol { position: absolute; inset: 4px; border: 5px solid var(--teal); border-radius: 8px; opacity: 0; pointer-events: none; }
+      .bsg-rl { position: absolute; left: 60px; top: 1000px; padding: 8px 22px; border: 5px solid var(--ink); border-radius: 22px; background: #fbe1da; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .bsg-pie { position: absolute; left: 800px; top: 960px; width: 200px; height: 200px; opacity: 0; }
+      .bsn-wn { position: absolute; left: 60px; top: 400px; width: 300px; height: 300px; box-sizing: border-box; border: 8px solid var(--ink); border-radius: 26px; background: #22294a; box-shadow: 7px 8px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .bsn-wn i { position: absolute; font-style: normal; font-size: 26px; color: #ffe9a8; }
+      .bsn-mo { position: absolute; left: 150px; top: 40px; font-size: 100px; line-height: 110px; }
+      .bsn-tm { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; color: #fff; font-size: 44px; font-weight: 800; white-space: nowrap; }
+      .bsn-ub { position: absolute; left: 400px; top: 440px; width: 620px; box-sizing: border-box; padding: 18px 26px; border: 6px solid var(--ink); border-radius: 30px 30px 8px 30px; background: #dcebe9; box-shadow: 6px 7px 0 var(--ink); opacity: 0; }
+      .bsn-ub h6 { margin: 0 0 6px; font-size: 26px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+      .bsn-ask { font-size: 36px; font-weight: 800; line-height: 48px; white-space: nowrap; }
+      .bsn-rw { position: absolute; left: 60px; top: 760px; width: 960px; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 26px; background: #fffdf6; box-shadow: 8px 10px 0 var(--ink); overflow: hidden; opacity: 0; }
+      .bsn-hr, .bsn-ro { display: flex; font-weight: 800; white-space: nowrap; }
+      .bsn-hr { height: 54px; background: #f2eee5; border-bottom: 3px solid #d9d2c3; font-size: 26px; color: var(--muted); }
+      .bsn-ro { height: 96px; font-size: 40px; }
+      .bsn-hr span, .bsn-ro span { position: relative; width: 260px; box-sizing: border-box; padding: 0 20px; border-left: 3px solid #d9d2c3; text-align: right; }
+      .bsn-hr span { line-height: 54px; } .bsn-ro span { line-height: 96px; }
+      .bsn-hr span:first-child, .bsn-ro span:first-child { width: 426px; border-left: 0; text-align: left; }
+      .bsn-ro em { font-style: normal; } .bsn-nv { position: absolute; right: 20px; top: 0; opacity: 0; }
+      .bsn-ol { position: absolute; inset: 6px; border: 6px solid var(--teal); border-radius: 10px; opacity: 0; }
+      .bsn-cd { position: absolute; left: 60px; top: 960px; width: 640px; height: 110px; box-sizing: border-box; padding: 0 24px; border: 6px solid var(--ink); border-radius: 26px; background: #fff; box-shadow: 6px 7px 0 var(--ink); display: flex; align-items: center; justify-content: space-between; font-size: 32px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .bsn-un { padding: 6px 22px; border: 5px solid var(--ink); border-radius: 22px; background: var(--amber); font-size: 30px; }
+      .bsn-fg { position: absolute; left: 600px; top: 1040px; font-size: 80px; line-height: 80px; opacity: 0; z-index: 4; }
+      .bsn-nt { position: absolute; left: 400px; top: 640px; width: 620px; box-sizing: border-box; padding: 8px 20px; border: 5px dashed var(--teal); border-radius: 22px; background: #fffdf6; color: var(--teal); font-size: 28px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .bst-hd { position: absolute; left: 20px; right: 20px; top: 300px; text-align: center; font-size: 58px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .bst-hd b.ac { color: var(--teal); } .bst-hd b.it { color: var(--coral); }
+      .bst-cd { position: absolute; top: 420px; width: 300px; height: 420px; box-sizing: border-box; padding: 0 16px; border: 7px solid var(--ink); border-radius: 28px; background: #fffdf6; box-shadow: 7px 8px 0 var(--ink); text-align: center; opacity: 0; }
+      .bst-cd i { display: block; font-style: normal; font-size: 90px; line-height: 120px; margin-top: 20px; }
+      .bst-cd b { display: block; font-size: 38px; line-height: 50px; color: #2f8a55; white-space: nowrap; }
+      .bst-cd span { display: block; margin-top: 10px; font-size: 28px; font-weight: 800; line-height: 36px; }
+      .bst-wn { position: absolute; left: 60px; top: 900px; width: 960px; box-sizing: border-box; padding: 14px 24px; border: 6px solid var(--ink); border-radius: 26px; background: var(--amber); box-shadow: 6px 7px 0 var(--ink); text-align: center; font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
       /* ---------- AI Dad Hack #39 (ep139, night shift set up from one chat: Claude app + the phone's own apps): phxq, phxapps, phxalarm, phxcards, phxtips ---------- */
       .phq-hd { position: absolute; left: 20px; right: 20px; top: 300px; text-align: center; font-size: 58px; font-weight: 800; white-space: nowrap; opacity: 0; }
       .phq-hd b.ac { color: var(--teal); } .phq-hd b.it { color: var(--coral); }
@@ -10752,6 +10821,142 @@ __AUDIO__
         tl.fromTo(sh, { scale: 1 }, { scale: 1.03, duration: 0.12, yoyo: true, repeat: 1, ...NO }, wAt);
         if (sc.tip) { const tp = part(box, "mof-tip"); tp.textContent = sc.tip;
           tl.fromTo(tp, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.min(sc.end - 0.5, pAt)); }
+      };
+
+      // ---------- AI Dad Hack #40 (ep140, January baby budget in Claude Sheets: one prompt, formulas, red if over, a nightly line): bshq, bshask, bshgrid, bshnight, bshtips ----------
+      const BS_POP = (node, at) => tl.fromTo(node, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, at);
+      const BS_TYPE = (node, at, len) => { const d = Math.min(1.6, 0.045 * len); tl.set(node, { clipPath: "inset(0 100% 0 0)" }, Math.max(0, at - 0.01)); tl.fromTo(node, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "none", immediateRender: false }, at); return d; };
+      const BS_PIE = (cls, n) => { const C = ["#2f8a55", "#0b6e75", "#e8a93b", "#e2735a"], F = [0.38, 0.27, 0.2, 0.15].slice(0, n);
+        const tot = F.reduce((a, b) => a + b, 0); let off = 0;
+        return '<svg class="' + cls + '" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fffdf6" stroke="#15191c" stroke-width="8"/>'
+          + F.map((f, i) => { const len = (f / tot) * 314.16, s = '<circle class="bs-sl" cx="100" cy="100" r="50" fill="none" stroke="' + C[i] + '" stroke-width="84" stroke-dasharray="' + len.toFixed(2) + ' 314.16" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 100 100)"/>'; off += len; return s; }).join("")
+          + '<circle cx="100" cy="100" r="92" fill="none" stroke="#15191c" stroke-width="8"/></svg>'; };
+      const BS_RED = (node, at) => tl.to(node, { backgroundColor: "#e2735a", color: "#ffffff", duration: 0.2 }, at);
+
+      // bshq: the question hook, result on screen; the head drops; the sheet rises at 0.1 s; each category row lands at its
+      // beat (itemAt 0.4, 0.25) with its Left value; over-budget rows flash red 0.3 s after the last row; the pie pops at
+      // pieAt (last row + 0.5); an optional teal stamp (stampAt, L * 0.8)
+      BUILD.bshq = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rows, sAt = Math.min(sc.end - 0.5, t + (sc.stampAt ?? L * 0.8));
+        box.innerHTML = '<div class="bsq-hd"></div><div class="bsq-sh"><div class="bsq-tt"></div>' + (sc.tag ? '<div class="bsq-tg"></div>' : "")
+          + '<div class="bsq-hr"><span>Category</span><span>Left</span></div></div>' + BS_PIE("bsq-pie", R.length) + '<div class="bsq-pl">Spent by category</div>' + (sc.stamp ? '<div class="bsq-st"></div>' : "");
+        const hd = part(box, "bsq-hd"), sh = part(box, "bsq-sh");
+        hd.innerHTML = mk(sc.head); part(box, "bsq-tt").textContent = "📊 " + (sc.title || "January baby budget");
+        if (sc.tag) part(box, "bsq-tg").textContent = sc.tag;
+        tl.fromTo(hd, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        tl.fromTo(sh, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.1);
+        let last = t + 0.4;
+        R.forEach((x, i) => { const d = el("bsq-rw", "<span></span><span></span>"), [a, b] = d.querySelectorAll("span");
+          a.textContent = x.name; b.textContent = x.left; sh.appendChild(d);
+          const at = itemAt(x, sc, t, i, R.length, 0.4, 0.25); last = Math.max(last, at);
+          tl.fromTo(d, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, at);
+          if (x.over) d.dataset.over = "1"; });
+        sh.querySelectorAll(".bsq-rw").forEach((d) => { if (d.dataset.over) { const b = d.querySelectorAll("span")[1]; BS_RED(b, last + 0.3);
+          tl.fromTo(d, { x: 0 }, { x: 8, duration: 0.06, yoyo: true, repeat: 5, ...NO }, last + 0.3); } });
+        const pAt = Math.min(sc.end - 0.6, sc.pieAt != null ? t + sc.pieAt : last + 0.5);
+        tl.fromTo(part(box, "bsq-pie"), { opacity: 0, scale: 0.3, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, pAt);
+        tl.fromTo(part(box, "bsq-pl"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, pAt + 0.3);
+        if (sc.stamp) { const st = part(box, "bsq-st"); st.textContent = sc.stamp; slam(st, sAt, -4); }
+      };
+
+      // bshask: the one prompt; the composer rises at 0.1 s; each prompt line types at its beat (itemAt 0.5, 0.45; min(1.6,
+      // 0.045 * length) s, keys); send pulses after the last line + 0.3 (sendAt); the sheet card slides in at cardAt (send +
+      // 0.5); each chip pops at its beat (chipsAt, cardAt + 0.8, 0.6 s apart, or its own "at")
+      BUILD.bshask = (sc, box, t) => {
+        const L = sc.end - t, N = sc.lines, P = sc.chips || [];
+        box.innerHTML = '<div class="bsa-cd"><h5>✳ Claude</h5><div class="bsa-tx"></div><div class="bsa-sd">↑</div></div>'
+          + '<div class="bsa-ac"><div class="bsa-ic">📊</div><div class="bsa-an"></div><div class="bsa-as">Sheet · nasa Artifacts tab</div></div><div class="bsa-cs"></div>';
+        const cd = part(box, "bsa-cd"), tx = part(box, "bsa-tx"), sd = part(box, "bsa-sd"), ac = part(box, "bsa-ac"), cs = part(box, "bsa-cs");
+        part(box, "bsa-an").textContent = sc.card;
+        tl.fromTo(cd, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.1);
+        let last = t + 0.5;
+        N.forEach((x, i) => { const ln = el("bsa-ln"); ln.textContent = itemText(x); tx.appendChild(ln); const at = itemAt(x, sc, t, i, N.length, 0.5, 0.45);
+          last = Math.max(last, at + BS_TYPE(ln, at, itemText(x).length)); });
+        const sdAt = Math.min(sc.end - 1.4, sc.sendAt != null ? Math.max(last + 0.1, t + sc.sendAt) : last + 0.3);
+        tl.fromTo(sd, { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ...NO }, sdAt);
+        const aAt = Math.min(sc.end - 0.9, sc.cardAt != null ? t + sc.cardAt : sdAt + 0.5);
+        tl.fromTo(ac, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, aAt);
+        const cAt = sc.chipsAt != null ? t + sc.chipsAt : aAt + 0.8;
+        P.forEach((x, i) => { const d = el("bsa-cp"); d.textContent = itemText(x); cs.appendChild(d);
+          BS_POP(d, Math.min(sc.end - 0.4, typeof x === "object" && x.at != null ? t + x.at : cAt + 0.6 * i)); });
+      };
+
+      // bshgrid: the sheet Claude builds; the sheet rises at 0.1 s; each row lands at its beat (itemAt 0.5, 0.35) with a teal
+      // outline that fades (each edit is outlined); the formula types into the fx bar at formulaAt (L * 0.45; keys) and the
+      // Left cells outline; over-budget Left cells turn red at ruleAt (L * 0.62) and the rule tag pops; the pie pops at pieAt
+      // (L * 0.75) and its slices draw in turn (0.25 s each, a scribble)
+      BUILD.bshgrid = (sc, box, t) => {
+        const L = sc.end - t, R = sc.rows, K = sc.cols;
+        const fAt = Math.min(sc.end - 1.2, t + (sc.formulaAt ?? L * 0.45)), rAt = Math.min(sc.end - 0.8, t + (sc.ruleAt ?? L * 0.62)), pAt = Math.min(sc.end - 1.0, t + (sc.pieAt ?? L * 0.75));
+        box.innerHTML = '<div class="bsg-sh"><div class="bsg-tt">' + (sc.tag ? "<u></u>" : "") + '</div><div class="bsg-fx"><i>fx</i><b></b></div><div class="bsg-hr"><span>Category</span></div></div>'
+          + (sc.rule ? '<div class="bsg-rl"></div>' : "") + BS_PIE("bsg-pie", R.length);
+        const sh = part(box, "bsg-sh"), tt = part(box, "bsg-tt"), hr = part(box, "bsg-hr"), fx = box.querySelector(".bsg-fx b");
+        tt.insertBefore(document.createTextNode("📊 " + (sc.title || "January baby budget")), tt.firstChild);
+        if (sc.tag) tt.querySelector("u").textContent = sc.tag;
+        K.forEach((k) => { const s = document.createElement("span"); s.textContent = itemText(k); hr.appendChild(s); });
+        tl.fromTo(sh, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.1);
+        const lefts = [];
+        R.forEach((x, i) => { const d = el("bsg-rw", "<span></span><span></span><span></span><span></span>"), S = d.querySelectorAll("span");
+          S[0].textContent = x.name; S[1].textContent = x.budget; S[2].textContent = x.spent; S[3].textContent = x.left; sh.appendChild(d);
+          const ol = el("bsg-ol"); d.style.position = "relative"; d.appendChild(ol);
+          const at = itemAt(x, sc, t, i, R.length, 0.5, 0.35);
+          tl.fromTo(d, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, at);
+          tl.fromTo(ol, { opacity: 0 }, { opacity: 1, duration: 0.15, yoyo: true, repeat: 1, repeatDelay: 0.5, ...NO }, at);
+          lefts.push([S[3], !!x.over]); });
+        if (sc.formula) { fx.textContent = sc.formula; BS_TYPE(fx, fAt, sc.formula.length);
+          lefts.forEach(([c], i) => { const o = el("bsg-ol"); c.appendChild(o); tl.fromTo(o, { opacity: 0 }, { opacity: 1, duration: 0.15, yoyo: true, repeat: 1, repeatDelay: 0.6, ...NO }, fAt + 0.6 + 0.1 * i); }); }
+        lefts.forEach(([c, over]) => { if (over) { BS_RED(c, rAt); tl.fromTo(c, { scale: 1 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ...NO }, rAt); } });
+        if (sc.rule) { const rl = part(box, "bsg-rl"); rl.textContent = "🔴 " + sc.rule; BS_POP(rl, rAt + 0.2); }
+        const pie = part(box, "bsg-pie");
+        tl.fromTo(pie, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, pAt);
+        pie.querySelectorAll(".bs-sl").forEach((s, i) => { const da = s.getAttribute("stroke-dasharray").split(" ")[0];
+          tl.fromTo(s, { attr: { "stroke-dasharray": "0 314.16" } }, { attr: { "stroke-dasharray": da + " 314.16" }, duration: 0.25, ease: "power1.out" }, pAt + 0.2 + 0.25 * i); });
+      };
+
+      // bshnight: the nightly line; the night window rises at 0.1 s (stars twinkle, idle); the chat bubble pops at askAt (0.5)
+      // and the ask types in (min(1.6, 0.045 * length) s, keys); the sheet row rises at rowAt (ask end + 0.3); at editAt (row +
+      // 0.8) Spent and Left swap to their new values with teal outlines; the card with Undo pops at cardAt (edit + 0.8) and the
+      // finger points at Undo at undoAt (card + 1.2); the optional note at noteAt (L * 0.8)
+      BUILD.bshnight = (sc, box, t) => {
+        const L = sc.end - t, W = sc.row, aAt = t + (sc.askAt ?? 0.5);
+        box.innerHTML = '<div class="bsn-wn"><i style="left:40px;top:40px">✦</i><i style="left:90px;top:130px">✦</i><i style="left:230px;top:170px">✦</i><div class="bsn-mo">🌙</div><div class="bsn-tm"></div></div>'
+          + '<div class="bsn-ub"><h6>Ikaw · same sheet chat</h6><div class="bsn-ask"></div></div>'
+          + '<div class="bsn-rw"><div class="bsn-hr"><span>Category</span><span>Spent</span><span>Left</span></div><div class="bsn-ro"><span></span><span></span><span></span></div></div>'
+          + (sc.card ? '<div class="bsn-cd"><span></span><span class="bsn-un">↶ Undo</span></div><div class="bsn-fg">👆</div>' : "") + (sc.note ? '<div class="bsn-nt"></div>' : "");
+        const wn = part(box, "bsn-wn"), ub = part(box, "bsn-ub"), ask = part(box, "bsn-ask"), rw = part(box, "bsn-rw"), S = rw.querySelectorAll(".bsn-ro span");
+        part(box, "bsn-tm").textContent = sc.time || "9:40 PM"; ask.textContent = sc.ask;
+        S[0].textContent = W.name;
+        [[S[1], W.spent, W.spentTo], [S[2], W.left, W.leftTo]].forEach(([c, a, b]) => { c.innerHTML = '<em class="bsn-ov"></em><em class="bsn-nv"></em>'; c.querySelector(".bsn-ov").textContent = a; c.querySelector(".bsn-nv").textContent = b; });
+        tl.fromTo(wn, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, t + 0.1);
+        wn.querySelectorAll("i").forEach((s, i) => tl.fromTo(s, { opacity: 0.3 }, { opacity: 1, duration: 0.6, yoyo: true, repeat: Math.max(1, Math.floor(L / 0.6) - 1), ease: "sine.inOut", ...NO }, t + 0.2 * i));
+        BS_POP(ub, aAt); const tEnd = aAt + 0.3 + BS_TYPE(ask, aAt + 0.3, sc.ask.length);
+        const rAt = Math.min(sc.end - 1.6, sc.rowAt != null ? t + sc.rowAt : tEnd + 0.3), eAt = Math.min(sc.end - 1.2, sc.editAt != null ? t + sc.editAt : rAt + 0.8);
+        tl.fromTo(rw, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, rAt);
+        [S[1], S[2]].forEach((c, i) => { const o = el("bsn-ol"); c.appendChild(o);
+          tl.to(c.querySelector(".bsn-ov"), { opacity: 0, y: -30, duration: 0.2 }, eAt + 0.15 * i);
+          tl.fromTo(c.querySelector(".bsn-nv"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2 }, eAt + 0.15 * i);
+          tl.fromTo(c, { scale: 1 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ...NO }, eAt + 0.15 * i);
+          tl.fromTo(o, { opacity: 0 }, { opacity: 1, duration: 0.2 }, eAt + 0.15 * i); });
+        if (sc.card) { const cd = part(box, "bsn-cd"), fg = part(box, "bsn-fg"), un = part(box, "bsn-un");
+          cd.querySelector("span").textContent = "✓ " + sc.card;
+          const cAt = Math.min(sc.end - 0.8, sc.cardAt != null ? t + sc.cardAt : eAt + 0.8), uAt = Math.min(sc.end - 0.4, sc.undoAt != null ? t + sc.undoAt : cAt + 1.2);
+          tl.fromTo(cd, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, cAt);
+          tl.fromTo(fg, { opacity: 0, x: 80, y: 40 }, { opacity: 1, x: 0, y: 0, duration: 0.35, ease: "power2.out" }, uAt - 0.4);
+          tl.fromTo(un, { scale: 1 }, { scale: 1.15, duration: 0.15, yoyo: true, repeat: 3, ...NO }, uAt); }
+        if (sc.note) { const nt = part(box, "bsn-nt"); nt.innerHTML = mk(sc.note); BS_POP(nt, Math.min(sc.end - 0.4, t + (sc.noteAt ?? L * 0.8))); }
+      };
+
+      // bshtips: where to find, share and check it; the head drops; each tip card flips in at its beat (itemAt 0.5, 0.6); the
+      // amber warning strip rises at warnAt (L * 0.7)
+      BUILD.bshtips = (sc, box, t) => {
+        const L = sc.end - t, T = sc.tips, wAt = Math.min(sc.end - 0.5, t + (sc.warnAt ?? L * 0.7));
+        box.innerHTML = '<div class="bst-hd"></div>' + (sc.warn ? '<div class="bst-wn"></div>' : "");
+        const hd = part(box, "bst-hd"); hd.innerHTML = mk(sc.head);
+        tl.fromTo(hd, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+        T.forEach((x, i) => { const d = el("bst-cd", "<i></i><b></b><span></span>"); d.style.left = (60 + 330 * i) + "px";
+          d.querySelector("i").textContent = x.icon; d.querySelector("b").textContent = x.big; d.querySelector("span").textContent = x.sub || ""; box.appendChild(d);
+          tl.fromTo(d, { opacity: 0, rotationY: -90 }, { opacity: 1, rotationY: 0, duration: 0.4, ease: "back.out(1.8)" }, itemAt(x, sc, t, i, T.length, 0.5, 0.6)); });
+        if (sc.warn) { const w = part(box, "bst-wn"); w.textContent = "⚠️ " + sc.warn; tl.fromTo(w, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, wAt); }
       };
 
       // ---------- AI Dad Hack #39 (ep139, night shift set up from one chat: Claude app + the phone's own apps): phxq, phxapps, phxalarm, phxcards, phxtips ----------

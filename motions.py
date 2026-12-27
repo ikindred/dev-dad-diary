@@ -1245,6 +1245,22 @@ SOUND_MOTIONS = {
     # listAt + 0.8, at most L - 0.9; 0.5 s)
     "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
                                                 max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
+    # ---- ep140 (January baby budget in Claude Sheets: one prompt, formulas, red if over, a nightly line): bshq, bshask, bshgrid, bshnight, bshtips ----
+    # bshq: rows, the red flash, the pie and the stamp are beats (entrances)
+    "bshq": [],
+    # bshask: each prompt line types at its beat (itemAt 0.5, 0.45; min(1.6, 0.045 * length) s)
+    "bshask": [M("typing", "lines", lambda s, L: [(a, a + min(1.6, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                  for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.45), items(s, "lines"))])],
+    # bshgrid: the formula types into the fx bar at formulaAt (L * 0.45, at most L - 1.2; min(1.6, 0.045 * length) s); the pie's
+    # slices draw in turn from pieAt + 0.2 (pieAt L * 0.75, at most L - 1.0; 0.25 s each)
+    "bshgrid": [M("typing", "formula", lambda s, L: (lambda a, n: [(a, a + min(1.6, 0.045 * n), n)] if n else [])(
+                    min(L - 1.2, num(s, "formulaAt", L * 0.45)), len(s.get("formula") or ""))),
+                M("draw", "pie", lambda s, L: (lambda p: [(p + 0.2 + 0.25 * i, p + 0.45 + 0.25 * i) for i in range(len(items(s, "rows")))])(
+                    min(L - 1.0, num(s, "pieAt", L * 0.75))))],
+    # bshnight: the ask types at askAt + 0.3 (askAt 0.5; min(1.6, 0.045 * length) s); stars twinkle (idle)
+    "bshnight": [M("typing", "ask", lambda s, L: (lambda a, n: (a, a + min(1.6, 0.045 * n), n))(num(s, "askAt", 0.5) + 0.3, len(s.get("ask") or "")))],
+    # bshtips: cards and the warning strip are beats
+    "bshtips": [],
     # ---- ep139 (night shift set up from one chat: Claude app + the phone's own apps): phxq, phxapps, phxalarm, phxcards, phxtips ----
     # phxq: the notification cards, the bubble, the moon and the stamp are beats
     "phxq": [],

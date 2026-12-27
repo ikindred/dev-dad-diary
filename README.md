@@ -602,6 +602,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep137 (#37, a Claude Project as a nightly study shelf: files + instructions once, one line a night) | `pjq`, `pjshelf`, `pjrules`, `pjnight`, `pjcarry` |
 | ep138 (#38, Christmas leftovers: one photo + web search → a 3-day menu with official sources, USDA rules) | `tiraq`, `tirasnap`, `tiraask`, `tiramenu`, `tirarules` |
 | ep139 (#39, night shift set up from one chat: the Claude app sets the alarm, the calendar event and the message draft through the phone's own apps) | `phxq`, `phxapps`, `phxalarm`, `phxcards`, `phxtips` |
+| ep140 (#40, January baby budget in Claude Sheets: one prompt makes a sheet with formulas, red if over and a pie chart; one line a night updates it) | `bshq`, `bshask`, `bshgrid`, `bshnight`, `bshtips` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3451,6 +3452,80 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "tips", "type": "phxtips", "head": "Para *gumana*", "tips": [{"icon": "🕐", "big": "AM o PM", "sub": "laging sabihin"}, {"icon": "👀", "big": "I-check", "sub": "bago i-save o i-send"},
  {"icon": "🔒", "big": "Allow once", "sub": "kung ayaw ng always"}], "paths": ["iPhone: Settings › Claude"], "captions": ["Tips.", "Settings."]}
+```
+
+#### `bshq`: the question hook with the result on screen; a phone-sized budget sheet whose rows land with their Left value, an over-budget row flashing red, a mini pie, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 30 characters (`*teal*`, `_coral_`). |
+| `title`, `tag` | Optional sheet title, up to 22 (default "January baby budget"), and a grey tag, up to 16 (e.g. "Sample · Jan 15"). |
+| `rows` | 3 to 4 `{"name": up to 10, "left": up to 8, "over": true/false, "at"}` (itemAt 0.4, 0.25); `over` rows turn red 0.3 s after the last row. |
+| `pieAt` | Optional pie pop (last row + 0.5). |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 (L × 0.8). |
+
+```json
+{"id": "hook", "type": "bshq", "head": "Ubos na ang *pera?*", "tag": "Sample · Jan 15", "rows": [{"name": "Diapers", "left": "₱450"}, {"name": "Wipes", "left": "₱220"},
+ {"name": "Damit", "left": "−₱150", "over": true}], "stamp": "MAY PLANO NA ✓", "captions": ["The question.", "The fix."]}
+```
+
+#### `bshask`: the one prompt; a Claude composer whose prompt lines type and send, a sheet artifact card that slides in, plan chips
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 5 prompt lines up to 44 (itemAt 0.5, 0.45); each types in min(1.6, 0.045 × length) s (keys). |
+| `sendAt` | Optional send pulse (after the last line + 0.3). |
+| `card`, `cardAt` | The sheet card's title, up to 26; it slides in at `cardAt` (send + 0.5) with "Sheet · nasa Artifacts tab". |
+| `chips`, `chipsAt` | Optional 1 to 3 chips up to 22 (`cardAt` + 0.8, 0.6 s apart, or their own `at`). |
+
+```json
+{"id": "ask", "type": "bshask", "lines": ["Make a sheet for our January baby budget.", "Budget, Spent, Left. Red if over."], "card": "January baby budget",
+ "chips": ["🆓 Free plan ✓", "📱 iPhone + Android"], "captions": ["The prompt.", "The feature."]}
+```
+
+#### `bshgrid`: the sheet Claude builds; rows land with a teal outline, the formula types into the fx bar, over-budget Left cells turn red with a rule tag, a pie chart draws slice by slice
+
+| Field | Meaning |
+| --- | --- |
+| `title`, `tag` | Optional sheet title, up to 22, and tag, up to 16. |
+| `cols` | Exactly 3 value column names up to 7 (after "Category"). |
+| `rows` | 3 to 4 `{"name": up to 9, "budget", "spent", "left": up to 7 each, "over": true/false, "at"}` (itemAt 0.5, 0.35). |
+| `formula`, `formulaAt` | Optional fx-bar formula, up to 14 (L × 0.45; keys); the Left cells outline 0.6 s later. |
+| `rule`, `ruleAt` | Optional rule tag, up to 26; `over` cells turn red at `ruleAt` (L × 0.62). |
+| `pieAt` | The pie pops (L × 0.75) and its slices draw 0.25 s each (a scribble). |
+
+```json
+{"id": "grid", "type": "bshgrid", "cols": ["Budget", "Spent", "Left"], "rows": [{"name": "Diapers", "budget": "₱2,000", "spent": "₱1,550", "left": "₱450"},
+ {"name": "Wipes", "budget": "₱600", "spent": "₱380", "left": "₱220"}, {"name": "Damit", "budget": "₱1,000", "spent": "₱1,150", "left": "−₱150", "over": true}],
+ "formula": "=B2-C2", "rule": "Red kapag over budget", "captions": ["The formula.", "The rule."]}
+```
+
+#### `bshnight`: the nightly line; a night window, a chat bubble whose ask types, the sheet row whose Spent and Left swap with teal outlines, an "updated" card whose Undo a finger points at
+
+| Field | Meaning |
+| --- | --- |
+| `time` | Optional window time, up to 10 (default "9:40 PM"). |
+| `ask`, `askAt` | The ask, up to 34; the bubble pops at `askAt` (0.5) and the ask types 0.3 s later (keys). |
+| `row` | `{"name": up to 9, "spent", "spentTo", "left", "leftTo": up to 7}`; the row rises at `rowAt` (ask end + 0.3), the cells swap at `editAt` (row + 0.8). |
+| `card`, `cardAt`, `undoAt` | Optional card text, up to 26 (edit + 0.8); the finger points at Undo at `undoAt` (card + 1.2). |
+| `note`, `noteAt` | Optional dashed note, up to 34 (L × 0.8). |
+
+```json
+{"id": "night", "type": "bshnight", "ask": "Add 450 to Diapers spent.", "row": {"name": "Diapers", "spent": "₱1,550", "spentTo": "₱2,000", "left": "₱450", "leftTo": "₱0"},
+ "card": "Updated: Diapers", "captions": ["The line.", "The outline and Undo."]}
+```
+
+#### `bshtips`: where to find, share and export it; three tip cards that flip in, an amber warning strip
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The head, up to 24 (`*teal*`). |
+| `tips` | Exactly 3 `{"icon": up to 4, "big": up to 12, "sub": up to 34, "at"}` cards (itemAt 0.5, 0.6). |
+| `warn`, `warnAt` | Optional warning strip, up to 44 (L × 0.7). |
+
+```json
+{"id": "tips", "type": "bshtips", "head": "Para *sulit*", "tips": [{"icon": "📂", "big": "Artifacts", "sub": "nandoon ang sheet"}, {"icon": "🔗", "big": "Share link", "sub": "view only"},
+ {"icon": "⬇️", "big": ".xlsx / CSV", "sub": "i-export sa web o desktop"}], "warn": "Sample amounts lang", "captions": ["Where.", "Export."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

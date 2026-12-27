@@ -87,6 +87,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "pjq", "pjshelf", "pjrules", "pjnight", "pjcarry",
                "tiraq", "tirasnap", "tiraask", "tiramenu", "tirarules",
                "phxq", "phxapps", "phxalarm", "phxcards", "phxtips",
+               "bshq", "bshask", "bshgrid", "bshnight", "bshtips",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -624,6 +625,11 @@ REQUIRED = {
     "phxalarm": ["lines", "time"],
     "phxcards": ["event", "msg"],
     "phxtips": ["head", "tips"],
+    "bshq": ["head", "rows"],
+    "bshask": ["lines", "card"],
+    "bshgrid": ["cols", "rows"],
+    "bshnight": ["ask", "row"],
+    "bshtips": ["head", "tips"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -780,6 +786,12 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "phxalarm.lines": (1, 3), "phxalarm.line": 36, "phxalarm.time": 8, "phxalarm.label": 18, "phxalarm.paths": (1, 2), "phxalarm.path": 34,
     "phxcards.ask": 52, "phxcards.date": 12, "phxcards.etime": 10, "phxcards.etitle": 16, "phxcards.app": 12, "phxcards.to": 16,
     "phxcards.lines": (1, 3), "phxcards.mline": 30, "phxcards.note": 40,
+    "bshq.head": 30, "bshq.title": 22, "bshq.tag": 16, "bshq.rows": (3, 4), "bshq.name": 10, "bshq.left": 8, "bshq.stamp": 18,
+    "bshask.lines": (1, 5), "bshask.line": 44, "bshask.card": 26, "bshask.chips": (1, 3), "bshask.chip": 22,
+    "bshgrid.title": 22, "bshgrid.tag": 16, "bshgrid.cols": (3, 3), "bshgrid.col": 7, "bshgrid.rows": (3, 4), "bshgrid.name": 9,
+    "bshgrid.cell": 7, "bshgrid.formula": 14, "bshgrid.rule": 26,
+    "bshnight.time": 10, "bshnight.ask": 34, "bshnight.name": 9, "bshnight.cell": 7, "bshnight.card": 26, "bshnight.note": 34,
+    "bshtips.head": 24, "bshtips.tips": (3, 3), "bshtips.icon": 4, "bshtips.big": 12, "bshtips.sub": 34, "bshtips.warn": 44,
     "phxtips.head": 24, "phxtips.tips": (3, 3), "phxtips.icon": 4, "phxtips.big": 12, "phxtips.sub": 30, "phxtips.paths": (1, 2), "phxtips.path": 34,
     "plkleft.head": 24, "plkleft.ask": 28, "plkleft.title": 18, "plkleft.missing": (1, 3), "plkleft.item": 14, "plkleft.warns": (1, 2), "plkleft.warn": 30,
     "askclient.head": 24, "askclient.to": 16, "askclient.qs": (2, 3), "askclient.q": 30, "askclient.send": 12, "askclient.warns": (1, 2), "askclient.warn": 30,
@@ -5274,6 +5286,83 @@ def check_phxtips(scene, c):
         _line_items(c, scene, "paths", LIMITS["phxtips.paths"], LIMITS["phxtips.path"])
 
 
+# ---------- AI Dad Hack #40 (ep140, January baby budget in Claude Sheets: one prompt, formulas, red if over, a nightly line): bshq, bshask, bshgrid, bshnight, bshtips ----------
+def _bsh_rows(c, scene, key, lim_rows, lim_name, lim_cell, cells):
+    """rows: lim_rows objects {"name", <cells...>, "over": bool}; each cell value a short string like "₱450"."""
+    for i, item in enumerate(c.entries(scene, key, "", lim_rows)):
+        if not isinstance(item, dict):
+            c.error(f"{key}[{i}]", 'must be an object like {"name": "Diapers", ' + ", ".join(f'"{k}": "₱450"' for k in cells) + "}")
+            continue
+        c.text(item, "name", f"{key}[{i}].", lim_name)
+        for k in cells:
+            c.text(item, k, f"{key}[{i}].", lim_cell)
+        if "over" in item and not isinstance(item["over"], bool):
+            c.error(f"{key}[{i}].over", "must be true or false")
+
+
+def check_bshq(scene, c):
+    """The question hook with the result on screen: the head question; a phone-sized sheet (title, tag) whose category rows
+    (rows, 3 to 4 {"name", "left", "over", "at"}) land with their Left value, an over-budget row flashing red; a mini pie;
+    an optional stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["bshq.head"])
+    c.text(scene, "title", "", LIMITS["bshq.title"], required=False)
+    c.text(scene, "tag", "", LIMITS["bshq.tag"], required=False)
+    _bsh_rows(c, scene, "rows", LIMITS["bshq.rows"], LIMITS["bshq.name"], LIMITS["bshq.left"], ("left",))
+    c.text(scene, "stamp", "", LIMITS["bshq.stamp"], required=False)
+
+
+def check_bshask(scene, c):
+    """The one prompt: a Claude composer whose prompt lines (lines, 1 to 5) type in and send; a sheet artifact card (card)
+    slides in at cardAt; plan chips (chips, 1 to 3) pop in turn."""
+    _line_items(c, scene, "lines", LIMITS["bshask.lines"], LIMITS["bshask.line"])
+    c.text(scene, "card", "", LIMITS["bshask.card"])
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["bshask.chips"], LIMITS["bshask.chip"])
+
+
+def check_bshgrid(scene, c):
+    """The sheet Claude builds: a spreadsheet (title, tag) with three value columns (cols, exactly 3) and category rows
+    (rows, 3 to 4 {"name", "budget", "spent", "left", "over", "at"}) that land outlined; a formula bar (formula, formulaAt);
+    over-budget rows turn red with a rule tag (rule, ruleAt); a pie chart draws at pieAt."""
+    c.text(scene, "title", "", LIMITS["bshgrid.title"], required=False)
+    c.text(scene, "tag", "", LIMITS["bshgrid.tag"], required=False)
+    _line_items(c, scene, "cols", LIMITS["bshgrid.cols"], LIMITS["bshgrid.col"])
+    _bsh_rows(c, scene, "rows", LIMITS["bshgrid.rows"], LIMITS["bshgrid.name"], LIMITS["bshgrid.cell"], ("budget", "spent", "left"))
+    c.text(scene, "formula", "", LIMITS["bshgrid.formula"], required=False)
+    c.text(scene, "rule", "", LIMITS["bshgrid.rule"], required=False)
+
+
+def check_bshnight(scene, c):
+    """The nightly line: a night window (time) and a chat bubble whose ask (ask) types in; the sheet row (row: {"name",
+    "spent", "spentTo", "left", "leftTo"}) updates at editAt, the edited cells outlined; an "updated" card with Undo (card)
+    that a finger taps at undoAt; an optional note (note, noteAt)."""
+    c.text(scene, "time", "", LIMITS["bshnight.time"], required=False)
+    c.text(scene, "ask", "", LIMITS["bshnight.ask"])
+    row = scene.get("row")
+    if not isinstance(row, dict):
+        c.error("row", 'must be an object like {"name": "Diapers", "spent": "₱1,550", "spentTo": "₱2,000", "left": "₱450", "leftTo": "₱0"}')
+    else:
+        c.text(row, "name", "row.", LIMITS["bshnight.name"])
+        for k in ("spent", "spentTo", "left", "leftTo"):
+            c.text(row, k, "row.", LIMITS["bshnight.cell"])
+    c.text(scene, "card", "", LIMITS["bshnight.card"], required=False)
+    c.text(scene, "note", "", LIMITS["bshnight.note"], required=False)
+
+
+def check_bshtips(scene, c):
+    """Where to find, share and check it: the head; exactly three tip cards (tips: {"icon", "big", "sub", "at"}) that flip
+    in; an optional amber warning strip (warn, warnAt)."""
+    c.text(scene, "head", "", LIMITS["bshtips.head"])
+    for i, item in enumerate(c.entries(scene, "tips", "", LIMITS["bshtips.tips"])):
+        if not isinstance(item, dict):
+            c.error(f"tips[{i}]", 'must be an object like {"icon": "📂", "big": "Artifacts", "sub": "nandoon ang sheet"}')
+            continue
+        c.text(item, "icon", f"tips[{i}].", LIMITS["bshtips.icon"])
+        c.text(item, "big", f"tips[{i}].", LIMITS["bshtips.big"])
+        c.text(item, "sub", f"tips[{i}].", LIMITS["bshtips.sub"], required=False)
+    c.text(scene, "warn", "", LIMITS["bshtips.warn"], required=False)
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -7611,6 +7700,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "pjq": check_pjq, "pjshelf": check_pjshelf, "pjrules": check_pjrules, "pjnight": check_pjnight, "pjcarry": check_pjcarry,
           "tiraq": check_tiraq, "tirasnap": check_tirasnap, "tiraask": check_tiraask, "tiramenu": check_tiramenu, "tirarules": check_tirarules,
           "phxq": check_phxq, "phxapps": check_phxapps, "phxalarm": check_phxalarm, "phxcards": check_phxcards, "phxtips": check_phxtips,
+          "bshq": check_bshq, "bshask": check_bshask, "bshgrid": check_bshgrid, "bshnight": check_bshnight, "bshtips": check_bshtips,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,
