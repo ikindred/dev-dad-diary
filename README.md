@@ -634,6 +634,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep236 (Dad Lesson #36, Myth or fact? dede sa bote nang nakahiga) | `tngq`, `tngwhy`, `tngcheck`, `tngrisk`, `tngstamp`, `tnghold`, `tngtier`, `tngrefs`, `tngcard` |
 | ep233 (Dad Lesson #33, Myth or fact? cereal sa dede para mahimbing) | `cerq`, `cerwhy`, `cercheck`, `cerrisk`, `cerstamp`, `cerdo`, `certier`, `cerrefs`, `cercard` |
 | ep234 (Dad Lesson #34, separation anxiety / umiiyak 'pag umaalis ka) | `layoq`, `layopov`, `layoage`, `layowhy`, `layopeek`, `layobye`, `layotier`, `layorefs`, `layocard` |
 | ep235 (Dad Lesson #35, day-night reversal / baliktad ang tulog) | `puyatq`, `puyatpov`, `puyatwomb`, `puyatsun`, `puyatmoon`, `puyatnap`, `puyatweeks`, `puyattier`, `puyatrefs`, `puyatcard` |
@@ -6638,6 +6639,119 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep234 components -->
+
+<!-- ep236 components -->
+#### `tngq`: the belief hook: a tag, the belief as a question; night with a moon and twinkling stars, a dad (man) feeds the whole baby girl (bow) lying flat on a mat with a bottle, Lola (a woman with a grey bun and glasses) beside them raises a finger that wags (idle); two empty ear-tag MYTH / FACT labels swing in at optsAt and sway (Dad Lessons, Myth or fact?)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22. |
+| `ask` | Up to 28, `*teal*` markup. |
+| `optsAt` | When the two labels swing in. |
+
+```json
+{"id": "hook", "type": "tngq", "tag": "SABI NG MATATANDA", "ask": "Dede nang *nakahiga?*", "optsAt": "c2", "captions": ["\"Huwag padedehin sa bote nang nakahiga,", "papasok ang gatas sa tenga!\"", "Sabi 'yan ni Lola. Myth or fact?"]}
+```
+
+#### `tngwhy`: why people say it: two panels at their beats (the whole baby girl lying flat with a bottle while a milk drop slides from her mouth toward a little ear, again and again; Lola (woman) passing the advice to mom (woman) under a speech bubble with an ear and a bottle that pulses); a note at noteAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | Exactly 2 of `{"text": up to 22, "at"}`. |
+| `note` / `noteAt` | Up to 30. |
+
+```json
+{"id": "why", "type": "tngwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Tulo papuntang tenga", "at": "c1"}, {"text": "Bilin ng mga Lola", "at": "c2"}], "note": "Pero may basis ba?", "noteAt": "c2+1.4", "captions": ["Gets ko why sinasabi 'to ni Lola.", "'Pag nakahiga si baby, minsan tumutulo ang gatas papuntang tenga.", "Matagal na 'tong advice ng mga Lola. Pero may basis ba?"]}
+```
+
+#### `tngcheck`: what the sources say: the whole baby girl (bow) lying flat on a mat with a bottle, dashed lines to a round inset with a doodle ear and a little bendy straw where milk drops travel (idle loop from 0.8 s); labels outside with leader lines; rows with a source chip slide in at their beats; an empty verdict box at blankAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | 1-3 of `{"src": up to 12, "text": up to 30, "at"}`. |
+| `blank` / `blankAt` | Up to 20. |
+
+```json
+{"id": "check", "type": "tngcheck", "title": "Sabi ng *research*", "rows": [{"src": "AAP", "text": "Gatas → eustachian tube", "at": "c0+0.8"}, {"src": "MedlinePlus", "text": "Mas madalas ang ear infection", "at": "c3"}], "blank": "Verdict: ?", "blankAt": "c4+1.6", "captions": ["Sabi ng AAP, 'pag dumedede sa bote nang nakahiga,", "pwedeng dumaloy ang gatas sa eustachian tube,", "ang tube na nagko-connect sa lalamunan at middle ear.", "Sabi naman ng MedlinePlus, mas madalas ang ear infection", "sa batang laging dumedede sa bote nang nakatihaya."]}
+```
+
+#### `tngrisk`: more risk: exactly two cards at their beats (`choke`: the baby girl lying flat with a bottle under a pulsing warning sign; `prop`: a bottle propped on a rolled blanket at the baby girl's mouth with nobody near, a red X pops in over it for 0.6 s from 0.4 s after the card), each with a source chip; a note at noteAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `items` | Exactly 2 of `{"icon", "text": up to 20, "src": up to 14, "at"}`. |
+| `note` / `noteAt` | Up to 36. |
+
+```json
+{"id": "risk", "type": "tngrisk", "title": "May *isa pa*", "items": [{"icon": "choke", "text": "Pwedeng mabulunan", "src": "AAP", "at": "c0+0.8"}, {"icon": "prop", "text": "Naka-prop na bote", "src": "NHS", "at": "c1"}], "note": "Laging may kasama si baby", "noteAt": "c3", "captions": ["May isa pa. Sabi ng AAP, mas risky mabulunan kapag nakahiga.", "At ang bote na naka-prop habang mag-isa si baby?", "Pwede rin siyang mabulunan, sabi ng NHS.", "Kaya habang dumedede, laging may kasama si baby."]}
+```
+
+#### `tngstamp`: the verdict: two tags labelled MYTH and FACT hang from a laundry line on pegs and swing in turn every 0.5 s until stampAt, then drop away and a round stamp lands (green for FACT); a label at labelAt and a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 28, `*teal*` markup. |
+| `verdict` | `MYTH` or `FACT`. |
+| `stampAt` | When the stamp lands. |
+| `label` / `labelAt` | Up to 40. |
+| `src` | Up to 40. |
+
+```json
+{"id": "verdict", "type": "tngstamp", "ask": "Papasok ba sa *tenga?*", "verdict": "FACT", "stampAt": "c1", "label": "Sa bote: *semi-upright si baby*", "labelAt": "c3", "src": "AAP · MedlinePlus · NHS", "captions": ["So, totoo ba ang bilin ni Lola?", "Fact!", "Pwede ngang tumaas ang risk ng ear infection.", "Kaya sa bote, semi-upright si baby."]}
+```
+
+#### `tnghold`: how to do it: a dad (man) on a chair holds the baby girl (bow) semi-upright in the crook of his arm with the bottle tipped to her mouth, a dashed angle arc, little bubbles rise in the bottle (idle); rows slide in at their beats with moving icons (`semi`: a semi-upright baby, `tilt`: a tipped bottle, `noprop`: a propped bottle with a red X, `sleep`: a bottle left in a little bed under a moon with a red X); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `rows` | 1-4 of `{"icon", "text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "tnghold", "title": "Paano ang *tama?*", "rows": [{"icon": "semi", "text": "Semi-upright, ulo sa braso mo", "at": "c0+0.8"}, {"icon": "tilt", "text": "Laging may gatas ang nipple", "at": "c2"}, {"icon": "noprop", "text": "Huwag i-prop, huwag iwan", "at": "c4"}, {"icon": "sleep", "text": "Huwag iwan sa kama na may bote", "at": "c5"}], "src": "AAP · NHS", "captions": ["Ano ang tamang way? Semi-upright si baby,", "ang ulo niya nasa braso mo, sabi ng AAP at NHS.", "I-angle ang bote para laging may gatas ang nipple,", "para hindi siya nakakalunok ng hangin.", "Huwag i-prop ang bote, at huwag siyang iwan na may bote.", "Kahit sa kama, bawal ang bote kung walang kasama si baby, sabi ng NHS."]}
+```
+
+#### `tngtier`: when to get help: one to three cards with a coloured top band (`talk` teal, `now` amber, `er` red) and a mono label; rows with a round badge whose icon wiggles (`cry`, `fever`, `ear`, `worry`); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, `*teal*` markup. |
+| `groups` | 1-3 of `{"label": up to 24, "tone", "at", "rows": 1-3 of {"icon", "text": up to 32, "at"}}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "flags", "type": "tngtier", "title": "Kailan *magtatanong?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "cry", "text": "Iyak na hindi mapatahan", "at": "c0+0.3"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c3", "rows": [{"icon": "fever", "text": "Wala pang 6 months, may lagnat", "at": "c3+0.3"}, {"icon": "ear", "text": "Tulo sa tenga, maga sa likod", "at": "c4"}]}], "src": "MedlinePlus", "captions": ["Iyak nang iyak at hindi mapatahan? Kausapin si pedia.", "Sabi ng MedlinePlus, 'yan madalas ang main sign", "ng ear infection sa babies.", "Wala pang six months at may lagnat? Pedia agad.", "May tulo sa tenga, o maga sa likod nito? Pedia agad din."]}
+```
+
+#### `tngrefs`: the sources: a headline, a checked tag, cards that bounce down from above at their beats with a round ear badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | MM/YYYY. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 22, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "tngrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NIH MedlinePlus", "sub": "Ear infections", "at": "c1+0.5"}, {"name": "NHS", "sub": "Bottle feeding", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, MedlinePlus ng NIH, at NHS.", "Links nasa description."]}
+```
+
+#### `tngcard`: the closing teal card; under it a dad (man) feeding the baby girl (bow) semi-upright with a bottle beside a mom (woman), hearts float up from 1.2 s every 1.6 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "tngcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep236 components -->
 
 <!-- ep233 components -->
 #### `cerq`: the belief hook: a tag, the belief as a question; night with a moon and twinkling stars, Lola (a woman with a grey bun and glasses) tips a cereal box over a bottle on a little table while cereal bits drop in (idle), a dad (man) holds the awake baby girl (bow); two empty bottle-shaped MYTH / FACT labels drop in at optsAt and wobble (Dad Lessons, Myth or fact?)

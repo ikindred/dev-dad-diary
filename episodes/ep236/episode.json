@@ -1,0 +1,370 @@
+{
+  "number": 236,
+  "title": "Dad Lesson #36: Myth or fact? Dede sa bote nang nakahiga",
+  "series": "dl",
+  "seriesNumber": 36,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Dede nang *nakahiga?*",
+    "note": "Myth or fact? · AAP, NIH, NHS"
+  },
+  "caption": "\"Huwag padedehin sa bote nang nakahiga, papasok ang gatas sa tenga!\" Myth or fact? Hinanap ko ang sinasabi ng AAP, MedlinePlus ng NIH at NHS: ano ang nangyayari sa tenga, may iba pa bang risk, at paano ang tamang hawak sa bote. 💛\n\nIyak nang iyak at hindi mapatahan? Kausapin si pedia.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Bottle Feeding Basics: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Bottle-Feeding-How-Its-Done.aspx\n- NIH MedlinePlus, Ear infections in children - acute: https://medlineplus.gov/ency/article/000638.htm\n- NHS, Bottle feeding advice: https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/advice/\n- NHS Best Start in Life, Bottle feeding your baby: https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/bottle-feeding/bottle-feeding-your-baby/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["ding", "why.c2+1.4", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c0+0.8", 0.4],
+    ["pop", "check.c3", 0.4],
+    ["pop", "check.c4+1.6", 0.4],
+    ["whoosh", "risk-0.15", 0.3],
+    ["pop", "risk.c0+0.8", 0.4],
+    ["pop", "risk.c1", 0.4],
+    ["scribble-short", "risk.c1+0.4", 0.3],
+    ["ding", "risk.c3", 0.3],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c3", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.8", 0.4],
+    ["pop", "do.c2", 0.4],
+    ["pop", "do.c4", 0.4],
+    ["pop", "do.c5", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.3", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c3+0.3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Bottle Feeding Basics",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Bottle-Feeding-How-Its-Done.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus: Ear infections in children - acute",
+        "url": "https://medlineplus.gov/ency/article/000638.htm"
+      },
+      {
+        "title": "NHS: Bottle feeding advice",
+        "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/advice/"
+      },
+      {
+        "title": "NHS Best Start in Life: Bottle feeding your baby",
+        "url": "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/bottle-feeding/bottle-feeding-your-baby/"
+      }
+    ],
+    "claims": [
+      "1. Belief framed fairly: elders say not to bottle-feed a baby lying down because milk goes into the ear; parents sometimes see milk trickle toward the ear; Lola is not mocked [framing only, no health claim]",
+      "2. Bottle-feeding while lying down lets milk run into the eustachian tube (which runs between the middle ear and the throat), possibly causing middle ear infections [AAP Bottle Feeding Basics: 'it allows milk to run into her eustachian tubes, possibly causing middle ear infections.'; MedlinePlus: 'Milk may enter the eustachian tube, which may increase the risk of an ear infection.' 'The eustachian tube runs from the middle of each ear to the back of the throat.']",
+      "3. Ear infections are more likely in children who often drink from a bottle while lying on their back [MedlinePlus: 'Ear infections are also more likely in children who spend a lot of time drinking from a sippy cup or bottle while lying on their back.']",
+      "4. Lying down while bottle-feeding increases the risk of choking [AAP Bottle Feeding Basics: 'Lying down increases the risk that she'll choke']",
+      "5. A propped bottle with the baby left alone can make her choke, so someone stays with her during feeds [NHS Best Start: 'Never leave your baby alone to feed with a propped-up bottle as they may choke on the milk.']",
+      "6. Verdict FACT for bottle feeding (a 'may' / 'possibly' risk, said with 'pwedeng' / 'pwede ngang tumaas ang risk') [claims 2-4]; hold the baby semi-upright with her head in your arm [AAP: 'support her in a semi-upright position, with her head cradled in the crook of your arm.' 'Try not to bottle-feed your baby while she's on her back.'; NHS: 'Hold your baby in a semi-upright position for bottle feeds. Support their head'; MedlinePlus: 'Avoid bottle feeding your child when they are lying down.']",
+      "7. Angle the bottle so milk covers the nipple, so she doesn't swallow air [AAP Bottle Feeding Basics: 'Hold the bottle so that milk completely covers the nipple; that way your baby isn't swallowing air.']",
+      "8. Don't prop the bottle; never leave her alone with a bottle, not even in bed [NHS: 'Never leave your baby alone to feed with a propped-up bottle and never leave them alone in bed with a bottle.']",
+      "9. In infants, often the main sign of an ear infection is irritability or crying that can't be soothed: kausapin si pedia [MedlinePlus: 'In infants, often the main sign of an ear infection is acting irritable or crying that cannot be soothed.']",
+      "10. Under six months with a fever: pedia agad (no fever number given) [MedlinePlus: 'Let your provider know right away if a child younger than 6 months has a fever,' 'All children younger than 6 months with a fever or symptoms of an ear infection should see their provider.']",
+      "11. Fluid draining from the ear or swelling behind the ear: pedia agad (for drainage this is more cautious than the source, which says it may mean a ruptured eardrum) [MedlinePlus: 'You have swelling behind the ear.'; 'Sudden drainage of yellow or green fluid from the ear may mean the eardrum has ruptured.']",
+      "12. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-27",
+      "result": "PASS WITH FIXES, all required fixes applied, then PASS on re-check. A separate agent that did not write the episode read the full AAP HealthyChildren.org Bottle Feeding Basics page (live), NIH MedlinePlus Ear infections in children - acute (stored copy 2026-12-26), NHS Bottle feeding advice (stored copy 2026-12-23) and NHS Best Start Bottle feeding your baby (stored copy 2026-12-21) on 2026-12-27 and confirmed every remaining claim with verbatim quotes; FACT verdict fair (AAP: lying down 'allows milk to run into her eustachian tubes, possibly causing middle ear infections'; MedlinePlus: 'may increase the risk'), hedged in narration with 'pwedeng' and 'pwede ngang tumaas ang risk'. Required fixes: (1) the AAP Practical Bottle Feeding Tips page returned HTTP 404, so it was removed from the caption and sources, and the two lines resting only on it were dropped (propping raises ear-infection risk; tooth decay from falling asleep with a bottle), replaced with NHS-backed lines (someone stays with her during feeds; never left alone in bed with a bottle); (2) the eustachian tube description now follows MedlinePlus ('the tube that connects the throat and middle ear'), removing the unsupported 'maliit' and the stress-risky 'daan'; (3) the propped-bottle card now credits NHS only. Suggestions applied: 'bilin' to 'advice' and 'Paano ang tama?' to 'Ano ang tamang way?' for a more even Taglish balance; the repeated 'huwag siyang iwan na may bote' reworded. Script check passed: numbers spoken as English words, no spoken web address, stress words checked (tenga, gatas, tulo, lagnat, ngipin removed, hangin, likod, maga low risk), she/her or siya for the baby, Lola respected, disclaimer once, comment ask then 'Follow the diary.', verdict hidden in title, thumbnail, hook and the caption's first line; no medicines, doses, fever numbers, treatments or diagnosing."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tngq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Dede nang *nakahiga?*",
+      "optsAt": "c2",
+      "captions": [
+        "\"Huwag padedehin sa bote nang nakahiga,",
+        "papasok ang gatas sa tenga!\"",
+        "Sabi 'yan ni Lola. Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "tngwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Tulo papuntang tenga",
+          "at": "c1"
+        },
+        {
+          "text": "Bilin ng mga Lola",
+          "at": "c2"
+        }
+      ],
+      "note": "Pero may basis ba?",
+      "noteAt": "c2+1.4",
+      "captions": [
+        "Gets ko why sinasabi 'to ni Lola.",
+        "'Pag nakahiga si baby, minsan tumutulo ang gatas papuntang tenga.",
+        "Matagal na 'tong advice ng mga Lola. Pero may basis ba?"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "tngcheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "AAP",
+          "text": "Gatas → eustachian tube",
+          "at": "c0+0.8"
+        },
+        {
+          "src": "MedlinePlus",
+          "text": "Mas madalas ang ear infection",
+          "at": "c3"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c4+1.6",
+      "captions": [
+        "Sabi ng AAP, 'pag dumedede sa bote nang nakahiga,",
+        "pwedeng dumaloy ang gatas sa eustachian tube,",
+        "ang tube na nagko-connect sa lalamunan at middle ear.",
+        "Sabi naman ng MedlinePlus, mas madalas ang ear infection",
+        "sa batang laging dumedede sa bote nang nakatihaya."
+      ]
+    },
+    {
+      "id": "risk",
+      "type": "tngrisk",
+      "title": "May *isa pa*",
+      "items": [
+        {
+          "icon": "choke",
+          "text": "Pwedeng mabulunan",
+          "src": "AAP",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "prop",
+          "text": "Naka-prop na bote",
+          "src": "NHS",
+          "at": "c1"
+        }
+      ],
+      "note": "Laging may kasama si baby",
+      "noteAt": "c3",
+      "captions": [
+        "May isa pa. Sabi ng AAP, mas risky mabulunan kapag nakahiga.",
+        "At ang bote na naka-prop habang mag-isa si baby?",
+        "Pwede rin siyang mabulunan, sabi ng NHS.",
+        "Kaya habang dumedede, laging may kasama si baby."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "tngstamp",
+      "ask": "Papasok ba sa *tenga?*",
+      "verdict": "FACT",
+      "stampAt": "c1",
+      "label": "Sa bote: *semi-upright si baby*",
+      "labelAt": "c3",
+      "src": "AAP · MedlinePlus · NHS",
+      "captions": [
+        "So, totoo ba ang bilin ni Lola?",
+        "Fact!",
+        "Pwede ngang tumaas ang risk ng ear infection.",
+        "Kaya sa bote, semi-upright si baby."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "tnghold",
+      "title": "Paano ang *tama?*",
+      "rows": [
+        {
+          "icon": "semi",
+          "text": "Semi-upright, ulo sa braso mo",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "tilt",
+          "text": "Laging may gatas ang nipple",
+          "at": "c2"
+        },
+        {
+          "icon": "noprop",
+          "text": "Huwag i-prop, huwag iwan",
+          "at": "c4"
+        },
+        {
+          "icon": "sleep",
+          "text": "Huwag iwan sa kama na may bote",
+          "at": "c5"
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "Ano ang tamang way? Semi-upright si baby,",
+        "ang ulo niya nasa braso mo, sabi ng AAP at NHS.",
+        "I-angle ang bote para laging may gatas ang nipple,",
+        "para hindi siya nakakalunok ng hangin.",
+        "Huwag i-prop ang bote, at huwag siyang iwan na may bote.",
+        "Kahit sa kama, bawal ang bote kung walang kasama si baby, sabi ng NHS."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "tngtier",
+      "title": "Kailan *magtatanong?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "cry",
+              "text": "Iyak na hindi mapatahan",
+              "at": "c0+0.3"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c3",
+          "rows": [
+            {
+              "icon": "fever",
+              "text": "Wala pang 6 months, may lagnat",
+              "at": "c3+0.3"
+            },
+            {
+              "icon": "ear",
+              "text": "Tulo sa tenga, maga sa likod",
+              "at": "c4"
+            }
+          ]
+        }
+      ],
+      "src": "MedlinePlus",
+      "captions": [
+        "Iyak nang iyak at hindi mapatahan? Kausapin si pedia.",
+        "Sabi ng MedlinePlus, 'yan madalas ang main sign",
+        "ng ear infection sa babies.",
+        "Wala pang six months at may lagnat? Pedia agad.",
+        "May tulo sa tenga, o maga sa likod nito? Pedia agad din."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "tngrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH MedlinePlus",
+          "sub": "Ear infections",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "Bottle feeding",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, MedlinePlus ng NIH, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "tngcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong bilin ni Lola ang narinig mo?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong bilin ni Lola sa pagpapadede ang narinig mo? Comment mo.",
+          "show": "*Comment:* anong bilin ni Lola sa pagpapadede ang narinig mo?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

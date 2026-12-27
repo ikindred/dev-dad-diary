@@ -1540,6 +1540,23 @@ SOUND_MOTIONS = {
     "layorefs": [],
     # layocard: hearts float up from 1.2 s, every 1.6 s (BUILD.layocard)
     "layocard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #36 (ep236, Myth or fact? dede sa bote nang nakahiga): tngq, tngwhy, tngcheck, tngrisk, tngstamp, tnghold, tngtier, tngrefs, tngcard ----
+    # tngq: the stars twinkle, Lola's finger wags, the MYTH / FACT tags sway: idle loops (no sound)
+    "tngq": [],
+    # tngwhy: the milk drop slides toward the ear and the speech bubble pulses in endless loops: idle (no sound)
+    "tngwhy": [],
+    # tngcheck: milk drops travel the little straw every 1.2 s for the whole scene: an idle loop (no sound)
+    "tngcheck": [],
+    # tngrisk: the red X draws over the propped bottle for 0.6 s from 0.4 s after the prop card (BUILD.tngrisk, itemAt lead 0.6, share 0.6)
+    "tngrisk": [M("draw", "x", lambda s, L: [(a + 0.4, a + 1.0) for a, r in _beats(s, L, "items", 0.6, 0.6) if isinstance(r, dict) and r.get("icon") == "prop"])],
+    # tngstamp: the MYTH / FACT tags swing in turn every 0.5 s until the stamp (BUILD.tngstamp)
+    "tngstamp": [M("timer", "tags", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # tnghold: bubbles rise in the bottle and the row icons sway: idle loops (no sound)
+    "tnghold": [],
+    "tngtier": [],
+    "tngrefs": [],
+    # tngcard: hearts float up from 1.2 s, every 1.6 s (BUILD.tngcard)
+    "tngcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #33 (ep233, Myth or fact? cereal sa dede para mahimbing): cerq, cerwhy, cercheck, cerrisk, cerstamp, cerdo, certier, cerrefs, cercard ----
     # cerq: the stars twinkle, the cereal bits drop from the box in an endless loop: idle loops (no sound)
     "cerq": [],

@@ -53,6 +53,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
+               "tngq", "tngwhy", "tngcheck", "tngrisk", "tngstamp", "tnghold", "tngtier", "tngrefs", "tngcard",
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
                "puyatq", "puyatpov", "puyatwomb", "puyatsun", "puyatmoon", "puyatnap", "puyatweeks", "puyattier", "puyatrefs", "puyatcard",
@@ -392,6 +393,15 @@ REQUIRED = {
     "dilatiers": ["groups"],
     "dilarefs": ["refs", "checked"],
     "dilacard": ["tag", "lines"],
+    "tngq": ["ask"],
+    "tngwhy": ["rows"],
+    "tngcheck": ["rows"],
+    "tngrisk": ["items"],
+    "tngstamp": ["ask", "verdict"],
+    "tnghold": ["rows"],
+    "tngtier": ["groups"],
+    "tngrefs": ["refs", "checked"],
+    "tngcard": ["tag", "lines"],
     "cerq": ["ask"],
     "cerwhy": ["rows"],
     "cercheck": ["rows"],
@@ -1080,6 +1090,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "dilatiers.title": 30, "dilatiers.groups": (1, 3), "dilatiers.label": 22, "dilatiers.rows": (1, 3), "dilatiers.text": 34, "dilatiers.src": 46,
     "dilarefs.headline": 30, "dilarefs.refs": (1, 4), "dilarefs.name": 18, "dilarefs.sub": 20, "dilarefs.chip": 28,
     "dilacard.tag": 20, "dilacard.lines": (1, 3), "dilacard.line": 52,
+    "tngq.tag": 22, "tngq.ask": 28,
+    "tngwhy.title": 24, "tngwhy.rows": (2, 2), "tngwhy.text": 22, "tngwhy.note": 30,
+    "tngcheck.title": 24, "tngcheck.rows": (1, 3), "tngcheck.text": 30, "tngcheck.src": 12, "tngcheck.blank": 20,
+    "tngrisk.title": 26, "tngrisk.items": (2, 2), "tngrisk.text": 20, "tngrisk.src": 14, "tngrisk.note": 36,
+    "tngstamp.ask": 28, "tngstamp.label": 40, "tngstamp.src": 40,
+    "tnghold.title": 26, "tnghold.rows": (1, 4), "tnghold.text": 32, "tnghold.src": 40,
+    "tngtier.title": 30, "tngtier.groups": (1, 3), "tngtier.label": 24, "tngtier.rows": (1, 3), "tngtier.text": 32, "tngtier.src": 40,
+    "tngrefs.headline": 30, "tngrefs.refs": (1, 4), "tngrefs.name": 18, "tngrefs.sub": 22, "tngrefs.chip": 28,
+    "tngcard.tag": 20, "tngcard.lines": (1, 3), "tngcard.line": 52,
     "cerq.tag": 22, "cerq.ask": 28,
     "cerwhy.title": 24, "cerwhy.rows": (2, 2), "cerwhy.text": 22, "cerwhy.note": 30,
     "cercheck.title": 24, "cercheck.rows": (1, 3), "cercheck.text": 30, "cercheck.src": 12, "cercheck.blank": 20,
@@ -6609,6 +6628,86 @@ def check_dilacard(scene, c):
     _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #36 (ep236, Myth or fact? dede sa bote nang nakahiga): tngq, tngwhy, tngcheck, tngrisk, tngstamp, tnghold, tngtier, tngrefs, tngcard ----------
+TNGRISK_ICONS = ("choke", "prop")
+TNGHOLD_ICONS = ("semi", "tilt", "noprop", "sleep")
+TNGTIER_ICONS = ("cry", "fever", "ear", "worry")
+
+
+def check_tngq(scene, c):
+    """The belief hook: a tag, the belief as a question; night with a moon and twinkling stars, a dad (man) sitting on a mat feeds the whole baby girl (bow) lying flat with a bottle, Lola (a woman, grey bun, glasses) beside them points at her own ear with a wagging finger; two empty ear-shaped MYTH / FACT tags swing in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "tngq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["tngq.ask"])
+
+
+def check_tngwhy(scene, c):
+    """Why people say it: two panels at their beats (a whole baby girl lying flat with a bottle while a milk drop slides down her cheek toward her ear, again and again; Lola (woman) telling mom (woman) with a speech bubble that pulses); a note at noteAt."""
+    _ka_texts(scene, c, "tngwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "tngwhy")
+
+
+def check_tngcheck(scene, c):
+    """What the sources say: the whole baby girl (bow) lying flat with a bottle, dashed lines to a round inset with a doodle ear and a little bendy straw from the throat side to the ear where milk drops travel (from 0.8 s, every 1.2 s); labels outside with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "tngcheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "tngcheck", src=True)
+
+
+def check_tngrisk(scene, c):
+    """More risk: exactly two cards at their beats (choke: a baby girl lying flat with a bottle under a pulsing warning sign; prop: a bottle propped on a rolled blanket next to a baby girl with nobody near, a red X draws over it 0.4 s after the card), each with a source chip; a note at noteAt."""
+    _ka_texts(scene, c, "tngrisk", ("title", "note"))
+    _tq_rows(scene, c, "items", "tngrisk", icons=TNGRISK_ICONS, src=True)
+
+
+def check_tngstamp(scene, c):
+    """The verdict: two tags labelled MYTH and FACT hang from a line like laundry on pegs and swing in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["tngstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "tngstamp", ("label", "src"))
+
+
+def check_tnghold(scene, c):
+    """How to do it: a dad (man) sits on a chair holding the baby girl (bow) semi-upright in the crook of his arm with the bottle tipped, a dashed angle arc beside her; bubbles rise in the bottle (idle); rows with moving icons (semi: a semi-upright baby, tilt: a tipped bottle with milk over the nipple, noprop: a propped bottle with a red X, sleep: a bottle left in a little bed under a moon, a red X that bobs); a source line."""
+    _ka_texts(scene, c, "tnghold", ("title", "src"))
+    _tq_rows(scene, c, "rows", "tnghold", icons=TNGHOLD_ICONS)
+
+
+def check_tngtier(scene, c):
+    """When to get help: one to three cards with a wavy top edge (teal 'kausapin si pedia', amber 'pedia agad', red 'emergency agad') with a mono label; rows with a round badge whose icon wiggles (cry, fever, ear, worry); a source line."""
+    _ka_texts(scene, c, "tngtier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["tngtier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["tngtier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["tngtier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in TNGTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(TNGTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["tngtier.text"])
+
+
+def check_tngrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that drop in from above at their beats with a little round ear badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "tngrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["tngrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["tngrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["tngrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_tngcard(scene, c):
+    """The closing teal card; under it a dad (man) feeding the baby girl (bow) semi-upright with a bottle beside a mom (woman), musical notes and hearts float up."""
+    c.text(scene, "tag", "", LIMITS["tngcard.tag"])
+    _items(scene, c, "lines", LIMITS["tngcard.lines"], LIMITS["tngcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #33 (ep233, Myth or fact? cereal sa dede para mahimbing): cerq, cerwhy, cercheck, cerrisk, cerstamp, cerdo, certier, cerrefs, cercard ----------
 CERRISK_ICONS = ("choke", "weight")
 CERDO_ICONS = ("milk", "more", "spoon", "sit")
@@ -7427,6 +7526,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
+          "tngq": check_tngq, "tngwhy": check_tngwhy, "tngcheck": check_tngcheck, "tngrisk": check_tngrisk, "tngstamp": check_tngstamp, "tnghold": check_tnghold, "tngtier": check_tngtier, "tngrefs": check_tngrefs, "tngcard": check_tngcard,
           "cerq": check_cerq, "cerwhy": check_cerwhy, "cercheck": check_cercheck, "cerrisk": check_cerrisk, "cerstamp": check_cerstamp, "cerdo": check_cerdo, "certier": check_certier, "cerrefs": check_cerrefs, "cercard": check_cercard,
           "halikq": check_halikq, "halikwhy": check_halikwhy, "halikcheck": check_halikcheck, "halikheal": check_halikheal, "halikstamp": check_halikstamp, "halikdo": check_halikdo, "haliktier": check_haliktier, "halikrefs": check_halikrefs, "halikcard": check_halikcard,
           "wikaq": check_wikaq, "wikawhy": check_wikawhy, "wikacheck": check_wikacheck, "wikawords": check_wikawords, "wikastamp": check_wikastamp, "wikatalk": check_wikatalk, "wikatier": check_wikatier, "wikarefs": check_wikarefs, "wikacard": check_wikacard,
