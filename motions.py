@@ -1520,6 +1520,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #38 (ep238, first smile / unang ngiti): ngitiq, ngitipov, ngititwo, ngitiplay, ngiticheck, ngitikorek, ngititier, ngitirefs, ngiticard ----
+    # ngitiq: z's float up from 0.8 s, every 1.6 s (BUILD.ngitiq); stars, sparkle and cheeks are idle loops
+    "ngitiq": [M("float", "z", lambda s, L: _loop(0.8, L, 1.6))],
+    # ngitipov: stars twinkle, the lamp glows, the heart beats, the bubble bobs: idle loops (no sound)
+    "ngitipov": [],
+    # ngititwo: z's and stars twinkle, hearts pulse, the dad sways: idle loops (no sound)
+    "ngititwo": [],
+    # ngitiplay: music notes float from the dad from 1 s, every 1.4 s (BUILD.ngitiplay)
+    "ngitiplay": [M("float", "note", lambda s, L: _loop(1.0, L, 1.4))],
+    # ngiticheck: each item's check draws for 0.25 s, 0.3 s after its beat (BUILD.ngiticheck, itemAt lead 0.8, share 0.7)
+    "ngiticheck": [M("draw", "check", lambda s, L: [(a + 0.3, a + 0.55) for a, r in _beats(s, L, "items", 0.8, 0.7)])],
+    # ngitikorek: the back arrow nudges and the heart beats: idle loops (no sound)
+    "ngitikorek": [],
+    "ngititier": [],
+    "ngitirefs": [],
+    # ngiticard: hearts float up from 1.2 s, every 1.6 s (BUILD.ngiticard)
+    "ngiticard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #37 (ep237, straining vs constipation / umiiri si baby): iriq, iripov, iriwhy, iritest, iriweek, irihelp, iritier, irirefs, iricard ----
     # iriq: the teal check draws over the "?" bubble for 0.3 s at chipAt (BUILD.iriq); cheeks, effort marks and legs are idle loops
     "iriq": [M("draw", "check", lambda s, L: (num(s, "chipAt", L * 0.7), min(L, num(s, "chipAt", L * 0.7) + 0.3)))],

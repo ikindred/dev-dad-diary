@@ -635,6 +635,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep238 (Dad Lesson #38, first smile / unang ngiti) | `ngitiq`, `ngitipov`, `ngititwo`, `ngitiplay`, `ngiticheck`, `ngitikorek`, `ngititier`, `ngitirefs`, `ngiticard` |
 | ep237 (Dad Lesson #37, straining vs constipation / umiiri si baby) | `iriq`, `iripov`, `iriwhy`, `iritest`, `iriweek`, `irihelp`, `iritier`, `irirefs`, `iricard` |
 | ep236 (Dad Lesson #36, Myth or fact? dede sa bote nang nakahiga) | `tngq`, `tngwhy`, `tngcheck`, `tngrisk`, `tngstamp`, `tnghold`, `tngtier`, `tngrefs`, `tngcard` |
 | ep233 (Dad Lesson #33, Myth or fact? cereal sa dede para mahimbing) | `cerq`, `cerwhy`, `cercheck`, `cerrisk`, `cerstamp`, `cerdo`, `certier`, `cerrefs`, `cercard` |
@@ -6828,6 +6829,120 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep238 components -->
+#### `ngitiq`: question hook: a tag, the question; a night nursery, the whole baby girl (bow) asleep on her back on a bassinet with a tiny smile, a sparkle twinkles, z's float up; a heart bubble with a "?" pops at askAt; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `askAt` | When the heart bubble pops in. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "ngitiq", "tag": "UNANG NGITI", "ask": "Para sa'kin *'yung ngiti?*", "askAt": "c1", "chip": "AAP: by end of 2nd month", "chipAt": "c2", "captions": ["Ngumiti si baby habang tulog.", "Para sa'yo na ba 'yon?", "Sabi ng AAP, ang first social smile, usually by the end of the second month."]}
+```
+
+#### `ngitipov`: the dad moment: a night room with the moon and a glowing lamp; the dad (man) leans over the bassinet where the whole baby girl (bow) sleep-smiles, his heart thought bubble beats (idle); a name tag; his chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "ngitipov", "name": "Kyra", "chip": "Para sa'kin 'yon?", "chipAt": "c2", "stop": "Research muna", "stopAt": "c3", "captions": ["One month pa lang si Kyra.", "Kagabi, habang tulog siya, bigla siyang ngumiti.", "Kinilig ako. Para sa'kin ba 'yon?", "Kaya nag-research ako."]}
+```
+
+#### `ngititwo`: two kinds of smile: a reflex card (night, the baby girl (bow) asleep with a little smile, z's) and a social card (day, the baby girl beaming up at the dad (man), hearts), each with a label and up to three lines at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `reflex` / `social` | `{"label": up to 12, "at", "lines": 1-3 of {"text": up to 20, "at"}}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "two", "type": "ngititwo", "title": "Dalawang *klase* ng ngiti", "reflex": {"label": "REFLEX", "at": "c1", "lines": [{"text": "First few weeks", "at": "c1+0.5"}, {"text": "Minsan, tulog pa", "at": "c1+1.2"}, {"text": "Gas o gutom", "at": "c2"}]}, "social": {"label": "SOCIAL", "at": "c3", "lines": [{"text": "Sagot sa mukha mo", "at": "c3+0.5"}, {"text": "At sa boses mo", "at": "c3+1.1"}, {"text": "~8 weeks, 2 months", "at": "c4"}]}, "src": "AAP · Cleveland Clinic", "captions": ["May dalawang klase ng ngiti.", "Sa first few weeks, reflex pa lang ang ngiti, minsan habang tulog pa siya.", "Sabi ng AAP, parang sagot ito sa signal sa loob niya, like gas or gutom.", "Ang social smile, sagot na sa mukha at boses mo.", "Around eight weeks, or by the end of the second month, sabi ng Cleveland Clinic at AAP."]}
+```
+
+#### `ngitiplay`: how to bring out the smile: the dad (man) holds the whole baby girl (bow) up face to face, music notes float from him and she beams back; rows with a moving icon (face, talk, turns, smile) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28. |
+| `rows` | 1-4 of `{"icon": face, talk, turns or smile, "text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "play", "type": "ngitiplay", "title": "Paano siya *ngingiti?*", "rows": [{"icon": "face", "text": "Harap-harapan, ngitian siya", "at": "c0+0.8"}, {"icon": "talk", "text": "Kausapin, kantahan, basahan", "at": "c1"}, {"icon": "turns", "text": "Sagutin ang sounds niya", "at": "c2"}, {"icon": "smile", "text": "Ngumiti siya? Ngiti agad pabalik", "at": "c3"}], "src": "AAP · CDC", "captions": ["Paano mo siya matutulungan? Harap-harapan, ngitian mo siya.", {"say": "Kausapin, kantahan, at /baˈsahan/ mo siya, sabi ng CDC.", "show": "Kausapin, kantahan, at basahan mo siya, sabi ng CDC."}, "Kapag may sound siya, sagutin mo, parang nag-uusap kayo.", "At kapag ngumiti siya, sagutin mo agad ng masayang ngiti.", "Sabi ng AAP, dito niya nararamdaman na mahalaga siya sa'yo."]}
+```
+
+#### `ngiticheck`: the two-month checklist: a clipboard with a smiling baby girl (bow) badge on the clip; each item slides in at its beat and its box ticks 0.3 s later; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `items` | 2-5 of `{"text": up to 28, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "check", "type": "ngiticheck", "title": "By *2 months*, sabi ng CDC", "items": [{"text": "Ngumingiti 'pag kinakausap", "at": "c1"}, {"text": "Tumitingin sa mukha mo", "at": "c1+1.6"}, {"text": "Kumakalma 'pag kinarga", "at": "c2"}, {"text": "May sounds bukod sa iyak", "at": "c3"}, {"text": "Angat ulo 'pag nakadapa", "at": "c3+1.8"}], "src": "CDC milestones · 2 months", "captions": ["Ano pa ang ginagawa ng most babies by two months? Sa CDC checklist:", "ngumingiti kapag kinakausap o nginingitian mo, tumitingin sa mukha mo,", "kumakalma kapag kinausap o kinarga,", "may sounds bukod sa iyak, at naiaangat ang ulo kapag nakadapa sa tummy time."]}
+```
+
+#### `ngitikorek`: corrected age for preemies: three calendar tiles (since birth, minus weeks early, equals corrected age) land at their beats with a value and a sub line; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28. |
+| `since` / `early` / `corrected` | `{"value": up to 10, "sub": up to 16, "at"}`. |
+| `note` / `noteAt` | Up to 34. |
+| `src` | Up to 40. |
+
+```json
+{"id": "preemie", "type": "ngitikorek", "title": "Preemie? *Corrected age*", "since": {"value": "4 months", "sub": "mula birth", "at": "c1+0.6"}, "early": {"value": "2 months", "sub": "maagang lumabas", "at": "c2"}, "corrected": {"value": "2 months", "sub": "corrected age", "at": "c2+1.4"}, "note": "Gamitin hanggang 2 years old", "noteAt": "c3", "src": "AAP · Corrected Age For Preemies", "captions": ["Kung premature si baby, gamitin ang corrected age, sabi ng AAP.", "Halimbawa, born at thirty-two weeks: eight weeks, or two months, early.", "Kapag four months old na siya, two months ang corrected age niya, kaya ngayon pa lang siya magsisimulang ngumiti.", "Gamitin 'yan sa first two years."]}
+```
+
+#### `ngititier`: when to talk to the pedia: one to three cards with a smiley band (talk teal, now amber, er red) and rows with a round icon badge that wiggles (miss, lost, worry, screen); a stamp at stampAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1-3 of `{"label": up to 22, "tone": talk, now or er, "at", "rows": 1-4 of {"icon": miss, lost, worry or screen, "text": up to 32, "at"}}`. |
+| `stamp` / `stampAt` | Up to 26. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "ngititier", "title": "Kailan kay *pedia?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c1", "rows": [{"icon": "miss", "text": "May milestone na wala pa", "at": "c1+0.6"}, {"icon": "lost", "text": "May skill na nawala", "at": "c2"}, {"icon": "worry", "text": "May iba kang worry", "at": "c2+1.2"}, {"icon": "screen", "text": "Itanong: developmental screening", "at": "c3"}]}], "stamp": "Huwag maghintay", "stampAt": "c1", "src": "CDC · AAP", "captions": ["Sa two-month checkup, tinatanong ng AAP pedia: ngumingiti na ba siya?", "Sabi ng CDC, huwag maghintay. Kausapin si pedia kung may milestone na hindi pa niya nagagawa,", "kung may skill na nawala, o kung may iba kang worry.", "At itanong ang developmental screening."]}
+```
+
+#### `ngitirefs`: the sources: a headline, a checked tag, cards that drop in at their beats with a round smiley badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "ngitirefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "CDC", "sub": "cdc.gov", "at": "c1+0.5"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, CDC, at Cleveland Clinic.", "Links nasa description."]}
+```
+
+#### `ngiticard`: the closing teal card; under it a sunny room: a dad (man) and a mom (woman) lean in beside a mat where the baby girl (bow) beams back; hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "ngiticard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep238 components -->
 
 <!-- ep237 components -->
 #### `iriq`: bold-claim hook: a tag, the claim as a question; the whole baby girl (bow) lying on a changing mat, red-faced and straining with her legs drawn up, little effort marks pulse (idle); a "?" bubble pops at askAt and turns into a check at chipAt; a chip at chipAt (Dad Lessons)

@@ -57,6 +57,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
                "iriq", "iripov", "iriwhy", "iritest", "iriweek", "irihelp", "iritier", "irirefs", "iricard",
+               "ngitiq", "ngitipov", "ngititwo", "ngitiplay", "ngiticheck", "ngitikorek", "ngititier", "ngitirefs", "ngiticard",
                "puyatq", "puyatpov", "puyatwomb", "puyatsun", "puyatmoon", "puyatnap", "puyatweeks", "puyattier", "puyatrefs", "puyatcard",
                "layoq", "layopov", "layoage", "layowhy", "layopeek", "layobye", "layotier", "layorefs", "layocard",
                "paligoq", "pawisdad", "tubweek", "toptail", "elbowdip", "handstay", "tubtiers", "bubblerefs", "towelcard",
@@ -422,6 +423,15 @@ REQUIRED = {
     "sapattiers": ["groups"],
     "sapatrefs": ["refs", "checked"],
     "sapatcard": ["tag", "lines"],
+    "ngitiq": ["ask"],
+    "ngitipov": ["name"],
+    "ngititwo": ["reflex", "social"],
+    "ngitiplay": ["rows"],
+    "ngiticheck": ["items"],
+    "ngitikorek": ["since", "early", "corrected"],
+    "ngititier": ["groups"],
+    "ngitirefs": ["refs", "checked"],
+    "ngiticard": ["tag", "lines"],
     "iriq": ["ask"],
     "iripov": ["name"],
     "iriwhy": ["rows"],
@@ -1139,6 +1149,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sapattiers.title": 30, "sapattiers.groups": (1, 3), "sapattiers.label": 22, "sapattiers.rows": (1, 3), "sapattiers.text": 34, "sapattiers.src": 46,
     "sapatrefs.headline": 30, "sapatrefs.refs": (1, 4), "sapatrefs.name": 18, "sapatrefs.sub": 20, "sapatrefs.chip": 28,
     "sapatcard.tag": 20, "sapatcard.lines": (1, 3), "sapatcard.line": 52,
+    "ngitiq.tag": 16, "ngitiq.ask": 26, "ngitiq.chip": 30,
+    "ngitipov.name": 12, "ngitipov.chip": 28, "ngitipov.stop": 28,
+    "ngititwo.title": 26, "ngititwo.label": 12, "ngititwo.lines": (1, 3), "ngititwo.line": 20, "ngititwo.src": 40,
+    "ngitiplay.title": 28, "ngitiplay.rows": (1, 4), "ngitiplay.text": 32, "ngitiplay.src": 40,
+    "ngiticheck.title": 26, "ngiticheck.items": (2, 5), "ngiticheck.item": 28, "ngiticheck.src": 40,
+    "ngitikorek.title": 28, "ngitikorek.value": 10, "ngitikorek.sub": 16, "ngitikorek.note": 34, "ngitikorek.src": 40,
+    "ngititier.title": 30, "ngititier.groups": (1, 3), "ngititier.label": 22, "ngititier.rows": (1, 4), "ngititier.text": 32, "ngititier.stamp": 26, "ngititier.src": 46,
+    "ngitirefs.headline": 30, "ngitirefs.refs": (1, 4), "ngitirefs.name": 18, "ngitirefs.sub": 20, "ngitirefs.chip": 28,
+    "ngiticard.tag": 20, "ngiticard.lines": (1, 3), "ngiticard.line": 52,
     "iriq.tag": 16, "iriq.ask": 26, "iriq.chip": 30,
     "iripov.name": 12, "iripov.chip": 28, "iripov.stop": 28,
     "iriwhy.title": 26, "iriwhy.rows": (1, 3), "iriwhy.text": 34, "iriwhy.src": 40,
@@ -7000,6 +7019,95 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #38 (ep238, first smile / unang ngiti): ngitiq, ngitipov, ngititwo, ngitiplay, ngiticheck, ngitikorek, ngititier, ngitirefs, ngiticard ----------
+NGITIPLAY_ICONS = ("face", "talk", "turns", "smile")
+NGITITIER_ICONS = ("miss", "lost", "worry", "screen")
+
+
+def check_ngitiq(scene, c):
+    """Question hook: a tag, the question; a night nursery, the whole baby girl (bow) asleep on her back in a bassinet with a tiny smile, z's float and a sparkle twinkles (idle); a heart bubble with a "?" pops at askAt; a chip at chipAt."""
+    _ka_texts(scene, c, "ngitiq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["ngitiq.ask"])
+
+
+def check_ngitipov(scene, c):
+    """The dad moment: a night room with a lamp and the moon; the dad (man) leans over the bassinet where the whole baby girl (bow) sleep-smiles, his heart thought bubble beats (idle); a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["ngitipov.name"])
+    _ka_texts(scene, c, "ngitipov", ("chip", "stop"))
+
+
+def check_ngititwo(scene, c):
+    """Two kinds of smile: a reflex card (night, the baby girl (bow) asleep with a little smile, z's) and a social card (day, the dad (man) face to face with the awake baby girl smiling back, hearts), each with a label and up to three lines at their beats; a source line."""
+    _ka_texts(scene, c, "ngititwo", ("title", "src"))
+    for k in ("reflex", "social"):
+        v = scene.get(k)
+        if not isinstance(v, dict):
+            c.error(k, 'must be an object like {"label": "REFLEX", "at": "c1", "lines": [...]}')
+            continue
+        c.text(v, "label", f"{k}.", LIMITS["ngititwo.label"])
+        _items(v, c, "lines", LIMITS["ngititwo.lines"], LIMITS["ngititwo.line"], "one short line each")
+
+
+def check_ngitiplay(scene, c):
+    """How to bring out the smile: the dad (man) holds the baby girl (bow) face to face, music notes float from his mouth and she smiles back (idle); rows with a moving icon (face, talk, turns, smile) at their beats; a source line."""
+    _ka_texts(scene, c, "ngitiplay", ("title", "src"))
+    _tq_rows(scene, c, "rows", "ngitiplay", icons=NGITIPLAY_ICONS)
+
+
+def check_ngiticheck(scene, c):
+    """The two-month checklist: a clipboard with a little smiling baby badge on the clip; each item's box ticks at its beat; a source line."""
+    _ka_texts(scene, c, "ngiticheck", ("title", "src"))
+    _items(scene, c, "items", LIMITS["ngiticheck.items"], LIMITS["ngiticheck.item"], "one short line each")
+
+
+def check_ngitikorek(scene, c):
+    """Corrected age for preemies: three calendar tiles, since birth (at its beat), minus weeks early, equals corrected age; each tile has a value and a sub line; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "ngitikorek", ("title", "note", "src"))
+    for k in ("since", "early", "corrected"):
+        v = scene.get(k)
+        if not isinstance(v, dict):
+            c.error(k, 'must be an object like {"value": "4 months", "sub": "mula birth", "at": "c1"}')
+            continue
+        c.text(v, "value", f"{k}.", LIMITS["ngitikorek.value"])
+        c.text(v, "sub", f"{k}.", LIMITS["ngitikorek.sub"], required=False)
+
+
+def check_ngititier(scene, c):
+    """When to talk to the pedia: one to three cards with a smile-shaped band (talk teal, now amber, er red) and rows with a round icon badge that wiggles (miss, lost, worry, screen); a stamp at stampAt; a source line."""
+    _ka_texts(scene, c, "ngititier", ("title", "stamp", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["ngititier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["ngititier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["ngititier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in NGITITIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(NGITITIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["ngititier.text"])
+
+
+def check_ngitirefs(scene, c):
+    """The sources: a headline, a checked tag, cards that drop in at their beats with a round smiley badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "ngitirefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["ngitirefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["ngitirefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["ngitirefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_ngiticard(scene, c):
+    """The closing teal card; under it a sunny room: a dad (man) and a mom (woman) lean in face to face with the baby girl (bow) on a mat, who smiles back; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["ngiticard.tag"])
+    _items(scene, c, "lines", LIMITS["ngiticard.lines"], LIMITS["ngiticard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #37 (ep237, straining vs constipation / umiiri si baby): iriq, iripov, iriwhy, iritest, iriweek, irihelp, iritier, irirefs, iricard ----------
 IRIWHY_ICONS = ("learn", "lie", "red")
 IRIWEEK_ICONS = ("new", "breast", "bottle")
@@ -7716,6 +7824,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "ngitiq": check_ngitiq, "ngitipov": check_ngitipov, "ngititwo": check_ngititwo, "ngitiplay": check_ngitiplay, "ngiticheck": check_ngiticheck, "ngitikorek": check_ngitikorek, "ngititier": check_ngititier, "ngitirefs": check_ngitirefs, "ngiticard": check_ngiticard,
           "iriq": check_iriq, "iripov": check_iripov, "iriwhy": check_iriwhy, "iritest": check_iritest, "iriweek": check_iriweek, "irihelp": check_irihelp, "iritier": check_iritier, "irirefs": check_irirefs, "iricard": check_iricard,
           "puyatq": check_puyatq, "puyatpov": check_puyatpov, "puyatwomb": check_puyatwomb, "puyatsun": check_puyatsun, "puyatmoon": check_puyatmoon, "puyatnap": check_puyatnap, "puyatweeks": check_puyatweeks, "puyattier": check_puyattier, "puyatrefs": check_puyatrefs, "puyatcard": check_puyatcard,
           "layoq": check_layoq, "layopov": check_layopov, "layoage": check_layoage, "layowhy": check_layowhy, "layopeek": check_layopeek, "layobye": check_layobye, "layotier": check_layotier, "layorefs": check_layorefs, "layocard": check_layocard,

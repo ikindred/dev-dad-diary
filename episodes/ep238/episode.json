@@ -1,0 +1,449 @@
+{
+  "number": 238,
+  "title": "Dad Lesson #38: Ngumiti habang tulog, para sa'yo na ba? First smile",
+  "series": "dl",
+  "seriesNumber": 38,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Unang ngiti, *para sa'yo na ba?*",
+    "note": "Dad research · AAP, CDC"
+  },
+  "caption": "Ngumiti si baby habang tulog, para sa'yo na ba 'yon? Hinanap ko ang sinasabi ng AAP at CDC: reflex smile vs social smile, kailan usually lumalabas ang unang tunay na ngiti, paano siya matutulungan, ang two-month checklist, corrected age para sa preemies, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, When do babies first smile?: https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/When-do-babies-first-smile.aspx\n- AAP HealthyChildren.org, Emotional and Social Development: Birth to 3 Months: https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-Birth-to-3-Months.aspx\n- AAP HealthyChildren.org, Corrected Age For Preemies: https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx\n- CDC, Important Milestones: Your Baby By Two Months: https://www.cdc.gov/act-early/milestones/2-months.html\n- Cleveland Clinic, When Do Babies Start Smiling and Laughing?: https://health.clevelandclinic.org/when-do-babies-start-laughing-smiling",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "ngitiq",
+      "tag": "UNANG NGITI",
+      "ask": "Para sa'kin *'yung ngiti?*",
+      "askAt": "c1",
+      "chip": "AAP: by end of 2nd month",
+      "chipAt": "c2",
+      "captions": [
+        "Ngumiti si baby habang tulog.",
+        "Para sa'yo na ba 'yon?",
+        "Sabi ng AAP, ang first social smile, usually by the end of the second month."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "ngitipov",
+      "name": "Kyra",
+      "chip": "Para sa'kin 'yon?",
+      "chipAt": "c2",
+      "stop": "Research muna",
+      "stopAt": "c3",
+      "captions": [
+        "One month pa lang si Kyra.",
+        "Kagabi, habang tulog siya, bigla siyang ngumiti.",
+        "Kinilig ako. Para sa'kin ba 'yon?",
+        "Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "two",
+      "type": "ngititwo",
+      "title": "Dalawang *klase* ng ngiti",
+      "reflex": {
+        "label": "REFLEX",
+        "at": "c1",
+        "lines": [
+          {
+            "text": "First few weeks",
+            "at": "c1+0.5"
+          },
+          {
+            "text": "Minsan, tulog pa",
+            "at": "c1+1.2"
+          },
+          {
+            "text": "Gas o gutom",
+            "at": "c2"
+          }
+        ]
+      },
+      "social": {
+        "label": "SOCIAL",
+        "at": "c3",
+        "lines": [
+          {
+            "text": "Sagot sa mukha mo",
+            "at": "c3+0.5"
+          },
+          {
+            "text": "At sa boses mo",
+            "at": "c3+1.1"
+          },
+          {
+            "text": "Around 8 weeks",
+            "at": "c4"
+          }
+        ]
+      },
+      "src": "AAP · Cleveland Clinic",
+      "captions": [
+        "May dalawang klase ng ngiti.",
+        "Sa first few weeks, reflex pa lang ang ngiti, minsan habang tulog pa siya.",
+        "Sabi ng AAP, parang sagot ito sa signal sa loob niya, like gas or gutom.",
+        "Ang social smile, sagot na sa mukha at boses mo.",
+        "Around eight weeks, sabi ng Cleveland Clinic,",
+        "or by the end of the second month, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "play",
+      "type": "ngitiplay",
+      "title": "Paano siya *ngingiti?*",
+      "rows": [
+        {
+          "icon": "face",
+          "text": "Harap-harapan, ngitian siya",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "talk",
+          "text": "Kausapin, kantahan, basahan",
+          "at": "c1"
+        },
+        {
+          "icon": "turns",
+          "text": "Sagutin ang sounds niya",
+          "at": "c2"
+        },
+        {
+          "icon": "smile",
+          "text": "Ngumiti siya? Ngiti agad pabalik",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · CDC",
+      "captions": [
+        "Paano mo siya matutulungan? Harap-harapan, ngitian mo siya.",
+        {
+          "say": "Kausapin, kantahan, at /baˈsahan/ mo siya, sabi ng CDC.",
+          "show": "Kausapin, kantahan, at basahan mo siya, sabi ng CDC."
+        },
+        "Kapag may sound siya, sagutin mo, parang nag-uusap kayo.",
+        "At kapag ngumiti siya, sagutin mo agad ng masayang ngiti.",
+        "Sabi ng AAP, dito niya nararamdaman na mahalaga siya sa'yo."
+      ]
+    },
+    {
+      "id": "check",
+      "type": "ngiticheck",
+      "title": "By *2 months*, sabi ng CDC",
+      "items": [
+        {
+          "text": "Ngumingiti 'pag kinakausap",
+          "at": "c1"
+        },
+        {
+          "text": "Tumitingin sa mukha mo",
+          "at": "c2"
+        },
+        {
+          "text": "Kumakalma 'pag kinarga",
+          "at": "c3"
+        },
+        {
+          "text": "May sounds bukod sa iyak",
+          "at": "c4"
+        },
+        {
+          "text": "Angat ulo 'pag nakadapa",
+          "at": "c4+1.8"
+        }
+      ],
+      "src": "CDC milestones · 2 months",
+      "captions": [
+        "Ano pa ang ginagawa ng most babies by two months? Sa CDC checklist:",
+        "ngumingiti kapag kinakausap o nginingitian mo,",
+        "tumitingin sa mukha mo,",
+        "kumakalma kapag kinausap o kinarga,",
+        "may sounds bukod sa iyak, at naiaangat ang ulo kapag nakadapa sa tummy time."
+      ]
+    },
+    {
+      "id": "preemie",
+      "type": "ngitikorek",
+      "title": "Preemie? *Corrected age*",
+      "since": {
+        "value": "4 months",
+        "sub": "mula birth",
+        "at": "c1+0.4"
+      },
+      "early": {
+        "value": "2 months",
+        "sub": "maagang lumabas",
+        "at": "c1+2.2"
+      },
+      "corrected": {
+        "value": "2 months",
+        "sub": "corrected age",
+        "at": "c2+1.4"
+      },
+      "note": "Gamitin hanggang 2 years old",
+      "noteAt": "c4",
+      "src": "AAP · Corrected Age For Preemies",
+      "captions": [
+        "Kung premature si baby, gamitin ang corrected age, sabi ng AAP.",
+        "Halimbawa, born at thirty-two weeks: eight weeks, or two months, early.",
+        "Kapag four months old na siya, two months ang corrected age niya,",
+        "kaya ngayon pa lang siya magsisimulang ngumiti.",
+        "Gamitin 'yan sa first two years."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "ngititier",
+      "title": "Kailan kay *pedia?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "miss",
+              "text": "May milestone na wala pa",
+              "at": "c2"
+            },
+            {
+              "icon": "lost",
+              "text": "May skill na nawala",
+              "at": "c3"
+            },
+            {
+              "icon": "worry",
+              "text": "May iba kang worry",
+              "at": "c3+1.2"
+            },
+            {
+              "icon": "screen",
+              "text": "Itanong: developmental screening",
+              "at": "c4"
+            }
+          ]
+        }
+      ],
+      "stamp": "Huwag maghintay",
+      "stampAt": "c1",
+      "src": "CDC · AAP",
+      "captions": [
+        "Sa two-month checkup, tinatanong ng AAP pedia: ngumingiti na ba siya?",
+        "Sabi ng CDC, huwag maghintay.",
+        "Kausapin si pedia kung may milestone na hindi pa niya nagagawa,",
+        "kung may skill na nawala, o kung may iba kang worry.",
+        "At itanong ang developmental screening."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "ngitirefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "CDC",
+          "sub": "cdc.gov",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, CDC, at Cleveland Clinic.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "ngiticard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-28",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: When do babies first smile?",
+        "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/When-do-babies-first-smile.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Emotional and Social Development: Birth to 3 Months",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-Birth-to-3-Months.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Corrected Age For Preemies",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "title": "CDC: Important Milestones: Your Baby By Two Months",
+        "url": "https://www.cdc.gov/act-early/milestones/2-months.html"
+      },
+      {
+        "title": "Cleveland Clinic (cross-check): When Do Babies Start Smiling and Laughing?",
+        "url": "https://health.clevelandclinic.org/when-do-babies-start-laughing-smiling"
+      }
+    ],
+    "claims": [
+      "1. A baby's first social smile usually appears by the end of the second month [AAP When do babies first smile: \"A baby's first social smile usually appears by the end of their second month.\"]",
+      "2. The early grins seem to respond to an internal signal like gas or hunger [AAP When do babies first smile: \"It often seems like the baby is responding to some internal signal, like gas or hunger.\"]",
+      "3. Early grins differ from the social smile that comes weeks later [AAP When do babies first smile: \"Those primitive, often random grins are indeed different from the social smile that we'll see weeks later.\"]",
+      "4. In the first few weeks smiles are a newborn reflex, sometimes while asleep [Cleveland Clinic: \"Within the first few weeks of their lives, smiles are a newborn reflex\"; \"that sleepy grin they flashed while fast asleep in their crib? That was likely a product of REM sleep.\"]",
+      "5. Social smiles start around eight weeks (about two months) [Cleveland Clinic: \"By eight weeks (about two months), your baby may start to show social smiles.\"]",
+      "6. The social smile answers your face and voice [AAP Emotional and Social Development Birth to 3 Months: \"Smiles when you talk or smile at them\"; CDC 2 months: \"Smiles when you talk to or smile at her\"]",
+      "7. Smile at her face to face; she smiles back [AAP When do babies first smile: \"They may smile at the baby and gently croon or tickle her. The baby then obliges by smiling back with a happy wiggle.\"]",
+      "8. Talk, read and sing to her [CDC 2 months: \"Talk, read, and sing to your baby\"]",
+      "9. Answer her sounds, taking turns [CDC 2 months: \"Act excited, smile, and talk to him when he makes sounds.\"]",
+      "10. Responding quickly and warmly to her smiles tells her she is important to you [AAP Emotional and Social Development Birth to 3 Months: \"By responding quickly and enthusiastically to their smiles ... you'll let them know three things: that they are important to you\"]",
+      "11. CDC two-month milestones (what most babies do by two months): smiles when you talk to or smile at her; looks at your face; calms down when spoken to or picked up; makes sounds other than crying; holds head up when on tummy [CDC 2 months: \"Smiles when you talk to or smile at her\" / \"Looks at your face\" / \"Calms down when spoken to or picked up\" / \"Makes sounds other than crying\" / \"Holds head up when on tummy\"]",
+      "12. For preemies use corrected age: age in weeks since birth minus weeks born early [AAP Corrected Age For Preemies: \"Begin with your baby's actual age in weeks ... and then subtract the number of weeks your baby was preterm.\"]",
+      "13. Born at 32 weeks = 8 weeks (2 months) early; at 4 months old, corrected age is 2 months, so she may just be beginning to smile [AAP Corrected Age For Preemies: \"If your baby was born at 32 weeks' gestation, she was 8 weeks (2 months) preterm. If she is now 4 months old (16 weeks since birth), her corrected age is 2 months.\"; \"may just be beginning to hold her head up and smile\"]",
+      "14. Use corrected age during the first two years [AAP Corrected Age For Preemies: \"During the first 2 years, using your baby's corrected age will give you a better idea when he or she should reach common developmental goals.\"]",
+      "15. At the two-month checkup the AAP pediatrician asks whether she's smiling yet [AAP When do babies first smile: \"At this milestone checkup, I will ask parents, \\\"Is she smiling yet?\\\"\"]",
+      "16. Don't wait: talk to the pedia if a milestone is missed, a skill is lost or you have other concerns, and ask about developmental screening [CDC 2 months: \"Don't wait. If your child is not meeting one or more milestones, has lost skills he or she once had, or you have other concerns, act early. Talk with your child's doctor, share your concerns, and ask about developmental screening.\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-28",
+      "result": "PASS WITH FIXES, all fixes applied. A separate agent that did not write the episode fetched all five sources (AAP When do babies first smile; AAP Emotional and Social Development Birth to 3 Months; AAP Corrected Age For Preemies; CDC Milestones by 2 months; Cleveland Clinic cross-check) and checked every narration line, on-screen text, src chip, the thumbnail, the post caption and all claims. Required fix applied: 'basahan' (read to her, ba-SA-han, not 'rag') now carries /baˈsahan/ in say. Suggestions applied: the checklist line now says what most babies do by two months (CDC framing, not a pass/fail test); the preemie example ties back to smiling (AAP: corrected age two months may just be beginning to smile). Kept 'tinatanong ng AAP pedia' (exact to the source's first-person pediatrician). Stress words checked: basahan (fixed), kinilig, mukha, sagot/sagutin, nawala, tulog, kantahan, kinarga/kinausap, harap-harapan, nakadapa, ngumiti/ngitian; bukas, basa, tira not used."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["bubble", "hook.c0+0.65", 0.2],
+    ["ding", "hook.c1", 0.3],
+    ["bubble", "hook.c1+0.3", 0.2],
+    ["ding", "hook.c2", 0.3],
+    ["bubble", "hook.c2+0.41", 0.2],
+    ["bubble", "hook.c2+2.01", 0.2],
+    ["bubble", "hook.c2+3.61", 0.2],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c2", 0.3],
+    ["pop", "kyra.c3", 0.4],
+    ["whoosh", "two-0.15", 0.3],
+    ["pop", "two.c1", 0.4],
+    ["pop", "two.c1+0.5", 0.4],
+    ["pop", "two.c1+1.2", 0.4],
+    ["pop", "two.c2", 0.4],
+    ["pop", "two.c3", 0.4],
+    ["pop", "two.c3+0.5", 0.4],
+    ["pop", "two.c3+1.1", 0.4],
+    ["pop", "two.c4", 0.4],
+    ["whoosh", "play-0.15", 0.3],
+    ["pop", "play.c0+0.8", 0.4],
+    ["bubble", "play.c0+2.22", 0.2],
+    ["bubble", "play.c0+3.62", 0.2],
+    ["pop", "play.c1", 0.4],
+    ["bubble", "play.c1+1.12", 0.2],
+    ["bubble", "play.c1+2.52", 0.2],
+    ["pop", "play.c2", 0.4],
+    ["bubble", "play.c2+0.28", 0.2],
+    ["bubble", "play.c2+1.68", 0.2],
+    ["bubble", "play.c2+3.08", 0.2],
+    ["pop", "play.c3", 0.4],
+    ["bubble", "play.c3+0.77", 0.2],
+    ["bubble", "play.c3+2.17", 0.2],
+    ["bubble", "play.c3+3.57", 0.2],
+    ["bubble", "play.c4+1.2", 0.2],
+    ["bubble", "play.c4+2.6", 0.2],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c1", 0.4],
+    ["scribble-short", "check.c1+0.3", 0.3],
+    ["pop", "check.c2", 0.4],
+    ["scribble-short", "check.c2+0.3", 0.3],
+    ["pop", "check.c3", 0.4],
+    ["scribble-short", "check.c3+0.3", 0.3],
+    ["pop", "check.c4", 0.4],
+    ["scribble-short", "check.c4+0.3", 0.3],
+    ["pop", "check.c4+1.8", 0.4],
+    ["scribble-short", "check.c4+2.1", 0.3],
+    ["whoosh", "preemie-0.15", 0.3],
+    ["pop", "preemie.c1+0.4", 0.4],
+    ["pop", "preemie.c1+2.2", 0.4],
+    ["pop", "preemie.c2+1.4", 0.4],
+    ["ding", "preemie.c4", 0.3],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.4],
+    ["stamp", "flags.c1", 0.5],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c3+1.2", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ]
+}
