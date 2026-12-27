@@ -1,0 +1,443 @@
+{
+  "number": 237,
+  "title": "Dad Lesson #37: Umiiri si baby, tibi na ba? Straining vs constipation",
+  "series": "dl",
+  "seriesNumber": 37,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Umiiri si baby, *tibi na ba?*",
+    "note": "Dad research · AAP, MedlinePlus, NHS"
+  },
+  "caption": "Namumula at umiiri si baby tuwing dumudumi? Hinanap ko ang sinasabi ng AAP, MedlinePlus at NHS: bakit umiiri ang baby, paano malalaman kung tibi talaga, gaano kadalas normal, paano siya tutulungan, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Constipation (Symptom Checker): https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Constipation\n- AAP HealthyChildren.org, Infant Constipation: https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Infant-Constipation.aspx\n- NIH MedlinePlus, Constipation in infants and children: https://medlineplus.gov/ency/article/003125.htm\n- NHS, Constipation in babies and children: https://www.nhs.uk/baby/health/constipation-in-children/",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["ding", "hook.c2+0.8", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c2", 0.3],
+    ["pop", "kyra.c3", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["pop", "why.c3", 0.4],
+    ["whoosh", "test-0.15", 0.3],
+    ["pop", "test.c1", 0.4],
+    ["pop", "test.c1+0.4", 0.4],
+    ["pop", "test.c1+0.9", 0.4],
+    ["pop", "test.c1+1.4", 0.4],
+    ["pop", "test.c2", 0.4],
+    ["pop", "test.c2+0.4", 0.4],
+    ["pop", "test.c2+1.4", 0.4],
+    ["pop", "test.c3", 0.4],
+    ["whoosh", "often-0.15", 0.3],
+    ["pop", "often.c0+0.8", 0.4],
+    ["plop", "often.c0+1.2", 0.35],
+    ["ding", "often.c1", 0.3],
+    ["pop", "often.c2", 0.4],
+    ["plop", "often.c2+0.4", 0.35],
+    ["pop", "often.c4", 0.4],
+    ["plop", "often.c4+0.4", 0.35],
+    ["whoosh", "help-0.15", 0.3],
+    ["pop", "help.c1", 0.4],
+    ["pop", "help.c2", 0.4],
+    ["pop", "help.c3", 0.4],
+    ["pop", "help.c4", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c3+0.5", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["pop", "flags.c5", 0.4],
+    ["pop", "flags.c5+0.5", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "iriq",
+      "tag": "IRI NANG IRI",
+      "ask": "Umiiri si baby, *tibi na?*",
+      "askAt": "c1",
+      "chip": "AAP: kadalasan, normal",
+      "chipAt": "c2+0.8",
+      "captions": [
+        "Namumula, umiiri, umiiyak pa habang dumudumi si baby.",
+        "Tibi na ba?",
+        "Sabi ng AAP, kadalasan, normal 'yan sa young babies."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "iripov",
+      "name": "Kyra",
+      "chip": "Tibi kaya?",
+      "chipAt": "c2",
+      "stop": "Research muna",
+      "stopAt": "c3",
+      "captions": [
+        "One month pa lang si Kyra.",
+        "Tuwing dumudumi, pulang-pula ang face niya, naka-angat pa ang legs.",
+        "Akala ko, tibi na.",
+        "Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "iriwhy",
+      "title": "Bakit *umiiri?*",
+      "rows": [
+        {
+          "icon": "learn",
+          "text": "Natututo pa lang mag-relax",
+          "at": "c1"
+        },
+        {
+          "icon": "lie",
+          "text": "Nakahiga: walang gravity help",
+          "at": "c2"
+        },
+        {
+          "icon": "red",
+          "text": "Pula, iyak, angat legs: normal",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · MedlinePlus",
+      "captions": [
+        "Bakit? Sabi ng AAP, natututo pa lang siyang i-relax ang muscles sa puwit,",
+        "kasi nine months itong sarado habang nasa tiyan pa siya.",
+        "At nakahiga siya, kaya walang tulong ng gravity.",
+        "Sabi rin ng MedlinePlus: ang pag-iri, iyak at pamumula, hindi ibig sabihin na tibi."
+      ]
+    },
+    {
+      "id": "test",
+      "type": "iritest",
+      "title": "*Malambot* ba?",
+      "ok": {
+        "label": "IRI LANG",
+        "at": "c1",
+        "lines": [
+          {
+            "text": "Malambot",
+            "at": "c1+0.4"
+          },
+          {
+            "text": "Normal ang laki",
+            "at": "c1+0.9"
+          },
+          {
+            "text": "Lumalabas din",
+            "at": "c1+1.4"
+          }
+        ]
+      },
+      "no": {
+        "label": "BAKA TIBI",
+        "at": "c2",
+        "lines": [
+          {
+            "text": "Matigas o pellets",
+            "at": "c2+0.4"
+          },
+          {
+            "text": "Masakit ilabas",
+            "at": "c2+1.4"
+          },
+          {
+            "text": "May dugo sa tigas",
+            "at": "c3"
+          }
+        ]
+      },
+      "src": "AAP · MedlinePlus · NHS",
+      "captions": [
+        "Ang tunay na tanong: malambot ba ang dumi?",
+        "Kung malambot at normal ang laki, iri lang 'yan, sabi ng AAP.",
+        "Ang tibi, matigas o parang maliliit na bilog na dumi, at masakit ilabas.",
+        "Minsan, may kaunting dugo dahil sa tigas."
+      ]
+    },
+    {
+      "id": "often",
+      "type": "iriweek",
+      "title": "Gaano *kadalas?*",
+      "rows": [
+        {
+          "icon": "new",
+          "label": "1st month",
+          "text": "Kadalasan, once a day",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "breast",
+          "label": "Breastfed",
+          "text": "1+ mo: ilang araw, OK if soft",
+          "at": "c2"
+        },
+        {
+          "icon": "bottle",
+          "label": "Formula",
+          "text": "Kadalasan, halos araw-araw",
+          "at": "c4"
+        }
+      ],
+      "note": "Newborn, kulang sa once a day? Pedia",
+      "noteAt": "c1",
+      "src": "MedlinePlus · AAP",
+      "captions": [
+        "Gaano kadalas? Sa first month, kadalasan once a day, sabi ng MedlinePlus.",
+        "Kung kulang sa once a day ang newborn, baka kulang siya sa dede, sabi ng AAP.",
+        "After one month, ang breastfed baby, pwedeng ilang araw o one week,",
+        "bago siya dumumi, basta malambot at hindi masakit.",
+        "Ang formula-fed, kadalasan dumudumi at least once sa most days, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "help",
+      "type": "irihelp",
+      "title": "Habang umiiri: *tulungan*",
+      "rows": [
+        {
+          "icon": "knees",
+          "text": "Tuhod papunta sa dibdib",
+          "at": "c1"
+        },
+        {
+          "icon": "press",
+          "text": "Dahan-dahang pindot sa puson",
+          "at": "c2"
+        },
+        {
+          "icon": "stop",
+          "text": "Wala after few minutes? Tigil",
+          "at": "c3"
+        },
+        {
+          "icon": "ask",
+          "text": "Laxative/enema/juice? Pedia muna",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP · MedlinePlus",
+      "captions": [
+        "Pwede mo siyang tulungan:",
+        "dahan-dahang itiklop ang tuhod niya papunta sa dibdib, parang naka-squat.",
+        "Pwede ring dahan-dahang pindutin ang lower belly.",
+        "Kung wala pa rin after a few minutes, tigil muna.",
+        "At huwag magbigay ng laxative, enema o juice nang walang go ni pedia."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "iritier",
+      "title": "Kailan kay *pedia?*",
+      "groups": [
+        {
+          "label": "PEDIA WITHIN THE DAY",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "hard",
+              "text": "Matigas, masakit, 10+ min na iri",
+              "at": "c1"
+            },
+            {
+              "icon": "days",
+              "text": "Formula, 3 araw walang dumi",
+              "at": "c2"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c3",
+          "rows": [
+            {
+              "icon": "few",
+              "text": "Newborn, kulang sa once a day",
+              "at": "c3+0.5"
+            },
+            {
+              "icon": "blood",
+              "text": "Dugo, mahinang sumuso, vomit",
+              "at": "c4"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c5",
+          "rows": [
+            {
+              "icon": "green",
+              "text": "Green na vomit",
+              "at": "c5+0.5"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · MedlinePlus",
+      "captions": [
+        "Kailan kakausapin si pedia? Within the day,",
+        "kung matigas o masakit ang dumi, o ten minutes nang umiiri, walang lumalabas.",
+        "O kung formula-fed siya at three days nang walang dumi.",
+        "Pedia agad kung newborn na kulang sa once a day dumumi,",
+        "may dugo, mahina siyang sumuso, o nagvo-vomit at iritable siya.",
+        "At kung green ang vomit niya, emergency agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "irirefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, MedlinePlus, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "iricard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Constipation (Symptom Checker)",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Constipation"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Infant Constipation",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Infant-Constipation.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus: Constipation in infants and children",
+        "url": "https://medlineplus.gov/ency/article/003125.htm"
+      },
+      {
+        "title": "NHS: Constipation in babies and children",
+        "url": "https://www.nhs.uk/baby/health/constipation-in-children/"
+      }
+    ],
+    "claims": [
+      "1. Straining, grunting and a red face while pooping are usually normal in young babies [AAP Symptom Checker: \"Grunting or straining while pushing out a stool is normal in young babies.\"; \"Babies also become red in the face and draw up their legs during straining.\"]",
+      "2. Babies strain because they are still learning to relax the muscles of the bottom after nine months of it being closed [AAP Symptom Checker: \"They are learning to relax their anus after 9 months of keeping it closed.\"]",
+      "3. Lying down, they get no help from gravity [AAP Symptom Checker: \"It's also hard to pass stool lying on their back with no help from gravity.\"]",
+      "4. Straining, crying and turning red don't by themselves mean constipation [MedlinePlus: \"So babies tend to strain, cry, and get red in the face when they have a bowel movement.\"; \"This does not mean they are constipated.\"]",
+      "5. If the poop is soft and normal-sized and comes out, it's just straining [AAP Symptom Checker: \"Key: they continue to pass normal size stools every day.\"; MedlinePlus: \"If bowel movements are soft, then there is likely no problem.\"; AAP Infant Constipation: \"straining at the stool isn't necessarily alarming\"]",
+      "6. Constipation means hard or pellet-like poop that hurts to pass [MedlinePlus: \"Hard, dry stools\"; NHS: \"their poo looks like \\\"rabbit droppings\\\" or little pellets\"; \"they are straining or in pain when they poo\"; AAP Symptom Checker: \"Can't pass a stool or pain when passing a stool\"]",
+      "7. Sometimes there is a little blood because of the hardness [AAP Infant Constipation: \"Are my baby's stools unusually hard, or do they contain blood related to hard stools?\"; NHS: \"they have some bleeding during or after having a poo, because their poo is large and hard\"]",
+      "8. In the first month, babies usually poop about once a day [MedlinePlus: \"In the first month, infants tend to have bowel movements about once a day.\"]",
+      "9. A newborn pooping less than once a day may not be getting enough milk [AAP Infant Constipation: \"During the first month of life, stooling less than once a day might mean your newborn isn't eating enough.\"; AAP Symptom Checker: \"Caution: before 1 month old, not stooling enough can mean not getting enough breast milk.\"]",
+      "10. After one month, a breastfed baby can go several days, up to a week, if the poop is soft and painless [AAP Infant Constipation: \"breastfed infants may go several days or even a week between bowel movements\"; AAP Symptom Checker: \"Stools every 4-7 days that are soft, large and pain-free can be normal.\"; MedlinePlus: \"After that, babies can go a few days or even a week between bowel movements.\"]",
+      "11. Formula-fed babies usually poop at least once on most days [AAP Infant Constipation: \"A baby eating formula usually has a bowel movement at least once most days\"]",
+      "12. To help, gently fold the knees toward the chest, like squatting [AAP Symptom Checker: \"Help your baby by holding the knees against the chest.\"]",
+      "13. Gently press the lower belly; stop if nothing comes after a few minutes [AAP Symptom Checker: \"Gently pump on the lower belly with your fingers.\"; \"If no stool release in a few minutes, stop.\"]",
+      "14. No laxative or enema without the pedia's OK [MedlinePlus: \"Do not give laxatives or enemas to children without first asking your child's provider.\"]; juice is an editorial caution, stricter than the sources (AAP suggests juice from one month), so no source is cited as advising against it",
+      "15. Talk to the pedia within the day if the poop is hard or painful, or after ten minutes of straining with nothing coming out [AAP Symptom Checker: \"Can't pass a stool after straining or pushing longer than 10 minutes\"; Contact Doctor Within 24 Hours: \"Age less than 2 months. Exception: normal straining and grunting.\"; MedlinePlus: \"An infant younger than 2 months is constipated.\"]",
+      "16. Talk to the pedia if a formula-fed baby goes three days without pooping [MedlinePlus: \"Non-breastfeeding infants go 3 days without having a bowel movement\"; AAP Symptom Checker: \"3 or more days without passing a stool (exception: breastfed and over 1 month old)\"]",
+      "17. Pedia agad if a newborn poops less than once a day [AAP Symptom Checker, Call Doctor or Seek Care Now: \"Age less than 1 month old and breastfed\"]",
+      "18. Pedia agad if there is blood (more cautious than the sources) [AAP Symptom Checker, Contact Doctor Within 24 Hours: \"Bleeding from anus\"; MedlinePlus: \"There is blood in the stools.\"]",
+      "19. Pedia agad for a weak suck [AAP Symptom Checker, Call Doctor or Seek Care Now: \"Age less than 12 months with recent onset of weak suck or weak muscles\"]",
+      "20. Pedia agad for vomiting with irritability [MedlinePlus: \"Contact your child's provider right away if: An infant (except those who are only breastfed) goes 3 days without a stool and is vomiting or irritable\"; AAP Symptom Checker, Call Now: \"Vomits 2 or more times and stomach looks more swollen than normal\"]",
+      "21. Green vomit is an emergency [AAP Symptom Checker, Go to ER Now: \"Vomiting bile (green color). Exception: stomach juice which is yellow.\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-27",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode fetched all four sources (AAP HealthyChildren.org Constipation Symptom Checker; AAP HealthyChildren.org Infant Constipation; NIH MedlinePlus Constipation in infants and children; NHS Constipation in babies and children) and checked every narration line, on-screen text, src chip, the thumbnail, the post caption and all 21 claims. Required fixes applied: (1) the formula line 'one to two days ang pagitan' had no source; now 'kadalasan dumudumi at least once sa most days' (AAP); (2) the talk tier now says 'within the day' (AAP: under 2 months, contact within 24 hours; MedlinePlus: infant under 2 months constipated); (3) added 'nagvo-vomit at iritable' to pedia agad (MedlinePlus: 3 days without a stool and vomiting or irritable = right away); (4) four row texts shortened to their limits. Suggestions applied: 'kasi nine months itong sarado habang nasa tiyan pa siya'; 'bago siya dumumi'. Juice kept as an editorial caution (stricter than AAP, which suggests juice from one month); no juice or water is recommended. Stress words checked: tibi, iri, dumi, puwit, tigas, pindot, puson, bago (before); 'suka' avoided (vomit)."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  }
+}

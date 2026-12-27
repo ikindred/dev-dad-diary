@@ -1504,6 +1504,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #37 (ep237, straining vs constipation / umiiri si baby): iriq, iripov, iriwhy, iritest, iriweek, irihelp, iritier, irirefs, iricard ----
+    # iriq: the teal check draws over the "?" bubble for 0.3 s at chipAt (BUILD.iriq); cheeks, effort marks and legs are idle loops
+    "iriq": [M("draw", "check", lambda s, L: (num(s, "chipAt", L * 0.7), min(L, num(s, "chipAt", L * 0.7) + 0.3)))],
+    # iripov: cheeks pulse, legs sway, the thought bubble bobs: idle loops (no sound)
+    "iripov": [],
+    # iriwhy: the inset door swings, cheeks pulse, row icons move: idle loops (no sound)
+    "iriwhy": [],
+    # iritest: the swirl wobbles and the pellets rattle in endless loops: idle (no sound)
+    "iritest": [],
+    # iriweek: each row's poop-day dots pop in 0.4 s after the row's beat, 0.08 s apart (BUILD.iriweek, itemAt lead 0.8, share 0.7)
+    "iriweek": [M("drop", "dot", lambda s, L: [(a + 0.4, a + 0.4) for a, r in _beats(s, L, "rows", 0.8, 0.7)])],
+    # irihelp: the legs fold toward the chest in a slow loop, row icons move: idle loops (no sound)
+    "irihelp": [],
+    "iritier": [],
+    "irirefs": [],
+    # iricard: hearts float up from 1.2 s, every 1.6 s (BUILD.iricard)
+    "iricard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #35 (ep235, day-night reversal / baliktad ang tulog): puyatq, puyatpov, puyatwomb, puyatsun, puyatmoon, puyatnap, puyatweeks, puyattier, puyatrefs, puyatcard ----
     # puyatq: the arrow from day to night draws for 0.5 s at flipAt (BUILD.puyatq); rays, z's, stars and motion marks are idle loops
     "puyatq": [M("draw", "arrow", lambda s, L: (num(s, "flipAt", L * 0.5), min(L, num(s, "flipAt", L * 0.5) + 0.5)))],

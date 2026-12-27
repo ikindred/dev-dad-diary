@@ -634,6 +634,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep237 (Dad Lesson #37, straining vs constipation / umiiri si baby) | `iriq`, `iripov`, `iriwhy`, `iritest`, `iriweek`, `irihelp`, `iritier`, `irirefs`, `iricard` |
 | ep236 (Dad Lesson #36, Myth or fact? dede sa bote nang nakahiga) | `tngq`, `tngwhy`, `tngcheck`, `tngrisk`, `tngstamp`, `tnghold`, `tngtier`, `tngrefs`, `tngcard` |
 | ep233 (Dad Lesson #33, Myth or fact? cereal sa dede para mahimbing) | `cerq`, `cerwhy`, `cercheck`, `cerrisk`, `cerstamp`, `cerdo`, `certier`, `cerrefs`, `cercard` |
 | ep234 (Dad Lesson #34, separation anxiety / umiiyak 'pag umaalis ka) | `layoq`, `layopov`, `layoage`, `layowhy`, `layopeek`, `layobye`, `layotier`, `layorefs`, `layocard` |
@@ -6752,6 +6753,119 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep237 components -->
+#### `iriq`: bold-claim hook: a tag, the claim as a question; the whole baby girl (bow) lying on a changing mat, red-faced and straining with her legs drawn up, little effort marks pulse (idle); a "?" bubble pops at askAt and turns into a check at chipAt; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `askAt` | When the "?" bubble pops in. |
+| `chip` / `chipAt` | Up to 30; the check draws over the bubble at chipAt. |
+
+```json
+{"id": "hook", "type": "iriq", "tag": "IRI NANG IRI", "ask": "Umiiri si baby, *tibi na?*", "askAt": "c1", "chip": "AAP: kadalasan, normal", "chipAt": "c2+0.8", "captions": ["Namumula, umiiri, umiiyak pa habang dumudumi si baby.", "Tibi na ba?", "Sabi ng AAP, kadalasan, normal 'yan sa young babies."]}
+```
+
+#### `iripov`: the dad moment: a nursery by day, a changing table; the dad (man) leans over the whole baby girl (bow) who strains red-faced with her legs up, the red cheeks pulse (idle), a thought bubble over the dad; a name tag; his chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "iripov", "name": "Kyra", "chip": "Tibi kaya?", "chipAt": "c2", "stop": "Research muna", "stopAt": "c3", "captions": ["One month pa lang si Kyra.", "Tuwing dumudumi, pulang-pula ang face niya, naka-angat pa ang legs.", "Akala ko, tibi na.", "Kaya nag-research ako."]}
+```
+
+#### `iriwhy`: why babies strain: the whole baby girl (bow) lying on her back with a round inset beside her (a little door that slowly learns to open, idle) linked by a dashed leader line, a gravity arrow with a red X; rows with a moving icon (learn, lie, red) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1-3 of `{"icon": learn, lie or red, "text": up to 34, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "iriwhy", "title": "Bakit *umiiri?*", "rows": [{"icon": "learn", "text": "Natututo pa lang mag-relax", "at": "c1"}, {"icon": "lie", "text": "Nakahiga: walang gravity help", "at": "c2"}, {"icon": "red", "text": "Pula, iyak, angat legs: normal", "at": "c3"}], "src": "AAP · MedlinePlus", "captions": ["Bakit? Sabi ng AAP, natututo pa lang siyang i-relax ang muscles sa puwit,", "kasi nine months itong sarado habang nasa tiyan pa siya.", "At nakahiga siya, kaya walang tulong ng gravity.", "Sabi rin ng MedlinePlus: ang pag-iri, iyak at pamumula, hindi ibig sabihin na tibi."]}
+```
+
+#### `iritest`: the real test: two diaper cards, ok (teal, a soft round swirl, a check) and no (red, little hard pellets that rattle, an X), each with a label and up to three lines at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28. |
+| `ok` / `no` | `{"label": up to 14, "at", "lines": 1-3 of {"text": up to 22, "at"}}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "test", "type": "iritest", "title": "*Malambot* ba?", "ok": {"label": "IRI LANG", "at": "c1", "lines": [{"text": "Malambot", "at": "c1+0.4"}, {"text": "Normal ang laki", "at": "c1+0.9"}, {"text": "Lumalabas din", "at": "c1+1.4"}]}, "no": {"label": "BAKA TIBI", "at": "c2", "lines": [{"text": "Matigas o pellets", "at": "c2+0.4"}, {"text": "Masakit ilabas", "at": "c2+1.4"}, {"text": "May dugo sa tigas", "at": "c3"}]}, "src": "AAP · MedlinePlus · NHS", "captions": ["Ang tunay na tanong: malambot ba ang dumi?", "Kung malambot at normal ang laki, iri lang 'yan, sabi ng AAP.", "Ang tibi, matigas o parang maliliit na bilog na dumi, at masakit ilabas.", "Minsan, may kaunting dugo dahil sa tigas."]}
+```
+
+#### `iriweek`: how often: rows at their beats, each a label pill, a little week strip of seven diaper dots that fill in (new: one a day, breast: spread out, bottle: most days) and a moving icon (new, breast, bottle), and its text; a note at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 2-3 of `{"icon": new, breast or bottle, "label": up to 12, "text": up to 30, "at"}`. |
+| `note` / `noteAt` | Up to 36. |
+| `src` | Up to 40. |
+
+```json
+{"id": "often", "type": "iriweek", "title": "Gaano *kadalas?*", "rows": [{"icon": "new", "label": "1st month", "text": "Kadalasan, once a day", "at": "c0+0.8"}, {"icon": "breast", "label": "Breastfed", "text": "1+ mo: ilang araw, OK if soft", "at": "c2"}, {"icon": "bottle", "label": "Formula", "text": "Kadalasan, halos araw-araw", "at": "c4"}], "note": "Newborn, kulang sa once a day? Pedia", "noteAt": "c1", "src": "MedlinePlus · AAP", "captions": ["Gaano kadalas? Sa first month, kadalasan once a day, sabi ng MedlinePlus.", "Kung kulang sa once a day ang newborn, baka kulang siya sa dede, sabi ng AAP.", "After one month, ang breastfed baby, pwedeng ilang araw o one week,", "bago siya dumumi, basta malambot at hindi masakit.", "Ang formula-fed, kadalasan dumudumi at least once sa most days, sabi ng AAP."]}
+```
+
+#### `irihelp`: how to help: the dad's (man) hands gently fold the whole baby girl's (bow) knees toward her chest on a changing mat, in a slow loop (a little squat); rows with a moving icon (knees, press, stop, ask) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1-4 of `{"icon": knees, press, stop or ask, "text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "help", "type": "irihelp", "title": "Habang umiiri: *tulungan*", "rows": [{"icon": "knees", "text": "Tuhod papunta sa dibdib", "at": "c1"}, {"icon": "press", "text": "Dahan-dahang pindot sa puson", "at": "c2"}, {"icon": "stop", "text": "Wala after few minutes? Tigil", "at": "c3"}, {"icon": "ask", "text": "Laxative/enema/juice? Pedia muna", "at": "c4"}], "src": "AAP · MedlinePlus", "captions": ["Pwede mo siyang tulungan:", "dahan-dahang itiklop ang tuhod niya papunta sa dibdib, parang naka-squat.", "Pwede ring dahan-dahang pindutin ang lower belly.", "Kung wala pa rin after a few minutes, tigil muna.", "At huwag magbigay ng laxative, enema o juice nang walang go ni pedia."]}
+```
+
+#### `iritier`: when to get help: one to three diaper-shaped tier cards (a scalloped top band: talk teal, now amber, er red) and rows with a round icon badge that wiggles (hard, days, few, blood, green); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1-3 of `{"label": up to 22, "tone": talk, now or er, "at", "rows": 1-3 of {"icon": hard, days, few, blood or green, "text": up to 32, "at"}}`. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "iritier", "title": "Kailan kay *pedia?*", "groups": [{"label": "PEDIA WITHIN THE DAY", "tone": "talk", "at": "c0", "rows": [{"icon": "hard", "text": "Matigas, masakit, 10+ min na iri", "at": "c1"}, {"icon": "days", "text": "Formula, 3 araw walang dumi", "at": "c2"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c3", "rows": [{"icon": "few", "text": "Newborn, kulang sa once a day", "at": "c3+0.5"}, {"icon": "blood", "text": "Dugo, mahinang sumuso, vomit", "at": "c4"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c5", "rows": [{"icon": "green", "text": "Green na vomit", "at": "c5+0.5"}]}], "src": "AAP · MedlinePlus", "captions": ["Kailan kakausapin si pedia? Within the day,", "kung matigas o masakit ang dumi, o ten minutes nang umiiri, walang lumalabas.", "O kung formula-fed siya at three days nang walang dumi.", "Pedia agad kung newborn na kulang sa once a day dumumi,", "may dugo, mahina siyang sumuso, o nagvo-vomit at iritable siya.", "At kung green ang vomit niya, emergency agad."]}
+```
+
+#### `irirefs`: the sources: a headline, a checked tag, cards that slide in from the side at their beats with a round safety-pin badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "irirefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+0.5"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, MedlinePlus, at NHS.", "Links nasa description."]}
+```
+
+#### `iricard`: the closing teal card; under it a sunny room: a dad (man) and a mom (woman) beside the changing mat where the baby girl (bow) kicks and giggles; hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "iricard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep237 components -->
 
 <!-- ep233 components -->
 #### `cerq`: the belief hook: a tag, the belief as a question; night with a moon and twinkling stars, Lola (a woman with a grey bun and glasses) tips a cereal box over a bottle on a little table while cereal bits drop in (idle), a dad (man) holds the awake baby girl (bow); two empty bottle-shaped MYTH / FACT labels drop in at optsAt and wobble (Dad Lessons, Myth or fact?)

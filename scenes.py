@@ -56,6 +56,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tngq", "tngwhy", "tngcheck", "tngrisk", "tngstamp", "tnghold", "tngtier", "tngrefs", "tngcard",
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
+               "iriq", "iripov", "iriwhy", "iritest", "iriweek", "irihelp", "iritier", "irirefs", "iricard",
                "puyatq", "puyatpov", "puyatwomb", "puyatsun", "puyatmoon", "puyatnap", "puyatweeks", "puyattier", "puyatrefs", "puyatcard",
                "layoq", "layopov", "layoage", "layowhy", "layopeek", "layobye", "layotier", "layorefs", "layocard",
                "paligoq", "pawisdad", "tubweek", "toptail", "elbowdip", "handstay", "tubtiers", "bubblerefs", "towelcard",
@@ -420,6 +421,15 @@ REQUIRED = {
     "sapattiers": ["groups"],
     "sapatrefs": ["refs", "checked"],
     "sapatcard": ["tag", "lines"],
+    "iriq": ["ask"],
+    "iripov": ["name"],
+    "iriwhy": ["rows"],
+    "iritest": ["ok", "no"],
+    "iriweek": ["rows"],
+    "irihelp": ["rows"],
+    "iritier": ["groups"],
+    "irirefs": ["refs", "checked"],
+    "iricard": ["tag", "lines"],
     "puyatq": ["ask"],
     "puyatpov": ["name"],
     "puyatwomb": ["rows"],
@@ -1117,6 +1127,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sapattiers.title": 30, "sapattiers.groups": (1, 3), "sapattiers.label": 22, "sapattiers.rows": (1, 3), "sapattiers.text": 34, "sapattiers.src": 46,
     "sapatrefs.headline": 30, "sapatrefs.refs": (1, 4), "sapatrefs.name": 18, "sapatrefs.sub": 20, "sapatrefs.chip": 28,
     "sapatcard.tag": 20, "sapatcard.lines": (1, 3), "sapatcard.line": 52,
+    "iriq.tag": 16, "iriq.ask": 26, "iriq.chip": 30,
+    "iripov.name": 12, "iripov.chip": 28, "iripov.stop": 28,
+    "iriwhy.title": 26, "iriwhy.rows": (1, 3), "iriwhy.text": 34, "iriwhy.src": 40,
+    "iritest.title": 28, "iritest.label": 14, "iritest.lines": (1, 3), "iritest.line": 22, "iritest.src": 40,
+    "iriweek.title": 26, "iriweek.rows": (2, 3), "iriweek.label": 12, "iriweek.text": 30, "iriweek.note": 36, "iriweek.src": 40,
+    "irihelp.title": 26, "irihelp.rows": (1, 4), "irihelp.text": 32, "irihelp.src": 40,
+    "iritier.title": 30, "iritier.groups": (1, 3), "iritier.label": 22, "iritier.rows": (1, 3), "iritier.text": 32, "iritier.src": 46,
+    "irirefs.headline": 30, "irirefs.refs": (1, 4), "irirefs.name": 18, "irirefs.sub": 20, "irirefs.chip": 28,
+    "iricard.tag": 20, "iricard.lines": (1, 3), "iricard.line": 52,
     "puyatq.tag": 12, "puyatq.ask": 26, "puyatq.chip": 30,
     "puyatpov.name": 12, "puyatpov.chip": 28, "puyatpov.stop": 28,
     "puyatwomb.title": 26, "puyatwomb.rows": (1, 3), "puyatwomb.text": 36, "puyatwomb.src": 40,
@@ -6892,6 +6911,96 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #37 (ep237, straining vs constipation / umiiri si baby): iriq, iripov, iriwhy, iritest, iriweek, irihelp, iritier, irirefs, iricard ----------
+IRIWHY_ICONS = ("learn", "lie", "red")
+IRIWEEK_ICONS = ("new", "breast", "bottle")
+IRIHELP_ICONS = ("knees", "press", "stop", "ask")
+IRITIER_ICONS = ("hard", "days", "few", "blood", "green")
+
+
+def check_iriq(scene, c):
+    """Bold-claim hook: a tag, the claim as a question; the whole baby girl (bow) lying on a changing mat, red-faced and straining with her legs drawn up, little effort marks pulse (idle); a "?" bubble pops at askAt and turns into a check at chipAt; a chip at chipAt."""
+    _ka_texts(scene, c, "iriq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["iriq.ask"])
+
+
+def check_iripov(scene, c):
+    """The dad moment: a nursery by day, a changing table; the dad (man) leans over the whole baby girl (bow) who strains red-faced with her legs up, the red cheeks pulse (idle), a thought bubble over the dad; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["iripov.name"])
+    _ka_texts(scene, c, "iripov", ("chip", "stop"))
+
+
+def check_iriwhy(scene, c):
+    """Why babies strain: the whole baby girl (bow) lying on her back with a round inset beside her (a little door that slowly learns to open, idle) linked by a dashed leader line, a gravity arrow with a red X; rows with a moving icon (learn, lie, red) at their beats; a source line."""
+    _ka_texts(scene, c, "iriwhy", ("title", "src"))
+    _tq_rows(scene, c, "rows", "iriwhy", icons=IRIWHY_ICONS)
+
+
+def check_iritest(scene, c):
+    """The real test: two diaper cards, ok (teal, a soft round swirl, a check) and no (red, little hard pellets that rattle, an X), each with a label and up to three lines at their beats; a source line."""
+    _ka_texts(scene, c, "iritest", ("title", "src"))
+    for k in ("ok", "no"):
+        v = scene.get(k)
+        if not isinstance(v, dict):
+            c.error(k, 'must be an object like {"label": "IRI LANG", "at": "c1", "lines": [...]}')
+            continue
+        c.text(v, "label", f"{k}.", LIMITS["iritest.label"])
+        _items(v, c, "lines", LIMITS["iritest.lines"], LIMITS["iritest.line"], "one short line each")
+
+
+def check_iriweek(scene, c):
+    """How often: rows at their beats, each a label pill, a little week strip of seven diaper dots that fill in (new: one a day, breast: spread out, bottle: most days) and a moving icon (new, breast, bottle), and its text; a note at noteAt; a source line."""
+    _ka_texts(scene, c, "iriweek", ("title", "note", "src"))
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS["iriweek.rows"])):
+        if not isinstance(r, dict) or r.get("icon") not in IRIWEEK_ICONS:
+            c.error(f"rows[{i}]", f"must be an object with an icon from {', '.join(IRIWEEK_ICONS)}")
+            continue
+        c.text(r, "label", f"rows[{i}].", LIMITS["iriweek.label"])
+        c.text(r, "text", f"rows[{i}].", LIMITS["iriweek.text"])
+
+
+def check_irihelp(scene, c):
+    """How to help: the dad's (man) hands gently fold the whole baby girl's (bow) knees toward her chest on a changing mat, in a slow loop (a little squat); rows with a moving icon (knees, press, stop, ask) at their beats; a source line."""
+    _ka_texts(scene, c, "irihelp", ("title", "src"))
+    _tq_rows(scene, c, "rows", "irihelp", icons=IRIHELP_ICONS)
+
+
+def check_iritier(scene, c):
+    """When to get help: one to three diaper-shaped tier cards (a scalloped top band: talk teal, now amber, er red) and rows with a round icon badge that wiggles (hard, days, few, blood, green); a source line."""
+    _ka_texts(scene, c, "iritier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["iritier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["iritier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["iritier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in IRITIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(IRITIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["iritier.text"])
+
+
+def check_irirefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in from the side at their beats with a round safety-pin badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "irirefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["irirefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["irirefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["irirefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_iricard(scene, c):
+    """The closing teal card; under it a sunny room: a dad (man) and a mom (woman) beside the changing mat where the baby girl (bow) kicks and giggles; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["iricard.tag"])
+    _items(scene, c, "lines", LIMITS["iricard.lines"], LIMITS["iricard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #35 (ep235, day-night reversal / baliktad ang tulog): puyatq, puyatpov, puyatwomb, puyatsun, puyatmoon, puyatnap, puyatweeks, puyattier, puyatrefs, puyatcard ----------
 PUYATWOMB_ICONS = ("walk", "rest", "clock")
 PUYATSUN_ICONS = ("sun", "talk", "noise", "walk")
@@ -7517,6 +7626,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "iriq": check_iriq, "iripov": check_iripov, "iriwhy": check_iriwhy, "iritest": check_iritest, "iriweek": check_iriweek, "irihelp": check_irihelp, "iritier": check_iritier, "irirefs": check_irirefs, "iricard": check_iricard,
           "puyatq": check_puyatq, "puyatpov": check_puyatpov, "puyatwomb": check_puyatwomb, "puyatsun": check_puyatsun, "puyatmoon": check_puyatmoon, "puyatnap": check_puyatnap, "puyatweeks": check_puyatweeks, "puyattier": check_puyattier, "puyatrefs": check_puyatrefs, "puyatcard": check_puyatcard,
           "layoq": check_layoq, "layopov": check_layopov, "layoage": check_layoage, "layowhy": check_layowhy, "layopeek": check_layopeek, "layobye": check_layobye, "layotier": check_layotier, "layorefs": check_layorefs, "layocard": check_layocard,
           "sapatq": check_sapatq, "sapatpov": check_sapatpov, "sapatcue": check_sapatcue, "sapatfeed": check_sapatfeed, "sapatdiaper": check_sapatdiaper, "sapatweigh": check_sapatweigh, "sapattiers": check_sapattiers, "sapatrefs": check_sapatrefs, "sapatcard": check_sapatcard,
