@@ -637,6 +637,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
 | ep238 (Dad Lesson #38, first smile / unang ngiti) | `ngitiq`, `ngitipov`, `ngititwo`, `ngitiplay`, `ngiticheck`, `ngitikorek`, `ngititier`, `ngitirefs`, `ngiticard` |
 | ep237 (Dad Lesson #37, straining vs constipation / umiiri si baby) | `iriq`, `iripov`, `iriwhy`, `iritest`, `iriweek`, `irihelp`, `iritier`, `irirefs`, `iricard` |
+| ep239 (Dad Lesson #39, Myth or fact? bawal magpadede 'pag may sakit si Mommy) | `sakq`, `sakwhy`, `sakcheck`, `sakshield`, `sakstamp`, `sakdo`, `saktier`, `sakrefs`, `sakcard` |
 | ep236 (Dad Lesson #36, Myth or fact? dede sa bote nang nakahiga) | `tngq`, `tngwhy`, `tngcheck`, `tngrisk`, `tngstamp`, `tnghold`, `tngtier`, `tngrefs`, `tngcard` |
 | ep233 (Dad Lesson #33, Myth or fact? cereal sa dede para mahimbing) | `cerq`, `cerwhy`, `cercheck`, `cerrisk`, `cerstamp`, `cerdo`, `certier`, `cerrefs`, `cercard` |
 | ep234 (Dad Lesson #34, separation anxiety / umiiyak 'pag umaalis ka) | `layoq`, `layopov`, `layoage`, `layowhy`, `layopeek`, `layobye`, `layotier`, `layorefs`, `layocard` |
@@ -6716,6 +6717,119 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep234 components -->
+
+<!-- ep239 components -->
+#### `sakq`: the belief hook: a tag, the belief as a question; a rainy window, a sniffly mom (woman, red nose, tissue) holding the whole baby girl (bow) with little germs drifting by, Lola (a woman, grey bun, glasses) raising a wagging finger; two empty MYTH / FACT tags swing in at optsAt. Never shows the verdict. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22. |
+| `ask` | Up to 28, `*teal*` markup. |
+| `optsAt` | When the two labels swing in. |
+
+```json
+{"id": "hook", "type": "sakq", "tag": "SABI NG MATATANDA", "ask": "May sakit si *Mommy?*", "optsAt": "c2", "captions": ["\"Huwag munang magpadede 'pag may sipon ka,", "mahahawa si baby sa gatas!\"", "Narinig mo na ba 'to? Myth or fact?"]}
+```
+
+#### `sakwhy`: why people say it: two panels at their beats (mom (woman) holding the whole baby girl close while two germs bounce near them and a heart floats; Lola (woman) telling mom (woman) with a speech bubble holding a milk drop, a germ and a ? that pulses); a note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | Exactly 2 of `{"text": up to 22, "at"}`. |
+| `note` / `noteAt` | Up to 30. |
+
+```json
+{"id": "why", "type": "sakwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Protektahan si baby", "at": "c0+0.6"}, {"text": "Akala: sakit sa gatas", "at": "c1"}], "note": "Pero tama ba?", "noteAt": "c2+0.8", "captions": ["Gets ko why sinasabi 'to. Gusto lang protektahan si baby.", "Ang worry, na dumadaan ang sakit sa gatas ni Mommy.", "Makes sense, 'di ba? Pero tama ba?"]}
+```
+
+#### `sakcheck`: what the sources say: mom (woman) holding the whole baby girl (bow), dashed lines to a round inset with a big milk drop (antibodies inside) where a germ flies in and bounces off (from 0.8 s, every 1.4 s); labels outside with leader lines; rows with a source chip; an empty verdict box at blankAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | 1-3 of `{"src": up to 12, "text": up to 30, "at"}`. |
+| `blank` / `blankAt` | Up to 20. |
+
+```json
+{"id": "check", "type": "sakcheck", "title": "Sabi ng *research*", "rows": [{"src": "CDC", "text": "Flu: hindi dumadaan sa gatas", "at": "c0+0.8"}, {"src": "CDC", "text": "Kalat: ubo, bahing, salita", "at": "c1"}], "blank": "Verdict: ?", "blankAt": "c2+0.6", "captions": ["Sabi ng CDC, hindi naipapasa ang flu through breast milk.", "Kumakalat ito mainly through ubo, bahing at pagsasalita,", "at possible rin kung humawak ka ng bagay na may virus, tapos hinawakan ang bibig o ilong."]}
+```
+
+#### `sakshield`: the bonus: exactly two cards at their beats (shield: the baby girl's whole face inside a ring of antibodies that turns while a germ bounces off; fever: mom (woman, red nose) with a thermometer still holding the baby girl, a heart pulsing), each with a source chip; a note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `items` | Exactly 2 of `{"icon": "shield" | "fever", "text": up to 20, "src": up to 14, "at"}`. |
+| `note` / `noteAt` | Up to 36. |
+
+```json
+{"id": "shield", "type": "sakshield", "title": "May *bonus* pa", "items": [{"icon": "shield", "text": "Antibodies sa gatas", "src": "AAP · CDC", "at": "c0+0.8"}, {"icon": "fever", "text": "Kahit may lagnat", "src": "AAP", "at": "c2"}], "note": "Tuloy lang ang dede", "noteAt": "c2+1.4", "captions": ["May bonus pa. Sabi ng AAP, dala ng gatas ang antibodies ni Mommy,", "na pwedeng mag-protect kay baby sa full-blown na infection.", "Kaya kahit may lagnat si Mommy, tuloy ang breastfeeding."]}
+```
+
+#### `sakstamp`: the verdict: two milk-drop tags labelled MYTH and FACT hang from a line on pegs and swing in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 28, `*teal*` markup. |
+| `verdict` | `MYTH` or `FACT`. |
+| `stampAt` | When the stamp lands. |
+| `label` / `labelAt` | Up to 40. |
+| `src` | Up to 40. |
+
+```json
+{"id": "verdict", "type": "sakstamp", "ask": "Bawal ba *magpadede?*", "verdict": "MYTH", "stampAt": "c1", "label": "Sipon o flu: *tuloy ang dede*", "labelAt": "c2", "src": "AAP · CDC", "captions": ["So, bawal ba talagang magpadede 'pag may sipon o flu si Mommy?", "Myth!", "Sa sipon o flu, pwedeng tuloy ang breastfeeding."]}
+```
+
+#### `sakdo`: how to do it: mom (woman) in a face mask holds the whole baby girl (bow) beside a table with a soap pump, bubbles rising (idle); rows with moving icons (wash: water drips over hands under a tap, mask: a face mask that bobs, pump: a bottle of mom's milk handed over that sways, ask: a speech bubble with a stethoscope and ? that pulses); a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `rows` | 1-4 of `{"icon": "wash" | "mask" | "pump" | "ask", "text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "sakdo", "title": "Paano *mag-ingat?*", "rows": [{"icon": "wash", "text": "Hugas-kamay bago hawakan si baby", "at": "c0+0.8"}, {"icon": "mask", "text": "Iba muna mag-alaga, o mag-mask", "at": "c2"}, {"icon": "pump", "text": "Sobrang sama? Ipa-bote ang gatas", "at": "c4"}, {"icon": "ask", "text": "Gamot? Tanungin muna ang doctor", "at": "c6"}], "src": "CDC · AAP · NHS", "captions": [{"say": "Paano mag-ingat? Mag-hugas ng kamay with soap /ˈbaɡo/ hawakan si baby,", "show": "Paano mag-ingat? Mag-hugas ng kamay with soap bago hawakan si baby,"}, "at tuwing umubo o bumahing ka sa kamay mo, sabi ng CDC.", "Kung may ibang healthy na kasama sa bahay, sila muna ang mag-alaga.", "Kung wala, mag-mask habang karga o pinapadede siya.", {"say": "Kung sobrang /saˈmaʔ/ ng pakiramdam mo, i-express ang gatas,", "show": "Kung sobrang sama ng pakiramdam mo, i-express ang gatas,"}, "at ibang healthy na tao ang magpa-bote kay baby.", {"say": "/ˈbaɡo/ uminom ng kahit anong gamot, sabihin sa doctor o pharmacist na nagpapa-breastfeed ka, sabi ng NHS.", "show": "Bago uminom ng kahit anong gamot, sabihin sa doctor o pharmacist na nagpapa-breastfeed ka, sabi ng NHS."}]}
+```
+
+#### `saktier`: when to get help: one to three cards with a coloured top band (teal talk, amber now, red er) with a mono label; rows with a round badge whose icon wiggles (worry, fever, nofeed, wake); a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30, `*teal*` markup. |
+| `groups` | 1-3 of `{"label": up to 24, "tone": "talk" | "now" | "er", "at", "rows": 1-3 of {"icon": "worry" | "fever" | "nofeed" | "wake", "text": up to 32, "at"}}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "flags", "type": "saktier", "title": "Kailan *kikilos?*", "groups": [{"label": "KAUSAPIN ANG DOCTOR", "tone": "talk", "at": "c0", "rows": [{"icon": "worry", "text": "May ilang sakit na iba ang rules", "at": "c0+0.3"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c1", "rows": [{"icon": "fever", "text": "Wala pang 12 weeks, may lagnat", "at": "c1+0.3"}, {"icon": "nofeed", "text": "Ayaw dumede nang 8+ oras", "at": "c2"}]}, {"label": "EMERGENCY AGAD", "tone": "er", "at": "c3", "rows": [{"icon": "wake", "text": "Hindi magising o mahinang sumuso", "at": "c3+0.3"}]}], "src": "AAP", "captions": ["May ilang sakit na iba ang rules, kaya kausapin ang doctor mo.", "Si baby, wala pang twelve weeks at may lagnat? Pedia agad.", "Ayaw dumede, o konti lang, nang mahigit eight hours? Pedia agad din.", "Hindi o hirap gisingin, o sobrang hina sumuso? Emergency agad, sabi ng AAP."]}
+```
+
+#### `sakrefs`: the sources: a headline, a checked tag, cards that drop in from above at their beats with a round milk-drop badge carrying the number; a chip at chipAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | MM/YYYY. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 22, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "sakrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "CDC", "sub": "Flu & breastfeeding", "at": "c1+0.5"}, {"name": "NHS", "sub": "Breastfeeding & meds", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, CDC, at NHS.", "Links nasa description."]}
+```
+
+#### `sakcard`: the closing teal card; under it mom (woman) holding the whole baby girl (bow) beside dad (man) with his arm around them, hearts float up. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "sakcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep239 components -->
 
 <!-- ep236 components -->
 #### `tngq`: the belief hook: a tag, the belief as a question; night with a moon and twinkling stars, a dad (man) feeds the whole baby girl (bow) lying flat on a mat with a bottle, Lola (a woman with a grey bun and glasses) beside them raises a finger that wags (idle); two empty ear-tag MYTH / FACT labels swing in at optsAt and sway (Dad Lessons, Myth or fact?)

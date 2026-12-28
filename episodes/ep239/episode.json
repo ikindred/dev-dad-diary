@@ -1,0 +1,403 @@
+{
+  "number": 239,
+  "title": "Dad Lesson #39: Myth or fact? Bawal magpadede 'pag may sakit si Mommy",
+  "series": "dl",
+  "seriesNumber": 39,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "May sakit si *Mommy?*",
+    "note": "Myth or fact? · AAP, CDC, NHS"
+  },
+  "caption": "\"Huwag munang magpadede 'pag may sipon ka, mahahawa si baby sa gatas!\" Myth or fact? Hinanap ko ang sinasabi ng AAP, CDC at NHS: dumadaan ba ang sakit sa gatas, ano ang ginagawa ng antibodies, at paano mag-ingat habang may sakit si Mommy. 💛\n\nMay tanong tungkol sa sakit ni Mommy o sa gamot? Kausapin ang doctor.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Breast-Feeding Questions: https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Breast-Feeding+Questions\n- AAP HealthyChildren.org, Serious Illnesses and Breastfeeding: https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Serious-Illnesses-and-Breastfeeding.aspx\n- CDC, Influenza (Flu) and Breastfeeding: https://www.cdc.gov/breastfeeding-special-circumstances/hcp/illnesses-conditions/flu.html\n- AAP HealthyChildren.org, Protecting Babies From Flu: https://www.healthychildren.org/English/health-issues/conditions/flu/Pages/protecting-babies-and-young-children-from-flu-what-parents-should-know.aspx\n- NHS, Breastfeeding and medicines: https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/medicines/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.6", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["ding", "why.c2+0.8", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c0+0.8", 0.4],
+    ["pop", "check.c1", 0.4],
+    ["pop", "check.c3+0.6", 0.4],
+    ["whoosh", "shield-0.15", 0.3],
+    ["pop", "shield.c0+0.8", 0.4],
+    ["pop", "shield.c2", 0.4],
+    ["ding", "shield.c2+1.4", 0.3],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["tick", "verdict.c0+2.32", 0.2],
+    ["tick", "verdict.c0+2.82", 0.2],
+    ["tick", "verdict.c0+3.32", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.8", 0.4],
+    ["pop", "do.c2", 0.4],
+    ["pop", "do.c4", 0.4],
+    ["pop", "do.c6", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.3", 0.4],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+0.3", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c3+0.3", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-28",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Breast-Feeding Questions (symptom checker)",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Breast-Feeding+Questions"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Serious Illnesses and Breastfeeding",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Serious-Illnesses-and-Breastfeeding.aspx"
+      },
+      {
+        "title": "CDC: Influenza (Flu) and Breastfeeding",
+        "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/illnesses-conditions/flu.html"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Protecting Babies & Young Children From Flu",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/flu/Pages/protecting-babies-and-young-children-from-flu-what-parents-should-know.aspx"
+      },
+      {
+        "title": "NHS: Breastfeeding and medicines",
+        "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/medicines/"
+      }
+    ],
+    "claims": [
+      "1. Belief framed fairly: elders say not to breastfeed while mom has a cold because the baby will catch it through the milk; the wish to protect the baby is respected, Lola is not mocked [framing only, no health claim]",
+      "2. Flu is not passed through breast milk [CDC: heading 'Flu is not transmitted through breast milk']",
+      "3. Flu spreads mainly through coughs, sneezes and talking, and possibly through hands that touched something with the virus and then the mouth or nose [CDC: 'The flu is spread mainly from person-to-person via respiratory droplets when people cough, sneeze, or talk.' 'These droplets can also possibly spread when a person touches a surface or object that has the flu virus and then touches their own mouth or nose.']",
+      "4. Breast milk carries mom's antibodies, which can protect the baby from the full-blown infection [AAP Breast-Feeding Questions, 'The Mother is Sick (has an acute illness)': 'breast milk carries your antibodies. These can protect your baby from the full-blown infection.'; CDC: 'Breast milk contains antibodies and factors which boost immunity that can help protect infants from flu.']",
+      "5. Keep breastfeeding even if mom has a fever [AAP Breast-Feeding Questions: 'Continue breastfeeding, even if you have a fever.']",
+      "6. Verdict MYTH for a cold or flu: breastfeeding can continue [AAP Breast-Feeding Questions (acute illness, colds named in the same section); CDC: 'Mothers with flu can keep breastfeeding', 'Even if the mother has the flu, breast milk remains the recommended source of nutrition for the infant.']",
+      "7. Wash hands with soap before touching the baby and whenever you cough or sneeze on your hands [CDC: 'Mothers with flu should thoroughly wash their hands with soap and water and dry their hands: Before touching the infant... Anytime they sneeze or cough on their hands.'; AAP: 'good hand washing... after blowing your nose (for colds)']",
+      "8. If another healthy adult is at home, they care for the baby first; if not, mom wears a mask while holding or feeding the baby [AAP Flu: 'Ideally, sick caregivers should arrange for another healthy adult in the home to care for their baby or young child. If no other caregiver is available, wear a face mask when holding, feeding or providing care'; CDC: 'A breastfeeding mother who is sick can wear a mask to protect others.']",
+      "9. If mom feels too sick, express the milk and another healthy person gives it to the baby by bottle [CDC: 'A mother with the flu may be too sick to feed her infant at the breast' ... 'regularly express her milk'; 'fed to the infant by a healthy caregiver who does not have flu, if possible'; 'cup, syringe, or bottle'; AAP Serious Illnesses: 'If the parent is seriously ill, their milk can be pumped or expressed and fed to the baby by a caregiver.']",
+      "10. Before taking any medicine, tell the doctor or pharmacist you're breastfeeding [NHS: 'It's always best to tell your GP, health visitor, dentist, pharmacist or midwife that you're breastfeeding'; 'Always check with a GP, your midwife, health visitor or a pharmacist']",
+      "11. A few illnesses have different rules, so talk with your doctor (no illness list given) [AAP Breast-Feeding Questions: 'There are few medical conditions in the mother when breastfeeding is not advised... Talk with your doctor.'; AAP Serious Illnesses: 'few will prevent breastfeeding']",
+      "12. Baby under twelve weeks with a fever: pedia agad (no fever number) [AAP Breast-Feeding Questions, 'Call Doctor or Seek Care Now': 'Fever in baby less than 12 weeks old']",
+      "13. Won't breastfeed or takes very little for more than eight hours: pedia agad [AAP Breast-Feeding Questions, 'Call Doctor or Seek Care Now': 'Will not breastfeed or takes very little for more than 8 hours']",
+      "14. Can't wake or hard to wake, or too weak to suck: emergency agad [AAP 'Call 911 Now': 'Can't wake the baby up'; AAP Breast-Feeding Questions, 'Go to ER Now': 'Baby is hard to wake up', 'Baby is too weak to suck']",
+      "15. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-28",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode read in full AAP HealthyChildren.org Breast-Feeding Questions (live), AAP Serious Illnesses and Breastfeeding (live, stored copy 2026-12-27), CDC Influenza (Flu) and Breastfeeding (stored copy 2026-12-27; live fetch blocked), AAP Protecting Babies & Young Children From Flu (live, stored copy 2026-12-27) and NHS Breastfeeding and medicines (live, stored copy 2026-12-21) on 2026-12-28 and confirmed every claim with verbatim quotes; MYTH verdict fair for colds and flu (AAP acute illness: 'Continue breastfeeding, even if you have a fever'; CDC: 'Mothers with flu can keep breastfeeding'); no claim that colds don't pass through milk (CDC covers flu only). Required fixes applied: (1) verdict question narrowed from any illness to 'sipon o flu'; (2) mask line made the more cautious AAP wording, and AAP's first choice added (another healthy adult cares for the baby first, else a mask while holding or feeding); (3) inline IPA for 'bago' (before) in two lines; (4) inline IPA for 'sama' (bad). Suggestions applied: CDC's 'mainly' kept and the hand route made clear (touch something with the virus, then mouth or nose), more English for a ~50/50 balance; 'can't wake' added to the emergency row (AAP 911 tier) and the flags title changed to 'Kailan kikilos?'; repeated 'sabi ng AAP' and repeated caption pedia line removed; comment question reworded for all parents. Script check: stress words checked (bago and sama given IPA; sakit, gatas, sipon, ubo, bahing, kamay, tuloy, karga, hina, lagnat, agad, gisingin, gamot, hirap fine in context); numbers spoken as English words, no spoken web address; siya for the baby girl; Lola respected; disclaimer once; comment ask then 'Follow the diary.'; verdict hidden in title, thumbnail, hook and the caption's first line; no medicines named, doses, fever numbers, treatments or diagnosing."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "sakq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "May sakit si *Mommy?*",
+      "optsAt": "c2",
+      "captions": [
+        "\"Huwag munang magpadede 'pag may sipon ka,",
+        "mahahawa si baby sa gatas!\"",
+        "Narinig mo na ba 'to? Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "sakwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Protektahan si baby",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Akala: sakit sa gatas",
+          "at": "c1"
+        }
+      ],
+      "note": "Pero tama ba?",
+      "noteAt": "c2+0.8",
+      "captions": [
+        "Gets ko why sinasabi 'to. Gusto lang protektahan si baby.",
+        "Ang worry, na dumadaan ang sakit sa gatas ni Mommy.",
+        "Makes sense, 'di ba? Pero tama ba?"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "sakcheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "CDC",
+          "text": "Flu: hindi dumadaan sa gatas",
+          "at": "c0+0.8"
+        },
+        {
+          "src": "CDC",
+          "text": "Kalat: ubo, bahing, salita",
+          "at": "c1"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c3+0.6",
+      "captions": [
+        "Sabi ng CDC, hindi naipapasa ang flu through breast milk.",
+        "Kumakalat ito mainly through ubo, bahing at pagsasalita,",
+        "at possible rin kung humawak ka ng bagay na may virus,",
+        "tapos hinawakan ang bibig o ilong."
+      ]
+    },
+    {
+      "id": "shield",
+      "type": "sakshield",
+      "title": "May *bonus* pa",
+      "items": [
+        {
+          "icon": "shield",
+          "text": "Antibodies sa gatas",
+          "src": "AAP · CDC",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "fever",
+          "text": "Kahit may lagnat",
+          "src": "AAP",
+          "at": "c2"
+        }
+      ],
+      "note": "Tuloy lang ang dede",
+      "noteAt": "c2+1.4",
+      "captions": [
+        "May bonus pa. Sabi ng AAP, dala ng gatas ang antibodies ni Mommy,",
+        "na pwedeng mag-protect kay baby sa full-blown na infection.",
+        "Kaya kahit may lagnat si Mommy, tuloy ang breastfeeding."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "sakstamp",
+      "ask": "Bawal ba *magpadede?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "Sipon o flu: *tuloy ang dede*",
+      "labelAt": "c2",
+      "src": "AAP · CDC",
+      "captions": [
+        "So, bawal ba talagang magpadede 'pag may sipon o flu si Mommy?",
+        "Myth!",
+        "Sa sipon o flu, pwedeng tuloy ang breastfeeding."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "sakdo",
+      "title": "Paano *mag-ingat?*",
+      "rows": [
+        {
+          "icon": "wash",
+          "text": "Hugas-kamay bago hawakan siya",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "mask",
+          "text": "Iba muna mag-alaga, o mag-mask",
+          "at": "c2"
+        },
+        {
+          "icon": "pump",
+          "text": "Sobrang sama? Ipa-bote ang gatas",
+          "at": "c4"
+        },
+        {
+          "icon": "ask",
+          "text": "Gamot? Tanungin muna ang doctor",
+          "at": "c6"
+        }
+      ],
+      "src": "CDC · AAP · NHS",
+      "captions": [
+        {
+          "say": "Paano mag-ingat? Mag-hugas ng kamay with soap /ˈbaɡo/ hawakan si baby,",
+          "show": "Paano mag-ingat? Mag-hugas ng kamay with soap bago hawakan si baby,"
+        },
+        "at tuwing umubo o bumahing ka sa kamay mo, sabi ng CDC.",
+        "Kung may ibang healthy na kasama sa bahay, sila muna ang mag-alaga.",
+        "Kung wala, mag-mask habang karga o pinapadede siya.",
+        {
+          "say": "Kung sobrang /saˈmaʔ/ ng pakiramdam mo, i-express ang gatas,",
+          "show": "Kung sobrang sama ng pakiramdam mo, i-express ang gatas,"
+        },
+        "at ibang healthy na tao ang magpa-bote kay baby.",
+        {
+          "say": "/ˈbaɡo/ uminom ng kahit anong gamot,",
+          "show": "Bago uminom ng kahit anong gamot,"
+        },
+        "sabihin sa doctor o pharmacist",
+        "na nagpapa-breastfeed ka, sabi ng NHS."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "saktier",
+      "title": "Kailan *kikilos?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN ANG DOCTOR",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "worry",
+              "text": "May ilang sakit na iba ang rules",
+              "at": "c0+0.3"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "fever",
+              "text": "Wala pang 12 weeks, may lagnat",
+              "at": "c1+0.3"
+            },
+            {
+              "icon": "nofeed",
+              "text": "Ayaw dumede nang 8+ oras",
+              "at": "c2"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c3",
+          "rows": [
+            {
+              "icon": "wake",
+              "text": "Hindi magising, mahinang sumuso",
+              "at": "c3+0.3"
+            }
+          ]
+        }
+      ],
+      "src": "AAP",
+      "captions": [
+        "May ilang sakit na iba ang rules, kaya kausapin ang doctor mo.",
+        "Si baby, wala pang twelve weeks at may lagnat? Pedia agad.",
+        "Ayaw dumede, o konti lang, nang mahigit eight hours? Pedia agad din.",
+        "Hindi o hirap gisingin, o sobrang hina sumuso?",
+        "Emergency agad, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sakrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "CDC",
+          "sub": "Flu & breastfeeding",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "Breastfeeding & meds",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, CDC, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "sakcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong bilin ni Lola sa pagpapadede?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong bilin ni Lola tungkol sa pagpapadede ang narinig n'yo? Comment mo.",
+          "show": "*Comment:* anong bilin ni Lola tungkol sa pagpapadede ang narinig n'yo?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

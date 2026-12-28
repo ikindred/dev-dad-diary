@@ -1590,6 +1590,23 @@ SOUND_MOTIONS = {
     "layorefs": [],
     # layocard: hearts float up from 1.2 s, every 1.6 s (BUILD.layocard)
     "layocard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #39 (ep239, Myth or fact? bawal magpadede kapag may sakit si Mommy): sakq, sakwhy, sakcheck, sakshield, sakstamp, sakdo, saktier, sakrefs, sakcard ----
+    # sakq: rain streaks, the germs bob, Lola's finger wags, the MYTH / FACT tags sway: idle loops (no sound)
+    "sakq": [],
+    # sakwhy: germs bob, a heart floats, the speech bubble pulses: idle loops (no sound)
+    "sakwhy": [],
+    # sakcheck: a germ bounces off the milk drop every 1.4 s for the whole scene: an idle loop (no sound)
+    "sakcheck": [],
+    # sakshield: the antibody ring turns, a germ bounces off, a heart pulses: idle loops (no sound)
+    "sakshield": [],
+    # sakstamp: the MYTH / FACT tags swing in turn every 0.5 s until the stamp (BUILD.sakstamp)
+    "sakstamp": [M("timer", "tags", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # sakdo: soap bubbles rise and the row icons drip, bob, sway or pulse: idle loops (no sound)
+    "sakdo": [],
+    "saktier": [],
+    "sakrefs": [],
+    # sakcard: hearts float up from 1.2 s, every 1.6 s (BUILD.sakcard)
+    "sakcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #36 (ep236, Myth or fact? dede sa bote nang nakahiga): tngq, tngwhy, tngcheck, tngrisk, tngstamp, tnghold, tngtier, tngrefs, tngcard ----
     # tngq: the stars twinkle, Lola's finger wags, the MYTH / FACT tags sway: idle loops (no sound)
     "tngq": [],

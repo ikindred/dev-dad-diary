@@ -53,6 +53,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
+               "sakq", "sakwhy", "sakcheck", "sakshield", "sakstamp", "sakdo", "saktier", "sakrefs", "sakcard",
                "tngq", "tngwhy", "tngcheck", "tngrisk", "tngstamp", "tnghold", "tngtier", "tngrefs", "tngcard",
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
@@ -396,6 +397,15 @@ REQUIRED = {
     "dilatiers": ["groups"],
     "dilarefs": ["refs", "checked"],
     "dilacard": ["tag", "lines"],
+    "sakq": ["ask"],
+    "sakwhy": ["rows"],
+    "sakcheck": ["rows"],
+    "sakshield": ["items"],
+    "sakstamp": ["ask", "verdict"],
+    "sakdo": ["rows"],
+    "saktier": ["groups"],
+    "sakrefs": ["refs", "checked"],
+    "sakcard": ["tag", "lines"],
     "tngq": ["ask"],
     "tngwhy": ["rows"],
     "tngcheck": ["rows"],
@@ -1122,6 +1132,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "dilatiers.title": 30, "dilatiers.groups": (1, 3), "dilatiers.label": 22, "dilatiers.rows": (1, 3), "dilatiers.text": 34, "dilatiers.src": 46,
     "dilarefs.headline": 30, "dilarefs.refs": (1, 4), "dilarefs.name": 18, "dilarefs.sub": 20, "dilarefs.chip": 28,
     "dilacard.tag": 20, "dilacard.lines": (1, 3), "dilacard.line": 52,
+    "sakq.tag": 22, "sakq.ask": 28,
+    "sakwhy.title": 24, "sakwhy.rows": (2, 2), "sakwhy.text": 22, "sakwhy.note": 30,
+    "sakcheck.title": 24, "sakcheck.rows": (1, 3), "sakcheck.text": 30, "sakcheck.src": 12, "sakcheck.blank": 20,
+    "sakshield.title": 26, "sakshield.items": (2, 2), "sakshield.text": 20, "sakshield.src": 14, "sakshield.note": 36,
+    "sakstamp.ask": 28, "sakstamp.label": 40, "sakstamp.src": 40,
+    "sakdo.title": 26, "sakdo.rows": (1, 4), "sakdo.text": 32, "sakdo.src": 40,
+    "saktier.title": 30, "saktier.groups": (1, 3), "saktier.label": 24, "saktier.rows": (1, 3), "saktier.text": 32, "saktier.src": 40,
+    "sakrefs.headline": 30, "sakrefs.refs": (1, 4), "sakrefs.name": 18, "sakrefs.sub": 22, "sakrefs.chip": 28,
+    "sakcard.tag": 20, "sakcard.lines": (1, 3), "sakcard.line": 52,
     "tngq.tag": 22, "tngq.ask": 28,
     "tngwhy.title": 24, "tngwhy.rows": (2, 2), "tngwhy.text": 22, "tngwhy.note": 30,
     "tngcheck.title": 24, "tngcheck.rows": (1, 3), "tngcheck.text": 30, "tngcheck.src": 12, "tngcheck.blank": 20,
@@ -6755,6 +6774,86 @@ def check_dilacard(scene, c):
     _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #39 (ep239, Myth or fact? bawal magpadede kapag may sakit si Mommy): sakq, sakwhy, sakcheck, sakshield, sakstamp, sakdo, saktier, sakrefs, sakcard ----------
+SAKSHIELD_ICONS = ("shield", "fever")
+SAKDO_ICONS = ("wash", "mask", "pump", "ask")
+SAKTIER_ICONS = ("worry", "fever", "nofeed", "wake")
+
+
+def check_sakq(scene, c):
+    """The belief hook: a tag, the belief as a question; a rainy window, a sniffly mom (woman, red nose, tissue) holding the whole baby girl (bow) with little germs drifting by, Lola (a woman, grey bun, glasses) raising a wagging finger; two empty MYTH / FACT tags swing in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "sakq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["sakq.ask"])
+
+
+def check_sakwhy(scene, c):
+    """Why people say it: two panels at their beats (mom (woman) holding the whole baby girl close while two germs bounce near them and a heart floats; Lola (woman) telling mom (woman) with a speech bubble holding a milk drop, a germ and a ? that pulses); a note at noteAt."""
+    _ka_texts(scene, c, "sakwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "sakwhy")
+
+
+def check_sakcheck(scene, c):
+    """What the sources say: mom (woman) holding the whole baby girl (bow), dashed lines to a round inset with a big milk drop (antibodies inside) where a germ flies in and bounces off (from 0.8 s, every 1.4 s); labels outside with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "sakcheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "sakcheck", src=True)
+
+
+def check_sakshield(scene, c):
+    """The bonus: exactly two cards at their beats (shield: the baby girl's whole face inside a ring of antibodies that turns while a germ bounces off; fever: mom (woman, red nose) with a thermometer still holding the baby girl, a heart pulsing), each with a source chip; a note at noteAt."""
+    _ka_texts(scene, c, "sakshield", ("title", "note"))
+    _tq_rows(scene, c, "items", "sakshield", icons=SAKSHIELD_ICONS, src=True)
+
+
+def check_sakstamp(scene, c):
+    """The verdict: two milk-drop tags labelled MYTH and FACT hang from a line on pegs and swing in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["sakstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "sakstamp", ("label", "src"))
+
+
+def check_sakdo(scene, c):
+    """How to do it: mom (woman) in a face mask holds the whole baby girl (bow) beside a table with a soap pump, bubbles rising (idle); rows with moving icons (wash: water drips over hands under a tap, mask: a face mask that bobs, pump: a bottle of mom's milk handed over that sways, ask: a speech bubble with a stethoscope and ? that pulses); a source line."""
+    _ka_texts(scene, c, "sakdo", ("title", "src"))
+    _tq_rows(scene, c, "rows", "sakdo", icons=SAKDO_ICONS)
+
+
+def check_saktier(scene, c):
+    """When to get help: one to three cards with a coloured top band (teal talk, amber now, red er) with a mono label; rows with a round badge whose icon wiggles (worry, fever, nofeed, wake); a source line."""
+    _ka_texts(scene, c, "saktier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["saktier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["saktier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["saktier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in SAKTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(SAKTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["saktier.text"])
+
+
+def check_sakrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that drop in from above at their beats with a round milk-drop badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "sakrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["sakrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["sakrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["sakrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_sakcard(scene, c):
+    """The closing teal card; under it mom (woman) holding the whole baby girl (bow) beside dad (man) with his arm around them, hearts float up."""
+    c.text(scene, "tag", "", LIMITS["sakcard.tag"])
+    _items(scene, c, "lines", LIMITS["sakcard.lines"], LIMITS["sakcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #36 (ep236, Myth or fact? dede sa bote nang nakahiga): tngq, tngwhy, tngcheck, tngrisk, tngstamp, tnghold, tngtier, tngrefs, tngcard ----------
 TNGRISK_ICONS = ("choke", "prop")
 TNGHOLD_ICONS = ("semi", "tilt", "noprop", "sleep")
@@ -7835,6 +7934,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
+          "sakq": check_sakq, "sakwhy": check_sakwhy, "sakcheck": check_sakcheck, "sakshield": check_sakshield, "sakstamp": check_sakstamp, "sakdo": check_sakdo, "saktier": check_saktier, "sakrefs": check_sakrefs, "sakcard": check_sakcard,
           "tngq": check_tngq, "tngwhy": check_tngwhy, "tngcheck": check_tngcheck, "tngrisk": check_tngrisk, "tngstamp": check_tngstamp, "tnghold": check_tnghold, "tngtier": check_tngtier, "tngrefs": check_tngrefs, "tngcard": check_tngcard,
           "cerq": check_cerq, "cerwhy": check_cerwhy, "cercheck": check_cercheck, "cerrisk": check_cerrisk, "cerstamp": check_cerstamp, "cerdo": check_cerdo, "certier": check_certier, "cerrefs": check_cerrefs, "cercard": check_cercard,
           "halikq": check_halikq, "halikwhy": check_halikwhy, "halikcheck": check_halikcheck, "halikheal": check_halikheal, "halikstamp": check_halikstamp, "halikdo": check_halikdo, "haliktier": check_haliktier, "halikrefs": check_halikrefs, "halikcard": check_halikcard,
