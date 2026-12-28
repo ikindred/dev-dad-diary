@@ -603,6 +603,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep138 (#38, Christmas leftovers: one photo + web search → a 3-day menu with official sources, USDA rules) | `tiraq`, `tirasnap`, `tiraask`, `tiramenu`, `tirarules` |
 | ep139 (#39, night shift set up from one chat: the Claude app sets the alarm, the calendar event and the message draft through the phone's own apps) | `phxq`, `phxapps`, `phxalarm`, `phxcards`, `phxtips` |
 | ep140 (#40, January baby budget in Claude Sheets: one prompt makes a sheet with formulas, red if over and a pie chart; one line a night updates it) | `bshq`, `bshask`, `bshgrid`, `bshnight`, `bshtips` |
+| ep141 (#41, post-Christmas house reset on a Claude whiteboard: a dictated brain dump becomes groups and arrows, then a timeline, and Claude finds the missing step) | `wbdq`, `wbdask`, `wbdsort`, `wbdtime`, `wbdtips` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3529,6 +3530,78 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "tips", "type": "bshtips", "head": "Para *sulit*", "tips": [{"icon": "📂", "big": "Artifacts", "sub": "nandoon ang sheet"}, {"icon": "🔗", "big": "Share link", "sub": "view only"},
  {"icon": "⬇️", "big": ".xlsx / CSV", "sub": "i-export sa web o desktop"}], "warn": "Sample amounts lang", "captions": ["Where.", "Export."]}
+```
+
+#### `wbdq`: the question hook with the result on screen; a whiteboard whose three sections land with their sticky notes, arrows drawing between them, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 30 characters (`*teal*`, `_coral_`). |
+| `title`, `tag` | Optional board title, up to 24 (default "Whiteboard"), and a tag, up to 16 (e.g. "Sample board"). |
+| `groups` | Exactly 3 `{"name": up to 12, "items": 1 to 2 notes up to 16, "at"}` (itemAt 0.4, 0.25); notes pop 0.12 s apart. |
+| `linksAt` | Optional: the two arrows between the sections' first notes draw (last section + 0.4; 0.3 s each, scribbles). |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 (L × 0.8). |
+
+```json
+{"id": "hook", "type": "wbdq", "head": "Magulo pa ang *bahay?*", "tag": "Sample board", "groups": [{"name": "Linis", "items": ["Clean the fridge"]},
+ {"name": "Errands", "items": ["Market run"]}, {"name": "Media Noche", "items": ["Cook on the 31st"]}], "stamp": "MAY PLANO NA ✓", "captions": ["The question.", "The fix."]}
+```
+
+#### `wbdask`: the dictated brain dump; a Claude composer with a pulsing mic while the dump lines appear, a send arrow, a whiteboard artifact card, chips
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 5 dictated lines up to 46 (itemAt 0.5, 0.45); each appears in min(1.6, 0.045 × length) s (keys); the mic rings pulse every 1 s until `doneAt` (hums). |
+| `doneAt`, `sendAt` | Optional: dictation ends (last line end + 0.3); the send arrow pops (done + 0.5). |
+| `card`, `cardAt` | The whiteboard card's title, up to 26; it slides in at `cardAt` (send + 0.5) with "Whiteboard · nasa Artifacts tab". |
+| `chips`, `chipsAt` | Optional 1 to 4 chips up to 30 (`cardAt` + 0.8, 0.6 s apart, or their own `at`). |
+
+```json
+{"id": "ask", "type": "wbdask", "lines": ["Make a whiteboard for our house reset.", "Group it and show what comes first."], "card": "New Year house reset",
+ "chips": ["🆓 Free plan ✓", "⏳ Rolling out pa"], "captions": ["The dump.", "The board."]}
+```
+
+#### `wbdsort`: Claude organizes the dump; sticky notes pop scattered, fly into three dashed sections, and dependency arrows draw between them
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Optional board title, up to 24. |
+| `groups` | Exactly 3 section names up to 12. |
+| `notes` | 4 to 7 `{"text": up to 16, "group": 0 to 2, "at"}` (itemAt 0.3, 0.2), at most 3 per section; they fly in at `sortAt` (L × 0.35), 0.12 s apart (a plop each). |
+| `links`, `linkAt` | Optional 0 to 3 `[from, to]` note indexes; arrows draw at `linkAt` (L × 0.62), 0.45 s apart (scribbles). |
+| `rule`, `ruleAt` | Optional rule tag, up to 30 (last arrow + 0.5). |
+
+```json
+{"id": "sort", "type": "wbdsort", "groups": ["Linis", "Errands", "Media Noche"], "notes": [{"text": "Decor down", "group": 0}, {"text": "Clean the fridge", "group": 0},
+ {"text": "Market run", "group": 1}, {"text": "Cook on the 31st", "group": 2}], "links": [[1, 2], [2, 3]], "rule": "Arrows = ano ang mauuna", "captions": ["Groups.", "Arrows."]}
+```
+
+#### `wbdtime`: the timeline and the gap; an ask bubble types, three day columns rise on a timeline, a second ask types and a dashed new sticky lands with a sparkle
+
+| Field | Meaning |
+| --- | --- |
+| `ask`, `askAt` | The ask, up to 38; the bubble pops at `askAt` (0.4) and types 0.3 s later (keys). |
+| `days`, `daysAt` | Exactly 3 `{"day": up to 8, "items": 1 to 2 notes up to 16}`; the board rises at `daysAt` (ask end + 0.3), the timeline line draws, columns rise 0.35 s apart. |
+| `gapAsk`, `gapAt` | Optional second ask, up to 44 (L × 0.55; keys). |
+| `gap`, `gapNoteAt` | Optional `{"text": up to 18, "day": 0 to 2}`: the dashed sticky lands in that day (gap ask end + 0.4) with a sparkle. |
+| `note`, `noteAt` | Optional dashed note chip, up to 34 (L × 0.85). |
+
+```json
+{"id": "time", "type": "wbdtime", "ask": "Turn it into a timeline, Dec 29–31.", "days": [{"day": "Dec 29", "items": ["Decor down"]}, {"day": "Dec 30", "items": ["Market run"]},
+ {"day": "Dec 31", "items": ["Cook Media Noche"]}], "gapAsk": "What's missing between market and cooking?", "gap": {"text": "Check the gas tank", "day": 1}, "captions": ["Timeline.", "Gap."]}
+```
+
+#### `wbdtips`: where the board lives and what Free can do; three pinned sticky-note cards that swing down, an amber warning strip
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Up to 24 characters (`*teal*`). |
+| `tips` | Exactly 3 `{"icon": up to 4, "big": up to 12, "sub": up to 34, "at"}` (itemAt 0.5, 0.6). |
+| `warn`, `warnAt` | Optional amber strip, up to 44 (L × 0.7). |
+
+```json
+{"id": "tips", "type": "wbdtips", "head": "Para *sulit*", "tips": [{"icon": "📂", "big": "Artifacts", "sub": "nandoon ang board"}, {"icon": "🔒", "big": "Private", "sub": "sa Free; screenshot"},
+ {"icon": "💬", "big": "Sa chat", "sub": "walang Ask Claude sa board sa app"}], "warn": "Sample board lang", "captions": ["Where.", "Free."]}
 ```
 
 #### `askcard`: the hook question, two term tiles and a not-equal sign (Dad Lessons)

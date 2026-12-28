@@ -91,6 +91,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tiraq", "tirasnap", "tiraask", "tiramenu", "tirarules",
                "phxq", "phxapps", "phxalarm", "phxcards", "phxtips",
                "bshq", "bshask", "bshgrid", "bshnight", "bshtips",
+               "wbdq", "wbdask", "wbdsort", "wbdtime", "wbdtips",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -660,6 +661,11 @@ REQUIRED = {
     "bshgrid": ["cols", "rows"],
     "bshnight": ["ask", "row"],
     "bshtips": ["head", "tips"],
+    "wbdq": ["head", "groups"],
+    "wbdask": ["lines", "card"],
+    "wbdsort": ["groups", "notes"],
+    "wbdtime": ["ask", "days"],
+    "wbdtips": ["head", "tips"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -821,6 +827,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "bshgrid.title": 22, "bshgrid.tag": 16, "bshgrid.cols": (3, 3), "bshgrid.col": 7, "bshgrid.rows": (3, 4), "bshgrid.name": 9,
     "bshgrid.cell": 7, "bshgrid.formula": 14, "bshgrid.rule": 26,
     "bshnight.time": 10, "bshnight.ask": 34, "bshnight.name": 9, "bshnight.cell": 7, "bshnight.card": 26, "bshnight.note": 34,
+    "wbdq.head": 30, "wbdq.title": 24, "wbdq.tag": 16, "wbdq.groups": (3, 3), "wbdq.name": 12, "wbdq.items": (1, 2), "wbdq.item": 16, "wbdq.stamp": 18,
+    "wbdask.lines": (1, 5), "wbdask.line": 46, "wbdask.card": 26, "wbdask.chips": (1, 4), "wbdask.chip": 30,
+    "wbdsort.title": 24, "wbdsort.groups": (3, 3), "wbdsort.group": 12, "wbdsort.notes": (4, 7), "wbdsort.note": 16, "wbdsort.links": (0, 3), "wbdsort.rule": 30,
+    "wbdtime.ask": 38, "wbdtime.days": (3, 3), "wbdtime.day": 8, "wbdtime.items": (1, 2), "wbdtime.item": 16, "wbdtime.gapAsk": 44, "wbdtime.gap": 18, "wbdtime.note": 34,
+    "wbdtips.head": 24, "wbdtips.tips": (3, 3), "wbdtips.icon": 4, "wbdtips.big": 12, "wbdtips.sub": 34, "wbdtips.warn": 44,
     "bshtips.head": 24, "bshtips.tips": (3, 3), "bshtips.icon": 4, "bshtips.big": 12, "bshtips.sub": 34, "bshtips.warn": 44,
     "phxtips.head": 24, "phxtips.tips": (3, 3), "phxtips.icon": 4, "phxtips.big": 12, "phxtips.sub": 30, "phxtips.paths": (1, 2), "phxtips.path": 34,
     "plkleft.head": 24, "plkleft.ask": 28, "plkleft.title": 18, "plkleft.missing": (1, 3), "plkleft.item": 14, "plkleft.warns": (1, 2), "plkleft.warn": 30,
@@ -5420,6 +5431,109 @@ def check_bshtips(scene, c):
     c.text(scene, "warn", "", LIMITS["bshtips.warn"], required=False)
 
 
+# ---------- AI Dad Hack #41 (ep141, post-Christmas house reset on a Claude whiteboard: dictate a brain dump, groups and arrows, a timeline, find the gap): wbdq, wbdask, wbdsort, wbdtime, wbdtips ----------
+def _wbd_items(c, node, key, path, limits, limit):
+    for i, item in enumerate(c.entries(node, key, path, limits)):
+        if not is_text(item) or len(item) > limit:
+            c.error(f"{path}{key}[{i}]", f"must be text up to {limit} characters")
+
+
+def check_wbdq(scene, c):
+    """The question hook with the result on screen: the head question; a whiteboard (title, tag) whose three sections
+    (groups: {"name", "items": 1 to 2 sticky notes, "at"}) land in turn, arrows drawing between them at linksAt; an
+    optional stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["wbdq.head"])
+    c.text(scene, "title", "", LIMITS["wbdq.title"], required=False)
+    c.text(scene, "tag", "", LIMITS["wbdq.tag"], required=False)
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["wbdq.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"name": "Linis", "items": ["Decor down"]}')
+            continue
+        c.text(g, "name", f"groups[{i}].", LIMITS["wbdq.name"])
+        _wbd_items(c, g, "items", f"groups[{i}].", LIMITS["wbdq.items"], LIMITS["wbdq.item"])
+    c.text(scene, "stamp", "", LIMITS["wbdq.stamp"], required=False)
+
+
+def check_wbdask(scene, c):
+    """The dictated brain dump: a Claude composer with a mic that pulses while the dump lines (lines, 1 to 5) appear; a
+    check mark taps at doneAt and send at sendAt; a whiteboard artifact card (card) slides in at cardAt; plan chips
+    (chips, 1 to 4) pop in turn."""
+    _line_items(c, scene, "lines", LIMITS["wbdask.lines"], LIMITS["wbdask.line"])
+    c.text(scene, "card", "", LIMITS["wbdask.card"])
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["wbdask.chips"], LIMITS["wbdask.chip"])
+
+
+def check_wbdsort(scene, c):
+    """Claude organizes the dump: sticky notes (notes: {"text", "group": 0 to 2, "at"}) pop scattered on the board, then
+    fly into three labeled sections (groups) at sortAt; dependency arrows (links: [from, to] note indexes) draw at linkAt;
+    an optional rule tag (rule, ruleAt)."""
+    c.text(scene, "title", "", LIMITS["wbdsort.title"], required=False)
+    groups = c.entries(scene, "groups", "", LIMITS["wbdsort.groups"])
+    for i, g in enumerate(groups):
+        if not is_text(g) or len(g) > LIMITS["wbdsort.group"]:
+            c.error(f"groups[{i}]", f"must be text up to {LIMITS['wbdsort.group']} characters")
+    notes = c.entries(scene, "notes", "", LIMITS["wbdsort.notes"])
+    per = [0, 0, 0]
+    for i, n in enumerate(notes):
+        if not isinstance(n, dict):
+            c.error(f"notes[{i}]", 'must be an object like {"text": "Clean the fridge", "group": 0}')
+            continue
+        c.text(n, "text", f"notes[{i}].", LIMITS["wbdsort.note"])
+        g = n.get("group")
+        if not isinstance(g, int) or isinstance(g, bool) or not 0 <= g <= 2:
+            c.error(f"notes[{i}].group", "must be 0, 1 or 2 (which section)")
+        else:
+            per[g] += 1
+    if any(k > 3 for k in per):
+        c.error("notes", "at most 3 notes per section (they stack in one column)")
+    links = scene.get("links", [])
+    if "links" in scene:
+        c.entries(scene, "links", "", LIMITS["wbdsort.links"])
+    for i, l in enumerate(links if isinstance(links, list) else []):
+        if not (isinstance(l, list) and len(l) == 2 and all(isinstance(k, int) and not isinstance(k, bool) and 0 <= k < len(notes) for k in l) and l[0] != l[1]):
+            c.error(f"links[{i}]", "must be [from, to]: two different note indexes")
+    c.text(scene, "rule", "", LIMITS["wbdsort.rule"], required=False)
+
+
+def check_wbdtime(scene, c):
+    """The timeline and the gap: a chat bubble whose ask (ask) types; three day columns (days: {"day", "items": 1 to 2})
+    rise in turn; a second bubble (gapAsk) types at gapAt; a dashed new sticky (gap: {"text", "day": 0 to 2}) lands in its
+    day with a sparkle; an optional note chip (note, noteAt)."""
+    c.text(scene, "ask", "", LIMITS["wbdtime.ask"])
+    for i, d in enumerate(c.entries(scene, "days", "", LIMITS["wbdtime.days"])):
+        if not isinstance(d, dict):
+            c.error(f"days[{i}]", 'must be an object like {"day": "Dec 29", "items": ["Decor down"]}')
+            continue
+        c.text(d, "day", f"days[{i}].", LIMITS["wbdtime.day"])
+        _wbd_items(c, d, "items", f"days[{i}].", LIMITS["wbdtime.items"], LIMITS["wbdtime.item"])
+    c.text(scene, "gapAsk", "", LIMITS["wbdtime.gapAsk"], required=False)
+    gap = scene.get("gap")
+    if gap is not None:
+        if not isinstance(gap, dict):
+            c.error("gap", 'must be an object like {"text": "Check the gas tank", "day": 1}')
+        else:
+            c.text(gap, "text", "gap.", LIMITS["wbdtime.gap"])
+            d = gap.get("day")
+            if not isinstance(d, int) or isinstance(d, bool) or not 0 <= d <= 2:
+                c.error("gap.day", "must be 0, 1 or 2")
+    c.text(scene, "note", "", LIMITS["wbdtime.note"], required=False)
+
+
+def check_wbdtips(scene, c):
+    """Where the board lives and what Free can do: the head; exactly three pinned sticky-note cards (tips: {"icon",
+    "big", "sub", "at"}) that swing in; an optional amber warning strip (warn, warnAt)."""
+    c.text(scene, "head", "", LIMITS["wbdtips.head"])
+    for i, item in enumerate(c.entries(scene, "tips", "", LIMITS["wbdtips.tips"])):
+        if not isinstance(item, dict):
+            c.error(f"tips[{i}]", 'must be an object like {"icon": "📂", "big": "Artifacts", "sub": "nandoon ang board"}')
+            continue
+        c.text(item, "icon", f"tips[{i}].", LIMITS["wbdtips.icon"])
+        c.text(item, "big", f"tips[{i}].", LIMITS["wbdtips.big"])
+        c.text(item, "sub", f"tips[{i}].", LIMITS["wbdtips.sub"], required=False)
+    c.text(scene, "warn", "", LIMITS["wbdtips.warn"], required=False)
+
+
 # ---------- Tiny Toes #05 (ep05, family sync): triblame, tapgrid, triphone ----------
 FAMILY_LOOKS = ("man", "woman", "lola", "lolo")
 
@@ -8011,6 +8125,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "tiraq": check_tiraq, "tirasnap": check_tirasnap, "tiraask": check_tiraask, "tiramenu": check_tiramenu, "tirarules": check_tirarules,
           "phxq": check_phxq, "phxapps": check_phxapps, "phxalarm": check_phxalarm, "phxcards": check_phxcards, "phxtips": check_phxtips,
           "bshq": check_bshq, "bshask": check_bshask, "bshgrid": check_bshgrid, "bshnight": check_bshnight, "bshtips": check_bshtips,
+          "wbdq": check_wbdq, "wbdask": check_wbdask, "wbdsort": check_wbdsort, "wbdtime": check_wbdtime, "wbdtips": check_wbdtips,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,

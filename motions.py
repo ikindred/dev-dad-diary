@@ -124,6 +124,24 @@ def _item_ats(s, L, key, lead, share):
     return [item_at(x, L, i, len(xs), lead, share) for i, x in enumerate(xs)]
 
 
+def _wbd_done(s, L):
+    """wbdask end of dictation: doneAt (at least the last line's end + 0.1) or the last line's end + 0.3, at most L - 1.8."""
+    last = max([0.5] + [a + min(1.6, 0.045 * len(text_of(x))) for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.45), items(s, "lines"))])
+    d = s.get("doneAt")
+    return min(L - 1.8, max(last + 0.1, d) if isinstance(d, (int, float)) and not isinstance(d, bool) else last + 0.3)
+
+
+def _wbd_sort(s, L):
+    """wbdsort's sortAt: L * 0.35 by default, at most L - 2.0."""
+    return min(L - 2.0, num(s, "sortAt", L * 0.35))
+
+
+def _wbd_days(s, L):
+    """wbdtime's daysAt: the ask's end + 0.3 by default, at most L - 2.0."""
+    a = num(s, "askAt", 0.4) + 0.3
+    return min(L - 2.0, num(s, "daysAt", a + min(1.6, 0.045 * len(s.get("ask") or "")) + 0.3))
+
+
 def _beats(s, L, key, lead, share):
     """(beat, item) for every item in s[key]; item is {} when not a dict."""
     xs = items(s, key)
@@ -1245,6 +1263,28 @@ SOUND_MOTIONS = {
     # listAt + 0.8, at most L - 0.9; 0.5 s)
     "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
                                                 max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
+    # ---- ep141 (post-Christmas house reset on a Claude whiteboard: dictate a brain dump, groups and arrows, a timeline, find the gap): wbdq, wbdask, wbdsort, wbdtime, wbdtips ----
+    # wbdq: sections and notes are beats; the two arrows between sections draw at linksAt (last section + 0.4, at most L - 0.9; 0.3 s each)
+    "wbdq": [M("draw", "arrows", lambda s, L: (lambda a: [(a + 0.3 * i, a + 0.3 * i + 0.3) for i in range(2)])(
+        min(L - 0.9, num(s, "linksAt", max([0.4] + _item_ats(s, L, "groups", 0.4, 0.25)) + 0.4))))],
+    # wbdask: each dump line types at its beat (itemAt 0.5, 0.45; min(1.6, 0.045 * length) s); the mic rings pulse every 1 s from 0.3 s
+    # to the end of dictation (doneAt, last line end + 0.3, at most L - 1.8) - 0.2
+    "wbdask": [M("typing", "lines", lambda s, L: [(a, a + min(1.6, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                  for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.45), items(s, "lines"))]),
+               M("wave", "mic", lambda s, L: _loop(0.3, _wbd_done(s, L) - 0.2, 1.0))],
+    # wbdsort: the notes fly into their sections from sortAt + 0.3 (sortAt L * 0.35, at most L - 2.0), 0.12 s apart, landing 0.45 s later
+    # (a plop each); the arrows draw at linkAt (L * 0.62, at most L - 1.2, at least sort + 0.6 + 0.12 * notes), 0.45 s apart, 0.4 s each
+    "wbdsort": [M("drop", "notes", lambda s, L: [(_wbd_sort(s, L) + 0.75 + 0.12 * i,) * 2 for i in range(len(items(s, "notes")))]),
+                M("draw", "links", lambda s, L: (lambda a: [(a + 0.45 * i, a + 0.45 * i + 0.4) for i in range(len(items(s, "links")))])(
+                    min(L - 1.2, max(_wbd_sort(s, L) + 0.6 + 0.12 * len(items(s, "notes")), num(s, "linkAt", L * 0.62)))))],
+    # wbdtime: the ask types at askAt + 0.3 (askAt 0.4); the timeline line draws at daysAt + 0.2 (ask end + 0.3, at most L - 2.0; 0.5 s);
+    # the gap ask types at gapAt + 0.3 (L * 0.55, at most L - 1.6, at least the last column + 0.2)
+    "wbdtime": [M("typing", "ask", lambda s, L: (lambda a, n: (a, a + min(1.6, 0.045 * n), n))(num(s, "askAt", 0.4) + 0.3, len(s.get("ask") or ""))),
+                M("draw", "line", lambda s, L: (lambda d: (d + 0.2, d + 0.7))(_wbd_days(s, L))),
+                M("typing", "gap", lambda s, L: (lambda n: (lambda g: [(g + 0.3, g + 0.3 + min(1.6, 0.045 * n), n)])(
+                    min(L - 1.6, max(_wbd_days(s, L) + 0.4 + 0.35 * len(items(s, "days")) + 0.2, num(s, "gapAt", L * 0.55)))) if n else [])(len(s.get("gapAsk") or "")))],
+    # wbdtips: the cards and the warning strip are beats
+    "wbdtips": [],
     # ---- ep140 (January baby budget in Claude Sheets: one prompt, formulas, red if over, a nightly line): bshq, bshask, bshgrid, bshnight, bshtips ----
     # bshq: rows, the red flash, the pie and the stamp are beats (entrances)
     "bshq": [],

@@ -1,0 +1,1258 @@
+{
+  "number": 141,
+  "title": "AI Dad Hack #41: Magulo pa ang bahay after Pasko? House reset sa isang Claude whiteboard, Free plan",
+  "series": "adh",
+  "seriesNumber": 41,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "House reset, *isang brain dump*",
+    "note": "Claude whiteboard, Free plan"
+  },
+  "caption": "Magulo pa ang bahay after Pasko, pero Media Noche na? Pagkatulog ni Kyra, i-dictate lahat sa Claude app (Free plan): isang whiteboard na may groups, arrows kung ano ang mauuna, at timeline Dec 29 to 31. Sa Free, private ang board, so screenshot para kay misis. Rolling out pa.\n\nPrompt:\n\"Make a whiteboard for our house reset. Take down the decor, wash her crib sheets, return the gift that doesn't fit, clean the fridge, market for Media Noche, cook on the 31st. Group it and show what comes first.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "wbdq",
+      "head": "Magulo pa ang *bahay?*",
+      "title": "New Year house reset",
+      "tag": "Sample board",
+      "groups": [
+        {
+          "name": "Linis",
+          "items": [
+            "Clean the fridge",
+            "Decor down"
+          ],
+          "at": 0.4
+        },
+        {
+          "name": "Errands",
+          "items": [
+            "Market run",
+            "Return the gift"
+          ],
+          "at": 0.75
+        },
+        {
+          "name": "Media Noche",
+          "items": [
+            "Cook on the 31st"
+          ],
+          "at": 1.1
+        }
+      ],
+      "linksAt": 1.7,
+      "stamp": "MAY PLANO NA ✓",
+      "stampAt": "c1+2.4",
+      "captions": [
+        {
+          "say": "[curious] Magulo pa ang bahay after Pasko, pero Media Noche na?",
+          "show": "Magulo pa ang bahay? *Media Noche na!*"
+        },
+        {
+          "say": "Pagkatulog ni Kyra, i-dictate lahat sa Claude, at gagawa siya ng whiteboard. Free plan lang.",
+          "show": "Isang brain dump → *Claude whiteboard*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "wbdask",
+      "transition": "fade",
+      "lines": [
+        {
+          "text": "Make a whiteboard for our house reset.",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "Take down the decor, wash her crib sheets,",
+          "at": "c0+2.1"
+        },
+        {
+          "text": "return the gift that doesn't fit, clean the",
+          "at": "c0+3.9"
+        },
+        {
+          "text": "fridge, market for Media Noche, cook on",
+          "at": "c0+5.7"
+        },
+        {
+          "text": "the 31st. Group it and show what comes first.",
+          "at": "c0+7.5"
+        }
+      ],
+      "card": "New Year house reset",
+      "cardAt": "c1+0.6",
+      "chips": [
+        {
+          "text": "🆓 Free plan ✓",
+          "at": "c1+1.4"
+        },
+        {
+          "text": "📱 iPhone + Android",
+          "at": "c1+2.2"
+        },
+        {
+          "text": "⏳ Rolling out pa",
+          "at": "c1+3.0"
+        },
+        {
+          "text": "⚙️ Create and edit files: on",
+          "at": "c1+3.8"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Sa Claude app, i-tap ang mic at sabihin lahat: make a whiteboard for our house reset, decor, labada, ref, palengke, luto.",
+          "show": "I-tap ang 🎙️, *sabihin lahat*"
+        },
+        {
+          "say": "Basahin muna ang text, saka i-send. Kasama ang Free plan, pero rolling out pa, so posibleng wala pa sa app mo.",
+          "show": "Basahin muna · *Free plan, rolling out*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "type": "wbdsort",
+      "transition": "fade",
+      "title": "New Year house reset",
+      "groups": [
+        "Linis",
+        "Errands",
+        "Media Noche"
+      ],
+      "notes": [
+        {
+          "text": "Decor down",
+          "group": 0,
+          "at": 0.4
+        },
+        {
+          "text": "Return the gift",
+          "group": 1,
+          "at": 0.6
+        },
+        {
+          "text": "Clean the fridge",
+          "group": 0,
+          "at": 0.8
+        },
+        {
+          "text": "Market run",
+          "group": 1,
+          "at": 1.0
+        },
+        {
+          "text": "Wash crib sheets",
+          "group": 0,
+          "at": 1.2
+        },
+        {
+          "text": "Cook on the 31st",
+          "group": 2,
+          "at": 1.4
+        }
+      ],
+      "sortAt": "c0+1.8",
+      "links": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "linkAt": "c1+0.6",
+      "rule": "Arrows = ano ang mauuna",
+      "ruleAt": "c1+2.4",
+      "captions": [
+        {
+          "say": "Inayos ni Claude ang kalat na listahan into groups, gamit ang shapes at sections.",
+          "show": "Kalat na listahan → *groups*"
+        },
+        {
+          "say": "May arrows pa kung ano ang mauuna: linisin ang ref, saka mamalengke, saka magluto.",
+          "show": "Arrows: *ano ang mauuna*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "type": "wbdtime",
+      "transition": "fade",
+      "ask": "Turn it into a timeline, Dec 29–31.",
+      "askAt": "c0+0.3",
+      "days": [
+        {
+          "day": "Dec 29",
+          "items": [
+            "Decor down",
+            "Return the gift"
+          ]
+        },
+        {
+          "day": "Dec 30",
+          "items": [
+            "Clean the fridge",
+            "Market run"
+          ]
+        },
+        {
+          "day": "Dec 31",
+          "items": [
+            "Wash crib sheets",
+            "Cook Media Noche"
+          ]
+        }
+      ],
+      "gapAsk": "What's missing between market and cooking?",
+      "gapAt": "c1+0.2",
+      "gap": {
+        "text": "Check the gas tank",
+        "day": 1
+      },
+      "note": "Sample board · *i-check mo pa rin*",
+      "noteAt": "c1+4.2",
+      "captions": [
+        {
+          "say": "Sa chat ng board, sabihin: turn it into a timeline, December twenty-ninth to thirty-first.",
+          "show": "*Turn it into a timeline*"
+        },
+        {
+          "say": "Itanong din: what's missing between the market and cooking? Sa sample na ito, nag-suggest si Claude: check the gas tank.",
+          "show": "Itanong: *what's missing?*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "type": "wbdtips",
+      "transition": "fade",
+      "head": "Para *sulit*",
+      "tips": [
+        {
+          "icon": "📂",
+          "big": "Artifacts",
+          "sub": "nandoon ang board, balikan anytime",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "🔒",
+          "big": "Private",
+          "sub": "sa Free; screenshot para kay misis",
+          "at": "c0+3.0"
+        },
+        {
+          "icon": "💬",
+          "big": "Sa chat",
+          "sub": "walang Ask Claude sa board sa app",
+          "at": "c1+0.3"
+        }
+      ],
+      "warn": "Kasama sa usage limits · sample board lang",
+      "warnAt": "c1+3.0",
+      "captions": [
+        {
+          "say": "[thoughtful] Nasa Artifacts tab ang board. Sa Free plan, private ito at hindi ma-share, so i-screenshot at i-send kay misis.",
+          "show": "Artifacts tab · *Free: private, screenshot*"
+        },
+        {
+          "say": "Sa app, sa chat ka mag-utos, wala ang Ask Claude button sa board. Kasama rin ito sa usage limits mo.",
+          "show": "Sa app: *sa chat mag-utos*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.6"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt sa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: unang chore n'yo?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang prompt.",
+          "show": "Nasa caption ang prompt."
+        },
+        {
+          "say": "Comment: anong chore ang uunahin n'yo before New Year?",
+          "show": "*Comment: anong chore ang uunahin n'yo?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-28",
+    "worksIn": "Claude app on iPhone and Android (also web and desktop), every plan including Free; Whiteboards are rolling out, so some accounts may not see them yet. Start by asking for a whiteboard in any chat (or the Whiteboard tile in the Artifacts tab); dictate with the microphone in the message box, check the text, tap send (the check mark / words-stay-in-box flow applies to the chat beside the board); on Free the board is private and can't be shared; the board's Ask Claude button isn't on Claude Mobile, so ask in the chat; needs Settings › Capabilities › Create and edit files (Code execution and file creation) on",
+    "sources": [
+      {
+        "title": "Claude help: Get started with Claude Whiteboards (all plans incl. Free, web, Claude Desktop, Claude Mobile; ask for a whiteboard in any chat or the Whiteboard tile in the Artifacts tab; dictate a brain dump and Claude organizes it into groups, ordered steps and dependencies with shapes, arrows and sections; microphone to dictate, check mark to finish, words stay in the box until sent; regroup by theme or turn it into a timeline; ask what's missing between two steps; saved in the Artifacts tab; Free boards private, can't be shared; Ask Claude doesn't appear on boards in Claude Mobile, ask in the chat; counts toward usage limits)",
+        "url": "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
+      },
+      {
+        "title": "Claude help: What are artifacts and how do I use them? (Whiteboards template on every plan incl. Free, rolling out so you may not see it yet; mobile: ask in any chat, results in the Artifacts tab)",
+        "url": "https://support.claude.com/en/articles/17153992-create-and-use-artifacts"
+      },
+      {
+        "title": "Claude help: Use dictation on Claude mobile (all plans; microphone icon in the message box)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      }
+    ],
+    "claims": [
+      "In the Claude app (iPhone and Android), Free plan included, you can ask for a whiteboard in a chat; Whiteboards are rolling out, so it may not show yet (said and on screen)",
+      "Tap the microphone in the message box and dictate the brain dump (in English here), check the text, then tap send (the check mark / words-stay-in-box flow applies to the chat beside the board)",
+      "Claude organizes a dictated brain dump into groups and ordered steps with dependencies, drawn with sections, shapes and arrows (shapes, arrows and sections; the sticky-note look is our drawing and the board is a sample)",
+      "In the chat beside the board you can ask Claude to turn it into a timeline and ask what's missing between two steps; the suggested gap item (check the gas tank) is a sample answer",
+      "The board is saved in the Artifacts tab; on Free it is private and can't be shared, so screenshot it to send to your partner",
+      "On Claude Mobile the board's Ask Claude button doesn't appear, so give instructions in the chat; whiteboards count toward usage limits",
+      "Artifacts need Settings › Capabilities › Create and edit files (Code execution and file creation) on; shown as a chip and in the pinned comment",
+      "Not claimed: PNG export or doc conversion on Free mobile, sharing or co-editing on Free, Tagalog or mixed Taglish dictation in this hack, ChatGPT support"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-28",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched and read Claude help 18324319 (Whiteboards: all plans incl. Free, web, Desktop and Claude Mobile, rolling out; ask for a whiteboard in any chat; dictated brain dump grouped, ordered, dependencies connected with shapes, arrows and sections; turn it into a timeline; ask what's missing between two steps and Claude adds suggestions to check; saved in the Artifacts tab; Free boards private, can't be shared; Ask Claude doesn't appear in Claude Mobile, ask in the chat; counts toward usage limits), 17153992 (Whiteboards template on every plan, rolling out; mobile: ask in any chat, view in the Artifacts tab; needs Create and edit files in Settings › Capabilities) and 10065434 (mobile dictation on all plans: tap the mic, dictate, tap the arrow to send). Fixes applied: the check-mark step dropped from the first dictation (documented only for the board's chat; now 'Basahin muna ang text, saka i-send', and the composer shows no check mark); 'sticky notes' replaced with 'shapes at sections'; narration shortened under 1,100 characters ('pero Media Noche na?'); Create and edit files setting added on screen, in worksIn and in the pinned comment; caption ends 'Rolling out pa.'; 'Sa chat ng board'. Script check passes: Taglish question opener in narration and caption, three takeaways, no digits in spoken text, only 'saka' as a stress word (clear as 'then'), Kyra only as 'her', comment question then And follow the diary, caption story under 280 then the exact on-screen prompt."
+    }
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+0.75",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+1.1",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+1.7",
+      0.4
+    ],
+    [
+      "scribble-short",
+      "hook.c0+1.85",
+      0.3
+    ],
+    [
+      "pop",
+      "hook.c1",
+      0.4
+    ],
+    [
+      "stamp",
+      "hook.c1+2.4",
+      0.5
+    ],
+    [
+      "pop",
+      "hook.c1+2.4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "ask-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "ask+0.2",
+      0.4
+    ],
+    [
+      "key",
+      "ask.c0+0.44",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+0.51",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+0.59",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+0.75",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+0.86",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+0.94",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+1.1",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+1.18",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+1.28",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+1.44",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+1.53",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+1.61",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+1.78",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+1.85",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+2.22",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+2.32",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+2.4",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+2.56",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+2.64",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+2.72",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+2.89",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+2.99",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+3.06",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+3.24",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+3.33",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+3.41",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+3.58",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+3.65",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+4.03",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+4.12",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+4.2",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+4.37",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+4.45",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+4.53",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+4.7",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+4.78",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+4.87",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+5.02",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+5.13",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+5.2",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+5.38",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+5.46",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+5.83",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+5.92",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6.17",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6.24",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6.32",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6.5",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6.57",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6.66",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6.83",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6.92",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+6.99",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+7.18",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+7.27",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+7.63",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+7.7",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c0+7.79",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+0.12",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+0.21",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+0.28",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+0.45",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+0.53",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+0.71",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+0.8",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+0.88",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+1.03",
+      0.45
+    ],
+    [
+      "key",
+      "ask.c1+1.13",
+      0.45
+    ],
+    [
+      "pop",
+      "ask.c1+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1+2.2",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1+3",
+      0.4
+    ],
+    [
+      "pop",
+      "ask.c1+3.8",
+      0.4
+    ],
+    [
+      "whoosh",
+      "sort-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "sort+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "sort+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "sort+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "sort+0.8",
+      0.4
+    ],
+    [
+      "pop",
+      "sort+1",
+      0.4
+    ],
+    [
+      "pop",
+      "sort+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "sort+1.4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "sort.c0+1.8",
+      0.3
+    ],
+    [
+      "plop",
+      "sort.c0+2.55",
+      0.35
+    ],
+    [
+      "plop",
+      "sort.c0+2.67",
+      0.35
+    ],
+    [
+      "plop",
+      "sort.c0+2.79",
+      0.35
+    ],
+    [
+      "plop",
+      "sort.c0+2.91",
+      0.35
+    ],
+    [
+      "plop",
+      "sort.c0+3.03",
+      0.35
+    ],
+    [
+      "plop",
+      "sort.c0+3.15",
+      0.35
+    ],
+    [
+      "pop",
+      "sort.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "sort.c1+0.6",
+      0.4
+    ],
+    [
+      "scribble-short",
+      "sort.c1+1.05",
+      0.3
+    ],
+    [
+      "pop",
+      "sort.c1+2.4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "time-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "time+0.2",
+      0.4
+    ],
+    [
+      "key",
+      "time.c0+0.65",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+0.74",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+0.82",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+0.98",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+1.08",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+1.17",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+1.33",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+1.42",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+1.53",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+1.69",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+1.79",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+1.86",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+2.04",
+      0.45
+    ],
+    [
+      "key",
+      "time.c0+2.14",
+      0.45
+    ],
+    [
+      "scribble-short",
+      "time.c0+2.67",
+      0.3
+    ],
+    [
+      "pop",
+      "time.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "time.c1+0.2",
+      0.4
+    ],
+    [
+      "key",
+      "time.c1+0.55",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+0.62",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+0.71",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+0.89",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+0.96",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+1.03",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+1.22",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+1.31",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+1.38",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+1.56",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+1.63",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+1.71",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+1.89",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+1.96",
+      0.45
+    ],
+    [
+      "key",
+      "time.c1+2.05",
+      0.45
+    ],
+    [
+      "pop",
+      "time.c1+3.6",
+      0.4
+    ],
+    [
+      "ding",
+      "time.c1+4.2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "tips-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "tips+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c0+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c0+3",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c0+3.6",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c1+3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ],
+    [
+      "scribble",
+      "cta.c0+1.22",
+      0.35
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ]
+  ]
+}
