@@ -636,6 +636,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep241 (Dad Lesson #41, birthmarks / Mongolian spot o pasa) | `balq`, `balpov`, `balname`, `balvs`, `balyear`, `balother`, `baltier`, `balrefs`, `balcard` |
 | ep240 (Dad Lesson #40, cluster feeding / dede nang dede) | `cluq`, `clupov`, `cluwhat`, `clumilk`, `clusign`, `cluhelp`, `clutier`, `clurefs`, `clucard` |
 | ep238 (Dad Lesson #38, first smile / unang ngiti) | `ngitiq`, `ngitipov`, `ngititwo`, `ngitiplay`, `ngiticheck`, `ngitikorek`, `ngititier`, `ngitirefs`, `ngiticard` |
 | ep237 (Dad Lesson #37, straining vs constipation / umiiri si baby) | `iriq`, `iripov`, `iriwhy`, `iritest`, `iriweek`, `irihelp`, `iritier`, `irirefs`, `iricard` |
@@ -7017,6 +7018,123 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep241 components -->
+#### `balq`: question hook: a tag, the question; the whole baby girl (bow) awake on her tummy on a play mat, a blue-gray spot on her lower back; a magnifying glass sways over it and the spot glows; a "?" bubble pops at askAt; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `askAt` | When the bubble pops in. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "balq", "tag": "BALAT O PASA?", "ask": "Pasa ba *'yan?*", "askAt": "c1", "chip": "AAP: 85% ng Asian babies", "chipAt": "c2", "captions": ["Diaper change, tapos may blue-gray sa pwet ni baby.", {"say": "Parang /paˈsaʔ/. Saan galing 'yan?", "show": "Parang pasa. Saan galing 'yan?"}, {"say": "Kadalasan, hindi /paˈsaʔ/ 'yan. Birthmark 'yan, karaniwan sa Asian babies.", "show": "Kadalasan, hindi pasa 'yan. Birthmark 'yan, karaniwan sa Asian babies."}]}
+```
+
+#### `balpov`: the dad moment: a nursery; the whole baby girl (bow) on her tummy on a changing table with the spot showing, the worried dad (man) behind the table, lola (a woman, gray bun, glasses) pointing at the spot; a name tag; lola's chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "balpov", "name": "Kyra", "chip": "Lola: \"Uy, may pasa!\"", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": ["Isipin mo: pinapalitan mo ng diaper si Kyra.", {"say": "Biglang sabi ni Lola: \"Uy, may /paˈsaʔ/ si baby!\"", "show": "Biglang sabi ni Lola: \"Uy, may pasa si baby!\""}, "Kinabahan agad ako. Kaya nag-research ako."]}
+```
+
+#### `balname`: names it: a name banner and an alias; the baby girl on her tummy with dashed leaders to a round skin close-up where six pigment dots pop into the deep layer from 1.0 s (plops); a stat chip at statAt; lines with a spot bullet; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `name` / `alias` | Up to 18 / 24. |
+| `stat` / `statAt` | Up to 24. |
+| `lines` | 1-3 of `{"text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "name", "type": "balname", "title": "Ano *'yan?*", "name": "MONGOLIAN SPOT", "alias": "Dermal melanocytosis", "stat": "85% ng Asian babies", "statAt": "c1", "lines": [{"text": "Pigment cells, malalim sa skin", "at": "c3"}, {"text": "Lower back, pwet, braso, binti", "at": "c4"}], "src": "AAP · MedlinePlus · NHS", "captions": ["Ang tawag: dermal melanocytosis. Dati, Mongolian spot.", "Sabi ng AAP, eighty-five percent ng Asian babies", "ang meron nito pagkapanganak.", "Blue-gray siya kasi nasa malalim na part ng skin ang pigment cells.", "Madalas sa lower back at pwet, pero puwede rin sa likod, balikat, braso o binti."]}
+```
+
+#### `balvs`: birthmark or bruise: two cards, left a steady blue-gray patch with a swaying calendar, right a bruise cycling purple, green, yellow; a label each and rows with a badge at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `left` / `right` | `{"label": up to 10, "rows": 1-3 of {"text": up to 24, "at"}}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "vs", "type": "balvs", "title": "Birthmark o *pasa?*", "left": {"label": "BIRTHMARK", "rows": [{"text": "Mula birth o first weeks", "at": "c1"}, {"text": "Flat, hindi masakit", "at": "c2"}, {"text": "Hindi nagbabago in days", "at": "c4"}]}, "right": {"label": "PASA", "rows": [{"text": "Nagbabago in a few days", "at": "c3"}]}, "src": "MedlinePlus · RCH Melbourne", "captions": [{"say": "Paano malalaman kung birthmark, hindi /paˈsaʔ/?", "show": "Paano malalaman kung birthmark, hindi pasa?"}, "Ang birthmark, nandiyan na mula birth o sa first few weeks.", "Flat, parang normal na skin kapag hinawakan, at hindi masakit.", {"say": "Ang /paˈsaʔ/, nagbabago ang kulay, laki at hugis in a few days.", "show": "Ang pasa, nagbabago ang kulay, laki at hugis in a few days."}, "Ang birthmark, hindi nagbabago in days o weeks."]}
+```
+
+#### `balyear`: what to do: a track of three stops with skin swatches whose spot is lighter at each; a marker slides while the track fills from 0.6 s to 3.6 s (a fill); rows with an icon (`ok`, `fade`, `record`); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `stops` | Exactly 3 of `{"label": up to 12}`. |
+| `rows` | 1-3 of `{"icon", "text": up to 34, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "balyear", "title": "Ano'ng *gagawin?*", "stops": [{"label": "Birth"}, {"label": "Ilang taon"}, {"label": "Teen"}], "rows": [{"icon": "ok", "text": "Hindi sakit, di kailangang gamutin", "at": "c0+0.8"}, {"icon": "fade", "text": "Kumukupas over the years", "at": "c1"}, {"icon": "record", "text": "Ipa-record kay pedia", "at": "c3"}], "src": "NHS · MedlinePlus", "captions": ["Ano'ng gagawin? Hindi ito sign ng sakit, at walang kailangang treatment.", "Kadalasan, kumukupas siya sa unang ilang taon,", "at halos laging wala na pagdating ng teen years.", "Ipa-check kay pedia at ipa-record sa medical record ni baby,", {"say": "para alam ng lahat na birthmark 'yan, hindi /paˈsaʔ/.", "show": "para alam ng lahat na birthmark 'yan, hindi pasa."}]}
+```
+
+#### `balother`: another common birthmark: a name banner; the baby girl's big face with glowing salmon-pink patches on her forehead and eyelids and a neck inset; a stat chip at statAt; rows with a pink bullet; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `name` | Up to 18. |
+| `stat` / `statAt` | Up to 24. |
+| `rows` | 1-3 of `{"text": up to 26, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "pink", "type": "balother", "title": "Pink sa *noo?*", "name": "SALMON PATCH", "stat": "Up to 80% · AAP", "statAt": "c2", "rows": [{"text": "Noo, talukap o batok", "at": "c0+0.8"}, {"text": "Mas halata 'pag umiiyak", "at": "c3"}, {"text": "Noo o talukap: by age 2", "at": "c4"}], "src": "AAP · NHS", "captions": ["May isa pang karaniwang birthmark: pink o pula sa noo, talukap o batok.", "Salmon patch o stork bite ang tawag.", "Up to eighty percent ng babies, sabi ng AAP.", "Mas halata siya kapag umiiyak si baby.", "Kadalasan, kumukupas by age two kapag nasa noo o talukap.", "Mas matagal kung nasa batok."]}
+```
+
+#### `baltier`: when to see the pedia: one to three cards with a band (`talk`, `now`, `er`) carrying a magnifying glass, rows with a bobbing icon tile (`lump`, `face`, `grow`, `doubt`); a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1-3 of `{"label": up to 22, "tone", "at", "rows": 1-3 of {"icon", "text": up to 30, "at"}}`. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "baltier", "title": "Kailan kay *pedia?*", "groups": [{"label": "PEDIA AGAD", "tone": "now", "at": "c1", "rows": [{"icon": "lump", "text": "Pulang bukol, mabilis lumaki", "at": "c1+0.4"}]}, {"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c4", "rows": [{"icon": "face", "text": "Malapit sa mata, ilong, bibig", "at": "c4+0.4"}, {"icon": "grow", "text": "Lumalaki, umiitim, masakit", "at": "c5"}, {"icon": "doubt", "text": "Birthmark o pasa? Di sure", "at": "c6"}]}], "src": "AAP · NHS · RCH Melbourne", "captions": ["Kailan kay pedia?", "Pedia agad kung may nakaumbok na pulang bukol", "na lumabas after birth at mabilis lumaki.", "Posibleng strawberry mark 'yan, at mas maganda ang maagang check.", "Kausapin si pedia kung ang birthmark ay malapit sa mata, ilong o bibig,", "lumalaki, umiitim, umuumbok o masakit,", {"say": "o kung hindi ka sigurado kung birthmark ba o /paˈsaʔ/.", "show": "o kung hindi ka sigurado kung birthmark ba o pasa."}]}
+```
+
+#### `balrefs`: the sources: a headline, a checked tag, cards sliding in from the left with a round blue-gray swatch badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "balrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.4"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+0.8"}, {"name": "RCH Melbourne", "sub": "cross-check", "at": "c1+1.2"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, MedlinePlus, at Royal Children's Hospital Melbourne.", "Links nasa description."]}
+```
+
+#### `balcard`: the closing teal card; under it the dad (man) on a sofa with the baby girl (bow) on his lap and lola (a woman) beside them, hearts float up from 1.2 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "balcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep241 components -->
 
 <!-- ep240 components -->
 #### `cluq`: question hook: a tag, the question; a night wall with a big clock whose minute hand steps round (ticks) ringed by milk drops bunched in its evening hours; the whole baby girl (bow) on a mat below, mouth open and rooting; a milk-drop bubble with "?" pops at askAt; a chip at chipAt (Dad Lessons)

@@ -58,6 +58,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
                "iriq", "iripov", "iriwhy", "iritest", "iriweek", "irihelp", "iritier", "irirefs", "iricard",
+               "balq", "balpov", "balname", "balvs", "balyear", "balother", "baltier", "balrefs", "balcard",
                "cluq", "clupov", "cluwhat", "clumilk", "clusign", "cluhelp", "clutier", "clurefs", "clucard",
                "ngitiq", "ngitipov", "ngititwo", "ngitiplay", "ngiticheck", "ngitikorek", "ngititier", "ngitirefs", "ngiticard",
                "puyatq", "puyatpov", "puyatwomb", "puyatsun", "puyatmoon", "puyatnap", "puyatweeks", "puyattier", "puyatrefs", "puyatcard",
@@ -435,6 +436,15 @@ REQUIRED = {
     "sapattiers": ["groups"],
     "sapatrefs": ["refs", "checked"],
     "sapatcard": ["tag", "lines"],
+    "balq": ["ask"],
+    "balpov": ["name"],
+    "balname": ["name", "lines"],
+    "balvs": ["left", "right"],
+    "balyear": ["stops", "rows"],
+    "balother": ["name", "rows"],
+    "baltier": ["groups"],
+    "balrefs": ["refs", "checked"],
+    "balcard": ["tag", "lines"],
     "cluq": ["ask"],
     "clupov": ["name"],
     "cluwhat": ["usual", "cluster", "lines"],
@@ -1189,6 +1199,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sapattiers.title": 30, "sapattiers.groups": (1, 3), "sapattiers.label": 22, "sapattiers.rows": (1, 3), "sapattiers.text": 34, "sapattiers.src": 46,
     "sapatrefs.headline": 30, "sapatrefs.refs": (1, 4), "sapatrefs.name": 18, "sapatrefs.sub": 20, "sapatrefs.chip": 28,
     "sapatcard.tag": 20, "sapatcard.lines": (1, 3), "sapatcard.line": 52,
+    "balq.tag": 16, "balq.ask": 26, "balq.chip": 30,
+    "balpov.name": 12, "balpov.chip": 28, "balpov.stop": 28,
+    "balname.title": 26, "balname.name": 18, "balname.alias": 24, "balname.stat": 24, "balname.lines": (1, 3), "balname.line": 32, "balname.src": 40,
+    "balvs.title": 26, "balvs.label": 10, "balvs.rows": (1, 3), "balvs.text": 24, "balvs.src": 40,
+    "balyear.title": 26, "balyear.stops": (3, 3), "balyear.label": 12, "balyear.rows": (1, 3), "balyear.text": 34, "balyear.src": 40,
+    "balother.title": 26, "balother.name": 18, "balother.stat": 24, "balother.rows": (1, 3), "balother.text": 26, "balother.src": 40,
+    "baltier.title": 30, "baltier.groups": (1, 3), "baltier.label": 22, "baltier.rows": (1, 3), "baltier.text": 30, "baltier.src": 46,
+    "balrefs.headline": 30, "balrefs.refs": (1, 4), "balrefs.name": 18, "balrefs.sub": 20, "balrefs.chip": 28,
+    "balcard.tag": 20, "balcard.lines": (1, 3), "balcard.line": 52,
     "cluq.tag": 16, "cluq.ask": 26, "cluq.chip": 30,
     "clupov.name": 12, "clupov.chip": 28, "clupov.stop": 28,
     "cluwhat.title": 28, "cluwhat.label": 12, "cluwhat.lines": (1, 3), "cluwhat.line": 32, "cluwhat.src": 40,
@@ -7251,6 +7270,98 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #41 (ep241, birthmarks / Mongolian spot o pasa): balq, balpov, balname, balvs, balyear, balother, baltier, balrefs, balcard ----------
+BALYEAR_ICONS = ("ok", "fade", "record")
+BALTIER_ICONS = ("lump", "face", "grow", "doubt")
+
+
+def check_balq(scene, c):
+    """Question hook: a tag, the question; the whole baby girl (bow) awake on her tummy on a play mat, head up, a blue-gray spot on her lower back above the diaper; a magnifying glass sways over the spot; a "?" bubble pops at askAt; a chip at chipAt."""
+    _ka_texts(scene, c, "balq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["balq.ask"])
+
+
+def check_balpov(scene, c):
+    """The dad moment: a nursery with a changing table; the dad (man) holds the whole baby girl (bow) over his shoulder, her back and the blue-gray spot showing; lola (a woman, gray bun) points at it; a name tag; lola's chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["balpov.name"])
+    _ka_texts(scene, c, "balpov", ("chip", "stop"))
+
+
+def check_balname(scene, c):
+    """Names it: a name banner and an alias line; the whole baby girl (bow) on her tummy with dashed leader lines to a round skin close-up (two skin layers, pigment dots deep down that pulse blue-gray); a stat chip at statAt; up to three lines at their beats; a source line."""
+    _ka_texts(scene, c, "balname", ("title", "name", "alias", "stat", "src"))
+    _items(scene, c, "lines", LIMITS["balname.lines"], LIMITS["balname.line"], "one short line each")
+
+
+def check_balvs(scene, c):
+    """Birthmark or bruise: two cards (left: a blue-gray patch that stays put under a calendar whose pages flip; right: a bruise that cycles purple, green, yellow), each with a label and rows at their beats; a source line."""
+    _ka_texts(scene, c, "balvs", ("title", "src"))
+    for k in ("left", "right"):
+        v = scene.get(k)
+        if not isinstance(v, dict):
+            c.error(k, 'must be an object like {"label": "BALAT", "rows": [{"text": "...", "at": "c1"}]}')
+            continue
+        c.text(v, "label", f"{k}.", LIMITS["balvs.label"])
+        for i, r in enumerate(c.entries(v, "rows", f"{k}.", LIMITS["balvs.rows"])):
+            if not isinstance(r, dict):
+                c.error(f"{k}.rows[{i}]", 'must be an object like {"text": "...", "at": "c1"}')
+                continue
+            c.text(r, "text", f"{k}.rows[{i}].", LIMITS["balvs.text"])
+
+
+def check_balyear(scene, c):
+    """What to do: a track with three stops (birth, a few years, teen), a round skin swatch at each whose spot is lighter at each stop, a marker that slides along it (from 0.6 s to 3.6 s); rows with an icon (ok, fade, record) at their beats; a source line."""
+    _ka_texts(scene, c, "balyear", ("title", "src"))
+    for i, st in enumerate(c.entries(scene, "stops", "", LIMITS["balyear.stops"])):
+        if not isinstance(st, dict):
+            c.error(f"stops[{i}]", 'must be an object like {"label": "Birth"}')
+            continue
+        c.text(st, "label", f"stops[{i}].", LIMITS["balyear.label"])
+    _tq_rows(scene, c, "rows", "balyear", icons=BALYEAR_ICONS)
+
+
+def check_balother(scene, c):
+    """Another common birthmark: a name banner; the baby girl's (bow) big face with pink patches on her forehead and eyelids that brighten when her face scrunches to cry (a loop), a little neck patch; a stat chip at statAt; rows at their beats; a source line."""
+    _ka_texts(scene, c, "balother", ("title", "name", "stat", "src"))
+    _tq_rows(scene, c, "rows", "balother")
+
+
+def check_baltier(scene, c):
+    """When to see the pedia: one to three cards with a band (talk teal, now amber, er red) carrying a magnifying glass, rows with a square icon tile that bobs (lump, face, grow, doubt); a source line under the title."""
+    _ka_texts(scene, c, "baltier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["baltier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["baltier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["baltier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in BALTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(BALTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["baltier.text"])
+
+
+def check_balrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a round skin-swatch badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "balrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["balrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["balrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["balrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_balcard(scene, c):
+    """The closing teal card; under it the dad (man) sits with the whole baby girl (bow) on his lap and lola (a woman, gray bun) beside them, both smiling; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["balcard.tag"])
+    _items(scene, c, "lines", LIMITS["balcard.lines"], LIMITS["balcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #40 (ep240, cluster feeding / dede nang dede): cluq, clupov, cluwhat, clumilk, clusign, cluhelp, clutier, clurefs, clucard ----------
 CLUMILK_ICONS = ("spurt", "signal", "catch", "bottle")
 CLUHELP_ICONS = ("water", "diaper", "cheer", "cue")
@@ -8141,6 +8252,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "balq": check_balq, "balpov": check_balpov, "balname": check_balname, "balvs": check_balvs, "balyear": check_balyear, "balother": check_balother, "baltier": check_baltier, "balrefs": check_balrefs, "balcard": check_balcard,
           "cluq": check_cluq, "clupov": check_clupov, "cluwhat": check_cluwhat, "clumilk": check_clumilk, "clusign": check_clusign, "cluhelp": check_cluhelp, "clutier": check_clutier, "clurefs": check_clurefs, "clucard": check_clucard,
           "ngitiq": check_ngitiq, "ngitipov": check_ngitipov, "ngititwo": check_ngititwo, "ngitiplay": check_ngitiplay, "ngiticheck": check_ngiticheck, "ngitikorek": check_ngitikorek, "ngititier": check_ngititier, "ngitirefs": check_ngitirefs, "ngiticard": check_ngiticard,
           "iriq": check_iriq, "iripov": check_iripov, "iriwhy": check_iriwhy, "iritest": check_iritest, "iriweek": check_iriweek, "irihelp": check_irihelp, "iritier": check_iritier, "irirefs": check_irirefs, "iricard": check_iricard,

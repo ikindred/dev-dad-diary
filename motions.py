@@ -1560,6 +1560,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #41 (ep241, birthmarks / Mongolian spot o pasa): balq, balpov, balname, balvs, balyear, balother, baltier, balrefs, balcard ----
+    # balq: the magnifier sways and the spot glows: idle loops (no sound)
+    "balq": [],
+    # balpov: lola's pointing hand wags and the baby's legs kick: idle loops (no sound)
+    "balpov": [],
+    # balname: six pigment dots pop into the deep skin layer from 1.0 s, every 0.15 s (BUILD.balname)
+    "balname": [M("drop", "dots", lambda s, L: [(1.0 + k * 0.15,) * 2 for k in range(6)])],
+    # balvs: the bruise's colour cycles and the calendar sways: idle loops (no sound)
+    "balvs": [],
+    # balyear: the marker slides along the track and the spots fade from 0.6 s to 3.6 s (BUILD.balyear)
+    "balyear": [M("fill", "track", lambda s, L: (0.6, min(L, 3.6)))],
+    # balother: the forehead patches glow as her face scrunches: an idle loop (no sound)
+    "balother": [],
+    "baltier": [],
+    "balrefs": [],
+    # balcard: hearts float up from 1.2 s, every 1.6 s (BUILD.balcard)
+    "balcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #40 (ep240, cluster feeding / dede nang dede): cluq, clupov, cluwhat, clumilk, clusign, cluhelp, clutier, clurefs, clucard ----
     # cluq: the clock's minute hand turns from 0.6 s, a step every 0.8 s (BUILD.cluq); the baby's mouth and the stars are idle loops
     "cluq": [M("clock", "hand", lambda s, L: _loop(0.6, L, 0.8))],

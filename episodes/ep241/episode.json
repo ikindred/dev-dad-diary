@@ -1,0 +1,442 @@
+{
+  "number": 241,
+  "title": "Dad Lesson #41: May pasa sa pwet ni baby? Mongolian spot pala",
+  "series": "dl",
+  "seriesNumber": 41,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Pasa ba *'yan?* Balat pala",
+    "note": "Dad research · AAP, NHS, MedlinePlus"
+  },
+  "caption": "Diaper change, tapos may blue-gray sa pwet ni baby. Pasa ba 'yan? Hinanap ko ang sinasabi ng AAP, NHS at MedlinePlus: ano ang Mongolian spot (dermal melanocytosis), paano ito naiiba sa pasa, gaano katagal bago kumupas, ano ang salmon patch, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Your Newborn's Skin: Birthmarks and Rashes: https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Your-Newborns-Skin-Birthmarks-and-Rashes.aspx\n- NHS, Birthmarks: https://www.nhs.uk/conditions/birthmarks/\n- MedlinePlus (NIH), Dermal melanocytosis: https://medlineplus.gov/ency/article/001472.htm\n- Royal Children's Hospital Melbourne, Congenital dermal melanocytosis: https://www.rch.org.au/kidsinfo/fact_sheets/Congenital_dermal_melanocytosis/",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "balq",
+      "tag": "BALAT O PASA?",
+      "ask": "Pasa ba *'yan?*",
+      "askAt": "c1",
+      "chip": "AAP: 85% ng Asian babies",
+      "chipAt": "c2",
+      "captions": [
+        "Diaper change, tapos may blue-gray sa pwet ni baby.",
+        {
+          "say": "Parang /paˈsaʔ/. Saan galing 'yan?",
+          "show": "Parang pasa. Saan galing 'yan?"
+        },
+        {
+          "say": "Kadalasan, hindi /paˈsaʔ/ 'yan. Birthmark 'yan, karaniwan sa Asian babies.",
+          "show": "Kadalasan, hindi pasa 'yan. Birthmark 'yan, karaniwan sa Asian babies."
+        }
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "balpov",
+      "name": "Kyra",
+      "chip": "Lola: \"Uy, may pasa!\"",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "Isipin mo: pinapalitan mo ng diaper si Kyra.",
+        {
+          "say": "Biglang sabi ni Lola: \"Uy, may /paˈsaʔ/ si baby!\"",
+          "show": "Biglang sabi ni Lola: \"Uy, may pasa si baby!\""
+        },
+        "Kinabahan agad ako. Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "name",
+      "type": "balname",
+      "title": "Ano *'yan?*",
+      "name": "MONGOLIAN SPOT",
+      "alias": "Dermal melanocytosis",
+      "stat": "85% ng Asian babies",
+      "statAt": "c1",
+      "lines": [
+        {
+          "text": "Pigment cells, malalim sa skin",
+          "at": "c3"
+        },
+        {
+          "text": "Lower back, pwet, braso, binti",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP · MedlinePlus · NHS",
+      "captions": [
+        "Ang tawag: dermal melanocytosis. Dati, Mongolian spot.",
+        "Sabi ng AAP, eighty-five percent ng Asian babies",
+        "ang meron nito pagkapanganak.",
+        "Blue-gray siya kasi nasa malalim na part ng skin ang pigment cells.",
+        "Madalas sa lower back at pwet, pero puwede rin sa likod, balikat, braso o binti."
+      ]
+    },
+    {
+      "id": "vs",
+      "type": "balvs",
+      "title": "Birthmark o *pasa?*",
+      "left": {
+        "label": "BIRTHMARK",
+        "rows": [
+          {
+            "text": "Mula birth o first weeks",
+            "at": "c1"
+          },
+          {
+            "text": "Flat, hindi masakit",
+            "at": "c2"
+          },
+          {
+            "text": "Hindi nagbabago in days",
+            "at": "c4"
+          }
+        ]
+      },
+      "right": {
+        "label": "PASA",
+        "rows": [
+          {
+            "text": "Nagbabago in a few days",
+            "at": "c3"
+          }
+        ]
+      },
+      "src": "MedlinePlus · RCH Melbourne",
+      "captions": [
+        {
+          "say": "Paano malalaman kung birthmark, hindi /paˈsaʔ/?",
+          "show": "Paano malalaman kung birthmark, hindi pasa?"
+        },
+        "Ang birthmark, nandiyan na mula birth o sa first few weeks.",
+        "Flat, parang normal na skin kapag hinawakan, at hindi masakit.",
+        {
+          "say": "Ang /paˈsaʔ/, nagbabago ang kulay, laki at hugis in a few days.",
+          "show": "Ang pasa, nagbabago ang kulay, laki at hugis in a few days."
+        },
+        "Ang birthmark, hindi nagbabago in days o weeks."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "balyear",
+      "title": "Ano'ng *gagawin?*",
+      "stops": [
+        {
+          "label": "Birth"
+        },
+        {
+          "label": "Ilang taon"
+        },
+        {
+          "label": "Teen"
+        }
+      ],
+      "rows": [
+        {
+          "icon": "ok",
+          "text": "Hindi sakit, di kailangang gamutin",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "fade",
+          "text": "Kumukupas over the years",
+          "at": "c1"
+        },
+        {
+          "icon": "record",
+          "text": "Ipa-record kay pedia",
+          "at": "c3"
+        }
+      ],
+      "src": "NHS · MedlinePlus",
+      "captions": [
+        "Ano'ng gagawin? Hindi ito sign ng sakit, at walang kailangang treatment.",
+        "Kadalasan, kumukupas siya sa unang ilang taon,",
+        "at halos laging wala na pagdating ng teen years.",
+        "Ipa-check kay pedia at ipa-record sa medical record ni baby,",
+        {
+          "say": "para alam ng lahat na birthmark 'yan, hindi /paˈsaʔ/.",
+          "show": "para alam ng lahat na birthmark 'yan, hindi pasa."
+        }
+      ]
+    },
+    {
+      "id": "pink",
+      "type": "balother",
+      "title": "Pink sa *noo?*",
+      "name": "SALMON PATCH",
+      "stat": "Up to 80% · AAP",
+      "statAt": "c2",
+      "rows": [
+        {
+          "text": "Noo, talukap o batok",
+          "at": "c0+0.8"
+        },
+        {
+          "text": "Mas halata 'pag umiiyak",
+          "at": "c3"
+        },
+        {
+          "text": "Noo o talukap: by age 2",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "May isa pang karaniwang birthmark: pink o pula sa noo, talukap o batok.",
+        "Salmon patch o stork bite ang tawag.",
+        "Up to eighty percent ng babies, sabi ng AAP.",
+        "Mas halata siya kapag umiiyak si baby.",
+        "Kadalasan, kumukupas by age two kapag nasa noo o talukap.",
+        "Mas matagal kung nasa batok."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "baltier",
+      "title": "Kailan kay *pedia?*",
+      "groups": [
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "lump",
+              "text": "Pulang bukol, mabilis lumaki",
+              "at": "c1+0.4"
+            }
+          ]
+        },
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c4",
+          "rows": [
+            {
+              "icon": "face",
+              "text": "Malapit sa mata, ilong, bibig",
+              "at": "c4+0.4"
+            },
+            {
+              "icon": "grow",
+              "text": "Lumalaki, umiitim, masakit",
+              "at": "c5"
+            },
+            {
+              "icon": "doubt",
+              "text": "Birthmark o pasa? Di sure",
+              "at": "c6"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NHS · RCH Melbourne",
+      "captions": [
+        "Kailan kay pedia?",
+        "Pedia agad kung may nakaumbok na pulang bukol",
+        "na lumabas after birth at mabilis lumaki.",
+        "Posibleng strawberry mark 'yan, at mas maganda ang maagang check.",
+        "Kausapin si pedia kung ang birthmark ay malapit sa mata, ilong o bibig,",
+        "lumalaki, umiitim, umuumbok o masakit,",
+        {
+          "say": "o kung hindi ka sigurado kung birthmark ba o /paˈsaʔ/.",
+          "show": "o kung hindi ka sigurado kung birthmark ba o pasa."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "balrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+0.8"
+        },
+        {
+          "name": "RCH Melbourne",
+          "sub": "cross-check",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, MedlinePlus, at Royal Children's Hospital Melbourne.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "balcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-29",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Your Newborn's Skin: Birthmarks and Rashes",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Your-Newborns-Skin-Birthmarks-and-Rashes.aspx"
+      },
+      {
+        "title": "NHS: Birthmarks",
+        "url": "https://www.nhs.uk/conditions/birthmarks/"
+      },
+      {
+        "title": "NIH MedlinePlus: Dermal melanocytosis (Mongolian spots)",
+        "url": "https://medlineplus.gov/ency/article/001472.htm"
+      },
+      {
+        "title": "Royal Children's Hospital Melbourne: Congenital dermal melanocytosis (cross-check)",
+        "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Congenital_dermal_melanocytosis/"
+      }
+    ],
+    "claims": [
+      "1. The blue-gray spot is a birthmark called dermal melanocytosis, formerly Mongolian spots [MedlinePlus: \"Dermal melanocytosis is the name of a kind of birthmark that is flat and blue, or blue-gray in color.\" ... \"formerly called Mongolian blue spots\"; AAP: \"Dermal melanocytosis (Mongolian spots)\"]",
+      "2. Common in Asian babies: seen in 85% of Asian babies at birth [AAP: \"They are seen in 85% of Asians, 96% of blacks & 46% of Hispanic babies at birth.\"; RCH: \"extremely common among Asian children\"]",
+      "3. It can look like a bruise but it is a birthmark, not a bruise [NHS: \"can look blue-grey on the skin like a bruise\"; MedlinePlus: \"It is important to recognize that dermal melanocytosis is a birthmark, not bruises.\"; RCH: \"They may resemble bruises but they are not bruises, they are birthmarks.\"]",
+      "4. The blue-gray colour comes from pigment cells (melanocytes) deep in the skin [MedlinePlus: the color comes from a collection of melanocytes, the pigment-producing cells, in the deeper layers of the skin]",
+      "5. Usually on the lower back and bottom; can also be on the back, shoulders, arms or legs [AAP: \"usually located on the lower back and bottom\"; NHS: \"often on the lower back, bottom, arms or legs\"; MedlinePlus: \"back, buttocks, base of spine, shoulders, or other body areas\"]",
+      "6. Present from birth or the first few weeks [MedlinePlus: appear at birth or in the first few weeks of life; NHS: \"are there from birth\"]",
+      "7. Flat, feels like normal skin, not painful [MedlinePlus: flat, normal skin texture; RCH: \"The coloured area feels the same as normal skin to the touch.\" / \"are not painful when touched.\"]",
+      "8. A bruise changes colour, size and shape within a few days; the birthmark stays the same for years [RCH: \"Bruises change colour, size and shape over the course of just a few days\" / \"congenital dermal melanocytosis stay the same for many years.\"]",
+      "9. Not a sign of illness and no treatment needed [NHS: \"do not need treating\" / \"are not a sign of a health condition\"; MedlinePlus: \"not cancerous and is not associated with disease\"; RCH: \"No treatment is needed\"]",
+      "10. Usually fades within the first few years and is almost always gone by the teen years [MedlinePlus: often fade within a few years; \"They are almost always gone by the teen years.\"; RCH: \"often fades within the first years of life\" / \"usually gone once the child reaches adolescence\"; AAP: \"Many disappear by the toddler years.\"; NHS: \"will usually go away by the age of 4\" (episode uses the slower MedlinePlus/RCH wording)]",
+      "11. Have the pedia check it and note it in the baby's medical record, so it is known as a birthmark and not mistaken for a bruise [NHS: \"If your baby is born with a blue-grey spot it should be recorded on their medical record.\"; MedlinePlus: \"All birthmarks should be examined by a provider during the routine newborn examination.\" and the spots are sometimes mistaken for bruises]",
+      "12. Salmon patch / stork bite: pink or red on the forehead, eyelids or back of the neck; up to 80% of babies [NHS: \"red or pink patches, often on a baby's eyelids, head or neck\"; AAP: \"Nevus simplex are flat pink or red birthmarks that up to 80% of babies are born with.\" (stork bite on the back of the neck, angel kiss between the eyes)]",
+      "13. Salmon patches are easier to see when baby cries [NHS: \"are easier to see when a baby cries\"]",
+      "14. Salmon patches usually fade by age two on the forehead or eyelids [NHS: \"usually fade by the age of 2 when on the forehead or eyelids\" / \"can take longer to fade when on the back of the head or neck\"]",
+      "15. Red flag (pedia agad): a raised red lump that appears after birth and grows quickly may be a strawberry mark (infantile haemangioma); talk to the pedia early [NHS: \"blood vessels that form a raised red lump on the skin\" / \"appear soon after birth\"; AAP: \"usually appear in the first few weeks of life\" / \"grow most quickly in the first 5-7 weeks of life, so it is important to talk to your pediatrician about them early.\" / treatments \"usually work best when started ... generally by around 1 month age\"]",
+      "16. Talk to the pedia if a birthmark is near the eye, nose or mouth; gets bigger, darker or lumpier; or is sore or painful [NHS: see a GP if \"a birthmark is close to the eye, nose, or mouth\" / \"has got bigger, darker or lumpier\" / \"is sore or painful\"]",
+      "17. Talk to the pedia if unsure whether it is a birthmark or a bruise [RCH: \"do not need to be seen by a doctor, unless there is some doubt as to the type of mark your child has.\"; AAP: \"Be sure to talk with your pediatrician about any birthmarks or rashes you notice on your baby.\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-29",
+      "result": "PASS WITH FIXES, all fixes applied. A separate reviewer subagent that did not write the episode re-fetched all 4 sources on 2026-12-29 (AAP HealthyChildren Your Newborn's Skin: Birthmarks and Rashes; NHS Birthmarks; MedlinePlus Dermal melanocytosis 001472; RCH Melbourne Congenital dermal melanocytosis) and checked all 17 claims plus every narration line, card, chip, thumbnail and the post caption: all supported. 85% of Asian babies matches AAP (at birth); the fade wording uses the more cautious MedlinePlus/RCH version (almost always gone by the teen years) over AAP's toddler years and NHS's age 4; pedia agad for a fast-growing raised red lump rests on AAP's advice to talk to the pediatrician early (fastest growth in the first 5-7 weeks), hedged with 'posibleng'; the kausapin si pedia rows match the NHS see-a-GP list and RCH's 'doubt as to the type of mark'; recording the spot matches NHS, the reason (not mistaken for a bruise) matches MedlinePlus; salmon patch facts match AAP and NHS. No medicines, doses, treatments advised, no diagnosing, no fear-bait; disclaimer said once; comment ask then 'Follow the diary.'; numbers spoken as words; no spoken URLs. Required fix applied: spoken 'balat' is stress-ambiguous (birthmark vs skin), so the narration now says 'birthmark' instead (balat stays only in written title text). Suggestions applied: 'di kailangang gamutin' instead of 'walang treatment'; the left card row no longer seems to contradict fading ('Hindi nagbabago in days'); title now 'Mongolian spot pala'; salmon patch adds 'mas matagal kung nasa batok' (NHS)."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["ding", "hook.c2", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c2", 0.4],
+    ["whoosh", "name-0.15", 0.3],
+    ["plop", "name.c0+0.82", 0.35],
+    ["plop", "name.c0+0.97", 0.35],
+    ["plop", "name.c0+1.12", 0.35],
+    ["plop", "name.c0+1.27", 0.35],
+    ["plop", "name.c0+1.42", 0.35],
+    ["plop", "name.c0+1.57", 0.35],
+    ["pop", "name.c1", 0.4],
+    ["pop", "name.c3", 0.4],
+    ["pop", "name.c4", 0.4],
+    ["whoosh", "vs-0.15", 0.3],
+    ["pop", "vs.c1", 0.4],
+    ["pop", "vs.c2", 0.4],
+    ["pop", "vs.c3", 0.4],
+    ["pop", "vs.c4", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["fill-long", "do.c0+0.42", 0.3],
+    ["pop", "do.c0+0.8", 0.4],
+    ["pop", "do.c1", 0.4],
+    ["pop", "do.c3", 0.4],
+    ["whoosh", "pink-0.15", 0.3],
+    ["pop", "pink.c0+0.8", 0.4],
+    ["pop", "pink.c2", 0.4],
+    ["pop", "pink.c3", 0.4],
+    ["pop", "pink.c4", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+0.4", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["pop", "flags.c4+0.4", 0.4],
+    ["pop", "flags.c5", 0.4],
+    ["pop", "flags.c6", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.4", 0.4],
+    ["pop", "sources.c1+0.8", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ]
+}
