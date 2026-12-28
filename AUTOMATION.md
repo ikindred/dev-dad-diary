@@ -46,7 +46,9 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
   **Script check:** with what was changed.
 - **Tagalog stress (every series; Kindred, 2026-12-25: ep138 said "tira" as "shot", not "leftovers").** For every Tagalog
   word whose meaning changes with stress, check that the voice will say the meaning in this line. `pronounce.json` fixes
-  words that always mean one thing here (`tira` = leftovers, ti-RÁ) in every new take; keep writing them normally.
+  words that always mean one thing here (`tira` = leftovers, ti-RÁ; `gabi` = night, ga-BÉ) in every new take; keep
+  writing them normally. Never write `/ɡɐˈbi/`: ep240 used it and the voice said "girbi" (Kindred, 2026-12-28). Avoid
+  `ɐ` in any IPA; use plain `a`. For `gabi` the root crop, use `/ˈɡabi/`.
   For a word that goes both ways, put its IPA between slashes in `say` and the normal word in `show`: bukas = tomorrow
   `/ˈbukas/`, open `/buˈkas/`; basa = read `/ˈbasa/`, wet `/baˈsaʔ/`. Unsure of the stress? Reword the line. List the
   words checked under **Script check:**. When Kindred corrects a word, add it to `pronounce.json`.
