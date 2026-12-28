@@ -1963,6 +1963,24 @@
       "post": "f25d260e3b0e48749392e29bd9fa76e4"
     },
     {
+      "episode": "ep239",
+      "platform": "facebook",
+      "at": "2026-12-28T03:16:16Z",
+      "post": "d69242802d5a4c48818d6667ecc3ebec"
+    },
+    {
+      "episode": "ep239",
+      "platform": "instagram",
+      "at": "2026-12-28T03:16:53Z",
+      "post": "fa530a5b92ca4feabaa13c9b20dcb8fb"
+    },
+    {
+      "episode": "ep239",
+      "platform": "tiktok",
+      "at": "2026-12-28T03:19:11Z",
+      "post": "fe63afaed8324b8f9182b7ce15af4962"
+    },
+    {
       "episode": "ep234",
       "platform": "youtube",
       "at": "2026-12-28T08:20:00Z",
@@ -1991,6 +2009,12 @@
       "platform": "youtube",
       "at": "2026-12-28T11:00:00Z",
       "post": "454c989207104f7bb2cc7cec46bc06cf"
+    },
+    {
+      "episode": "ep239",
+      "platform": "youtube",
+      "at": "2026-12-28T13:00:00Z",
+      "post": "56e3b8aa259a4e9893593ba86d7bad4e"
     }
   ]
 }
