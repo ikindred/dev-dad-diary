@@ -6407,7 +6407,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `src` | Up to 40. |
 
 ```json
-{"id": "feeds", "type": "sapatfeed", "title": "Ilang *feeds* a day?", "big": "8–12", "rows": [{"icon": "clock", "text": "8–12 feeds kada 24 hours", "at": "c1"}, {"icon": "moon", "text": "Every 1–3 hours, pati gabi", "at": "c1+2"}, {"icon": "ear", "text": "Naririnig siyang lumulunok", "at": "c2"}], "src": "CDC · AAP · NHS", "captions": ["Sa breastfed newborn, normal ang eight to twelve feeds in twenty-four hours,", {"say": "sabi ng CDC at AAP. Minsan every one to three hours, pati sa /ɡɐˈbi/.", "show": "sabi ng CDC at AAP. Minsan every one to three hours, pati sa gabi."}, "At nakikita at naririnig mo siyang lumulunok habang dumedede."]}
+{"id": "feeds", "type": "sapatfeed", "title": "Ilang *feeds* a day?", "big": "8–12", "rows": [{"icon": "clock", "text": "8–12 feeds kada 24 hours", "at": "c1"}, {"icon": "moon", "text": "Every 1–3 hours, pati gabi", "at": "c1+2"}, {"icon": "ear", "text": "Naririnig siyang lumulunok", "at": "c2"}], "src": "CDC · AAP · NHS", "captions": ["Sa breastfed newborn, normal ang eight to twelve feeds in twenty-four hours,", {"say": "sabi ng CDC at AAP. Minsan every one to three hours, pati sa gabi.", "show": "sabi ng CDC at AAP. Minsan every one to three hours, pati sa gabi."}, "At nakikita at naririnig mo siyang lumulunok habang dumedede."]}
 ```
 
 #### `sapatdiaper`: diaper count: two or three day columns; up to six wet diapers (a blue drop) in two rows, then poops (dark, or yellow on a `goal` column) drop in 0.12 s apart from 0.3 s after the column, `extra` adds dashed maybe ones to both; a note per column; a pale-pee chip at peeAt; a source line (Dad Lessons)
@@ -6486,7 +6486,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `chip` / `chipAt` | Up to 30. |
 
 ```json
-{"id": "hook", "type": "puyatq", "tag": "BALIKTAD?", "ask": "Gising buong *gabi?*", "flipAt": "c1", "chip": "AAP: usually temporary", "chipAt": "c1+1.4", "captions": [{"say": "Tulog si baby buong araw, pero gising na gising pagdating ng /ɡɐˈbi/?", "show": "Tulog si baby buong araw, pero gising na gising pagdating ng gabi?"}, "May tawag diyan: day-night reversal. At sabi ng AAP, usually temporary lang."]}
+{"id": "hook", "type": "puyatq", "tag": "BALIKTAD?", "ask": "Gising buong *gabi?*", "flipAt": "c1", "chip": "AAP: usually temporary", "chipAt": "c1+1.4", "captions": [{"say": "Tulog si baby buong araw, pero gising na gising pagdating ng gabi?", "show": "Tulog si baby buong araw, pero gising na gising pagdating ng gabi?"}, "May tawag diyan: day-night reversal. At sabi ng AAP, usually temporary lang."]}
 ```
 
 #### `puyatpov`: the dad moment: a dark room at night, a window with the moon, a wall clock at 2:00 AM; a sleepy dad (man, droopy eyes, head nodding, idle) holds the wide-awake baby girl (bow); a name tag; his chip at chipAt; the stop chip at stopAt (Dad Lessons)
@@ -6510,7 +6510,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `src` | Up to 40. |
 
 ```json
-{"id": "why", "type": "puyatwomb", "title": "Bakit *baliktad?*", "rows": [{"icon": "walk", "text": "Galaw ni mommy sa araw: pampatulog", "at": "c1"}, {"icon": "rest", "text": "Pahinga si mommy: gising si baby", "at": "c2"}, {"icon": "clock", "text": "Dala niya 'yan paglabas", "at": "c3"}], "src": "AboutKidsHealth · AAP", "captions": ["Bakit? Sabi ng AboutKidsHealth, dala niya 'to mula sa tiyan.", "Sa tiyan, nakakatulog siya sa galaw ni mommy sa araw,", {"say": "tapos mas active siya sa /ɡɐˈbi/, habang nagpapahinga si mommy.", "show": "tapos mas active siya sa gabi, habang nagpapahinga si mommy."}, "Paglabas, dala pa rin niya 'yan. Kaya tip ng AAP: i-set ang body clock niya."]}
+{"id": "why", "type": "puyatwomb", "title": "Bakit *baliktad?*", "rows": [{"icon": "walk", "text": "Galaw ni mommy sa araw: pampatulog", "at": "c1"}, {"icon": "rest", "text": "Pahinga si mommy: gising si baby", "at": "c2"}, {"icon": "clock", "text": "Dala niya 'yan paglabas", "at": "c3"}], "src": "AboutKidsHealth · AAP", "captions": ["Bakit? Sabi ng AboutKidsHealth, dala niya 'to mula sa tiyan.", "Sa tiyan, nakakatulog siya sa galaw ni mommy sa araw,", {"say": "tapos mas active siya sa gabi, habang nagpapahinga si mommy.", "show": "tapos mas active siya sa gabi, habang nagpapahinga si mommy."}, "Paglabas, dala pa rin niya 'yan. Kaya tip ng AAP: i-set ang body clock niya."]}
 ```
 
 #### `puyatsun`: daytime: a window whose curtains slide open at openAt (0.6 s) onto a sunny sky, the sun's rays turn (idle), the baby girl (bow) sits on a mat shaking a rattle (idle); rows with a moving icon (sun, talk, noise, walk) at their beats; a source line (Dad Lessons)
@@ -6536,7 +6536,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `src` | Up to 40. |
 
 ```json
-{"id": "night", "type": "puyatmoon", "title": "Sa gabi: *dim at tahimik*", "dimAt": "c0+0.6", "rows": [{"icon": "lamp", "text": "Dim ang ilaw, mahinang boses", "at": "c0+1.2"}, {"icon": "feed", "text": "Dede at burp, tapos higa agad", "at": "c1"}, {"icon": "diaper", "text": "Palit lang kung kailangan", "at": "c1+1.4"}, {"icon": "noplay", "text": "Walang laro sa gabi", "at": "c2"}], "src": "NHS · AAP", "captions": [{"say": "Step two: sa /ɡɐˈbi/, dim ang ilaw, mahina ang boses.", "show": "Step two: sa gabi, dim ang ilaw, mahina ang boses."}, "Dede, burp, palit lang kung kailangan, tapos higa agad.", {"say": "Walang laro, para unti-unti niyang matutunan na pang-tulog ang /ɡɐˈbi/.", "show": "Walang laro, para unti-unti niyang matutunan na pang-tulog ang gabi."}]}
+{"id": "night", "type": "puyatmoon", "title": "Sa gabi: *dim at tahimik*", "dimAt": "c0+0.6", "rows": [{"icon": "lamp", "text": "Dim ang ilaw, mahinang boses", "at": "c0+1.2"}, {"icon": "feed", "text": "Dede at burp, tapos higa agad", "at": "c1"}, {"icon": "diaper", "text": "Palit lang kung kailangan", "at": "c1+1.4"}, {"icon": "noplay", "text": "Walang laro sa gabi", "at": "c2"}], "src": "NHS · AAP", "captions": [{"say": "Step two: sa gabi, dim ang ilaw, mahina ang boses.", "show": "Step two: sa gabi, dim ang ilaw, mahina ang boses."}, "Dede, burp, palit lang kung kailangan, tapos higa agad.", {"say": "Walang laro, para unti-unti niyang matutunan na pang-tulog ang gabi.", "show": "Walang laro, para unti-unti niyang matutunan na pang-tulog ang gabi."}]}
 ```
 
 #### `puyatnap`: don't keep her awake: a red X card (the baby girl (bow) crying, an overtired meter fills 0.4 s after its beat for 1.2 s) and a teal check card (a mom (woman) on a sofa next to a bassinet where the baby sleeps on her back); a safe-sleep strip at stripAt; a source line (Dad Lessons)
@@ -6549,7 +6549,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `src` | Up to 40. |
 
 ```json
-{"id": "nap", "type": "puyatnap", "title": "Huwag *puyatin* sa araw", "no": {"text": "Puyat kahit antok? Overtired", "at": "c1"}, "ok": {"text": "Nap sa sala, may kasama", "at": "c3"}, "strip": "Tihaya · sariling higaan · kasama ka", "stripAt": "c5", "src": "AboutKidsHealth · AAP · NHS", "captions": ["Pero huwag siyang puyatin sa araw kapag antok na siya.", "Sabi ng AboutKidsHealth, magiging overtired siya,", "at lalo pang mahihirapang matulog.", "Sa araw, pwede ang nap sa living room na may kasama.", {"say": "Ang tahimik na kwarto, para sa /ɡɐˈbi/.", "show": "Ang tahimik na kwarto, para sa gabi."}, "Basta laging nakatihaya, sa sariling higaan, at sa kwartong kasama ka."]}
+{"id": "nap", "type": "puyatnap", "title": "Huwag *puyatin* sa araw", "no": {"text": "Puyat kahit antok? Overtired", "at": "c1"}, "ok": {"text": "Nap sa sala, may kasama", "at": "c3"}, "strip": "Tihaya · sariling higaan · kasama ka", "stripAt": "c5", "src": "AboutKidsHealth · AAP · NHS", "captions": ["Pero huwag siyang puyatin sa araw kapag antok na siya.", "Sabi ng AboutKidsHealth, magiging overtired siya,", "at lalo pang mahihirapang matulog.", "Sa araw, pwede ang nap sa living room na may kasama.", {"say": "Ang tahimik na kwarto, para sa gabi.", "show": "Ang tahimik na kwarto, para sa gabi."}, "Basta laging nakatihaya, sa sariling higaan, at sa kwartong kasama ka."]}
 ```
 
 #### `puyatweeks`: when it gets better: a 0-6 month track draws from 0.4 s for 1 s; at each mark's beat a pin drops at month m and a row pops in with its label, a 24-hour day/night strip with sleep blocks (bits: scattered, some: longer at night, night: a long night stretch) and its text; a note at noteAt; a source line (Dad Lessons)
@@ -6562,7 +6562,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `src` | Up to 40. |
 
 ```json
-{"id": "when", "type": "puyatweeks", "title": "Kailan *aayos?*", "marks": [{"m": 0, "label": "Newborn", "text": "16–18 hrs, putol-putol", "pattern": "bits", "at": "c1"}, {"m": 3, "label": "~3 mo", "text": "Mas predictable na", "pattern": "some", "at": "c3"}, {"m": 4, "label": "~4 mo", "text": "Regular sleep cycles", "pattern": "night", "at": "c4"}], "note": "Gising para dumede? Normal 'yan", "noteAt": "c5", "src": "AAP · NHS · AboutKidsHealth", "captions": ["Kailan aayos?", "Ang newborn, around sixteen to eighteen hours natutulog,", "pero madalas one to two hours lang bawat tulog.", "By around three months, mas predictable na ang tulog ng maraming baby,", "at around four months, may regular sleep cycles na, sabi ng AAP.", {"say": "Pero normal pa rin ang gising sa /ɡɐˈbi/ para dumede, sabi ng NHS.", "show": "Pero normal pa rin ang gising sa gabi para dumede, sabi ng NHS."}]}
+{"id": "when", "type": "puyatweeks", "title": "Kailan *aayos?*", "marks": [{"m": 0, "label": "Newborn", "text": "16–18 hrs, putol-putol", "pattern": "bits", "at": "c1"}, {"m": 3, "label": "~3 mo", "text": "Mas predictable na", "pattern": "some", "at": "c3"}, {"m": 4, "label": "~4 mo", "text": "Regular sleep cycles", "pattern": "night", "at": "c4"}], "note": "Gising para dumede? Normal 'yan", "noteAt": "c5", "src": "AAP · NHS · AboutKidsHealth", "captions": ["Kailan aayos?", "Ang newborn, around sixteen to eighteen hours natutulog,", "pero madalas one to two hours lang bawat tulog.", "By around three months, mas predictable na ang tulog ng maraming baby,", "at around four months, may regular sleep cycles na, sabi ng AAP.", {"say": "Pero normal pa rin ang gising sa gabi para dumede, sabi ng NHS.", "show": "Pero normal pa rin ang gising sa gabi para dumede, sabi ng NHS."}]}
 ```
 
 #### `puyattier`: when to get help: one to three pillow-shaped tier cards (a coloured top band with a moon: talk teal, now amber, er red) and rows with a round icon badge that bobs (sleep, routine, wake, worry); a note at noteAt; a source line (Dad Lessons)
@@ -6956,7 +6956,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `chip` / `chipAt` | Up to 30. |
 
 ```json
-{"id": "hook", "type": "cluq", "tag": "CLUSTER FEEDING", "ask": "Dede *na naman?*", "askAt": "c1", "chip": "NHS: very normal 'yan", "chipAt": "c2", "captions": ["Kakadede lang ni baby, dede na naman.", {"say": "Every hour, buong /ɡɐˈbi/. Kulang ba ang gatas?", "show": "Every hour, buong gabi. Kulang ba ang gatas?"}, "Sabi ng NHS, very normal 'yan. Cluster feeding ang tawag."]}
+{"id": "hook", "type": "cluq", "tag": "CLUSTER FEEDING", "ask": "Dede *na naman?*", "askAt": "c1", "chip": "NHS: very normal 'yan", "chipAt": "c2", "captions": ["Kakadede lang ni baby, dede na naman.", {"say": "Every hour, buong gabi. Kulang ba ang gatas?", "show": "Every hour, buong gabi. Kulang ba ang gatas?"}, "Sabi ng NHS, very normal 'yan. Cluster feeding ang tawag."]}
 ```
 
 #### `clupov`: the dad moment: a night living room (moon window, a clock at nine); the mom (woman, tired) on a sofa holds the whole baby girl (bow) in a pink blanket, the worried dad (man) stands beside them with a sliding sweat drop; a name tag; his chip at chipAt; the stop chip at stopAt (Dad Lessons)
@@ -6981,7 +6981,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `src` | Up to 40. |
 
 ```json
-{"id": "what", "type": "cluwhat", "title": "Ano ang *cluster feeding?*", "usual": {"label": "KARANIWAN", "at": "c0+0.6"}, "cluster": {"label": "CLUSTER", "at": "c1"}, "lines": [{"text": "Mas madalas, minsan tuloy-tuloy", "at": "c1+1.2"}, {"text": "Usually first 3–4 months", "at": "c2"}, {"text": "Araw, gabi, o pareho", "at": "c3"}], "src": "NHS", "captions": ["Ano ang cluster feeding?", "Gusto ni baby dumede nang mas madalas, minsan halos tuloy-tuloy, for a while.", "Usually sa first three to four months, sabi ng NHS.", {"say": "Puwede sa araw, sa /ɡɐˈbi/, o pareho.", "show": "Puwede sa araw, sa gabi, o pareho."}, {"say": "At puwedeng mas madalas at mas matagal siyang dumede sa /ɡɐˈbi/.", "show": "At puwedeng mas madalas at mas matagal siyang dumede sa gabi."}]}
+{"id": "what", "type": "cluwhat", "title": "Ano ang *cluster feeding?*", "usual": {"label": "KARANIWAN", "at": "c0+0.6"}, "cluster": {"label": "CLUSTER", "at": "c1"}, "lines": [{"text": "Mas madalas, minsan tuloy-tuloy", "at": "c1+1.2"}, {"text": "Usually first 3–4 months", "at": "c2"}, {"text": "Araw, gabi, o pareho", "at": "c3"}], "src": "NHS", "captions": ["Ano ang cluster feeding?", "Gusto ni baby dumede nang mas madalas, minsan halos tuloy-tuloy, for a while.", "Usually sa first three to four months, sabi ng NHS.", {"say": "Puwede sa araw, sa gabi, o pareho.", "show": "Puwede sa araw, sa gabi, o pareho."}, {"say": "At puwedeng mas madalas at mas matagal siyang dumede sa gabi.", "show": "At puwedeng mas madalas at mas matagal siyang dumede sa gabi."}]}
 ```
 
 #### `clumilk`: why it happens: the mom (woman) on a sofa feeding the bundled baby girl (bow), a dashed arrow to a milk jar that fills from 0.8 s to 3.8 s; rows with an icon (spurt, signal, catch, bottle) at their beats; a source line (Dad Lessons)
@@ -7296,7 +7296,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `optsAt` | When the two labels drop in. |
 
 ```json
-{"id": "hook", "type": "cerq", "tag": "SABI NG MATATANDA", "ask": "Cereal sa *dede ni baby?*", "optsAt": "c1", "captions": [{"say": "\"Haluan mo ng cereal ang dede ni baby, para mahimbing ang tulog!\"", "show": "\"Haluan mo ng cereal ang dede ni baby, para mahimbing ang tulog!\""}, {"say": "Gising nang gising si baby sa /ɡɐˈbi/? Myth or fact?", "show": "Gising nang gising si baby sa gabi? Myth or fact?"}]}
+{"id": "hook", "type": "cerq", "tag": "SABI NG MATATANDA", "ask": "Cereal sa *dede ni baby?*", "optsAt": "c1", "captions": [{"say": "\"Haluan mo ng cereal ang dede ni baby, para mahimbing ang tulog!\"", "show": "\"Haluan mo ng cereal ang dede ni baby, para mahimbing ang tulog!\""}, {"say": "Gising nang gising si baby sa gabi? Myth or fact?", "show": "Gising nang gising si baby sa gabi? Myth or fact?"}]}
 ```
 
 #### `cerwhy`: why people say it: two panels at their beats (a big bottle with thick cereal bits that bob and an arrow to a sleeping sitting baby girl with a floating z; a tired mom (woman) and dad (man) under a wall clock whose minute hand turns from 0.3 s after the panel); a note at noteAt (Dad Lessons)
@@ -7320,7 +7320,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `blank` / `blankAt` | Up to 20. |
 
 ```json
-{"id": "check", "type": "cercheck", "title": "Sabi ng *research*", "rows": [{"src": "CDC", "text": "Hindi hahaba ang tulog", "at": "c0+0.8"}, {"src": "NHS", "text": "Baby rice: hindi pampatulog", "at": "c1"}], "blank": "Verdict: ?", "blankAt": "c2+1.2", "captions": ["Sabi ng CDC, cereal in the bottle won't make baby sleep longer.", "Sabi naman ng NHS, hindi kailangan ni baby ng baby rice para mas makatulog.", {"say": "At ang pag-start ng solids, hindi rin daw siya patutulugin buong /ɡɐˈbi/.", "show": "At ang pag-start ng solids, hindi rin daw siya patutulugin buong gabi."}]}
+{"id": "check", "type": "cercheck", "title": "Sabi ng *research*", "rows": [{"src": "CDC", "text": "Hindi hahaba ang tulog", "at": "c0+0.8"}, {"src": "NHS", "text": "Baby rice: hindi pampatulog", "at": "c1"}], "blank": "Verdict: ?", "blankAt": "c2+1.2", "captions": ["Sabi ng CDC, cereal in the bottle won't make baby sleep longer.", "Sabi naman ng NHS, hindi kailangan ni baby ng baby rice para mas makatulog.", {"say": "At ang pag-start ng solids, hindi rin daw siya patutulugin buong gabi.", "show": "At ang pag-start ng solids, hindi rin daw siya patutulugin buong gabi."}]}
 ```
 
 #### `cerrisk`: why not: exactly two risk cards at their beats (`choke`: a sitting baby girl beside a lumpy bottle under a pulsing warning sign; `weight`: a baby girl on a baby scale whose needle swings from green into red for 1 s from 0.4 s after the card), each with a source chip; a note at noteAt (Dad Lessons)

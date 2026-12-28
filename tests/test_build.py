@@ -281,6 +281,12 @@ def test_leftover_tira_is_sent_as_ipa_and_timed_as_the_script():
         build.force_align = real
 
 
+def test_gabi_is_sent_as_night_and_other_words_are_left_alone():
+    assert build.pronounced("Araw, gabi, o pareho. Gabi na! Kagabi, gabi-gabi.", "eleven_v4") == \
+        "Araw, /ɡaˈbe/, o pareho. /ɡaˈbe/ na! Kagabi, gabi-gabi."
+    assert not any("ɐ" in ipa for ipa in build.PRONOUNCE.values())  # the voice read it as "er": "girbi"
+
+
 def test_model_changes_the_digest():
     scene = EP01["scenes"][0]
     assert build.take_digest(scene, None, "eleven_v3") != build.take_digest(scene, None)
