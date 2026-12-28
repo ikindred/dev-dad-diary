@@ -1520,6 +1520,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #40 (ep240, cluster feeding / dede nang dede): cluq, clupov, cluwhat, clumilk, clusign, cluhelp, clutier, clurefs, clucard ----
+    # cluq: the clock's minute hand turns from 0.6 s, a step every 0.8 s (BUILD.cluq); the baby's mouth and the stars are idle loops
+    "cluq": [M("clock", "hand", lambda s, L: _loop(0.6, L, 0.8))],
+    # clupov: the moon glows, the sweat drop slides, the mom rocks: idle loops (no sound)
+    "clupov": [],
+    # cluwhat: the cluster strip's six drops pop onto it one by one, 0.35 s after it lands, every 0.15 s (BUILD.cluwhat)
+    "cluwhat": [M("drop", "drops", lambda s, L: [(num(s.get("cluster") or {}, "at", L * 0.4) + 0.35 + k * 0.15,) * 2 for k in range(6)])],
+    # clumilk: the milk jar fills from 0.8 s to 3.8 s (BUILD.clumilk); the arrow dashes and the baby's suck are idle loops
+    "clumilk": [M("fill", "jar", lambda s, L: (0.8, min(L, 3.8)))],
+    # clusign: six diapers pop onto the clothesline from 0.6 s, every 0.25 s (BUILD.clusign)
+    "clusign": [M("drop", "diapers", lambda s, L: [(0.6 + k * 0.25,) * 2 for k in range(6)])],
+    # cluhelp: the dad walks in with the tray (an entrance), the water ripples and the icons bob: idle loops (no sound)
+    "cluhelp": [],
+    "clutier": [],
+    "clurefs": [],
+    # clucard: hearts float up from 1.2 s, every 1.6 s (BUILD.clucard)
+    "clucard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #38 (ep238, first smile / unang ngiti): ngitiq, ngitipov, ngititwo, ngitiplay, ngiticheck, ngitikorek, ngititier, ngitirefs, ngiticard ----
     # ngitiq: z's float up from 0.8 s, every 1.6 s (BUILD.ngitiq); stars, sparkle and cheeks are idle loops
     "ngitiq": [M("float", "z", lambda s, L: _loop(0.8, L, 1.6))],

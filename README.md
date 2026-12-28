@@ -635,6 +635,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep240 (Dad Lesson #40, cluster feeding / dede nang dede) | `cluq`, `clupov`, `cluwhat`, `clumilk`, `clusign`, `cluhelp`, `clutier`, `clurefs`, `clucard` |
 | ep238 (Dad Lesson #38, first smile / unang ngiti) | `ngitiq`, `ngitipov`, `ngititwo`, `ngitiplay`, `ngiticheck`, `ngitikorek`, `ngititier`, `ngitirefs`, `ngiticard` |
 | ep237 (Dad Lesson #37, straining vs constipation / umiiri si baby) | `iriq`, `iripov`, `iriwhy`, `iritest`, `iriweek`, `irihelp`, `iritier`, `irirefs`, `iricard` |
 | ep239 (Dad Lesson #39, Myth or fact? bawal magpadede 'pag may sakit si Mommy) | `sakq`, `sakwhy`, `sakcheck`, `sakshield`, `sakstamp`, `sakdo`, `saktier`, `sakrefs`, `sakcard` |
@@ -6943,6 +6944,120 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep240 components -->
+#### `cluq`: question hook: a tag, the question; a night wall with a big clock whose minute hand steps round (ticks) ringed by milk drops bunched in its evening hours; the whole baby girl (bow) on a mat below, mouth open and rooting; a milk-drop bubble with "?" pops at askAt; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `askAt` | When the bubble pops in. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "cluq", "tag": "CLUSTER FEEDING", "ask": "Dede *na naman?*", "askAt": "c1", "chip": "NHS: very normal 'yan", "chipAt": "c2", "captions": ["Kakadede lang ni baby, dede na naman.", {"say": "Every hour, buong /ɡɐˈbi/. Kulang ba ang gatas?", "show": "Every hour, buong gabi. Kulang ba ang gatas?"}, "Sabi ng NHS, very normal 'yan. Cluster feeding ang tawag."]}
+```
+
+#### `clupov`: the dad moment: a night living room (moon window, a clock at nine); the mom (woman, tired) on a sofa holds the whole baby girl (bow) in a pink blanket, the worried dad (man) stands beside them with a sliding sweat drop; a name tag; his chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 28. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "clupov", "name": "Kyra", "chip": "Gutom na naman?", "chipAt": "c1", "stop": "Research muna", "stopAt": "c3", "captions": ["One month pa lang si Kyra.", "Kagabi, kakadede lang niya, gutom na naman.", "Nag-alala si Mommy: baka kulang ang gatas niya?", "Kaya nag-research ako."]}
+```
+
+#### `cluwhat`: what cluster feeding is: two 24-hour strips from sun to moon, usual (drops spread evenly) and cluster (a night band whose six drops pop on one by one, bunched in the evening), each with a label at its beat; up to three lines with a drop bullet at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28. |
+| `usual` / `cluster` | `{"label": up to 12, "at"}`. |
+| `lines` | 1-3 of `{"text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "what", "type": "cluwhat", "title": "Ano ang *cluster feeding?*", "usual": {"label": "KARANIWAN", "at": "c0+0.6"}, "cluster": {"label": "CLUSTER", "at": "c1"}, "lines": [{"text": "Mas madalas, minsan tuloy-tuloy", "at": "c1+1.2"}, {"text": "Usually first 3–4 months", "at": "c2"}, {"text": "Araw, gabi, o pareho", "at": "c3"}], "src": "NHS", "captions": ["Ano ang cluster feeding?", "Gusto ni baby dumede nang mas madalas, minsan halos tuloy-tuloy, for a while.", "Usually sa first three to four months, sabi ng NHS.", {"say": "Puwede sa araw, sa /ɡɐˈbi/, o pareho.", "show": "Puwede sa araw, sa gabi, o pareho."}, {"say": "At puwedeng mas madalas at mas matagal siyang dumede sa /ɡɐˈbi/.", "show": "At puwedeng mas madalas at mas matagal siyang dumede sa gabi."}]}
+```
+
+#### `clumilk`: why it happens: the mom (woman) on a sofa feeding the bundled baby girl (bow), a dashed arrow to a milk jar that fills from 0.8 s to 3.8 s; rows with an icon (spurt, signal, catch, bottle) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1-4 of `{"icon", "text": up to 30, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "clumilk", "title": "Bakit *ganito?*", "rows": [{"icon": "spurt", "text": "Growth spurt: ilang araw", "at": "c0+0.8"}, {"icon": "signal", "text": "Bawat dede = gawa pa ng gatas", "at": "c2"}, {"icon": "catch", "text": "Hahabol ang supply", "at": "c3"}, {"icon": "bottle", "text": "Formula? Iwas overfeeding", "at": "c4"}], "src": "NHS", "captions": ["Bakit ganito? Minsan, growth spurt.", "Puwede siyang mag-cluster feed nang ilang araw, sabi ng NHS.", "Bawat dede, signal sa katawan ni Mommy na gumawa pa ng gatas.", "Kapag nakahabol na ang supply, babalik din sa normal.", "Kung formula, puwede rin ang cluster feeding, pero iwasan ang overfeeding.", "Kapag tumatalikod siya o tinutulak ang bote, pahinga muna."]}
+```
+
+#### `clusign`: count the diapers: six little diapers pop onto a clothesline one by one from 0.6 s and sway; a day note pill at noteAt; items with a milk-drop badge slide in at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `items` | 2-4 of `{"text": up to 34, "at"}`. |
+| `note` / `noteAt` | Up to 20. |
+| `src` | Up to 40. |
+
+```json
+{"id": "signs", "type": "clusign", "title": "Bilangin ang *diaper*", "items": [{"text": "6+ wet diapers a day", "at": "c1"}, {"text": "Ihi: maputla o halos walang kulay", "at": "c2"}, {"text": "3–4+ poops a day", "at": "c3"}, {"text": "Timbang: si pedia ang tumitimbang", "at": "c4"}], "note": "By day 5–7", "noteAt": "c1", "src": "AAP · Cleveland Clinic", "captions": ["Paano malalaman kung sapat? Bilangin ang diaper, hindi ang dede.", "Sabi ng AAP, by five to seven days old: six or more wet diapers a day,", "maputla o halos walang kulay ang ihi,", "at three to four poops or more a day.", "Pero ang pinakamagandang sukatan: ang timbang ni baby, na chine-check ni pedia."]}
+```
+
+#### `cluhelp`: what dad can do: the dad (man) walks in with a tray (a glass of water and a plate) toward the mom (woman) on a sofa holding the bundled baby girl (bow); a 2x2 grid of tiles with a bobbing icon (water, diaper, cheer, cue) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rows` | 1-4 of `{"icon", "text": up to 32, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "dad", "type": "cluhelp", "title": "Ano'ng *kaya* ni Dad?", "rows": [{"icon": "water", "text": "Dalhan ng tubig at pagkain", "at": "c0+1.6"}, {"icon": "diaper", "text": "Ikaw sa diaper at paligo", "at": "c1"}, {"icon": "cheer", "text": "Purihin, i-encourage si Mommy", "at": "c2"}, {"icon": "cue", "text": "Sundan ang cues ni baby", "at": "c3"}], "src": "NHS", "captions": ["Ano'ng magagawa ni Dad? Dalhan si Mommy ng tubig at pagkain.", "Ikaw muna sa diaper change at sa paligo ni baby.", "Purihin at i-encourage si Mommy. Malaking tulong 'yan sa confidence niya.", "At sundan ang cues ni baby. Siya ang gabay kung gaano kadalas at katagal."]}
+```
+
+#### `clutier`: when to talk to the pedia: one to three cards with a band (talk teal, now amber, er red) carrying a milk drop, rows with a rounded-square tile whose icon bobs (clock, hungry, diaper, scale); a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1-3 of `{"label": up to 22, "tone": "talk"/"now"/"er", "at", "rows": 1-3 of {"icon", "text": up to 30, "at"}}`. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "clutier", "title": "Kailan kay *pedia?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c1", "rows": [{"icon": "clock", "text": "Lampas 1 week, dede 24/7", "at": "c1+0.4"}, {"icon": "hungry", "text": "Gutom lagi, kahit busog na", "at": "c2"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c3", "rows": [{"icon": "diaper", "text": "Day 5: <6 ihi o <3 poops", "at": "c3+0.4"}, {"icon": "scale", "text": "Pumapayat pa rin after day 5", "at": "c4"}]}], "src": "Cleveland Clinic · AAP · CDC", "captions": ["Kailan kay pedia?", "Kausapin si pedia kung lampas one week na si baby at dede siya nang twenty-four seven, araw-araw,", "o kung parang gutom siya lagi, kahit busog na.", "Pedia agad kung by day five, kulang sa six ang ihi o kulang sa three ang poop a day,", "o kung pumapayat pa rin siya after day five."]}
+```
+
+#### `clurefs`: the sources: a headline, a checked tag, cards slide in at their beats with a tilting milk-bottle badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | "MM/YYYY". |
+| `refs` | 1-4 of `{"name": up to 18, "sub": up to 20, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "clurefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "NHS", "sub": "nhs.uk", "at": "c1"}, {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1+0.4"}, {"name": "CDC", "sub": "cdc.gov", "at": "c1+0.8"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+1.2"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "NHS, AAP, CDC, at Cleveland Clinic.", "Links nasa description."]}
+```
+
+#### `clucard`: the closing teal card; under it a night sofa: the mom (woman) holds the sleeping baby girl (bow), the dad (man) sits close beside them, a moon in the window; hearts float up from 1.2 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1-3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "clucard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep240 components -->
 
 <!-- ep238 components -->
 #### `ngitiq`: question hook: a tag, the question; a night nursery, the whole baby girl (bow) asleep on her back on a bassinet with a tiny smile, a sparkle twinkles, z's float up; a heart bubble with a "?" pops at askAt; a chip at chipAt (Dad Lessons)

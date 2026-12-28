@@ -58,6 +58,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
                "iriq", "iripov", "iriwhy", "iritest", "iriweek", "irihelp", "iritier", "irirefs", "iricard",
+               "cluq", "clupov", "cluwhat", "clumilk", "clusign", "cluhelp", "clutier", "clurefs", "clucard",
                "ngitiq", "ngitipov", "ngititwo", "ngitiplay", "ngiticheck", "ngitikorek", "ngititier", "ngitirefs", "ngiticard",
                "puyatq", "puyatpov", "puyatwomb", "puyatsun", "puyatmoon", "puyatnap", "puyatweeks", "puyattier", "puyatrefs", "puyatcard",
                "layoq", "layopov", "layoage", "layowhy", "layopeek", "layobye", "layotier", "layorefs", "layocard",
@@ -433,6 +434,15 @@ REQUIRED = {
     "sapattiers": ["groups"],
     "sapatrefs": ["refs", "checked"],
     "sapatcard": ["tag", "lines"],
+    "cluq": ["ask"],
+    "clupov": ["name"],
+    "cluwhat": ["usual", "cluster", "lines"],
+    "clumilk": ["rows"],
+    "clusign": ["items"],
+    "cluhelp": ["rows"],
+    "clutier": ["groups"],
+    "clurefs": ["refs", "checked"],
+    "clucard": ["tag", "lines"],
     "ngitiq": ["ask"],
     "ngitipov": ["name"],
     "ngititwo": ["reflex", "social"],
@@ -1168,6 +1178,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sapattiers.title": 30, "sapattiers.groups": (1, 3), "sapattiers.label": 22, "sapattiers.rows": (1, 3), "sapattiers.text": 34, "sapattiers.src": 46,
     "sapatrefs.headline": 30, "sapatrefs.refs": (1, 4), "sapatrefs.name": 18, "sapatrefs.sub": 20, "sapatrefs.chip": 28,
     "sapatcard.tag": 20, "sapatcard.lines": (1, 3), "sapatcard.line": 52,
+    "cluq.tag": 16, "cluq.ask": 26, "cluq.chip": 30,
+    "clupov.name": 12, "clupov.chip": 28, "clupov.stop": 28,
+    "cluwhat.title": 28, "cluwhat.label": 12, "cluwhat.lines": (1, 3), "cluwhat.line": 32, "cluwhat.src": 40,
+    "clumilk.title": 26, "clumilk.rows": (1, 4), "clumilk.text": 30, "clumilk.src": 40,
+    "clusign.title": 26, "clusign.items": (2, 4), "clusign.item": 34, "clusign.note": 20, "clusign.src": 40,
+    "cluhelp.title": 24, "cluhelp.rows": (1, 4), "cluhelp.text": 32, "cluhelp.src": 40,
+    "clutier.title": 30, "clutier.groups": (1, 3), "clutier.label": 22, "clutier.rows": (1, 3), "clutier.text": 30, "clutier.src": 46,
+    "clurefs.headline": 30, "clurefs.refs": (1, 4), "clurefs.name": 18, "clurefs.sub": 20, "clurefs.chip": 28,
+    "clucard.tag": 20, "clucard.lines": (1, 3), "clucard.line": 52,
     "ngitiq.tag": 16, "ngitiq.ask": 26, "ngitiq.chip": 30,
     "ngitipov.name": 12, "ngitipov.chip": 28, "ngitipov.stop": 28,
     "ngititwo.title": 26, "ngititwo.label": 12, "ngititwo.lines": (1, 3), "ngititwo.line": 20, "ngititwo.src": 40,
@@ -7118,6 +7137,90 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #40 (ep240, cluster feeding / dede nang dede): cluq, clupov, cluwhat, clumilk, clusign, cluhelp, clutier, clurefs, clucard ----------
+CLUMILK_ICONS = ("spurt", "signal", "catch", "bottle")
+CLUHELP_ICONS = ("water", "diaper", "cheer", "cue")
+CLUTIER_ICONS = ("clock", "hungry", "diaper", "scale")
+
+
+def check_cluq(scene, c):
+    """Question hook: a tag, the question; a night wall with a big clock whose minute hand spins (idle) and little milk drops bunched around its evening hours; the whole baby girl (bow) lies on a mat below with her mouth open, rooting; a milk-drop bubble pops at askAt; a chip at chipAt."""
+    _ka_texts(scene, c, "cluq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["cluq.ask"])
+
+
+def check_clupov(scene, c):
+    """The dad moment: a night living room (window with the moon, a wall clock); the mom (woman) on a sofa holds the whole baby girl (bow) wrapped in a blanket, the dad (man) stands beside them with a worried sweat drop; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["clupov.name"])
+    _ka_texts(scene, c, "clupov", ("chip", "stop"))
+
+
+def check_cluwhat(scene, c):
+    """What cluster feeding is: two 24-hour strips (usual: milk drops spread evenly; cluster: drops bunched in the evening under a moon), each with a label, landing at their beats; up to three lines at their beats; a source line."""
+    _ka_texts(scene, c, "cluwhat", ("title", "src"))
+    for k in ("usual", "cluster"):
+        v = scene.get(k)
+        if not isinstance(v, dict):
+            c.error(k, 'must be an object like {"label": "CLUSTER", "at": "c1"}')
+            continue
+        c.text(v, "label", f"{k}.", LIMITS["cluwhat.label"])
+    _items(scene, c, "lines", LIMITS["cluwhat.lines"], LIMITS["cluwhat.line"], "one short line each")
+
+
+def check_clumilk(scene, c):
+    """Why it happens: the whole baby girl (bow) feeding in the mom's (woman) arms, a dotted arrow loops to a milk jar whose level fills up (from 0.8 s); rows with an icon (spurt, signal, catch, bottle) at their beats; a source line."""
+    _ka_texts(scene, c, "clumilk", ("title", "src"))
+    _tq_rows(scene, c, "rows", "clumilk", icons=CLUMILK_ICONS)
+
+
+def check_clusign(scene, c):
+    """Count the diapers: a clothesline where six little diapers pop onto pegs one by one (from 0.6 s), a day note pill at noteAt; items with a drop badge slide in at their beats; a source line."""
+    _ka_texts(scene, c, "clusign", ("title", "note", "src"))
+    _items(scene, c, "items", LIMITS["clusign.items"], LIMITS["clusign.item"], "one short line each")
+
+
+def check_cluhelp(scene, c):
+    """What dad can do: the dad (man) walks in with a tray (a glass of water and a plate) toward the mom (woman) on a sofa holding the whole baby girl (bow); rows with an icon (water, diaper, cheer, cue) at their beats; a source line."""
+    _ka_texts(scene, c, "cluhelp", ("title", "src"))
+    _tq_rows(scene, c, "rows", "cluhelp", icons=CLUHELP_ICONS)
+
+
+def check_clutier(scene, c):
+    """When to talk to the pedia: one to three cards with a band (talk teal, now amber, er red) carrying a milk drop, rows with a square icon tile that bobs (clock, hungry, diaper, scale); a source line under the title."""
+    _ka_texts(scene, c, "clutier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["clutier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["clutier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["clutier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in CLUTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(CLUTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["clutier.text"])
+
+
+def check_clurefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a little milk-bottle badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "clurefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["clurefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["clurefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["clurefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_clucard(scene, c):
+    """The closing teal card; under it a night sofa: the mom (woman) holds the whole baby girl (bow) asleep and full, the dad (man) sits beside them with his arm around the mom, a moon in the window; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["clucard.tag"])
+    _items(scene, c, "lines", LIMITS["clucard.lines"], LIMITS["clucard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #38 (ep238, first smile / unang ngiti): ngitiq, ngitipov, ngititwo, ngitiplay, ngiticheck, ngitikorek, ngititier, ngitirefs, ngiticard ----------
 NGITIPLAY_ICONS = ("face", "talk", "turns", "smile")
 NGITITIER_ICONS = ("miss", "lost", "worry", "screen")
@@ -7923,6 +8026,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "cluq": check_cluq, "clupov": check_clupov, "cluwhat": check_cluwhat, "clumilk": check_clumilk, "clusign": check_clusign, "cluhelp": check_cluhelp, "clutier": check_clutier, "clurefs": check_clurefs, "clucard": check_clucard,
           "ngitiq": check_ngitiq, "ngitipov": check_ngitipov, "ngititwo": check_ngititwo, "ngitiplay": check_ngitiplay, "ngiticheck": check_ngiticheck, "ngitikorek": check_ngitikorek, "ngititier": check_ngititier, "ngitirefs": check_ngitirefs, "ngiticard": check_ngiticard,
           "iriq": check_iriq, "iripov": check_iripov, "iriwhy": check_iriwhy, "iritest": check_iritest, "iriweek": check_iriweek, "irihelp": check_irihelp, "iritier": check_iritier, "irirefs": check_irirefs, "iricard": check_iricard,
           "puyatq": check_puyatq, "puyatpov": check_puyatpov, "puyatwomb": check_puyatwomb, "puyatsun": check_puyatsun, "puyatmoon": check_puyatmoon, "puyatnap": check_puyatnap, "puyatweeks": check_puyatweeks, "puyattier": check_puyattier, "puyatrefs": check_puyatrefs, "puyatcard": check_puyatcard,

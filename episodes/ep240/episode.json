@@ -1,0 +1,472 @@
+{
+  "number": 240,
+  "title": "Dad Lesson #40: Dede nang dede sa gabi, kulang ba ang gatas? Cluster feeding",
+  "series": "dl",
+  "seriesNumber": 40,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Dede nang dede, *kulang ba ang gatas?*",
+    "note": "Dad research · NHS, AAP, CDC"
+  },
+  "caption": "Kakadede lang, dede na naman, buong gabi. Kulang ba ang gatas ni Mommy? Hinanap ko ang sinasabi ng NHS, AAP at CDC: ano ang cluster feeding, bakit ito nangyayari, paano malalaman kung sapat ang dede ni baby, ano'ng magagawa ni Dad, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- NHS, Latching on (cluster feeding): https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/how-to-breastfeed/latching-on/\n- NHS, Cluster feeding (bottle feeding): https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/bottle-feeding/bottle-feeding-your-baby/cluster-feeding/\n- NHS, Breastfeeding: the first few days (supply and demand): https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/breastfeeding/the-first-few-days/\n- NHS, 1-to-1 support for breastfeeding (partners): https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/breastfeeding/help-and-support/\n- AAP HealthyChildren.org, How to Tell if Baby is Getting Enough Milk: https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-to-Tell-if-Baby-is-Getting-Enough-Milk.aspx\n- AAP HealthyChildren.org, How Often and How Much Should Your Baby Eat?: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/how-often-and-how-much-should-your-baby-eat.aspx\n- CDC, Newborn Breastfeeding Basics: https://www.cdc.gov/infant-toddler-nutrition/breastfeeding/newborn-basics.html\n- Cleveland Clinic, Cluster Feeding: https://my.clevelandclinic.org/health/articles/cluster-feeding",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "cluq",
+      "tag": "CLUSTER FEEDING",
+      "ask": "Dede *na naman?*",
+      "askAt": "c1",
+      "chip": "NHS: very normal 'yan",
+      "chipAt": "c2",
+      "captions": [
+        "Kakadede lang ni baby, dede na naman.",
+        {
+          "say": "Every hour, buong /ɡɐˈbi/. Kulang ba ang gatas?",
+          "show": "Every hour, buong gabi. Kulang ba ang gatas?"
+        },
+        "Sabi ng NHS, very normal 'yan. Cluster feeding ang tawag."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "clupov",
+      "name": "Kyra",
+      "chip": "Gutom na naman?",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c3",
+      "captions": [
+        "One month pa lang si Kyra.",
+        "Kagabi, kakadede lang niya, gutom na naman.",
+        "Nag-alala si Mommy: kulang ba ang gatas niya?",
+        "Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "what",
+      "type": "cluwhat",
+      "title": "Ano ang *cluster feeding?*",
+      "usual": {
+        "label": "KARANIWAN",
+        "at": "c0+0.6"
+      },
+      "cluster": {
+        "label": "CLUSTER",
+        "at": "c1"
+      },
+      "lines": [
+        {
+          "text": "Mas madalas, minsan tuloy-tuloy",
+          "at": "c1+1.2"
+        },
+        {
+          "text": "Usually first 3–4 months",
+          "at": "c2"
+        },
+        {
+          "text": "Araw, gabi, o pareho",
+          "at": "c3"
+        }
+      ],
+      "src": "NHS",
+      "captions": [
+        "Ano ang cluster feeding?",
+        "Gusto ni baby dumede nang mas madalas, minsan halos tuloy-tuloy, for a while.",
+        "Usually sa first three to four months, sabi ng NHS.",
+        {
+          "say": "Puwede sa araw, sa /ɡɐˈbi/, o pareho.",
+          "show": "Puwede sa araw, sa gabi, o pareho."
+        },
+        {
+          "say": "At puwedeng mas madalas at mas matagal siyang dumede sa /ɡɐˈbi/.",
+          "show": "At puwedeng mas madalas at mas matagal siyang dumede sa gabi."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "clumilk",
+      "title": "Bakit *ganito?*",
+      "rows": [
+        {
+          "icon": "spurt",
+          "text": "Growth spurt: ilang araw",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "signal",
+          "text": "Bawat dede = gawa pa ng gatas",
+          "at": "c2"
+        },
+        {
+          "icon": "catch",
+          "text": "Hahabol ang supply",
+          "at": "c3"
+        },
+        {
+          "icon": "bottle",
+          "text": "Formula? Iwas overfeeding",
+          "at": "c4"
+        }
+      ],
+      "src": "NHS",
+      "captions": [
+        "Bakit ganito? Minsan, growth spurt.",
+        "Puwede siyang mag-cluster feed nang ilang araw, sabi ng NHS.",
+        "Bawat dede, signal sa katawan ni Mommy na gumawa pa ng gatas.",
+        "Kapag nakahabol na ang supply, dapat bumalik na sa normal.",
+        "Kung formula, puwede rin ang cluster feeding, pero iwasan ang overfeeding.",
+        "Kapag tumatalikod siya o tinutulak ang bote, pahinga muna."
+      ]
+    },
+    {
+      "id": "signs",
+      "type": "clusign",
+      "title": "Bilangin ang *diaper*",
+      "items": [
+        {
+          "text": "6+ wet diapers a day",
+          "at": "c1"
+        },
+        {
+          "text": "Ihi: maputla o halos walang kulay",
+          "at": "c2"
+        },
+        {
+          "text": "3–4+ poops a day",
+          "at": "c3"
+        },
+        {
+          "text": "Timbang: si pedia ang tumitimbang",
+          "at": "c4"
+        }
+      ],
+      "note": "By day 5–7",
+      "noteAt": "c1",
+      "src": "AAP · Cleveland Clinic",
+      "captions": [
+        "Paano malalaman kung sapat? Bilangin ang diaper, hindi ang dede.",
+        "Sabi ng AAP, by five to seven days old: six or more wet diapers a day,",
+        "maputla o halos walang kulay ang ihi,",
+        "at three to four poops or more a day.",
+        "Pero ang pinakamagandang sukatan: ang timbang ni baby,",
+        "na chine-check ni pedia."
+      ]
+    },
+    {
+      "id": "dad",
+      "type": "cluhelp",
+      "title": "Ano'ng *kaya* ni Dad?",
+      "rows": [
+        {
+          "icon": "water",
+          "text": "Dalhan ng tubig at pagkain",
+          "at": "c0+1.6"
+        },
+        {
+          "icon": "diaper",
+          "text": "Ikaw sa diaper at paligo",
+          "at": "c1"
+        },
+        {
+          "icon": "cheer",
+          "text": "Purihin, i-encourage si Mommy",
+          "at": "c2"
+        },
+        {
+          "icon": "cue",
+          "text": "Sundan ang cues ni baby",
+          "at": "c3"
+        }
+      ],
+      "src": "NHS",
+      "captions": [
+        "Ano'ng magagawa ni Dad? Dalhan si Mommy ng tubig at pagkain.",
+        "Ikaw muna sa diaper change at sa paligo ni baby.",
+        "Purihin at i-encourage si Mommy. Nakakatulong 'yan sa confidence niya.",
+        "At sundan ang cues ni baby. Siya ang gabay kung gaano kadalas at katagal."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "clutier",
+      "title": "Kailan kay *pedia?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "clock",
+              "text": "Lampas 1 week, dede 24/7",
+              "at": "c1+0.4"
+            },
+            {
+              "icon": "hungry",
+              "text": "Gutom lagi, kahit busog na",
+              "at": "c3"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c4",
+          "rows": [
+            {
+              "icon": "diaper",
+              "text": "Day 5: <6 ihi o <3 poops",
+              "at": "c4+0.4"
+            },
+            {
+              "icon": "scale",
+              "text": "Pumapayat pa rin after day 5",
+              "at": "c6"
+            }
+          ]
+        }
+      ],
+      "src": "Cleveland Clinic · AAP · CDC",
+      "captions": [
+        "Kailan kay pedia?",
+        "Kausapin si pedia kung lampas one week na si baby",
+        "at dede siya nang twenty-four seven, araw-araw,",
+        "o kung parang gutom siya lagi, kahit busog na.",
+        "Pedia agad kung by day five, kulang sa six ang ihi,",
+        "o kulang sa three ang poop a day,",
+        "o kung pumapayat pa rin siya after day five."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "clurefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1"
+        },
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "CDC",
+          "sub": "cdc.gov",
+          "at": "c1+0.8"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "NHS, AAP, CDC, at Cleveland Clinic.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "clucard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-28",
+    "sources": [
+      {
+        "title": "NHS Best Start in Life: Latching on (cluster feeding, how often newborns feed)",
+        "url": "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/how-to-breastfeed/latching-on/"
+      },
+      {
+        "title": "NHS Best Start in Life: Cluster feeding (bottle feeding)",
+        "url": "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/bottle-feeding/bottle-feeding-your-baby/cluster-feeding/"
+      },
+      {
+        "title": "NHS: Breastfeeding, the first few days (supply and demand)",
+        "url": "https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/breastfeeding/the-first-few-days/"
+      },
+      {
+        "title": "NHS: 1-to-1 support for breastfeeding (how partners can help)",
+        "url": "https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/breastfeeding/help-and-support/"
+      },
+      {
+        "title": "AAP HealthyChildren.org: How to Tell if Baby is Getting Enough Milk",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-to-Tell-if-Baby-is-Getting-Enough-Milk.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: How Often and How Much Should Your Baby Eat?",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/how-often-and-how-much-should-your-baby-eat.aspx"
+      },
+      {
+        "title": "CDC: Newborn Breastfeeding Basics",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/breastfeeding/newborn-basics.html"
+      },
+      {
+        "title": "Cleveland Clinic: Cluster Feeding (cross-check)",
+        "url": "https://my.clevelandclinic.org/health/articles/cluster-feeding"
+      }
+    ],
+    "claims": [
+      "1. Cluster feeding is normal [NHS Latching on: \"It's very normal and nothing to be concerned about.\"]",
+      "2. What it is: baby wants to feed even more often, sometimes almost nonstop, for a period of time [NHS Latching on: \"It's when your baby wants to feed even more frequently, sometimes constantly, over a period of time.\"; Cleveland Clinic: \"several short feeds spaced closer together than you'd expect\"]",
+      "3. It usually happens in the first three to four months [NHS Latching on: \"Cluster feeding usually happens during the first 3 to 4 months.\"]",
+      "4. Day, night or both [NHS Latching on: \"Your baby may want to cluster feed during the day or night, or a bit of both.\"]",
+      "5. Baby may want to feed more and for longer at night [NHS Latching on: \"your baby may want to feed more and for longer at night\"]",
+      "6. During a growth spurt baby may cluster feed for a few days [NHS Latching on: \"Your baby may cluster feed for a few days when they're going through a growth spurt\"]",
+      "7. Each feed tells mom's body to make more milk [NHS The first few days: \"Each time your baby feeds, your body knows to make more milk for the next feed.\"]",
+      "8. Once supply catches up, things should go back to normal [NHS Latching on: \"once your supply catches up with demand, things should be back to normal.\"]",
+      "9. Formula-fed babies can cluster feed too, but avoid overfeeding [NHS Cluster feeding (bottle feeding): you can cluster feed formula, but avoid overfeeding your baby]",
+      "10. Turning the head away or pushing the bottle away = needs a break [NHS Cluster feeding (bottle feeding): signs they need a break include turning their head away or pushing the bottle away]",
+      "11. Count diapers: by five to seven days old, six or more wet diapers a day, urine pale or nearly colorless [AAP How to Tell if Baby is Getting Enough Milk: \"Have 6 or more wet diapers per day, with nearly colorless or pale yellow urine, by 5 to 7 days old.\"]",
+      "12. Three to four or more stools a day [AAP How to Tell: yellow loose stools, \"at least 3 to 4 of these per day\"]",
+      "13. The best measure is weight, checked by the provider [Cleveland Clinic: \"The best way to know if your baby is getting enough milk is for a provider to evaluate their weight gain\"; AAP How to Tell: the first checkup's weight check shows whether baby is getting enough milk]",
+      "14. Dad can bring mom a drink and food [NHS 1-to-1 support for breastfeeding, partners, making life easier: bringing a meal or a drink]",
+      "15. Dad can do diaper changes and baths [NHS partners, getting involved in your baby's care: bathing, nappy changes, bedtime routines]",
+      "16. Praise and encouragement can help mom's confidence [NHS partners: \"giving emotional and practical support\": praise and encouragement can help the breastfeeding parent feel more confident]",
+      "17. Follow baby's cues on how often and how long [NHS Latching on: \"Let your baby guide you as to how often and how long they should feed.\"]",
+      "18. Talk to the pedia if baby is older than one week and cluster feeding around the clock [Cleveland Clinic: \"call your pediatrician if your baby is older than 1 week and cluster feeding 24/7.\"; \"beyond your baby's first week, cluster feeding shouldn't happen all day, every day.\"]",
+      "19. Talk to the pedia if baby seems to want to eat all the time even when full [AAP How Often and How Much: \"If you are concerned your baby wants to eat all the time―even when they are full―talk with your pediatrician.\"]",
+      "20. Pedia agad: by day five fewer than six pees or fewer than three poops a day, or still losing weight after day five (CDC says both counts together; the episode flags either one, more cautious) [CDC Newborn Breastfeeding Basics: \"Your baby has fewer than 3 poops and fewer than 6 pees per day by 5 days old.\" \"Your baby continues to lose weight after day 5.\" \"Speak to your baby's health care provider right away if you are worried about your baby's health or that they are not getting enough to eat.\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-28",
+      "result": "PASS WITH FIXES, all fixes applied. A separate reviewer subagent that did not write the episode re-fetched all 8 listed sources on 2026-12-28 (NHS Latching on; NHS Cluster feeding (bottle); NHS Breastfeeding: the first few days; NHS 1-to-1 support (partners); AAP HealthyChildren How to Tell if Baby is Getting Enough Milk; AAP How Often and How Much Should Your Baby Eat; CDC Newborn Breastfeeding Basics; Cleveland Clinic Cluster Feeding) and checked all 20 claims, every narration line, card, the thumbnail and the post caption: all supported. The 6+ wet diapers follow the stricter AAP page (the other AAP page says 5-6); the pedia agad tier flags either low count alone, more cautious than CDC's combined sign; the kausapin si pedia tier matches Cleveland Clinic and AAP; no medicine, dose, treatment, diagnosis or fear-bait. Required fixes applied: (1) 'baka' (stress-ambiguous: cow vs maybe) reworded to 'kulang ba ang gatas niya?'; (2) the NHS first-few-days source (claim 7) added to the post caption. Suggestions applied: 'dapat bumalik na sa normal' (NHS 'should be back to normal'); 'Nakakatulong' (NHS 'can help'). Script check passed: natural Taglish, numbers spoken as English words, no spoken web address, siya/niya for Kyra, gabi carries /ɡɐˈbi/ every time, disclaimer said once, comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["tick", "hook.c0+0.45", 0.35],
+    ["tock", "hook.c0+1.25", 0.35],
+    ["tick", "hook.c0+2.05", 0.35],
+    ["ding", "hook.c1", 0.3],
+    ["tock", "hook.c1+0.38", 0.35],
+    ["tick", "hook.c1+1.18", 0.35],
+    ["tock", "hook.c1+1.98", 0.35],
+    ["tick", "hook.c1+2.78", 0.35],
+    ["ding", "hook.c2", 0.3],
+    ["tock", "hook.c2+0.46", 0.35],
+    ["tick", "hook.c2+1.26", 0.35],
+    ["tock", "hook.c2+2.06", 0.35],
+    ["tick", "hook.c2+2.86", 0.35],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c3", 0.4],
+    ["whoosh", "what-0.15", 0.3],
+    ["pop", "what.c0+0.6", 0.4],
+    ["pop", "what.c1", 0.4],
+    ["plop", "what.c1+0.35", 0.35],
+    ["plop", "what.c1+0.5", 0.35],
+    ["plop", "what.c1+0.65", 0.35],
+    ["plop", "what.c1+0.8", 0.35],
+    ["plop", "what.c1+0.95", 0.35],
+    ["plop", "what.c1+1.1", 0.35],
+    ["pop", "what.c1+1.2", 0.4],
+    ["pop", "what.c2", 0.4],
+    ["pop", "what.c3", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["fill-long", "why.c0+0.62", 0.3],
+    ["pop", "why.c0+0.8", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["pop", "why.c3", 0.4],
+    ["pop", "why.c4", 0.4],
+    ["whoosh", "signs-0.15", 0.3],
+    ["plop", "signs.c0+0.42", 0.35],
+    ["plop", "signs.c0+0.67", 0.35],
+    ["plop", "signs.c0+0.92", 0.35],
+    ["plop", "signs.c0+1.17", 0.35],
+    ["plop", "signs.c0+1.42", 0.35],
+    ["plop", "signs.c0+1.67", 0.35],
+    ["pop", "signs.c1", 0.4],
+    ["ding", "signs.c1", 0.3],
+    ["pop", "signs.c2", 0.4],
+    ["pop", "signs.c3", 0.4],
+    ["pop", "signs.c4", 0.4],
+    ["whoosh", "dad-0.15", 0.3],
+    ["pop", "dad.c0+1.6", 0.4],
+    ["sparkle", "dad.c1", 0.35],
+    ["pop", "dad.c2", 0.4],
+    ["pop", "dad.c3", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+0.4", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["sparkle", "flags.c4+0.4", 0.35],
+    ["pop", "flags.c6", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.4", 0.4],
+    ["pop", "sources.c1+0.8", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ]
+}
