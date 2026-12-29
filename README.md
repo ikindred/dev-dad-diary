@@ -637,6 +637,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
+| ep243 (Dad Lesson #43, starting solids / signs of readiness) | `sldq`, `sldpov`, `sldage`, `sldsigns`, `sldvs`, `sldfirst`, `sldtier`, `sldrefs`, `sldcard` |
 | ep241 (Dad Lesson #41, birthmarks / Mongolian spot o pasa) | `balq`, `balpov`, `balname`, `balvs`, `balyear`, `balother`, `baltier`, `balrefs`, `balcard` |
 | ep240 (Dad Lesson #40, cluster feeding / dede nang dede) | `cluq`, `clupov`, `cluwhat`, `clumilk`, `clusign`, `cluhelp`, `clutier`, `clurefs`, `clucard` |
 | ep238 (Dad Lesson #38, first smile / unang ngiti) | `ngitiq`, `ngitipov`, `ngititwo`, `ngitiplay`, `ngiticheck`, `ngitikorek`, `ngititier`, `ngitirefs`, `ngiticard` |
@@ -7019,6 +7020,120 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep243 components -->
+#### `sldq`: question hook: a tag, the question; the whole baby girl (bow) in a high chair eyeing a swaying spoon of lugaw, steam curls from a bowl; a "?" bubble pops at askAt; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `askAt` | When the bubble pops in. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "sldq", "tag": "READY NA BA?", "ask": "Solids na *ba?*", "askAt": "c1", "chip": "NHS: 3 signs, sabay-sabay", "chipAt": "c2", "captions": ["Kailan ba talaga puwedeng mag-solids si baby?", "Hindi lang edad ang tinitingnan.", "May tatlong signs na dapat sabay-sabay. Ito sila."]}
+```
+
+#### `sldpov`: the dad moment: a kitchen; the worried dad (man) holds the whole baby girl (bow) on his lap, lola (a woman, gray bun, glasses) holds out a spoon of lugaw that wags; a name tag; lola's chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 32. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "sldpov", "name": "Kyra", "chip": "Lola: \"Pakainin na ng lugaw!\"", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": ["Isipin mo: four months na si Kyra, at nakatitig siya sa kinakain mo.", "Sabi ni Lola: \"Pakainin mo na ng lugaw, gutom na 'yan!\"", "Ready na ba talaga siya? Kaya nag-research ako."]}
+```
+
+#### `sldage`: when: a track with three stops (a bottle, a bottle, a bottle and a bowl) and a marker that slides along it from 0.6 s to 3.6 s; rows with an icon (`bowl`, `no`, `milk`) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `stops` | Exactly 3, each `{"label"}` up to 12. |
+| `rows` | 1 to 3, each `{"icon", "text", "at"}`, text up to 40. |
+| `src` | Up to 40. |
+
+```json
+{"id": "age", "type": "sldage", "title": "Kailan *puwede?*", "stops": [{"label": "Birth"}, {"label": "4 months"}, {"label": "6 months"}], "rows": [{"icon": "bowl", "text": "Around 6 months: solids", "at": "c0+0.8"}, {"icon": "no", "text": "Before 4 months: hindi recommended", "at": "c1"}, {"icon": "milk", "text": "Tuloy ang gatas, dagdag lang ang solids", "at": "c4"}], "src": "WHO · CDC · NHS", "captions": ["Sabi ng WHO, CDC at NHS, around six months nagsisimula ang solids.", "Before four months, hindi recommended, sabi ng CDC.", "Bakit six months? Sabi ng WHO, sa edad na 'yan,", "mas malaki na ang energy at nutrients na kailangan niya kaysa gatas lang.", "Pero tuloy pa rin ang gatas. Dagdag lang ang solids."]}
+```
+
+#### `sldsigns`: the signs: three round panels of the whole baby girl (bow) (sitting with her head steady, bringing a ring toy to her mouth, lips pressed after a spoonful) that pop at their rows' beats; a stat chip at statAt; numbered rows (a fourth gets a "+") at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `stat` / `statAt` | Up to 26. |
+| `rows` | 1 to 4, each `{"text", "at"}`, up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "signs", "type": "sldsigns", "title": "Tatlong *signs*", "stat": "NHS: sabay-sabay dapat", "statAt": "c0+1.2", "rows": [{"text": "Nakaupo, steady ang ulo", "at": "c1"}, {"text": "Tingin, dampot, subo", "at": "c2"}, {"text": "Nilulunok, hindi niluluwa", "at": "c3"}, {"text": "Bumubuka ang bibig 'pag inalok", "at": "c4"}], "src": "NHS · CDC", "captions": ["Ito ang tatlong signs, sabi ng NHS. Dapat sabay-sabay, around six months.", "Una: kaya niyang manatiling nakaupo, at steady ang ulo niya.", "Pangalawa: tinitingnan niya ang food, dinadampot, at sinusubo nang kusa.", "Pangatlo: nilulunok niya ang food, hindi niluluwa pabalik.", "Dagdag ng CDC: ibinubuka niya ang bibig kapag inalok mo ng food."]}
+```
+
+#### `sldvs`: not a sign vs a sign: two cards (left: the baby girl chewing her fist under a moon; right: the baby girl in a high chair opening her mouth for a spoon), a label and rows each; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `left` / `right` | `{"label"` up to 14, `"rows"` 1 to 3 of `{"text"` up to 24, `"at"}`}. |
+| `src` | Up to 40. |
+
+```json
+{"id": "vs", "type": "sldvs", "title": "Sign o *normal lang?*", "left": {"label": "HINDI PA SIGN", "rows": [{"text": "Sinusubo ang kamao", "at": "c1"}, {"text": "Mas madalas magising", "at": "c2"}, {"text": "Mas madalas dumede", "at": "c3"}]}, "right": {"label": "SIGN NA", "rows": [{"text": "Tatlong signs, sabay", "at": "c4"}]}, "src": "NHS", "captions": ["Pero ito ang madalas mapagkamalang sign.", "Sinusubo niya ang kamao niya.", {"say": "Mas madalas siyang magising sa /ɡaˈbi/.", "show": "Mas madalas siyang magising sa gabi."}, "O mas madalas siyang humingi ng extra milk feeds.", "Normal na baby behavior 'yan, sabi ng NHS, hindi agad sign na ready siya."]}
+```
+
+#### `sldfirst`: the first spoonful: the baby girl (bow) in a high chair, a spoon comes in from 0.6 s every 2.4 s and a dab of lugaw bounces out onto her chin 0.9 s later; rows with an icon (`spit`, `wait`, `nopush`, `one`) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 4, each `{"icon", "text", "at"}`, text up to 36. |
+| `src` | Up to 40. |
+
+```json
+{"id": "first", "type": "sldfirst", "title": "Unang *subo*", "rows": [{"icon": "spit", "text": "Niluwa? Normal 'yan", "at": "c0+0.8"}, {"icon": "wait", "text": "Palabnawin, o 1-2 weeks ulit", "at": "c2"}, {"icon": "nopush", "text": "Huwag pilitin", "at": "c3"}, {"icon": "one", "text": "Allergen foods: isa-isa, konti", "at": "c4"}], "src": "AAP · NHS", "captions": ["Sa unang mga subo, normal pa ring may maluwa siya.", "Sabi ng AAP, posibleng hindi pa niya kayang itulak ang food sa lalamunan.", "Palabnawin muna, o maghintay ng a week or two, saka subukan ulit.", "Huwag pilitin kapag umiiwas o umiiyak siya.", "Ang allergen foods, isa-isa at konti lang, para makita kung may reaction."]}
+```
+
+#### `sldtier`: when to see the pedia: one to three cards with a band (talk teal, now amber, er red) carrying a spoon, rows with an icon tile that bobs (`breath`, `swell`, `eczema`, `preemie`); a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1 to 3, each `{"label"` up to 22, `"tone"` talk/now/er, `"at"`, `"rows"` 1 to 3 of `{"icon", "text"` up to 30, `"at"}`}. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "sldtier", "title": "Kailan kay *pedia?*", "groups": [{"label": "EMERGENCY AGAD", "tone": "er", "at": "c1", "rows": [{"icon": "breath", "text": "Hirap huminga, maga ang dila", "at": "c1+0.4"}]}, {"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c3", "rows": [{"icon": "swell", "text": "Pantal, maga ang lips o mukha", "at": "c3+0.4"}, {"icon": "preemie", "text": "Premature si baby", "at": "c5"}, {"icon": "eczema", "text": "May eczema o food allergy na", "at": "c6"}]}], "src": "NHS", "captions": ["Kailan kay pedia?", "Emergency agad kung after ng new food, hirap siyang huminga,", "o namamaga ang dila o lalamunan niya.", "Kausapin si pedia kung may pantal, namamagang lips o mukha,", "o sumama ang tiyan niya after ng new food.", "At kung premature si baby, tanungin si pedia kung kailan magsisimula.", "May eczema o food allergy na si baby? Tanungin muna si pedia."]}
+```
+
+#### `sldrefs`: the sources: a headline, a checked tag, cards that slide in at their beats with a bowl badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | MM/YYYY. |
+| `refs` | 1 to 4, each `{"name"` up to 18, `"sub"` up to 20, `"at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "sldrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "WHO", "sub": "who.int", "at": "c1"}, {"name": "CDC", "sub": "cdc.gov", "at": "c1+0.4"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.8"}, {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1+1.2"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "WHO, CDC, NHS at AAP.", "Links nasa description."]}
+```
+
+#### `sldcard`: the closing teal card; under it the family at a table: mom (a woman), the baby girl (bow) in her high chair, dad (a man), hearts float up from 1.2 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3, each `{"text", "at"}`, up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "sldcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep243 components -->
 
 <!-- ep242 components -->
 #### `skgq`: the belief hook: a tag, the belief as a question; a living room where Lola (a woman, grey bun, glasses) in a rocking chair wags a finger and dad (man) kneels holding the whole baby girl (bow) standing on his lap, her bowed legs wobbling; two shoe-tag MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)

@@ -59,6 +59,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
                "iriq", "iripov", "iriwhy", "iritest", "iriweek", "irihelp", "iritier", "irirefs", "iricard",
+               "sldq", "sldpov", "sldage", "sldsigns", "sldvs", "sldfirst", "sldtier", "sldrefs", "sldcard",
                "balq", "balpov", "balname", "balvs", "balyear", "balother", "baltier", "balrefs", "balcard",
                "cluq", "clupov", "cluwhat", "clumilk", "clusign", "cluhelp", "clutier", "clurefs", "clucard",
                "ngitiq", "ngitipov", "ngititwo", "ngitiplay", "ngiticheck", "ngitikorek", "ngititier", "ngitirefs", "ngiticard",
@@ -446,6 +447,15 @@ REQUIRED = {
     "sapattiers": ["groups"],
     "sapatrefs": ["refs", "checked"],
     "sapatcard": ["tag", "lines"],
+    "sldq": ["ask"],
+    "sldpov": ["name"],
+    "sldage": ["stops", "rows"],
+    "sldsigns": ["rows"],
+    "sldvs": ["left", "right"],
+    "sldfirst": ["rows"],
+    "sldtier": ["groups"],
+    "sldrefs": ["refs", "checked"],
+    "sldcard": ["tag", "lines"],
     "balq": ["ask"],
     "balpov": ["name"],
     "balname": ["name", "lines"],
@@ -1218,6 +1228,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sapattiers.title": 30, "sapattiers.groups": (1, 3), "sapattiers.label": 22, "sapattiers.rows": (1, 3), "sapattiers.text": 34, "sapattiers.src": 46,
     "sapatrefs.headline": 30, "sapatrefs.refs": (1, 4), "sapatrefs.name": 18, "sapatrefs.sub": 20, "sapatrefs.chip": 28,
     "sapatcard.tag": 20, "sapatcard.lines": (1, 3), "sapatcard.line": 52,
+    "sldq.tag": 16, "sldq.ask": 26, "sldq.chip": 30,
+    "sldpov.name": 12, "sldpov.chip": 32, "sldpov.stop": 28,
+    "sldage.title": 26, "sldage.stops": (3, 3), "sldage.label": 12, "sldage.rows": (1, 3), "sldage.text": 40, "sldage.src": 40,
+    "sldsigns.title": 26, "sldsigns.stat": 26, "sldsigns.rows": (1, 4), "sldsigns.text": 32, "sldsigns.src": 40,
+    "sldvs.title": 26, "sldvs.label": 14, "sldvs.rows": (1, 3), "sldvs.text": 24, "sldvs.src": 40,
+    "sldfirst.title": 26, "sldfirst.rows": (1, 4), "sldfirst.text": 36, "sldfirst.src": 40,
+    "sldtier.title": 30, "sldtier.groups": (1, 3), "sldtier.label": 22, "sldtier.rows": (1, 3), "sldtier.text": 30, "sldtier.src": 46,
+    "sldrefs.headline": 30, "sldrefs.refs": (1, 4), "sldrefs.name": 18, "sldrefs.sub": 20, "sldrefs.chip": 28,
+    "sldcard.tag": 20, "sldcard.lines": (1, 3), "sldcard.line": 52,
     "balq.tag": 16, "balq.ask": 26, "balq.chip": 30,
     "balpov.name": 12, "balpov.chip": 28, "balpov.stop": 28,
     "balname.title": 26, "balname.name": 18, "balname.alias": 24, "balname.stat": 24, "balname.lines": (1, 3), "balname.line": 32, "balname.src": 40,
@@ -7365,6 +7384,99 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #43 (ep243, starting solids / signs of readiness): sldq, sldpov, sldage, sldsigns, sldvs, sldfirst, sldtier, sldrefs, sldcard ----------
+SLDAGE_ICONS = ("bowl", "no", "milk")
+SLDFIRST_ICONS = ("spit", "wait", "nopush", "one")
+SLDTIER_ICONS = ("breath", "swell", "eczema", "preemie")
+
+
+def check_sldq(scene, c):
+    """Question hook: a tag, the question; the whole baby girl (bow) sits in a high chair staring at a spoon of lugaw that sways in front of her, steam curls from a bowl; a "?" bubble pops at askAt; a chip at chipAt."""
+    _ka_texts(scene, c, "sldq", ("tag", "chip"))
+    c.text(scene, "ask", "", LIMITS["sldq.ask"])
+
+
+def check_sldpov(scene, c):
+    """The dad moment: a kitchen table; the dad (man, worried) holds the whole baby girl (bow) on his lap, lola (a woman, gray bun, glasses) offers a spoon of lugaw that wags; a name tag; lola's chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["sldpov.name"])
+    _ka_texts(scene, c, "sldpov", ("chip", "stop"))
+
+
+def check_sldage(scene, c):
+    """When: a track with three stops (a bottle, a bottle, a bottle and a bowl), a marker that slides along it (from 0.6 s to 3.6 s); rows with an icon (bowl, no, milk) at their beats; a source line."""
+    _ka_texts(scene, c, "sldage", ("title", "src"))
+    for i, st in enumerate(c.entries(scene, "stops", "", LIMITS["sldage.stops"])):
+        if not isinstance(st, dict):
+            c.error(f"stops[{i}]", 'must be an object like {"label": "Birth"}')
+            continue
+        c.text(st, "label", f"stops[{i}].", LIMITS["sldage.label"])
+    _tq_rows(scene, c, "rows", "sldage", icons=SLDAGE_ICONS)
+
+
+def check_sldsigns(scene, c):
+    """The signs: three round panels of the whole baby girl (bow): sitting up with her head steady, a hand bringing a toy to her mouth, swallowing with a little heart; each panel pops at its row's beat; a stat chip at statAt; numbered rows at their beats; a source line."""
+    _ka_texts(scene, c, "sldsigns", ("title", "stat", "src"))
+    _tq_rows(scene, c, "rows", "sldsigns")
+
+
+def check_sldvs(scene, c):
+    """Not a sign vs a sign: two cards (left: the baby girl chewing her fist under a moon; right: the baby girl in a high chair opening her mouth for a spoon), each with a label and rows at their beats; a source line."""
+    _ka_texts(scene, c, "sldvs", ("title", "src"))
+    for k in ("left", "right"):
+        v = scene.get(k)
+        if not isinstance(v, dict):
+            c.error(k, 'must be an object like {"label": "SIGN NA", "rows": [{"text": "...", "at": "c1"}]}')
+            continue
+        c.text(v, "label", f"{k}.", LIMITS["sldvs.label"])
+        for i, r in enumerate(c.entries(v, "rows", f"{k}.", LIMITS["sldvs.rows"])):
+            if not isinstance(r, dict):
+                c.error(f"{k}.rows[{i}]", 'must be an object like {"text": "...", "at": "c1"}')
+                continue
+            c.text(r, "text", f"{k}.rows[{i}].", LIMITS["sldvs.text"])
+
+
+def check_sldfirst(scene, c):
+    """The first spoonful: the baby girl (bow) in a high chair with a spoon coming in, a dab of puree bounces back out onto her chin (a loop); rows with an icon (spit, wait, nopush, one) at their beats; a source line."""
+    _ka_texts(scene, c, "sldfirst", ("title", "src"))
+    _tq_rows(scene, c, "rows", "sldfirst", icons=SLDFIRST_ICONS)
+
+
+def check_sldtier(scene, c):
+    """When to see the pedia: one to three cards with a band (talk teal, now amber, er red) carrying a spoon, rows with a square icon tile that bobs (breath, swell, eczema, preemie); a source line under the title."""
+    _ka_texts(scene, c, "sldtier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["sldtier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["sldtier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["sldtier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in SLDTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(SLDTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["sldtier.text"])
+
+
+def check_sldrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a round bowl badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "sldrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["sldrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["sldrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["sldrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_sldcard(scene, c):
+    """The closing teal card; under it the family at a table: the baby girl (bow) in her high chair between mom (a woman) and dad (a man), all smiling; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["sldcard.tag"])
+    _items(scene, c, "lines", LIMITS["sldcard.lines"], LIMITS["sldcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #41 (ep241, birthmarks / Mongolian spot o pasa): balq, balpov, balname, balvs, balyear, balother, baltier, balrefs, balcard ----------
 BALYEAR_ICONS = ("ok", "fade", "record")
 BALTIER_ICONS = ("lump", "face", "grow", "doubt")
@@ -8347,6 +8459,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "sldq": check_sldq, "sldpov": check_sldpov, "sldage": check_sldage, "sldsigns": check_sldsigns, "sldvs": check_sldvs, "sldfirst": check_sldfirst, "sldtier": check_sldtier, "sldrefs": check_sldrefs, "sldcard": check_sldcard,
           "balq": check_balq, "balpov": check_balpov, "balname": check_balname, "balvs": check_balvs, "balyear": check_balyear, "balother": check_balother, "baltier": check_baltier, "balrefs": check_balrefs, "balcard": check_balcard,
           "cluq": check_cluq, "clupov": check_clupov, "cluwhat": check_cluwhat, "clumilk": check_clumilk, "clusign": check_clusign, "cluhelp": check_cluhelp, "clutier": check_clutier, "clurefs": check_clurefs, "clucard": check_clucard,
           "ngitiq": check_ngitiq, "ngitipov": check_ngitipov, "ngititwo": check_ngititwo, "ngitiplay": check_ngitiplay, "ngiticheck": check_ngiticheck, "ngitikorek": check_ngitikorek, "ngititier": check_ngititier, "ngitirefs": check_ngitirefs, "ngiticard": check_ngiticard,

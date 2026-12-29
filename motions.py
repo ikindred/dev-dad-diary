@@ -1560,6 +1560,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #43 (ep243, starting solids / signs of readiness): sldq, sldpov, sldage, sldsigns, sldvs, sldfirst, sldtier, sldrefs, sldcard ----
+    # sldq: the spoon sways and the steam curls: idle loops (no sound)
+    "sldq": [],
+    # sldpov: lola's spoon wags: an idle loop (no sound)
+    "sldpov": [],
+    # sldage: the marker slides along the track from 0.6 s to 3.6 s (BUILD.sldage)
+    "sldage": [M("fill", "track", lambda s, L: (0.6, min(L, 3.6)))],
+    # sldsigns: the three panels pop with their rows (row beats carry the sound); the panels bob: idle loops
+    "sldsigns": [],
+    # sldvs: the fist chews and the spoon bobs: idle loops (no sound)
+    "sldvs": [],
+    # sldfirst: the spoon comes in from 0.6 s, every 2.4 s, and the puree bounces back out 0.9 s later (BUILD.sldfirst)
+    "sldfirst": [M("drop", "spoon", lambda s, L: [(a + 0.9,) * 2 for a in [0.6 + k * 2.4 for k in range(40)] if a < L - 0.3])],
+    "sldtier": [],
+    "sldrefs": [],
+    # sldcard: hearts float up from 1.2 s, every 1.6 s (BUILD.sldcard)
+    "sldcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #41 (ep241, birthmarks / Mongolian spot o pasa): balq, balpov, balname, balvs, balyear, balother, baltier, balrefs, balcard ----
     # balq: the magnifier sways and the spot glows: idle loops (no sound)
     "balq": [],

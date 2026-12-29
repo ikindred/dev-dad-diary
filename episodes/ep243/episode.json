@@ -1,0 +1,443 @@
+{
+  "number": 243,
+  "title": "Dad Lesson #43: Solids na ba si baby? Tatlong signs muna",
+  "series": "dl",
+  "seriesNumber": 43,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Solids na *ba?* 3 signs muna",
+    "note": "Dad research · WHO, CDC, NHS, AAP"
+  },
+  "caption": "Four months pa lang si baby, pero sabi ni Lola, pakainin na raw ng lugaw. Hinanap ko ang sinasabi ng WHO, CDC, NHS at AAP: kailan talaga puwede ang solids, ang tatlong signs na dapat sabay-sabay, ang mga hindi pa sign, at ano'ng gagawin sa unang subo. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- WHO, Complementary feeding: https://www.who.int/health-topics/complementary-feeding\n- CDC, When, What, and How to Introduce Solid Foods: https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html\n- NHS, Your baby's first solid foods: https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/\n- NHS, Food allergies in babies and young children: https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/\n- AAP HealthyChildren.org, Starting Solid Foods: https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "sldq",
+      "tag": "READY NA BA?",
+      "ask": "Solids na *ba?*",
+      "askAt": "c1",
+      "chip": "NHS: 3 signs, sabay-sabay",
+      "chipAt": "c2",
+      "captions": [
+        "Kailan ba talaga puwedeng mag-solids si baby?",
+        "Hindi lang edad ang tinitingnan.",
+        "May tatlong signs na dapat sabay-sabay. Ito sila."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "sldpov",
+      "name": "Kyra",
+      "chip": "Lola: \"Pakainin na ng lugaw!\"",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "Isipin mo: four months na si Kyra, at nakatitig siya sa kinakain mo.",
+        "Sabi ni Lola: \"Pakainin mo na ng lugaw, gutom na 'yan!\"",
+        "Ready na ba talaga siya? Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "age",
+      "type": "sldage",
+      "title": "Kailan *puwede?*",
+      "stops": [
+        {
+          "label": "Birth"
+        },
+        {
+          "label": "4 months"
+        },
+        {
+          "label": "6 months"
+        }
+      ],
+      "rows": [
+        {
+          "icon": "bowl",
+          "text": "Around 6 months: solids",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "no",
+          "text": "Before 4 months: hindi recommended",
+          "at": "c1"
+        },
+        {
+          "icon": "milk",
+          "text": "Tuloy ang gatas, dagdag lang ang solids",
+          "at": "c4"
+        }
+      ],
+      "src": "WHO · CDC · NHS",
+      "captions": [
+        "Sabi ng WHO, CDC at NHS, around six months nagsisimula ang solids.",
+        "Before four months, hindi recommended, sabi ng CDC.",
+        "Bakit six months? Sabi ng WHO, sa edad na 'yan,",
+        "mas malaki na ang energy at nutrients na kailangan niya kaysa gatas lang.",
+        "Pero tuloy pa rin ang gatas. Dagdag lang ang solids."
+      ]
+    },
+    {
+      "id": "signs",
+      "type": "sldsigns",
+      "title": "Tatlong *signs*",
+      "stat": "NHS: sabay-sabay dapat",
+      "statAt": "c0+1.2",
+      "rows": [
+        {
+          "text": "Nakaupo, steady ang ulo",
+          "at": "c1"
+        },
+        {
+          "text": "Tingin, dampot, subo",
+          "at": "c2"
+        },
+        {
+          "text": "Nilulunok, hindi niluluwa",
+          "at": "c3"
+        },
+        {
+          "text": "Bumubuka ang bibig 'pag inalok",
+          "at": "c4"
+        }
+      ],
+      "src": "NHS · CDC",
+      "captions": [
+        "Ito ang tatlong signs, sabi ng NHS. Dapat sabay-sabay, around six months.",
+        "Una: kaya niyang manatiling nakaupo, at steady ang ulo niya.",
+        "Pangalawa: tinitingnan niya ang food, dinadampot, at sinusubo nang kusa.",
+        "Pangatlo: nilulunok niya ang food, hindi niluluwa pabalik.",
+        "Dagdag ng CDC: ibinubuka niya ang bibig kapag inalok mo ng food."
+      ]
+    },
+    {
+      "id": "vs",
+      "type": "sldvs",
+      "title": "Sign o *normal lang?*",
+      "left": {
+        "label": "HINDI PA SIGN",
+        "rows": [
+          {
+            "text": "Sinusubo ang kamao",
+            "at": "c1"
+          },
+          {
+            "text": "Mas madalas magising",
+            "at": "c2"
+          },
+          {
+            "text": "Mas madalas dumede",
+            "at": "c3"
+          }
+        ]
+      },
+      "right": {
+        "label": "SIGN NA",
+        "rows": [
+          {
+            "text": "Tatlong signs, sabay",
+            "at": "c4"
+          }
+        ]
+      },
+      "src": "NHS",
+      "captions": [
+        "Pero ito ang madalas mapagkamalang sign.",
+        "Sinusubo niya ang kamao niya.",
+        {
+          "say": "Mas madalas siyang magising sa /ɡaˈbi/.",
+          "show": "Mas madalas siyang magising sa gabi."
+        },
+        "O mas madalas siyang humingi ng extra milk feeds.",
+        "Normal na baby behavior 'yan, sabi ng NHS, hindi agad sign na ready siya."
+      ]
+    },
+    {
+      "id": "first",
+      "type": "sldfirst",
+      "title": "Unang *subo*",
+      "rows": [
+        {
+          "icon": "spit",
+          "text": "Niluwa? Normal 'yan",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "wait",
+          "text": "Palabnawin, o 1-2 weeks ulit",
+          "at": "c2"
+        },
+        {
+          "icon": "nopush",
+          "text": "Huwag pilitin",
+          "at": "c3"
+        },
+        {
+          "icon": "one",
+          "text": "Allergen foods: isa-isa, konti",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "Sa unang mga subo, normal pa ring may maluwa siya.",
+        "Sabi ng AAP, posibleng hindi pa niya kayang itulak ang food sa lalamunan.",
+        "Palabnawin muna, o maghintay ng a week or two, saka subukan ulit.",
+        "Huwag pilitin kapag umiiwas o umiiyak siya.",
+        "Ang allergen foods, isa-isa at konti lang, para makita kung may reaction."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "sldtier",
+      "title": "Kailan kay *pedia?*",
+      "groups": [
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c1",
+          "rows": [
+            {
+              "icon": "breath",
+              "text": "Hirap huminga, maga ang dila",
+              "at": "c1+0.4"
+            }
+          ]
+        },
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c3",
+          "rows": [
+            {
+              "icon": "swell",
+              "text": "Pantal, maga ang lips o mukha",
+              "at": "c3+0.4"
+            },
+            {
+              "icon": "preemie",
+              "text": "Premature si baby",
+              "at": "c5"
+            },
+            {
+              "icon": "eczema",
+              "text": "May eczema o food allergy na",
+              "at": "c6"
+            }
+          ]
+        }
+      ],
+      "src": "NHS",
+      "captions": [
+        "Kailan kay pedia?",
+        "Emergency agad kung after ng new food, hirap siyang huminga,",
+        "o namamaga ang dila o lalamunan niya.",
+        "Kausapin si pedia kung may pantal, namamagang lips o mukha,",
+        "o sumama ang tiyan niya after ng new food.",
+        "At kung premature si baby, tanungin si pedia kung kailan magsisimula.",
+        "May eczema o food allergy na si baby? Tanungin muna si pedia."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sldrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "WHO",
+          "sub": "who.int",
+          "at": "c1"
+        },
+        {
+          "name": "CDC",
+          "sub": "cdc.gov",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.8"
+        },
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "WHO, CDC, NHS at AAP.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "sldcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-29",
+    "sources": [
+      {
+        "title": "WHO: Complementary feeding",
+        "url": "https://www.who.int/health-topics/complementary-feeding"
+      },
+      {
+        "title": "CDC: When, What, and How to Introduce Solid Foods",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html"
+      },
+      {
+        "title": "NHS: Your baby's first solid foods",
+        "url": "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/"
+      },
+      {
+        "title": "NHS: Food allergies in babies and young children",
+        "url": "https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Starting Solid Foods",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+      }
+    ],
+    "claims": [
+      "1. Solids start around six months [WHO: \"WHO recommends that infants start receiving complementary foods at 6 months of age in addition to breast milk.\"; CDC: \"Your child can begin eating solid foods at about 6 months.\"; NHS: solids \"should start when your baby is around 6 months old.\"; AAP: breast milk only \"for approximately 6 months after birth\" (AAP also says some babies may be ready around 4 months; the episode uses the more cautious WHO/CDC/NHS timing)]",
+      "2. Before four months is not recommended [CDC: \"Introducing foods before 4 months is not recommended.\"]",
+      "3. Why six months: around then a baby's need for energy and nutrients is more than breast milk alone gives [WHO: around 6 months, an infant's \"need for energy and nutrients starts to exceed what is provided by breast milk\"]",
+      "4. Milk continues; solids are added [WHO: complementary foods \"in addition to breast milk\"; NHS: \"They'll still be getting most of their energy and nutrients from breast milk or first infant formula.\"]",
+      "5. Three signs that together show readiness, around six months [NHS: signs show readiness \"when they appear together from around 6 months of age\"]",
+      "6. Sign one: stays sitting up and holds her head steady [NHS: \"stay in a sitting position and hold their head steady\"; CDC: \"Sits up alone or with support.\" / \"Can control their head and neck.\"]",
+      "7. Sign two: eyes, hands and mouth work together (looks at food, picks it up, puts it in her mouth) [NHS: \"co-ordinate their eyes, hands and mouth\" so they can look at food, pick it up and put it in their mouth]",
+      "8. Sign three: swallows food rather than spitting it back out [NHS: \"swallow food (rather than spit it back out)\"; CDC: \"Swallows food rather than pushes it back out onto their chin.\"]",
+      "9. CDC adds: opens her mouth when offered food [CDC: \"Opens their mouth when you offer food.\"]",
+      "10. Often mistaken for readiness: chewing fists, waking more at night, wanting extra milk feeds; these are normal baby behaviours, not necessarily a sign of readiness [NHS: \"The following behaviours can be mistaken by parents as signs that their baby is ready for solid foods\": \"chewing their fists\", \"waking up in the night (more than usual)\", \"wanting extra milk feeds\"; \"These are all normal behaviours for babies and not necessarily a sign that they're hungry or ready to start solid food.\"]",
+      "11. Pushing food out at first is normal; she may not yet be able to move it to the back of her mouth to swallow [AAP: pushing food out is normal; baby \"may not yet be able to move it to the back of their mouth to swallow it.\"]",
+      "12. Dilute the food at first, or wait a week or two and try again [AAP: dilute the food the first few times, then gradually thicken it, or \"wait a week or two and try again.\"]",
+      "13. Don't force her if she turns away or cries [AAP: if baby cries or turns away, don't force feeding; NHS: \"Do not force your baby to eat.\"]",
+      "14. Allergen foods one at a time and in small amounts, so you can spot a reaction [NHS: \"1 at a time and in small amounts so you can spot any reaction\"; NHS allergies page: introduce the foods that can trigger allergic reactions \"one at a time so that you can spot any reaction\"]",
+      "15. Emergency: breathing problems or a swollen tongue or throat after a food [NHS allergies page: a serious reaction (anaphylaxis) \"can cause breathing problems, a swollen throat or tongue\"; \"Anaphylaxis is a medical emergency and needs urgent treatment.\"]",
+      "16. Talk to the pedia about a rash, swollen lips or face, or an upset tummy after a new food [NHS allergies page: \"Most allergic reactions are mild\": swollen lips or face, a red itchy rash, tummy upset; \"Talk to your health visitor or GP\"]",
+      "17. Premature baby: ask the pedia when to start [NHS: \"If your baby was born prematurely, ask your health visitor or GP for advice on when to start introducing solid foods.\"]",
+      "18. Baby already has eczema or a known food allergy: talk to the pedia first before allergen foods [NHS allergies page: for babies with eczema or a known food allergy, \"Talk to your GP or health visitor first\"; AAP Starting Solid Foods: ask the pediatrician \"how and when to give peanut products\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-29",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate reviewer subagent that did not write the episode re-fetched all 5 sources on 2026-12-29 (WHO Complementary feeding; CDC When, What, and How to Introduce Solid Foods; NHS Your baby's first solid foods; NHS Food allergies in babies and young children; AAP HealthyChildren Starting Solid Foods) and checked all 17 claims plus every narration line, card, chip, the thumbnail and the post caption: all supported. Where AAP says some babies may be ready around 4 months, the episode takes the more cautious WHO/CDC/NHS 'around six months' plus CDC 'before four months is not recommended'. Red flags follow the NHS allergy page: breathing problems or a swollen tongue or throat = emergency agad; rash, swollen lips or face, tummy upset = kausapin si pedia; premature babies = ask the pedia (NHS). No medicine, dose, treatment or diagnosis; disclaimer said once; comment ask then 'Follow the diary.'; numbers spoken as words; no spoken URLs. Required fixes applied: four captions over 75 characters shortened; 'agad' dropped from the allergen line to match NHS 'spot any reaction'; the AAP swallowing line softened to 'posibleng' ('may not yet'); 'baka' and 'bago' reworded and IPA /ɡaˈbi/ added for gabi (night). Suggestions applied: claim 18 added (NHS: eczema or a known food allergy, talk to the GP first), the first-spoonful line now says 'sa unang mga subo, normal pa ring may maluwa' so it doesn't clash with sign three, 'nakatitig', 'extra milk feeds' for Taglish balance; the fourth (CDC) sign row carries a '+' badge instead of a number."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["ding", "hook.c2", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c2", 0.4],
+    ["whoosh", "age-0.15", 0.3],
+    ["fill-long", "age.c0+0.42", 0.3],
+    ["pop", "age.c0+0.8", 0.4],
+    ["pop", "age.c1", 0.4],
+    ["pop", "age.c4", 0.4],
+    ["whoosh", "signs-0.15", 0.3],
+    ["pop", "signs.c0+1.2", 0.4],
+    ["pop", "signs.c1", 0.4],
+    ["pop", "signs.c2", 0.4],
+    ["pop", "signs.c3", 0.4],
+    ["pop", "signs.c4", 0.4],
+    ["whoosh", "vs-0.15", 0.3],
+    ["pop", "vs.c1", 0.4],
+    ["pop", "vs.c2", 0.4],
+    ["pop", "vs.c3", 0.4],
+    ["pop", "vs.c4", 0.4],
+    ["whoosh", "first-0.15", 0.3],
+    ["pop", "first.c0+0.8", 0.4],
+    ["plop", "first.c0+1.32", 0.35],
+    ["plop", "first.c1+0.4", 0.35],
+    ["plop", "first.c1+2.8", 0.35],
+    ["pop", "first.c2", 0.4],
+    ["plop", "first.c2+0.39", 0.35],
+    ["plop", "first.c2+2.79", 0.35],
+    ["pop", "first.c3", 0.4],
+    ["plop", "first.c3+0.9", 0.35],
+    ["pop", "first.c4", 0.4],
+    ["plop", "first.c4+0.44", 0.35],
+    ["plop", "first.c4+2.84", 0.35],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+0.4", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c3+0.4", 0.4],
+    ["pop", "flags.c5", 0.4],
+    ["pop", "flags.c6", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.4", 0.4],
+    ["pop", "sources.c1+0.8", 0.4],
+    ["pop", "sources.c1+1.2", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ]
+}
