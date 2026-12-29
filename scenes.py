@@ -53,6 +53,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
+               "skgq", "skgwhy", "skgcheck", "skgage", "skgstamp", "skgdo", "skgtier", "skgrefs", "skgcard",
                "sakq", "sakwhy", "sakcheck", "sakshield", "sakstamp", "sakdo", "saktier", "sakrefs", "sakcard",
                "tngq", "tngwhy", "tngcheck", "tngrisk", "tngstamp", "tnghold", "tngtier", "tngrefs", "tngcard",
                "cerq", "cerwhy", "cercheck", "cerrisk", "cerstamp", "cerdo", "certier", "cerrefs", "cercard",
@@ -400,6 +401,15 @@ REQUIRED = {
     "dilatiers": ["groups"],
     "dilarefs": ["refs", "checked"],
     "dilacard": ["tag", "lines"],
+    "skgq": ["ask"],
+    "skgwhy": ["rows"],
+    "skgcheck": ["rows"],
+    "skgage": ["stops"],
+    "skgstamp": ["ask", "verdict"],
+    "skgdo": ["rows"],
+    "skgtier": ["rows"],
+    "skgrefs": ["refs", "checked"],
+    "skgcard": ["tag", "lines"],
     "sakq": ["ask"],
     "sakwhy": ["rows"],
     "sakcheck": ["rows"],
@@ -1163,6 +1173,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "dilatiers.title": 30, "dilatiers.groups": (1, 3), "dilatiers.label": 22, "dilatiers.rows": (1, 3), "dilatiers.text": 34, "dilatiers.src": 46,
     "dilarefs.headline": 30, "dilarefs.refs": (1, 4), "dilarefs.name": 18, "dilarefs.sub": 20, "dilarefs.chip": 28,
     "dilacard.tag": 20, "dilacard.lines": (1, 3), "dilacard.line": 52,
+    "skgq.tag": 22, "skgq.ask": 28,
+    "skgwhy.title": 24, "skgwhy.rows": (2, 2), "skgwhy.text": 22, "skgwhy.note": 30,
+    "skgcheck.title": 24, "skgcheck.rows": (1, 3), "skgcheck.text": 30, "skgcheck.src": 12, "skgcheck.blank": 20,
+    "skgage.title": 24, "skgage.stops": (2, 3), "skgage.age": 8, "skgage.text": 24, "skgage.src": 10, "skgage.note": 34,
+    "skgstamp.ask": 28, "skgstamp.label": 40, "skgstamp.src": 40,
+    "skgdo.title": 26, "skgdo.rows": (1, 3), "skgdo.text": 46, "skgdo.src": 40,
+    "skgtier.title": 30, "skgtier.label": 24, "skgtier.rows": (1, 4), "skgtier.text": 34, "skgtier.src": 40,
+    "skgrefs.headline": 30, "skgrefs.refs": (1, 4), "skgrefs.name": 18, "skgrefs.sub": 22, "skgrefs.chip": 28,
+    "skgcard.tag": 20, "skgcard.lines": (1, 3), "skgcard.line": 52,
     "sakq.tag": 22, "sakq.ask": 28,
     "sakwhy.title": 24, "sakwhy.rows": (2, 2), "sakwhy.text": 22, "sakwhy.note": 30,
     "sakcheck.title": 24, "sakcheck.rows": (1, 3), "sakcheck.text": 30, "sakcheck.src": 12, "sakcheck.blank": 20,
@@ -6926,6 +6945,82 @@ def check_dilacard(scene, c):
     _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #42 (ep242, Myth or fact? huwag patayuin si baby, magiging sakang): skgq, skgwhy, skgcheck, skgage, skgstamp, skgdo, skgtier, skgrefs, skgcard ----------
+SKGDO_ICONS = ("brace", "wrap", "frog")
+SKGTIER_ICONS = ("curve", "worse", "three", "short")
+
+
+def check_skgq(scene, c):
+    """The belief hook: a tag, the belief as a question; a living room where Lola (a woman, grey bun, glasses) in a rocking chair wags a finger and dad (man) kneels holding the whole baby girl (bow) standing on his lap, her bowed legs wobbling; two shoe-tag MYTH / FACT labels drop in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "skgq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["skgq.ask"])
+
+
+def check_skgwhy(scene, c):
+    """Why people say it: two panels at their beats (two adult hands hold the whole baby girl standing while a dashed curve guide beside her bowed legs pulses; Lola (woman) points at the standing baby girl with a "sakang?" bubble that pulses); a note at noteAt."""
+    _ka_texts(scene, c, "skgwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "skgwhy")
+
+
+def check_skgcheck(scene, c):
+    """What the sources say: a round womb inset with the baby girl (bow) curled up, legs folded, rocking gently; an arrow to the toddler girl stepping on a floor line beside footprints; labels with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "skgcheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "skgcheck", src=True)
+
+
+def check_skgage(scene, c):
+    """The normal stages: an age track with two or three stops; at each stop's beat a pair of legs pops up (bowed, then knock-kneed for the last, or "legs": bow / knock / straight) and the toddler girl (bow) walks to it; cards with an age chip, text and a source; a note at noteAt."""
+    _ka_texts(scene, c, "skgage", ("title", "note"))
+    for i, st in enumerate(c.entries(scene, "stops", "", LIMITS["skgage.stops"])):
+        if not isinstance(st, dict):
+            c.error(f"stops[{i}]", 'must be an object like {"age": "0-18 mo", "text": "...", "src": "NHS", "at": "c0"}')
+            continue
+        c.text(st, "age", f"stops[{i}].", LIMITS["skgage.age"])
+        c.text(st, "text", f"stops[{i}].", LIMITS["skgage.text"])
+        c.text(st, "src", f"stops[{i}].", LIMITS["skgage.src"], required=False)
+        if st.get("legs") not in (None, "bow", "knock", "straight"):
+            c.error(f"stops[{i}].legs", "must be bow, knock or straight")
+
+
+def check_skgstamp(scene, c):
+    """The verdict: two baby shoes labelled MYTH and FACT hang from a clothesline and swing in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["skgstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "skgstamp", ("label", "src"))
+
+
+def check_skgdo(scene, c):
+    """What to avoid and do: dad (man) at a changing table swaddles the baby girl (bow) with her legs bent up and out, her feet kicking gently; rows with moving icons (brace: a leg brace crossed out, wrap: legs wrapped straight and tight crossed out, frog: legs bent up and out with a check); a source line."""
+    _ka_texts(scene, c, "skgdo", ("title", "src"))
+    _tq_rows(scene, c, "rows", "skgdo", icons=SKGDO_ICONS)
+
+
+def check_skgtier(scene, c):
+    """When to see the pedia: one card with a striped teal top band and a mono label; one to four rows at their beats with a rounded-square badge whose icon moves (curve, worse, three, short); a source line."""
+    _ka_texts(scene, c, "skgtier", ("title", "label", "src"))
+    _tq_rows(scene, c, "rows", "skgtier", icons=SKGTIER_ICONS)
+
+
+def check_skgrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide up at their beats with a round footprint badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "skgrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["skgrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["skgrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["skgrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_skgcard(scene, c):
+    """The closing teal card; under it dad (man) bends to hold the hands of the toddler girl (bow) as she steps, her legs swinging; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["skgcard.tag"])
+    _items(scene, c, "lines", LIMITS["skgcard.lines"], LIMITS["skgcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #39 (ep239, Myth or fact? bawal magpadede kapag may sakit si Mommy): sakq, sakwhy, sakcheck, sakshield, sakstamp, sakdo, saktier, sakrefs, sakcard ----------
 SAKSHIELD_ICONS = ("shield", "fever")
 SAKDO_ICONS = ("wash", "mask", "pump", "ask")
@@ -8265,6 +8360,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
+          "skgq": check_skgq, "skgwhy": check_skgwhy, "skgcheck": check_skgcheck, "skgage": check_skgage, "skgstamp": check_skgstamp, "skgdo": check_skgdo, "skgtier": check_skgtier, "skgrefs": check_skgrefs, "skgcard": check_skgcard,
           "sakq": check_sakq, "sakwhy": check_sakwhy, "sakcheck": check_sakcheck, "sakshield": check_sakshield, "sakstamp": check_sakstamp, "sakdo": check_sakdo, "saktier": check_saktier, "sakrefs": check_sakrefs, "sakcard": check_sakcard,
           "tngq": check_tngq, "tngwhy": check_tngwhy, "tngcheck": check_tngcheck, "tngrisk": check_tngrisk, "tngstamp": check_tngstamp, "tnghold": check_tnghold, "tngtier": check_tngtier, "tngrefs": check_tngrefs, "tngcard": check_tngcard,
           "cerq": check_cerq, "cerwhy": check_cerwhy, "cercheck": check_cercheck, "cerrisk": check_cerrisk, "cerstamp": check_cerstamp, "cerdo": check_cerdo, "certier": check_certier, "cerrefs": check_cerrefs, "cercard": check_cercard,

@@ -1664,6 +1664,23 @@ SOUND_MOTIONS = {
     "layorefs": [],
     # layocard: hearts float up from 1.2 s, every 1.6 s (BUILD.layocard)
     "layocard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #42 (ep242, Myth or fact? huwag patayuin si baby, magiging sakang): skgq, skgwhy, skgcheck, skgage, skgstamp, skgdo, skgtier, skgrefs, skgcard ----
+    # skgq: the baby's legs wobble, Lola's finger wags, the MYTH / FACT tags sway: idle loops (no sound)
+    "skgq": [],
+    # skgwhy: the curve guide pulses, the bubble pulses: idle loops (no sound)
+    "skgwhy": [],
+    # skgcheck: the curled baby rocks, the toddler steps in place: idle loops (no sound)
+    "skgcheck": [],
+    # skgage: at each stop's beat the toddler walks to it for 0.8 s, legs swinging (BUILD.skgage)
+    "skgage": [M("timer", "steps", lambda s, L: [(a, a + 0.8, 0.27) for a in _item_ats(s, L, "stops", 0.6, 0.6)])],
+    # skgstamp: the MYTH / FACT shoes swing in turn every 0.5 s until the stamp (BUILD.skgstamp)
+    "skgstamp": [M("timer", "tags", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # skgdo: the baby's feet kick and the row icons bob or sway: idle loops (no sound)
+    "skgdo": [],
+    "skgtier": [],
+    "skgrefs": [],
+    # skgcard: hearts float up from 1.2 s, every 1.6 s (BUILD.skgcard)
+    "skgcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #39 (ep239, Myth or fact? bawal magpadede kapag may sakit si Mommy): sakq, sakwhy, sakcheck, sakshield, sakstamp, sakdo, saktier, sakrefs, sakcard ----
     # sakq: rain streaks, the germs bob, Lola's finger wags, the MYTH / FACT tags sway: idle loops (no sound)
     "sakq": [],

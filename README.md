@@ -636,6 +636,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
 | ep241 (Dad Lesson #41, birthmarks / Mongolian spot o pasa) | `balq`, `balpov`, `balname`, `balvs`, `balyear`, `balother`, `baltier`, `balrefs`, `balcard` |
 | ep240 (Dad Lesson #40, cluster feeding / dede nang dede) | `cluq`, `clupov`, `cluwhat`, `clumilk`, `clusign`, `cluhelp`, `clutier`, `clurefs`, `clucard` |
 | ep238 (Dad Lesson #38, first smile / unang ngiti) | `ngitiq`, `ngitipov`, `ngititwo`, `ngitiplay`, `ngiticheck`, `ngitikorek`, `ngititier`, `ngitirefs`, `ngiticard` |
@@ -7018,6 +7019,120 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep242 components -->
+#### `skgq`: the belief hook: a tag, the belief as a question; a living room where Lola (a woman, grey bun, glasses) in a rocking chair wags a finger and dad (man) kneels holding the whole baby girl (bow) standing on his lap, her bowed legs wobbling; two shoe-tag MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22. |
+| `ask` | Up to 28, `*teal*` markup. |
+| `optsAt` | When the two labels drop in. |
+
+```json
+{"id": "hook", "type": "skgq", "tag": "SABI NG MATATANDA", "ask": "Pinatayo si baby, *sakang?*", "optsAt": "c2", "captions": ["\"Huwag munang patayuin si baby,", "magiging sakang 'yan!\"", "Narinig mo na ba 'to? Myth or fact?"]}
+```
+
+#### `skgwhy`: why people say it: two panels at their beats (two adult hands hold the whole baby girl standing while a dashed curve guide beside her bowed legs pulses; Lola (woman) points at the standing baby girl with a "sakang?" bubble that pulses); a note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | Exactly 2 of `{"text": up to 22, "at"}`. |
+| `note` / `noteAt` | Up to 30. |
+
+```json
+{"id": "why", "type": "skgwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Bowlegged nga tingnan", "at": "c0+0.6"}, {"text": "Akala: dahil pinatayo", "at": "c1"}], "note": "Pero tama ba?", "noteAt": "c2+0.6", "captions": ["Gets ko kung bakit. Maraming baby ang bowlegged tingnan.", "Kaya akala, dahil pinatayo siya nang maaga.", "Makes sense, 'di ba? Pero tama ba?"]}
+```
+
+#### `skgcheck`: what the sources say: a round womb inset with the baby girl (bow) curled up, legs folded, rocking gently; an arrow to the toddler girl stepping on a floor line beside footprints; labels with leader lines; rows with a source chip; an empty verdict box at blankAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rows` | 1 to 3 of `{"src": up to 12, "text": up to 30, "at"}`. |
+| `blank` / `blankAt` | Up to 20. |
+
+```json
+{"id": "check", "type": "skgcheck", "title": "Sabi ng *research*", "rows": [{"src": "NIH", "text": "Born bowlegged: dahil sa womb", "at": "c1"}, {"src": "NIH", "text": "Tumutuwid 'pag naglalakad na", "at": "c3"}], "blank": "Verdict: ?", "blankAt": "c4+0.8", "captions": ["Sabi ng MedlinePlus ng NIH,", "ipinapanganak talagang bowlegged ang baby,", "dahil nakatiklop siya sa loob ng tiyan ni Mommy.", "Nagsisimulang tumuwid ang legs 'pag naglalakad na siya", "at may bigat nang dinadala, mga twelve to eighteen months."]}
+```
+
+#### `skgage`: the normal stages: an age track with two or three stops; at each stop's beat a pair of legs pops up (bowed, then knock-kneed for the last, or `legs`: bow / knock / straight) and the toddler girl (bow) walks to it, legs swinging; cards with an age chip, text and a source; a note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `stops` | 2 to 3 of `{"age": up to 8, "text": up to 24, "src": up to 10, "legs", "at"}`. |
+| `note` / `noteAt` | Up to 34. |
+
+```json
+{"id": "ages", "type": "skgage", "title": "Normal na *stage*", "stops": [{"age": "0-18 mo", "text": "Bowlegged: very common", "src": "NHS", "at": "c0+0.6"}, {"age": "~2 yrs", "text": "Bowlegged pa, okay lang", "src": "AAP", "at": "c1"}, {"age": "~6 yrs", "text": "Knock-kneed naman", "src": "AAP", "at": "c2"}], "note": "Kadalasan, walang treatment", "noteAt": "c3", "captions": ["Sabi ng NHS, very common 'yan bago mag-eighteen months.", "Sabi ng AAP, maraming bata ang bowlegged hanggang mga two,", "tapos nagiging knock-kneed naman hanggang mga six.", "Usually, variation of normal 'to,", "at walang treatment na kailangan."]}
+```
+
+#### `skgstamp`: the verdict: two baby shoes labelled MYTH and FACT hang from a clothesline and swing in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 28. |
+| `verdict` | `MYTH` or `FACT`. |
+| `stampAt` | When the stamp lands. |
+| `label` / `labelAt` | Up to 40, `*teal*` markup. |
+| `src` | Up to 40. |
+
+```json
+{"id": "verdict", "type": "skgstamp", "ask": "Sakang dahil *pinatayo?*", "verdict": "MYTH", "stampAt": "c1", "label": "Bowlegged na: *galing sa womb*", "labelAt": "c2", "src": "NIH MedlinePlus · AAP", "captions": ["So, nagiging sakang ba si baby dahil pinatayo nang maaga?", "Myth!", "Bowlegged na talaga si baby mula pa sa womb,", "at tumutuwid ang legs habang lumalaki siya."]}
+```
+
+#### `skgdo`: what to avoid and do: dad (man) at a changing table swaddles the baby girl (bow) with her legs bent up and out, her feet kicking gently; rows with moving icons (`brace`: a leg brace crossed out, `wrap`: legs wrapped straight and tight crossed out, `frog`: legs bent up and out with a check); a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 3 of `{"icon", "text": up to 46, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "skgdo", "title": "Iwasan at *gawin*", "rows": [{"icon": "brace", "text": "Brace, special shoes: kadalasan 'di kailangan", "at": "c1"}, {"icon": "wrap", "text": "'Wag ituwid ang legs sa balot", "at": "c3"}, {"icon": "frog", "text": "Swaddle: legs naka-bend up and out", "at": "c5"}], "src": "AAP", "captions": ["Ano ang iwasan?", "Sabi ng AAP, brace, corrective shoes at exercises,", "rarely helpful, at pwedeng makasagabal sa development niya.", "Isa pa: 'wag ituwid ang legs niya at 'wag higpitan ang swaddle.", "Pwede itong mauwi sa hip dysplasia, sabi ng AAP.", "Sa swaddle, dapat nakaka-bend up and out ang legs niya,", "at nakakagalaw ang hips."]}
+```
+
+#### `skgtier`: when to see the pedia: one card with a striped teal top band and a mono label; one to four rows at their beats with a rounded-square badge whose icon moves (`curve` bowed legs with a pulsing guide, `worse` an up arrow, `three` a flickering candle on a 3, `short` a height ruler); a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `label` | Up to 24 (default KAUSAPIN SI PEDIA). |
+| `rows` | 1 to 4 of `{"icon", "text": up to 34, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "flags", "type": "skgtier", "title": "Kailan *ipakita kay pedia?*", "label": "KAUSAPIN SI PEDIA", "rows": [{"icon": "curve", "text": "Sobrang kurba, o isang side lang", "at": "c0+0.4"}, {"icon": "worse", "text": "Lumalala after 2 years", "at": "c2"}, {"icon": "three", "text": "Bowlegged pa rin after 3 years", "at": "c3"}, {"icon": "short", "text": "Sobrang liit ng height sa edad", "at": "c4"}], "src": "AAP · NIH MedlinePlus", "captions": ["Kausapin si pedia kung sobrang kurba,", "o isang side lang ang bowlegged,", "kung lumalala pagkalipas ng two years,", "kung bowlegged pa rin after three years, sabi ng MedlinePlus,", "o kung unusually short siya para sa edad niya, sabi ng AAP."]}
+```
+
+#### `skgrefs`: the sources: a headline, a checked tag, cards that slide up at their beats with a round footprint badge carrying the number; a chip at chipAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | MM/YYYY. |
+| `refs` | 1 to 4 of `{"name": up to 18, "sub": up to 22, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "skgrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NIH MedlinePlus", "sub": "Bowlegs", "at": "c1+0.5"}, {"name": "NHS", "sub": "Leg & foot problems", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NIH MedlinePlus, at NHS.", "Links nasa description."]}
+```
+
+#### `skgcard`: the closing teal card; under it dad (man) bends to hold the hands of the toddler girl (bow) as she steps, her legs swinging; hearts float up. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "skgcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep242 components -->
 
 <!-- ep241 components -->
 #### `balq`: question hook: a tag, the question; the whole baby girl (bow) awake on her tummy on a play mat, a blue-gray spot on her lower back; a magnifying glass sways over it and the spot glows; a "?" bubble pops at askAt; a chip at chipAt (Dad Lessons)

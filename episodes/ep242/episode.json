@@ -1,0 +1,374 @@
+{
+  "number": 242,
+  "title": "Dad Lesson #42: Myth or fact? Huwag munang patayuin si baby, magiging sakang",
+  "series": "dl",
+  "seriesNumber": 42,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Pinatayo si baby, *sakang na?*",
+    "note": "Myth or fact? · AAP, NIH, NHS"
+  },
+  "caption": "\"Huwag munang patayuin si baby, magiging sakang!\" Myth or fact? Hinanap ko ang sinasabi ng AAP, NIH MedlinePlus at NHS: bakit bowlegged ang baby, kailan tumutuwid ang legs, at ano ang hindi dapat gawin sa legs niya. 💛\n\nMay tanong tungkol sa legs ni baby? Ipakita kay pedia.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Bowlegs and Knock-Knees: https://www.healthychildren.org/English/health-issues/conditions/orthopedic/Pages/Bowlegs-and-Knock-Knees.aspx\n- NIH MedlinePlus, Bowlegs: https://medlineplus.gov/ency/article/001585.htm\n- NHS, Leg and foot problems in children: https://www.nhs.uk/conditions/baby/health/leg-and-foot-problems-in-children/\n- AAP HealthyChildren.org, Swaddling: Is it Safe for Your Baby?: https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Swaddling-Is-it-Safe.aspx\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.6", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["ding", "why.c2+0.6", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c1", 0.4],
+    ["pop", "check.c3", 0.4],
+    ["pop", "check.c4+0.8", 0.4],
+    ["whoosh", "ages-0.15", 0.3],
+    ["pop", "ages.c0+0.6", 0.4],
+    ["tick", "ages.c0+1.1", 0.2],
+    ["pop", "ages.c1", 0.4],
+    ["tick", "ages.c1+0.5", 0.2],
+    ["pop", "ages.c2", 0.4],
+    ["tick", "ages.c2+0.5", 0.2],
+    ["ding", "ages.c3", 0.3],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["tick", "verdict.c0+2.32", 0.2],
+    ["tick", "verdict.c0+2.82", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c1", 0.4],
+    ["pop", "do.c3", 0.4],
+    ["pop", "do.c5", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-29",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Bowlegs and Knock-Knees",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/orthopedic/Pages/Bowlegs-and-Knock-Knees.aspx"
+      },
+      {
+        "title": "NIH MedlinePlus Medical Encyclopedia: Bowlegs",
+        "url": "https://medlineplus.gov/ency/article/001585.htm"
+      },
+      {
+        "title": "NHS: Leg and foot problems in children",
+        "url": "https://www.nhs.uk/conditions/baby/health/leg-and-foot-problems-in-children/"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Swaddling: Is it Safe for Your Baby?",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Swaddling-Is-it-Safe.aspx"
+      }
+    ],
+    "claims": [
+      "1. Belief framed fairly: elders say not to stand a baby up early or she'll become bowlegged (sakang); the worry makes sense because babies' legs really do look bowed; Lola is not mocked [framing only]",
+      "2. Many babies and toddlers have bowed-looking legs [AAP: 'Toddlers' legs often have a bowed appearance.'; MedlinePlus: bowlegs 'is considered normal in children under 18 months.']",
+      "3. Babies are born bowlegged because of their folded position in the mother's womb [MedlinePlus: 'Infants are born bowlegged because of their folded position in the mother's womb.']",
+      "4. Bowed legs begin to straighten once the child starts walking and the legs bear weight, about twelve to eighteen months [MedlinePlus: 'Bowed legs begin to straighten once the child starts to walk and the legs begin to bear weight (about 12 to 18 months old).']",
+      "5. A small gap between the knees when standing is very common before eighteen months [NHS: 'Before the age of 18 months, it is very common for children to have a small gap between their knees and ankles when they stand.']",
+      "6. Many children have bowing until about two, then look knock-kneed until about six; legs usually straighten naturally by the teen years [AAP: 'many children have bowing of the legs until they are about two years old, then they'll look knock-kneed until they are about six years of age.' 'Typically, a child's legs will straighten naturally by the teen years.']",
+      "7. Bowlegs are usually a variation of normal and need no treatment [AAP: 'Bowlegs and knock-knees usually are variations of normal, and require no treatment.']",
+      "8. Verdict MYTH: normal baby bowing comes from the position in the womb, not from standing early; it starts straightening as she walks and bears weight [MedlinePlus claims 3 and 4; AAP claim 7. No source names standing or walking as a cause]",
+      "9. Bracing, corrective shoes and exercise are rarely helpful and may hinder a child's physical development, so usually not needed (MedlinePlus: may be tried if severe) [AAP: 'Bracing, corrective shoes, and exercise are rarely helpful, and may hinder a child's physical development and cause unnecessary emotional stress.']",
+      "10. Don't straighten and tightly wrap the baby's legs: it can lead to hip dislocation or hip dysplasia [AAP Swaddling: 'Studies have found that straightening and tightly wrapping a baby's legs can lead to hip dislocation or hip dysplasia.']",
+      "11. When swaddling, the legs should be able to bend up and out and the hips should be able to move, the blanket not too tight [AAP Swaddling: 'hip-healthy swaddling' that allows the baby's legs to bend up and out'; 'Make sure their hips can move and that the blanket is not too tight.']",
+      "12. Talk to the pedia if the curve is extreme or only one side is affected [AAP: 'The curvature is extreme.' 'Only one side is affected.' 'If your child fits any of these descriptions, talk to your pediatrician.']",
+      "13. Talk to the pedia if the bowing gets worse after age two [AAP: 'The bowlegs get worse after age two years.']",
+      "14. Talk to the pedia if bowed legs continue or worsen after age three [MedlinePlus: 'Contact your provider if your child shows ongoing or worsening bowed legs after age 3.']",
+      "15. Talk to the pedia if the child is also unusually short for their age [AAP: 'Your child also is unusually short for his age.']",
+      "16. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-29",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode downloaded and read in full, on 2026-12-29, AAP HealthyChildren.org Bowlegs and Knock-Knees (last updated 12/23/2025), NIH MedlinePlus Bowlegs (review date 10/20/2024), NHS Leg and foot problems in children (last reviewed 5 June 2026) and AAP HealthyChildren.org Swaddling: Is it Safe for Your Baby? (last updated 7/15/2022), and confirmed all 16 claims with verbatim quotes. MYTH verdict fair: MedlinePlus 'Infants are born bowlegged because of their folded position in the mother's womb' and 'Bowed legs begin to straighten once the child starts to walk and the legs begin to bear weight (about 12 to 18 months old)'; no source names early standing as a cause, and the script never claims a source rules it out or recommends early standing. Required fixes applied: (1) brace card now 'kadalasan 'di kailangan' (MedlinePlus says braces or special shoes can be tried if severe; the more cautious wording wins); (2) swaddle line reworded to 'wag ituwid ang legs niya at 'wag higpitan ang swaddle' (grammar, and 'balot' kept out of speech); (3) 'maliit' replaced by height / 'unusually short' (AAP); (4) spoken 'bowed' replaced by 'bowlegged' to avoid a 'bowed your head' reading; (5) CTA split, 'n'yo' used consistently; (6) every spoken line over about 60 characters split. Suggestions applied: 'Gets ko kung bakit'; do title 'Iwasan at gawin'. Script check: balanced Taglish, numbers spoken as English words, no spoken web address, siya/niya for the baby girl, Lola respected, disclaimer once, comment ask then 'Follow the diary.', verdict hidden in title, thumbnail, hook and the caption's first line; no medicines, doses, treatments or diagnosing. Stress words checked: sakang, pinatayo / patayuin, tiyan, kurba, bigat, dinadala, tumutuwid, lumalaki (fine in context); balot and bare 'tayo' avoided in speech."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "skgq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Pinatayo si baby, *sakang?*",
+      "optsAt": "c2",
+      "captions": [
+        "\"Huwag munang patayuin si baby,",
+        "magiging sakang 'yan!\"",
+        "Narinig mo na ba 'to? Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "skgwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Bowlegged nga tingnan",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Akala: dahil pinatayo",
+          "at": "c1"
+        }
+      ],
+      "note": "Pero tama ba?",
+      "noteAt": "c2+0.6",
+      "captions": [
+        "Gets ko kung bakit. Maraming baby ang bowlegged tingnan.",
+        "Kaya akala, dahil pinatayo siya nang maaga.",
+        "Makes sense, 'di ba? Pero tama ba?"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "skgcheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "NIH",
+          "text": "Born bowlegged: dahil sa womb",
+          "at": "c1"
+        },
+        {
+          "src": "NIH",
+          "text": "Tumutuwid 'pag naglalakad na",
+          "at": "c3"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c4+0.8",
+      "captions": [
+        "Sabi ng MedlinePlus ng NIH,",
+        "ipinapanganak talagang bowlegged ang baby,",
+        "dahil nakatiklop siya sa loob ng tiyan ni Mommy.",
+        "Nagsisimulang tumuwid ang legs 'pag naglalakad na siya",
+        "at may bigat nang dinadala, mga twelve to eighteen months."
+      ]
+    },
+    {
+      "id": "ages",
+      "type": "skgage",
+      "title": "Normal na *stage*",
+      "stops": [
+        {
+          "age": "0-18 mo",
+          "text": "Bowlegged: very common",
+          "src": "NHS",
+          "at": "c0+0.6"
+        },
+        {
+          "age": "~2 yrs",
+          "text": "Bowlegged pa, okay lang",
+          "src": "AAP",
+          "at": "c1"
+        },
+        {
+          "age": "~6 yrs",
+          "text": "Knock-kneed naman",
+          "src": "AAP",
+          "at": "c2"
+        }
+      ],
+      "note": "Kadalasan, walang treatment",
+      "noteAt": "c3",
+      "captions": [
+        "Sabi ng NHS, very common 'yan bago mag-eighteen months.",
+        "Sabi ng AAP, maraming bata ang bowlegged hanggang mga two,",
+        "tapos nagiging knock-kneed naman hanggang mga six.",
+        "Usually, variation of normal 'to,",
+        "at walang treatment na kailangan."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "skgstamp",
+      "ask": "Sakang dahil *pinatayo?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "Bowlegged na: *galing sa womb*",
+      "labelAt": "c2",
+      "src": "NIH MedlinePlus · AAP",
+      "captions": [
+        "So, nagiging sakang ba si baby dahil pinatayo nang maaga?",
+        "Myth!",
+        "Bowlegged na talaga si baby mula pa sa womb,",
+        "at tumutuwid ang legs habang lumalaki siya."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "skgdo",
+      "title": "Iwasan at *gawin*",
+      "rows": [
+        {
+          "icon": "brace",
+          "text": "Brace, special shoes: kadalasan 'di kailangan",
+          "at": "c1"
+        },
+        {
+          "icon": "wrap",
+          "text": "'Wag ituwid ang legs sa balot",
+          "at": "c3"
+        },
+        {
+          "icon": "frog",
+          "text": "Swaddle: legs naka-bend up and out",
+          "at": "c5"
+        }
+      ],
+      "src": "AAP",
+      "captions": [
+        "Ano ang iwasan?",
+        "Sabi ng AAP, brace, corrective shoes at exercises,",
+        "rarely helpful, at pwedeng makasagabal sa development niya.",
+        "Isa pa: 'wag ituwid ang legs niya at 'wag higpitan ang swaddle.",
+        "Pwede itong mauwi sa hip dysplasia, sabi ng AAP.",
+        "Sa swaddle, dapat nakaka-bend up and out ang legs niya,",
+        "at nakakagalaw ang hips."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "skgtier",
+      "title": "Kailan *ipakita kay pedia?*",
+      "label": "KAUSAPIN SI PEDIA",
+      "rows": [
+        {
+          "icon": "curve",
+          "text": "Sobrang kurba, o isang side lang",
+          "at": "c0+0.4"
+        },
+        {
+          "icon": "worse",
+          "text": "Lumalala after 2 years",
+          "at": "c2"
+        },
+        {
+          "icon": "three",
+          "text": "Bowlegged pa rin after 3 years",
+          "at": "c3"
+        },
+        {
+          "icon": "short",
+          "text": "Sobrang liit ng height sa edad",
+          "at": "c4"
+        }
+      ],
+      "src": "AAP · NIH MedlinePlus",
+      "captions": [
+        "Kausapin si pedia kung sobrang kurba,",
+        "o isang side lang ang bowlegged,",
+        "kung lumalala pagkalipas ng two years,",
+        "kung bowlegged pa rin after three years, sabi ng MedlinePlus,",
+        "o kung unusually short siya para sa edad niya, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "skgrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH MedlinePlus",
+          "sub": "Bowlegs",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NHS",
+          "sub": "Leg & foot problems",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NIH MedlinePlus, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "skgcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong bilin ni Lola sa paglalakad?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong bilin ni Lola tungkol sa paglalakad ni baby?",
+          "show": "*Comment:* anong bilin ni Lola tungkol sa paglalakad ni baby?"
+        },
+        "Comment n'yo!",
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}
