@@ -60,6 +60,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "sapatq", "sapatpov", "sapatcue", "sapatfeed", "sapatdiaper", "sapatweigh", "sapattiers", "sapatrefs", "sapatcard",
                "iriq", "iripov", "iriwhy", "iritest", "iriweek", "irihelp", "iritier", "irirefs", "iricard",
                "sldq", "sldpov", "sldage", "sldsigns", "sldvs", "sldfirst", "sldtier", "sldrefs", "sldcard",
+               "dprq", "dprpov", "dprwhy", "dprsteps", "dprskip", "dprtier", "dprrefs", "dprcard",
                "balq", "balpov", "balname", "balvs", "balyear", "balother", "baltier", "balrefs", "balcard",
                "cluq", "clupov", "cluwhat", "clumilk", "clusign", "cluhelp", "clutier", "clurefs", "clucard",
                "ngitiq", "ngitipov", "ngititwo", "ngitiplay", "ngiticheck", "ngitikorek", "ngititier", "ngitirefs", "ngiticard",
@@ -457,6 +458,14 @@ REQUIRED = {
     "sldtier": ["groups"],
     "sldrefs": ["refs", "checked"],
     "sldcard": ["tag", "lines"],
+    "dprq": ["big", "ask"],
+    "dprpov": ["name"],
+    "dprwhy": ["rows"],
+    "dprsteps": ["rows"],
+    "dprskip": ["rows"],
+    "dprtier": ["groups"],
+    "dprrefs": ["refs", "checked"],
+    "dprcard": ["tag", "lines"],
     "balq": ["ask"],
     "balpov": ["name"],
     "balname": ["name", "lines"],
@@ -1248,6 +1257,14 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sldtier.title": 30, "sldtier.groups": (1, 3), "sldtier.label": 22, "sldtier.rows": (1, 3), "sldtier.text": 30, "sldtier.src": 46,
     "sldrefs.headline": 30, "sldrefs.refs": (1, 4), "sldrefs.name": 18, "sldrefs.sub": 20, "sldrefs.chip": 28,
     "sldcard.tag": 20, "sldcard.lines": (1, 3), "sldcard.line": 52,
+    "dprq.tag": 16, "dprq.big": 8, "dprq.ask": 26, "dprq.chip": 30,
+    "dprpov.name": 12, "dprpov.chip": 30, "dprpov.stop": 28,
+    "dprwhy.title": 26, "dprwhy.rows": (1, 4), "dprwhy.text": 32, "dprwhy.src": 40,
+    "dprsteps.title": 26, "dprsteps.rows": (1, 5), "dprsteps.text": 32, "dprsteps.src": 40,
+    "dprskip.title": 26, "dprskip.rows": (1, 4), "dprskip.text": 24, "dprskip.note": 30, "dprskip.src": 40,
+    "dprtier.title": 30, "dprtier.groups": (1, 3), "dprtier.label": 22, "dprtier.rows": (1, 3), "dprtier.text": 34, "dprtier.src": 46,
+    "dprrefs.headline": 30, "dprrefs.refs": (1, 4), "dprrefs.name": 18, "dprrefs.sub": 20, "dprrefs.chip": 28,
+    "dprcard.tag": 20, "dprcard.lines": (1, 3), "dprcard.line": 52,
     "balq.tag": 16, "balq.ask": 26, "balq.chip": 30,
     "balpov.name": 12, "balpov.chip": 28, "balpov.stop": 28,
     "balname.title": 26, "balname.name": 18, "balname.alias": 24, "balname.stat": 24, "balname.lines": (1, 3), "balname.line": 32, "balname.src": 40,
@@ -7512,6 +7529,79 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #44 (ep244, diaper rash): dprq, dprpov, dprwhy, dprsteps, dprskip, dprtier, dprrefs, dprcard ----------
+DPRWHY_ICONS = ("wet", "rub", "wipe", "soap")
+DPRSKIP_ICONS = ("talc", "soap", "cover", "tight")
+DPRTIER_ICONS = ("fever", "hurt", "days", "spread", "newborn")
+
+
+def check_dprq(scene, c):
+    """Bold-number hook: a tag, a big number, a line under it; the whole baby girl (bow) lying on a changing mat in her diaper, two pink patches on the diaper glow; a chip at chipAt."""
+    _ka_texts(scene, c, "dprq", ("tag", "chip"))
+    c.text(scene, "big", "", LIMITS["dprq.big"])
+    c.text(scene, "ask", "", LIMITS["dprq.ask"])
+
+
+def check_dprpov(scene, c):
+    """The dad moment at night: a lamp and a moon window; the dad (man, worried) bends over the changing table where the whole baby girl (bow) lies; lola (a woman, gray bun, glasses) shakes a powder bottle that puffs; a name tag; lola's chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["dprpov.name"])
+    _ka_texts(scene, c, "dprpov", ("chip", "stop"))
+
+
+def check_dprwhy(scene, c):
+    """Why: a big doodle diaper in the middle; cause tiles (wet, rub, wipe, soap) pop around it at their beats and the diaper's blush deepens with each; a source line."""
+    _ka_texts(scene, c, "dprwhy", ("title", "src"))
+    _tq_rows(scene, c, "rows", "dprwhy", icons=DPRWHY_ICONS)
+
+
+def check_dprsteps(scene, c):
+    """What to do: a vertical rail that draws itself down through numbered diaper-pin dots; each step card slides in at its beat; beside the top, the whole baby girl (bow) on a towel with a breeze; a source line."""
+    _ka_texts(scene, c, "dprsteps", ("title", "src"))
+    _tq_rows(scene, c, "rows", "dprsteps")
+
+
+def check_dprskip(scene, c):
+    """What to skip: product cards (talc, soap, cover, tight) in a 2x2 grid; each card drops in at its beat and a red X stamps on it; a note chip at noteAt; a source line."""
+    _ka_texts(scene, c, "dprskip", ("title", "note", "src"))
+    _tq_rows(scene, c, "rows", "dprskip", icons=DPRSKIP_ICONS)
+
+
+def check_dprtier(scene, c):
+    """When to see the pedia: one to three cards with a band (talk teal, now amber, er red) carrying a little diaper, rows with a round icon badge that bobs (fever, hurt, days, spread, newborn); a source line under the title."""
+    _ka_texts(scene, c, "dprtier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["dprtier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["dprtier.label"])
+        if g.get("tone") not in ("talk", "now", "er"):
+            c.error(f"groups[{i}].tone", "must be talk, now or er")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["dprtier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in DPRTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(DPRTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["dprtier.text"])
+
+
+def check_dprrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a folded-diaper badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "dprrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["dprrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["dprrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["dprrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_dprcard(scene, c):
+    """The closing teal card; under it mom (a woman) and dad (a man) smile over the whole baby girl (bow) kicking her feet on a changing mat, a fresh diaper on; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["dprcard.tag"])
+    _items(scene, c, "lines", LIMITS["dprcard.lines"], LIMITS["dprcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #43 (ep243, starting solids / signs of readiness): sldq, sldpov, sldage, sldsigns, sldvs, sldfirst, sldtier, sldrefs, sldcard ----------
 SLDAGE_ICONS = ("bowl", "no", "milk")
 SLDFIRST_ICONS = ("spit", "wait", "nopush", "one")
@@ -8588,6 +8678,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "dprq": check_dprq, "dprpov": check_dprpov, "dprwhy": check_dprwhy, "dprsteps": check_dprsteps, "dprskip": check_dprskip, "dprtier": check_dprtier, "dprrefs": check_dprrefs, "dprcard": check_dprcard,
           "sldq": check_sldq, "sldpov": check_sldpov, "sldage": check_sldage, "sldsigns": check_sldsigns, "sldvs": check_sldvs, "sldfirst": check_sldfirst, "sldtier": check_sldtier, "sldrefs": check_sldrefs, "sldcard": check_sldcard,
           "balq": check_balq, "balpov": check_balpov, "balname": check_balname, "balvs": check_balvs, "balyear": check_balyear, "balother": check_balother, "baltier": check_baltier, "balrefs": check_balrefs, "balcard": check_balcard,
           "cluq": check_cluq, "clupov": check_clupov, "cluwhat": check_cluwhat, "clumilk": check_clumilk, "clusign": check_clusign, "cluhelp": check_cluhelp, "clutier": check_clutier, "clurefs": check_clurefs, "clucard": check_clucard,

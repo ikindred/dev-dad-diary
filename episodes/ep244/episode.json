@@ -1,0 +1,281 @@
+{
+  "number": 244,
+  "title": "Dad Lesson #44: Namumula ang pwet ni baby? Pulbo ba ang sagot?",
+  "series": "dl",
+  "seriesNumber": 44,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Diaper rash: *pulbo ba?*",
+    "note": "Dad research · AAP, NHS, MedlinePlus"
+  },
+  "caption": "Namumula ang pwet ni baby, at ang unang abot ni Lola: pulbo. Hinanap ko ang sinasabi ng AAP, NHS at MedlinePlus: bakit nagkaka-diaper rash, limang gagawin, ano'ng iwasan muna, at kailan kay pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Diaper Rash: https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Diaper-Rash.aspx\n- NHS, Nappy rash: https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/\n- MedlinePlus (NIH), Diaper rash: https://medlineplus.gov/ency/article/000964.htm",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "dprq",
+      "tag": "DIAPER RASH",
+      "big": "1 sa 2",
+      "ask": "baby ang *nagkaka-rash*",
+      "chip": "AAP: at least half ng babies",
+      "chipAt": "c1",
+      "captions": [
+        "At least half ng mga baby, magkaka-diaper rash at some point.",
+        "Common 'yan, sabi ng AAP. Pero may tamang alaga."
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "dprpov",
+      "name": "Kyra",
+      "chip": "Lola: \"Pulbuhan mo lang!\"",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "Two AM, nagpapalit ka ng diaper ni Kyra, at namumula ang pwet niya.",
+        "Sabi ni Lola: \"Pulbuhan mo lang 'yan!\"",
+        "Tama ba? Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "dprwhy",
+      "title": "Bakit *namumula?*",
+      "rows": [
+        {"icon": "wet", "text": "Ihi at pupu, matagal sa balat", "at": "c1"},
+        {"icon": "rub", "text": "Kiskis ng masikip na diaper", "at": "c2"},
+        {"icon": "wipe", "text": "Mabangong wipes o may alcohol", "at": "c3"},
+        {"icon": "soap", "text": "Sabon at bubble bath", "at": "c3+1.2"}
+      ],
+      "src": "AAP · NHS · MedlinePlus",
+      "captions": [
+        "Bakit nga ba namumula?",
+        "Kadalasan, matagal na nakadikit ang ihi at pupu sa balat niya.",
+        "Puwede ring dahil sa kiskis ng diaper na masikip.",
+        "O sa wipes na mabango o may alcohol, at sa sabon o bubble bath."
+      ]
+    },
+    {
+      "id": "steps",
+      "type": "dprsteps",
+      "title": "Limang *gagawin*",
+      "rows": [
+        {"text": "Palitan agad ang diaper", "at": "c0+0.6"},
+        {"text": "Tubig at malambot na tela", "at": "c1"},
+        {"text": "Huwag kuskusin, dampian lang", "at": "c2"},
+        {"text": "Diaper-free time sa towel", "at": "c3"},
+        {"text": "Maluwag na diaper, lalo sa gabi", "at": "c4"}
+      ],
+      "src": "AAP · NHS · MedlinePlus",
+      "captions": [
+        "Ano ang gagawin? Una, palitan agad ang diaper na may ihi o pupu.",
+        "Linisin sa tubig at malambot na tela, o fragrance-free, alcohol-free wipes.",
+        "Huwag kuskusin. Dampi-dampian lang, saka hayaang matuyo.",
+        "Bigyan siya ng diaper-free time: ihiga sa towel nang walang diaper.",
+        {
+          "say": "At siguraduhing maluwag ang diaper, lalo na sa /ɡaˈbi/.",
+          "show": "At siguraduhing maluwag ang diaper, lalo na sa gabi."
+        }
+      ]
+    },
+    {
+      "id": "skip",
+      "type": "dprskip",
+      "title": "Iwasan *muna*",
+      "rows": [
+        {"icon": "talc", "text": "Pulbo o talc", "at": "c1"},
+        {"icon": "soap", "text": "Sabon, baby lotion", "at": "c2"},
+        {"icon": "cover", "text": "Plastic cover sa diaper", "at": "c3"},
+        {"icon": "tight", "text": "Masikip na diaper", "at": "c3+1.4"}
+      ],
+      "note": "Puwedeng malanghap ang talc",
+      "noteAt": "c1+1.6",
+      "src": "MedlinePlus · NHS",
+      "captions": [
+        "Ano naman ang iwasan muna?",
+        "Ang pulbo o talc. Sabi ng MedlinePlus, puwede itong malanghap ni baby.",
+        "Sabon, baby lotion at bubble bath, puwedeng maka-irritate, sabi ng NHS.",
+        "Iwasan din ang plastic cover sa ibabaw ng diaper, at ang masikip na diaper."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "dprtier",
+      "title": "Kailan kay *pedia?*",
+      "groups": [
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c1",
+          "rows": [
+            {"icon": "fever", "text": "May lagnat din", "at": "c1+0.4"},
+            {"icon": "hurt", "text": "Mukhang sobrang sakit", "at": "c1+1.6"}
+          ]
+        },
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c2",
+          "rows": [
+            {"icon": "days", "text": "2-3 days, lumalala o di gumaganda", "at": "c2+0.4"},
+            {"icon": "spread", "text": "Kumakalat, may paltos o nana", "at": "c3"},
+            {"icon": "newborn", "text": "Rash sa first six weeks", "at": "c4"}
+          ]
+        }
+      ],
+      "src": "AAP · NHS · MedlinePlus",
+      "captions": [
+        "Kailan kay pedia?",
+        "Pedia agad kung may lagnat din siya, o mukhang sobrang sakit para sa kanya.",
+        "Kausapin si pedia kung hindi gumaganda o lumalala after two to three days,",
+        "kung kumakalat sa tiyan, likod o braso, o may paltos, nana o sugat,",
+        "o kung nagka-rash siya sa first six weeks niya."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "dprrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"},
+        {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.4"},
+        {"name": "MedlinePlus", "sub": "NIH", "at": "c1+0.8"}
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS at MedlinePlus.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "dprcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"},
+        {"text": "Iba-iba ang bawat baby.", "at": "c1"},
+        {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {"tag": "YOUR TURN", "text": "Anong baby thing ang gusto mong ma-explain next?"}
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-30",
+    "sources": [
+      {"title": "AAP HealthyChildren.org: Diaper Rash", "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Diaper-Rash.aspx"},
+      {"title": "NHS: Nappy rash", "url": "https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/"},
+      {"title": "MedlinePlus (NIH): Diaper rash", "url": "https://medlineplus.gov/ency/article/000964.htm"}
+    ],
+    "claims": [
+      "1. At least half of all babies get a diaper rash at some point [AAP: \"At least half of all babies get a diaper rash at some point.\"; NHS: \"It's normal for babies to sometimes get nappy rash.\"]",
+      "2. Main cause: pee and poo in contact with the skin for a long time [AAP: the diaper area is in contact with \"two very irritating substances: urine and stool\"; NHS cause: \"your baby's skin being in contact with pee or poo for a long time\"]",
+      "3. Rubbing from a tight diaper [NHS cause: \"the nappy rubbing against your baby's skin\"; MedlinePlus: \"Diapers that are too tight or rub the skin\"]",
+      "4. Fragranced wipes or wipes with alcohol, soap and bubble bath can cause it [NHS causes: \"irritation from fragranced baby wipes or wipes containing alcohol\", \"an allergic reaction to soap, detergent or bubble bath\"]",
+      "5. Change a wet or dirty diaper as soon as possible [NHS: \"change wet or dirty nappies as soon as possible\"; MedlinePlus: \"Change your baby's diaper often and as soon as possible after the baby urinates or passes stool.\"; AAP: \"Change diapers frequently.\"]",
+      "6. Clean with water and a soft cloth, or wipes free of fragrance and alcohol [MedlinePlus: \"Use water and a soft cloth or cotton ball to gently clean the diaper area\"; NHS: \"clean your baby's skin with water or fragrance-free and alcohol-free baby wipes\"; AAP: wipes \"free of alcohol and fragrance\"]",
+      "7. Don't rub; pat dry and let it air-dry [MedlinePlus: \"Do not rub or scrub the area.\" / \"Pat the area dry or allow to air-dry.\"; AAP: \"Pat gently and allow skin to air-dry.\"]",
+      "8. Diaper-free time on a towel [MedlinePlus: \"Lay your baby on a towel without a diaper whenever possible.\"; NHS: \"leave nappies off when possible\"]",
+      "9. Diaper loose, not too tight, especially overnight [AAP: \"Make sure the diaper isn't too tight, especially overnight.\"; MedlinePlus: \"Put diapers on loosely.\"]",
+      "10. Avoid talc: it can get into baby's lungs (inhaled) [MedlinePlus: \"Do not use talc (talcum powder).\" \"It can get into your baby's lungs.\"; NHS: \"do not use talcum powder ... on nappy rash\"]",
+      "11. Soap, baby lotion and bubble bath can irritate the skin [NHS: \"do not use soaps, baby lotion or bubble bath as they can irritate the skin\"]",
+      "12. No plastic covers over the diaper, and not too tight [NHS: \"do not use plastic underwear or nappy covers over nappies\"; \"do not put nappies on too tightly as it can irritate the skin\"]",
+      "13. Pedia agad (the cautious reading: AAP lists these under call your pediatrician; NHS lists them as a non-urgent GP visit) with a fever, or if the baby seems very uncomfortable / in a lot of pain [AAP call the pediatrician: \"Your baby has a fever in addition to the rash.\" / \"The rash is especially painful\"; NHS see a GP: \"your baby has a high temperature\", \"your baby seems very uncomfortable\"; MedlinePlus: \"Your baby also has a fever\"]",
+      "14. Talk to the pedia if not improving or getting worse after two to three days [AAP: \"not going away, or it is getting worse after two to three days of treatment\"; MedlinePlus: \"The rash gets worse or does not go away in 2 to 3 days\"; NHS: \"does not go away, gets worse or spreads\"]",
+      "15. Talk to the pedia if it spreads to the belly, back or arms, or there are blisters, pus or sores [MedlinePlus: \"The rash spreads to the abdomen, back, arms, or face\" / \"pimples, blisters, ulcers, large bumps, or sores filled with pus\"; AAP: \"blisters, pus-filled or oozing or crusty sores\"]",
+      "16. Talk to the pedia if the rash appears in the first six weeks [MedlinePlus: \"Your baby develops a rash during the first 6 weeks after birth\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-30",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate reviewer subagent that did not write the episode re-fetched all three sources on 2026-12-30 (AAP HealthyChildren.org Diaper Rash; NHS Nappy rash; MedlinePlus (NIH) Diaper rash) and checked all 16 claims: every quote is real and every claim matches (MedlinePlus quotes confirmed word for word; AAP has no talc statement, so talc rests on MedlinePlus and NHS only). It also checked every spoken caption, every on-screen text (tag, big number, line, chips, stop, titles, rows, note, tier labels and rows, refs, card lines), the thumbnail, the title and the post caption. No medicines, creams, doses, fever numbers, treatments or diagnosing. Red flags are direct: 'pedia agad' for a fever or obvious pain follows AAP's 'call your pediatrician' (NHS lists these as a non-urgent GP visit; 'agad' is the cautious reading, not an emergency claim). The disclaimer is said once; the ending is a comment question, then 'Follow the diary.' Script check: natural Taglish, numbers spoken in English words, no spoken URLs, siya/niya for Kyra, IPA on gabi. Required fixes applied: the on-screen row 'Walang ginhawa in 2-3 days' became '2-3 days, lumalala o di gumaganda'; the talc note became 'Puwedeng malanghap ang talc' to match MedlinePlus 'can get into your baby's lungs'; three captions over 75 characters (kyra, steps, skip) were shortened. Suggestion applied: claim 13 now records that 'pedia agad' is the cautious reading."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["bubble", "kyra.c0+0.72", 0.2],
+    ["bubble", "kyra.c0+2.12", 0.2],
+    ["bubble", "kyra.c0+3.52", 0.2],
+    ["ding", "kyra.c1", 0.3],
+    ["bubble", "kyra.c1+0.5", 0.2],
+    ["bubble", "kyra.c1+1.9", 0.2],
+    ["pop", "kyra.c2", 0.4],
+    ["bubble", "kyra.c2+0.76", 0.2],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c1", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["pop", "why.c3", 0.4],
+    ["pop", "why.c3+1.2", 0.4],
+    ["whoosh", "steps-0.15", 0.3],
+    ["scribble", "steps.c0+0.12", 0.35],
+    ["pop", "steps.c0+0.6", 0.4],
+    ["pop", "steps.c1", 0.4],
+    ["pop", "steps.c2", 0.4],
+    ["pop", "steps.c3", 0.4],
+    ["pop", "steps.c4", 0.4],
+    ["whoosh", "skip-0.15", 0.3],
+    ["pop", "skip.c1", 0.4],
+    ["ding", "skip.c1+1.6", 0.3],
+    ["pop", "skip.c2", 0.4],
+    ["pop", "skip.c3", 0.4],
+    ["pop", "skip.c3+1.4", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c1", 0.4],
+    ["pop", "flags.c1+0.4", 0.4],
+    ["pop", "flags.c1+1.6", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+0.4", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.4", 0.4],
+    ["pop", "sources.c1+0.8", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ]
+}

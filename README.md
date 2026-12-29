@@ -638,6 +638,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
+| ep244 (Dad Lesson #44, diaper rash / namumula ang pwet) | `dprq`, `dprpov`, `dprwhy`, `dprsteps`, `dprskip`, `dprtier`, `dprrefs`, `dprcard` |
 | ep243 (Dad Lesson #43, starting solids / signs of readiness) | `sldq`, `sldpov`, `sldage`, `sldsigns`, `sldvs`, `sldfirst`, `sldtier`, `sldrefs`, `sldcard` |
 | ep241 (Dad Lesson #41, birthmarks / Mongolian spot o pasa) | `balq`, `balpov`, `balname`, `balvs`, `balyear`, `balother`, `baltier`, `balrefs`, `balcard` |
 | ep240 (Dad Lesson #40, cluster feeding / dede nang dede) | `cluq`, `clupov`, `cluwhat`, `clumilk`, `clusign`, `cluhelp`, `clutier`, `clurefs`, `clucard` |
@@ -7094,6 +7095,107 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep244 components -->
+#### `dprq`: bold-number hook: a tag, a big number, a line under it; the whole baby girl (bow) lying on a changing mat, two pink patches on her diaper glow, her legs kick; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `big` | Up to 8, the big coral number. |
+| `ask` | Up to 26, `*teal*` markup. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "dprq", "tag": "DIAPER RASH", "big": "1 sa 2", "ask": "baby ang *nagkaka-rash*", "chip": "AAP: at least half ng babies", "chipAt": "c1", "captions": ["At least half ng mga baby, magkaka-diaper rash at some point.", "Common 'yan, sabi ng AAP. Pero may tamang alaga."]}
+```
+
+#### `dprpov`: the dad moment at night: a moon window; the worried dad (man) at the changing table where the whole baby girl (bow) lies, lola (a woman, gray bun, glasses) tips a powder bottle that puffs from 0.9 s, every 1.4 s; a name tag; lola's chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 30. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "dprpov", "name": "Kyra", "chip": "Lola: \"Pulbuhan mo lang!\"", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": ["Two AM, nagpapalit ka ng diaper ni Kyra, at namumula ang pwet niya.", "Sabi ni Lola: \"Pulbuhan mo lang 'yan!\"", "Tama ba? Kaya nag-research ako."]}
+```
+
+#### `dprwhy`: why: a big diaper; at each row's beat a round cause badge (`wet`, `rub`, `wipe`, `soap`) pops beside it and the diaper's patches deepen; rows with the same icon; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `rows` | 1 to 4, each `{"icon", "text", "at"}`, text up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "dprwhy", "title": "Bakit *namumula?*", "rows": [{"icon": "wet", "text": "Ihi at pupu, matagal sa balat", "at": "c1"}, {"icon": "rub", "text": "Kiskis ng masikip na diaper", "at": "c2"}, {"icon": "wipe", "text": "Mabangong wipes o may alcohol", "at": "c3"}, {"icon": "soap", "text": "Sabon at bubble bath", "at": "c3+1.2"}], "src": "AAP · NHS · MedlinePlus", "captions": ["Bakit nga ba namumula?", "Kadalasan, matagal na nakadikit ang ihi at pupu sa balat niya.", "Puwede ring dahil sa kiskis ng diaper na masikip.", "O sa wipes na mabango o may alcohol, at sa sabon o bubble bath."]}
+```
+
+#### `dprsteps`: what to do: the whole baby girl (bow) on a towel with a breeze; a rail draws itself down from 0.3 s to 1.5 s behind numbered coral dots; each step card slides in at its beat; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `rows` | 1 to 5, each `{"text", "at"}`, text up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "steps", "type": "dprsteps", "title": "Limang *gagawin*", "rows": [{"text": "Palitan agad ang diaper", "at": "c0+0.6"}, {"text": "Tubig at malambot na tela", "at": "c1"}, {"text": "Huwag kuskusin, dampian lang", "at": "c2"}, {"text": "Diaper-free time sa towel", "at": "c3"}, {"text": "Maluwag na diaper, lalo sa gabi", "at": "c4"}], "src": "AAP · NHS · MedlinePlus", "captions": ["Ano ang gagawin? Una, palitan agad ang diaper na may ihi o pupu.", "Linisin sa tubig at malambot na tela, o fragrance-free, alcohol-free wipes.", "Huwag kuskusin. Dampi-dampian lang, saka hayaang matuyo.", "Bigyan siya ng diaper-free time: ihiga sa towel nang walang diaper.", {"say": "At siguraduhing maluwag ang diaper, lalo na sa /ɡaˈbi/.", "show": "At siguraduhing maluwag ang diaper, lalo na sa gabi."}]}
+```
+
+#### `dprskip`: what to skip: product cards (`talc`, `soap`, `cover`, `tight`) in a 2x2 grid; each drops in at its beat and a red X stamps on it; a note chip at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26, `*teal*` markup. |
+| `rows` | 1 to 4, each `{"icon", "text", "at"}`, text up to 24. |
+| `note` / `noteAt` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "skip", "type": "dprskip", "title": "Iwasan *muna*", "rows": [{"icon": "talc", "text": "Pulbo o talc", "at": "c1"}, {"icon": "soap", "text": "Sabon, baby lotion", "at": "c2"}, {"icon": "cover", "text": "Plastic cover sa diaper", "at": "c3"}, {"icon": "tight", "text": "Masikip na diaper", "at": "c3+1.4"}], "note": "Puwedeng malanghap ang talc", "noteAt": "c1+1.6", "src": "MedlinePlus · NHS", "captions": ["Ano naman ang iwasan muna?", "Ang pulbo o talc. Sabi ng MedlinePlus, puwede itong malanghap ni baby.", "Sabon, baby lotion at bubble bath, puwedeng maka-irritate, sabi ng NHS.", "Iwasan din ang plastic cover sa ibabaw ng diaper, at ang masikip na diaper."]}
+```
+
+#### `dprtier`: when to see the pedia: one to three cards with a band (`talk` teal, `now` amber, `er` red) carrying a little diaper, rows with a round icon badge that bobs (`fever`, `hurt`, `days`, `spread`, `newborn`); a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1 to 3, each `{"label", "tone", "at", "rows"}`, label up to 22, 1 to 3 rows `{"icon", "text", "at"}` with text up to 34. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "dprtier", "title": "Kailan kay *pedia?*", "groups": [{"label": "PEDIA AGAD", "tone": "now", "at": "c1", "rows": [{"icon": "fever", "text": "May lagnat din", "at": "c1+0.4"}, {"icon": "hurt", "text": "Mukhang sobrang sakit", "at": "c1+1.6"}]}, {"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c2", "rows": [{"icon": "days", "text": "2-3 days, lumalala o di gumaganda", "at": "c2+0.4"}, {"icon": "spread", "text": "Kumakalat, may paltos o nana", "at": "c3"}, {"icon": "newborn", "text": "Rash sa first six weeks", "at": "c4"}]}], "src": "AAP · NHS · MedlinePlus", "captions": ["Kailan kay pedia?", "Pedia agad kung may lagnat din siya, o mukhang sobrang sakit para sa kanya.", "Kausapin si pedia kung hindi gumaganda o lumalala after two to three days,", "kung kumakalat sa tiyan, likod o braso, o may paltos, nana o sugat,", "o kung nagka-rash siya sa first six weeks niya."]}
+```
+
+#### `dprrefs`: the sources: a headline, a checked tag, cards slide in at their beats with a little diaper badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 4, each `{"name", "sub", "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "dprrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.4"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+0.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS at MedlinePlus.", "Links nasa description."]}
+```
+
+#### `dprcard`: the closing teal card; under it mom (a woman) and dad (a man) smile over the whole baby girl (bow) kicking on a changing mat in a fresh diaper; hearts float up from 1.2 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3, each `{"text", "at"}` up to 52, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "dprcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep244 components -->
 
 <!-- ep243 components -->
 #### `sldq`: question hook: a tag, the question; the whole baby girl (bow) in a high chair eyeing a swaying spoon of lugaw, steam curls from a bowl; a "?" bubble pops at askAt; a chip at chipAt (Dad Lessons)

@@ -1591,6 +1591,21 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #44 (ep244, diaper rash): dprq, dprpov, dprwhy, dprsteps, dprskip, dprtier, dprrefs, dprcard ----
+    # dprq: the patches glow and the baby kicks: idle loops (no sound)
+    "dprq": [],
+    # dprpov: the powder bottle shakes out puffs from 0.9 s, every 1.4 s (BUILD.dprpov)
+    "dprpov": [M("float", "puff", lambda s, L: _loop(0.9, L, 1.4))],
+    # dprwhy: the cause tiles pop with their rows (row beats carry the sound); the diaper bobs: an idle loop
+    "dprwhy": [],
+    # dprsteps: the rail draws itself down from 0.3 s to 1.5 s (BUILD.dprsteps)
+    "dprsteps": [M("draw", "rail", lambda s, L: (0.3, min(L, 1.5)))],
+    # dprskip: the cards and X stamps land on the row beats (beats carry the sound)
+    "dprskip": [],
+    "dprtier": [],
+    "dprrefs": [],
+    # dprcard: hearts float up from 1.2 s, every 1.6 s (BUILD.dprcard)
+    "dprcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #43 (ep243, starting solids / signs of readiness): sldq, sldpov, sldage, sldsigns, sldvs, sldfirst, sldtier, sldrefs, sldcard ----
     # sldq: the spoon sways and the steam curls: idle loops (no sound)
     "sldq": [],
