@@ -124,6 +124,21 @@ def _item_ats(s, L, key, lead, share):
     return [item_at(x, L, i, len(xs), lead, share) for i, x in enumerate(xs)]
 
 
+def _gcd_ask_end(s, L):
+    """gcdadd: the end of the typed ask (askAt 0.4 + 0.3 + min(1.6, 0.045 * length)), then ask2 0.1 s later the same way."""
+    a = num(s, "askAt", 0.4) + 0.3
+    e = a + min(1.6, 0.045 * len(s.get("ask") or ""))
+    n2 = len(s.get("ask2") or "")
+    return e + 0.1 + min(1.6, 0.045 * n2) if n2 else e
+
+
+def _gcd_add(s, L):
+    """gcdadd's addAt: allowAt + 0.5 (allowAt: toolAt + 1.2; toolAt: ask end + 0.4), at most L - 0.4 - 0.35 * events."""
+    tool = num(s, "toolAt", _gcd_ask_end(s, L) + 0.4)
+    allow = num(s, "allowAt", tool + 1.2)
+    return min(L - 0.4 - 0.35 * len(items(s, "events")), num(s, "addAt", allow + 0.5))
+
+
 def _wbd_done(s, L):
     """wbdask end of dictation: doneAt (at least the last line's end + 0.1) or the last line's end + 0.3, at most L - 1.8."""
     last = max([0.5] + [a + min(1.6, 0.045 * len(text_of(x))) for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.45), items(s, "lines"))])
@@ -1263,6 +1278,22 @@ SOUND_MOTIONS = {
     # listAt + 0.8, at most L - 0.9; 0.5 s)
     "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
                                                 max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
+    # ---- ep142 (back-to-work Monday: Kyra duty split with the Google Calendar connector): gcdq, gcdlink, gcdask, gcdadd, gcdtips ----
+    # gcdq: the meetings, the duty blocks and the stamp are beats (entrances)
+    "gcdq": [],
+    # gcdlink: the steps, the switch flip (toggleAt) and the chips are beats
+    "gcdlink": [],
+    # gcdask: each prompt line types at its beat (itemAt 0.5, 0.45; min(1.6, 0.045 * length) s); the plan rows are beats
+    "gcdask": [M("typing", "lines", lambda s, L: [(a, a + min(1.6, 0.045 * len(text_of(x))), len(text_of(x)))
+                                                  for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.45), items(s, "lines"))])],
+    # gcdadd: the ask types at askAt + 0.3 (askAt 0.4) and ask2 0.1 s after it; the events drop into the day 0.35 s apart from
+    # addAt (allowAt + 0.5, at most L - 0.4 - 0.35 * events), a plop as each lands (0.3 s fall)
+    "gcdadd": [M("typing", "ask", lambda s, L: (lambda a, n: (a, a + min(1.6, 0.045 * n), n))(num(s, "askAt", 0.4) + 0.3, len(s.get("ask") or ""))),
+               M("typing", "ask2", lambda s, L: (lambda n: (lambda a: [(a, a + min(1.6, 0.045 * n), n)])(
+                   num(s, "askAt", 0.4) + 0.3 + min(1.6, 0.045 * len(s.get("ask") or "")) + 0.1) if n else [])(len(s.get("ask2") or ""))),
+               M("drop", "events", lambda s, L: [(_gcd_add(s, L) + 0.35 * i + 0.3,) * 2 for i in range(len(items(s, "events")))])],
+    # gcdtips: the cards and the warning strip are beats
+    "gcdtips": [],
     # ---- ep141 (post-Christmas house reset on a Claude whiteboard: dictate a brain dump, groups and arrows, a timeline, find the gap): wbdq, wbdask, wbdsort, wbdtime, wbdtips ----
     # wbdq: sections and notes are beats; the two arrows between sections draw at linksAt (last section + 0.4, at most L - 0.9; 0.3 s each)
     "wbdq": [M("draw", "arrows", lambda s, L: (lambda a: [(a + 0.3 * i, a + 0.3 * i + 0.3) for i in range(2)])(

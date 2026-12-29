@@ -604,6 +604,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep139 (#39, night shift set up from one chat: the Claude app sets the alarm, the calendar event and the message draft through the phone's own apps) | `phxq`, `phxapps`, `phxalarm`, `phxcards`, `phxtips` |
 | ep140 (#40, January baby budget in Claude Sheets: one prompt makes a sheet with formulas, red if over and a pie chart; one line a night updates it) | `bshq`, `bshask`, `bshgrid`, `bshnight`, `bshtips` |
 | ep141 (#41, post-Christmas house reset on a Claude whiteboard: a dictated brain dump becomes groups and arrows, then a timeline, and Claude finds the missing step) | `wbdq`, `wbdask`, `wbdsort`, `wbdtime`, `wbdtips` |
+| ep142 (#42, back-to-work Monday: the Google Calendar connector splits Kyra duty around both parents' meetings, plan first, then the events with misis as guest) | `gcdq`, `gcdlink`, `gcdask`, `gcdadd`, `gcdtips` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3533,6 +3534,79 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "tips", "type": "bshtips", "head": "Para *sulit*", "tips": [{"icon": "📂", "big": "Artifacts", "sub": "nandoon ang sheet"}, {"icon": "🔗", "big": "Share link", "sub": "view only"},
  {"icon": "⬇️", "big": ".xlsx / CSV", "sub": "i-export sa web o desktop"}], "warn": "Sample amounts lang", "captions": ["Where.", "Export."]}
+```
+
+#### `gcdq`: the question hook with the result on screen; a Google-Calendar-style day whose duty blocks drop in, in the two parents' colors, beside grey meetings, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 30 characters (`*teal*`, `_coral_`). |
+| `day`, `tag` | Optional day title, up to 16 (default "Mon · Jan 4"), and a tag, up to 16 (e.g. "Sample plan"). |
+| `people` | Optional 2 names up to 8 (default `["Papa", "Mama"]`): parent 0 is teal, parent 1 coral; the legend adds "· Kyra duty". |
+| `meets` | Optional 0 to 3 `{"text": up to 14, "from", "to"}` grey dashed meetings in the right lane, labeled with their start time (fade in at 0.3 s). Hours run 8 to 17 in half hours (13.5 = 1:30 PM). |
+| `blocks` | 2 to 6 `{"who": 0 or 1, "from", "to", "at"}` duty blocks in the left lane, no overlaps (itemAt 0.5, 0.25; they drop in with a bounce). |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 (L × 0.8). |
+
+```json
+{"id": "hook", "type": "gcdq", "head": "Sino ang *bantay?*", "tag": "Sample plan", "meets": [{"text": "Client call", "from": 13, "to": 14}],
+ "blocks": [{"who": 1, "from": 8, "to": 10}, {"who": 0, "from": 10, "to": 12}], "stamp": "MAY HATIAN NA ✓", "captions": ["The question.", "The fix."]}
+```
+
+#### `gcdlink`: the one-time connect; a browser card whose three numbered steps tick, then a Claude app panel where a finger flips the connector's switch on, chips
+
+| Field | Meaning |
+| --- | --- |
+| `url` | Optional address pill, up to 26 (default "claude.ai › Connectors"). |
+| `steps` | Exactly 3 steps up to 30 (itemAt 0.5, 0.5); each number turns into a teal check 0.5 s after its step lands. |
+| `app`, `panelAt`, `toggleAt` | The connector row in the app panel, up to 20; the panel rises at `panelAt` (last step + 0.8) and the switch flips on at `toggleAt` (panel + 0.8). |
+| `chips` | Optional 0 to 3 chips up to 26 (toggle + 0.6, 0.6 s apart, or their own `at`). |
+
+```json
+{"id": "link", "type": "gcdlink", "steps": ["Google Calendar → Connect", "Sign in sa Google", "Connected ✓"], "app": "Google Calendar",
+ "chips": ["🆓 Free plan ✓", "1x lang ang setup"], "captions": ["Connect once.", "Turn it on."]}
+```
+
+#### `gcdask`: the prompt and the plan; a Claude composer whose prompt lines type, a send tap, then a plan card whose rows land tagged with each parent
+
+| Field | Meaning |
+| --- | --- |
+| `lines`, `sendAt` | 1 to 5 prompt lines up to 44 (itemAt 0.5, 0.45; min(1.6, 0.045 × length) s, keys); send pops at `sendAt` (last line end + 0.3). |
+| `planHead`, `planAt` | Optional plan card title, up to 24 (default "Plan muna, bago i-add"); the card rises at `planAt` (send + 0.6). |
+| `people` | Optional 2 names up to 8 (default Papa / Mama). |
+| `plan` | 2 to 5 `{"time": up to 12, "who": 0 or 1, "note": up to 22, "at"}` rows (planAt + 0.4, 0.5 s apart, or their own `at`). |
+
+```json
+{"id": "ask", "type": "gcdask", "lines": ["Check my calendar for Monday, January 4.", "Show me the plan first."],
+ "plan": [{"time": "8–10 AM", "who": 1}, {"time": "10 AM–12 PM", "who": 0, "note": "call ni misis"}], "captions": ["The prompt.", "The plan."]}
+```
+
+#### `gcdadd`: the OK and the events; a chat bubble types, an approval card's Allow once is tapped, then events drop into the day with a guest badge
+
+| Field | Meaning |
+| --- | --- |
+| `ask`, `ask2`, `askAt` | The bubble's line, up to 44, and an optional second line, up to 44; the bubble pops at `askAt` (0.4), each line types in turn (keys). |
+| `tool`, `toolAt`, `allowAt` | The approval card's tool name, up to 22 (default "Create event"); it pops at `toolAt` (ask end + 0.4) and the finger taps Allow once at `allowAt` (tool + 1.2). |
+| `day`, `addAt` | Optional day title, up to 16; the card folds away and the day rises at `addAt` (allow + 0.5). |
+| `events` | 2 to 6 `{"who": 0 or 1, "from", "to"}` (hours 8 to 17, no overlaps); they drop in 0.35 s apart (a plop each). |
+| `guest`, `people` | Optional guest badge text, up to 12 (default "Misis"), and 2 names up to 8. |
+| `note`, `noteAt` | Optional dashed note chip where the approval card was, up to 40 (L × 0.85). |
+
+```json
+{"id": "add", "type": "gcdadd", "ask": "OK. Add each block to my calendar.", "ask2": "Add my wife as a guest.", "events": [{"who": 1, "from": 8, "to": 10},
+ {"who": 0, "from": 10, "to": 12}], "note": "✉️ Puwedeng ma-email ang guest", "captions": ["The OK.", "The events."]}
+```
+
+#### `gcdtips`: approve it yourself, shared calendars, check it; three tear-off calendar pages that flip down, an amber warning strip
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Up to 24 characters (`*teal*`). |
+| `tips` | Exactly 3 `{"icon": up to 4, "big": up to 14, "sub": up to 34, "at"}` (itemAt 0.5, 0.6). |
+| `warn`, `warnAt` | Optional amber strip, up to 44 (L × 0.7). |
+
+```json
+{"id": "tips", "type": "gcdtips", "head": "Para *sigurado*", "tips": [{"icon": "✋", "big": "Needs approval", "sub": "ikaw ang mag-a-approve"},
+ {"icon": "👀", "big": "Shared cal", "sub": "makikita rin ni Claude"}, {"icon": "🔍", "big": "I-check", "sub": "ang oras sa Google Calendar"}], "warn": "Sample plan lang", "captions": ["Approve.", "Check."]}
 ```
 
 #### `wbdq`: the question hook with the result on screen; a whiteboard whose three sections land with their sticky notes, arrows drawing between them, a stamp

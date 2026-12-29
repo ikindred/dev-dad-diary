@@ -1,0 +1,643 @@
+{
+  "number": 142,
+  "title": "AI Dad Hack #42: Balik-trabaho sa Monday? Kyra duty sa Google Calendar gamit ang Claude, Free plan",
+  "series": "adh",
+  "seriesNumber": 42,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Sino ang *bantay kay baby?*",
+    "note": "Claude + Google Calendar, Free plan"
+  },
+  "caption": "Balik-trabaho na kayong dalawa sa Monday, sino ang bantay kay Kyra? I-connect ang Google Calendar sa Claude once (Free plan), isang prompt, plan muna, then OK: nasa calendar na ang Kyra duty, guest si misis. Ikaw pa rin ang mag-a-approve at mag-check ng oras.\n\nPrompt:\n\"Check my calendar for Monday, January 4. My wife has calls at 10 AM and 3 PM. Split Kyra duty between us, 8 AM to 5 PM, around both our meetings. Show me the plan first.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "gcdq",
+      "head": "Sino ang *bantay?*",
+      "day": "Mon · Jan 4",
+      "tag": "Sample plan",
+      "meets": [
+        {
+          "text": "Call ni misis",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "text": "Client call ko",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "text": "Call ni misis",
+          "from": 15,
+          "to": 16
+        }
+      ],
+      "blocks": [
+        {
+          "who": 1,
+          "from": 8,
+          "to": 10,
+          "at": 0.5
+        },
+        {
+          "who": 0,
+          "from": 10,
+          "to": 13,
+          "at": 0.8
+        },
+        {
+          "who": 1,
+          "from": 13,
+          "to": 15,
+          "at": 1.1
+        },
+        {
+          "who": 0,
+          "from": 15,
+          "to": 17,
+          "at": 1.4
+        }
+      ],
+      "stamp": "MAY HATIAN NA ✓",
+      "stampAt": "c1+2.2",
+      "captions": [
+        {
+          "say": "[curious] Balik-trabaho na kayong dalawa sa Monday, sino ang bantay kay Kyra?",
+          "show": "Balik-trabaho sa Monday? *Sino ang bantay?*"
+        },
+        {
+          "say": "Isang chat sa Claude, nasa Google Calendar na ang hatian. Free plan.",
+          "show": "Isang chat → *Google Calendar*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-droop.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "link",
+      "type": "gcdlink",
+      "transition": "fade",
+      "url": "claude.ai › Connectors",
+      "steps": [
+        {
+          "text": "Connectors › Google Calendar",
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Connect › sign in sa Google",
+          "at": "c0+2.6"
+        },
+        {
+          "text": "Nasa connectors mo na",
+          "at": "c0+4.4"
+        }
+      ],
+      "app": "Google Calendar",
+      "panelAt": "c1",
+      "toggleAt": "c1+1.6",
+      "chips": [
+        {
+          "text": "🆓 Free plan ✓",
+          "at": "c1+2.4"
+        },
+        {
+          "text": "✋ Manually approve",
+          "at": "c1+4.2"
+        },
+        {
+          "text": "📱 Nasa app na rin",
+          "at": "c1+5.0"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Setup, once lang: sa claude dot ai, Connectors, Google Calendar, Connect, sign in sa Google.",
+          "show": "claude.ai › Connectors › *Google Calendar*"
+        },
+        {
+          "say": "Sa Claude app, sa plus, i-turn on ang Google Calendar, at sa Permission, piliin ang Manually approve.",
+          "show": "Sa +: Google Calendar on · *Manually approve*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "gcdask",
+      "transition": "fade",
+      "lines": [
+        {
+          "text": "Check my calendar for Monday, January 4.",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "My wife has calls at 10 AM and 3 PM.",
+          "at": "c0+2.0"
+        },
+        {
+          "text": "Split Kyra duty between us, 8 AM to 5 PM,",
+          "at": "c0+3.7"
+        },
+        {
+          "text": "around both our meetings.",
+          "at": "c0+5.5"
+        },
+        {
+          "text": "Show me the plan first.",
+          "at": "c0+6.8"
+        }
+      ],
+      "planAt": "c1",
+      "planHead": "Plan muna, bago i-add",
+      "plan": [
+        {
+          "time": "8–10 AM",
+          "who": 1,
+          "at": "c1+0.4"
+        },
+        {
+          "time": "10 AM–1 PM",
+          "who": 0,
+          "note": "call ni misis",
+          "at": "c1+1.0"
+        },
+        {
+          "time": "1–3 PM",
+          "who": 1,
+          "note": "client call mo",
+          "at": "c1+3.0"
+        },
+        {
+          "time": "3–5 PM",
+          "who": 0,
+          "note": "call ni misis",
+          "at": "c1+3.6"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Ang prompt: check my calendar for Monday, my wife has calls at ten and three, split Kyra duty around our meetings, show me the plan first.",
+          "show": "Isang prompt · *plan muna*"
+        },
+        {
+          "say": "Basahin muna. Nakita ni Claude ang client call ko ng one PM, so si misis ang naka-duty doon.",
+          "show": "Nakita ni Claude: *client call ko, 1 PM*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+5.0"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+5.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "type": "gcdadd",
+      "transition": "fade",
+      "ask": "OK. Add each block to my calendar,",
+      "ask2": "with my wife as a guest (type her email).",
+      "tool": "Create event",
+      "toolAt": "c0+4.4",
+      "allowAt": "c0+6.2",
+      "addAt": "c1",
+      "day": "Mon · Jan 4",
+      "events": [
+        {
+          "who": 1,
+          "from": 8,
+          "to": 10
+        },
+        {
+          "who": 0,
+          "from": 10,
+          "to": 13
+        },
+        {
+          "who": 1,
+          "from": 13,
+          "to": 15
+        },
+        {
+          "who": 0,
+          "from": 15,
+          "to": 17
+        }
+      ],
+      "guest": "Misis",
+      "note": "✉️ Puwedeng ma-email ng Google ang guest",
+      "noteAt": "c1+2.0",
+      "captions": [
+        {
+          "say": "Sabihin: add each block to my calendar, with my wife as a guest, at i-type ang email niya. Kapag nagtanong si Claude, i-tap ang Allow once.",
+          "show": "Kapag nagtanong: *Allow once*"
+        },
+        {
+          "say": "Guest si misis sa bawat block, so puwede siyang i-email ng Google Calendar.",
+          "show": "Guest si misis · *may invite*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+6.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+6.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.0"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+2.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "type": "gcdtips",
+      "transition": "fade",
+      "head": "Para *sigurado*",
+      "tips": [
+        {
+          "icon": "✋",
+          "big": "Hindi Auto",
+          "sub": "sa Auto, puwedeng walang tanong",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "👀",
+          "big": "Shared cal",
+          "sub": "kung naka-share ang kay misis",
+          "at": "c1+0.3"
+        },
+        {
+          "icon": "🔍",
+          "big": "I-check",
+          "sub": "ang oras sa Google Calendar",
+          "at": "c1+3.6"
+        }
+      ],
+      "warn": "Sample plan lang · i-check ang bawat block",
+      "warnAt": "c1+4.6",
+      "captions": [
+        {
+          "say": "[thoughtful] Tip: palitan ang date sa prompt. At kung Auto ang naka-set, puwedeng mag-add si Claude nang hindi nagtatanong.",
+          "show": "Auto? *Puwedeng walang tanong*"
+        },
+        {
+          "say": "Kung naka-share sa'yo ang calendar ni misis, makikita rin 'yon ni Claude. I-check pa rin ang oras.",
+          "show": "Shared calendar? *Makikita rin ni Claude*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt sa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: sino sa umaga?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang prompt.",
+          "show": "Nasa caption ang prompt."
+        },
+        {
+          "say": "Comment: sino ang naka-duty sa umaga sa bahay n'yo?",
+          "show": "*Comment: sino ang naka-duty sa umaga?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-29",
+    "worksIn": "Claude on every plan including Free: connect Google Calendar once from the Connectors directory at claude.ai (Customize › Connectors › Google Calendar › Connect, sign in to Google and grant permissions); it then shows in the Claude app on iPhone and Android, where + › Connectors turns it on for a chat. Claude reads the calendars your Google account can access (shared ones included) and can add, change or delete events and add guests; Google Calendar can email guests when an event is added. Tools that make changes start at Needs approval; in the Claude app, under + › Permission select Manually approve (Manual) before asking for a change, so Claude asks before each change and you tap Allow once; new conversations can start in Auto, where Claude can change the calendar without asking unless an automated check flags it. Team/Enterprise: an Owner must enable it first.",
+    "sources": [
+      {
+        "title": "Claude docs: Google Calendar connector (every Claude plan incl. Free; connect once from the Connectors directory at claude.ai, Connect, sign in to Google; + › Connectors to turn it on in a conversation; answers questions about meetings and availability and adds, changes or deletes events; Google Calendar can email guests when Claude adds, changes or deletes an event; Permission mode Manual, in Claude for iOS and Android under +; Tool permissions start at Needs approval; Allow once; Claude searches only the calendars you can access)",
+        "url": "https://claude.com/docs/connectors/google/calendar"
+      },
+      {
+        "title": "Claude help: Use Google Workspace connectors (available for all users; view events and calendars including shared calendars you have access to; create, update and delete events; manage attendee lists; find mutual availability)",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      },
+      {
+        "title": "Claude help: Use connectors (web connectors for all users on Claude, Desktop and Claude Mobile iOS/Android; services connected on the web or desktop are available on mobile at next login; + › Connectors toggle per chat)",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors"
+      },
+      {
+        "title": "Claude docs: Interactive connectors / permission mode (Claude for iOS and Android: select +, the Permission row shows the mode; Manually approve = Manual, Automatically approve = Auto; in Manual Claude asks before it uses a Needs approval tool)",
+        "url": "https://claude.com/docs/connectors/interactive"
+      }
+    ],
+    "claims": [
+      "The Google Calendar connector works on every Claude plan, Free included (said and on screen)",
+      "Setup is once: claude.ai › Connectors › Google Calendar › Connect, then sign in to Google; it is then available in the Claude app, where + › Connectors turns it on for the chat",
+      "With the connector on, Claude reads your calendar for a day (our sample: a 1 PM client call) and can plan around meetings you tell it about (the wife's 10 AM and 3 PM calls are typed in the prompt)",
+      "Asking for the plan first is a prompt instruction; the plan shown is a sample answer",
+      "Claude can add events to your Google Calendar and add a guest when you type her email; Google Calendar can email the guest an invite",
+      "In Manual (in the app: + › Permission › Manually approve) Claude asks before each change and you tap Allow once; in Auto it can add without asking unless an automated check flags the action as risky",
+      "If your wife's calendar is shared with your Google account, Claude can see it too (it searches only calendars you can access)",
+      "Not claimed: that Claude's split is fair or the best one; ChatGPT support; that Claude can read a calendar not shared with you"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-29",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched claude.com/docs/connectors/google/calendar (every plan incl. Free; connect from the Connectors directory, Connect, sign in to Google; + › Connectors to turn it on; add, change or delete events; Google Calendar can email guests; Permission mode Manual, under + on iOS/Android; Auto can change the calendar without asking and new conversations can start in Auto; Needs approval; Allow once; only calendars you can access), support 10166901 (all users; shared calendars you have access to; create events; manage attendees), support 11176164 (connectors on web, desktop and iOS/Android; connected on the web, available on mobile at next login; + toggle per chat) and claude.com/docs/connectors/interactive (app: + › Permission › Manually approve / Automatically approve). Fixes applied: the wife's email is now typed ('(type her email)' on screen, 'at i-type ang email niya' in the narration) since Claude can't know it; the Manually approve step moved before the add step (link scene narration, chip and caption) because the docs say to set it before asking for a change; app labels used (Permission › Manually approve); the tips card now warns that Auto may add without asking; worksIn/claims updated with the automated-check wording. Script check passes: Taglish question opener in narration and caption, ~50/50 Taglish, no digits in spoken text, 'claude dot ai', three actionable takeaways, comment question then And follow the diary., caption story 259 characters then the exact on-screen prompt; stress words checked safe (bantay, balik, hatian, basahin, muna, oras, umaga, bahay, beses, nagtanong, bawat, makikita, dalawa, doon, pa rin)."
+    }
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook+0.5", 0.4],
+    ["pop", "hook+0.8", 0.4],
+    ["pop", "hook+1.1", 0.4],
+    ["pop", "hook+1.4", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c1+2.2", 0.5],
+    ["pop", "hook.c1+2.2", 0.4],
+    ["whoosh", "link-0.15", 0.3],
+    ["pop", "link+0.2", 0.4],
+    ["pop", "link.c0+0.4", 0.4],
+    ["pop", "link.c0+2.6", 0.4],
+    ["pop", "link.c0+4.4", 0.4],
+    ["pop", "link.c1", 0.4],
+    ["pop", "link.c1+1.6", 0.4],
+    ["pop", "link.c1+2.4", 0.4],
+    ["pop", "link.c1+4.2", 0.4],
+    ["pop", "link.c1+5", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["key", "ask.c0+0.44", 0.45],
+    ["key", "ask.c0+0.51", 0.45],
+    ["key", "ask.c0+0.6", 0.45],
+    ["key", "ask.c0+0.75", 0.45],
+    ["key", "ask.c0+0.84", 0.45],
+    ["key", "ask.c0+0.93", 0.45],
+    ["key", "ask.c0+1.1", 0.45],
+    ["key", "ask.c0+1.19", 0.45],
+    ["key", "ask.c0+1.28", 0.45],
+    ["key", "ask.c0+1.44", 0.45],
+    ["key", "ask.c0+1.53", 0.45],
+    ["key", "ask.c0+1.6", 0.45],
+    ["key", "ask.c0+1.78", 0.45],
+    ["key", "ask.c0+1.87", 0.45],
+    ["key", "ask.c0+2.14", 0.45],
+    ["key", "ask.c0+2.22", 0.45],
+    ["key", "ask.c0+2.31", 0.45],
+    ["key", "ask.c0+2.48", 0.45],
+    ["key", "ask.c0+2.57", 0.45],
+    ["key", "ask.c0+2.65", 0.45],
+    ["key", "ask.c0+2.85", 0.45],
+    ["key", "ask.c0+2.94", 0.45],
+    ["key", "ask.c0+3.02", 0.45],
+    ["key", "ask.c0+3.2", 0.45],
+    ["key", "ask.c0+3.3", 0.45],
+    ["key", "ask.c0+3.39", 0.45],
+    ["key", "ask.c0+3.55", 0.45],
+    ["key", "ask.c0+3.83", 0.45],
+    ["key", "ask.c0+3.92", 0.45],
+    ["key", "ask.c0+4.01", 0.45],
+    ["key", "ask.c0+4.17", 0.45],
+    ["key", "ask.c0+4.25", 0.45],
+    ["key", "ask.c0+4.33", 0.45],
+    ["key", "ask.c0+4.5", 0.45],
+    ["key", "ask.c0+4.58", 0.45],
+    ["key", "ask.c0+4.67", 0.45],
+    ["key", "ask.c0+4.83", 0.45],
+    ["key", "ask.c0+4.91", 0.45],
+    ["key", "ask.c0+5.08", 0.45],
+    ["key", "ask.c0+5.17", 0.45],
+    ["key", "ask.c0+5.26", 0.45],
+    ["pop", "ask.c0+5.5", 0.4],
+    ["key", "ask.c0+5.64", 0.45],
+    ["key", "ask.c0+5.72", 0.45],
+    ["key", "ask.c0+5.83", 0.45],
+    ["key", "ask.c0+6.01", 0.45],
+    ["key", "ask.c0+6.1", 0.45],
+    ["key", "ask.c0+6.21", 0.45],
+    ["key", "ask.c0+6.38", 0.45],
+    ["key", "ask.c0+6.48", 0.45],
+    ["key", "ask.c0+6.58", 0.45],
+    ["key", "ask.c0+6.94", 0.45],
+    ["key", "ask.c0+7.02", 0.45],
+    ["key", "ask.c0+7.11", 0.45],
+    ["key", "ask.c0+7.29", 0.45],
+    ["key", "ask.c0+7.35", 0.45],
+    ["key", "ask.c0+7.44", 0.45],
+    ["key", "ask.c0+7.63", 0.45],
+    ["key", "ask.c0+7.71", 0.45],
+    ["key", "ask.c0+7.78", 0.45],
+    ["ding", "ask.c1", 0.3],
+    ["pop", "ask.c1+0.4", 0.4],
+    ["pop", "ask.c1+1", 0.4],
+    ["pop", "ask.c1+2.6", 0.4],
+    ["pop", "ask.c1+3", 0.4],
+    ["pop", "ask.c1+3.6", 0.4],
+    ["whoosh", "add-0.15", 0.3],
+    ["pop", "add+0.2", 0.4],
+    ["key", "add.c0+0.58", 0.45],
+    ["key", "add.c0+0.66", 0.45],
+    ["key", "add.c0+0.73", 0.45],
+    ["key", "add.c0+0.92", 0.45],
+    ["key", "add.c0+1.02", 0.45],
+    ["key", "add.c0+1.11", 0.45],
+    ["key", "add.c0+1.29", 0.45],
+    ["key", "add.c0+1.37", 0.45],
+    ["key", "add.c0+1.46", 0.45],
+    ["key", "add.c0+1.65", 0.45],
+    ["key", "add.c0+1.74", 0.45],
+    ["key", "add.c0+1.82", 0.45],
+    ["key", "add.c0+2.01", 0.45],
+    ["key", "add.c0+2.18", 0.45],
+    ["key", "add.c0+2.28", 0.45],
+    ["key", "add.c0+2.35", 0.45],
+    ["key", "add.c0+2.52", 0.45],
+    ["key", "add.c0+2.61", 0.45],
+    ["key", "add.c0+2.7", 0.45],
+    ["key", "add.c0+2.87", 0.45],
+    ["key", "add.c0+2.94", 0.45],
+    ["key", "add.c0+3.03", 0.45],
+    ["key", "add.c0+3.21", 0.45],
+    ["key", "add.c0+3.29", 0.45],
+    ["key", "add.c0+3.37", 0.45],
+    ["key", "add.c0+3.54", 0.45],
+    ["key", "add.c0+3.63", 0.45],
+    ["key", "add.c0+3.7", 0.45],
+    ["pop", "add.c0+4.4", 0.4],
+    ["pop", "add.c0+6.2", 0.4],
+    ["pop", "add.c1", 0.4],
+    ["plop", "add.c1+0.3", 0.35],
+    ["plop", "add.c1+0.65", 0.35],
+    ["plop", "add.c1+1", 0.35],
+    ["plop", "add.c1+1.35", 0.35],
+    ["ding", "add.c1+2", 0.3],
+    ["pop", "add.c1+2", 0.4],
+    ["whoosh", "tips-0.15", 0.3],
+    ["pop", "tips+0.2", 0.4],
+    ["pop", "tips.c0+0.6", 0.4],
+    ["pop", "tips.c1", 0.4],
+    ["pop", "tips.c1+0.3", 0.4],
+    ["pop", "tips.c1+3.6", 0.4],
+    ["pop", "tips.c1+4.6", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ]
+}

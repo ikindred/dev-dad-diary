@@ -95,6 +95,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "phxq", "phxapps", "phxalarm", "phxcards", "phxtips",
                "bshq", "bshask", "bshgrid", "bshnight", "bshtips",
                "wbdq", "wbdask", "wbdsort", "wbdtime", "wbdtips",
+               "gcdq", "gcdlink", "gcdask", "gcdadd", "gcdtips",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -696,6 +697,11 @@ REQUIRED = {
     "wbdsort": ["groups", "notes"],
     "wbdtime": ["ask", "days"],
     "wbdtips": ["head", "tips"],
+    "gcdq": ["head", "blocks"],
+    "gcdlink": ["steps", "app"],
+    "gcdask": ["lines", "plan"],
+    "gcdadd": ["ask", "events"],
+    "gcdtips": ["head", "tips"],
     "soloclick": ["line", "clicks"], "talkwave": ["name", "keys", "words"], "sheetsnap": ["title", "rows"],
     "calslide": ["days", "call", "block"], "circlehint": ["app", "menu", "target"], "holdup": ["card", "toast"],
     "usagejar": ["jar", "chips"],
@@ -861,6 +867,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "wbdask.lines": (1, 5), "wbdask.line": 46, "wbdask.card": 26, "wbdask.chips": (1, 4), "wbdask.chip": 30,
     "wbdsort.title": 24, "wbdsort.groups": (3, 3), "wbdsort.group": 12, "wbdsort.notes": (4, 7), "wbdsort.note": 16, "wbdsort.links": (0, 3), "wbdsort.rule": 30,
     "wbdtime.ask": 38, "wbdtime.days": (3, 3), "wbdtime.day": 8, "wbdtime.items": (1, 2), "wbdtime.item": 16, "wbdtime.gapAsk": 44, "wbdtime.gap": 18, "wbdtime.note": 34,
+    "gcdq.head": 30, "gcdq.day": 16, "gcdq.tag": 16, "gcdq.people": (2, 2), "gcdq.person": 8, "gcdq.meets": (0, 3), "gcdq.meet": 14, "gcdq.blocks": (2, 6), "gcdq.stamp": 18,
+    "gcdlink.url": 26, "gcdlink.steps": (3, 3), "gcdlink.step": 30, "gcdlink.app": 20, "gcdlink.chips": (0, 3), "gcdlink.chip": 26,
+    "gcdask.lines": (1, 5), "gcdask.line": 44, "gcdask.planHead": 24, "gcdask.plan": (2, 5), "gcdask.time": 12, "gcdask.note": 22, "gcdask.people": (2, 2), "gcdask.person": 8,
+    "gcdadd.ask": 44, "gcdadd.ask2": 44, "gcdadd.tool": 22, "gcdadd.day": 16, "gcdadd.events": (2, 6), "gcdadd.guest": 12, "gcdadd.people": (2, 2), "gcdadd.person": 8, "gcdadd.note": 40,
+    "gcdtips.head": 24, "gcdtips.tips": (3, 3), "gcdtips.icon": 4, "gcdtips.big": 14, "gcdtips.sub": 34, "gcdtips.warn": 44,
     "wbdtips.head": 24, "wbdtips.tips": (3, 3), "wbdtips.icon": 4, "wbdtips.big": 12, "wbdtips.sub": 34, "wbdtips.warn": 44,
     "bshtips.head": 24, "bshtips.tips": (3, 3), "bshtips.icon": 4, "bshtips.big": 12, "bshtips.sub": 34, "bshtips.warn": 44,
     "phxtips.head": 24, "phxtips.tips": (3, 3), "phxtips.icon": 4, "phxtips.big": 12, "phxtips.sub": 30, "phxtips.paths": (1, 2), "phxtips.path": 34,
@@ -5488,6 +5499,123 @@ def check_bshtips(scene, c):
     c.text(scene, "warn", "", LIMITS["bshtips.warn"], required=False)
 
 
+# ---------- AI Dad Hack #42 (ep142, back-to-work Monday: Kyra duty split around both parents' meetings with the Google Calendar connector, plan first, then events with misis as guest): gcdq, gcdlink, gcdask, gcdadd, gcdtips ----------
+GCD_FIRST, GCD_LAST = 8, 17  # the day grid runs 8 AM to 5 PM
+
+
+def _gcd_people(c, scene, kind):
+    if "people" in scene:
+        for i, p in enumerate(c.entries(scene, "people", "", LIMITS[f"{kind}.people"])):
+            if not is_text(p) or len(p) > LIMITS[f"{kind}.person"]:
+                c.error(f"people[{i}]", f"must be text up to {LIMITS[kind + '.person']} characters")
+
+
+def _gcd_span(c, node, path):
+    """from/to: hours on the 8-to-17 grid, in half hours, from before to."""
+    a, b = node.get("from"), node.get("to")
+    ok = all(is_number(v) and GCD_FIRST <= v <= GCD_LAST and (v * 2) == int(v * 2) for v in (a, b))
+    if not ok or a >= b:
+        c.error(f"{path}from", f"from/to must be hours {GCD_FIRST} to {GCD_LAST} in half hours, from before to (13.5 = 1:30 PM)")
+
+
+def _gcd_who(c, node, path):
+    w = node.get("who")
+    if not isinstance(w, int) or isinstance(w, bool) or w not in (0, 1):
+        c.error(f"{path}who", "must be 0 or 1 (which parent in people)")
+
+
+def _gcd_blocks(c, scene, key, kind):
+    blocks = c.entries(scene, key, "", LIMITS[f"{kind}.{key}"])
+    spans = []
+    for i, b in enumerate(blocks):
+        if not isinstance(b, dict):
+            c.error(f"{key}[{i}]", 'must be an object like {"who": 0, "from": 8, "to": 10}')
+            continue
+        _gcd_who(c, b, f"{key}[{i}].")
+        _gcd_span(c, b, f"{key}[{i}].")
+        if is_number(b.get("from")) and is_number(b.get("to")):
+            spans.append((b["from"], b["to"], i))
+    spans.sort()
+    for (a1, b1, i1), (a2, b2, i2) in zip(spans, spans[1:]):
+        if a2 < b1:
+            c.error(f"{key}[{i2}]", f"overlaps {key}[{i1}] (one lane, so blocks can't overlap)")
+    return blocks
+
+
+def check_gcdq(scene, c):
+    """The question hook with the result on screen: the head question; a Google-Calendar-style day (day, tag) on an
+    8 AM to 5 PM grid; meetings (meets: {"text", "from", "to"}) sit grey in the right lane; duty blocks (blocks: {"who": 0
+    or 1, "from", "to", "at"}) drop into the left lane in the two parents' colors (people, default Papa / Mama); an
+    optional stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["gcdq.head"])
+    c.text(scene, "day", "", LIMITS["gcdq.day"], required=False)
+    c.text(scene, "tag", "", LIMITS["gcdq.tag"], required=False)
+    _gcd_people(c, scene, "gcdq")
+    if "meets" in scene:
+        for i, m in enumerate(c.entries(scene, "meets", "", LIMITS["gcdq.meets"])):
+            if not isinstance(m, dict):
+                c.error(f"meets[{i}]", 'must be an object like {"text": "Client call", "from": 13, "to": 14}')
+                continue
+            c.text(m, "text", f"meets[{i}].", LIMITS["gcdq.meet"])
+            _gcd_span(c, m, f"meets[{i}].")
+    _gcd_blocks(c, scene, "blocks", "gcdq")
+    c.text(scene, "stamp", "", LIMITS["gcdq.stamp"], required=False)
+
+
+def check_gcdlink(scene, c):
+    """The one-time connect: a browser card (url) whose three numbered steps (steps) tick in turn; a Claude app panel
+    whose connector row (app) flips its switch on at toggleAt; optional chips (chips, 0 to 3)."""
+    c.text(scene, "url", "", LIMITS["gcdlink.url"], required=False)
+    _line_items(c, scene, "steps", LIMITS["gcdlink.steps"], LIMITS["gcdlink.step"])
+    c.text(scene, "app", "", LIMITS["gcdlink.app"])
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["gcdlink.chips"], LIMITS["gcdlink.chip"])
+
+
+def check_gcdask(scene, c):
+    """The prompt and the plan: a Claude composer whose prompt lines (lines, 1 to 5) type in turn, a send tap at sendAt;
+    then a reply card (planHead) whose plan rows (plan: {"time", "who": 0 or 1, "note", "at"}) land in turn, each
+    tagged with that parent (people, default Papa / Mama)."""
+    _line_items(c, scene, "lines", LIMITS["gcdask.lines"], LIMITS["gcdask.line"])
+    c.text(scene, "planHead", "", LIMITS["gcdask.planHead"], required=False)
+    _gcd_people(c, scene, "gcdask")
+    for i, r in enumerate(c.entries(scene, "plan", "", LIMITS["gcdask.plan"])):
+        if not isinstance(r, dict):
+            c.error(f"plan[{i}]", 'must be an object like {"time": "8–10 AM", "who": 1, "note": "habang may call ka"}')
+            continue
+        c.text(r, "time", f"plan[{i}].", LIMITS["gcdask.time"])
+        _gcd_who(c, r, f"plan[{i}].")
+        c.text(r, "note", f"plan[{i}].", LIMITS["gcdask.note"], required=False)
+
+
+def check_gcdadd(scene, c):
+    """The OK and the events: a chat bubble (ask, ask2 a second line) types; an approval card (tool) pops and Allow once
+    is tapped at allowAt; then the day grid (day) fills with events (events: {"who", "from", "to"}) dropping in 0.35 s
+    apart from addAt, each with a guest badge (guest); an optional note chip (note, noteAt)."""
+    c.text(scene, "ask", "", LIMITS["gcdadd.ask"])
+    c.text(scene, "ask2", "", LIMITS["gcdadd.ask2"], required=False)
+    c.text(scene, "tool", "", LIMITS["gcdadd.tool"], required=False)
+    c.text(scene, "day", "", LIMITS["gcdadd.day"], required=False)
+    c.text(scene, "guest", "", LIMITS["gcdadd.guest"], required=False)
+    _gcd_people(c, scene, "gcdadd")
+    _gcd_blocks(c, scene, "events", "gcdadd")
+    c.text(scene, "note", "", LIMITS["gcdadd.note"], required=False)
+
+
+def check_gcdtips(scene, c):
+    """Approve it yourself, shared calendars, check it: the head; exactly three tear-off calendar-page cards (tips:
+    {"icon", "big", "sub", "at"}) that flip down; an optional amber warning strip (warn, warnAt)."""
+    c.text(scene, "head", "", LIMITS["gcdtips.head"])
+    for i, item in enumerate(c.entries(scene, "tips", "", LIMITS["gcdtips.tips"])):
+        if not isinstance(item, dict):
+            c.error(f"tips[{i}]", 'must be an object like {"icon": "✋", "big": "Needs approval", "sub": "ikaw ang mag-a-approve"}')
+            continue
+        c.text(item, "icon", f"tips[{i}].", LIMITS["gcdtips.icon"])
+        c.text(item, "big", f"tips[{i}].", LIMITS["gcdtips.big"])
+        c.text(item, "sub", f"tips[{i}].", LIMITS["gcdtips.sub"], required=False)
+    c.text(scene, "warn", "", LIMITS["gcdtips.warn"], required=False)
+
+
 # ---------- AI Dad Hack #41 (ep141, post-Christmas house reset on a Claude whiteboard: dictate a brain dump, groups and arrows, a timeline, find the gap): wbdq, wbdask, wbdsort, wbdtime, wbdtips ----------
 def _wbd_items(c, node, key, path, limits, limit):
     for i, item in enumerate(c.entries(node, key, path, limits)):
@@ -8444,6 +8572,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "phxq": check_phxq, "phxapps": check_phxapps, "phxalarm": check_phxalarm, "phxcards": check_phxcards, "phxtips": check_phxtips,
           "bshq": check_bshq, "bshask": check_bshask, "bshgrid": check_bshgrid, "bshnight": check_bshnight, "bshtips": check_bshtips,
           "wbdq": check_wbdq, "wbdask": check_wbdask, "wbdsort": check_wbdsort, "wbdtime": check_wbdtime, "wbdtips": check_wbdtips,
+          "gcdq": check_gcdq, "gcdlink": check_gcdlink, "gcdask": check_gcdask, "gcdadd": check_gcdadd, "gcdtips": check_gcdtips,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
           "circlehint": check_circlehint, "holdup": check_holdup, "usagejar": check_usagejar,
