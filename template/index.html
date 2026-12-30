@@ -19703,7 +19703,7 @@ __AUDIO__
             '<circle cx="60" cy="60" r="50" fill="#eaf3fb"' + S(2) + '/>'
               + '<path d="M16 96 Q30 70 52 66 Q78 62 96 74 Q104 80 98 86 Q86 92 70 88 Q50 100 30 108 Z" fill="' + HD + '"' + S(1.8) + '/>'
               + tinyHand(62, 62, 2.2, IC, "lmw-th") + '<g class="lmw-fl">' + flake(30, 34, 10) + '</g>'
-              + '<text x="88" y="34" text-anchor="middle" font-family="Shantell Sans" font-size="11" font-weight="800" fill="#4f8cc9">cool</text>',
+              + '<text x="66" y="26" text-anchor="middle" font-family="Shantell Sans" font-size="11" font-weight="800" fill="#4f8cc9">cool</text>',
             '<path d="M8 104 H112 M14 50 V104 M106 50 V104 M14 50 H106" fill="none"' + S(2) + '/>' + [26, 38, 82, 94].map((x) => '<path d="M' + x + ' 50 V70" fill="none"' + S(1.2) + '/>').join("")
               + lyingBaby(60, 82, 0.95, "wow")
               + '<g class="lmw-p0">' + bonnet(60, 58, 1) + '</g>'
@@ -19748,9 +19748,9 @@ __AUDIO__
           const L = sc.end - t, n = sc.rows.length, ats = sc.rows.map((r, i) => itemAt(r, sc, t, i, n, 1.6, 0.6));
           if (sc.title) title(box, "lmf-ti", sc.title, t);
           box.insertAdjacentHTML("beforeend", '<svg class="lmf-art" viewBox="0 0 240 110">' + dadHold(100, 22, "lmf-hd")
-            + '<g class="lmf-x">' + xmark(146, 78, 5) + '</g><g class="lmf-ok"><circle class="lmf-rg" cx="118" cy="60" r="11" fill="none" stroke="' + CO + '" stroke-width="1.4" stroke-dasharray="3 2"/>' + check(146, 46, 6) + '</g>'
-            + '<text class="lmf-t1" x="156" y="81" text-anchor="start" font-family="Shantell Sans" font-size="8" font-weight="800" fill="' + RD + '">kamay: hindi sukatan</text>'
-            + '<text class="lmf-t2" x="156" y="49" text-anchor="start" font-family="Shantell Sans" font-size="8" font-weight="800" fill="' + TE + '">dibdib o batok: dito</text></svg>');
+            + '<g class="lmf-x">' + xmark(156, 78, 5) + '</g><g class="lmf-ok"><circle class="lmf-rg" cx="118" cy="60" r="11" fill="none" stroke="' + CO + '" stroke-width="1.4" stroke-dasharray="3 2"/>' + check(156, 46, 6) + '</g>'
+            + '<text class="lmf-t1" x="165" y="81" text-anchor="start" font-family="Shantell Sans" font-size="8" font-weight="800" fill="' + RD + '">kamay: hindi sukatan</text>'
+            + '<text class="lmf-t2" x="165" y="49" text-anchor="start" font-family="Shantell Sans" font-size="8" font-weight="800" fill="' + TE + '">dibdib o batok: dito</text></svg>');
           const art = part(box, "lmf-art"); tl.fromTo(art, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.1);
           const hd = art.querySelector(".lmf-hd"), x = art.querySelector(".lmf-x"), ok = art.querySelector(".lmf-ok"), t1 = art.querySelector(".lmf-t1"), t2 = art.querySelector(".lmf-t2");
           tl.set([x, ok, t1, t2], { opacity: 0 }, t); tl.set(hd, { x: 8, y: 9 }, t);
@@ -19772,7 +19772,7 @@ __AUDIO__
           const L = sc.end - t, st = t + (sc.stampAt ?? L * 0.5);
           const q = el("lms-ask", mk(sc.ask)); box.appendChild(q); enter(q, t + 0.05);
           const tag = (x, label, k) => '<g class="lms-t' + k + '">' + mitten(x, 54, 3, k ? "#d9efe5" : "#dcebf7")
-            + '<text x="' + x + '" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="800" fill="' + K + '">' + label + '</text><rect x="' + (x - 3) + '" y="14" width="6" height="12" rx="2" fill="' + AM + '"' + S(1.2) + '/></g>';
+            + '<text x="' + x + '" y="60" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="800" fill="' + K + '">' + label + '</text><rect x="' + (x - 3) + '" y="14" width="6" height="12" rx="2" fill="' + AM + '"' + S(1.2) + '/></g>';
           box.insertAdjacentHTML("beforeend", '<div class="lms-mid"><svg class="lms-ln" viewBox="0 0 240 106"><path d="M6 18 Q120 28 234 18" fill="none"' + S(1.6) + '/>' + tag(62, "MYTH", 0) + tag(178, "FACT", 1) + '</svg><div class="lms-st"><span></span></div></div>');
           const mid = box.lastChild, sv = mid.querySelector(".lms-ln"), g0 = mid.querySelector(".lms-t0"), g1 = mid.querySelector(".lms-t1");
           tl.fromTo(sv, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, t + 0.15);
