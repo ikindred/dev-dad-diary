@@ -62,6 +62,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "iriq", "iripov", "iriwhy", "iritest", "iriweek", "irihelp", "iritier", "irirefs", "iricard",
                "sldq", "sldpov", "sldage", "sldsigns", "sldvs", "sldfirst", "sldtier", "sldrefs", "sldcard",
                "dprq", "dprpov", "dprwhy", "dprsteps", "dprskip", "dprtier", "dprrefs", "dprcard",
+               "kstq", "kstpov", "kstarms", "kstrear", "kstfit", "kstride", "ksttier", "kstrefs", "kstcard",
                "balq", "balpov", "balname", "balvs", "balyear", "balother", "baltier", "balrefs", "balcard",
                "cluq", "clupov", "cluwhat", "clumilk", "clusign", "cluhelp", "clutier", "clurefs", "clucard",
                "ngitiq", "ngitipov", "ngititwo", "ngitiplay", "ngiticheck", "ngitikorek", "ngititier", "ngitirefs", "ngiticard",
@@ -468,6 +469,15 @@ REQUIRED = {
     "sldtier": ["groups"],
     "sldrefs": ["refs", "checked"],
     "sldcard": ["tag", "lines"],
+    "kstq": ["big", "ask"],
+    "kstpov": ["name"],
+    "kstarms": ["no", "yes", "stat"],
+    "kstrear": ["rows"],
+    "kstfit": ["rows"],
+    "kstride": ["rows"],
+    "ksttier": ["groups"],
+    "kstrefs": ["refs", "checked"],
+    "kstcard": ["tag", "lines"],
     "dprq": ["big", "ask"],
     "dprpov": ["name"],
     "dprwhy": ["rows"],
@@ -1276,6 +1286,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sldtier.title": 30, "sldtier.groups": (1, 3), "sldtier.label": 22, "sldtier.rows": (1, 3), "sldtier.text": 30, "sldtier.src": 46,
     "sldrefs.headline": 30, "sldrefs.refs": (1, 4), "sldrefs.name": 18, "sldrefs.sub": 20, "sldrefs.chip": 28,
     "sldcard.tag": 20, "sldcard.lines": (1, 3), "sldcard.line": 52,
+    "kstq.tag": 16, "kstq.big": 9, "kstq.ask": 26, "kstq.chip": 30,
+    "kstpov.name": 12, "kstpov.chip": 30, "kstpov.stop": 28,
+    "kstarms.title": 26, "kstarms.no": 18, "kstarms.yes": 18, "kstarms.stat": 8, "kstarms.statNote": 28, "kstarms.src": 40,
+    "kstrear.title": 26, "kstrear.rows": (1, 4), "kstrear.text": 32, "kstrear.src": 40,
+    "kstfit.title": 28, "kstfit.rows": (1, 4), "kstfit.text": 26, "kstfit.src": 40,
+    "kstride.title": 26, "kstride.rows": (1, 5), "kstride.text": 30, "kstride.src": 40,
+    "ksttier.title": 30, "ksttier.groups": (1, 3), "ksttier.label": 22, "ksttier.rows": (1, 3), "ksttier.text": 34, "ksttier.src": 46,
+    "kstrefs.headline": 30, "kstrefs.refs": (1, 4), "kstrefs.name": 18, "kstrefs.sub": 20, "kstrefs.chip": 28,
+    "kstcard.tag": 20, "kstcard.lines": (1, 3), "kstcard.line": 52,
     "dprq.tag": 16, "dprq.big": 8, "dprq.ask": 26, "dprq.chip": 30,
     "dprpov.name": 12, "dprpov.chip": 30, "dprpov.stop": 28,
     "dprwhy.title": 26, "dprwhy.rows": (1, 4), "dprwhy.text": 32, "dprwhy.src": 40,
@@ -7632,6 +7651,87 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #46 (ep246, car seat rules / kandong sa taxi): kstq, kstpov, kstarms, kstrear, kstfit, kstride, ksttier, kstrefs, kstcard ----------
+KSTREAR_ICONS = ("rear", "limit", "back", "airbag")
+KSTFIT_ICONS = ("pinch", "clip", "thin", "pad")
+KSTRIDE_ICONS = ("nap", "adult", "clock", "crib", "alone")
+KSTTIER_ICONS = ("slump", "used", "crash", "preemie")
+
+
+def check_kstq(scene, c):
+    """Question hook: a tag, a big coral word, a line under it; a side-view taxi drives in place (wheels spin, road dashes slide) with a rear-facing infant seat in the back window holding the whole baby girl (bow); a chip at chipAt."""
+    _ka_texts(scene, c, "kstq", ("tag", "chip"))
+    c.text(scene, "big", "", LIMITS["kstq.big"])
+    c.text(scene, "ask", "", LIMITS["kstq.ask"])
+
+
+def check_kstpov(scene, c):
+    """The dad moment: inside a taxi seen from the side (window, street lights sliding past); the dad (man, worried) in the back seat holds the whole baby girl (bow) on his lap; lola (a woman, gray bun, glasses) beside him points; a name tag; lola's chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["kstpov.name"])
+    _ka_texts(scene, c, "kstpov", ("chip", "stop"))
+
+
+def check_kstarms(scene, c):
+    """Why not on a lap: two panels side by side, adult arms holding a baby (an X stamps at noAt) and the baby girl (bow) buckled in a rear-facing seat (a check pops at yesAt); a big stat counts in at statAt with a shield, its note at statNoteAt; a source line."""
+    _ka_texts(scene, c, "kstarms", ("title", "statNote", "src"))
+    for k in ("no", "yes", "stat"):
+        c.text(scene, k, "", LIMITS["kstarms." + k])
+
+
+def check_kstrear(scene, c):
+    """Where and how: a top-down car with the rear-facing seat in the middle of the back row (an arrow shows it faces the back), the front airbag crossed out; rows with icons (rear, limit, back, airbag) at their beats, each lights its spot on the car; a source line."""
+    _ka_texts(scene, c, "kstrear", ("title", "src"))
+    _tq_rows(scene, c, "rows", "kstrear", icons=KSTREAR_ICONS)
+
+
+def check_kstfit(scene, c):
+    """Fit check: a big close-up of the whole baby girl (bow) buckled in her seat, two fingers pinch at the strap; checklist cards (pinch, clip, thin, pad) tick in at their beats and the matching part of the seat glows; a source line."""
+    _ka_texts(scene, c, "kstfit", ("title", "src"))
+    _tq_rows(scene, c, "rows", "kstfit", icons=KSTFIT_ICONS)
+
+
+def check_kstride(scene, c):
+    """On the road: a little car drives along a road from the hospital to a house with a crib, the baby girl (bow) asleep in the window; stop cards (nap, adult, clock, crib, alone) pop in at their beats along a dotted timeline; a source line."""
+    _ka_texts(scene, c, "kstride", ("title", "src"))
+    _tq_rows(scene, c, "rows", "kstride", icons=KSTRIDE_ICONS)
+
+
+def check_ksttier(scene, c):
+    """What to watch: one to three cards with a band (now amber, stop red, talk teal) carrying a little car seat, rows with a round icon badge (slump, used, crash, preemie) that bobs; a source line under the title."""
+    _ka_texts(scene, c, "ksttier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["ksttier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["ksttier.label"])
+        if g.get("tone") not in ("talk", "now", "stop"):
+            c.error(f"groups[{i}].tone", "must be talk, now or stop")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["ksttier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in KSTTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(KSTTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["ksttier.text"])
+
+
+def check_kstrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a steering-wheel badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "kstrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["kstrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "CDC", "sub": "cdc.gov", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["kstrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["kstrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_kstcard(scene, c):
+    """The closing teal card; under it mom (a woman) and dad (a man) walk home from a parked car, the dad carrying the baby girl (bow) in her infant carrier; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["kstcard.tag"])
+    _items(scene, c, "lines", LIMITS["kstcard.lines"], LIMITS["kstcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #44 (ep244, diaper rash): dprq, dprpov, dprwhy, dprsteps, dprskip, dprtier, dprrefs, dprcard ----------
 DPRWHY_ICONS = ("wet", "rub", "wipe", "soap")
 DPRSKIP_ICONS = ("talc", "soap", "cover", "tight")
@@ -8781,6 +8881,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "kstq": check_kstq, "kstpov": check_kstpov, "kstarms": check_kstarms, "kstrear": check_kstrear, "kstfit": check_kstfit, "kstride": check_kstride, "ksttier": check_ksttier, "kstrefs": check_kstrefs, "kstcard": check_kstcard,
           "dprq": check_dprq, "dprpov": check_dprpov, "dprwhy": check_dprwhy, "dprsteps": check_dprsteps, "dprskip": check_dprskip, "dprtier": check_dprtier, "dprrefs": check_dprrefs, "dprcard": check_dprcard,
           "sldq": check_sldq, "sldpov": check_sldpov, "sldage": check_sldage, "sldsigns": check_sldsigns, "sldvs": check_sldvs, "sldfirst": check_sldfirst, "sldtier": check_sldtier, "sldrefs": check_sldrefs, "sldcard": check_sldcard,
           "balq": check_balq, "balpov": check_balpov, "balname": check_balname, "balvs": check_balvs, "balyear": check_balyear, "balother": check_balother, "baltier": check_baltier, "balrefs": check_balrefs, "balcard": check_balcard,

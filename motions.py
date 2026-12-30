@@ -1591,6 +1591,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #46 (ep246, car seat rules): kstq, kstpov, kstarms, kstrear, kstfit, kstride, ksttier, kstrefs, kstcard ----
+    # kstq: the taxi's wheels spin and the road dashes slide: idle loops (no sound)
+    "kstq": [],
+    # kstpov: street lights slide past the window and the taxi rocks: idle loops (no sound)
+    "kstpov": [],
+    # kstarms: the stat counts up from statAt for 0.9 s in 8 steps (BUILD.kstarms); the X and check land on beats
+    "kstarms": [M("countup", "stat", lambda s, L: (num(s, "statAt", L * 0.6), num(s, "statAt", L * 0.6) + 0.9, 8))],
+    # kstrear: the rows and car spots light on the row beats (beats carry the sound)
+    "kstrear": [],
+    # kstfit: the cards tick on the row beats; the fingers' pinch is an idle loop
+    "kstfit": [],
+    # kstride: the dotted road draws itself from 0.3 s to 1.5 s (BUILD.kstride); the car bobs: an idle loop
+    "kstride": [M("draw", "road", lambda s, L: (0.3, min(L, 1.5)))],
+    "ksttier": [],
+    "kstrefs": [],
+    # kstcard: hearts float up from 1.2 s, every 1.6 s (BUILD.kstcard)
+    "kstcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #44 (ep244, diaper rash): dprq, dprpov, dprwhy, dprsteps, dprskip, dprtier, dprrefs, dprcard ----
     # dprq: the patches glow and the baby kicks: idle loops (no sound)
     "dprq": [],

@@ -639,6 +639,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
+| ep246 (Dad Lesson #46, car seat rules / kandong lang sa taxi?) | `kstq`, `kstpov`, `kstarms`, `kstrear`, `kstfit`, `kstride`, `ksttier`, `kstrefs`, `kstcard` |
 | ep244 (Dad Lesson #44, diaper rash / namumula ang pwet) | `dprq`, `dprpov`, `dprwhy`, `dprsteps`, `dprskip`, `dprtier`, `dprrefs`, `dprcard` |
 | ep243 (Dad Lesson #43, starting solids / signs of readiness) | `sldq`, `sldpov`, `sldage`, `sldsigns`, `sldvs`, `sldfirst`, `sldtier`, `sldrefs`, `sldcard` |
 | ep241 (Dad Lesson #41, birthmarks / Mongolian spot o pasa) | `balq`, `balpov`, `balname`, `balvs`, `balyear`, `balother`, `baltier`, `balrefs`, `balcard` |
@@ -7096,6 +7097,121 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep246 components -->
+#### `kstq`: question hook: a tag, a big coral word, a line under it; a side-view taxi drives in place with a rear-facing carrier (the baby girl, bow, asleep) in the back window; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `big` | Up to 9. |
+| `ask` | Up to 26. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "kstq", "tag": "CAR SEAT", "big": "Kandong?", "ask": "sa taxi o Grab, *okay ba?*", "chip": "AAP: never sa braso ng adult", "chipAt": "c1", "captions": ["Kandong lang si baby sa taxi o Grab. Okay lang ba?", "Sabi ng AAP: never dapat sumakay si baby sa braso ng adult."]}
+```
+
+#### `kstpov`: the dad moment: inside a taxi, street lights slide past the window; the worried dad (man) holds the whole baby girl (bow) on his lap, lola (a woman, gray bun, glasses) points; a name tag; lola's chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 30. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "kstpov", "name": "Kyra", "chip": "Lola: \"Kandong mo na lang!\"", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": ["Pauwi kami ni Kyra galing checkup, taxi lang ang nakuha namin.", "Sabi ni Lola: \"Kandong mo na lang, malapit lang naman.\"", "Pero safe ba talaga? Kaya nag-research ako."]}
+```
+
+#### `kstarms`: why not on a lap: an adult-arms panel (an X stamps at noAt) beside a rear-facing car seat panel (a check pops at yesAt); a shield and a stat that counts up for 0.9 s from statAt; a note at statNoteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `no` / `noAt` | Up to 18. |
+| `yes` / `yesAt` | Up to 18. |
+| `stat` / `statAt` | Up to 8. |
+| `statNote` / `statNoteAt` | Up to 28. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "kstarms", "title": "Bakit hindi *kandong?*", "no": "Braso ng adult", "noAt": "c0+0.5", "yes": "Car seat", "yesAt": "c1", "stat": "71-82%", "statAt": "c2", "statNote": "mas mababang injury risk", "statNoteAt": "c3", "src": "AAP · CDC (vs seat belt lang)", "captions": ["Bakit hindi puwede ang kandong?", "Ayon sa AAP, ang car seat ang pumipigil sa injury, basta tama ang gamit.", "Sabi ng CDC, binabawasan nito ang injury risk sa crash", "ng seventy-one to eighty-two percent, kumpara sa seat belt lang."]}
+```
+
+#### `kstrear`: where and how: a top-down car with the rear-facing seat in the middle of the back row; rows (`rear`, `limit`, `back`, `airbag`) slide in at their beats and each lights its spot on the car (arrow, MAX tag, back row, crossed-out airbag); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 4 items, text up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "where", "type": "kstrear", "title": "Saan at *paano?*", "rows": [{"icon": "rear", "text": "Rear-facing, nakaharap sa likod", "at": "c0+0.8"}, {"icon": "limit", "text": "Hanggang sa limit ng car seat", "at": "c1"}, {"icon": "back", "text": "Back seat, gitna kung puwede", "at": "c2"}, {"icon": "airbag", "text": "Never sa harap ng airbag", "at": "c3"}], "src": "AAP · CDC · NHS", "captions": ["Saan at paano? Rear-facing, nakaharap sa likod, mula sa unang uwi.", "Rear-facing hangga't kasya pa siya sa limit ng car seat niya.", "Ilagay sa back seat, at sa gitna kung puwede.", "At never sa front seat na may airbag. Puwede itong makasakit sa bata."]}
+```
+
+#### `kstfit`: fit check: a front close-up of the whole baby girl (bow) buckled in her seat, two fingers pinch the strap; checklist cards (`pinch`, `clip`, `thin`, `pad`) pop in at their beats and light the matching part; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28. |
+| `rows` | 1 to 4 items, text up to 26. |
+| `src` | Up to 40. |
+
+```json
+{"id": "fit", "type": "kstfit", "title": "Fit check, *bago umandar*", "rows": [{"icon": "pinch", "text": "Pinch test sa strap", "at": "c1"}, {"icon": "clip", "text": "Chest clip, sa kili-kili", "at": "c2"}, {"icon": "thin", "text": "Manipis na damit lang", "at": "c3"}, {"icon": "pad", "text": "Walang dagdag na padding", "at": "c4"}], "src": "AAP HealthyChildren.org", "captions": ["Bago umandar, gawin ang fit check.", "Pinch test: sa balikat, wala kang dapat maipit na luwag sa strap.", "Ang chest clip, nasa gitna ng dibdib, kapantay ng kili-kili niya.", "Walang makapal na damit sa ilalim ng strap.", "At walang dagdag na padding na hindi kasama ng car seat."]}
+```
+
+#### `kstride`: on the road: a dotted road draws itself from 0.3 s to 1.5 s from a hospital to a house with a crib, a taxi with the sleeping baby girl drives along it; rows (`nap`, `adult`, `clock`, `crib`, `alone`) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 5 items, text up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "ride", "type": "kstride", "title": "Sa *biyahe*", "rows": [{"icon": "nap", "text": "Tulog habang umaandar: okay", "at": "c0+0.6"}, {"icon": "adult", "text": "May adult sa tabi niya", "at": "c1"}, {"icon": "clock", "text": "Break kada two hours", "at": "c2"}, {"icon": "crib", "text": "Pagdating, sa crib o bassinet", "at": "c3"}, {"icon": "alone", "text": "Never mag-isa sa kotse", "at": "c4"}], "src": "AAP HealthyChildren.org", "captions": ["Puwede siyang makatulog sa biyahe, basta tama ang install.", "Mas okay kung may adult sa tabi niya sa back seat.", "Sa mahabang biyahe, mag-break about every two hours.", "Pagdating, ilipat sa crib o bassinet. Hindi safe matulog sa car seat doon.", "At never siyang iwan mag-isa sa kotse, kahit isang minuto."]}
+```
+
+#### `ksttier`: what to watch: one to three cards with a band (`now` amber, `stop` red, `talk` teal) carrying a little car seat; rows with a round icon badge (`slump`, `used`, `crash`, `preemie`) that bobs; a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1 to 3 items, text up to 34. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "ksttier", "title": "Ano'ng *bantayan?*", "groups": [{"label": "AYUSIN AGAD", "tone": "now", "at": "c1", "rows": [{"icon": "slump", "text": "Ulo sa dibdib? Ayusin ang anggulo", "at": "c1+0.4"}]}, {"label": "HUWAG GAMITIN", "tone": "stop", "at": "c3", "rows": [{"icon": "used", "text": "Second-hand, di alam ang history", "at": "c3+0.4"}, {"icon": "crash", "text": "Galing na sa crash", "at": "c3+2"}]}, {"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c4", "rows": [{"icon": "preemie", "text": "Preemie? Car seat check muna", "at": "c4+0.4"}]}], "src": "AAP · NHS", "captions": ["Ano'ng dapat bantayan?", "Nakayuko ang ulo hanggang dibdib? Puwedeng mabara ang hinga.", "Ayusin ang anggulo ng car seat, ayon sa instructions nito.", "Huwag gumamit ng second-hand na di alam ang history, o galing sa crash.", "Preemie si baby? Kausapin si pedia tungkol sa car seat check bago umuwi."]}
+```
+
+#### `kstrefs`: the sources: a headline, a checked tag, cards slide in at their beats with a steering-wheel badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | See example. |
+| `refs` | 1 to 4 items, text up to 18. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "kstrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "CDC", "sub": "cdc.gov", "at": "c1+0.4"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, CDC at NHS.", "Links nasa description."]}
+```
+
+#### `kstcard`: the closing teal card; under it a parked taxi, mom (a woman) and dad (a man) walking home, the dad carrying the baby girl (bow) in her carrier; hearts float up from 1.2 s, every 1.6 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 items, text up to 52. |
+
+```json
+{"id": "pedia", "type": "kstcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep246 components -->
 
 <!-- ep244 components -->
 #### `dprq`: bold-number hook: a tag, a big number, a line under it; the whole baby girl (bow) lying on a changing mat, two pink patches on her diaper glow, her legs kick; a chip at chipAt (Dad Lessons)
