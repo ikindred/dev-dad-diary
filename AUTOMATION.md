@@ -109,6 +109,13 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
    `python3 scripts/frames.py epNNN` and look at every frame (nothing overlapping, cut off, empty or unreadable;
    emoji render; captions readable). `frames.py` also fails on spacing: content overlapping the caption box or
    reaching into the bottom guard (y > 1660, under the platforms' username and comment bar). Fix and re-check.
+   **Quality check before every upload (every series; Kindred, 2026-12-30):** right animation, text properly positioned,
+   nothing overlapping. `frames.py` samples every scene about every 0.8 s and fails on labels crossing a shape's outline,
+   overlapping texts and parts that spin around the wrong point. Open every `out/frames/qc-sheet-N.png` too and look at
+   each frame: wheels and limbs attached, labels inside or clear of their shapes, text not touching a headline or an
+   outline. The end-of-scene frames alone are not enough (ep245's mitten labels and ep246's wheels were wrong mid-scene).
+   Any fault = fix and run it again. Never push an episode that has not passed. Write **Quality check:** (what was
+   looked at, what was fixed) in the brief.
 9. **Ship:** add a line to `state/topics.md` (and mark the row `done epNNN` in `state/queue.md` if it came from there), commit everything (author Claude, with the session trailer), and push
    to `main`. The push starts the build; nothing else is needed.
 10. **Report** (final message of the run): episode id, title, the hack in one line, where it works, and the review
