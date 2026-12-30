@@ -4,10 +4,25 @@
       "id": "2c5cf7fcce0b49cfb136ccc5ae35763a",
       "dueAt": "2026-12-30T10:10:00Z",
       "via": "upload-post"
+    },
+    "facebook": {
+      "id": "1fa44e7633a54e60a17dfa600b62ed91",
+      "dueAt": "2026-12-30T08:09:09Z",
+      "via": "upload-post"
+    },
+    "instagram": {
+      "id": "9dd35ba33a7c4229bfa6fbb8031cbd9d",
+      "dueAt": "2026-12-30T08:09:26Z",
+      "via": "upload-post"
+    },
+    "tiktok": {
+      "id": "5847341c04b44cc39a48d0837be21627",
+      "dueAt": "2026-12-30T08:11:46Z",
+      "via": "upload-post"
     }
   },
   "storage_path": "ep246/ep246-r2.mp4",
-  "uploaded_at": "2026-12-30T07:46:27+00:00",
+  "uploaded_at": "2026-12-30T08:09:08+00:00",
   "deleted_at": null,
   "delete_after": "2027-01-02T10:10:00Z",
   "thumbnail_path": "ep246/ep246-thumbnail.jpg",
