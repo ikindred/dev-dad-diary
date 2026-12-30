@@ -679,6 +679,69 @@ def test_scheduled_upload_post_stores_job_ids_per_network_and_names_the_publishe
     assert "youtube: Fri Dec 4, 6:00 PM (upload-post)" in sent[0] and "YouTube stays manual" not in sent[0]
 
 
+def story_world(rejects=()):
+    world = World(env={"PUBLISH_ROUTES": "facebook=upload-post,instagram=upload-post,tiktok=upload-post", **UP}, rejects=rejects)
+    (world.root / "ep01-story.mp4").write_bytes(b"story")
+    return world
+
+
+def story_posts(world):
+    bodies = [json.loads(b) for m, u, b in world.requests if m == "POST" and u == f"{publish.UPLOAD_POST_API}/upload"]
+    return [b for b in bodies if b["external_id"].endswith("-story")], [b for b in bodies if not b["external_id"].endswith("-story")]
+
+
+def test_stories_follow_the_reels_on_instagram_and_facebook_only_and_never_twice():
+    world = story_world()
+    try:
+        assert publish.publish("ep01", world.video, publish.NOW) == 0
+        stories, reels = story_posts(world)
+        state, sent = world.state(), world.sent[0]
+        publish.publish("ep01", world.video, publish.NOW)
+        again, _ = story_posts(world)
+    finally:
+        world.close()
+    assert len(reels) == 3 and [s["platform"] for s in stories] == [["instagram"], ["facebook"]]
+    assert stories[0]["media_type"] == "STORIES" and stories[1]["facebook_media_type"] == "STORIES"
+    assert all(s["video"].endswith("/ep01/ep01-story.mp4") for s in stories) and len(again) == 2
+    assert set(state["stories"]) == {"instagram", "facebook"} and set(state["posts"]) == {"facebook", "instagram", "tiktok"}
+    assert "Instagram Story posted" in sent and "Facebook Story posted" in sent
+
+
+def test_a_failed_story_is_a_note_not_a_failed_publish():
+    world = story_world()
+    real = publish.upload_post
+    def flaky(*args, story=False, **kw):
+        if story:
+            raise RuntimeError("upload-post: too long")
+        return real(*args, **kw)
+    publish.upload_post = flaky
+    try:
+        code, state, sent = publish.publish("ep01", world.video, publish.NOW), world.state(), world.sent[0]
+    finally:
+        publish.upload_post = real
+        world.close()
+    assert code == 0 and "stories" not in state and "Instagram Story failed" in sent
+
+
+def test_scheduled_stories_come_ten_minutes_later_and_can_be_turned_off():
+    world = story_world()
+    try:
+        publish.publish("ep01", world.video, "2026-12-10 18:30")
+        stories, reels = story_posts(world)
+    finally:
+        world.close()
+    assert reels[0]["scheduled_date"] == "2026-12-10T10:30:00Z" and stories[0]["scheduled_date"] == "2026-12-10T10:40:00Z"
+    world = story_world()
+    os.environ["STORIES"] = "false"
+    try:
+        publish.publish("ep01", world.video, publish.NOW)
+        off, _ = story_posts(world)
+    finally:
+        del os.environ["STORIES"]
+        world.close()
+    assert off == []
+
+
 def test_now_on_upload_post_is_async_and_polled_until_done():
     world = World(env={"PUBLISH_ROUTES": "youtube=upload-post", **UP},
                   status_replies=[{"status": "processing"}, {"status": "completed"}])

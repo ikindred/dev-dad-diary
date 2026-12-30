@@ -15,7 +15,7 @@ Needs SUPABASE_URL, SUPABASE_SERVICE_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, 
                when an organization has several channels per network).
   upload-post  UPLOAD_POST_API_KEY, UPLOAD_POST_USER (profile name, default "default"). Optional: FACEBOOK_PAGE_ID,
                YOUTUBE_PRIVACY (public, unlisted or private; default public), TIKTOK_AIGC and YOUTUBE_SYNTHETIC
-               (true/false, default false: the AI-content labels).
+               (true/false, default false: the AI-content labels), STORIES (false = no Instagram / Facebook Stories).
 
 When to post:
   no --when   the recommended slot per network from schedule.json: next free slot, weekends skipped, one post per
@@ -58,6 +58,8 @@ BUCKET = "ddd-videos"
 RETENTION_DAYS = 3  # counted from the last scheduled post, never from approval
 NOW = "now"
 PUBLISHERS = ("buffer", "upload-post")
+STORY_SERVICES = ("instagram", "facebook")  # TikTok has no Story option in Upload-Post; YouTube ended Stories in 2023
+STORY_DELAY = timedelta(minutes=10)  # a scheduled Story follows its Reel
 DEFAULT_ROUTES = "facebook=buffer,instagram=buffer,tiktok=buffer"
 BUFFER_SERVICES = ("facebook", "instagram", "tiktok")
 YOUTUBE_PRIVACY = ("public", "unlisted", "private")
@@ -367,14 +369,24 @@ def upload_post_fields(service, episode, settings, thumb_url):
     return {**fields, "facebook_page_id": settings["page_id"]} if settings["page_id"] else fields
 
 
-def upload_post(service, ep, episode, video_url, thumb_url, when, settings):
+def story_fields(service, episode, settings):
+    """Stories show no caption, so the text is only the title Upload-Post keeps in its history."""
+    if service == "instagram":
+        return {"title": episode["title"], "media_type": "STORIES"}
+    page = {"facebook_page_id": settings["page_id"]} if settings["page_id"] else {}
+    return {"title": episode["title"], "facebook_media_type": "STORIES", **page}
+
+
+def upload_post(service, ep, episode, video_url, thumb_url, when, settings, story=False):
     """One network, one request: scheduled at `when` (UTC datetime) or posted now. -> {"id", "dueAt", "via", ...}."""
+    tag = f"{ep}-{service}-story" if story else f"{ep}-{service}"
+    fields = story_fields(service, episode, settings) if story else upload_post_fields(service, episode, settings, thumb_url)
     timing = {"async_upload": True} if when == NOW else {"scheduled_date": schedule.iso(when)}
-    body = {"user": settings["user"], "platform": [service], "video": video_url, "external_id": f"{ep}-{service}",
-            **upload_post_fields(service, episode, settings, thumb_url), **timing}
+    body = {"user": settings["user"], "platform": [service], "video": video_url, "external_id": tag,
+            **fields, **timing}
     headers = upload_post_headers(settings, "application/json")
     if when != NOW:  # a retried request (timeout, crash before state is saved) replays the first job, not a new one
-        headers = {**headers, "Idempotency-Key": f"{ep}-{service}-{timing['scheduled_date']}"}
+        headers = {**headers, "Idempotency-Key": f"{tag}-{timing['scheduled_date']}"}
     _, raw = http("POST", f"{UPLOAD_POST_API}/upload", headers, json.dumps(body, ensure_ascii=False).encode(), 120)
     reply = upload_post_json(raw)
     job = reply.get("job_id") if when != NOW else reply.get("request_id")
@@ -525,6 +537,32 @@ def upload_thumbnail(ep, video, state):
     return save_state(ep, {**state, "thumbnail_path": object_path}), url
 
 
+def post_stories(ep, episode, video, state, plan, routes, settings):
+    """After the Reel is up, post epNN-story.mp4 (next to the mp4) as a Story on Instagram and Facebook. Extra reach only:
+    a failure is a note, never a failed publish. STORIES=false turns it off. -> (state, notes)."""
+    clip = Path(video).with_name(f"{ep}-story.mp4")
+    done = state.get("stories", {})
+    todo = [s for s in STORY_SERVICES if s in plan and s in state["posts"] and s not in done and routes[s] == "upload-post"]
+    if not todo or not clip.exists() or os.environ.get("STORIES", "").strip().lower() == "false":
+        return state, []
+    notes, object_path = [], f"{ep}/{ep}-story.mp4"
+    try:
+        url = upload_file(clip, object_path)
+    except RuntimeError as err:
+        return state, [f"no Stories (upload failed: {err})"]
+    state = save_state(ep, {**state, "story_path": object_path})
+    for service in todo:
+        when = NOW if plan[service] == NOW else plan[service] + STORY_DELAY
+        try:
+            post = upload_post(service, ep, episode, url, None, when, settings, story=True)
+        except RuntimeError as err:
+            notes.append(f"{service.capitalize()} Story failed: {err}")
+            continue
+        state = save_state(ep, {**state, "stories": {**state.get("stories", {}), service: post}})
+        notes.append(f"{service.capitalize()} Story " + ("scheduled" if when != NOW else "still processing" if post.get("status") else "posted"))
+    return state, notes
+
+
 def publish(ep, video, when=None):
     """-> exit code: 0 when every network has a post, 1 when some failed. `when`: None, "now" or "YYYY-MM-DD HH:mm"."""
     chat = os.environ["TELEGRAM_CHAT_ID"].strip()
@@ -577,6 +615,8 @@ def publish(ep, video, when=None):
     postable = {service: moment for service, moment in plan.items() if service not in problems}
     state, post_failures = post_everywhere(ep, state, postable, post_to, booked)
     failures = {**problems, **post_failures}
+    state, story_notes = post_stories(ep, episode, video, state, postable, routes, config.get("upload_post"))
+    notes = [*notes, *story_notes]
     poll.reply(chat, summary(ep, state, failures, rules, notes, routes))
     return 1 if failures else 0
 
@@ -593,7 +633,7 @@ def cleanup(days=RETENTION_DAYS):
         if now() < due:
             continue
         try:
-            delete_objects([state[key] for key in ("storage_path", "thumbnail_path") if state.get(key)])
+            delete_objects([state[key] for key in ("storage_path", "thumbnail_path", "story_path") if state.get(key)])
         except RuntimeError as err:
             errors[ep] = str(err)
             continue

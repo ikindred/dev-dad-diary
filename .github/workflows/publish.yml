@@ -43,6 +43,7 @@ jobs:
       FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }} # optional repository variable
       YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }} # optional: public (default), unlisted, private
       TIKTOK_AIGC: ${{ vars.TIKTOK_AIGC }} # optional: true/false, default false
+      STORIES: ${{ vars.STORIES }} # optional: false turns off the Instagram and Facebook Stories
       YOUTUBE_SYNTHETIC: ${{ vars.YOUTUBE_SYNTHETIC }} # optional: true/false, default false
     steps:
       - name: Check inputs

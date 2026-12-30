@@ -53,6 +53,7 @@ import scenes as scene_types
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "template"
+STORY_MAX_CUT, STORY_CARD = 25, 3.5  # seconds of episode in the Story teaser, then the end card
 HYPERFRAMES = "hyperframes@0.10.10"  # pinned so re-renders stay identical
 EPISODE_ID = r"ep\d{2,}|_[a-z][a-z0-9]*"  # epNN is published; _name (e.g. _demo) is a local-only scratch episode
 # Play length per SFX cue (seconds), as tuned in the ep01 template; tails past this are cut.
@@ -1226,6 +1227,29 @@ def loudnorm(source, target):
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", target])
 
 
+def story_cut(ep):
+    """Where the Story teaser stops: the last scene boundary within STORY_MAX_CUT seconds, so it ends on a finished
+    sentence and before the answer. None when no scene ends in time (no Story is made)."""
+    cuts = [s["start"] for s in ep["scenes"][1:3] if 5 <= s["start"] <= STORY_MAX_CUT]
+    return max(cuts) if cuts else None
+
+
+def write_story(ep, final, target):
+    """epNN-story.mp4: the opening scenes plus the "full video on our profile" card (Instagram and Facebook allow 60 s)."""
+    cut = story_cut(ep)
+    if cut is None:
+        print("story: no scene ends in time, skipped")
+        return
+    graph = (f"[0:v]trim=0:{cut:g},setpts=PTS-STARTPTS,fps=30,format=yuv420p,setsar=1[a];"
+             "[1:v]scale=1080:1920,fps=30,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v];"
+             f"[0:a]atrim=0:{cut:g},asetpts=PTS-STARTPTS,afade=t=out:st={cut - 0.3:g}:d=0.3,apad=pad_dur={STORY_CARD:g}[s]")
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", final, "-loop", "1", "-t", STORY_CARD, "-i",
+         ROOT / "template" / "story-end.png", "-filter_complex", graph, "-map", "[v]", "-map", "[s]", "-c:v", "libx264",
+         "-crf", 20, "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", cut + STORY_CARD,
+         "-movflags", "+faststart", target])
+    print(f"story: {target} ({cut + STORY_CARD:g}s)")
+
+
 def resolve_episode(ep, durations, alignments):
     pacing = (SINGLE_LEAD, SINGLE_GAP) if single_take(ep) else (VOICE_LEAD, SCENE_GAP)
     timed = derive_timings(ep, durations, alignments, *pacing) if is_derived(ep) else ep
@@ -1306,6 +1330,10 @@ def main():
          "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", preview])
     if preview.stat().st_size >= PREVIEW_MAX_BYTES:
         fail(f"preview is {preview.stat().st_size / 1e6:.1f} MB, over the 50 MB Telegram limit")
+    try:
+        write_story(ep, final, out_dir / f"{ep_id}-story.mp4")
+    except subprocess.CalledProcessError as error:  # extra reach only: the episode still ships
+        print(f"warning: no Story teaser: {error.stderr or error}")
     print(f"thumbnail: {thumb}")
     print(f"final: {final}\npreview: {preview} ({preview.stat().st_size / 1e6:.1f} MB)")
 

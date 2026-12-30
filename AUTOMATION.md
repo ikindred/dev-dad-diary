@@ -158,6 +158,14 @@ runner below only backs up the 1:57 PM slot.
 6. Add a line to `state/dl-topics.md`, commit and push to `main`. Report the episode, the parent question it answers
    (and where it was asked), the main sources and the review verdict, or the gate that stopped the run.
 
+# Stories (Instagram and Facebook, every series; Kindred, 2026-12-30)
+
+Automatic, nothing to do in a run. The build cuts `epNN-story.mp4`: the opening scenes up to the last scene boundary
+within 25 s, then the end card (`template/story-end.png`). `publish.py` posts it as a Story on Instagram and Facebook
+after the Reels. So keep the answer, the verdict and any advice out of the first two scenes: the teaser ends there.
+Upload-Post has no TikTok Story option, YouTube ended Stories in 2023, and the API can't add link stickers.
+A failed Story is only a note on Telegram. The repository variable `STORIES=false` turns them off.
+
 # After the push: make sure it posts (every scheduled run, both series)
 
 GitHub runs the 10-minute `poll` schedule only when it has room (on 2026-12-07 it ran 4 times in 14 hours), so a
