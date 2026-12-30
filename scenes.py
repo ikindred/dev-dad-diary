@@ -53,6 +53,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
+               "lmgq", "lmgwhy", "lmgcheck", "lmgfeel", "lmgstamp", "lmgdo", "lmgtier", "lmgrefs", "lmgcard",
                "skgq", "skgwhy", "skgcheck", "skgage", "skgstamp", "skgdo", "skgtier", "skgrefs", "skgcard",
                "sakq", "sakwhy", "sakcheck", "sakshield", "sakstamp", "sakdo", "saktier", "sakrefs", "sakcard",
                "tngq", "tngwhy", "tngcheck", "tngrisk", "tngstamp", "tnghold", "tngtier", "tngrefs", "tngcard",
@@ -404,6 +405,15 @@ REQUIRED = {
     "dilatiers": ["groups"],
     "dilarefs": ["refs", "checked"],
     "dilacard": ["tag", "lines"],
+    "lmgq": ["ask"],
+    "lmgwhy": ["rows"],
+    "lmgcheck": ["rows"],
+    "lmgfeel": ["rows"],
+    "lmgstamp": ["ask", "verdict"],
+    "lmgdo": ["rows"],
+    "lmgtier": ["groups"],
+    "lmgrefs": ["refs", "checked"],
+    "lmgcard": ["tag", "lines"],
     "skgq": ["ask"],
     "skgwhy": ["rows"],
     "skgcheck": ["rows"],
@@ -1203,6 +1213,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "dilatiers.title": 30, "dilatiers.groups": (1, 3), "dilatiers.label": 22, "dilatiers.rows": (1, 3), "dilatiers.text": 34, "dilatiers.src": 46,
     "dilarefs.headline": 30, "dilarefs.refs": (1, 4), "dilarefs.name": 18, "dilarefs.sub": 20, "dilarefs.chip": 28,
     "dilacard.tag": 20, "dilacard.lines": (1, 3), "dilacard.line": 52,
+    "lmgq.tag": 22, "lmgq.ask": 28,
+    "lmgwhy.title": 24, "lmgwhy.rows": (2, 2), "lmgwhy.text": 22, "lmgwhy.note": 30,
+    "lmgcheck.title": 24, "lmgcheck.rows": (1, 3), "lmgcheck.text": 30, "lmgcheck.src": 12, "lmgcheck.blank": 20,
+    "lmgfeel.title": 24, "lmgfeel.rows": (1, 3), "lmgfeel.text": 34, "lmgfeel.src": 10, "lmgfeel.note": 40,
+    "lmgstamp.ask": 28, "lmgstamp.label": 40, "lmgstamp.src": 40,
+    "lmgdo.title": 26, "lmgdo.rows": (1, 3), "lmgdo.text": 40, "lmgdo.src": 40,
+    "lmgtier.title": 30, "lmgtier.groups": (1, 2), "lmgtier.label": 22, "lmgtier.rows": (1, 3), "lmgtier.text": 44, "lmgtier.src": 40,
+    "lmgrefs.headline": 30, "lmgrefs.refs": (1, 4), "lmgrefs.name": 18, "lmgrefs.sub": 22, "lmgrefs.chip": 28,
+    "lmgcard.tag": 20, "lmgcard.lines": (1, 3), "lmgcard.line": 52,
     "skgq.tag": 22, "skgq.ask": 28,
     "skgwhy.title": 24, "skgwhy.rows": (2, 2), "skgwhy.text": 22, "skgwhy.note": 30,
     "skgcheck.title": 24, "skgcheck.rows": (1, 3), "skgcheck.text": 30, "skgcheck.src": 12, "skgcheck.blank": 20,
@@ -7109,6 +7128,90 @@ def check_dilacard(scene, c):
     _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #45 (ep245, Myth or fact? malamig ang kamay ni baby, nilalamig siya): lmgq, lmgwhy, lmgcheck, lmgfeel, lmgstamp, lmgdo, lmgtier, lmgrefs, lmgcard ----------
+LMGFEEL_ICONS = ("neck", "sweat")
+LMGDO_ICONS = ("layer", "hat", "less")
+LMGTIER_ICONS = ("lips", "breath", "stay", "worry")
+
+
+def check_lmgq(scene, c):
+    """The belief hook: a tag, the belief as a question; Lola (a woman, grey bun, glasses) touches the hand of the whole baby girl (bow) held by dad (man), a little snowflake pulses over the hand while Lola holds up a knitted bonnet; two mitten MYTH / FACT labels drop in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "lmgq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["lmgq.ask"])
+
+
+def check_lmgwhy(scene, c):
+    """Why people say it: two panels at their beats (a close-up round inset of the baby girl's tiny hand in an adult hand with a snowflake that pulses; the whole baby girl in a crib piled with a bonnet, mittens, socks and a thick blanket that drop on one by one); a note at noteAt."""
+    _ka_texts(scene, c, "lmgwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "lmgwhy")
+
+
+def check_lmgcheck(scene, c):
+    """What the sources say: the whole baby girl (bow) lying on her back in a light onesie; her hands and feet glow pale blue, then warm back to pink as her arms and legs wiggle; labels with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "lmgcheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "lmgcheck", src=True)
+
+
+def check_lmgfeel(scene, c):
+    """How to check: dad (man) holds the whole baby girl (bow); his free hand touches her hand (a red X), then slides to her chest and the back of her neck (a teal check, warm rings pulse); rows with moving icons (neck: a hand on a nape, sweat: a drop and a flushed cheek) and a source; a note at noteAt."""
+    _ka_texts(scene, c, "lmgfeel", ("title", "note"))
+    for i, it in enumerate(c.entries(scene, "rows", "", LIMITS["lmgfeel.rows"])):
+        if not isinstance(it, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"icon": "neck", "text": "...", "src": "NHS", "at": "c1"}')
+            continue
+        if it.get("icon") not in LMGFEEL_ICONS:
+            c.error(f"rows[{i}].icon", f"must be one of {', '.join(LMGFEEL_ICONS)}")
+        c.text(it, "text", f"rows[{i}].", LIMITS["lmgfeel.text"])
+        c.text(it, "src", f"rows[{i}].", LIMITS["lmgfeel.src"], required=False)
+
+
+def check_lmgstamp(scene, c):
+    """The verdict: two tiny mittens labelled MYTH and FACT hang from a clothesline with clothespins and flap in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["lmgstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "lmgstamp", ("label", "src"))
+
+
+def check_lmgdo(scene, c):
+    """What to do: dad (man) in a T-shirt and the whole baby girl (bow) in a onesie plus one light layer stand side by side under a little "+1" tag; a bonnet hops off her head; rows with moving icons (layer: a shirt plus one, hat: a bonnet crossed out, less: a sweaty layer lifting off) and a source line."""
+    _ka_texts(scene, c, "lmgdo", ("title", "src"))
+    _tq_rows(scene, c, "rows", "lmgdo", icons=LMGDO_ICONS)
+
+
+def check_lmgtier(scene, c):
+    """When to get help: one or two cards (a red striped band for emergency, a teal one for the pedia), each with a mono label and rows at their beats with a round badge whose icon moves (lips, breath, stay, worry) and a source line per card."""
+    _ka_texts(scene, c, "lmgtier", ("title",))
+    for g, grp in enumerate(c.entries(scene, "groups", "", LIMITS["lmgtier.groups"])):
+        if not isinstance(grp, dict):
+            c.error(f"groups[{g}]", 'must be an object like {"label": "EMERGENCY AGAD", "tone": "red", "rows": [...]}')
+            continue
+        c.text(grp, "label", f"groups[{g}].", LIMITS["lmgtier.label"])
+        c.text(grp, "src", f"groups[{g}].", LIMITS["lmgtier.src"], required=False)
+        if grp.get("tone") not in (None, "red", "teal"):
+            c.error(f"groups[{g}].tone", "must be red or teal")
+        _tq_rows(grp, c, "rows", "lmgtier", icons=LMGTIER_ICONS)
+
+
+def check_lmgrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide up at their beats with a round mitten badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "lmgrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["lmgrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["lmgrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["lmgrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_lmgcard(scene, c):
+    """The closing teal card; under it dad (man) holds the whole baby girl (bow) in a light onesie, no bonnet, and touches the back of her neck; a desk fan turns beside them; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["lmgcard.tag"])
+    _items(scene, c, "lines", LIMITS["lmgcard.lines"], LIMITS["lmgcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #42 (ep242, Myth or fact? huwag patayuin si baby, magiging sakang): skgq, skgwhy, skgcheck, skgage, skgstamp, skgdo, skgtier, skgrefs, skgcard ----------
 SKGDO_ICONS = ("brace", "wrap", "frog")
 SKGTIER_ICONS = ("curve", "worse", "three", "short")
@@ -8693,6 +8796,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
+          "lmgq": check_lmgq, "lmgwhy": check_lmgwhy, "lmgcheck": check_lmgcheck, "lmgfeel": check_lmgfeel, "lmgstamp": check_lmgstamp, "lmgdo": check_lmgdo, "lmgtier": check_lmgtier, "lmgrefs": check_lmgrefs, "lmgcard": check_lmgcard,
           "skgq": check_skgq, "skgwhy": check_skgwhy, "skgcheck": check_skgcheck, "skgage": check_skgage, "skgstamp": check_skgstamp, "skgdo": check_skgdo, "skgtier": check_skgtier, "skgrefs": check_skgrefs, "skgcard": check_skgcard,
           "sakq": check_sakq, "sakwhy": check_sakwhy, "sakcheck": check_sakcheck, "sakshield": check_sakshield, "sakstamp": check_sakstamp, "sakdo": check_sakdo, "saktier": check_saktier, "sakrefs": check_sakrefs, "sakcard": check_sakcard,
           "tngq": check_tngq, "tngwhy": check_tngwhy, "tngcheck": check_tngcheck, "tngrisk": check_tngrisk, "tngstamp": check_tngstamp, "tnghold": check_tnghold, "tngtier": check_tngtier, "tngrefs": check_tngrefs, "tngcard": check_tngcard,

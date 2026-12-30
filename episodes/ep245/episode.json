@@ -1,0 +1,391 @@
+{
+  "number": 245,
+  "title": "Dad Lesson #45: Myth or fact? Malamig ang kamay ni baby, nilalamig siya",
+  "series": "dl",
+  "seriesNumber": 45,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Malamig na kamay = *ginaw?*",
+    "note": "Myth or fact? · AAP, NHS, NIH"
+  },
+  "caption": "\"Ang lamig ng kamay ni baby, nilalamig 'yan, balutin mo pa!\" Myth or fact? Hinanap ko ang sinasabi ng AAP, NHS at NIH: bakit malamig ang kamay at paa ni baby, paano i-check kung giniginaw o naiinitan siya, at ilang layer lang ang kailangan. 💛\n\nMay tanong tungkol sa temperature ni baby? Si pedia ang tanungin.\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Your Baby's First Month: Growth & Physical Appearance: https://www.healthychildren.org/English/ages-stages/baby/Pages/First-Month-Physical-Appearance-and-Growth.aspx\n- AAP HealthyChildren.org, Common Conditions in Newborns: https://www.healthychildren.org/English/ages-stages/baby/Pages/Common-Conditions-in-Newborns.aspx\n- AAP HealthyChildren.org, How to Keep Your Sleeping Baby Safe: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx\n- NHS, Sudden infant death syndrome (SIDS): https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/\n- NIH NICHD Safe to Sleep, Safe Sleep for Your Grandbaby: https://www.nichd.nih.gov/sites/default/files/2023-06/STS_GrandparentBookletEnglish.pdf\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook.c2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.6", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["plop", "why.c2+0.3", 0.35],
+    ["plop", "why.c2+0.65", 0.35],
+    ["plop", "why.c2+1", 0.35],
+    ["plop", "why.c2+1.35", 0.35],
+    ["ding", "why.c3+0.6", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c0+0.6", 0.4],
+    ["pop", "check.c4", 0.4],
+    ["pop", "check.c5+0.6", 0.4],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["tick", "verdict.c0+2.32", 0.2],
+    ["tick", "verdict.c0+2.82", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "feel-0.15", 0.3],
+    ["swish", "feel.c0+0.72", 0.3],
+    ["pop", "feel.c1", 0.4],
+    ["pop", "feel.c3", 0.4],
+    ["ding", "feel.c5", 0.3],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c1", 0.4],
+    ["plop", "do.c1+0.15", 0.35],
+    ["pop", "do.c3", 0.4],
+    ["pop", "do.c5", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.5", 0.4],
+    ["pop", "sources.c1+1", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2026-12-30",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Your Baby's First Month: Growth & Physical Appearance",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/First-Month-Physical-Appearance-and-Growth.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: 11 Common Conditions in Newborns",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Common-Conditions-in-Newborns.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: How to Keep Your Sleeping Baby Safe: AAP Policy Explained",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"
+      },
+      {
+        "title": "NHS: Sudden infant death syndrome (SIDS)",
+        "url": "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/"
+      },
+      {
+        "title": "NIH NICHD Safe to Sleep: Safe Sleep for Your Grandbaby",
+        "url": "https://www.nichd.nih.gov/sites/default/files/2023-06/STS_GrandparentBookletEnglish.pdf"
+      }
+    ],
+    "claims": [
+      "1. Belief framed fairly: elders feel a baby's cool hands and say she is cold and needs more wrapping; it makes sense because her hands and feet really do feel cool; Lola is not mocked [framing only]",
+      "2. A baby's cool hands or feet are normal [NHS: 'Do not worry if their hands or feet feel cool, this is normal.']",
+      "3. A newborn's hands and feet may be colder and bluer than the rest of the body; mildly blue hands and feet are usually normal [AAP First Month: 'Their hands and feet in particular may be colder and bluer than the rest of their body.'; AAP Common Conditions: 'Babies may have mildly blue or purple hands and feet, which is usually normal.']",
+      "4. They turn pink again when warm or when the arms and legs move [AAP Common Conditions: 'they should return to pink as soon as they are warm.'; AAP First Month: 'If you move their arms and legs, however, you should notice that they quickly look more pink again.']",
+      "5. Verdict MYTH: cool hands and feet don't mean she is cold; check her chest or the back of her neck instead [NHS claims 2 and 6; AAP claims 3 and 4]",
+      "6. Check a baby's temperature by feeling the chest or the back of the neck [NHS: 'Check your baby's temperature by feeling their chest or the back of their neck.']",
+      "7. Signs of overheating: sweating, a hot chest or flushed skin [AAP Safe Sleep: 'Check your baby for signs of overheating, such as sweating, a hot chest or flushed skin.']",
+      "8. Overheating can increase the risk of SIDS [AAP Safe Sleep and NHS: 'Overheating can increase the risk of SIDS.'; NIH: 'Overheated babies are at higher risk for SIDS']",
+      "9. A baby needs only one more layer than you would wear in the same environment [AAP Safe Sleep: 'Your baby only needs one more layer than you would wear in the same environment to be comfortable.'; AAP First Month: 'Don't automatically bundle them up just because they're a baby.']",
+      "10. No hat indoors once home from the hospital [AAP Safe Sleep: 'Don't put a hat on your baby while indoors once you're home from the hospital.'; NIH: 'take off hats when baby is inside.']",
+      "11. If her skin is hot or sweating, remove one or more layers [NHS: 'remove 1 or more layers of clothing or bedding if your baby skin is hot or sweating']",
+      "12. Emergency right away if the lips, tongue, face or skin suddenly turn pale, blue or grey, or she is struggling to breathe [NHS, Call 999 if: 'your child's lips, tongue, face or skin suddenly turn pale, blue or grey'; 'your baby is struggling for breath']",
+      "13. Blue skin that stays (persistent) needs immediate medical attention [AAP Common Conditions: 'persistently blue skin coloring is a sign the heart or lungs are not operating properly. Immediate medical attention is essential.']",
+      "14. Pedia right away if you're worried or think she might be ill [NHS, urgent GP appointment or 111 if: 'you're worried about your baby or think they might be ill']",
+      "15. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-30",
+      "result": "PASS WITH FIXES, all fixes applied and re-checked. A separate agent that did not write the episode reviewed it in two rounds on 2026-12-30 and read all 5 sources in full: AAP HealthyChildren.org \"Your Baby's First Month: Growth & Physical Appearance\" (last updated 4/3/2026), AAP \"Common Conditions in Newborns\" (last updated 3/12/2021), AAP \"How to Keep Your Sleeping Baby Safe\" (last updated 9/11/2026), NHS \"Sudden infant death syndrome (SIDS)\" (last reviewed 25 Nov 2025) and NIH NICHD Safe to Sleep \"Safe Sleep for Your Grandbaby\" (NIH Pub No 23-HD-4978, May 2023). All 15 claims confirmed against verbatim text; every \"sabi ng\" attribution matches its source. MYTH verdict fair: NHS says cool hands and feet are normal and to check the chest or back of the neck; AAP says a newborn's hands and feet may be colder and bluer and turn pink when warm or moved. Red-flag tiers match: NHS \"Call 999\" for a sudden pale, blue or grey colour or struggling to breathe; AAP \"Immediate medical attention is essential\" for persistently blue skin; NHS urgent GP/111 when worried, shown as \"pedia agad\". The SIDS line keeps the cautious \"can increase\". Round one required fixes applied: \"pwedeng mas malamig\" (AAP \"may be\"); two spoken lines over 60 characters split with timings shifted; inline IPA /ˈlabiʔ/ so \"labi\" is said as lips. Optional changes applied: \"damhin\" instead of \"hawakan\", \"na-warm up\" instead of \"nainitan\", a fuller emergency card (maputla, blue o grey), more English for a closer ~50/50 Taglish, and \"paano i-check\" in the caption so the verdict doesn't leak. Round two confirmed every changed line as accurate and natural. Script check: no digits or URLs spoken; siya/niya only; disclaimer said once; ends with a comment ask then \"Follow the diary.\"; no verdict in the title, thumbnail, hook or caption first line; no medicines, doses, fever numbers or diagnosis; Lola respected; all spoken lines 60 characters or less."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "lmgq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Malamig na kamay = *ginaw?*",
+      "optsAt": "c2",
+      "captions": [
+        "\"Ang lamig ng kamay ni baby,",
+        "nilalamig 'yan, balutin mo pa!\"",
+        "Narinig mo na ba 'to? Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "lmgwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Malamig nga ang kamay",
+          "at": "c0+0.6"
+        },
+        {
+          "text": "Kaya dagdag na balot",
+          "at": "c2"
+        }
+      ],
+      "note": "Pero tama ba?",
+      "noteAt": "c3+0.6",
+      "captions": [
+        "Gets ko kung bakit.",
+        "Madalas, malamig talaga ang kamay at paa ni baby.",
+        "Kaya ang reflex natin: dagdag kumot, bonnet, medyas.",
+        "Makes sense, 'di ba? Pero tama ba?"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "lmgcheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "NHS",
+          "text": "Cool na kamay at paa: normal",
+          "at": "c0+0.6"
+        },
+        {
+          "src": "AAP",
+          "text": "Pink ulit 'pag na-warm up",
+          "at": "c4"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c5+0.6",
+      "captions": [
+        "Sabi ng NHS, 'wag mag-alala",
+        "kung cool ang kamay o paa ni baby. Normal 'yan.",
+        "Sabi ng AAP, pwedeng mas malamig at medyo bluish",
+        "ang kamay at paa ng newborn kaysa sa ibang parte ng katawan.",
+        "Pero bumabalik sa pink kapag na-warm up na siya,",
+        "o kapag ginalaw ang arms at legs niya."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "lmgstamp",
+      "ask": "Malamig na kamay = *ginaw?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "Ang kamay, *hindi ang sukatan*",
+      "labelAt": "c2",
+      "src": "NHS · AAP",
+      "captions": [
+        "So, nilalamig ba si baby dahil malamig ang kamay niya?",
+        "Myth!",
+        "Hindi kamay at paa ang sukatan",
+        "kung giniginaw o naiinitan siya."
+      ]
+    },
+    {
+      "id": "feel",
+      "type": "lmgfeel",
+      "title": "Paano *i-check?*",
+      "rows": [
+        {
+          "icon": "neck",
+          "text": "Dibdib o batok ang damhin",
+          "src": "NHS",
+          "at": "c1"
+        },
+        {
+          "icon": "sweat",
+          "text": "Pawis, mainit na dibdib, namumula",
+          "src": "AAP",
+          "at": "c3"
+        }
+      ],
+      "note": "Overheating: mas mataas ang SIDS risk",
+      "noteAt": "c5",
+      "captions": [
+        "Paano i-check? Sabi ng NHS,",
+        "damhin ang dibdib niya o ang batok.",
+        "Signs na naiinitan siya, sabi ng AAP:",
+        "pawis, mainit na dibdib, o namumulang balat.",
+        "Important 'to, kasi sabi ng AAP at NHS,",
+        "ang overheating, pwedeng magpataas ng risk ng SIDS."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "lmgdo",
+      "title": "So what *do we do?*",
+      "rows": [
+        {
+          "icon": "layer",
+          "text": "+1 layer lang kaysa sa suot mo",
+          "at": "c1"
+        },
+        {
+          "icon": "hat",
+          "text": "Walang bonnet sa loob ng bahay",
+          "at": "c3"
+        },
+        {
+          "icon": "less",
+          "text": "Mainit o pawisan? Bawasan ang layer",
+          "at": "c5"
+        }
+      ],
+      "src": "AAP · NIH · NHS",
+      "captions": [
+        "So what do we do?",
+        "Sabi ng AAP, isang layer lang na dagdag sa suot mo",
+        "sa same na lugar, enough na kay baby.",
+        "'Wag din siyang suotan ng bonnet sa loob ng bahay,",
+        "sabi ng AAP at NIH.",
+        "At kung mainit o pawisan ang balat niya,",
+        "bawasan ang layer ng damit, sabi ng NHS."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "lmgtier",
+      "title": "Kailan *kikilos agad?*",
+      "groups": [
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "red",
+          "src": "NHS · AAP",
+          "rows": [
+            {
+              "icon": "lips",
+              "text": "Labi o mukha: biglang maputla, blue o grey",
+              "at": "c0+0.4"
+            },
+            {
+              "icon": "breath",
+              "text": "Hirap huminga",
+              "at": "c2"
+            },
+            {
+              "icon": "stay",
+              "text": "Blue na balat na hindi nawawala",
+              "at": "c3"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "teal",
+          "src": "NHS",
+          "rows": [
+            {
+              "icon": "worry",
+              "text": "Nag-aalala ka o mukhang may sakit",
+              "at": "c4"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        "Emergency agad kung biglang mag-blue, grey o mamutla",
+        {
+          "say": "ang /ˈlabiʔ/, dila o mukha niya, sabi ng NHS,",
+          "show": "ang labi, dila o mukha niya, sabi ng NHS,"
+        },
+        "kung hirap siyang huminga,",
+        "o kung blue ang balat na hindi nawawala, sabi ng AAP.",
+        "At kung nag-aalala ka o mukhang may sakit siya, pedia agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "lmgrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "SIDS: overheating",
+          "at": "c1+0.5"
+        },
+        {
+          "name": "NIH",
+          "sub": "Safe to Sleep",
+          "at": "c1+1.0"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, at NIH.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "lmgcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong bilin ni Lola sa lamig?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Ano ang bilin ni Lola tungkol sa lamig at init kay baby?",
+          "show": "*Comment:* ano ang bilin ni Lola tungkol sa lamig at init kay baby?"
+        },
+        "Comment n'yo!",
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

@@ -637,6 +637,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
 | ep244 (Dad Lesson #44, diaper rash / namumula ang pwet) | `dprq`, `dprpov`, `dprwhy`, `dprsteps`, `dprskip`, `dprtier`, `dprrefs`, `dprcard` |
 | ep243 (Dad Lesson #43, starting solids / signs of readiness) | `sldq`, `sldpov`, `sldage`, `sldsigns`, `sldvs`, `sldfirst`, `sldtier`, `sldrefs`, `sldcard` |
@@ -7310,6 +7311,118 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep243 components -->
+
+<!-- ep245 components -->
+#### `lmgq`: the belief hook: a tag, the belief as a question; dad (man) holds the whole baby girl (bow), Lola (a woman, grey bun, glasses) touches her hand and holds up a knitted bonnet that bobs; a snowflake pulses by the little hand; two mitten MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22. |
+| `ask` | Up to 28, `*teal*` markup. |
+| `optsAt` | When the two labels drop in. |
+
+```json
+{"id": "hook", "type": "lmgq", "tag": "SABI NG MATATANDA", "ask": "Malamig na kamay = *ginaw?*", "optsAt": "c2", "captions": ["\"Ang lamig ng kamay ni baby,", "nilalamig 'yan, balutin mo pa!\"", "Narinig mo na ba 'to? Myth or fact?"]}
+```
+
+#### `lmgwhy`: why people say it: two panels at their beats (a round close-up of the baby girl's tiny pale hand in an adult hand with a pulsing snowflake; the whole baby girl in a crib as a bonnet, mittens, socks and a blanket below her chin drop on one by one); a note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | Exactly 2 of `{"text": up to 22, "at"}`. |
+| `note` / `noteAt` | Up to 30. |
+
+```json
+{"id": "why", "type": "lmgwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Malamig nga ang kamay", "at": "c0+0.6"}, {"text": "Kaya dagdag na balot", "at": "c2"}], "note": "Pero tama ba?", "noteAt": "c3+0.6", "captions": ["Gets ko kung bakit.", "Madalas, malamig talaga ang kamay at paa ni baby.", "Kaya ang reflex natin: dagdag kumot, bonnet, medyas.", "Makes sense, 'di ba? Pero tama ba?"]}
+```
+
+#### `lmgcheck`: what the sources say: the whole baby girl (bow) on her back on a mat; her pale-blue hands and feet warm to pink as her arms and legs wiggle, then cool again; labels with leader lines; rows with a source chip; an empty verdict box at blankAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rows` | 1 to 3 of `{"src": up to 12, "text": up to 30, "at"}`. |
+| `blank` / `blankAt` | Up to 20. |
+
+```json
+{"id": "check", "type": "lmgcheck", "title": "Sabi ng *research*", "rows": [{"src": "NHS", "text": "Cool na kamay at paa: normal", "at": "c0+0.6"}, {"src": "AAP", "text": "Pink ulit 'pag na-warm up", "at": "c4"}], "blank": "Verdict: ?", "blankAt": "c5+0.6", "captions": ["Sabi ng NHS, 'wag mag-alala", "kung cool ang kamay o paa ni baby. Normal 'yan.", "Sabi ng AAP, pwedeng mas malamig at medyo bluish", "ang kamay at paa ng newborn kaysa sa ibang parte ng katawan.", "Pero bumabalik sa pink kapag na-warm up na siya,", "o kapag ginalaw ang arms at legs niya."]}
+```
+
+#### `lmgstamp`: the verdict: two tiny mittens labelled MYTH and FACT hang by clothespins and flap in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 28. |
+| `verdict` | `MYTH` or `FACT`. |
+| `stampAt` | When the stamp lands. |
+| `label` / `labelAt` | Up to 40, `*teal*` markup. |
+| `src` | Up to 40. |
+
+```json
+{"id": "verdict", "type": "lmgstamp", "ask": "Malamig na kamay = *ginaw?*", "verdict": "MYTH", "stampAt": "c1", "label": "Ang kamay, *hindi ang sukatan*", "labelAt": "c2", "src": "NHS · AAP", "captions": ["So, nilalamig ba si baby dahil malamig ang kamay niya?", "Myth!", "Hindi kamay at paa ang sukatan", "kung giniginaw o naiinitan siya."]}
+```
+
+#### `lmgfeel`: how to check: dad (man) holds the whole baby girl (bow); a red X by her hand, then at 0.9 s his hand slides onto her chest (a teal check, warm rings pulse); rows with moving icons (`neck`, `sweat`) and a source chip; a note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24. |
+| `rows` | 1 to 3 of `{"icon", "text": up to 34, "src": up to 10, "at"}`. |
+| `note` / `noteAt` | Up to 40. |
+
+```json
+{"id": "feel", "type": "lmgfeel", "title": "Paano *i-check?*", "rows": [{"icon": "neck", "text": "Dibdib o batok ang damhin", "src": "NHS", "at": "c1"}, {"icon": "sweat", "text": "Pawis, mainit na dibdib, namumula", "src": "AAP", "at": "c3"}], "note": "Overheating: mas mataas ang SIDS risk", "noteAt": "c5", "captions": ["Paano i-check? Sabi ng NHS,", "damhin ang dibdib niya o ang batok.", "Signs na naiinitan siya, sabi ng AAP:", "pawis, mainit na dibdib, o namumulang balat.", "Important 'to, kasi sabi ng AAP at NHS,", "ang overheating, pwedeng magpataas ng risk ng SIDS."]}
+```
+
+#### `lmgdo`: what to do: dad (man) holds the whole baby girl (bow) in a onesie plus one light pink layer under a "+1 layer" tag; her bonnet hops off at 1.0 s and lands crossed out at 1.5 s; rows with moving icons (`layer`, `hat`, `less`); a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 3 of `{"icon", "text": up to 40, "at"}`. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "lmgdo", "title": "So what *do we do?*", "rows": [{"icon": "layer", "text": "+1 layer lang kaysa sa suot mo", "at": "c1"}, {"icon": "hat", "text": "Walang bonnet sa loob ng bahay", "at": "c3"}, {"icon": "less", "text": "Mainit o pawisan? Bawasan ang layer", "at": "c5"}], "src": "AAP · NIH · NHS", "captions": ["So what do we do?", "Sabi ng AAP, isang layer lang na dagdag sa suot mo", "sa same na lugar, enough na kay baby.", "'Wag din siyang suotan ng bonnet sa loob ng bahay,", "sabi ng AAP at NIH.", "At kung mainit o pawisan ang balat niya,", "bawasan ang layer ng damit, sabi ng NHS."]}
+```
+
+#### `lmgtier`: when to get help: one or two cards (`tone` red = emergency, teal = pedia) with a mono label, rows at their beats with a round badge whose icon moves (`lips`, `breath`, `stay`, `worry`) and a source line per card. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1 to 2 of `{"label": up to 22, "tone", "src": up to 40, "rows": 1 to 3 of {"icon", "text": up to 44, "at"}}`. |
+
+```json
+{"id": "flags", "type": "lmgtier", "title": "Kailan *kikilos agad?*", "groups": [{"label": "EMERGENCY AGAD", "tone": "red", "src": "NHS · AAP", "rows": [{"icon": "lips", "text": "Labi, mukha: biglang maputla, blue o grey", "at": "c0+0.4"}, {"icon": "breath", "text": "Hirap huminga", "at": "c2"}, {"icon": "stay", "text": "Blue na balat na hindi nawawala", "at": "c3"}]}, {"label": "PEDIA AGAD", "tone": "teal", "src": "NHS", "rows": [{"icon": "worry", "text": "Nag-aalala ka o mukhang may sakit", "at": "c4"}]}], "captions": ["Emergency agad kung biglang mag-blue, grey o mamutla", {"say": "ang /ˈlabiʔ/, dila o mukha niya, sabi ng NHS,", "show": "ang labi, dila o mukha niya, sabi ng NHS,"}, "kung hirap siyang huminga,", "o kung blue ang balat na hindi nawawala, sabi ng AAP.", "At kung nag-aalala ka o mukhang may sakit siya, pedia agad."]}
+```
+
+#### `lmgrefs`: the sources: a headline, a checked tag, cards that slide up at their beats with a round mitten badge carrying the number; a chip at chipAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | MM/YYYY. |
+| `refs` | 1 to 4 of `{"name": up to 18, "sub": up to 22, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "lmgrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "SIDS: overheating", "at": "c1+0.5"}, {"name": "NIH", "sub": "Safe to Sleep", "at": "c1+1.0"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, at NIH.", "Links nasa description."]}
+```
+
+#### `lmgcard`: the closing teal card; under it dad (man) holds the whole baby girl (bow) in a light onesie, no bonnet, his hand at the back of her neck; a desk fan turns; hearts float up. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "lmgcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep245 components -->
 
 <!-- ep242 components -->
 #### `skgq`: the belief hook: a tag, the belief as a question; a living room where Lola (a woman, grey bun, glasses) in a rocking chair wags a finger and dad (man) kneels holding the whole baby girl (bow) standing on his lap, her bowed legs wobbling; two shoe-tag MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)

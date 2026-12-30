@@ -1727,6 +1727,23 @@ SOUND_MOTIONS = {
     "layorefs": [],
     # layocard: hearts float up from 1.2 s, every 1.6 s (BUILD.layocard)
     "layocard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #45 (ep245, Myth or fact? malamig ang kamay ni baby, nilalamig siya): lmgq, lmgwhy, lmgcheck, lmgfeel, lmgstamp, lmgdo, lmgtier, lmgrefs, lmgcard ----
+    # lmgq: the snowflake pulses, the bonnet bobs, the MYTH / FACT mittens sway: idle loops (no sound)
+    "lmgq": [],
+    # lmgwhy: panel 2: the bonnet, mittens, socks and blanket drop onto the baby one by one, 0.35 s apart, from the row's beat (BUILD.lmgwhy)
+    "lmgwhy": [M("drop", "pile", lambda s, L: [(a + 0.3 + k * 0.35,) * 2 for a in _item_ats(s, L, "rows", 0.8, 0.6)[1:2] for k in range(4)])],
+    # lmgcheck: the hands and feet warm from blue to pink while the limbs wiggle: idle loops (no sound)
+    "lmgcheck": [],
+    # lmgfeel: dad's hand slides from her hand to her chest from 0.9 s to 1.5 s (a swish, BUILD.lmgfeel)
+    "lmgfeel": [M("scroll", "hand", lambda s, L: [(0.9, 0.9)])],
+    # lmgstamp: the MYTH / FACT mittens flap in turn every 0.5 s until the stamp (BUILD.lmgstamp)
+    "lmgstamp": [M("timer", "tags", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # lmgdo: the bonnet hops off at 1.0 s and lands at 1.5 s; the row icons bob: idle loops (BUILD.lmgdo)
+    "lmgdo": [M("drop", "hat", lambda s, L: [(1.5, 1.5)])],
+    "lmgtier": [],
+    "lmgrefs": [],
+    # lmgcard: hearts float up from 1.2 s, every 1.6 s (BUILD.lmgcard)
+    "lmgcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #42 (ep242, Myth or fact? huwag patayuin si baby, magiging sakang): skgq, skgwhy, skgcheck, skgage, skgstamp, skgdo, skgtier, skgrefs, skgcard ----
     # skgq: the baby's legs wobble, Lola's finger wags, the MYTH / FACT tags sway: idle loops (no sound)
     "skgq": [],
