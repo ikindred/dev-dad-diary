@@ -605,6 +605,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep140 (#40, January baby budget in Claude Sheets: one prompt makes a sheet with formulas, red if over and a pie chart; one line a night updates it) | `bshq`, `bshask`, `bshgrid`, `bshnight`, `bshtips` |
 | ep141 (#41, post-Christmas house reset on a Claude whiteboard: a dictated brain dump becomes groups and arrows, then a timeline, and Claude finds the missing step) | `wbdq`, `wbdask`, `wbdsort`, `wbdtime`, `wbdtips` |
 | ep142 (#42, back-to-work Monday: the Google Calendar connector splits Kyra duty around both parents' meetings, plan first, then the events with misis as guest) | `gcdq`, `gcdlink`, `gcdask`, `gcdadd`, `gcdtips` |
+| ep143 (#43, Lola's stories for Kyra: voice mode in Tagalog interviews Lola, then a Claude Doc with a tab per story) | `lskq`, `lskset`, `lsktalk`, `lskdoc`, `lsktips` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3537,6 +3538,76 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "tips", "type": "bshtips", "head": "Para *sulit*", "tips": [{"icon": "📂", "big": "Artifacts", "sub": "nandoon ang sheet"}, {"icon": "🔗", "big": "Share link", "sub": "view only"},
  {"icon": "⬇️", "big": ".xlsx / CSV", "sub": "i-export sa web o desktop"}], "warn": "Sample amounts lang", "captions": ["Where.", "Export."]}
+```
+
+#### `lskq`: the question hook with the result on screen; a doc card whose tabs pop and whose quoted lines type, a "who" badge, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 34 characters (`*teal*`, `_coral_`). |
+| `title`, `tag`, `who` | The doc title, up to 34; an optional tag, up to 14 (e.g. "Sample doc"); an optional badge, up to 10 (e.g. "👵 Lola"), that pops after the lines. |
+| `tabs` | 2 to 3 tab labels up to 12 (itemAt 0.5, 0.3; the first is the open tab). |
+| `lines` | 1 to 3 quoted lines up to 38; they type one after another from the last tab + 0.4 (keys). |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 (L × 0.8). |
+
+```json
+{"id": "hook", "type": "lskq", "head": "Kwento ni Lola, *saan mapupunta?*", "title": "Mga kwento ni Lola para kay Kyra", "tag": "Sample doc",
+ "tabs": ["Batangas", "Si Lolo"], "lines": ["“Sa Batangas ako lumaki.”"], "stamp": "NAITALA NA ✓", "captions": ["The question.", "The fix."]}
+```
+
+#### `lskset`: the voice-mode setup; a settings card whose Voice mode Language row flips to Tagalog with a Beta badge, then a mic tile crossed out and a sound-wave tile ticked
+
+| Field | Meaning |
+| --- | --- |
+| `path` | The card title, up to 32 (e.g. "Settings › Voice and dictation"). |
+| `from`, `lang`, `badge`, `pickAt` | The row's old value, up to 10 (default "English"), the new one, up to 10 (default "Tagalog"), and its badge, up to 8 (default "Beta"); the finger taps and the value flips at `pickAt` (L × 0.3). |
+| `mic`, `wave` | `{"big": up to 18, "sub": up to 28, "at"}` tiles (mic L × 0.55, wave L × 0.7); 0.5 s after the wave tile the mic gets a coral ✕ and the wave a teal ✓, and the wave bars pulse (a hum). |
+
+```json
+{"id": "set", "type": "lskset", "path": "Settings › Voice and dictation", "mic": {"big": "Mic", "sub": "dictation: text lang"},
+ "wave": {"big": "Sound wave", "sub": "voice mode: nag-uusap"}, "captions": ["Language.", "Sound wave."]}
+```
+
+#### `lsktalk`: the typed prompt, then the voice interview; a composer types and sends, the voice card takes its place with a pulsing orb, transcript bubbles alternate, Stop is tapped, a saved chip
+
+| Field | Meaning |
+| --- | --- |
+| `lines`, `sendAt` | 1 to 4 prompt lines up to 38 (itemAt 0.5, 0.45; keys); send pops at `sendAt` (last line end + 0.3). |
+| `voiceAt`, `tag` | The voice card rises at `voiceAt` (send + 0.8); an optional header tag, up to 12. The orb pulses from voiceAt + 0.4 to Stop (a hum). |
+| `turns` | 2 to 4 `{"who": "claude" or "lola", "text": up to 34, "at"}` bubbles (voiceAt + 0.8, 1.2 s apart). |
+| `stopAt`, `saved` | The finger taps Stop at `stopAt` (L × 0.85); the optional saved chip, up to 26, pops 0.5 s later. |
+
+```json
+{"id": "talk", "type": "lsktalk", "lines": ["Interview my mom about her stories.", "One short question at a time."],
+ "turns": [{"who": "claude", "text": "Saan po kayo lumaki?"}, {"who": "lola", "text": "Sa Batangas."}], "saved": "📝 Naka-save sa chat ✓", "captions": ["Type.", "Talk."]}
+```
+
+#### `lskdoc`: text in the same chat, then the doc; a bubble types, Claude's question pops, a doc card rises with its tabs and lines, a chip
+
+| Field | Meaning |
+| --- | --- |
+| `ask`, `ask2`, `askAt` | The bubble's line, up to 38, and an optional second line, up to 38; the bubble pops at `askAt` (0.4), each line types in turn (keys). |
+| `question`, `qAt` | Optional Claude question bubble, up to 32 (ask end + 0.5). |
+| `title`, `docAt` | The doc title, up to 34; the card rises at `docAt` (question + 1.2). |
+| `tabs`, `lines` | 2 to 4 tabs up to 12 (docAt + 0.4, 0.4 s apart); 0 to 2 lines up to 38 that type after the last tab. |
+| `chip`, `chipAt` | Optional chip in the card's corner, up to 26 (L × 0.85). |
+
+```json
+{"id": "doc", "type": "lskdoc", "ask": "Make a doc from her stories.", "question": "Anong title ang gusto mo?", "title": "Mga kwento ni Lola",
+ "tabs": ["Batangas", "Si Lolo"], "chip": "📂 Nasa Artifacts tab", "captions": ["Ask.", "The doc."]}
+```
+
+#### `lsktips`: three polaroids pinned on a string that swing down, an amber warning strip
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Up to 24 characters (`*teal*`). |
+| `tips` | Exactly 3 `{"icon": up to 4, "big": up to 12, "sub": up to 28, "at"}` (itemAt 0.5, 0.6). |
+| `warn`, `warnAt` | Optional amber strip, up to 44 (L × 0.7). |
+
+```json
+{"id": "tips", "type": "lsktips", "head": "Tatlong *tip*", "tips": [{"icon": "📱", "big": "Ilapit", "sub": "ang phone kay Lola"},
+ {"icon": "📖", "big": "Basahin", "sub": "sa kanya"}, {"icon": "🔗", "big": "Link", "sub": "web o desktop"}], "warn": "Sample lang", "captions": ["Tips.", "Share."]}
 ```
 
 #### `gcdq`: the question hook with the result on screen; a Google-Calendar-style day whose duty blocks drop in, in the two parents' colors, beside grey meetings, a stamp

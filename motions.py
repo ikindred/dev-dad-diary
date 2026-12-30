@@ -124,6 +124,54 @@ def _item_ats(s, L, key, lead, share):
     return [item_at(x, L, i, len(xs), lead, share) for i, x in enumerate(xs)]
 
 
+def _lsk_seq(start, texts, room_end):
+    """lskq/lskdoc: lines typing one after another from start, 0.2 s apart (min(1.6, 0.045 * length) s each)."""
+    out, a = [], min(room_end, start)
+    for x in texts:
+        n = len(text_of(x)); d = min(1.6, 0.045 * n); out.append((a, a + d, n)); a += d + 0.2
+    return out
+
+
+def _lskq_lines(s, L):
+    """lskq: lines start at the last tab (itemAt 0.5, 0.3) + 0.4, at most L - 1.2."""
+    last = max([0.5] + _item_ats(s, L, "tabs", 0.5, 0.3))
+    return _lsk_seq(last + 0.4, items(s, "lines"), L - 1.2)
+
+
+def _lskset_k(s, L):
+    """lskset: the tick moment kAt = wave tile + 0.5 (wave at, L * 0.7, after mic at + 0.3), at most L - 0.4."""
+    tile = lambda k, d: (s.get(k) or {}).get("at") if isinstance((s.get(k) or {}).get("at"), (int, float)) else d
+    m = min(L - 1.4, tile("mic", L * 0.55))
+    w = min(L - 0.9, max(m + 0.3, tile("wave", L * 0.7)))
+    return min(L - 0.4, w + 0.5)
+
+
+def _lsktalk_times(s, L):
+    """lsktalk: (typing windows, voiceAt, stopAt) as the template computes them."""
+    ats = _item_ats(s, L, "lines", 0.5, 0.45)
+    typ = [(a, a + min(1.6, 0.045 * len(text_of(x))), len(text_of(x))) for a, x in zip(ats, items(s, "lines"))]
+    last = max([0.5] + [w[1] for w in typ])
+    sd = min(L - 4, max(last + 0.1, s["sendAt"]) if isinstance(s.get("sendAt"), (int, float)) else last + 0.3)
+    v = min(L - 3.2, max(sd + 0.6, s["voiceAt"]) if isinstance(s.get("voiceAt"), (int, float)) else sd + 0.8)
+    st = min(L - 0.9, num(s, "stopAt", L * 0.85))
+    return typ, v, st
+
+
+def _lskdoc_typing(s, L):
+    """lskdoc: ask at askAt + 0.3, ask2 0.1 s after; the lines after the last tab + 0.3 (tabs: docAt + 0.4, 0.4 s apart)."""
+    a = num(s, "askAt", 0.4) + 0.3
+    out = [(a, a + min(1.6, 0.045 * len(s.get("ask") or "")), len(s.get("ask") or ""))]
+    e = out[0][1]
+    if s.get("ask2"):
+        n = len(s["ask2"]); out.append((e + 0.1, e + 0.1 + min(1.6, 0.045 * n), n)); e = out[-1][1]
+    q = min(L - 2.6, num(s, "qAt", e + 0.5))
+    d = min(L - 1.8, max(q + 0.3, s["docAt"]) if isinstance(s.get("docAt"), (int, float)) else q + 1.2)
+    tabs = [min(L - 0.5, x["at"]) if isinstance(x, dict) and isinstance(x.get("at"), (int, float)) else d + 0.4 + 0.4 * i
+            for i, x in enumerate(items(s, "tabs"))]
+    last = max([d + 0.4] + tabs)
+    return out + _lsk_seq(last + 0.3, items(s, "lines"), L - 1)
+
+
 def _gcd_ask_end(s, L):
     """gcdadd: the end of the typed ask (askAt 0.4 + 0.3 + min(1.6, 0.045 * length)), then ask2 0.1 s later the same way."""
     a = num(s, "askAt", 0.4) + 0.3
@@ -1278,6 +1326,19 @@ SOUND_MOTIONS = {
     # listAt + 0.8, at most L - 0.9; 0.5 s)
     "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
                                                 max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
+    # ---- ep143 (Lola's stories for Kyra: voice mode in Tagalog interviews Lola, then a Claude Doc with a tab per story): lskq, lskset, lsktalk, lskdoc, lsktips ----
+    # lskq: tabs and the stamp are beats; the quoted lines type one after another from the last tab + 0.4
+    "lskq": [M("typing", "lines", _lskq_lines)],
+    # lskset: the row tap, the tiles and the marks are beats; the sound-wave bars pulse from kAt (wave tile + 0.5) to the end
+    "lskset": [M("wave", "bars", lambda s, L: _loop(_lskset_k(s, L), L - 0.2, 1.0))],
+    # lsktalk: each prompt line types at its beat (itemAt 0.5, 0.45); the voice orb pulses from voiceAt + 0.4 to stopAt;
+    # the bubbles, Stop and the saved chip are beats
+    "lsktalk": [M("typing", "lines", lambda s, L: _lsktalk_times(s, L)[0]),
+                M("wave", "orb", lambda s, L: (lambda tm: _loop(tm[1] + 0.4, tm[2], 1.0))(_lsktalk_times(s, L)))],
+    # lskdoc: ask and ask2 type, then the doc lines type after the last tab; the question, the tabs and the chip are beats
+    "lskdoc": [M("typing", "ask", _lskdoc_typing)],
+    # lsktips: the polaroids and the warning strip are beats (entrances)
+    "lsktips": [],
     # ---- ep142 (back-to-work Monday: Kyra duty split with the Google Calendar connector): gcdq, gcdlink, gcdask, gcdadd, gcdtips ----
     # gcdq: the meetings, the duty blocks and the stamp are beats (entrances)
     "gcdq": [],

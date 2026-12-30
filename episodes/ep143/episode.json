@@ -1,0 +1,1239 @@
+{
+  "number": 143,
+  "title": "AI Dad Hack #43: Kwento ni Lola, saan mapupunta? Claude voice mode at isang doc para kay Kyra",
+  "series": "adh",
+  "seriesNumber": 43,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Ang *kwento ni Lola*",
+    "note": "Claude voice mode + Docs, Free plan"
+  },
+  "caption": "Kumpleto ang pamilya ngayong holidays, pero ang mga kwento ni Lola, saan mapupunta? Sa Claude voice mode (Free plan, Tagalog beta), si Claude ang nagtanong at si Lola ang sumagot. Then sa same chat, isang doc na may tab bawat kwento, para kay Kyra.\n\nPrompt:\n\"Interview my mom about her stories for my daughter Kyra. One short question at a time, in Tagalog.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "pop",
+      "hook+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+0.5",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+0.8",
+      0.4
+    ],
+    [
+      "pop",
+      "hook+1.1",
+      0.4
+    ],
+    [
+      "key",
+      "hook.c0+1.41",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+1.48",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+1.59",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+1.78",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+1.88",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+1.97",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+2.13",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+2.23",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+2.34",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+2.72",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+2.82",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+2.91",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+3.07",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+3.17",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+3.25",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+3.43",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+3.53",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+3.61",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+3.79",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+3.88",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+3.95",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+4.14",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+4.22",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+4.51",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+4.62",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+4.7",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+4.88",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+4.96",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+5.06",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+5.23",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c0+5.34",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c1+0.15",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c1+0.24",
+      0.45
+    ],
+    [
+      "key",
+      "hook.c1+0.31",
+      0.45
+    ],
+    [
+      "stamp",
+      "hook.c1+2.2",
+      0.5
+    ],
+    [
+      "pop",
+      "hook.c1+2.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "set-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "set+0.2",
+      0.4
+    ],
+    [
+      "sparkle",
+      "set.c0+3.4",
+      0.35
+    ],
+    [
+      "pop",
+      "set.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "set.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "set.c1+1.6",
+      0.4
+    ],
+    [
+      "hum",
+      "set.c1+2.1",
+      0.15
+    ],
+    [
+      "pop",
+      "set.c1+2.4",
+      0.4
+    ],
+    [
+      "hum",
+      "set.c1+3.1",
+      0.15
+    ],
+    [
+      "hum",
+      "set.c1+4.1",
+      0.15
+    ],
+    [
+      "whoosh",
+      "talk-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "talk+0.2",
+      0.4
+    ],
+    [
+      "key",
+      "talk.c0+1.15",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+1.21",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+1.31",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+1.49",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+1.58",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+1.69",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+1.86",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+1.96",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+2.04",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+2.22",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+2.3",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+2.39",
+      0.45
+    ],
+    [
+      "pop",
+      "talk.c0+3",
+      0.4
+    ],
+    [
+      "key",
+      "talk.c0+3.15",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+3.23",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+3.32",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+3.51",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+3.6",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+3.7",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+3.81",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+3.91",
+      0.45
+    ],
+    [
+      "pop",
+      "talk.c0+4.8",
+      0.4
+    ],
+    [
+      "key",
+      "talk.c0+4.93",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+5.03",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+5.13",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+5.3",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+5.4",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+5.51",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+5.67",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+5.77",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+5.88",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+6.07",
+      0.45
+    ],
+    [
+      "pop",
+      "talk.c0+6.6",
+      0.4
+    ],
+    [
+      "key",
+      "talk.c0+6.74",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+6.85",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+6.96",
+      0.45
+    ],
+    [
+      "key",
+      "talk.c0+7.04",
+      0.45
+    ],
+    [
+      "pop",
+      "talk.c1",
+      0.4
+    ],
+    [
+      "hum",
+      "talk.c1+1.12",
+      0.15
+    ],
+    [
+      "pop",
+      "talk.c1+1.6",
+      0.4
+    ],
+    [
+      "hum",
+      "talk.c1+2.12",
+      0.15
+    ],
+    [
+      "pop",
+      "talk.c1+3",
+      0.4
+    ],
+    [
+      "hum",
+      "talk.c1+3.12",
+      0.15
+    ],
+    [
+      "hum",
+      "talk.c1+4.12",
+      0.15
+    ],
+    [
+      "pop",
+      "talk.c1+4.6",
+      0.4
+    ],
+    [
+      "hum",
+      "talk.c1+5.12",
+      0.15
+    ],
+    [
+      "pop",
+      "talk.c2+0.2",
+      0.4
+    ],
+    [
+      "hum",
+      "talk.c2+1.2",
+      0.15
+    ],
+    [
+      "pop",
+      "talk.c2+1.6",
+      0.4
+    ],
+    [
+      "whoosh",
+      "doc-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "doc+0.2",
+      0.4
+    ],
+    [
+      "key",
+      "doc.c0+0.56",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+0.66",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+0.74",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+0.92",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+1.01",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+1.11",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+1.27",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+1.38",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+1.47",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+1.65",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+1.74",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+1.93",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+2.03",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+2.1",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+2.28",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+2.37",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+2.45",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+2.64",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+2.73",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+2.83",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+3",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+3.08",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+3.17",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c0+3.35",
+      0.45
+    ],
+    [
+      "pop",
+      "doc.c1+0.3",
+      0.4
+    ],
+    [
+      "pop",
+      "doc.c1+1.6",
+      0.4
+    ],
+    [
+      "key",
+      "doc.c1+3.13",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+3.25",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+3.35",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+3.43",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+3.63",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+3.71",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+3.81",
+      0.45
+    ],
+    [
+      "pop",
+      "doc.c1+4",
+      0.4
+    ],
+    [
+      "key",
+      "doc.c1+4.08",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+4.18",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+4.46",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+4.57",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+4.64",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+4.82",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+4.9",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+4.99",
+      0.45
+    ],
+    [
+      "key",
+      "doc.c1+5.18",
+      0.45
+    ],
+    [
+      "pop",
+      "tips+0.2",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c0+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c0+3.2",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "tips.c1+3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "cta+0.2",
+      0.4
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ],
+    [
+      "scribble",
+      "cta.c0+1.22",
+      0.35
+    ],
+    [
+      "pop",
+      "cta.c1",
+      0.4
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "lskq",
+      "head": "Kwento ni Lola, *saan mapupunta?*",
+      "title": "Mga kwento ni Lola para kay Kyra",
+      "tag": "Sample doc",
+      "who": "👵 Lola",
+      "tabs": [
+        {
+          "text": "Batangas",
+          "at": 0.5
+        },
+        {
+          "text": "Si Lolo",
+          "at": 0.8
+        },
+        {
+          "text": "Anihan",
+          "at": 1.1
+        }
+      ],
+      "lines": [
+        "“Sa Batangas ako lumaki.”",
+        "“May palayan kami sa likod ng bahay.”",
+        "“Tuwing anihan, kumakanta kami.”"
+      ],
+      "stamp": "NAITALA NA ✓",
+      "stampAt": "c1+2.2",
+      "captions": [
+        {
+          "say": "[curious] Kumpleto ang pamilya ngayong holidays, pero ang mga kwento ni Lola, saan mapupunta?",
+          "show": "Holidays kasama si Lola? *Saan mapupunta ang kwento niya?*"
+        },
+        {
+          "say": "Si Claude ang nagtanong, si Lola ang sumagot, at may doc na para kay Kyra. Free plan.",
+          "show": "Claude voice mode → *doc para kay Kyra*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "type": "lskset",
+      "transition": "fade",
+      "path": "Settings › Voice and dictation",
+      "pickAt": "c0+3.4",
+      "mic": {
+        "big": "Mic",
+        "sub": "dictation: text lang",
+        "at": "c1+0.4"
+      },
+      "wave": {
+        "big": "Sound wave",
+        "sub": "voice mode: nag-uusap",
+        "at": "c1+1.6"
+      },
+      "captions": [
+        {
+          "say": "Una, sa Settings, Voice and dictation, sa Language under Voice mode, piliin ang Tagalog. Beta pa 'yan.",
+          "show": "Voice mode › Language › *Tagalog (beta)*"
+        },
+        {
+          "say": "Sa chat, ang sound wave icon ang i-tap, hindi ang mic. Dictation lang ang mic.",
+          "show": "Sound wave, *hindi ang mic*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "type": "lsktalk",
+      "transition": "fade",
+      "lines": [
+        {
+          "text": "Interview my mom about her stories",
+          "at": "c0+1.0"
+        },
+        {
+          "text": "for my daughter Kyra.",
+          "at": "c0+3.0"
+        },
+        {
+          "text": "One short question at a time,",
+          "at": "c0+4.8"
+        },
+        {
+          "text": "in Tagalog.",
+          "at": "c0+6.6"
+        }
+      ],
+      "voiceAt": "c1",
+      "tag": "Sample",
+      "turns": [
+        {
+          "who": "claude",
+          "text": "Saan po kayo lumaki?",
+          "at": "c1+1.6"
+        },
+        {
+          "who": "lola",
+          "text": "Sa Batangas, may palayan kami.",
+          "at": "c1+3.0"
+        },
+        {
+          "who": "claude",
+          "text": "Ano po ang naaalala ninyo roon?",
+          "at": "c1+4.6"
+        },
+        {
+          "who": "lola",
+          "text": "Tuwing anihan, kumakanta kami.",
+          "at": "c2+0.2"
+        }
+      ],
+      "stopAt": "c2+1.6",
+      "saved": "📝 Naka-save sa chat ✓",
+      "captions": [
+        {
+          "say": "I-type muna: interview my mom about her stories for my daughter Kyra, one short question at a time, in Tagalog.",
+          "show": "I-type muna ang *prompt*"
+        },
+        {
+          "say": "Then i-tap ang sound wave at iabot kay Lola ang phone. Si Claude ang nagtatanong, isa-isa.",
+          "show": "Iabot kay Lola: *isang tanong at a time*"
+        },
+        {
+          "say": "Pag natapos na si Lola, i-tap ang Stop. Naka-save sa chat ang transcript.",
+          "show": "Stop → *naka-save ang transcript*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c2+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c2+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "doc",
+      "type": "lskdoc",
+      "transition": "fade",
+      "ask": "Make a doc from her stories.",
+      "ask2": "One tab per story, keep her words.",
+      "question": "Anong title ang gusto mo?",
+      "qAt": "c1+0.3",
+      "docAt": "c1+1.6",
+      "title": "Mga kwento ni Lola para kay Kyra",
+      "tabs": [
+        "Batangas",
+        "Si Lolo",
+        "Anihan"
+      ],
+      "lines": [
+        "“Sa Batangas ako lumaki.”",
+        "“Tuwing anihan, kumakanta kami.”"
+      ],
+      "chip": "📂 Nasa Artifacts tab",
+      "chipAt": "c1+4.0",
+      "captions": [
+        {
+          "say": "Sa same chat, i-type: make a doc from her stories, one tab per story, keep her words.",
+          "show": "Same chat: *make a doc*"
+        },
+        {
+          "say": "May ilang tanong muna si Claude, then may doc na with tabs, nasa Artifacts tab.",
+          "show": "Isang tab bawat kwento · *Artifacts tab*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.0"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+4.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "type": "lsktips",
+      "transition": "fade",
+      "head": "Tatlong *tip*",
+      "tips": [
+        {
+          "icon": "📱",
+          "big": "Ilapit",
+          "sub": "ang phone kay Lola",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "📖",
+          "big": "Basahin",
+          "sub": "sa kanya: names at dates",
+          "at": "c0+3.2"
+        },
+        {
+          "icon": "🔗",
+          "big": "Link",
+          "sub": "web o desktop, view only",
+          "at": "c1+0.4"
+        }
+      ],
+      "warn": "Free link: account 30+ days · sample lang",
+      "warnAt": "c1+3.0",
+      "captions": [
+        {
+          "say": "[warm] Tip: ilapit ang phone kay Lola. Then basahin sa kanya ang bawat tab, para ma-check ang names at dates.",
+          "show": "Basahin kay Lola: *names at dates*"
+        },
+        {
+          "say": "Para sa family group chat, i-share ang link mula sa web o desktop. View only 'yan.",
+          "show": "Share link sa web o desktop · *view only*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.2"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+3.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+0.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt sa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: kwento ni Lola?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang prompt.",
+          "show": "Nasa caption ang prompt."
+        },
+        {
+          "say": "Comment: anong kwento ni Lola ang gusto mong marinig ni Kyra?",
+          "show": "*Comment: anong kwento ni Lola ang gusto mong marinig?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-30",
+    "worksIn": "Claude app on iOS or Android, every plan including Free. Once: open the side menu, tap the gear (Settings) > Voice and dictation > tap Language under Voice mode > Tagalog (languages other than English are in beta). Type the interview prompt in a new chat and send it, then tap the sound wave icon next to the microphone icon in the message box to start voice mode (the mic is dictation, speech to text only) and hand the phone to Lola; tap Stop to end. The transcript is saved in the chat history, and text and voice can be switched in the same conversation. Then type in the same chat to ask for a doc: Claude Docs is on by default on Free and up, needs Code execution and file creation (Create and edit files) on in Settings > Capabilities, Claude asks a few questions first, a doc can have several tabs, and on the phone you open it from the Artifacts tab and can edit it. Sharing settings can't be changed in the iOS or Android app: share from claude.ai or Claude Desktop with Share > Anyone with the link (Free: account at least 30 days old; people with the link can only view). Voice counts toward usage limits.",
+    "sources": [
+      {
+        "title": "Claude help: Use voice mode (all plans incl. Free on Claude Mobile iOS and Android; tap the voice mode icon, a sound wave symbol next to the microphone icon; Claude stays in voice mode until Stop; transcript saved in chat history; switch between text and voice within the same conversation; Tagalog listed, languages other than English in beta; mobile: Settings > Voice and dictation > Language under Voice mode; speak clearly at a normal pace if Claude doesn't recognize your voice; voice counts toward usage limits)",
+        "url": "https://support.claude.com/en/articles/11101966-use-voice-mode"
+      },
+      {
+        "title": "Claude help: Use dictation on Claude mobile (the microphone icon turns speech into text; voice mode is the two-way spoken conversation)",
+        "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+      },
+      {
+        "title": "Claude help: Get started with Claude Docs (Free, Pro, Max, Ultra, Team, Enterprise, on by default; ask for a doc in any conversation; Claude asks clarifying questions up front; a doc can have more than one tab; saved in the Artifacts tab; iOS and Android: ask in any conversation, open it from the Artifacts tab, edit it; sharing settings can't be changed in the iOS and Android app)",
+        "url": "https://support.claude.com/en/articles/16923645"
+      },
+      {
+        "title": "Claude help: What are artifacts and how do I use them? (artifacts on every plan; Code execution and file creation / Create and edit files needed to create or edit artifacts in chat)",
+        "url": "https://support.claude.com/en/articles/17153992-create-and-use-artifacts"
+      },
+      {
+        "title": "Claude help: Share artifacts (Free: Anyone with the link for docs, account at least 30 days old; can't change sharing in Claude for iOS or Android; anyone with the link can only view a doc)",
+        "url": "https://support.claude.com/en/articles/9547008-share-artifacts"
+      }
+    ],
+    "claims": [
+      "Voice mode is on every plan including Free, in the Claude app on iOS and Android",
+      "Voice mode lists Tagalog; set it once in Settings > Voice and dictation > Language under Voice mode; languages other than English are in beta",
+      "Start voice mode with the sound wave icon next to the microphone icon; the mic is dictation (speech becomes text), voice mode is a spoken back-and-forth",
+      "Typing the prompt first and then switching to voice in the same chat keeps the context (switch between text and voice within the same conversation)",
+      "Asking one short question at a time, in Tagalog, is a prompt instruction, not a product feature",
+      "Tap Stop to end voice mode; the transcript is saved in the chat history",
+      "In the same chat, typing 'Make a doc from her stories. One tab per story, keep her words.' asks for a Claude Doc; Claude asks a few questions first; a doc can have more than one tab; it is saved in the Artifacts tab and can be edited on the phone",
+      "Claude Docs is on every plan including Free and needs Code execution and file creation (Create and edit files) on",
+      "Bring the phone close to Lola: the docs advise speaking clearly if Claude doesn't recognize your voice; read every tab back to Lola to check names and dates (the doc is Claude's write-up, not guaranteed word for word)",
+      "Sharing can't be changed in the iOS or Android app; share from the web or desktop with Anyone with the link; people with the link can only view (Free: account at least 30 days old)",
+      "Lola's stories, Claude's questions, the doc tabs and the title question on screen are labeled samples, not real output",
+      "Not claimed: that voice mode tells two speakers apart, transcription accuracy, mixed Taglish recognition, that the doc keeps every word, recording or keeping audio (the audio is deleted by default), ChatGPT"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-30",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched and read all five sources: Use voice mode (11101966), Use dictation on Claude mobile (10065434), Get started with Claude Docs (16923645), Create and use artifacts (17153992) and Share artifacts (9547008). Voice mode: all plans incl. Free on iOS and Android; mobile button is the sound wave symbol next to the microphone; stays on until Stop; Tagalog listed, non-English in beta; mobile path Settings > Voice and dictation > Language under Voice mode; text and voice switch in the same conversation with context carried over (so typing the prompt first is supported); transcript saved in chat history; the mic is dictation. Claude Docs: Free and up, on by default; ask in any conversation; Claude asks a few questions first; several tabs; saved in the Artifacts tab; iOS/Android open and edit it there; making artifacts in chat needs Create and edit files; sharing can't be changed in the mobile apps, so share from web or Desktop with Anyone with the link, view only. Voice-mode tasks are not on Free, but the doc is asked for by typing. No claim of speaker separation, accuracy or a word-for-word doc; samples labeled. Required fix applied: the Free link rule (account at least 30 days old) is now on screen in the tips warning strip. Suggestions taken into the pinned comment: Create and edit files on, push-to-talk when noisy, shared docs also give viewers the chat's attachments. Script check passes: three actionable takeaways, ~50/50 Taglish, no digits or URLs in speech, no risky stress words, Taglish question opener, comment question then And follow the diary., narration 1,106 characters, caption story 248 characters, Prompt block matches the screen."
+    }
+  }
+}

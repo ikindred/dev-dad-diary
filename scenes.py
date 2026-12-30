@@ -99,6 +99,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "bshq", "bshask", "bshgrid", "bshnight", "bshtips",
                "wbdq", "wbdask", "wbdsort", "wbdtime", "wbdtips",
                "gcdq", "gcdlink", "gcdask", "gcdadd", "gcdtips",
+               "lskq", "lskset", "lsktalk", "lskdoc", "lsktips",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -727,6 +728,11 @@ REQUIRED = {
     "wbdtime": ["ask", "days"],
     "wbdtips": ["head", "tips"],
     "gcdq": ["head", "blocks"],
+    "lskq": ["head", "title", "tabs", "lines"],
+    "lskset": ["path", "mic", "wave"],
+    "lsktalk": ["lines", "turns"],
+    "lskdoc": ["ask", "title", "tabs"],
+    "lsktips": ["head", "tips"],
     "gcdlink": ["steps", "app"],
     "gcdask": ["lines", "plan"],
     "gcdadd": ["ask", "events"],
@@ -896,6 +902,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "wbdask.lines": (1, 5), "wbdask.line": 46, "wbdask.card": 26, "wbdask.chips": (1, 4), "wbdask.chip": 30,
     "wbdsort.title": 24, "wbdsort.groups": (3, 3), "wbdsort.group": 12, "wbdsort.notes": (4, 7), "wbdsort.note": 16, "wbdsort.links": (0, 3), "wbdsort.rule": 30,
     "wbdtime.ask": 38, "wbdtime.days": (3, 3), "wbdtime.day": 8, "wbdtime.items": (1, 2), "wbdtime.item": 16, "wbdtime.gapAsk": 44, "wbdtime.gap": 18, "wbdtime.note": 34,
+    "lskq.head": 34, "lskq.title": 34, "lskq.tag": 14, "lskq.who": 10, "lskq.tabs": (2, 3), "lskq.tab": 12, "lskq.lines": (1, 3), "lskq.line": 38, "lskq.stamp": 18,
+    "lskset.path": 32, "lskset.from": 10, "lskset.lang": 10, "lskset.badge": 8, "lskset.big": 18, "lskset.sub": 28,
+    "lsktalk.lines": (1, 4), "lsktalk.line": 38, "lsktalk.turns": (2, 4), "lsktalk.turn": 34, "lsktalk.saved": 26, "lsktalk.tag": 12,
+    "lskdoc.ask": 38, "lskdoc.ask2": 38, "lskdoc.question": 32, "lskdoc.title": 34, "lskdoc.tabs": (2, 4), "lskdoc.tab": 12, "lskdoc.lines": (0, 2), "lskdoc.line": 38, "lskdoc.chip": 26,
+    "lsktips.head": 24, "lsktips.tips": (3, 3), "lsktips.icon": 4, "lsktips.big": 12, "lsktips.sub": 28, "lsktips.warn": 44,
     "gcdq.head": 30, "gcdq.day": 16, "gcdq.tag": 16, "gcdq.people": (2, 2), "gcdq.person": 8, "gcdq.meets": (0, 3), "gcdq.meet": 14, "gcdq.blocks": (2, 6), "gcdq.stamp": 18,
     "gcdlink.url": 26, "gcdlink.steps": (3, 3), "gcdlink.step": 30, "gcdlink.app": 20, "gcdlink.chips": (0, 3), "gcdlink.chip": 26,
     "gcdask.lines": (1, 5), "gcdask.line": 44, "gcdask.planHead": 24, "gcdask.plan": (2, 5), "gcdask.time": 12, "gcdask.note": 22, "gcdask.people": (2, 2), "gcdask.person": 8,
@@ -5554,6 +5565,83 @@ def check_bshtips(scene, c):
     c.text(scene, "warn", "", LIMITS["bshtips.warn"], required=False)
 
 
+# ---------- AI Dad Hack #43 (ep143, Lola's stories for Kyra: voice mode in Tagalog interviews Lola, then a Claude Doc with a tab per story): lskq, lskset, lsktalk, lskdoc, lsktips ----------
+def check_lskq(scene, c):
+    """The question hook with the result on screen: the head question; a doc card (title, tag, a "who" badge) whose tabs
+    (tabs, 2 to 3) pop in turn and whose quoted lines (lines, 1 to 3) type under the first tab; an optional stamp
+    (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["lskq.head"])
+    c.text(scene, "title", "", LIMITS["lskq.title"])
+    c.text(scene, "tag", "", LIMITS["lskq.tag"], required=False)
+    c.text(scene, "who", "", LIMITS["lskq.who"], required=False)
+    _line_items(c, scene, "tabs", LIMITS["lskq.tabs"], LIMITS["lskq.tab"])
+    _line_items(c, scene, "lines", LIMITS["lskq.lines"], LIMITS["lskq.line"])
+    c.text(scene, "stamp", "", LIMITS["lskq.stamp"], required=False)
+
+
+def _lsk_tile(c, scene, key):
+    t = scene.get(key)
+    if not isinstance(t, dict):
+        return c.error(key, 'must be an object like {"big": "Mic", "sub": "dictation lang", "at": "c1"}')
+    c.text(t, "big", f"{key}.", LIMITS["lskset.big"])
+    c.text(t, "sub", f"{key}.", LIMITS["lskset.sub"], required=False)
+
+
+def check_lskset(scene, c):
+    """The setup: a settings card (path) whose Voice mode Language row flips from "from" (default English) to lang
+    (default Tagalog) with a badge (default Beta) at pickAt, a finger tapping it; then two icon tiles, the mic (mic:
+    {"big", "sub", "at"}) that gets crossed out and the sound wave (wave: same) that gets a teal ring."""
+    c.text(scene, "path", "", LIMITS["lskset.path"])
+    for k in ("from", "lang", "badge"):
+        c.text(scene, k, "", LIMITS[f"lskset.{k}"], required=False)
+    _lsk_tile(c, scene, "mic")
+    _lsk_tile(c, scene, "wave")
+
+
+def check_lsktalk(scene, c):
+    """The typed prompt, then the voice interview: a composer whose prompt lines (lines, 1 to 4) type and send; the
+    voice card takes its place at voiceAt with a pulsing sound-wave orb; transcript bubbles (turns: {"who": "claude" or
+    "lola", "text", "at"}) pop in turn; the Stop button is tapped at stopAt and a saved chip (saved) pops."""
+    _line_items(c, scene, "lines", LIMITS["lsktalk.lines"], LIMITS["lsktalk.line"])
+    for i, tn in enumerate(c.entries(scene, "turns", "", LIMITS["lsktalk.turns"])):
+        if not isinstance(tn, dict):
+            c.error(f"turns[{i}]", 'must be an object like {"who": "lola", "text": "Sa Batangas ako lumaki.", "at": "c1+2"}')
+            continue
+        if tn.get("who") not in ("claude", "lola"):
+            c.error(f"turns[{i}].who", 'must be "claude" or "lola"')
+        c.text(tn, "text", f"turns[{i}].", LIMITS["lsktalk.turn"])
+    c.text(scene, "saved", "", LIMITS["lsktalk.saved"], required=False)
+    c.text(scene, "tag", "", LIMITS["lsktalk.tag"], required=False)
+
+
+def check_lskdoc(scene, c):
+    """Text in the same chat, then the doc: a bubble (ask, ask2) types; Claude's question bubble (question) pops at qAt;
+    the doc card (title) rises at docAt, its tabs (tabs, 2 to 4) pop in turn and lines (lines, 0 to 2) type under the
+    first; an optional chip (chip, chipAt)."""
+    c.text(scene, "ask", "", LIMITS["lskdoc.ask"])
+    c.text(scene, "ask2", "", LIMITS["lskdoc.ask2"], required=False)
+    c.text(scene, "question", "", LIMITS["lskdoc.question"], required=False)
+    c.text(scene, "title", "", LIMITS["lskdoc.title"])
+    _line_items(c, scene, "tabs", LIMITS["lskdoc.tabs"], LIMITS["lskdoc.tab"])
+    if "lines" in scene:
+        _line_items(c, scene, "lines", LIMITS["lskdoc.lines"], LIMITS["lskdoc.line"])
+    c.text(scene, "chip", "", LIMITS["lskdoc.chip"], required=False)
+
+
+def check_lsktips(scene, c):
+    """Three tips as polaroids pinned on a string that swing down (tips: {"icon", "big", "sub", "at"}); the head; an
+    optional amber warning strip (warn, warnAt)."""
+    c.text(scene, "head", "", LIMITS["lsktips.head"])
+    for i, item in enumerate(c.entries(scene, "tips", "", LIMITS["lsktips.tips"])):
+        if not isinstance(item, dict):
+            c.error(f"tips[{i}]", 'must be an object like {"icon": "📱", "big": "Ilapit", "sub": "ang phone kay Lola"}')
+            continue
+        c.text(item, "icon", f"tips[{i}].", LIMITS["lsktips.icon"])
+        c.text(item, "big", f"tips[{i}].", LIMITS["lsktips.big"])
+        c.text(item, "sub", f"tips[{i}].", LIMITS["lsktips.sub"], required=False)
+    c.text(scene, "warn", "", LIMITS["lsktips.warn"], required=False)
+
+
 # ---------- AI Dad Hack #42 (ep142, back-to-work Monday: Kyra duty split around both parents' meetings with the Google Calendar connector, plan first, then events with misis as guest): gcdq, gcdlink, gcdask, gcdadd, gcdtips ----------
 GCD_FIRST, GCD_LAST = 8, 17  # the day grid runs 8 AM to 5 PM
 
@@ -8865,6 +8953,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "phxq": check_phxq, "phxapps": check_phxapps, "phxalarm": check_phxalarm, "phxcards": check_phxcards, "phxtips": check_phxtips,
           "bshq": check_bshq, "bshask": check_bshask, "bshgrid": check_bshgrid, "bshnight": check_bshnight, "bshtips": check_bshtips,
           "wbdq": check_wbdq, "wbdask": check_wbdask, "wbdsort": check_wbdsort, "wbdtime": check_wbdtime, "wbdtips": check_wbdtips,
+          "lskq": check_lskq, "lskset": check_lskset, "lsktalk": check_lsktalk, "lskdoc": check_lskdoc, "lsktips": check_lsktips,
           "gcdq": check_gcdq, "gcdlink": check_gcdlink, "gcdask": check_gcdask, "gcdadd": check_gcdadd, "gcdtips": check_gcdtips,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
