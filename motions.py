@@ -1652,6 +1652,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #47 (ep247, falls from the bed): hlgq, hlgpov, hlgwhy, hlgnever, hlgdo, hlgafter, hlgtier, hlgrefs, hlgcard ----
+    # hlgq: her legs kick and the edge arrow wobbles: idle loops (no sound)
+    "hlgq": [],
+    # hlgpov: the thought bubble bobs: an idle loop
+    "hlgpov": [],
+    # hlgwhy: the dotted arrow draws itself from 0.4 s to 1.4 s (BUILD.hlgwhy); the kicks are an idle loop
+    "hlgwhy": [M("draw", "arrow", lambda s, L: (0.4, min(L, 1.4)))],
+    # hlgnever: the cards and their X stamps land on the spot beats (beats carry the sound)
+    "hlgnever": [],
+    # hlgdo: the rows and parts light on the row beats (beats carry the sound)
+    "hlgdo": [],
+    # hlgafter: the clock hand ticks forward once a second from 0.6 s to the end (BUILD.hlgafter)
+    "hlgafter": [M("clock", "clock", lambda s, L: (0.6, max(0.6, L)))],
+    "hlgtier": [],
+    "hlgrefs": [],
+    # hlgcard: hearts float up from 1.2 s, every 1.6 s (BUILD.hlgcard)
+    "hlgcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #46 (ep246, car seat rules): kstq, kstpov, kstarms, kstrear, kstfit, kstride, ksttier, kstrefs, kstcard ----
     # kstq: the taxi's wheels spin and the road dashes slide: idle loops (no sound)
     "kstq": [],

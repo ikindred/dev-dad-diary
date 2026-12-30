@@ -63,6 +63,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "sldq", "sldpov", "sldage", "sldsigns", "sldvs", "sldfirst", "sldtier", "sldrefs", "sldcard",
                "dprq", "dprpov", "dprwhy", "dprsteps", "dprskip", "dprtier", "dprrefs", "dprcard",
                "kstq", "kstpov", "kstarms", "kstrear", "kstfit", "kstride", "ksttier", "kstrefs", "kstcard",
+               "hlgq", "hlgpov", "hlgwhy", "hlgnever", "hlgdo", "hlgafter", "hlgtier", "hlgrefs", "hlgcard",
                "balq", "balpov", "balname", "balvs", "balyear", "balother", "baltier", "balrefs", "balcard",
                "cluq", "clupov", "cluwhat", "clumilk", "clusign", "cluhelp", "clutier", "clurefs", "clucard",
                "ngitiq", "ngitipov", "ngititwo", "ngitiplay", "ngiticheck", "ngitikorek", "ngititier", "ngitirefs", "ngiticard",
@@ -470,6 +471,15 @@ REQUIRED = {
     "sldtier": ["groups"],
     "sldrefs": ["refs", "checked"],
     "sldcard": ["tag", "lines"],
+    "hlgq": ["big", "ask"],
+    "hlgpov": ["name"],
+    "hlgwhy": ["rows"],
+    "hlgnever": ["spots"],
+    "hlgdo": ["rows"],
+    "hlgafter": ["rows"],
+    "hlgtier": ["groups"],
+    "hlgrefs": ["refs", "checked"],
+    "hlgcard": ["tag", "lines"],
     "kstq": ["big", "ask"],
     "kstpov": ["name"],
     "kstarms": ["no", "yes", "stat"],
@@ -1297,6 +1307,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sldtier.title": 30, "sldtier.groups": (1, 3), "sldtier.label": 22, "sldtier.rows": (1, 3), "sldtier.text": 30, "sldtier.src": 46,
     "sldrefs.headline": 30, "sldrefs.refs": (1, 4), "sldrefs.name": 18, "sldrefs.sub": 20, "sldrefs.chip": 28,
     "sldcard.tag": 20, "sldcard.lines": (1, 3), "sldcard.line": 52,
+    "hlgq.tag": 16, "hlgq.big": 10, "hlgq.ask": 26, "hlgq.chip": 30,
+    "hlgpov.name": 12, "hlgpov.chip": 32, "hlgpov.stop": 28,
+    "hlgwhy.title": 26, "hlgwhy.rows": (1, 4), "hlgwhy.text": 28, "hlgwhy.src": 40,
+    "hlgnever.title": 28, "hlgnever.spots": (1, 3), "hlgnever.text": 16, "hlgnever.note": 30, "hlgnever.src": 40,
+    "hlgdo.title": 26, "hlgdo.rows": (1, 4), "hlgdo.text": 30, "hlgdo.src": 40,
+    "hlgafter.title": 26, "hlgafter.rows": (1, 3), "hlgafter.text": 34, "hlgafter.src": 40,
+    "hlgtier.title": 30, "hlgtier.groups": (1, 2), "hlgtier.label": 22, "hlgtier.rows": (1, 5), "hlgtier.text": 30, "hlgtier.src": 46,
+    "hlgrefs.headline": 30, "hlgrefs.refs": (1, 4), "hlgrefs.name": 18, "hlgrefs.sub": 20, "hlgrefs.chip": 28,
+    "hlgcard.tag": 20, "hlgcard.lines": (1, 3), "hlgcard.line": 52,
     "kstq.tag": 16, "kstq.big": 9, "kstq.ask": 26, "kstq.chip": 30,
     "kstpov.name": 12, "kstpov.chip": 30, "kstpov.stop": 28,
     "kstarms.title": 26, "kstarms.no": 18, "kstarms.yes": 18, "kstarms.stat": 8, "kstarms.statNote": 28, "kstarms.src": 40,
@@ -7739,6 +7758,91 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #47 (ep247, falls from the bed / nahulog sa kama): hlgq, hlgpov, hlgwhy, hlgnever, hlgdo, hlgafter, hlgtier, hlgrefs, hlgcard ----------
+HLGWHY_ICONS = ("kick", "roll", "head", "skull")
+HLGNEVER_ICONS = ("bed", "sofa", "table")
+HLGDO_ICONS = ("floor", "hand", "reach", "bouncer")
+HLGAFTER_ICONS = ("phone", "watch", "sleep")
+HLGTIER_ICONS = ("faint", "drowsy", "cry", "bump", "vomit")
+
+
+def check_hlgq(scene, c):
+    """POV hook: a tag, a big coral line, a line under it; the whole baby girl (bow) lies on a big bed near its edge, her legs kick and a little arrow wobbles toward the edge; a wipes pack on a far shelf; a chip at chipAt."""
+    _ka_texts(scene, c, "hlgq", ("tag", "chip"))
+    c.text(scene, "big", "", LIMITS["hlgq.big"])
+    c.text(scene, "ask", "", LIMITS["hlgq.ask"])
+
+
+def check_hlgpov(scene, c):
+    """The dad moment: a bedroom; the whole baby girl (bow) lies on the bed; the dad (man) stands beside it turning toward a shelf with wipes, a thought bubble; a name tag; his chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["hlgpov.name"])
+    _ka_texts(scene, c, "hlgpov", ("chip", "stop"))
+
+
+def check_hlgwhy(scene, c):
+    """Why it's risky: a round inset with the whole baby girl (bow) on a mattress, her legs kicking, a dotted arrow to the edge; rows with icons (kick, roll, head, skull) at their beats; a source line."""
+    _ka_texts(scene, c, "hlgwhy", ("title", "src"))
+    _tq_rows(scene, c, "rows", "hlgwhy", icons=HLGWHY_ICONS)
+
+
+def check_hlgnever(scene, c):
+    """Never leave her alone: one to three spot cards (bed, sofa, table) pop in at their beats, each with a little drawing and a red X that stamps; a note pill at noteAt; a source line."""
+    _ka_texts(scene, c, "hlgnever", ("title", "note", "src"))
+    for i, it in enumerate(c.entries(scene, "spots", "", LIMITS["hlgnever.spots"])):
+        if not isinstance(it, dict) or it.get("icon") not in HLGNEVER_ICONS:
+            c.error(f"spots[{i}]", f"must be an object with an icon from {', '.join(HLGNEVER_ICONS)}")
+            continue
+        c.text(it, "text", f"spots[{i}].", LIMITS["hlgnever.text"])
+
+
+def check_hlgdo(scene, c):
+    """What to do: the whole baby girl (bow) on a changing mat on the floor, the dad's hand resting on her tummy, a basket of diapers and wipes beside them; rows with icons (floor, hand, reach, bouncer) slide in at their beats and light the matching part; a source line."""
+    _ka_texts(scene, c, "hlgdo", ("title", "src"))
+    _tq_rows(scene, c, "rows", "hlgdo", icons=HLGDO_ICONS)
+
+
+def check_hlgafter(scene, c):
+    """If she falls: the baby girl (bow) asleep in her crib, the dad (man) sitting beside it, a 24-hour clock whose hand turns; rows with icons (phone, watch, sleep) at their beats; a source line."""
+    _ka_texts(scene, c, "hlgafter", ("title", "src"))
+    _tq_rows(scene, c, "rows", "hlgafter", icons=HLGAFTER_ICONS)
+
+
+def check_hlgtier(scene, c):
+    """What to watch: one or two cards with a band (er red, now amber, talk teal) carrying a little pillow; rows with a round icon badge (faint, drowsy, cry, bump, vomit) that bobs; a source line under the title."""
+    _ka_texts(scene, c, "hlgtier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["hlgtier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "er", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["hlgtier.label"])
+        if g.get("tone") not in ("er", "now", "talk"):
+            c.error(f"groups[{i}].tone", "must be er, now or talk")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["hlgtier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in HLGTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(HLGTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["hlgtier.text"])
+
+
+def check_hlgrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a pillow badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "hlgrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["hlgrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["hlgrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["hlgrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_hlgcard(scene, c):
+    """The closing teal card; under it mom (a woman) and dad (a man) sit on a play mat on the floor with the baby girl (bow) between them; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["hlgcard.tag"])
+    _items(scene, c, "lines", LIMITS["hlgcard.lines"], LIMITS["hlgcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #46 (ep246, car seat rules / kandong sa taxi): kstq, kstpov, kstarms, kstrear, kstfit, kstride, ksttier, kstrefs, kstcard ----------
 KSTREAR_ICONS = ("rear", "limit", "back", "airbag")
 KSTFIT_ICONS = ("pinch", "clip", "thin", "pad")
@@ -8970,6 +9074,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "hlgq": check_hlgq, "hlgpov": check_hlgpov, "hlgwhy": check_hlgwhy, "hlgnever": check_hlgnever, "hlgdo": check_hlgdo, "hlgafter": check_hlgafter, "hlgtier": check_hlgtier, "hlgrefs": check_hlgrefs, "hlgcard": check_hlgcard,
           "kstq": check_kstq, "kstpov": check_kstpov, "kstarms": check_kstarms, "kstrear": check_kstrear, "kstfit": check_kstfit, "kstride": check_kstride, "ksttier": check_ksttier, "kstrefs": check_kstrefs, "kstcard": check_kstcard,
           "dprq": check_dprq, "dprpov": check_dprpov, "dprwhy": check_dprwhy, "dprsteps": check_dprsteps, "dprskip": check_dprskip, "dprtier": check_dprtier, "dprrefs": check_dprrefs, "dprcard": check_dprcard,
           "sldq": check_sldq, "sldpov": check_sldpov, "sldage": check_sldage, "sldsigns": check_sldsigns, "sldvs": check_sldvs, "sldfirst": check_sldfirst, "sldtier": check_sldtier, "sldrefs": check_sldrefs, "sldcard": check_sldcard,

@@ -1,0 +1,696 @@
+{
+  "number": 247,
+  "title": "Dad Lesson #47: Nahulog sa kama si baby? Paano iwas at ano'ng bantayan",
+  "series": "dl",
+  "seriesNumber": 47,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Nahulog sa kama si *baby?*",
+    "note": "Dad research · AAP, NHS"
+  },
+  "caption": "Isang segundo lang ako tumalikod para kumuha ng wipes. Hinanap ko ang sinasabi ng AAP, NHS at MedlinePlus: bakit nahuhulog si baby sa kama, paano ito maiiwasan, at ano'ng gagawin at babantayan kung mahulog siya. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- NHS, Baby and toddler safety: https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/\n- NHS, Head injury and concussion: https://www.nhs.uk/conditions/minor-head-injury/\n- AAP HealthyChildren.org, Changing Table Safety: https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Changing-Table-Safety.aspx\n- AAP HealthyChildren.org, Concussions in Babies: What to Do If Your Infant or Toddler Hits Their Head: https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/concussions-in-babies-what-to-do-if-your-infant-or-toddler-hits-their-head.aspx\n- AAP HealthyChildren.org, Head Injury in Children: How to Know If It's Minor or Serious: https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Head-Injury.aspx\n- MedlinePlus, Preventing head injuries in children: https://medlineplus.gov/ency/patientinstructions/000130.htm\n- MedlinePlus, Head injury - first aid: https://medlineplus.gov/ency/article/000028.htm",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hlgq",
+      "tag": "POV",
+      "big": "1 segundo",
+      "ask": "lang akong *tumalikod*",
+      "chip": "Safe ba? Dad research",
+      "chipAt": "c1",
+      "captions": [
+        "POV: kukunin mo lang ang wipes. Isang segundo lang.",
+        "Nasa kama si baby, mag-isa. Safe ba talaga 'yon?"
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "hlgpov",
+      "name": "Kyra",
+      "chip": "\"Di pa naman siya gumugulong\"",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "Si Kyra, nasa kama namin. Hindi pa siya marunong gumulong.",
+        "Sabi ko sa sarili ko: \"Saglit lang naman, okay lang 'yan.\"",
+        "Pero totoo ba 'yon? Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "hlgwhy",
+      "title": "Bakit *delikado?*",
+      "rows": [
+        {
+          "icon": "kick",
+          "text": "Malikot at sumisipa",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "roll",
+          "text": "Malapit na siyang gumulong",
+          "at": "c1"
+        },
+        {
+          "icon": "head",
+          "text": "Malaki ang ulo, nauuna",
+          "at": "c2"
+        },
+        {
+          "icon": "skull",
+          "text": "Malambot pa ang bungo",
+          "at": "c3"
+        }
+      ],
+      "src": "NHS · AAP",
+      "captions": [
+        "Bakit delikado? Sabi ng NHS, mabilis mag-learn gumalaw at sumipa si baby.",
+        "At soon, gugulong na siya, kaya puwede siyang mahulog.",
+        "Sabi ng AAP, mas malaki ang ulo niya, kaya ulo ang madalas mauna.",
+        "At soft at manipis pa ang bungo niya."
+      ]
+    },
+    {
+      "id": "never",
+      "type": "hlgnever",
+      "title": "Never iwan, *kahit saglit*",
+      "spots": [
+        {
+          "icon": "bed",
+          "text": "Kama",
+          "at": "c0+0.8"
+        },
+        {
+          "icon": "sofa",
+          "text": "Sofa",
+          "at": "c1"
+        },
+        {
+          "icon": "table",
+          "text": "Changing table",
+          "at": "c1+1.2"
+        }
+      ],
+      "note": "Kahit naka-strap pa siya",
+      "noteAt": "c2",
+      "src": "NHS · AAP · MedlinePlus",
+      "captions": [
+        "Kaya ang rule: never siyang iwan mag-isa,",
+        "sa kama, sa sofa, o sa changing table, kahit isang segundo.",
+        "Kahit naka-strap pa siya, hindi 'yon sapat, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "hlgdo",
+      "title": "Ano'ng *gawin?*",
+      "rows": [
+        {
+          "icon": "floor",
+          "text": "Magpalit sa mat sa sahig",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "hand",
+          "text": "Laging may kamay sa kanya",
+          "at": "c1"
+        },
+        {
+          "icon": "reach",
+          "text": "Gamit, abot-kamay mo",
+          "at": "c2"
+        },
+        {
+          "icon": "bouncer",
+          "text": "Bouncer at car seat, sa sahig",
+          "at": "c3"
+        }
+      ],
+      "src": "NHS · AAP",
+      "captions": [
+        "Mas safe: magpalit ng diaper sa changing mat na nasa sahig.",
+        "Kapag nasa mataas siya, laging may isang kamay ka sa kanya.",
+        "I-prepare ang diaper at wipes na abot-kamay mo, para hindi ka aalis.",
+        "At ang bouncer o car seat, sa sahig ilagay, hindi sa mesa."
+      ]
+    },
+    {
+      "id": "after",
+      "type": "hlgafter",
+      "title": "Kung *nahulog* siya",
+      "rows": [
+        {
+          "icon": "phone",
+          "text": "Higit sa light bump? Call si pedia",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "watch",
+          "text": "May adult sa tabi, 24 hours",
+          "at": "c1"
+        },
+        {
+          "icon": "sleep",
+          "text": "Puwede siyang matulog",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "Kung nahulog siya at higit sa light bump, tawagan agad si pedia.",
+        "Dapat may adult sa tabi niya sa unang twenty-four hours.",
+        "Puwede siyang matulog. No need gisingin, maliban kung sabi ni pedia."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "hlgtier",
+      "title": "Ano'ng *bantayan?*",
+      "groups": [
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "faint",
+              "text": "Nawalan ng malay o nangisay",
+              "at": "c0+0.4"
+            },
+            {
+              "icon": "drowsy",
+              "text": "Antok na antok, di magising",
+              "at": "c1"
+            },
+            {
+              "icon": "vomit",
+              "text": "Paulit-ulit na nagsusuka",
+              "at": "c1+1.8"
+            },
+            {
+              "icon": "cry",
+              "text": "Di mapatahan, ayaw dumede",
+              "at": "c2"
+            },
+            {
+              "icon": "bump",
+              "text": "Under one + bukol sa ulo",
+              "at": "c3"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "now",
+          "at": "c4",
+          "rows": [
+            {
+              "icon": "vomit",
+              "text": "Isang suka lang, o worried ka",
+              "at": "c4+0.4"
+            }
+          ]
+        }
+      ],
+      "src": "AAP · NHS · MedlinePlus",
+      "captions": [
+        "Emergency agad kung nawalan siya ng malay, kahit saglit, o nangisay.",
+        "Kung antok na antok siya, hindi magising, o paulit-ulit na nagsusuka.",
+        "Kung iyak nang iyak, ayaw dumede, o iba ang kilos niya.",
+        {
+          "say": "Under one year at may bukol, /paˈsaʔ/ o sugat sa ulo? Emergency din, sabi ng NHS.",
+          "show": "Under one year at may bukol, pasa o sugat sa ulo? Emergency din, sabi ng NHS."
+        },
+        "Isang beses lang nagsuka, o worried ka? Tawagan agad si pedia."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "hlgrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "MedlinePlus",
+          "sub": "NIH",
+          "at": "c1+0.8"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS at MedlinePlus.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "hlgcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "title": "NHS: Baby and toddler safety",
+        "url": "https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/"
+      },
+      {
+        "title": "NHS: Head injury and concussion",
+        "url": "https://www.nhs.uk/conditions/minor-head-injury/"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Changing Table Safety",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Changing-Table-Safety.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Concussions in Babies: What to Do If Your Infant or Toddler Hits Their Head",
+        "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/concussions-in-babies-what-to-do-if-your-infant-or-toddler-hits-their-head.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Head Injury in Children: How to Know If It's Minor or Serious",
+        "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Head-Injury.aspx"
+      },
+      {
+        "title": "MedlinePlus (NIH): Preventing head injuries in children",
+        "url": "https://medlineplus.gov/ency/patientinstructions/000130.htm"
+      },
+      {
+        "title": "MedlinePlus (NIH): Head injury - first aid",
+        "url": "https://medlineplus.gov/ency/article/000028.htm"
+      }
+    ],
+    "claims": [
+      "1. Babies soon wriggle and kick, and before long they can roll over, so they can roll off beds and changing tables [NHS Baby and toddler safety: \"Babies soon learn to wriggle and kick. It's not long before they can roll over, which means that they can roll off beds and changing tables.\"]",
+      "2. A baby's head is large compared to the body (top-heavy), so babies are more likely to fall headfirst [AAP Concussions in Babies: \"An infant or toddler's head is large compared to their body. This makes them top-heavy. So, they are more likely than an older child to fall headfirst\"]",
+      "3. A baby's skull is softer and thinner [AAP Concussions in Babies: \"a baby's skull is softer and thinner than an older child's.\"]",
+      "4. Never leave her alone on a bed, sofa or changing table, even for a second [NHS Baby and toddler safety: \"Do not leave your baby unattended on a bed, sofa or changing table, even for a second, as they could roll off.\"; MedlinePlus: \"Do not leave a young infant alone on a high place such as a bed or sofa.\"; AAP Changing Table Safety: \"Never leave a child unattended on a dressing table, even for a moment\"]",
+      "5. Even strapped in, the strap is not enough [AAP Changing Table Safety: \"Buckle the safety strap, but don't depend on it alone to keep your child secure. Never leave a child unattended on a dressing table, even for a moment, even if he is strapped.\"]",
+      "6. Change her nappy on a changing mat on the floor [NHS Baby and toddler safety: \"Change your baby's nappy on a changing mat on the floor.\"]",
+      "7. When she's up on furniture, always keep a hand on her [AAP Concussions in Babies: \"Always keep a hand on your child while they're on furniture, including diaper changing tables.\"]",
+      "8. Keep diapering supplies within your reach so you don't have to leave her side [AAP Changing Table Safety: \"Keep diapering supplies within your reach—but out of your child's reach—so you don't have to leave your baby's side to get them.\"]",
+      "9. Bouncers and baby car seats go on the floor, not on a table [NHS Baby and toddler safety: \"Always keep bouncing cradles or baby car seats on the floor, rather than on a table or kitchen worktop, as your baby's wriggling could tip it over the edge.\"]",
+      "10. After a fall, for anything more than a light bump on the head, call the pediatrician [AAP Head Injury: \"For anything more than a light bump on the head, you should call your child's doctor.\"; NHS Head injury: \"Call 111 if you need advice for a child under 5 years old.\"]",
+      "11. An adult stays with her for at least the first 24 hours [AAP Head Injury: \"You or another responsible adult should stay with your child for the first 24 hours\"; NHS Head injury: \"make sure an adult stays with you or your child for at least the first 24 hours\"]",
+      "12. She can sleep; no need to keep waking her unless the pedia says so [AAP Head Injury: \"It is okay for your child to go to sleep. However, your child's doctor may recommend that you check your child every 2 to 3 hours.\"; AAP Concussions in Babies: \"there is no need to periodically wake them up when they're asleep if they have a concussion unless their doctor advises you to do this.\"; NHS: \"you or your child do not need to stay awake if you're tired\"]",
+      "13. Emergency: lost consciousness, even briefly, or a fit [AAP Concussions in Babies (emergency department right away): \"Loss of consciousness (even a brief loss of consciousness should be taken seriously...)\"; AAP Head Injury: \"If your child loses consciousness, call 911.\"; NHS Call 999: \"has been knocked out and has not woken up\" / \"has a fit (seizure)\"]",
+      "14. Emergency: very drowsy or can't be woken, or vomiting repeatedly [AAP Concussions in Babies: \"Looks very drowsy or cannot be awakened.\"; NHS Call 999: \"cannot stay awake or keep their eyes open\"; AAP Concussions in Babies (emergency department right away): \"Repeated vomiting or nausea\"; MedlinePlus Head injury - first aid (get medical help right away): \"Vomits more than once\"]",
+      "15. Emergency: won't stop crying and can't be consoled, won't feed, or not acting like herself [AAP Concussions in Babies: \"Will not stop crying and cannot be consoled (infants)\" / \"Unusual behavior or not acting like their usual self\"; NHS Call 999: \"their behaviour has changed\"; AAP Concussions in Babies: \"Will not nurse or eat (infants)\"]",
+      "16. Emergency: under one year with a bruise, swelling or cut on the head [NHS Call 999: \"has a bruise, swelling or large cut on their head and they are under 1 year old\"]",
+      "17. Vomited once, or you're worried: call the pedia right away (repeated vomiting is in the emergency tier, claim 14) [NHS Get help from NHS 111: \"are being sick (vomiting)\" / \"have any other symptoms you're worried about\"; MedlinePlus Head injury - first aid: \"Children often vomit once after a head injury. This may not be a problem, but contact your health care provider for further guidance.\"]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-31",
+      "result": "PASS WITH FIXES, all required fixes applied but one (see below). A separate reviewer subagent that did not write the episode fetched all 7 sources live on 2026-12-31 Manila (NHS Baby and toddler safety; NHS Head injury and concussion; AAP HealthyChildren.org Changing Table Safety, Concussions in Babies, Head Injury in Children; MedlinePlus Preventing head injuries in children; MedlinePlus Head injury - first aid) and checked every narration line, on-screen text, thumbnail, title, post caption and all 17 claims. Confirmed: babies wriggle, kick and soon roll, so they can roll off beds and changing tables; a baby's head is large (top-heavy, falls headfirst) and the skull softer and thinner; never alone on a bed, sofa or changing table even for a second, even strapped; change on a mat on the floor, a hand on her on furniture, supplies within reach, bouncers and car seats on the floor; after a fall call the pedia for more than a light bump, an adult stays the first 24 hours, sleep is okay without waking her unless the doctor says; emergency for loss of consciousness, a fit, very drowsy or can't be woken, inconsolable crying or not herself, under one with a bruise, swelling or cut on the head. Required fixes applied: (1) repeated vomiting moved to the emergency tier (AAP: 'Repeated vomiting or nausea' = emergency department; MedlinePlus: 'Vomits more than once' = help right away), the pedia tier now says vomited once; (2) 'kumikislot' (startle) replaced with 'malikot' / 'gumalaw-galaw' for wriggle. Fix 3 not applied: the reviewer read the 2026-12-31 dates as tomorrow, but the run's date is 2026-12-31 in Manila, the convention every episode uses. Suggestions applied: AAP 'Will not nurse or eat (infants)' added to the emergency tier ('ayaw dumede'); English swaps for a closer ~50/50 Taglish (mag-learn, soon, soft, I-prepare, no need, worried). Script check passed: numbers spoken as English words, no spoken web address, pasa carries IPA /paˈsaʔ/, kaya always 'so', siya/niya for Kyra, disclaimer once, comment ask then 'Follow the diary.', the first two scenes give no answer, no medicines, doses, fever numbers, treatments or diagnosing (ice packs and paracetamol on the sources deliberately left out)."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "ding",
+      "hook.c1",
+      0.3
+    ],
+    [
+      "whoosh",
+      "kyra-0.15",
+      0.3
+    ],
+    [
+      "ding",
+      "kyra.c1",
+      0.3
+    ],
+    [
+      "pop",
+      "kyra.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "why-0.15",
+      0.3
+    ],
+    [
+      "scribble",
+      "why.c0+0.22",
+      0.35
+    ],
+    [
+      "pop",
+      "why.c0+0.8",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "never-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "never.c0+0.8",
+      0.4
+    ],
+    [
+      "pop",
+      "never.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "never.c1+1.2",
+      0.4
+    ],
+    [
+      "ding",
+      "never.c2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "do-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "do.c0+0.6",
+      0.4
+    ],
+    [
+      "pop",
+      "do.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "do.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "do.c3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "after-0.15",
+      0.3
+    ],
+    [
+      "tick",
+      "after.c0+0.42",
+      0.35
+    ],
+    [
+      "pop",
+      "after.c0+0.6",
+      0.4
+    ],
+    [
+      "tock",
+      "after.c0+1.22",
+      0.35
+    ],
+    [
+      "tick",
+      "after.c0+2.02",
+      0.35
+    ],
+    [
+      "tock",
+      "after.c0+2.82",
+      0.35
+    ],
+    [
+      "tick",
+      "after.c0+3.62",
+      0.35
+    ],
+    [
+      "pop",
+      "after.c1",
+      0.4
+    ],
+    [
+      "tock",
+      "after.c1+0.19",
+      0.35
+    ],
+    [
+      "tick",
+      "after.c1+0.99",
+      0.35
+    ],
+    [
+      "tock",
+      "after.c1+1.79",
+      0.35
+    ],
+    [
+      "tick",
+      "after.c1+2.59",
+      0.35
+    ],
+    [
+      "tock",
+      "after.c1+3.39",
+      0.35
+    ],
+    [
+      "pop",
+      "after.c2",
+      0.4
+    ],
+    [
+      "tick",
+      "after.c2+0.49",
+      0.35
+    ],
+    [
+      "tock",
+      "after.c2+1.29",
+      0.35
+    ],
+    [
+      "tick",
+      "after.c2+2.09",
+      0.35
+    ],
+    [
+      "tock",
+      "after.c2+2.89",
+      0.35
+    ],
+    [
+      "tick",
+      "after.c2+3.69",
+      0.35
+    ],
+    [
+      "whoosh",
+      "flags-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "flags.c0",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c0+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c1+1.8",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c4",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c4+0.4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "sources-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "sources.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+0.8",
+      0.4
+    ],
+    [
+      "ding",
+      "sources.c2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "pedia-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "pedia.c0",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c0+1.02",
+      0.2
+    ],
+    [
+      "bubble",
+      "pedia.c0+2.62",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+0.9",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1+1.2",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+2.5",
+      0.2
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ],
+    [
+      "scribble",
+      "cta.c0+1.22",
+      0.35
+    ]
+  ]
+}

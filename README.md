@@ -641,6 +641,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
 | ep246 (Dad Lesson #46, car seat rules / kandong lang sa taxi?) | `kstq`, `kstpov`, `kstarms`, `kstrear`, `kstfit`, `kstride`, `ksttier`, `kstrefs`, `kstcard` |
+| ep247 (Dad Lesson #47, falls from the bed / nahulog sa kama) | `hlgq`, `hlgpov`, `hlgwhy`, `hlgnever`, `hlgdo`, `hlgafter`, `hlgtier`, `hlgrefs`, `hlgcard` |
 | ep244 (Dad Lesson #44, diaper rash / namumula ang pwet) | `dprq`, `dprpov`, `dprwhy`, `dprsteps`, `dprskip`, `dprtier`, `dprrefs`, `dprcard` |
 | ep243 (Dad Lesson #43, starting solids / signs of readiness) | `sldq`, `sldpov`, `sldage`, `sldsigns`, `sldvs`, `sldfirst`, `sldtier`, `sldrefs`, `sldcard` |
 | ep241 (Dad Lesson #41, birthmarks / Mongolian spot o pasa) | `balq`, `balpov`, `balname`, `balvs`, `balyear`, `balother`, `baltier`, `balrefs`, `balcard` |
@@ -7168,6 +7169,119 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep247 components -->
+#### `hlgq`: POV hook: a tag, a big coral line, a line under it; the whole baby girl (bow) lies near the edge of a big bed, her legs kick and a dotted arrow wobbles toward the edge; the wipes sit on a far shelf; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `big` | Up to 10. |
+| `ask` | Up to 26. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "hlgq", "tag": "POV", "big": "1 segundo", "ask": "lang akong *tumalikod*", "chip": "Safe ba? Dad research", "chipAt": "c1", "captions": ["POV: kukunin mo lang ang wipes. Isang segundo lang.", "Nasa kama si baby, mag-isa. Safe ba talaga 'yon?"]}
+```
+
+#### `hlgpov`: the dad moment: a bedroom, the whole baby girl (bow) lies on the bed; the worried dad (man) reaches for the wipes on a high shelf under a bobbing thought bubble; a name tag; his chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 32. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "hlgpov", "name": "Kyra", "chip": "\"Di pa naman siya gumugulong\"", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": ["Si Kyra, nasa kama namin. Hindi pa siya marunong gumulong.", "Sabi ko sa sarili ko: \"Saglit lang naman, okay lang 'yan.\"", "Pero totoo ba 'yon? Kaya nag-research ako."]}
+```
+
+#### `hlgwhy`: why it's risky: a round inset with the whole baby girl (bow) kicking on a mattress near its edge, a dotted arrow draws itself from 0.4 s to 1.4 s; rows (`kick`, `roll`, `head`, `skull`) slide in at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 4 items, text up to 28. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "hlgwhy", "title": "Bakit *delikado?*", "rows": [{"icon": "kick", "text": "Malikot at sumisipa", "at": "c0+0.8"}, {"icon": "roll", "text": "Malapit na siyang gumulong", "at": "c1"}, {"icon": "head", "text": "Malaki ang ulo, nauuna", "at": "c2"}, {"icon": "skull", "text": "Malambot pa ang bungo", "at": "c3"}], "src": "NHS · AAP", "captions": ["Bakit delikado? Ayon sa NHS, mabilis mag-learn si baby na gumalaw-galaw at sumipa.", "At soon, gugulong na siya, kaya puwede siyang mahulog.", "Sabi ng AAP, malaki ang ulo niya kumpara sa katawan, kaya ulo ang madalas mauna.", "At soft at manipis pa ang bungo niya."]}
+```
+
+#### `hlgnever`: never leave her alone: spot cards (`bed`, `sofa`, `table`) with the baby girl on each pop in at their beats and a red X stamps on each corner 0.3 s later; a note pill at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28. |
+| `spots` | 1 to 3 items, text up to 16. |
+| `note` / `noteAt` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "never", "type": "hlgnever", "title": "Never iwan, *kahit saglit*", "spots": [{"icon": "bed", "text": "Kama", "at": "c1"}, {"icon": "sofa", "text": "Sofa", "at": "c1+0.9"}, {"icon": "table", "text": "Changing table", "at": "c1+1.8"}], "note": "Kahit naka-strap pa siya", "noteAt": "c2", "src": "NHS · AAP · MedlinePlus", "captions": ["Kaya ang rule: never siyang iwan mag-isa,", "sa kama, sa sofa, o sa changing table, kahit isang segundo.", "Kahit naka-strap pa siya, hindi 'yon sapat, sabi ng AAP."]}
+```
+
+#### `hlgdo`: what to do: the whole baby girl (bow) on a changing mat on the floor, the dad's hand on her tummy (clear of her head), a basket of diapers within reach, a bouncer on the floor; rows (`floor`, `hand`, `reach`, `bouncer`) slide in at their beats and light the matching part; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 4 items, text up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "hlgdo", "title": "Ano'ng *gawin?*", "rows": [{"icon": "floor", "text": "Magpalit sa mat sa sahig", "at": "c0+0.6"}, {"icon": "hand", "text": "Laging may kamay sa kanya", "at": "c1"}, {"icon": "reach", "text": "Gamit, abot-kamay mo", "at": "c2"}, {"icon": "bouncer", "text": "Bouncer at car seat, sa sahig", "at": "c3"}], "src": "NHS · AAP", "captions": ["Mas safe: magpalit ng diaper sa changing mat na nasa sahig.", "Kapag nasa mataas siya, laging may isang kamay ka sa kanya.", "I-prepare ang diaper at wipes na abot-kamay mo, para hindi ka aalis.", "At ang bouncer o car seat, sa sahig ilagay, hindi sa mesa."]}
+```
+
+#### `hlgafter`: if she falls: the baby girl (bow) asleep in her crib, the dad (man) sitting beside it, a 24-hour clock whose hand ticks forward once a second from 0.6 s; rows (`phone`, `watch`, `sleep`) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 3 items, text up to 34. |
+| `src` | Up to 40. |
+
+```json
+{"id": "after", "type": "hlgafter", "title": "Kung *nahulog* siya", "rows": [{"icon": "phone", "text": "Higit sa light bump? Call si pedia", "at": "c0+0.6"}, {"icon": "watch", "text": "May adult sa tabi, 24 hours", "at": "c1"}, {"icon": "sleep", "text": "Puwede siyang matulog", "at": "c2"}], "src": "AAP · NHS", "captions": ["Kung nahulog siya at higit sa light bump, tawagan agad si pedia.", "Dapat may adult sa tabi niya sa unang twenty-four hours.", "Puwede siyang matulog. No need gisingin, maliban kung sabi ni pedia."]}
+```
+
+#### `hlgtier`: what to watch: one or two cards with a band (`er` red, `now` amber, `talk` teal) carrying a little pillow; rows with a round icon badge (`faint`, `drowsy`, `cry`, `bump`, `vomit`) that bobs; a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1 to 2 items, 1 to 5 rows each, text up to 30. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "hlgtier", "title": "Ano'ng *bantayan?*", "groups": [{"label": "EMERGENCY AGAD", "tone": "er", "at": "c0", "rows": [{"icon": "faint", "text": "Nawalan ng malay o nangisay", "at": "c0+0.4"}, {"icon": "drowsy", "text": "Antok na antok, di magising", "at": "c1"}, {"icon": "vomit", "text": "Paulit-ulit na nagsusuka", "at": "c1+1.8"}, {"icon": "cry", "text": "Di mapatahan, ayaw dumede", "at": "c2"}, {"icon": "bump", "text": "Under one + bukol sa ulo", "at": "c3"}]}, {"label": "PEDIA AGAD", "tone": "now", "at": "c4", "rows": [{"icon": "vomit", "text": "Isang suka lang, o worried ka", "at": "c4+0.4"}]}], "src": "AAP · NHS · MedlinePlus", "captions": ["Emergency agad kung nawalan siya ng malay, kahit saglit, o nangisay.", "Kung antok na antok siya, hindi magising, o paulit-ulit na nagsusuka.", "Kung iyak nang iyak, ayaw dumede, o iba ang kilos niya.", {"say": "Under one year at may bukol, /paˈsaʔ/ o sugat sa ulo? Emergency din, sabi ng NHS.", "show": "Under one year at may bukol, pasa o sugat sa ulo? Emergency din, sabi ng NHS."}, "Kung isang beses lang siyang nagsuka, o worried ka lang, tawagan agad si pedia."]}
+```
+
+#### `hlgrefs`: the sources: a headline, a checked tag, cards slide in at their beats with a pillow badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | See example. |
+| `refs` | 1 to 4 items, text up to 18. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "hlgrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.4"}, {"name": "MedlinePlus", "sub": "NIH", "at": "c1+0.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS at MedlinePlus.", "Links nasa description."]}
+```
+
+#### `hlgcard`: the closing teal card; under it mom (a woman) and dad (a man) sit on a play mat on the floor with the baby girl (bow) lying between them; hearts float up from 1.2 s, every 1.6 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 items, text up to 52. |
+
+```json
+{"id": "pedia", "type": "hlgcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep247 components -->
 
 <!-- ep246 components -->
 #### `kstq`: question hook: a tag, a big coral word, a line under it; a side-view taxi drives in place with a rear-facing carrier (the baby girl, bow, asleep) in the back window; a chip at chipAt (Dad Lessons)
