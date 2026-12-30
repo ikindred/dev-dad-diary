@@ -554,7 +554,9 @@ def publish(ep, video, when=None):
     except schedule.ScheduleError as err:
         poll.reply(chat, f"{ep} not published: {err}")
         return 1
-    object_path = f"{ep}/{ep}.mp4"
+    # "revision" in published.json marks a fixed video posted again: a new file name, so no cache serves the old one
+    revision = state.get("revision")
+    object_path = f"{ep}/{ep}-r{revision}.mp4" if revision else f"{ep}/{ep}.mp4"
     url = upload_file(video, object_path)
     # state is recorded before any publisher runs, so cleanup finds the file if a later step fails
     state = save_state(ep, {**state, "storage_path": object_path, "uploaded_at": now().isoformat(), "deleted_at": None})
