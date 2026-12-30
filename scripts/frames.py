@@ -68,6 +68,7 @@ QC_JS = """() => {
       const fs = parseFloat(getComputedStyle(e).fontSize), rg = document.createRange(); rg.selectNodeContents(t);
       for (const c of rg.getClientRects()) { const k = Math.max(0, (c.height - fs * 0.72) / 2); texts.push({ n: e, l: c.left, r: c.right, t: c.top + k, b: c.bottom - k }); } } }
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) { const a = texts[i], b = texts[j]; if (a.n === b.n) continue;
+    if (![a, b].every((x) => /[\\p{L}\\p{N}]/u.test(x.n.textContent))) continue;  // a tick or emoji stamped on a number is meant
     const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - Math.max(a.t, b.t);
     if (w > 6 && h > 6) out.push("texts overlap: " + name(a.n) + " and " + name(b.n)); }
   return [...new Set(out)];
