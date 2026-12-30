@@ -1,20 +1,5 @@
 {
   "posts": {
-    "facebook": {
-      "id": "7e11f70bad9147389882155598dc6477",
-      "dueAt": "2026-12-30T07:05:50Z",
-      "via": "upload-post"
-    },
-    "instagram": {
-      "id": "e24c0b4f5d4849f99c97e2d36794b654",
-      "dueAt": "2026-12-30T07:06:06Z",
-      "via": "upload-post"
-    },
-    "tiktok": {
-      "id": "5883dea05dc34ff381ce31c0f9b6e1d7",
-      "dueAt": "2026-12-30T07:08:24Z",
-      "via": "upload-post"
-    },
     "youtube": {
       "id": "2c5cf7fcce0b49cfb136ccc5ae35763a",
       "dueAt": "2026-12-30T10:10:00Z",
