@@ -12,7 +12,8 @@ more than 3 lines, or when it touches the Dad Lessons footer.
 
 Quality check (every scene, every STEP seconds, not only its last frame: the ep245 mitten labels and the ep246 taxi wheels
 were wrong in the middle of a scene, where nobody looked): fails when a label in a drawing hangs half on, half off a shape's
-outline, when two texts overlap, or when a part that spins a full turn travels away from its own centre (wrong pivot).
+outline, when two texts overlap, when a shape covers the baby's face (ep246: dad's arm), when text spills out of its card
+or pill, is covered, is smaller than MIN_TEXT or too pale on its background, or when a part that spins a full turn travels away from its own centre (wrong pivot).
 The sampled frames are saved as out/frames/qc-sheet-N.png contact sheets: look at every one before pushing.
 
 Needs Playwright with Chromium (pip install playwright && python3 -m playwright install chromium) and npm (for a local
@@ -71,6 +72,76 @@ QC_JS = """() => {
     if (![a, b].every((x) => /[\\p{L}\\p{N}]/u.test(x.n.textContent))) continue;  // a tick or emoji stamped on a number is meant
     const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - Math.max(a.t, b.t);
     if (w > 6 && h > 6) out.push("texts overlap: " + name(a.n) + " and " + name(b.n)); }
+  return [...new Set(out)];
+}"""
+MIN_TEXT = 18    # px on the 1080 canvas: smaller text can't be read on a phone
+MIN_CONTRAST = 2.5  # text against the colour right behind it (the brand's amber on teal is 2.8)
+READ_JS = """([minText, minContrast]) => {
+  // faces covered by an arm or a prop, text that spills out of its card / pill, is covered, too small or too pale
+  const out = [], shown = (n) => { let o = 1; for (let a = n; a && a !== document.documentElement; a = a.parentElement) {
+    const cs = getComputedStyle(a); if (cs.display === "none" || cs.visibility === "hidden") return false; o *= parseFloat(cs.opacity); } return o >= 0.6; };
+  const rgba = (c) => { const m = /rgba?\\(([^)]+)\\)/.exec(c); if (!m) return null; const v = m[1].split(/[ ,/]+/).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
+  const lum = (c) => { const f = c.slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const name = (s) => '"' + s.trim().slice(0, 30) + '"';
+  const solid = (g, p, inv) => { const cs = getComputedStyle(g), q = p.matrixTransform(inv);
+    const f = rgba(cs.fill), k = rgba(cs.stroke);
+    return (f && f[3] * cs.fillOpacity > 0.6 && g.isPointInFill(q)) || (k && k[3] * cs.strokeOpacity > 0.6 && g.isPointInStroke(q)); };
+  const scenes = [...document.querySelectorAll(".scene")].filter(shown);
+  for (const sc of scenes) {
+    // a doodle baby's head is a circle followed by two blush cheeks
+    for (const hd of sc.querySelectorAll("svg circle")) {
+      const ck = hd.nextElementSibling, ck2 = ck && ck.nextElementSibling; if (!ck2 || ck.tagName !== "circle" || ck2.tagName !== "circle") continue;
+      const col = getComputedStyle(ck).fill, r = hd.r.baseVal.value, cr = ck.r.baseVal.value;
+      if (col !== getComputedStyle(ck2).fill || cr !== ck2.r.baseVal.value || cr > r * 0.35 || ck.cy.baseVal.value !== ck2.cy.baseVal.value || ck.cy.baseVal.value <= hd.cy.baseVal.value) continue;
+      if (Math.abs(ck.cx.baseVal.value + ck2.cx.baseVal.value - 2 * hd.cx.baseVal.value) > r * 0.2 || !shown(hd)) continue;
+      const m = hd.getScreenCTM(); if (!m) continue; const R = r * Math.hypot(m.a, m.b); if (R < 14) continue;
+      const cx = hd.cx.baseVal.value, cy = hd.cy.baseVal.value, pts = [new DOMPoint(cx, cy)];
+      for (const k of [0.4, 0.75]) for (let i = 0; i < 12; i++) pts.push(new DOMPoint(cx + r * k * Math.cos(i * Math.PI / 6), cy + r * k * Math.sin(i * Math.PI / 6)));
+      const at = pts.map((p) => p.matrixTransform(m)), hit = new Set();
+      let root = hd.ownerSVGElement; while (root.parentElement && root.parentElement.closest("svg")) root = root.parentElement.closest("svg");
+      for (const g of root.querySelectorAll("rect, circle, ellipse, path, polygon")) {
+        if (!(hd.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING) || g.closest("defs, clipPath, mask") || !shown(g)) continue;
+        const b = g.getBoundingClientRect(); if (Math.max(b.width, b.height) <= R * 2.3) continue;  // hair, bow, eyes, pacifier
+        const q = g.getScreenCTM(); if (!q) continue; const inv = q.inverse();
+        at.forEach((p, i) => { if (solid(g, p, inv)) hit.add(i); });
+      }
+      if (hit.size >= 3) out.push("baby's face is covered by a shape drawn over it (" + Math.round(hit.size / pts.length * 100) + "% of the face)");
+    }
+    const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT); let t;
+    while ((t = w.nextNode())) {
+      const e = t.parentElement, s = t.textContent; if (!e || !/[\\p{L}\\p{N}]/u.test(s) || e.closest("style, defs") || !shown(e)) continue;
+      const cs = getComputedStyle(e), svg = e.closest("svg"), fs = parseFloat(cs.fontSize);
+      const rg = document.createRange(); rg.selectNodeContents(t); const rects = [...rg.getClientRects()].filter((r) => r.width > 1); if (!rects.length) continue;
+      let k = 1;
+      if (svg) { const m = e.getScreenCTM(); k = m ? Math.hypot(m.c, m.d) : 1; }
+      else { const o = e.offsetHeight, b = e.getBoundingClientRect(); if (o > 4) k = Math.min(b.height / o, 1.5); }
+      const px = fs * k; if (px < minText - 0.5 && s.trim().length > 1) out.push("text too small to read (" + Math.round(px) + "px, min " + minText + "): " + name(s));
+      const l = Math.min(...rects.map((r) => r.left)), r = Math.max(...rects.map((r) => r.right));
+      const tp = Math.min(...rects.map((c) => c.top + Math.max(0, (c.height - px * 0.72) / 2))), bt = Math.max(...rects.map((c) => c.bottom - Math.max(0, (c.height - px * 0.72) / 2)));
+      if (l < -2 || r > 1082) out.push("text runs off the screen: " + name(s));
+      if (svg) continue;
+      const top = [];  // painted above the text: a card, a pill or a drawing that hides it
+      for (const c of rects) for (const f of [0.1, 0.5, 0.9]) { let hid = false;
+        for (const g of document.elementsFromPoint(c.left + c.width * f, (c.top + c.bottom) / 2)) { if (g === e || g.contains(e)) break; if (e.contains(g) || !sc.contains(g) || !shown(g)) continue;
+          const gs = getComputedStyle(g), v = g instanceof SVGGeometryElement ? rgba(gs.fill) : rgba(gs.backgroundColor); if (v && v[3] > 0.6) { hid = true; break; } }
+        top.push(hid); }
+      if (s.trim().length > 1 && top.filter(Boolean).length * 3 >= top.length) out.push("text is covered by something drawn over it: " + name(s));
+      let bg = null, boxed = false;
+      for (let a = e; a && a !== sc; a = a.parentElement) {
+        const c = getComputedStyle(a), f = rgba(c.backgroundColor), border = parseFloat(c.borderLeftWidth) > 0 && parseFloat(c.borderRightWidth) > 0;
+        if (!bg && c.backgroundImage !== "none") bg = "image"; if (!bg && f && f[3] > 0.9) bg = f;
+        if (!boxed && c.display !== "inline" && (border || (f && f[3] > 0.5) || c.overflowX !== "visible")) { boxed = true; const b = a.getBoundingClientRect();
+          if (l < b.left - 3 || r > b.right + 3 || tp < b.top - 3 || bt > b.bottom + 3) out.push("text doesn't fit in its box: " + name(s)); }
+      }
+      const col = rgba(cs.webkitTextFillColor || cs.color);
+      // a drawn badge (svg) behind the text: its colour is not a css background, so contrast is judged by eye
+      for (let a = e, d = 0; a && a !== sc && d < 2; a = a.parentElement, d++) for (const g of a.parentElement.children) { if (g.tagName !== "svg") continue;
+        const b = g.getBoundingClientRect(); if (b.left <= l && b.right >= r && b.top <= tp && b.bottom >= bt) bg = "image"; }
+      if (bg !== "image" && col && col[3] > 0.9 && cs.webkitTextStrokeWidth === "0px" && cs.textShadow === "none") {
+        const q = ratio(col, bg || [247, 246, 242]); if (q < minContrast) out.push("text too pale on its background (contrast " + q.toFixed(1) + ", min " + minContrast + "): " + name(s)); }
+    }
+  }
   return [...new Set(out)];
 }"""
 SPIN_JS = """() => {
@@ -176,7 +247,7 @@ async def shoot(page_path, times, out_dir, caption_times=(), spans=()):
             while t < end - 0.35:
                 await page.evaluate(f"void window.__timelines.main.seek({t:.2f})")
                 await page.wait_for_timeout(40)
-                for msg in await page.evaluate(QC_JS):
+                for msg in await page.evaluate(QC_JS) + await page.evaluate(READ_JS, [MIN_TEXT, MIN_CONTRAST]):
                     found.setdefault((name, msg), []).append(round(t, 1))
                 shot = out_dir / f"qc-{len(qc_shots):03d}.png"
                 await page.screenshot(path=str(shot), timeout=15000)

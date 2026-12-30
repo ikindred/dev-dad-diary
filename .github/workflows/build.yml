@@ -61,6 +61,12 @@ jobs:
         run: for t in tests/test_*.py; do python3 "$t" > /dev/null || { echo "FAILED $t"; exit 1; }; done
       - name: Install render browser
         run: npx --yes "$(python3 -c 'import build; print(build.HYPERFRAMES)')" browser ensure
+      - name: Visual check before rendering # faces covered, text fit, overlaps, readability; a fault stops here, before any voice credits
+        run: |
+          pip install --quiet --break-system-packages playwright pillow
+          python3 -m playwright install --with-deps chromium
+          python3 build.py "$EP" --dry
+          python3 scripts/frames.py "$EP"
       - name: Build
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

@@ -106,8 +106,8 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
    face or head. She sits in front of the adult, not behind the arm. Draw in this order: adult's body, far arm, baby
    (body, then head), then only the near forearm and hand under or across her blanket. Rest her head on the elbow crook
    and start the near arm's path clear of the head circle, with room for any bob. In ep246 the arm was drawn after the
-   baby and ran through her head; don't copy the arms from `kstpov` or `kstarms`. `frames.py` does not catch
-   shape-over-shape overlaps, so look at every holding frame in the qc sheets by eye.
+   baby and ran through her head; don't copy the arms from `kstpov` (or ep240's and ep242's holding scenes).
+   `frames.py` fails when a large shape covers her face; small hands and other shape overlaps still need a look by eye.
 7. **Separate review.** A fresh agent that didn't write the episode re-checks every claim against the sources
    (and food safety or prices where relevant). Apply its fixes. Fill `"verified"` (checked, worksIn, sources,
    claims, review with `"by": "subagent"`). A review that can't confirm the hack = no push.
@@ -120,6 +120,10 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
    overlapping texts and parts that spin around the wrong point. Open every `out/frames/qc-sheet-N.png` too and look at
    each frame: wheels and limbs attached, labels inside or clear of their shapes, text not touching a headline or an
    outline. The end-of-scene frames alone are not enough (ep245's mitten labels and ep246's wheels were wrong mid-scene).
+   `frames.py` also fails when the baby's face is covered, and when text spills out of its card or pill, is covered by
+   something, is under 18 px (labels inside drawings and icons count: enlarge or drop them) or is too pale on its
+   background. The GitHub build runs the same check before it renders, so a fault stops the episode there (Kindred,
+   2026-12-30: "double check everything" before rendering). Fix the fault; never loosen a limit to get past it.
    Any fault = fix and run it again. Never push an episode that has not passed. Write **Quality check:** (what was
    looked at, what was fixed) in the brief.
 9. **Ship:** add a line to `state/topics.md` (and mark the row `done epNNN` in `state/queue.md` if it came from there), commit everything (author Claude, with the session trailer), and push
