@@ -102,6 +102,12 @@ never trivia. Tiny Toes: real app features shown with real data. Write one line 
    body part needs explaining, put a simple close-up in a separate round inset beside her (`ductmap` is the reference).
    Labels sit outside the drawing with a leader line, never on top of the art or across an outline. If the anatomy can't
    be drawn cleanly, use an everyday metaphor (a clogged sink for a blocked tear duct). Check this on every frame in step 8.
+   **Holding the baby (every series; Kindred on ep246 `kstpov`, 2026-12-30):** no arm, hand or prop ever covers the baby's
+   face or head. She sits in front of the adult, not behind the arm. Draw in this order: adult's body, far arm, baby
+   (body, then head), then only the near forearm and hand under or across her blanket. Rest her head on the elbow crook
+   and start the near arm's path clear of the head circle, with room for any bob. In ep246 the arm was drawn after the
+   baby and ran through her head; don't copy the arms from `kstpov` or `kstarms`. `frames.py` does not catch
+   shape-over-shape overlaps, so look at every holding frame in the qc sheets by eye.
 7. **Separate review.** A fresh agent that didn't write the episode re-checks every claim against the sources
    (and food safety or prices where relevant). Apply its fixes. Fill `"verified"` (checked, worksIn, sources,
    claims, review with `"by": "subagent"`). A review that can't confirm the hack = no push.
