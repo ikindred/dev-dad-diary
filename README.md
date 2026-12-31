@@ -642,6 +642,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
 | ep246 (Dad Lesson #46, car seat rules / kandong lang sa taxi?) | `kstq`, `kstpov`, `kstarms`, `kstrear`, `kstfit`, `kstride`, `ksttier`, `kstrefs`, `kstcard` |
+| ep249 (Dad Lesson #49, asleep in a duyan, swing or car seat / ilipat ba?) | `duaq`, `duapov`, `duawhy`, `duaflat`, `duanot`, `duamove`, `duatier`, `duarefs`, `duacard` |
 | ep247 (Dad Lesson #47, falls from the bed / nahulog sa kama) | `hlgq`, `hlgpov`, `hlgwhy`, `hlgnever`, `hlgdo`, `hlgafter`, `hlgtier`, `hlgrefs`, `hlgcard` |
 | ep244 (Dad Lesson #44, diaper rash / namumula ang pwet) | `dprq`, `dprpov`, `dprwhy`, `dprsteps`, `dprskip`, `dprtier`, `dprrefs`, `dprcard` |
 | ep243 (Dad Lesson #43, starting solids / signs of readiness) | `sldq`, `sldpov`, `sldage`, `sldsigns`, `sldvs`, `sldfirst`, `sldtier`, `sldrefs`, `sldcard` |
@@ -7170,6 +7171,120 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep249 components -->
+#### `duaq`: question hook: a tag, a big coral line, a line under it; a cloth duyan swings from a ceiling spring with the whole baby girl (bow) asleep in it, z's float up; an infant car seat with her asleep on the floor; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `big` | Up to 10. |
+| `ask` | Up to 26. |
+| `chip` / `chipAt` | Up to 30. |
+
+```json
+{"id": "hook", "type": "duaq", "tag": "TANONG", "big": "Zzz...", "ask": "sa *duyan* o car seat", "chip": "Ilipat o hayaan na?", "chipAt": "c1", "captions": ["Nakatulog si baby sa duyan, sa swing, o sa car seat.", "Ililipat mo ba siya, o hayaan na lang para hindi magising?"]}
+```
+
+#### `duapov`: the dad moment: a living room; Lola (a woman, grey bun) points at Kyra (bow) asleep in her car seat on the floor; the worried dad (man) holds the car keys under a bobbing thought bubble; a name tag under the car seat; Lola's chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` / `chipAt` | Up to 32. |
+| `stop` / `stopAt` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "duapov", "name": "Kyra", "chip": "\"Hayaan mo na, baka magising\"", "chipAt": "c1", "stop": "Research muna", "stopAt": "c2", "captions": ["Pauwi kami galing check-up, nakatulog si Kyra sa car seat niya.", {"say": "Sabi ni Lola: \"Hayaan mo na diyan, /baˈka/ magising pa.\"", "show": "Sabi ni Lola: \"Hayaan mo na diyan, baka magising pa.\""}, "Gusto ko rin sana. Pero safe ba talaga? Kaya nag-research ako."]}
+```
+
+#### `duawhy`: why it's risky: a round inset where the baby girl's (bow) head droops forward in a reclined seat from 0.4 s to 1.4 s, beside a straw that kinks (an everyday picture of a squeezed airway); rows (`slump`, `chin`, `neck`) slide in at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 3 of `{"icon", "text", "at"}`, text up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "duawhy", "title": "Bakit *delikado?*", "rows": [{"icon": "slump", "text": "Bumabagsak ang ulo niya", "at": "c0+0.6"}, {"icon": "chin", "text": "Chin sa dibdib, baka ma-block", "at": "c2"}, {"icon": "neck", "text": "Wala pang control sa leeg", "at": "c3"}], "src": "AAP · NIH Safe to Sleep", "captions": ["Bakit? Sabi ng AAP, sa upright o inclined na gear,", "puwedeng bumagsak ang ulo niya paharap o patagilid.", "Kapag nakadikit ang chin niya sa dibdib, puwedeng ma-block ang airway niya.", "Lalo na sa young baby na wala pang control sa ulo at leeg, sabi ng NIH."]}
+```
+
+#### `duaflat`: the sleep surface: one to three cards (`flat` gets a teal check; `duyan` and `tilt` get a red X that stamps) pop in at their beats; a note pill at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 28. |
+| `spots` | 1 to 3 of `{"icon", "text", "at"}`, text up to 18. |
+| `note` / `noteAt` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "flat", "type": "duaflat", "title": "Flat, parang *mesa*", "spots": [{"icon": "flat", "text": "Flat at firm", "at": "c0+0.6"}, {"icon": "duyan", "text": "Duyan", "at": "c0+1.6"}, {"icon": "tilt", "text": "Naka-incline", "at": "c1"}], "note": "Fitted sheet lang, nakatihaya", "noteAt": "c2", "src": "NIH Safe to Sleep · AAP", "captions": ["Kaya ang rule ng NIH: flat ang higaan, parang mesa, hindi parang duyan.", "Kapag naka-incline nang more than ten degrees, hindi na safe, sabi ng AAP.", "Firm na mattress, fitted sheet lang, at laging nakatihaya siya."]}
+```
+
+#### `duanot`: not for sleep: a 2x2 grid of empty gear cards (`swing`, `bouncer`, `carseat`, `sling`) pop in at their beats, each with a crossed-moon badge; a note pill at noteAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `items` | 1 to 4 of `{"icon", "text", "at"}`, text up to 16. |
+| `note` / `noteAt` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "gear", "type": "duanot", "title": "Hindi *pantulog*", "items": [{"icon": "swing", "text": "Swing", "at": "c0+0.5"}, {"icon": "bouncer", "text": "Bouncer", "at": "c0+1.1"}, {"icon": "carseat", "text": "Car seat", "at": "c0+1.7"}, {"icon": "sling", "text": "Sling o carrier", "at": "c0+2.3"}], "note": "Okay gamitin, hindi higaan", "noteAt": "c1", "src": "AAP · NIH Safe to Sleep", "captions": ["Ang swing, bouncer, car seat at sling, okay gamitin ayon sa instructions nila.", "Pero hindi sila higaan sa pagtulog, kahit pang-nap lang."]}
+```
+
+#### `duamove`: what to do: an empty car seat on the floor, a dotted path draws itself from 0.4 s to 1.4 s over to the crib where the baby girl (bow) sleeps on her back; rows (`car`, `crib`, `swing`, `sling`) slide in at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 4 of `{"icon", "text", "at"}`, text up to 34. |
+| `src` | Up to 40. |
+
+```json
+{"id": "move", "type": "duamove", "title": "Ano'ng *gawin?*", "rows": [{"icon": "car", "text": "Umaandar ang kotse? Okay lang", "at": "c0+0.6"}, {"icon": "crib", "text": "Pagdating, ilipat sa crib", "at": "c1"}, {"icon": "swing", "text": "Duyan, swing o sling? Ilipat din", "at": "c2"}, {"icon": "sling", "text": "Sa sling: kita ang mukha", "at": "c3"}], "src": "AAP · NIH · NHS", "captions": ["Habang umaandar ang kotse, okay lang na makatulog siya sa car seat.", "Pero pagdating, ilipat siya agad sa crib, nakatihaya.", "Nakatulog sa duyan, swing, bouncer o sling? Ilipat din siya as soon as possible.", "Habang naka-sling siya, dapat kita ang mukha niya,", "at hindi nakadikit ang chin sa dibdib."]}
+```
+
+#### `duatier`: red flags: one or two cards with a band (`er` red, `now` amber, `talk` teal) carrying a little moon; rows with a round icon badge (`breath`, `lips`, `wake`, `ask`) that bobs; a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1 or 2 of `{"label", "tone", "at", "rows"}`, label up to 22, 1 to 4 rows, text up to 30. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "duatier", "title": "Ano'ng *bantayan?*", "groups": [{"label": "EMERGENCY AGAD", "tone": "er", "at": "c0", "rows": [{"icon": "breath", "text": "Hirap huminga o may grunting", "at": "c0+0.4"}, {"icon": "lips", "text": "Asul, gray o maputla ang labi", "at": "c2"}, {"icon": "wake", "text": "Mahirap gisingin", "at": "c2+1.6"}]}, {"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c3", "rows": [{"icon": "ask", "text": "May tanong sa tulog niya", "at": "c3+0.4"}]}], "src": "NHS · AAP", "captions": ["Emergency agad kung hirap siyang huminga,", "o may grunting sound habang humihinga.", {"say": "Kung asul, gray o maputla ang /ˈlabiʔ/ niya, o mahirap siyang gisingin.", "show": "Kung asul, gray o maputla ang labi niya, o mahirap siyang gisingin."}, "May tanong tungkol sa tulog niya? Kausapin si pedia."]}
+```
+
+#### `duarefs`: the sources: a headline, a checked tag, cards that slide in at their beats with a moon badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `checked` | The month checked, like `12/2026`. |
+| `refs` | 1 to 4 of `{"name", "sub", "at"}`, name up to 18, sub up to 20. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "duarefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NIH Safe to Sleep", "sub": "nichd.nih.gov", "at": "c1+0.4"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NIH Safe to Sleep, at NHS.", "Links nasa description."]}
+```
+
+#### `duacard`: the closing teal card; under it a night nursery: mom (a woman) and dad (a man) stand behind the crib where the baby girl (bow) sleeps on her back; hearts float up from 1.2 s, every 1.6 s (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 of `{"text", "at"}`, up to 52, *amber* markup. |
+
+```json
+{"id": "pedia", "type": "duacard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep249 components -->
 
 <!-- ep247 components -->
 #### `hlgq`: POV hook: a tag, a big coral line, a line under it; the whole baby girl (bow) lies near the edge of a big bed, her legs kick and a dotted arrow wobbles toward the edge; the wipes sit on a far shelf; a chip at chipAt (Dad Lessons)

@@ -1,0 +1,404 @@
+{
+  "number": 249,
+  "title": "Dad Lesson #49: Nakatulog si baby sa duyan o car seat? Ilipat ba o hayaan na?",
+  "series": "dl",
+  "seriesNumber": 49,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Nakatulog sa *duyan?*",
+    "note": "Dad research · AAP, NIH"
+  },
+  "caption": "Pauwi kami, nakatulog si Kyra sa car seat niya, at sabi ni Lola, hayaan na lang. Hinanap ko ang sinasabi ng AAP, NIH Safe to Sleep at NHS: bakit hindi pantulog ang duyan, swing, bouncer at car seat, ano ang safe na higaan, at kailan siya ililipat. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, A Parent's Guide to Safe Sleep: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx\n- AAP HealthyChildren.org, Baby Products to Avoid: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Inclined-Sleepers-and-Other-Baby-Registry-Items-to-Avoid.aspx\n- NIH Safe to Sleep, Ways to Reduce Baby's Risk: https://safetosleep.nichd.nih.gov/reduce-risk/reduce\n- NHS, Sudden infant death syndrome (SIDS): https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/\n- NHS, Is your baby or toddler seriously ill?: https://www.nhs.uk/baby/health/is-your-baby-or-toddler-seriously-ill/",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "duaq",
+      "tag": "TANONG",
+      "big": "Zzz...",
+      "ask": "sa *duyan* o car seat",
+      "chip": "Ilipat o hayaan na?",
+      "chipAt": "c1",
+      "captions": [
+        "Nakatulog si baby sa duyan, sa swing, o sa car seat.",
+        "Ililipat mo ba siya, o hayaan na lang para hindi magising?"
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "duapov",
+      "name": "Kyra",
+      "chip": "\"Hayaan mo na, baka magising\"",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        "Pauwi kami galing check-up, nakatulog si Kyra sa car seat niya.",
+        {
+          "say": "Sabi ni Lola: \"Hayaan mo na diyan, /baˈka/ magising pa.\"",
+          "show": "Sabi ni Lola: \"Hayaan mo na diyan, baka magising pa.\""
+        },
+        "Gusto ko rin sana. Pero safe ba talaga? Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "duawhy",
+      "title": "Bakit *delikado?*",
+      "rows": [
+        {
+          "icon": "slump",
+          "text": "Bumabagsak ang ulo niya",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "chin",
+          "text": "Chin sa dibdib, baka ma-block",
+          "at": "c2"
+        },
+        {
+          "icon": "neck",
+          "text": "Wala pang control sa leeg",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · NIH Safe to Sleep",
+      "captions": [
+        "Bakit? Sabi ng AAP, sa upright o inclined na gear,",
+        "puwedeng bumagsak ang ulo niya paharap o patagilid.",
+        "Kapag nakadikit ang chin niya sa dibdib, puwedeng ma-block ang airway niya.",
+        "Lalo na sa young baby na wala pang control sa ulo at leeg, sabi ng NIH."
+      ]
+    },
+    {
+      "id": "flat",
+      "type": "duaflat",
+      "title": "Flat, parang *mesa*",
+      "spots": [
+        {
+          "icon": "flat",
+          "text": "Flat at firm",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "duyan",
+          "text": "Duyan",
+          "at": "c0+1.6"
+        },
+        {
+          "icon": "tilt",
+          "text": "Naka-incline",
+          "at": "c1"
+        }
+      ],
+      "note": "Fitted sheet lang, nakatihaya",
+      "noteAt": "c2",
+      "src": "NIH Safe to Sleep · AAP",
+      "captions": [
+        "Kaya ang rule ng NIH: flat ang higaan, parang mesa, hindi parang duyan.",
+        "Kapag naka-incline nang more than ten degrees, hindi na safe, sabi ng AAP.",
+        "Firm na mattress, fitted sheet lang, at laging nakatihaya siya."
+      ]
+    },
+    {
+      "id": "gear",
+      "type": "duanot",
+      "title": "Hindi *pantulog*",
+      "items": [
+        {
+          "icon": "swing",
+          "text": "Swing",
+          "at": "c0+0.5"
+        },
+        {
+          "icon": "bouncer",
+          "text": "Bouncer",
+          "at": "c0+1.1"
+        },
+        {
+          "icon": "carseat",
+          "text": "Car seat",
+          "at": "c0+1.7"
+        },
+        {
+          "icon": "sling",
+          "text": "Sling o carrier",
+          "at": "c0+2.3"
+        }
+      ],
+      "note": "Okay gamitin, hindi higaan",
+      "noteAt": "c1",
+      "src": "AAP · NIH Safe to Sleep",
+      "captions": [
+        "Ang swing, bouncer, car seat at sling, okay gamitin ayon sa instructions nila.",
+        "Pero hindi sila higaan sa pagtulog, kahit pang-nap lang."
+      ]
+    },
+    {
+      "id": "move",
+      "type": "duamove",
+      "title": "Ano'ng *gawin?*",
+      "rows": [
+        {
+          "icon": "car",
+          "text": "Umaandar ang kotse? Okay lang",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "crib",
+          "text": "Pagdating, ilipat sa crib",
+          "at": "c1"
+        },
+        {
+          "icon": "swing",
+          "text": "Duyan, swing o sling? Ilipat din",
+          "at": "c2"
+        },
+        {
+          "icon": "sling",
+          "text": "Sa sling: kita ang mukha",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · NIH · NHS",
+      "captions": [
+        "Habang umaandar ang kotse, okay lang na makatulog siya sa car seat.",
+        "Pero pagdating, ilipat siya agad sa crib, nakatihaya.",
+        "Nakatulog sa duyan, swing, bouncer o sling? Ilipat din siya as soon as possible.",
+        "Habang naka-sling siya, dapat kita ang mukha niya,",
+        "at hindi nakadikit ang chin sa dibdib."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "duatier",
+      "title": "Ano'ng *bantayan?*",
+      "groups": [
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "breath",
+              "text": "Hirap huminga o may grunting",
+              "at": "c0+0.4"
+            },
+            {
+              "icon": "lips",
+              "text": "Asul, gray o maputla ang labi",
+              "at": "c2"
+            },
+            {
+              "icon": "wake",
+              "text": "Mahirap gisingin",
+              "at": "c2+1.6"
+            }
+          ]
+        },
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c3",
+          "rows": [
+            {
+              "icon": "ask",
+              "text": "May tanong sa tulog niya",
+              "at": "c3+0.4"
+            }
+          ]
+        }
+      ],
+      "src": "NHS · AAP",
+      "captions": [
+        "Emergency agad kung hirap siyang huminga,",
+        "o may grunting sound habang humihinga.",
+        {
+          "say": "Kung asul, gray o maputla ang /ˈlabiʔ/ niya, o mahirap siyang gisingin.",
+          "show": "Kung asul, gray o maputla ang labi niya, o mahirap siyang gisingin."
+        },
+        "May tanong tungkol sa tulog niya? Kausapin si pedia."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "duarefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NIH Safe to Sleep",
+          "sub": "nichd.nih.gov",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.8"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NIH Safe to Sleep, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "duacard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: A Parent's Guide to Safe Sleep",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Baby Products to Avoid: Unsafe Registry Picks & Secondhand Gear",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Inclined-Sleepers-and-Other-Baby-Registry-Items-to-Avoid.aspx"
+      },
+      {
+        "title": "NIH (NICHD) Safe to Sleep: Ways to Reduce Baby's Risk",
+        "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+      },
+      {
+        "title": "NHS: Sudden infant death syndrome (SIDS)",
+        "url": "https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/"
+      },
+      {
+        "title": "NHS: Is your baby or toddler seriously ill?",
+        "url": "https://www.nhs.uk/baby/health/is-your-baby-or-toddler-seriously-ill/"
+      }
+    ],
+    "claims": [
+      "1. Upright or inclined gear (swings, rockers, bouncers) can let a sleeping baby's head fall forward or sideways, which can make breathing difficult [AAP Baby Products to Avoid: \"These products hold babies at an upright or inclined position. This causes your baby's head to fall forward or sideways if they fall asleep\", making breathing difficult or impossible]",
+      "2. Sitting slumped with the chin on the chest could block the airway and breathing [NIH Safe to Sleep: \"Avoid letting baby sit slumped over, like with their chin on their chest, because it could block their airway and breathing.\"]",
+      "3. Young babies without control of their head and neck are especially at risk [NIH Safe to Sleep: \"Young babies and those unable to control their head and neck muscles risk suffocation and death from sitting this way.\"]",
+      "4. The sleep surface is flat, like a table, not a hammock (duyan) [NIH Safe to Sleep: \"flat (like a table, not a hammock), level (not at an angle or incline), and covered only with a fitted sheet\"]",
+      "5. A surface inclined more than ten degrees isn't safe for sleep [AAP Parent's Guide: \"Any surface that inclines more than 10 degrees isn't safe for your baby to sleep on.\"]",
+      "6. Firm mattress, fitted sheet only, always on her back [NIH Safe to Sleep: firm, \"covered only with a fitted sheet\"; AAP Parent's Guide: \"Choose a firm, flat sleep surface for sleep.\"; AAP Baby Products to Avoid: \"Place your infant on their back to sleep.\"; NHS SIDS: \"make sure they sleep on a firm, flat mattress lying on their back\"]",
+      "7. Swings, bouncers, car seats and slings are fine when used as directed but are not for sleep, not even naps [AAP Baby Products to Avoid: \"Some baby gear commonly added to registries is safe when used as directed, but not for sleep.\" (swings, rockers, bouncers, gliders); NIH Safe to Sleep: \"Do not use sitting devices, such as car seats and strollers, or carrying devices, such as carriers and slings, for baby's regular sleep area or for naps.\"]",
+      "8. Dozing in the car seat in a moving car is okay [AAP Baby Products to Avoid: \"It's generally safe for them to doze in a moving car, but infant car seats are not made for sleep outside your vehicle.\"; NHS SIDS: \"it's ok for your baby to fall asleep in a car seat while you are travelling\"]",
+      "9. On arrival, move her to her crib on her back as soon as possible [AAP Parent's Guide: \"If your baby falls asleep in a car seat, stroller, swing, infant carrier or sling, you should move them to a firm sleep surface on their back as soon as possible.\"; NIH Safe to Sleep: \"move them to their regular sleep space as soon as possible once you are out of the vehicle\"; NHS SIDS: \"take your baby out of the car seat as soon as you get to where you're going\"]",
+      "10. Asleep in a duyan, swing, bouncer or sling: move her as soon as possible too [AAP Parent's Guide: \"If your baby falls asleep in a car seat, stroller, swing, infant carrier or sling, you should move them to a firm sleep surface on their back as soon as possible.\"; AAP Baby Products to Avoid: bouncers are not for sleep; NIH Safe to Sleep: the sleep surface is \"flat (like a table, not a hammock)\"; AAP Parent's Guide: \"Any surface that inclines more than 10 degrees isn't safe for your baby to sleep on.\"]",
+      "11. In a sling, her face stays visible and her chin off her chest [NHS SIDS (T.I.C.K.S.): \"In view – you should be able to see your baby's face at all times\"; \"Keep – keep your baby's chin off their chest\"]",
+      "12. Emergency agad: difficulty breathing or grunting; blue, grey or pale lips; difficult to wake [NHS Is your baby or toddler seriously ill? (Call 999 or go to A&E): \"is breathing very fast or has difficulty breathing – they may make grunting noises\"; \"has blue, grey, pale or blotchy (mottled) skin, lips or tongue\"; \"has fainted, is difficult to wake, or cannot be woken\"]",
+      "13. Questions about her sleep: talk to the pedia [AAP Parent's Guide: talk with your pediatrician if you have questions about these recommendations]",
+      "14. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-31",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate reviewer subagent that did not write the episode fetched all 5 sources live on 2026-12-31 Manila (AAP HealthyChildren.org A Parent's Guide to Safe Sleep and Baby Products to Avoid; NIH Safe to Sleep Ways to Reduce Baby's Risk; NHS SIDS; NHS Is your baby or toddler seriously ill?) and confirmed all 14 claims: upright or inclined gear lets a sleeping baby's head fall forward or sideways (AAP); chin on chest could block the airway (NIH); young babies without head and neck control are at risk (NIH); flat like a table, not a hammock, fitted sheet only (NIH); over ten degrees of incline not safe (AAP); firm, flat, on her back (AAP, NHS); swings, bouncers, car seats and slings fine as directed but not for sleep or naps (AAP, NIH); dozing in a moving car okay (AAP, NHS); move her to a firm surface on her back as soon as possible on arrival or out of a swing or sling (AAP, NIH, NHS); sling face in view, chin off chest (NHS); emergency for difficulty breathing or grunting, blue, grey or pale lips, hard to wake (NHS 999/A&E tier); questions = talk to the pedia (AAP). Required fixes applied: (1) 'labi' spoken as /ˈlabiʔ/ (lips, not leftovers); (2) 'baka' spoken as /baˈka/ (maybe, not cow); (3) 'pa-una' reworded to 'paharap' and 'upuan' to 'gear' to match AAP's swings, rockers and bouncers; (4) duyan and sling added to the move-her row and line, and the sling line reworded so it can't read as 'sleeping in a sling is fine' (claim 10 updated with the AAP sling sentence and NIH hammock line); (5) brief written with Takeaways and Script check. Suggestions applied: more English ('airway', 'grunting sound'). Not applied: a topic-specific comment ask (the Dad Lessons CTA card is fixed by the run prompt), naming 911 (no source in this set says it), the NHS worried catch-all row (kept to what the AAP sentence says). No medicines, doses, fever numbers, treatments, diagnosing, fear-bait or tease; first two scenes give no answer; disclaimer once; comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["scribble", "why.c0+0.22", 0.35],
+    ["pop", "why.c0+0.6", 0.4],
+    ["pop", "why.c2", 0.4],
+    ["pop", "why.c3", 0.4],
+    ["whoosh", "flat-0.15", 0.3],
+    ["pop", "flat.c0+0.6", 0.4],
+    ["pop", "flat.c0+1.6", 0.4],
+    ["pop", "flat.c1", 0.4],
+    ["ding", "flat.c2", 0.3],
+    ["whoosh", "gear-0.15", 0.3],
+    ["pop", "gear.c0+0.5", 0.4],
+    ["pop", "gear.c0+1.1", 0.4],
+    ["pop", "gear.c0+1.7", 0.4],
+    ["pop", "gear.c0+2.3", 0.4],
+    ["ding", "gear.c1", 0.3],
+    ["whoosh", "move-0.15", 0.3],
+    ["scribble", "move.c0+0.22", 0.35],
+    ["pop", "move.c0+0.6", 0.4],
+    ["pop", "move.c1", 0.4],
+    ["pop", "move.c2", 0.4],
+    ["pop", "move.c3", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c2+1.6", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c3+0.4", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.4", 0.4],
+    ["pop", "sources.c1+0.8", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ]
+}

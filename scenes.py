@@ -64,6 +64,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "sldq", "sldpov", "sldage", "sldsigns", "sldvs", "sldfirst", "sldtier", "sldrefs", "sldcard",
                "dprq", "dprpov", "dprwhy", "dprsteps", "dprskip", "dprtier", "dprrefs", "dprcard",
                "kstq", "kstpov", "kstarms", "kstrear", "kstfit", "kstride", "ksttier", "kstrefs", "kstcard",
+               "duaq", "duapov", "duawhy", "duaflat", "duanot", "duamove", "duatier", "duarefs", "duacard",
                "hlgq", "hlgpov", "hlgwhy", "hlgnever", "hlgdo", "hlgafter", "hlgtier", "hlgrefs", "hlgcard",
                "balq", "balpov", "balname", "balvs", "balyear", "balother", "baltier", "balrefs", "balcard",
                "cluq", "clupov", "cluwhat", "clumilk", "clusign", "cluhelp", "clutier", "clurefs", "clucard",
@@ -481,6 +482,15 @@ REQUIRED = {
     "sldtier": ["groups"],
     "sldrefs": ["refs", "checked"],
     "sldcard": ["tag", "lines"],
+    "duaq": ["big", "ask"],
+    "duapov": ["name"],
+    "duawhy": ["rows"],
+    "duaflat": ["spots"],
+    "duanot": ["items"],
+    "duamove": ["rows"],
+    "duatier": ["groups"],
+    "duarefs": ["refs", "checked"],
+    "duacard": ["tag", "lines"],
     "hlgq": ["big", "ask"],
     "hlgpov": ["name"],
     "hlgwhy": ["rows"],
@@ -1326,6 +1336,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sldtier.title": 30, "sldtier.groups": (1, 3), "sldtier.label": 22, "sldtier.rows": (1, 3), "sldtier.text": 30, "sldtier.src": 46,
     "sldrefs.headline": 30, "sldrefs.refs": (1, 4), "sldrefs.name": 18, "sldrefs.sub": 20, "sldrefs.chip": 28,
     "sldcard.tag": 20, "sldcard.lines": (1, 3), "sldcard.line": 52,
+    "duaq.tag": 16, "duaq.big": 10, "duaq.ask": 26, "duaq.chip": 30,
+    "duapov.name": 12, "duapov.chip": 32, "duapov.stop": 28,
+    "duawhy.title": 26, "duawhy.rows": (1, 3), "duawhy.text": 30, "duawhy.src": 40,
+    "duaflat.title": 28, "duaflat.spots": (1, 3), "duaflat.text": 18, "duaflat.note": 30, "duaflat.src": 40,
+    "duanot.title": 26, "duanot.items": (1, 4), "duanot.text": 16, "duanot.note": 30, "duanot.src": 40,
+    "duamove.title": 26, "duamove.rows": (1, 4), "duamove.text": 34, "duamove.src": 40,
+    "duatier.title": 30, "duatier.groups": (1, 2), "duatier.label": 22, "duatier.rows": (1, 4), "duatier.text": 30, "duatier.src": 46,
+    "duarefs.headline": 30, "duarefs.refs": (1, 4), "duarefs.name": 18, "duarefs.sub": 20, "duarefs.chip": 28,
+    "duacard.tag": 20, "duacard.lines": (1, 3), "duacard.line": 52,
     "hlgq.tag": 16, "hlgq.big": 10, "hlgq.ask": 26, "hlgq.chip": 30,
     "hlgpov.name": 12, "hlgpov.chip": 32, "hlgpov.stop": 28,
     "hlgwhy.title": 26, "hlgwhy.rows": (1, 4), "hlgwhy.text": 28, "hlgwhy.src": 40,
@@ -7862,6 +7881,95 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #49 (ep249, asleep in a duyan, swing or car seat): duaq, duapov, duawhy, duaflat, duanot, duamove, duatier, duarefs, duacard ----------
+DUAWHY_ICONS = ("slump", "chin", "neck")
+DUAFLAT_ICONS = ("flat", "duyan", "tilt")
+DUANOT_ICONS = ("swing", "bouncer", "carseat", "sling")
+DUAMOVE_ICONS = ("car", "crib", "swing", "sling")
+DUATIER_ICONS = ("breath", "lips", "wake", "ask")
+
+
+def check_duaq(scene, c):
+    """Question hook: a tag, a big coral line, a line under it; a cloth duyan swings from a ceiling spring with the whole baby girl (bow) asleep in it, z's float up; an infant car seat with her sleeping on the floor; a chip at chipAt."""
+    _ka_texts(scene, c, "duaq", ("tag", "chip"))
+    c.text(scene, "big", "", LIMITS["duaq.big"])
+    c.text(scene, "ask", "", LIMITS["duaq.ask"])
+
+
+def check_duapov(scene, c):
+    """The dad moment: a living room; Lola (a woman, grey bun) points at Kyra (bow) asleep in her car seat on the floor; the worried dad (man) holds the car keys under a thought bubble; a name tag; Lola's chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["duapov.name"])
+    _ka_texts(scene, c, "duapov", ("chip", "stop"))
+
+
+def check_duawhy(scene, c):
+    """Why it's risky: a round inset where the baby girl's (bow) head droops forward in a reclined seat, beside a straw that kinks; rows with icons (slump, chin, neck) at their beats; a source line."""
+    _ka_texts(scene, c, "duawhy", ("title", "src"))
+    _tq_rows(scene, c, "rows", "duawhy", icons=DUAWHY_ICONS)
+
+
+def check_duaflat(scene, c):
+    """The sleep surface: one to three cards (flat gets a teal check; duyan and tilt get a red X) pop in at their beats; a note pill at noteAt; a source line."""
+    _ka_texts(scene, c, "duaflat", ("title", "note", "src"))
+    for i, it in enumerate(c.entries(scene, "spots", "", LIMITS["duaflat.spots"])):
+        if not isinstance(it, dict) or it.get("icon") not in DUAFLAT_ICONS:
+            c.error(f"spots[{i}]", f"must be an object with an icon from {', '.join(DUAFLAT_ICONS)}")
+            continue
+        c.text(it, "text", f"spots[{i}].", LIMITS["duaflat.text"])
+
+
+def check_duanot(scene, c):
+    """Not for sleep: a 2x2 grid of empty gear cards (swing, bouncer, carseat, sling) pop in at their beats, each with a crossed-moon badge; a note pill at noteAt; a source line."""
+    _ka_texts(scene, c, "duanot", ("title", "note", "src"))
+    for i, it in enumerate(c.entries(scene, "items", "", LIMITS["duanot.items"])):
+        if not isinstance(it, dict) or it.get("icon") not in DUANOT_ICONS:
+            c.error(f"items[{i}]", f"must be an object with an icon from {', '.join(DUANOT_ICONS)}")
+            continue
+        c.text(it, "text", f"items[{i}].", LIMITS["duanot.text"])
+
+
+def check_duamove(scene, c):
+    """What to do: an empty car seat on the floor, a dotted path draws over to the crib where the baby girl (bow) sleeps on her back; rows with icons (car, crib, swing, sling) at their beats; a source line."""
+    _ka_texts(scene, c, "duamove", ("title", "src"))
+    _tq_rows(scene, c, "rows", "duamove", icons=DUAMOVE_ICONS)
+
+
+def check_duatier(scene, c):
+    """Red flags: one or two cards with a band (er red, now amber, talk teal) carrying a little moon; rows with a round icon badge (breath, lips, wake, ask) that bobs; a source line under the title."""
+    _ka_texts(scene, c, "duatier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["duatier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "er", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["duatier.label"])
+        if g.get("tone") not in ("er", "now", "talk"):
+            c.error(f"groups[{i}].tone", "must be er, now or talk")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["duatier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in DUATIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(DUATIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["duatier.text"])
+
+
+def check_duarefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a moon badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "duarefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["duarefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["duarefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["duarefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_duacard(scene, c):
+    """The closing teal card; under it a night nursery: mom (a woman) and dad (a man) stand behind the crib where the baby girl (bow) sleeps on her back; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["duacard.tag"])
+    _items(scene, c, "lines", LIMITS["duacard.lines"], LIMITS["duacard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #47 (ep247, falls from the bed / nahulog sa kama): hlgq, hlgpov, hlgwhy, hlgnever, hlgdo, hlgafter, hlgtier, hlgrefs, hlgcard ----------
 HLGWHY_ICONS = ("kick", "roll", "head", "skull")
 HLGNEVER_ICONS = ("bed", "sofa", "table")
@@ -9178,6 +9286,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "duaq": check_duaq, "duapov": check_duapov, "duawhy": check_duawhy, "duaflat": check_duaflat, "duanot": check_duanot, "duamove": check_duamove, "duatier": check_duatier, "duarefs": check_duarefs, "duacard": check_duacard,
           "hlgq": check_hlgq, "hlgpov": check_hlgpov, "hlgwhy": check_hlgwhy, "hlgnever": check_hlgnever, "hlgdo": check_hlgdo, "hlgafter": check_hlgafter, "hlgtier": check_hlgtier, "hlgrefs": check_hlgrefs, "hlgcard": check_hlgcard,
           "kstq": check_kstq, "kstpov": check_kstpov, "kstarms": check_kstarms, "kstrear": check_kstrear, "kstfit": check_kstfit, "kstride": check_kstride, "ksttier": check_ksttier, "kstrefs": check_kstrefs, "kstcard": check_kstcard,
           "dprq": check_dprq, "dprpov": check_dprpov, "dprwhy": check_dprwhy, "dprsteps": check_dprsteps, "dprskip": check_dprskip, "dprtier": check_dprtier, "dprrefs": check_dprrefs, "dprcard": check_dprcard,

@@ -1652,6 +1652,23 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #49 (ep249, asleep in a duyan, swing or car seat): duaq, duapov, duawhy, duaflat, duanot, duamove, duatier, duarefs, duacard ----
+    # duaq: the duyan swings and z's float: idle loops (no sound)
+    "duaq": [],
+    # duapov: the thought bubble bobs: an idle loop
+    "duapov": [],
+    # duawhy: her head droops and the straw kinks from 0.4 s to 1.4 s (BUILD.duawhy)
+    "duawhy": [M("draw", "arrow", lambda s, L: (0.4, min(L, 1.4)))],
+    # duaflat: the cards and their marks land on the spot beats (beats carry the sound)
+    "duaflat": [],
+    # duanot: the cards and their badges land on the item beats (beats carry the sound)
+    "duanot": [],
+    # duamove: the dotted path draws itself from 0.4 s to 1.4 s (BUILD.duamove); the z is an idle loop
+    "duamove": [M("draw", "arrow", lambda s, L: (0.4, min(L, 1.4)))],
+    "duatier": [],
+    "duarefs": [],
+    # duacard: hearts float up from 1.2 s, every 1.6 s (BUILD.duacard)
+    "duacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #47 (ep247, falls from the bed): hlgq, hlgpov, hlgwhy, hlgnever, hlgdo, hlgafter, hlgtier, hlgrefs, hlgcard ----
     # hlgq: her legs kick and the edge arrow wobbles: idle loops (no sound)
     "hlgq": [],
