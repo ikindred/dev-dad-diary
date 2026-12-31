@@ -172,6 +172,29 @@ def _lskdoc_typing(s, L):
     return out + _lsk_seq(last + 0.3, items(s, "lines"), L - 1)
 
 
+def _inbask_typing(s, L):
+    """inbask: each prompt line types at its beat (itemAt 0.5, 0.45; min(1.6, 0.045 * length) s)."""
+    return [(a, a + min(1.6, 0.045 * len(text_of(x))), len(text_of(x))) for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.45), items(s, "lines"))]
+
+
+def _inbsend_typing(s, L):
+    """inbsend: ask at askAt + 0.3, ask2 0.1 s after; the draft lines from draftAt + 0.4 (ask end + 0.6, at least ask end
+    + 0.2, at most L - 4.6, never before 0.2), 0.15 s apart; the send line at sendAt + 0.3 (L * 0.5, after the draft, at most L - 3.4)."""
+    seg = lambda a, txt: (a, a + min(1.6, 0.045 * len(txt)), len(txt))
+    a = num(s, "askAt", 0.4) + 0.3
+    out = [seg(a, s.get("ask") or "")]
+    e = out[-1][1]
+    if s.get("ask2"):
+        out.append(seg(e + 0.1, s["ask2"])); e = out[-1][1]
+    d = max(0.2, min(L - 4.6, max(e + 0.2, s["draftAt"]) if isinstance(s.get("draftAt"), (int, float)) else e + 0.6))
+    a = d + 0.4
+    for x in items(s, "draft"):
+        w = seg(a, text_of(x)); out.append(w); a = w[1] + 0.15
+    sa = max(0.2, min(L - 3.4, max(a, num(s, "sendAt", L * 0.5))))
+    out.append(seg(sa + 0.3, s.get("send") or ""))
+    return out
+
+
 def _gcd_ask_end(s, L):
     """gcdadd: the end of the typed ask (askAt 0.4 + 0.3 + min(1.6, 0.045 * length)), then ask2 0.1 s later the same way."""
     a = num(s, "askAt", 0.4) + 0.3
@@ -1326,6 +1349,17 @@ SOUND_MOTIONS = {
     # listAt + 0.8, at most L - 0.9; 0.5 s)
     "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
                                                 max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
+    # ---- ep144 (year-end client inbox: the Gmail connector finds unreplied client emails, replies sent only after Allow once): inbq, inblink, inbask, inbsend, inbtips ----
+    # inbq: the rows slide in and the reply marks pop at beats; the stamp is a beat (no continuous motion)
+    "inbq": [],
+    # inblink: the step tiles light, the switch slides and the permission value flips at beats (no continuous motion)
+    "inblink": [],
+    # inbask: each prompt line types at its beat (itemAt 0.5, 0.45); the rows, the link tap and the peek are beats
+    "inbask": [M("typing", "lines", _inbask_typing)],
+    # inbsend: ask, ask2, the draft lines and the send line type in turn; the approval sheet, the tap and the sent chip are beats
+    "inbsend": [M("typing", "lines", _inbsend_typing)],
+    # inbtips: the postcards, their stamps and the warning strip are beats (entrances)
+    "inbtips": [],
     # ---- ep143 (Lola's stories for Kyra: voice mode in Tagalog interviews Lola, then a Claude Doc with a tab per story): lskq, lskset, lsktalk, lskdoc, lsktips ----
     # lskq: tabs and the stamp are beats; the quoted lines type one after another from the last tab + 0.4
     "lskq": [M("typing", "lines", _lskq_lines)],

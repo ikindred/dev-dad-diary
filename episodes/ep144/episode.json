@@ -1,0 +1,592 @@
+{
+  "number": 144,
+  "title": "AI Dad Hack #44: May client pa bang naghihintay? Claude at Gmail, ikaw ang nag-a-approve",
+  "series": "adh",
+  "seriesNumber": 44,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "May client pang *naghihintay?*",
+    "note": "Claude + Gmail connector, Free plan"
+  },
+  "caption": "Tulog na si Kyra, Media Noche na, may client pa bang naghihintay ng sagot mo? Sa Claude (Free plan) with the Gmail connector, hinanap ni Claude ang mga email na wala pang sagot. Then nag-reply siya, pero ikaw ang nag-a-approve ng bawat send.\n\nPrompt:\n\"Check my Gmail for client emails from the last 7 days that I haven't replied to. List who, what they need, and how urgent.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook+0.5", 0.4],
+    ["pop", "hook+0.8", 0.4],
+    ["pop", "hook+1.1", 0.4],
+    ["pop", "hook.c0+3.2", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c1+2.4", 0.5],
+    ["pop", "hook.c1+2.4", 0.4],
+    ["whoosh", "link-0.15", 0.3],
+    ["pop", "link+0.2", 0.4],
+    ["pop", "link.c0+0.4", 0.4],
+    ["pop", "link.c0+2.4", 0.4],
+    ["pop", "link.c0+3.6", 0.4],
+    ["pop", "link.c1", 0.4],
+    ["pop", "link.c1+1.8", 0.4],
+    ["pop", "link.c1+3.6", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["key", "ask.c0+0.43", 0.45],
+    ["key", "ask.c0+0.53", 0.45],
+    ["key", "ask.c0+0.61", 0.45],
+    ["key", "ask.c0+0.79", 0.45],
+    ["key", "ask.c0+0.88", 0.45],
+    ["key", "ask.c0+0.98", 0.45],
+    ["key", "ask.c0+1.15", 0.45],
+    ["key", "ask.c0+1.25", 0.45],
+    ["key", "ask.c0+1.33", 0.45],
+    ["key", "ask.c0+1.53", 0.45],
+    ["key", "ask.c0+1.61", 0.45],
+    ["key", "ask.c0+1.71", 0.45],
+    ["pop", "ask.c0+2", 0.4],
+    ["key", "ask.c0+2.15", 0.45],
+    ["key", "ask.c0+2.22", 0.45],
+    ["key", "ask.c0+2.32", 0.45],
+    ["key", "ask.c0+2.5", 0.45],
+    ["key", "ask.c0+2.6", 0.45],
+    ["key", "ask.c0+2.67", 0.45],
+    ["key", "ask.c0+2.87", 0.45],
+    ["pop", "ask.c0+3.4", 0.4],
+    ["key", "ask.c0+3.53", 0.45],
+    ["key", "ask.c0+3.62", 0.45],
+    ["key", "ask.c0+3.72", 0.45],
+    ["key", "ask.c0+3.89", 0.45],
+    ["key", "ask.c0+3.99", 0.45],
+    ["key", "ask.c0+4.07", 0.45],
+    ["key", "ask.c0+4.25", 0.45],
+    ["key", "ask.c0+4.33", 0.45],
+    ["pop", "ask.c0+4.5", 0.4],
+    ["key", "ask.c0+5.13", 0.45],
+    ["key", "ask.c0+5.22", 0.45],
+    ["key", "ask.c0+5.3", 0.45],
+    ["key", "ask.c0+5.46", 0.45],
+    ["key", "ask.c0+5.54", 0.45],
+    ["key", "ask.c0+5.63", 0.45],
+    ["key", "ask.c0+5.8", 0.45],
+    ["key", "ask.c0+5.87", 0.45],
+    ["key", "ask.c0+5.96", 0.45],
+    ["key", "ask.c0+6.13", 0.45],
+    ["key", "ask.c0+6.21", 0.45],
+    ["key", "ask.c0+6.31", 0.45],
+    ["key", "ask.c0+6.47", 0.45],
+    ["key", "ask.c0+6.57", 0.45],
+    ["pop", "ask.c1", 0.4],
+    ["pop", "ask.c1+0.4", 0.4],
+    ["pop", "ask.c1+1", 0.4],
+    ["pop", "ask.c1+1.6", 0.4],
+    ["pop", "ask.c1+2.4", 0.4],
+    ["pop", "ask.c1+3.4", 0.4],
+    ["whoosh", "send-0.15", 0.3],
+    ["pop", "send+0.2", 0.4],
+    ["key", "send.c0+0.56", 0.45],
+    ["key", "send.c0+0.66", 0.45],
+    ["key", "send.c0+0.75", 0.45],
+    ["key", "send.c0+0.94", 0.45],
+    ["key", "send.c0+1.03", 0.45],
+    ["key", "send.c0+1.11", 0.45],
+    ["key", "send.c0+1.29", 0.45],
+    ["key", "send.c0+1.39", 0.45],
+    ["key", "send.c0+1.46", 0.45],
+    ["key", "send.c0+1.64", 0.45],
+    ["key", "send.c0+1.73", 0.45],
+    ["key", "send.c0+1.94", 0.45],
+    ["key", "send.c0+2.01", 0.45],
+    ["key", "send.c0+2.1", 0.45],
+    ["key", "send.c0+2.28", 0.45],
+    ["key", "send.c0+2.38", 0.45],
+    ["key", "send.c0+2.46", 0.45],
+    ["key", "send.c0+2.63", 0.45],
+    ["key", "send.c0+2.73", 0.45],
+    ["key", "send.c0+2.82", 0.45],
+    ["key", "send.c0+3", 0.45],
+    ["pop", "send.c0+3.4", 0.4],
+    ["key", "send.c0+3.86", 0.45],
+    ["key", "send.c0+3.93", 0.45],
+    ["key", "send.c0+4.03", 0.45],
+    ["key", "send.c0+4.19", 0.45],
+    ["key", "send.c0+4.28", 0.45],
+    ["key", "send.c0+4.37", 0.45],
+    ["key", "send.c0+4.54", 0.45],
+    ["key", "send.c0+4.62", 0.45],
+    ["key", "send.c0+4.72", 0.45],
+    ["key", "send.c0+4.89", 0.45],
+    ["key", "send.c0+4.97", 0.45],
+    ["key", "send.c0+5.22", 0.45],
+    ["key", "send.c0+5.3", 0.45],
+    ["key", "send.c0+5.38", 0.45],
+    ["key", "send.c0+5.57", 0.45],
+    ["key", "send.c0+5.66", 0.45],
+    ["key", "send.c1+0.15", 0.45],
+    ["key", "send.c1+0.24", 0.45],
+    ["key", "send.c1+0.31", 0.45],
+    ["key", "send.c1+0.56", 0.45],
+    ["key", "send.c1+0.64", 0.45],
+    ["key", "send.c1+0.75", 0.45],
+    ["key", "send.c1+0.93", 0.45],
+    ["key", "send.c1+1", 0.45],
+    ["key", "send.c1+1.09", 0.45],
+    ["key", "send.c1+1.29", 0.45],
+    ["key", "send.c1+1.37", 0.45],
+    ["key", "send.c1+1.45", 0.45],
+    ["key", "send.c1+1.65", 0.45],
+    ["pop", "send.c1+2", 0.4],
+    ["key", "send.c1+2.19", 0.45],
+    ["key", "send.c1+2.26", 0.45],
+    ["key", "send.c1+2.36", 0.45],
+    ["key", "send.c1+2.55", 0.45],
+    ["key", "send.c1+2.64", 0.45],
+    ["key", "send.c1+2.73", 0.45],
+    ["key", "send.c1+2.91", 0.45],
+    ["key", "send.c1+2.98", 0.45],
+    ["key", "send.c1+3.07", 0.45],
+    ["pop", "send.c1+4.2", 0.4],
+    ["whoosh", "tips-0.15", 0.3],
+    ["pop", "tips+0.2", 0.4],
+    ["pop", "tips.c0+0.6", 0.4],
+    ["pop", "tips.c0+3.4", 0.4],
+    ["pop", "tips.c1+1.4", 0.4],
+    ["pop", "tips.c1+4", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "inbq",
+      "head": "May client pang *naghihintay?*",
+      "box": "Inbox · Dec 31",
+      "tag": "Sample",
+      "rows": [
+        {
+          "who": "Ana · Bloom Café",
+          "what": "Final logo files?",
+          "at": 0.5
+        },
+        {
+          "who": "Mark · DevShop",
+          "what": "Invoice question",
+          "at": 0.8
+        },
+        {
+          "who": "Joy · Tindahan PH",
+          "what": "Quote, bagong page",
+          "at": 1.1
+        }
+      ],
+      "mark": "Sagot na ✓",
+      "markAt": "c0+3.2",
+      "stamp": "WALANG NAIWAN ✓",
+      "stampAt": "c1+2.4",
+      "captions": [
+        {
+          "say": "[curious] Tulog na si Kyra, Media Noche na, may client pa bang naghihintay ng sagot mo?",
+          "show": "Media Noche na? *May client pa bang naghihintay?*"
+        },
+        {
+          "say": "Hinanap ni Claude sa Gmail, nag-reply siya, pero ikaw ang nag-a-approve ng bawat send. Free plan.",
+          "show": "Claude + Gmail · *ikaw ang nag-a-approve*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "link",
+      "type": "inblink",
+      "transition": "fade",
+      "url": "claude.ai › Connectors",
+      "steps": [
+        {
+          "text": "Hanapin ang Gmail",
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Connect",
+          "at": "c0+2.4"
+        },
+        {
+          "text": "Sign in sa Google",
+          "at": "c0+3.6"
+        }
+      ],
+      "sheetAt": "c1",
+      "app": "Gmail",
+      "toggleAt": "c1+1.8",
+      "permAt": "c1+3.6",
+      "captions": [
+        {
+          "say": "Setup, once lang: sa claude dot ai, Connectors, Gmail, Connect, then sign in sa Google.",
+          "show": "claude.ai › Connectors › *Gmail*"
+        },
+        {
+          "say": "Sa Claude app, i-tap ang plus, i-on ang Gmail. Kung may Permission, piliin ang Manually approve.",
+          "show": "Sa +: Gmail on · *Manually approve*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+3.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+3.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "inbask",
+      "transition": "fade",
+      "lines": [
+        {
+          "text": "Check my Gmail for client emails",
+          "at": "c0+0.3"
+        },
+        {
+          "text": "from the last 7 days",
+          "at": "c0+2.0"
+        },
+        {
+          "text": "that I haven't replied to.",
+          "at": "c0+3.4"
+        },
+        {
+          "text": "List who, what they need, and how urgent.",
+          "at": "c0+5.0"
+        }
+      ],
+      "listAt": "c1",
+      "tag": "Sample",
+      "rows": [
+        {
+          "who": "Ana",
+          "what": "final logo files",
+          "level": "Urgent",
+          "at": "c1+0.4"
+        },
+        {
+          "who": "Mark",
+          "what": "invoice question",
+          "level": "Bago Jan 4",
+          "at": "c1+1.0"
+        },
+        {
+          "who": "Joy",
+          "what": "quote, bagong page",
+          "level": "Puwede pa",
+          "at": "c1+1.6"
+        }
+      ],
+      "linkAt": "c1+3.4",
+      "captions": [
+        {
+          "say": "Ang prompt: check my Gmail for client emails from the last seven days that I haven't replied to. List who, what they need, and how urgent.",
+          "show": "Isang prompt: *sino ang naghihintay?*"
+        },
+        {
+          "say": "May link sa mga email na ginamit ni Claude. I-tap para basahin ang original.",
+          "show": "May link sa mga email · *basahin ang original*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.5"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+4.5",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "type": "inbsend",
+      "transition": "fade",
+      "ask": "Write a short reply to each.",
+      "ask2": "Say I'm back on January 4.",
+      "to": "Ana · Bloom Café",
+      "draft": [
+        "Hi Ana! Thanks for waiting.",
+        "I'm back on January 4,",
+        "your logo files are first."
+      ],
+      "draftAt": "c0+3.4",
+      "send": "Send the reply to Ana.",
+      "sendAt": "c1",
+      "tool": "Reply to email",
+      "toolAt": "c1+2.0",
+      "allowAt": "c1+4.2",
+      "sent": "✉️ Sent · 1 of 3",
+      "captions": [
+        {
+          "say": "Then: write a short reply to each, say I'm back on January four. Basahin at i-edit muna.",
+          "show": "Reply bawat isa · *basahin muna*"
+        },
+        {
+          "say": "Pag sinabi mong send, magtatanong si Claude. Basahin ang request, then Allow once, isa-isa.",
+          "show": "Magtatanong si Claude: *Allow once, isa-isa*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+4.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+4.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "type": "inbtips",
+      "transition": "fade",
+      "head": "Para *safe*",
+      "tips": [
+        {
+          "icon": "✋",
+          "big": "Hindi Auto",
+          "sub": "sa Auto, baka walang tanong",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "👀",
+          "big": "Basahin",
+          "sub": "ang reply bago Allow",
+          "at": "c0+3.4"
+        },
+        {
+          "icon": "🗑️",
+          "big": "Delete chat",
+          "sub": "burado ang nakuhang data",
+          "at": "c1+1.4"
+        }
+      ],
+      "warn": "Sample · Team/Enterprise: baka Owner muna",
+      "warnAt": "c1+4.0",
+      "captions": [
+        {
+          "say": "[thoughtful] Tip: dapat Manually approve. Sa Auto, puwedeng mag-send si Claude nang hindi nagtatanong.",
+          "show": "Auto? *Puwedeng walang tanong*"
+        },
+        {
+          "say": "Gusto mong burahin ang nakuha ni Claude sa email mo? I-delete lang ang chat.",
+          "show": "Delete ang chat · *burado ang nakuha*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.4"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+3.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt sa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: ilang email?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang prompt.",
+          "show": "Nasa caption ang prompt."
+        },
+        {
+          "say": "Comment: ilang client email ang naghihintay pa sa inbox mo?",
+          "show": "*Comment: ilang email ang naghihintay pa?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2026-12-31",
+    "worksIn": "Claude on every plan including Free (Free, Pro, Max, Ultra, Team, Enterprise; on Team/Enterprise an Owner or Primary Owner enables Gmail if it isn't already on). Connect Gmail once from the Connectors directory at claude.ai (Connectors › Gmail › Connect, sign in to Google and grant the permissions); connected services work in the Claude app on iPhone and Android, where + › Connectors turns Gmail on for a chat. If the message box has Permission mode (new Claude experience: Pro, Max, Ultra; Team/Enterprise where enabled), in the app select + › Permission › Manually approve (Manual) before asking for a change, so Claude asks before each send and you tap Allow once; without it Claude follows the connector's Tool permissions, where send and reply tools start at Needs approval, so Claude still asks; tools that make changes start at Needs approval; in Auto Claude can send without asking unless an automated check flags it, and new conversations can start in Auto. Claude searches and reads email without asking once connected; answers cite the emails used, with links to the originals when available. Data retrieved is kept with the chat; delete the chat to delete it.",
+    "sources": [
+      {
+        "title": "Claude docs: Gmail connector (every Claude plan incl. Free; connect once from the Connectors directory in claude.ai, Connect, sign in to Google; + › Connectors to turn it on; search email, answer questions, draft, send, reply to, forward; searches and reads without asking once connected; Permission mode Manual / Manually approve, in Claude for iOS and Android under +; Auto can send without asking unless an automated check flags it, new conversations can start in Auto; tools that make changes start at Needs approval; Allow once; Team/Enterprise: Owner enables it)",
+        "url": "https://claude.com/docs/connectors/google/gmail"
+      },
+      {
+        "title": "Claude help: Use Google Workspace connectors (available for all users; search and read emails, draft, send, reply to and forward with approval by default outside Auto mode; responses include citations with links to the originals; data retrieved is retained with its chat, delete it by deleting the chat; not used for training)",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      },
+      {
+        "title": "Claude help: Use connectors (web connectors for all users on Claude, Desktop and Claude Mobile iOS/Android; Team/Enterprise: Owner enables first)",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors"
+      },
+      {
+        "title": "Claude docs: Use interactive connectors (Claude for iOS and Android: select +, the Permission row shows the mode; Manually approve = Manual, Automatically approve = Auto; Allow once or Always allow when Claude asks)",
+        "url": "https://claude.com/docs/connectors/interactive"
+      },
+      {
+        "title": "Claude help: Claude Cowork and chat are one Claude (the permission setting, Auto or Manual, is part of the new Claude experience on Pro, Max and Ultra on web, desktop and mobile, and Team/Enterprise where enabled; review work with real consequences like sending messages)",
+        "url": "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
+      }
+    ],
+    "claims": [
+      "The Gmail connector works on every Claude plan, Free included (said and on screen); on Team/Enterprise an Owner or Primary Owner enables it if it isn't already on (on screen: 'baka Owner muna')",
+      "Setup is once: claude.ai › Connectors › Gmail › Connect, then sign in to Google; in the Claude app, + › Connectors turns Gmail on for the chat",
+      "If the app's + menu has Permission (new experience: Pro, Max, Ultra; Team/Enterprise where enabled), + › Permission › Manually approve makes Claude ask before each send; without Permission mode, send and reply tools start at Needs approval, so Claude still asks; you tap Allow once (Always allow is the other choice on the prompt); the approval sheet on screen is a stylized sample",
+      "In Auto, Claude can send without asking (unless an automated check flags it)",
+      "With Gmail on, Claude searches and reads your email to answer; asking for unreplied client emails from the last seven days with who, what and how urgent is a prompt instruction; the rows shown are a labeled sample",
+      "Claude's answer cites the emails it used, with links to the originals when available; tap one to read the original (said as 'May link sa mga email', not every email)",
+      "Claude can write replies and, with your approval, reply to email; the draft and the January 4 return date are the user's own sample",
+      "Deleting the chat deletes the email data Claude retrieved in it",
+      "Not claimed: that Claude finds every unreplied email, judges urgency correctly, saves drafts into Gmail's Drafts folder, ChatGPT support"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-31",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched and read claude.com/docs/connectors/google/gmail (every plan incl. Free; connect once from the Connectors directory, Connect, sign in to Google; + › Connectors to turn it on; search, read, draft, send, reply, forward; reads without asking once connected; Permission mode Manual 'if your message box has this setting', under + on iOS/Android; Auto can send without asking unless an automated check flags it; change tools start at Needs approval; Allow once; Team/Enterprise Owner enables), support 10166901 (available for all users; send/reply need approval by default outside Auto; citations with links to the originals when available; retrieved data kept with the chat, delete it by deleting the chat), support 11176164 (connectors on web, desktop and iOS/Android; connected on the web, available on mobile), claude.com/docs/connectors/interactive (Allow once or Always allow; app + › Permission › Manually approve / Automatically approve) and support 16761823 (the Permission setting is part of the new experience on Pro, Max, Ultra and Team/Enterprise where enabled). Fixes applied: (1) the Permission step is conditional in the narration ('Kung may Permission, piliin ang Manually approve') and in worksIn/claims, since Free may not have the setting and Claude then follows Tool permissions, where send/reply start at Needs approval; (2) citation links said as 'May link sa mga email' (links when available), not every email; (3) Team/Enterprise wording made conditional (worksIn, claims, warn strip 'baka Owner muna'). Optional suggestion taken: sample urgency 'Jan 4' became 'Bago Jan 4'. Script check passes: Taglish question opener in narration and caption, ~50/50 Taglish, no digits in speech, 'claude dot ai', 'seven', 'January four', three actionable takeaways, comment question then And follow the diary., no tease, caption story 241 characters then the exact on-screen prompt; Tagalog stress checked safe (basahin, tulog, sagot, bawat, muna, pero, dapat, burahin, nakuha, naghihintay, isa-isa, piliin, ilang); no bukas, basa, tapos, bago, kaya or tira in speech."
+    }
+  }
+}

@@ -606,6 +606,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep141 (#41, post-Christmas house reset on a Claude whiteboard: a dictated brain dump becomes groups and arrows, then a timeline, and Claude finds the missing step) | `wbdq`, `wbdask`, `wbdsort`, `wbdtime`, `wbdtips` |
 | ep142 (#42, back-to-work Monday: the Google Calendar connector splits Kyra duty around both parents' meetings, plan first, then the events with misis as guest) | `gcdq`, `gcdlink`, `gcdask`, `gcdadd`, `gcdtips` |
 | ep143 (#43, Lola's stories for Kyra: voice mode in Tagalog interviews Lola, then a Claude Doc with a tab per story) | `lskq`, `lskset`, `lsktalk`, `lskdoc`, `lsktips` |
+| ep144 (#44, year-end client inbox: the Gmail connector finds unreplied client emails, replies sent only after Allow once) | `inbq`, `inblink`, `inbask`, `inbsend`, `inbtips` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3541,6 +3542,79 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "tips", "type": "bshtips", "head": "Para *sulit*", "tips": [{"icon": "📂", "big": "Artifacts", "sub": "nandoon ang sheet"}, {"icon": "🔗", "big": "Share link", "sub": "view only"},
  {"icon": "⬇️", "big": ".xlsx / CSV", "sub": "i-export sa web o desktop"}], "warn": "Sample amounts lang", "captions": ["Where.", "Export."]}
+```
+
+#### `inbq`: the question hook with the result on screen; an inbox card whose client rows slide in with unread dots, then each gets a green reply mark, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | The question on top, up to 30 characters (`*teal*`, `_coral_`). |
+| `box`, `tag` | The card title, up to 18 (default "Inbox"); an optional tag, up to 10 (e.g. "Sample"). |
+| `rows` | 2 to 3 `{"who": up to 18, "what": up to 20, "at"}` rows (itemAt 0.5, 0.3); the avatar shows who's first letter. |
+| `mark`, `markAt` | Optional reply mark, up to 12; from `markAt` (L × 0.5) each row in turn, 0.35 s apart, loses its dot and gets the mark. |
+| `stamp`, `stampAt` | Optional teal stamp, up to 18 (L × 0.8). |
+
+```json
+{"id": "hook", "type": "inbq", "head": "May client pang *naghihintay?*", "box": "Inbox · Dec 31", "tag": "Sample",
+ "rows": [{"who": "Ana · Bloom Café", "what": "Final logo files?"}, {"who": "Mark · DevShop", "what": "Invoice question"}],
+ "mark": "Sagot na ✓", "stamp": "WALANG NAIWAN ✓", "captions": ["The question.", "The fix."]}
+```
+
+#### `inblink`: the one-time connect and the safety switch; a browser card whose three step tiles light in turn, then a phone + sheet whose connector switch slides on and whose Permission row flips to Manually approve
+
+| Field | Meaning |
+| --- | --- |
+| `url` | The browser bar, up to 26 (default "claude.ai › Connectors"). |
+| `steps` | Exactly 3 step tiles up to 20 (itemAt 0.4, 0.4). |
+| `sheetAt`, `app`, `toggleAt` | The + sheet rises at `sheetAt` (L × 0.5); the connector row, up to 14, gets its switch tapped on at `toggleAt` (sheet + 1.2). |
+| `perm`, `permAt` | The Permission row's new value, up to 18 (default "Manually approve"), tapped at `permAt` (toggle + 1.4). |
+
+```json
+{"id": "link", "type": "inblink", "steps": ["Connectors › Gmail", "Connect", "Sign in sa Google"], "app": "Gmail",
+ "captions": ["Connect once.", "Turn it on, Manually approve."]}
+```
+
+#### `inbask`: the prompt, then the list; a composer types and sends, a reply card's rows land with urgency pills and 🔗 chips, the finger taps a link and the original email peeks out
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 4 prompt lines up to 42 (itemAt 0.5, 0.45; keys); send pops 0.3 s after the last. |
+| `listAt`, `tag` | The reply card replaces the composer at `listAt` (send + 0.8); an optional header tag, up to 10. |
+| `rows` | 2 to 3 `{"who": up to 8, "what": up to 20, "level": up to 10, "at"}` (listAt + 0.4, 0.6 s apart); the first pill is coral, the second amber, the third teal. |
+| `link`, `linkAt` | The peek card's label, up to 24 (default "✉️ <first who> · original email"); the finger taps the first 🔗 at `linkAt` (L × 0.8). |
+
+```json
+{"id": "ask", "type": "inbask", "lines": ["Check my Gmail for client emails", "I haven't replied to."],
+ "rows": [{"who": "Ana", "what": "final logo files", "level": "Urgent"}, {"who": "Mark", "what": "invoice question", "level": "Jan 4"}],
+ "captions": ["The prompt.", "The links."]}
+```
+
+#### `inbsend`: the replies and the approval; a bubble types, a draft email unfolds and types, a send bubble types, an approval sheet slides up, Allow once is tapped, the draft flies off and a sent chip pops
+
+| Field | Meaning |
+| --- | --- |
+| `ask`, `ask2`, `askAt` | The bubble's line, up to 32, and an optional second, up to 32; the bubble pops at `askAt` (0.4), each line types in turn (keys). |
+| `to`, `draft`, `draftAt` | The draft's recipient, up to 18; 1 to 3 draft lines up to 28 that type in turn from `draftAt` + 0.4 (ask end + 0.6). |
+| `send`, `sendAt` | The send bubble's line, up to 32 (L × 0.5, after the draft). |
+| `tool`, `toolAt`, `allowAt` | The approval sheet's action, up to 18 (default "Reply to email"), at `toolAt` (send end + 0.6); Allow once is tapped at `allowAt` (tool + 1.4). |
+| `sent` | Optional chip, up to 18, 0.8 s after the tap. |
+
+```json
+{"id": "send", "type": "inbsend", "ask": "Write a short reply to each.", "to": "Ana", "draft": ["Hi Ana! Thanks for waiting."],
+ "send": "Send the reply to Ana.", "sent": "✉️ Sent", "captions": ["Draft.", "Approve."]}
+```
+
+#### `inbtips`: three postcards that slide in from the right, each with a postage stamp that thumps on, an amber warning strip
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Up to 24 characters (`*teal*`). |
+| `tips` | Exactly 3 `{"icon": up to 4, "big": up to 12, "sub": up to 30, "at"}` (itemAt 0.5, 0.6). |
+| `warn`, `warnAt` | Optional amber strip, up to 44 (L × 0.8). |
+
+```json
+{"id": "tips", "type": "inbtips", "head": "Para *safe*", "tips": [{"icon": "✋", "big": "Hindi Auto", "sub": "sa Auto, walang tanong"},
+ {"icon": "👀", "big": "Basahin", "sub": "bago Allow"}, {"icon": "🗑️", "big": "Delete chat", "sub": "burado ang data"}], "warn": "Sample lang", "captions": ["Tips.", "Delete."]}
 ```
 
 #### `lskq`: the question hook with the result on screen; a doc card whose tabs pop and whose quoted lines type, a "who" badge, a stamp

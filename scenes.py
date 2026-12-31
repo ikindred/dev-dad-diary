@@ -103,6 +103,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "wbdq", "wbdask", "wbdsort", "wbdtime", "wbdtips",
                "gcdq", "gcdlink", "gcdask", "gcdadd", "gcdtips",
                "lskq", "lskset", "lsktalk", "lskdoc", "lsktips",
+               "inbq", "inblink", "inbask", "inbsend", "inbtips",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -763,6 +764,11 @@ REQUIRED = {
     "lsktalk": ["lines", "turns"],
     "lskdoc": ["ask", "title", "tabs"],
     "lsktips": ["head", "tips"],
+    "inbq": ["head", "rows"],
+    "inblink": ["steps", "app"],
+    "inbask": ["lines", "rows"],
+    "inbsend": ["ask", "draft", "send"],
+    "inbtips": ["head", "tips"],
     "gcdlink": ["steps", "app"],
     "gcdask": ["lines", "plan"],
     "gcdadd": ["ask", "events"],
@@ -937,6 +943,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "lsktalk.lines": (1, 4), "lsktalk.line": 38, "lsktalk.turns": (2, 4), "lsktalk.turn": 34, "lsktalk.saved": 26, "lsktalk.tag": 12,
     "lskdoc.ask": 38, "lskdoc.ask2": 38, "lskdoc.question": 32, "lskdoc.title": 34, "lskdoc.tabs": (2, 4), "lskdoc.tab": 12, "lskdoc.lines": (0, 2), "lskdoc.line": 38, "lskdoc.chip": 26,
     "lsktips.head": 24, "lsktips.tips": (3, 3), "lsktips.icon": 4, "lsktips.big": 12, "lsktips.sub": 28, "lsktips.warn": 44,
+    "inbq.head": 30, "inbq.box": 18, "inbq.tag": 10, "inbq.rows": (2, 3), "inbq.who": 18, "inbq.what": 20, "inbq.mark": 12, "inbq.stamp": 18,
+    "inblink.url": 26, "inblink.steps": (3, 3), "inblink.step": 20, "inblink.app": 14, "inblink.perm": 18,
+    "inbask.lines": (1, 4), "inbask.line": 42, "inbask.tag": 10, "inbask.rows": (2, 3), "inbask.who": 8, "inbask.what": 20, "inbask.level": 10, "inbask.link": 24,
+    "inbsend.ask": 32, "inbsend.ask2": 32, "inbsend.to": 18, "inbsend.draft": (1, 3), "inbsend.line": 28, "inbsend.send": 32, "inbsend.tool": 18, "inbsend.sent": 18,
+    "inbtips.head": 24, "inbtips.tips": (3, 3), "inbtips.icon": 4, "inbtips.big": 12, "inbtips.sub": 30, "inbtips.warn": 44,
     "gcdq.head": 30, "gcdq.day": 16, "gcdq.tag": 16, "gcdq.people": (2, 2), "gcdq.person": 8, "gcdq.meets": (0, 3), "gcdq.meet": 14, "gcdq.blocks": (2, 6), "gcdq.stamp": 18,
     "gcdlink.url": 26, "gcdlink.steps": (3, 3), "gcdlink.step": 30, "gcdlink.app": 20, "gcdlink.chips": (0, 3), "gcdlink.chip": 26,
     "gcdask.lines": (1, 5), "gcdask.line": 44, "gcdask.planHead": 24, "gcdask.plan": (2, 5), "gcdask.time": 12, "gcdask.note": 22, "gcdask.people": (2, 2), "gcdask.person": 8,
@@ -5622,6 +5633,76 @@ def check_bshtips(scene, c):
     c.text(scene, "warn", "", LIMITS["bshtips.warn"], required=False)
 
 
+# ---------- AI Dad Hack #44 (ep144, year-end client inbox: the Gmail connector finds unreplied client emails, replies sent only after Allow once): inbq, inblink, inbask, inbsend, inbtips ----------
+def _inb_rows(c, scene, typ, keys):
+    for i, r in enumerate(c.entries(scene, "rows", "", LIMITS[f"{typ}.rows"])):
+        if not isinstance(r, dict):
+            c.error(f"rows[{i}]", 'must be an object like {"who": "Ana", "what": "final logo files", "at": "c1"}')
+            continue
+        for k, req in keys:
+            c.text(r, k, f"rows[{i}].", LIMITS[f"{typ}.{k}"], required=req)
+
+
+def check_inbq(scene, c):
+    """The question hook with the result on screen: the head question; a mail inbox card (box, tag) whose client rows
+    (rows: {"who", "what", "at"}) slide in; at markAt each row gets its green reply mark (mark), one after another; an
+    optional stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["inbq.head"])
+    c.text(scene, "box", "", LIMITS["inbq.box"], required=False)
+    c.text(scene, "tag", "", LIMITS["inbq.tag"], required=False)
+    _inb_rows(c, scene, "inbq", [("who", True), ("what", True)])
+    c.text(scene, "mark", "", LIMITS["inbq.mark"], required=False)
+    c.text(scene, "stamp", "", LIMITS["inbq.stamp"], required=False)
+
+
+def check_inblink(scene, c):
+    """The one-time connect and the safety switch: a browser bar (url) over three chevron steps (steps) that light up
+    in turn; then a phone + sheet rises at sheetAt with the connector row (app) whose switch flips on at toggleAt and a
+    Permission row that flips from Automatically approve to Manually approve (perm) at permAt."""
+    c.text(scene, "url", "", LIMITS["inblink.url"], required=False)
+    _line_items(c, scene, "steps", LIMITS["inblink.steps"], LIMITS["inblink.step"])
+    c.text(scene, "app", "", LIMITS["inblink.app"])
+    c.text(scene, "perm", "", LIMITS["inblink.perm"], required=False)
+
+
+def check_inbask(scene, c):
+    """The prompt and the list: a composer whose prompt lines (lines) type in turn and send; at listAt a reply card
+    (tag) whose rows (rows: {"who", "what", "level", "at"}) land with an urgency pill and a source-link chip; at linkAt
+    the finger taps the first row's link and a mini email peeks out (link, the peek's label)."""
+    _line_items(c, scene, "lines", LIMITS["inbask.lines"], LIMITS["inbask.line"])
+    c.text(scene, "tag", "", LIMITS["inbask.tag"], required=False)
+    _inb_rows(c, scene, "inbask", [("who", True), ("what", True), ("level", True)])
+    c.text(scene, "link", "", LIMITS["inbask.link"], required=False)
+
+
+def check_inbsend(scene, c):
+    """The replies and the approval: a chat bubble (ask, ask2) types; a draft email card (to, draft lines) unfolds at
+    draftAt; at sendAt a second bubble (send) types; an approval sheet (tool) slides up at toolAt and the finger taps
+    Allow once at allowAt; the card flies off as an envelope and the sent chip (sent) pops."""
+    c.text(scene, "ask", "", LIMITS["inbsend.ask"])
+    c.text(scene, "ask2", "", LIMITS["inbsend.ask2"], required=False)
+    c.text(scene, "to", "", LIMITS["inbsend.to"], required=False)
+    _line_items(c, scene, "draft", LIMITS["inbsend.draft"], LIMITS["inbsend.line"])
+    c.text(scene, "send", "", LIMITS["inbsend.send"])
+    c.text(scene, "tool", "", LIMITS["inbsend.tool"], required=False)
+    c.text(scene, "sent", "", LIMITS["inbsend.sent"], required=False)
+
+
+def check_inbtips(scene, c):
+    """Approve it yourself, read first, delete the chat: the head; exactly three postcards (tips: {"icon", "big",
+    "sub", "at"}) that slide in from the right, each with a postage stamp that thumps on; an optional amber warning
+    strip (warn, warnAt)."""
+    c.text(scene, "head", "", LIMITS["inbtips.head"])
+    for i, item in enumerate(c.entries(scene, "tips", "", LIMITS["inbtips.tips"])):
+        if not isinstance(item, dict):
+            c.error(f"tips[{i}]", 'must be an object like {"icon": "✋", "big": "Hindi Auto", "sub": "..."}')
+            continue
+        c.text(item, "icon", f"tips[{i}].", LIMITS["inbtips.icon"])
+        c.text(item, "big", f"tips[{i}].", LIMITS["inbtips.big"])
+        c.text(item, "sub", f"tips[{i}].", LIMITS["inbtips.sub"], required=False)
+    c.text(scene, "warn", "", LIMITS["inbtips.warn"], required=False)
+
+
 # ---------- AI Dad Hack #43 (ep143, Lola's stories for Kyra: voice mode in Tagalog interviews Lola, then a Claude Doc with a tab per story): lskq, lskset, lsktalk, lskdoc, lsktips ----------
 def check_lskq(scene, c):
     """The question hook with the result on screen: the head question; a doc card (title, tag, a "who" badge) whose tabs
@@ -9270,6 +9351,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "bshq": check_bshq, "bshask": check_bshask, "bshgrid": check_bshgrid, "bshnight": check_bshnight, "bshtips": check_bshtips,
           "wbdq": check_wbdq, "wbdask": check_wbdask, "wbdsort": check_wbdsort, "wbdtime": check_wbdtime, "wbdtips": check_wbdtips,
           "lskq": check_lskq, "lskset": check_lskset, "lsktalk": check_lsktalk, "lskdoc": check_lskdoc, "lsktips": check_lsktips,
+          "inbq": check_inbq, "inblink": check_inblink, "inbask": check_inbask, "inbsend": check_inbsend, "inbtips": check_inbtips,
           "gcdq": check_gcdq, "gcdlink": check_gcdlink, "gcdask": check_gcdask, "gcdadd": check_gcdadd, "gcdtips": check_gcdtips,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,
