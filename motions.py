@@ -1822,6 +1822,23 @@ SOUND_MOTIONS = {
     "layorefs": [],
     # layocard: hearts float up from 1.2 s, every 1.6 s (BUILD.layocard)
     "layocard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #48 (ep248, Myth or fact? ilang araw nang hindi dumudumi si baby, tibi na 'yan): tbiq, tbiwhy, tbicheck, tbivs, tbistamp, tbido, tbitier, tbirefs, tbicard ----
+    # tbiq: four clean diapers drop into the day boxes at 0.5 s, 0.35 s apart (BUILD.tbiq); the ring pulses and the labels sway: idle loops
+    "tbiq": [M("drop", "diapers", lambda s, L: [(0.5 + k * 0.35,) * 2 for k in range(4)])],
+    # tbiwhy: panel 2: four clean diapers drop into a row, 0.35 s apart, from the row's beat (BUILD.tbiwhy)
+    "tbiwhy": [M("drop", "row", lambda s, L: [(a + k * 0.35,) * 2 for a in _item_ats(s, L, "rows", 0.8, 0.6)[1:2] for k in range(4)])],
+    # tbicheck: milk drops fall into the funnel and a crumb drops out: idle loops (no sound)
+    "tbicheck": [],
+    # tbivs: each strip's seven day boxes pop in 0.12 s apart from 0.2 s after the strip's beat (BUILD.tbivs)
+    "tbivs": [M("drop", "days", lambda s, L: [(a + 0.2 + k * 0.12,) * 2 for a in _item_ats(s, L, "strips", 0.6, 0.6) for k in range(7)])],
+    # tbistamp: the MYTH / FACT diapers flap in turn every 0.5 s until the stamp (BUILD.tbistamp)
+    "tbistamp": [M("timer", "tags", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # tbido: the BOOM burst pops and the diaper shakes at boomAt (BUILD.tbido); the row icons bob, the scale needle swings: idle loops
+    "tbido": [M("drop", "boom", lambda s, L: [(num(s, "boomAt", L * 0.85),) * 2])],
+    "tbitier": [],
+    "tbirefs": [],
+    # tbicard: hearts float up from 1.2 s, every 1.6 s (BUILD.tbicard)
+    "tbicard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #45 (ep245, Myth or fact? malamig ang kamay ni baby, nilalamig siya): lmgq, lmgwhy, lmgcheck, lmgfeel, lmgstamp, lmgdo, lmgtier, lmgrefs, lmgcard ----
     # lmgq: the snowflake pulses, the bonnet bobs, the MYTH / FACT mittens sway: idle loops (no sound)
     "lmgq": [],

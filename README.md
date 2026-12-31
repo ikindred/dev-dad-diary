@@ -638,6 +638,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep248 (Dad Lesson #48, Myth or fact? ilang araw nang hindi dumudumi si baby, tibi na 'yan) | `tbiq`, `tbiwhy`, `tbicheck`, `tbivs`, `tbistamp`, `tbido`, `tbitier`, `tbirefs`, `tbicard` |
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
 | ep246 (Dad Lesson #46, car seat rules / kandong lang sa taxi?) | `kstq`, `kstpov`, `kstarms`, `kstrear`, `kstfit`, `kstride`, `ksttier`, `kstrefs`, `kstcard` |
@@ -7614,6 +7615,118 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 <!-- /ep243 components -->
 
 <!-- ep245 components -->
+#### `tbiq`: the belief hook: a tag, the belief as a question; a wall "pupu log" where a clean diaper drops into each of four day boxes and day 4 gets a pulsing ring; dad (man) holds the whole baby girl (bow); Lola (a woman, grey bun, glasses) beside them, her "tibi na 'yan!" bubble pops at lolaAt; two diaper-shaped MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22. |
+| `ask` | Up to 30, `*teal*` markup. |
+| `lolaAt` | When Lola's bubble pops. |
+| `optsAt` | When the two labels drop in. |
+
+```json
+{"id": "hook", "type": "tbiq", "tag": "SABI NG MATATANDA", "ask": "Days na walang pupu = *tibi?*", "optsAt": "c2", "lolaAt": "c1", "captions": ["Day four na. Wala pa ring pupu si Kyra.", "Sabi ni Lola, \"Naku, tibi na 'yan!\"", "Narinig mo na ba 'to? Myth or fact?"]}
+```
+
+#### `tbiwhy`: why people say it: two panels at their beats (dad (man) with a hand on his tummy beside a one-day calendar page and a pulsing sweat drop; Lola (woman) looking at the whole baby girl on her back in a diaper while four clean diapers drop into a row); a note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | Exactly 2 of `{"text": up to 22, "at"}`. |
+| `note` / `noteAt` | Up to 30. |
+
+```json
+{"id": "why", "type": "tbiwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Tayo: araw-araw", "at": "c1"}, {"text": "Kaya nag-aalala", "at": "c2"}], "note": "Pero tama ba?", "noteAt": "c2+1.2", "captions": ["Gets ko kung bakit 'yan ang sinasabi.", "Tayo nga, isang araw lang na walang pupu, uncomfortable na.", "Kaya natural lang mag-alala. Pero tama ba?"]}
+```
+
+#### `tbicheck`: what the sources say: an upside-down milk bottle drips milk drops into a big funnel while only a tiny crumb falls out into a diaper; labels with leader lines; rows with a source chip; an empty verdict box at blankAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | 1 to 3 of `{"src": up to 12, "text": up to 32, "at"}`. |
+| `blank` / `blankAt` | Up to 20. |
+
+```json
+{"id": "check", "type": "tbicheck", "title": "Sabi ng *research*", "rows": [{"src": "NHS", "text": "Breastfed, 6 weeks+: dumadalang", "at": "c1"}, {"src": "AAP", "text": "Ilang araw, minsan 1 week", "at": "c2"}, {"src": "AAP", "text": "Konti lang ang solid waste", "at": "c3+0.4"}], "blank": "Verdict: ?", "blankAt": "c4+0.6", "captions": ["So I looked it up. Sabi ng NHS, paglampas ng six weeks,", "pwedeng dumalang ang pupu ng breastfed baby.", "Sabi ng AAP, minsan ilang araw, even a week.", "Bakit? Breast milk leaves very little solid waste.", {"say": "Konti lang talaga ang /natitiˈɾa/.", "show": "Konti lang talaga ang natitira."}]}
+```
+
+#### `tbivs`: two feeding types side by side: an "example only" tag; two week strips, each a card with a label, seven day boxes (1 = a used diaper, 0 = a faded clean one) that pop in one by one from the strip's beat, and a note; a closing note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `tag` | Up to 22. |
+| `strips` | Exactly 2 of `{"label": up to 16, "days": seven 0/1, "note": up to 24, "at"}`. |
+| `note` / `noteAt` | Up to 40. |
+
+```json
+{"id": "versus", "type": "tbivs", "title": "Breastfed *vs* formula", "strips": [{"label": "Breastfed", "days": [0, 0, 0, 1, 0, 0, 1], "note": "pwedeng ilang araw", "at": "c0"}, {"label": "Formula", "days": [1, 1, 0, 1, 1, 1, 1], "note": "usually most days", "at": "c1"}], "tag": "Halimbawa lang", "note": "Walang mas magaling. Magkaiba lang.", "noteAt": "c3", "captions": ["Pag formula naman, iba. Sabi ng AAP,", "usually at least once most days,", "minsan one to two days ang pagitan.", "Walang mas magaling dito. Magkaiba lang talaga."]}
+```
+
+#### `tbistamp`: the verdict: two diapers labelled MYTH and FACT hang from a clothesline with clothespins and flap in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 30, `*teal*` markup. |
+| `verdict` | `MYTH` or `FACT`. |
+| `stampAt` | When the stamp lands. |
+| `label` / `labelAt` | Up to 44, `*teal*` markup. |
+| `src` | Up to 40. |
+
+```json
+{"id": "verdict", "type": "tbistamp", "ask": "Days na walang pupu = *tibi?*", "verdict": "MYTH", "stampAt": "c1", "label": "Breastfed, *6 weeks+*, malambot ang pupu", "labelAt": "c2", "src": "AAP · NHS", "captions": ["So, breastfed at ilang araw nang walang pupu. Tibi na ba?", "Myth!", "Basta lampas six weeks na siya, malambot ang pupu,", "at okay siyang dumede at lumaki."]}
+```
+
+#### `tbido`: what to check: dad (man) holds the whole baby girl (bow) beside a used diaper on a changing mat that shakes as a "BOOM!" burst pops at boomAt; rows with moving icons (soft: a squishy poop swirl, feed: a milk drop with a heart, weigh: a baby scale whose needle swings) and a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 22, `*teal*` markup. |
+| `rows` | 1 to 3 of `{"icon": soft, feed or weigh, "text": up to 34, "at"}`. |
+| `boomAt` | When the BOOM burst pops. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "tbido", "title": "Ano ang *i-check?*", "rows": [{"icon": "soft", "text": "Malambot ang pupu", "at": "c1"}, {"icon": "feed", "text": "Okay dumede", "at": "c2"}, {"icon": "weigh", "text": "Tuloy ang weight gain", "at": "c3"}], "src": "AAP", "boomAt": "c4+0.8", "captions": ["So what do we do? Hindi lang days ang bibilangin.", "Tatlo ang i-check: malambot ba ang pupu,", "okay ba siyang dumede,", "at tuloy-tuloy ba ang weight gain niya, sabi ng AAP.", "And be ready: after a few days, madalas malaki ang kasunod!"]}
+```
+
+#### `tbitier`: when to get help: one or two cards (a teal striped band for talking to the pedia, a red one for pedia right away), each with a mono label and rows at their beats with a round badge whose icon moves (young, hard, week, blood, pain, sick) and a source line per card. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 22, `*teal*` markup. |
+| `groups` | 1 or 2 of `{"label": up to 22, "tone": red or teal, "src": up to 40, "rows": 1 to 3 of {"icon": young, hard, week, blood, pain or sick, "text": up to 40, "at"}}`. |
+
+```json
+{"id": "flags", "type": "tbitier", "title": "Kailan *si pedia?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "teal", "src": "NHS · AAP", "rows": [{"icon": "young", "text": "Under 6 weeks: walang pupu in 1-2 days", "at": "c0+0.4"}, {"icon": "hard", "text": "Matigas o parang pellets", "at": "c3"}, {"icon": "week", "text": "Lampas 1 week na", "at": "c4"}]}, {"label": "PEDIA AGAD", "tone": "red", "src": "AAP", "rows": [{"icon": "blood", "text": "May dugo sa pupu", "at": "c5"}, {"icon": "pain", "text": "Masakit mag-pupu", "at": "c5+1.2"}, {"icon": "sick", "text": "Mukhang may sakit", "at": "c6"}]}], "captions": ["Kausapin si pedia kung under six weeks siya", "at walang pupu in one to two days, sabi ng NHS.", {"say": "/baˈka/ kulang ang gatas niya.", "show": "Baka kulang ang gatas niya."}, "Pati kung matigas o parang pellets ang pupu,", "o lampas one week na.", "Pedia agad kung may dugo, masakit mag-pupu,", "o mukhang may sakit siya, sabi ng AAP."]}
+```
+
+#### `tbirefs`: the sources: a headline, a checked tag, cards that slide up at their beats with a round diaper badge carrying the number; a chip at chipAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 4 of `{"name": up to 18, "sub": up to 22, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "tbirefs", "headline": "Hindi hula. *Research* 'to.", "checked": "12/2026", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "Breastfeeding", "at": "c1+0.6"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP at NHS.", "Links nasa description."]}
+```
+
+#### `tbicard`: the closing teal card; under it dad (man) holds the whole baby girl (bow) beside a stack of clean diapers and a wipes box; hearts float up. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "tbicard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
 #### `lmgq`: the belief hook: a tag, the belief as a question; dad (man) holds the whole baby girl (bow), Lola (a woman, grey bun, glasses) touches her hand and holds up a knitted bonnet that bobs; a snowflake pulses by the little hand; two mitten MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)
 
 | Field | Meaning |

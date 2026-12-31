@@ -53,6 +53,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tintq", "lolawindow", "bilidown", "lightlook", "sunnope", "feedclock", "tintflags", "lamprefs", "glowcard",
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
+               "tbiq", "tbiwhy", "tbicheck", "tbivs", "tbistamp", "tbido", "tbitier", "tbirefs", "tbicard",
                "lmgq", "lmgwhy", "lmgcheck", "lmgfeel", "lmgstamp", "lmgdo", "lmgtier", "lmgrefs", "lmgcard",
                "skgq", "skgwhy", "skgcheck", "skgage", "skgstamp", "skgdo", "skgtier", "skgrefs", "skgcard",
                "sakq", "sakwhy", "sakcheck", "sakshield", "sakstamp", "sakdo", "saktier", "sakrefs", "sakcard",
@@ -408,6 +409,15 @@ REQUIRED = {
     "dilatiers": ["groups"],
     "dilarefs": ["refs", "checked"],
     "dilacard": ["tag", "lines"],
+    "tbiq": ["ask"],
+    "tbiwhy": ["rows"],
+    "tbicheck": ["rows"],
+    "tbivs": ["strips"],
+    "tbistamp": ["ask", "verdict"],
+    "tbido": ["rows"],
+    "tbitier": ["groups"],
+    "tbirefs": ["refs", "checked"],
+    "tbicard": ["tag", "lines"],
     "lmgq": ["ask"],
     "lmgwhy": ["rows"],
     "lmgcheck": ["rows"],
@@ -1244,6 +1254,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "dilatiers.title": 30, "dilatiers.groups": (1, 3), "dilatiers.label": 22, "dilatiers.rows": (1, 3), "dilatiers.text": 34, "dilatiers.src": 46,
     "dilarefs.headline": 30, "dilarefs.refs": (1, 4), "dilarefs.name": 18, "dilarefs.sub": 20, "dilarefs.chip": 28,
     "dilacard.tag": 20, "dilacard.lines": (1, 3), "dilacard.line": 52,
+    "tbiq.tag": 22, "tbiq.ask": 30,
+    "tbiwhy.title": 24, "tbiwhy.rows": (2, 2), "tbiwhy.text": 22, "tbiwhy.note": 30,
+    "tbicheck.title": 24, "tbicheck.rows": (1, 3), "tbicheck.text": 32, "tbicheck.src": 12, "tbicheck.blank": 20,
+    "tbivs.title": 24, "tbivs.strips": (2, 2), "tbivs.label": 16, "tbivs.note": 24, "tbivs.tag": 22, "tbivs.closing": 40,
+    "tbistamp.ask": 30, "tbistamp.label": 44, "tbistamp.src": 40,
+    "tbido.title": 22, "tbido.rows": (1, 3), "tbido.text": 34, "tbido.src": 40,
+    "tbitier.title": 22, "tbitier.groups": (1, 2), "tbitier.label": 22, "tbitier.rows": (1, 3), "tbitier.text": 40, "tbitier.src": 40,
+    "tbirefs.headline": 30, "tbirefs.refs": (1, 4), "tbirefs.name": 18, "tbirefs.sub": 22, "tbirefs.chip": 28,
+    "tbicard.tag": 20, "tbicard.lines": (1, 3), "tbicard.line": 52,
     "lmgq.tag": 22, "lmgq.ask": 28,
     "lmgwhy.title": 24, "lmgwhy.rows": (2, 2), "lmgwhy.text": 22, "lmgwhy.note": 30,
     "lmgcheck.title": 24, "lmgcheck.rows": (1, 3), "lmgcheck.text": 30, "lmgcheck.src": 12, "lmgcheck.blank": 20,
@@ -7254,6 +7273,91 @@ def check_dilacard(scene, c):
     _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #48 (ep248, Myth or fact? ilang araw nang hindi dumudumi si baby, tibi na 'yan): tbiq, tbiwhy, tbicheck, tbivs, tbistamp, tbido, tbitier, tbirefs, tbicard ----------
+TBIDO_ICONS = ("soft", "feed", "weigh")
+TBITIER_ICONS = ("young", "hard", "week", "blood", "pain", "sick")
+
+
+def check_tbiq(scene, c):
+    """The belief hook: a tag, the belief as a question; a wall "pupu log" where a clean diaper drops into each of four day boxes and day 4 gets a pulsing ring; dad (man) holds the whole baby girl (bow); Lola (a woman, grey bun, glasses) beside them, her "tibi na 'yan!" bubble pops at lolaAt; two diaper-shaped MYTH / FACT labels drop in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "tbiq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["tbiq.ask"])
+
+
+def check_tbiwhy(scene, c):
+    """Why people say it: two panels at their beats (dad (man) with a hand on his tummy beside a one-day calendar page and a pulsing sweat drop; Lola (woman) looking at the whole baby girl on her back in a diaper while four clean diapers drop into a row); a note at noteAt."""
+    _ka_texts(scene, c, "tbiwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "tbiwhy")
+
+
+def check_tbicheck(scene, c):
+    """What the sources say: an upside-down milk bottle drips milk drops into a big funnel while only a tiny crumb falls out into a diaper; labels with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "tbicheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "tbicheck", src=True)
+
+
+def check_tbivs(scene, c):
+    """Two feeding types side by side: an "example only" tag; two week strips, each a card with a label, seven day boxes (1 = a used diaper, 0 = a faded clean one) that pop in one by one from the strip's beat, and a note; a closing note at noteAt."""
+    _ka_texts(scene, c, "tbivs", ("title", "tag"))
+    c.text(scene, "note", "", LIMITS["tbivs.closing"], required=False)
+    for i, it in enumerate(c.entries(scene, "strips", "", LIMITS["tbivs.strips"])):
+        if not isinstance(it, dict):
+            c.error(f"strips[{i}]", 'must be an object like {"label": "Breastfed", "days": [0, 0, 1, 0, 0, 0, 1], "note": "...", "at": "c0"}')
+            continue
+        c.text(it, "label", f"strips[{i}].", LIMITS["tbivs.label"])
+        c.text(it, "note", f"strips[{i}].", LIMITS["tbivs.note"], required=False)
+        d = it.get("days")
+        if not (isinstance(d, list) and len(d) == 7 and all(x in (0, 1) for x in d)):
+            c.error(f"strips[{i}].days", "must be seven 0 / 1 values (1 = a poop day)")
+
+
+def check_tbistamp(scene, c):
+    """The verdict: two diapers labelled MYTH and FACT hang from a clothesline with clothespins and flap in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["tbistamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "tbistamp", ("label", "src"))
+
+
+def check_tbido(scene, c):
+    """What to check: dad (man) holds the whole baby girl (bow) beside a used diaper on a changing mat that shakes as a "BOOM!" burst pops at boomAt; rows with moving icons (soft: a squishy poop swirl, feed: a milk drop with a heart, weigh: a baby scale whose needle swings) and a source line."""
+    _ka_texts(scene, c, "tbido", ("title", "src"))
+    _tq_rows(scene, c, "rows", "tbido", icons=TBIDO_ICONS)
+
+
+def check_tbitier(scene, c):
+    """When to get help: one or two cards (a teal striped band for talking to the pedia, a red one for pedia right away), each with a mono label and rows at their beats with a round badge whose icon moves (young, hard, week, blood, pain, sick) and a source line per card."""
+    _ka_texts(scene, c, "tbitier", ("title",))
+    for g, grp in enumerate(c.entries(scene, "groups", "", LIMITS["tbitier.groups"])):
+        if not isinstance(grp, dict):
+            c.error(f"groups[{g}]", 'must be an object like {"label": "PEDIA AGAD", "tone": "red", "rows": [...]}')
+            continue
+        c.text(grp, "label", f"groups[{g}].", LIMITS["tbitier.label"])
+        c.text(grp, "src", f"groups[{g}].", LIMITS["tbitier.src"], required=False)
+        if grp.get("tone") not in (None, "red", "teal"):
+            c.error(f"groups[{g}].tone", "must be red or teal")
+        _tq_rows(grp, c, "rows", "tbitier", icons=TBITIER_ICONS)
+
+
+def check_tbirefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide up at their beats with a round diaper badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "tbirefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["tbirefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["tbirefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["tbirefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_tbicard(scene, c):
+    """The closing teal card; under it dad (man) holds the whole baby girl (bow) beside a stack of clean diapers and a wipes box; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["tbicard.tag"])
+    _items(scene, c, "lines", LIMITS["tbicard.lines"], LIMITS["tbicard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #45 (ep245, Myth or fact? malamig ang kamay ni baby, nilalamig siya): lmgq, lmgwhy, lmgcheck, lmgfeel, lmgstamp, lmgdo, lmgtier, lmgrefs, lmgcard ----------
 LMGFEEL_ICONS = ("neck", "sweat")
 LMGDO_ICONS = ("layer", "hat", "less")
@@ -9091,6 +9195,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "kukoq": check_kukoq, "kukonap": check_kukonap, "wavehand": check_wavehand, "trimtools": check_trimtools, "naptrim": check_naptrim, "tippress": check_tippress, "nailcal": check_nailcal, "nailtiers": check_nailtiers, "clipperrefs": check_clipperrefs, "kukocard": check_kukocard,
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
+          "tbiq": check_tbiq, "tbiwhy": check_tbiwhy, "tbicheck": check_tbicheck, "tbivs": check_tbivs, "tbistamp": check_tbistamp, "tbido": check_tbido, "tbitier": check_tbitier, "tbirefs": check_tbirefs, "tbicard": check_tbicard,
           "lmgq": check_lmgq, "lmgwhy": check_lmgwhy, "lmgcheck": check_lmgcheck, "lmgfeel": check_lmgfeel, "lmgstamp": check_lmgstamp, "lmgdo": check_lmgdo, "lmgtier": check_lmgtier, "lmgrefs": check_lmgrefs, "lmgcard": check_lmgcard,
           "skgq": check_skgq, "skgwhy": check_skgwhy, "skgcheck": check_skgcheck, "skgage": check_skgage, "skgstamp": check_skgstamp, "skgdo": check_skgdo, "skgtier": check_skgtier, "skgrefs": check_skgrefs, "skgcard": check_skgcard,
           "sakq": check_sakq, "sakwhy": check_sakwhy, "sakcheck": check_sakcheck, "sakshield": check_sakshield, "sakstamp": check_sakstamp, "sakdo": check_sakdo, "saktier": check_saktier, "sakrefs": check_sakrefs, "sakcard": check_sakcard,

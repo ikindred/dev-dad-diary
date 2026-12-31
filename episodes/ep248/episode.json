@@ -1,0 +1,725 @@
+{
+  "number": 248,
+  "title": "Dad Lesson #48: Myth or fact? Ilang araw nang hindi dumudumi si baby, tibi na 'yan",
+  "series": "dl",
+  "seriesNumber": 48,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Ilang araw *walang pupu?*",
+    "note": "Myth or fact? · AAP, NHS"
+  },
+  "caption": "\"Ilang araw nang walang pupu si baby, tibi na 'yan!\" Myth or fact? Hinanap ko ang sinasabi ng AAP at NHS: gaano kadalas dapat mag-pupu ang breastfed at formula-fed na baby, ano ang dapat i-check, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, How Can I Tell If My Baby is Constipated?: https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Infant-Constipation.aspx\n- AAP HealthyChildren.org, Baby's First Days: Bowel Movements & Urination: https://www.healthychildren.org/English/ages-stages/baby/Pages/babys-first-days-bowel-movements-and-urination.aspx\n- AAP HealthyChildren.org, Pooping By the Numbers: https://www.healthychildren.org/English/ages-stages/baby/Pages/Pooping-By-the-Numbers.aspx\n- NHS Best Start in Life, Constipation and breastfeeding: https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/breastfeeding-challenges/constipation/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "plop",
+      "hook.c0+0.35",
+      0.35
+    ],
+    [
+      "plop",
+      "hook.c0+0.7",
+      0.35
+    ],
+    [
+      "plop",
+      "hook.c0+1.05",
+      0.35
+    ],
+    [
+      "plop",
+      "hook.c0+1.4",
+      0.35
+    ],
+    [
+      "pop",
+      "hook.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "hook.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "why-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "why.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c2",
+      0.4
+    ],
+    [
+      "plop",
+      "why.c2+0.35",
+      0.35
+    ],
+    [
+      "plop",
+      "why.c2+0.7",
+      0.35
+    ],
+    [
+      "plop",
+      "why.c2+1.05",
+      0.35
+    ],
+    [
+      "ding",
+      "why.c2+1.2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "check-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "check.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "check.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "check.c3+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "check.c4+0.6",
+      0.4
+    ],
+    [
+      "whoosh",
+      "versus-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "versus.c0",
+      0.4
+    ],
+    [
+      "plop",
+      "versus.c0+0.2",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c0+0.32",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c0+0.44",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c0+0.56",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c0+0.68",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c0+0.8",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c0+0.92",
+      0.35
+    ],
+    [
+      "pop",
+      "versus.c1",
+      0.4
+    ],
+    [
+      "plop",
+      "versus.c1+0.2",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c1+0.32",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c1+0.44",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c1+0.56",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c1+0.68",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c1+0.8",
+      0.35
+    ],
+    [
+      "plop",
+      "versus.c1+0.92",
+      0.35
+    ],
+    [
+      "ding",
+      "versus.c3",
+      0.3
+    ],
+    [
+      "whoosh",
+      "verdict-0.15",
+      0.3
+    ],
+    [
+      "tick",
+      "verdict.c0+0.32",
+      0.2
+    ],
+    [
+      "tick",
+      "verdict.c0+0.82",
+      0.2
+    ],
+    [
+      "tick",
+      "verdict.c0+1.32",
+      0.2
+    ],
+    [
+      "tick",
+      "verdict.c0+1.82",
+      0.2
+    ],
+    [
+      "tick",
+      "verdict.c0+2.32",
+      0.2
+    ],
+    [
+      "tick",
+      "verdict.c0+2.82",
+      0.2
+    ],
+    [
+      "stamp",
+      "verdict.c1",
+      0.5
+    ],
+    [
+      "pop",
+      "verdict.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "do-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "do.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "do.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "do.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "do.c4+0.8",
+      0.4
+    ],
+    [
+      "whoosh",
+      "flags-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "flags.c0+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c4",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c5",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c5+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c6",
+      0.4
+    ],
+    [
+      "whoosh",
+      "sources-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "sources.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+0.6",
+      0.4
+    ],
+    [
+      "ding",
+      "sources.c2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "pedia-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "pedia.c0",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c0+1.02",
+      0.2
+    ],
+    [
+      "bubble",
+      "pedia.c0+2.62",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+0.9",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1+1.2",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+2.5",
+      0.2
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ],
+    [
+      "scribble",
+      "cta.c0+1.22",
+      0.35
+    ]
+  ],
+  "verified": {
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: How Can I Tell If My Baby is Constipated?",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Infant-Constipation.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Baby's First Days: Bowel Movements & Urination",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/babys-first-days-bowel-movements-and-urination.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Pooping By the Numbers: What's Normal for Infants?",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Pooping-By-the-Numbers.aspx"
+      },
+      {
+        "title": "NHS Best Start in Life: Constipation and breastfeeding",
+        "url": "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/breastfeeding-challenges/constipation/"
+      }
+    ],
+    "claims": [
+      "1. Belief framed fairly: elders see several days without a poop and say the baby is constipated; it makes sense because adults feel uncomfortable after one day without a bowel movement; Lola is not mocked [framing only]",
+      "2. Breastfed babies aged six weeks or older may poop less often [NHS: 'Breastfed babies aged 6 weeks or older may poo less often.']",
+      "3. Some breastfed babies go several days, even a week, between poops [AAP Infant-Constipation: 'breastfed infants may go several days or even a week between bowel movements'; AAP First Days: 'By three to six weeks of age, some breastfed babies have only one bowel movement a week and still are normal.'; AAP Pooping By the Numbers: 'going as many as 5 to 7 days between poops is not necessarily a problem ... (and are eating and growing well)']",
+      "4. Why: breast milk leaves very little solid waste [AAP First Days: 'Breast milk leaves very little solid waste to be eliminated from the child's digestive system.']",
+      "5. Formula-fed babies usually poop at least once most days, sometimes one to two days between [AAP Infant-Constipation: 'A baby eating formula usually has a bowel movement at least once most days, but may go 1 to 2 days between bowel movements.']",
+      "6. Neither feeding is ranked above the other ('Walang mas magaling. Magkaiba lang.') [framing only]",
+      "7. Verdict MYTH only for a breastfed baby past six weeks whose poop is soft and who feeds and grows well [AAP First Days: 'Infrequent stools should not be considered a problem in breastfed babies as long as the stools are soft, and your infant is otherwise normal, gaining weight steadily and nursing regularly.'; NHS claim 2; the cautious six weeks instead of AAP's first month]",
+      "8. Check three things, not only the days: soft poop, feeding well, steady weight gain [AAP First Days, claim 7; AAP Pooping By the Numbers: 'As long as your baby's poop is fairly soft and comes out easily']",
+      "9. After a few days a large poop often follows [AAP First Days: 'If it's been a few days since a breastfed baby pooped, they often make up for it with a large volume of stool']",
+      "10. Under six weeks and no poop in one to two days = talk to the pedia, she may not be getting enough milk [NHS: 'a baby aged between 4 days and 6 weeks who is breastfeeding well should pass at least 2 yellow poos a day. If your baby has not pooed in the past 24 to 48 hours, speak to your midwife or health visitor as this may mean they are not getting enough milk.']",
+      "11. Hard or pellet-like poop = talk to the pedia [NHS symptoms: 'dry, hard, lumpy or pellet-like poos'; AAP Infant-Constipation: 'Are my baby's stools unusually hard']",
+      "12. Over a week = talk to the pedia (our careful line at the edge of AAP's 'even a week'; AAP Pooping By the Numbers: 'If, however, your baby consistently seems to have problems pooping—they do so infrequently ... be sure to check in with your baby's doctor.')",
+      "13. Blood in the poop, painful pooping or she looks sick = pedia agad [AAP Pooping By the Numbers: 'infrequently or with apparent pain, or you notice blood ... be sure to check in with your baby's doctor.'; AAP First Days: 'if there are large amounts of blood, mucus, or water in the stool, call your pediatrician immediately'; 'if they simply looks sick, let your doctor know.']",
+      "14. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2026-12-31",
+      "result": "PASS WITH FIXES, all fixes applied. A separate agent that did not write the episode read all 4 sources in full on 2026-12-31: AAP HealthyChildren.org \"How Can I Tell If My Baby is Constipated?\" (last updated 5/12/2022), \"Baby's First Days: Bowel Movements & Urination\" (last updated 11/14/2024), \"Pooping By the Numbers\" (last updated 7/11/2024) and NHS Best Start in Life \"Constipation and breastfeeding\" (modified 4 Dec 2026). Every claim confirmed against verbatim text and every \"sabi ng\" attribution matches. MYTH verdict fair only with its conditions (breastfed, past six weeks, soft poop, feeding and growing well), all said right after the stamp; six weeks is the cautious choice (AAP says first month or three to six weeks). The NHS 'fewer than 3 a week' symptom versus AAP's once a week is handled by letting softness, feeding and growth decide and flagging hard poop and anything past a week. Red flags not weaker than the sources. Required fixes applied: verdict card now says Breastfed; the over-a-week row's card source is NHS · AAP; one 68-character spoken line split; inline IPA /baˈka/ (maybe, not cow) and /natitiˈɾa/; 'Hindi lang days ang bibilangin' so it doesn't say 'don't count'; 'ng baby mo' grammar. Optional applied: the first check card says Breastfed; the caption's duplicate pedia line dropped. Script check: no digits or URLs spoken; siya/niya only; disclaimer said once; ends with a comment ask then 'Follow the diary.'; no verdict in the title, thumbnail, hook, why scene or caption first line; no medicines, remedies, juice, water, doses, fever numbers or diagnosis; breast milk never ranked above formula; Lola respected."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tbiq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Days na walang pupu = *tibi?*",
+      "optsAt": "c2",
+      "lolaAt": "c1",
+      "captions": [
+        "Day four na. Wala pa ring pupu si Kyra.",
+        "Sabi ni Lola, \"Naku, tibi na 'yan!\"",
+        "Narinig mo na ba 'to? Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "tbiwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Tayo: araw-araw",
+          "at": "c1"
+        },
+        {
+          "text": "Kaya nag-aalala",
+          "at": "c2"
+        }
+      ],
+      "note": "Pero tama ba?",
+      "noteAt": "c2+1.2",
+      "captions": [
+        "Gets ko kung bakit 'yan ang sinasabi.",
+        "Tayo nga, isang araw lang na walang pupu, uncomfortable na.",
+        "Kaya natural lang mag-alala. Pero tama ba?"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "tbicheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "NHS",
+          "text": "Breastfed, 6 weeks+: dumadalang",
+          "at": "c1"
+        },
+        {
+          "src": "AAP",
+          "text": "Ilang araw, minsan 1 week",
+          "at": "c2"
+        },
+        {
+          "src": "AAP",
+          "text": "Konti lang ang solid waste",
+          "at": "c3+0.4"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c4+0.6",
+      "captions": [
+        "So I looked it up. Sabi ng NHS, paglampas ng six weeks,",
+        "pwedeng dumalang ang pupu ng breastfed baby.",
+        "Sabi ng AAP, minsan ilang araw, even a week.",
+        "Bakit? Breast milk leaves very little solid waste.",
+        {
+          "say": "Konti lang talaga ang /natitiˈɾa/.",
+          "show": "Konti lang talaga ang natitira."
+        }
+      ]
+    },
+    {
+      "id": "versus",
+      "type": "tbivs",
+      "title": "Breastfed *vs* formula",
+      "strips": [
+        {
+          "label": "Breastfed",
+          "days": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "note": "pwedeng ilang araw",
+          "at": "c0"
+        },
+        {
+          "label": "Formula",
+          "days": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "note": "usually most days",
+          "at": "c1"
+        }
+      ],
+      "tag": "Halimbawa lang",
+      "note": "Walang mas magaling. Magkaiba lang.",
+      "noteAt": "c3",
+      "captions": [
+        "Pag formula naman, iba. Sabi ng AAP,",
+        "usually at least once most days,",
+        "minsan one to two days ang pagitan.",
+        "Walang mas magaling dito. Magkaiba lang talaga."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "tbistamp",
+      "ask": "Days na walang pupu = *tibi?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "Breastfed, *6 weeks+*, malambot ang pupu",
+      "labelAt": "c2",
+      "src": "AAP · NHS",
+      "captions": [
+        "So, breastfed at ilang araw nang walang pupu. Tibi na ba?",
+        "Myth!",
+        "Basta lampas six weeks na siya, malambot ang pupu,",
+        "at okay siyang dumede at lumaki."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "tbido",
+      "title": "Ano ang *i-check?*",
+      "rows": [
+        {
+          "icon": "soft",
+          "text": "Malambot ang pupu",
+          "at": "c1"
+        },
+        {
+          "icon": "feed",
+          "text": "Okay dumede",
+          "at": "c2"
+        },
+        {
+          "icon": "weigh",
+          "text": "Tuloy ang weight gain",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP",
+      "boomAt": "c4+0.8",
+      "captions": [
+        "So what do we do? Hindi lang days ang bibilangin.",
+        "Tatlo ang i-check: malambot ba ang pupu,",
+        "okay ba siyang dumede,",
+        "at tuloy-tuloy ba ang weight gain niya, sabi ng AAP.",
+        "And be ready: after a few days, madalas malaki ang kasunod!"
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "tbitier",
+      "title": "Kailan *si pedia?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "teal",
+          "src": "NHS · AAP",
+          "rows": [
+            {
+              "icon": "young",
+              "text": "Under 6 weeks: walang pupu in 1-2 days",
+              "at": "c0+0.4"
+            },
+            {
+              "icon": "hard",
+              "text": "Matigas o parang pellets",
+              "at": "c3"
+            },
+            {
+              "icon": "week",
+              "text": "Lampas 1 week na",
+              "at": "c4"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "red",
+          "src": "AAP",
+          "rows": [
+            {
+              "icon": "blood",
+              "text": "May dugo sa pupu",
+              "at": "c5"
+            },
+            {
+              "icon": "pain",
+              "text": "Masakit mag-pupu",
+              "at": "c5+1.2"
+            },
+            {
+              "icon": "sick",
+              "text": "Mukhang may sakit",
+              "at": "c6"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        "Kausapin si pedia kung under six weeks siya",
+        "at walang pupu in one to two days, sabi ng NHS.",
+        {
+          "say": "/baˈka/ kulang ang gatas niya.",
+          "show": "Baka kulang ang gatas niya."
+        },
+        "Pati kung matigas o parang pellets ang pupu,",
+        "o lampas one week na.",
+        "Pedia agad kung may dugo, masakit mag-pupu,",
+        "o mukhang may sakit siya, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "tbirefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "12/2026",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "Breastfeeding",
+          "at": "c1+0.6"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "tbicard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Ilang araw ang pinakamatagal?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Ilang araw ang pinakamatagal ng baby mo na walang pupu?",
+          "show": "*Comment:* ilang araw ang pinakamatagal ng baby mo na walang pupu?"
+        },
+        "Comment n'yo!",
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}
