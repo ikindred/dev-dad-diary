@@ -1686,6 +1686,25 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #50 (ep250, brushing baby's first teeth): ngpq, ngppov, ngpgum, ngpstart, ngpsmear, ngpday, ngpbote, ngptier, ngprefs, ngpcard ----
+    # ngpq: the tooth sparkles and the brush and tube bob: idle loops (no sound)
+    "ngpq": [],
+    # ngppov: the thought bubble bobs: an idle loop
+    "ngppov": [],
+    # ngpgum: the cloth wipes side to side from 0.5 s to 1.7 s (BUILD.ngpgum)
+    "ngpgum": [M("draw", "arrow", lambda s, L: (0.5, min(L, 1.7)))],
+    # ngpstart: the tooth rises out of the gum from 0.4 s to 1.2 s (BUILD.ngpstart); the sparkle is an idle loop
+    "ngpstart": [M("draw", "arrow", lambda s, L: (0.4, min(L, 1.2)))],
+    # ngpsmear: the magnifier slides in from 0.5 s to 1.1 s (BUILD.ngpsmear); pills carry their own beats
+    "ngpsmear": [M("draw", "arrow", lambda s, L: (0.5, min(L, 1.1)))],
+    # ngpday: the toothbrush wiggles beside her cheek from 0.8 s, every 1.2 s (BUILD.ngpday)
+    "ngpday": [M("float", "brush", lambda s, L: _loop(0.8, L, 1.2))],
+    # ngpbote: the rows and their marks land on the item beats (beats carry the sound)
+    "ngpbote": [],
+    "ngptier": [],
+    "ngprefs": [],
+    # ngpcard: hearts float up from 1.2 s, every 1.6 s (BUILD.ngpcard)
+    "ngpcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #49 (ep249, asleep in a duyan, swing or car seat): duaq, duapov, duawhy, duaflat, duanot, duamove, duatier, duarefs, duacard ----
     # duaq: the duyan swings and z's float: idle loops (no sound)
     "duaq": [],

@@ -64,6 +64,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "sldq", "sldpov", "sldage", "sldsigns", "sldvs", "sldfirst", "sldtier", "sldrefs", "sldcard",
                "dprq", "dprpov", "dprwhy", "dprsteps", "dprskip", "dprtier", "dprrefs", "dprcard",
                "kstq", "kstpov", "kstarms", "kstrear", "kstfit", "kstride", "ksttier", "kstrefs", "kstcard",
+               "ngpq", "ngppov", "ngpgum", "ngpstart", "ngpsmear", "ngpday", "ngpbote", "ngptier", "ngprefs", "ngpcard",
                "duaq", "duapov", "duawhy", "duaflat", "duanot", "duamove", "duatier", "duarefs", "duacard",
                "hlgq", "hlgpov", "hlgwhy", "hlgnever", "hlgdo", "hlgafter", "hlgtier", "hlgrefs", "hlgcard",
                "balq", "balpov", "balname", "balvs", "balyear", "balother", "baltier", "balrefs", "balcard",
@@ -483,6 +484,16 @@ REQUIRED = {
     "sldtier": ["groups"],
     "sldrefs": ["refs", "checked"],
     "sldcard": ["tag", "lines"],
+    "ngpq": ["big", "ask"],
+    "ngppov": ["name"],
+    "ngpgum": ["rows"],
+    "ngpstart": ["rows"],
+    "ngpsmear": ["size"],
+    "ngpday": ["slots"],
+    "ngpbote": ["items"],
+    "ngptier": ["groups"],
+    "ngprefs": ["refs", "checked"],
+    "ngpcard": ["tag", "lines"],
     "duaq": ["big", "ask"],
     "duapov": ["name"],
     "duawhy": ["rows"],
@@ -1347,6 +1358,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sldtier.title": 30, "sldtier.groups": (1, 3), "sldtier.label": 22, "sldtier.rows": (1, 3), "sldtier.text": 30, "sldtier.src": 46,
     "sldrefs.headline": 30, "sldrefs.refs": (1, 4), "sldrefs.name": 18, "sldrefs.sub": 20, "sldrefs.chip": 28,
     "sldcard.tag": 20, "sldcard.lines": (1, 3), "sldcard.line": 52,
+    "ngpq.tag": 16, "ngpq.big": 12, "ngpq.ask": 26, "ngpq.chip": 30,
+    "ngppov.name": 12, "ngppov.chip": 30, "ngppov.stop": 28,
+    "ngpgum.title": 26, "ngpgum.rows": (1, 3), "ngpgum.text": 30, "ngpgum.src": 40,
+    "ngpstart.title": 26, "ngpstart.rows": (1, 3), "ngpstart.text": 30, "ngpstart.src": 40,
+    "ngpsmear.title": 26, "ngpsmear.ask": 34, "ngpsmear.size": 30, "ngpsmear.age": 26, "ngpsmear.src": 40,
+    "ngpday.title": 26, "ngpday.slots": (1, 2), "ngpday.text": 16, "ngpday.tip": 30, "ngpday.src": 40,
+    "ngpbote.title": 26, "ngpbote.items": (1, 3), "ngpbote.text": 30, "ngpbote.src": 40,
+    "ngptier.title": 30, "ngptier.groups": (1, 2), "ngptier.label": 22, "ngptier.rows": (1, 4), "ngptier.text": 30, "ngptier.src": 46,
+    "ngprefs.headline": 30, "ngprefs.refs": (1, 4), "ngprefs.name": 18, "ngprefs.sub": 20, "ngprefs.chip": 28,
+    "ngpcard.tag": 20, "ngpcard.lines": (1, 3), "ngpcard.line": 52,
     "duaq.tag": 16, "duaq.big": 10, "duaq.ask": 26, "duaq.chip": 30,
     "duapov.name": 12, "duapov.chip": 32, "duapov.stop": 28,
     "duawhy.title": 26, "duawhy.rows": (1, 3), "duawhy.text": 30, "duawhy.src": 40,
@@ -7962,6 +7983,101 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #50 (ep250, brushing baby's first teeth / unang ngipin): ngpq, ngppov, ngpgum, ngpstart, ngpsmear, ngpday, ngpbote, ngptier, ngprefs, ngpcard ----------
+NGPGUM_ICONS = ("cloth", "sun", "moon")
+NGPSTART_ICONS = ("tooth", "brush", "handle")
+NGPDAY_ICONS = ("sun", "moon")
+NGPBOTE_ICONS = ("bed", "sweet", "dentist")
+NGPTIER_ICONS = ("white", "brown", "ask")
+
+
+def check_ngpq(scene, c):
+    """Question hook: a tag, a big coral line, a line under it; the whole baby girl (bow) smiling with one little bottom tooth that sparkles, a baby toothbrush and a toothpaste tube with a "?" bob beside her; a chip at chipAt."""
+    _ka_texts(scene, c, "ngpq", ("tag", "chip"))
+    c.text(scene, "big", "", LIMITS["ngpq.big"])
+    c.text(scene, "ask", "", LIMITS["ngpq.ask"])
+
+
+def check_ngppov(scene, c):
+    """The dad moment: a grocery aisle; the dad (man) holds a baby toothbrush under a bobbing thought bubble; Kyra (bow, no teeth yet) lies smiling in her pram, face clear; a name tag; a chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["ngppov.name"])
+    _ka_texts(scene, c, "ngppov", ("chip", "stop"))
+
+
+def check_ngpgum(scene, c):
+    """Before teeth: a round inset of the baby girl's (bow) gummy smile beside a folded soft cloth with water drops that wipes side to side; rows with icons (cloth, sun, moon) at their beats; a source line."""
+    _ka_texts(scene, c, "ngpgum", ("title", "src"))
+    _tq_rows(scene, c, "rows", "ngpgum", icons=NGPGUM_ICONS)
+
+
+def check_ngpstart(scene, c):
+    """First tooth, start brushing: a pink gum where a little tooth rises up and sparkles, beside a big baby toothbrush (soft bristles, small head, thick handle); rows with icons (tooth, brush, handle) at their beats; a source line."""
+    _ka_texts(scene, c, "ngpstart", ("title", "src"))
+    _tq_rows(scene, c, "rows", "ngpstart", icons=NGPSTART_ICONS)
+
+
+def check_ngpsmear(scene, c):
+    """Toothpaste: an ask pill at askAt; a toothbrush head with a tiny smear and a magnifier that shows the smear next to one grain of rice; a size pill at sizeAt; an age pill at ageAt; a source line."""
+    _ka_texts(scene, c, "ngpsmear", ("title", "ask", "age", "src"))
+    c.text(scene, "size", "", LIMITS["ngpsmear.size"])
+
+
+def check_ngpday(scene, c):
+    """Twice a day: one or two time cards (sun, moon) flip in at their beats; under them the whole baby girl (bow) lies on a mat smiling while a small toothbrush wiggles beside her cheek; a tip pill at tipAt; a source line."""
+    _ka_texts(scene, c, "ngpday", ("title", "tip", "src"))
+    for i, it in enumerate(c.entries(scene, "slots", "", LIMITS["ngpday.slots"])):
+        if not isinstance(it, dict) or it.get("icon") not in NGPDAY_ICONS:
+            c.error(f"slots[{i}]", f"must be an object with an icon from {', '.join(NGPDAY_ICONS)}")
+            continue
+        c.text(it, "text", f"slots[{i}].", LIMITS["ngpday.text"])
+
+
+def check_ngpbote(scene, c):
+    """Protect her teeth: rows with a drawn icon (bed: a bottle on a pillow; sweet: a bottle with a candy; dentist: a tooth on a calendar) and a mark (tone no: red X, ok: teal check) that stamps after the row lands; a source line."""
+    _ka_texts(scene, c, "ngpbote", ("title", "src"))
+    for i, it in enumerate(c.entries(scene, "items", "", LIMITS["ngpbote.items"])):
+        if not isinstance(it, dict) or it.get("icon") not in NGPBOTE_ICONS or it.get("tone") not in ("no", "ok"):
+            c.error(f"items[{i}]", f"must be an object with an icon from {', '.join(NGPBOTE_ICONS)} and a tone of no or ok")
+            continue
+        c.text(it, "text", f"items[{i}].", LIMITS["ngpbote.text"])
+
+
+def check_ngptier(scene, c):
+    """Red flags: one or two cards with a band (er red, now amber, talk teal) carrying a little tooth; rows with a round icon badge (white, brown, ask) that bobs; a source line under the title."""
+    _ka_texts(scene, c, "ngptier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["ngptier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["ngptier.label"])
+        if g.get("tone") not in ("er", "now", "talk"):
+            c.error(f"groups[{i}].tone", "must be er, now or talk")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["ngptier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in NGPTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(NGPTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["ngptier.text"])
+
+
+def check_ngprefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a tooth badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "ngprefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["ngprefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["ngprefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["ngprefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_ngpcard(scene, c):
+    """The closing teal card; under it a bathroom: mom (a woman) and dad (a man) beside a little sink with a cup of toothbrushes; the whole baby girl (bow) smiles with her one tooth in a bassinet between them; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["ngpcard.tag"])
+    _items(scene, c, "lines", LIMITS["ngpcard.lines"], LIMITS["ngpcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #49 (ep249, asleep in a duyan, swing or car seat): duaq, duapov, duawhy, duaflat, duanot, duamove, duatier, duarefs, duacard ----------
 DUAWHY_ICONS = ("slump", "chin", "neck")
 DUAFLAT_ICONS = ("flat", "duyan", "tilt")
@@ -9368,6 +9484,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "ngpq": check_ngpq, "ngppov": check_ngppov, "ngpgum": check_ngpgum, "ngpstart": check_ngpstart, "ngpsmear": check_ngpsmear, "ngpday": check_ngpday, "ngpbote": check_ngpbote, "ngptier": check_ngptier, "ngprefs": check_ngprefs, "ngpcard": check_ngpcard,
           "duaq": check_duaq, "duapov": check_duapov, "duawhy": check_duawhy, "duaflat": check_duaflat, "duanot": check_duanot, "duamove": check_duamove, "duatier": check_duatier, "duarefs": check_duarefs, "duacard": check_duacard,
           "hlgq": check_hlgq, "hlgpov": check_hlgpov, "hlgwhy": check_hlgwhy, "hlgnever": check_hlgnever, "hlgdo": check_hlgdo, "hlgafter": check_hlgafter, "hlgtier": check_hlgtier, "hlgrefs": check_hlgrefs, "hlgcard": check_hlgcard,
           "kstq": check_kstq, "kstpov": check_kstpov, "kstarms": check_kstarms, "kstrear": check_kstrear, "kstfit": check_kstfit, "kstride": check_kstride, "ksttier": check_ksttier, "kstrefs": check_kstrefs, "kstcard": check_kstcard,

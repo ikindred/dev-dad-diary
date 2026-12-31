@@ -1,0 +1,386 @@
+{
+  "number": 250,
+  "title": "Dad Lesson #50: Unang ngipin ni baby: kailan at paano sisimulang i-toothbrush?",
+  "series": "dl",
+  "seriesNumber": 50,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Unang *ngipin!*",
+    "note": "Dad research · AAP, CDC, NHS"
+  },
+  "caption": "Wala pang ngipin si Kyra, pero napahinto ako sa mga baby toothbrush sa grocery. Hinanap ko ang sinasabi ng AAP, CDC at NHS: kailan magsisimula, paano linisin ang gilagid, gaano karaming toothpaste, at kailan ang unang dentist visit. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Good Oral Health Starts Early: https://www.healthychildren.org/English/healthy-living/oral-health/Pages/brushing-up-on-oral-health-never-too-early-to-start.aspx\n- AAP HealthyChildren.org, Toothbrushing Tips for Young Children: https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Toothbrushing-Tips-for-Young-Children.aspx\n- CDC, Oral Health Tips for Children: https://www.cdc.gov/oral-health/prevention/oral-health-tips-for-children.html\n- NHS, Children's teeth: https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "ngpq",
+      "tag": "TANONG",
+      "big": "Ngipin na!",
+      "ask": "kailan *sisipilyuhin?*",
+      "chip": "Toothpaste na ba?",
+      "chipAt": "c1",
+      "captions": [
+        "Lumabas na ang unang ngipin ni baby!",
+        "Kailan mo ba siya sisimulang i-toothbrush, at puwede na ba ang toothpaste?"
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "ngppov",
+      "name": "Kyra",
+      "chip": "Kailan ba magsisimula?",
+      "chipAt": "c1",
+      "stop": "Research muna",
+      "stopAt": "c3",
+      "captions": [
+        "Si Kyra, wala pang ngipin.",
+        "Pero sa grocery, napahinto ako sa mga baby toothbrush.",
+        "Kailan ba talaga nagsisimula?",
+        "Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "gums",
+      "type": "ngpgum",
+      "title": "Wala pang *ngipin?*",
+      "rows": [
+        {
+          "icon": "cloth",
+          "text": "Soft cloth sa gilagid",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "sun",
+          "text": "Umaga, after first feeding",
+          "at": "c2"
+        },
+        {
+          "icon": "moon",
+          "text": "Before bedtime",
+          "at": "c2+1.8"
+        }
+      ],
+      "src": "CDC",
+      "captions": [
+        "Kahit wala pang ngipin, sabi ng CDC,",
+        "punasan ang gilagid niya ng malinis at malambot na cloth.",
+        "Twice a day: sa umaga after the first feeding, at before bedtime."
+      ]
+    },
+    {
+      "id": "start",
+      "type": "ngpstart",
+      "title": "Unang ngipin? *Start na*",
+      "rows": [
+        {
+          "icon": "tooth",
+          "text": "Unang ngipin = toothbrush na",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "brush",
+          "text": "Soft bristles, small head",
+          "at": "c3"
+        },
+        {
+          "icon": "handle",
+          "text": "Makapal na handle",
+          "at": "c3+1.5"
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "Pagkalabas ng unang ngipin, start na ang toothbrush, sabi ng AAP at NHS.",
+        "Kadalasan, around six months 'yan, pero puwedeng mas maaga o mas late.",
+        "Gamitin ang toothbrush for babies:",
+        "soft bristles, small head, at makapal na handle."
+      ]
+    },
+    {
+      "id": "paste",
+      "type": "ngpsmear",
+      "title": "Gaano *karami?*",
+      "ask": "Under 2? Tanungin si pedia/dentist",
+      "askAt": "c0+0.3",
+      "size": "Kasing-laki ng butil ng bigas",
+      "sizeAt": "c3",
+      "age": "Hanggang three years old",
+      "ageAt": "c4",
+      "src": "CDC · AAP",
+      "captions": [
+        "Toothpaste? Para sa under two years old,",
+        "sabi ng CDC, tanungin muna si pedia o dentist.",
+        "Kapag fluoride toothpaste ang gamit, smear lang,",
+        "kasing-laki ng butil ng bigas,",
+        "hanggang three years old, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "routine",
+      "type": "ngpday",
+      "title": "Twice a *day*",
+      "slots": [
+        {
+          "icon": "sun",
+          "text": "After breakfast",
+          "at": "c0+0.5"
+        },
+        {
+          "icon": "moon",
+          "text": "Before bedtime",
+          "at": "c0+1.8"
+        }
+      ],
+      "tip": "Mas madali kapag nakahiga",
+      "tipAt": "c1",
+      "src": "AAP",
+      "captions": [
+        "Brush twice a day: after breakfast at before bedtime, sabi ng AAP.",
+        "Mas madali raw kapag nakahiga si baby habang sinisipilyo."
+      ]
+    },
+    {
+      "id": "protect",
+      "type": "ngpbote",
+      "title": "Protektahan ang *ngipin*",
+      "items": [
+        {
+          "icon": "bed",
+          "text": "Walang bote sa tulog o nap",
+          "tone": "no",
+          "at": "c0+0.5"
+        },
+        {
+          "icon": "sweet",
+          "text": "Walang matamis sa bote",
+          "tone": "no",
+          "at": "c2"
+        },
+        {
+          "icon": "dentist",
+          "text": "Dentist by first birthday",
+          "tone": "ok",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · CDC · NHS",
+      "captions": [
+        "Para protektado ang ngipin niya, sabi ng AAP:",
+        {
+          "say": "huwag siyang patulugin nang may bote, sa /ɡaˈbi/ man o sa nap.",
+          "show": "huwag siyang patulugin nang may bote, sa gabi man o sa nap."
+        },
+        "At huwag lagyan ng matamis na inumin ang bote niya.",
+        "Unang dentist visit: by her first birthday, o within six months ng unang ngipin."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "ngptier",
+      "title": "Ano'ng *bantayan?*",
+      "groups": [
+        {
+          "label": "PEDIA O DENTIST",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "white",
+              "text": "May white spots sa ngipin",
+              "at": "c0+0.4"
+            },
+            {
+              "icon": "brown",
+              "text": "Brown o black spots, o butas",
+              "at": "c2"
+            }
+          ]
+        }
+      ],
+      "src": "AAP",
+      "captions": [
+        "Kausapin si pedia o dentist kung may white spots sa ngipin niya.",
+        "Sabi ng AAP, sign 'yan na nawawalan ng minerals ang ngipin.",
+        "Pati kung may tan, brown o black spots, o may butas: sign 'yan ng tooth decay."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "ngprefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "01/2027",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "CDC",
+          "sub": "cdc.gov",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.8"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, CDC, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "ngpcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2027-01-01",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Good Oral Health Starts Early: AAP Policy Explained",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/brushing-up-on-oral-health-never-too-early-to-start.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Toothbrushing Tips for Young Children",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Toothbrushing-Tips-for-Young-Children.aspx"
+      },
+      {
+        "title": "CDC: Oral Health Tips for Children",
+        "url": "https://www.cdc.gov/oral-health/prevention/oral-health-tips-for-children.html"
+      },
+      {
+        "title": "NHS: Children's teeth",
+        "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/"
+      }
+    ],
+    "claims": [
+      "1. Before teeth, wipe her gums with a soft, clean cloth twice a day: in the morning after the first feeding and right before bed [CDC Oral Health Tips for Children: \"Wipe gums twice a day with a soft, clean cloth in the morning after the first feeding and right before bed.\"]",
+      "2. Start brushing as soon as the first tooth comes in [AAP Toothbrushing Tips: \"It's important to begin brushing as soon as your baby's first tooth comes in.\"; NHS Children's teeth: \"Start brushing your baby's teeth as soon as the first milk tooth breaks through\"]",
+      "3. The first tooth usually comes around six months, but it can be earlier or later [NHS Children's teeth: \"usually at around 6 months, but it can be earlier or later\"]",
+      "4. A toothbrush for babies: soft bristles, a small head and a thick handle [AAP Toothbrushing Tips: \"A toothbrush for infants and toddlers will have soft bristles, a small head and a thick handle\"; CDC: \"a soft, small-bristled toothbrush\"]",
+      "5. Toothpaste under two years old: ask the pedia or dentist first [CDC: \"For children younger than 2 years, consult first with your doctor or dentist about the use of fluoride toothpaste.\"]",
+      "6. With fluoride toothpaste: only a smear the size of a grain of rice, until three years old [AAP Toothbrushing Tips: \"For children under 3 years old, use a smear of fluoride toothpaste (about the size of a grain of rice).\"; AAP Good Oral Health Starts Early: \"Use a tiny smear—the size of a grain of rice—until age 3.\"; NHS (smear only, no rice-grain wording, not credited for the size on screen): under 3, \"Use only a smear of toothpaste.\"]",
+      "7. Brush twice a day, after breakfast and before bedtime [AAP Toothbrushing Tips: \"Make brushing twice a day part of their daily routine, usually after breakfast and before bedtime.\"; NHS: \"Brush last thing at night before bed and on 1 other occasion.\"]",
+      "8. It is usually easiest for babies to lie down for brushing [AAP Toothbrushing Tips: \"It is usually easiest for infants and toddlers to lie down for brushing.\"]",
+      "9. Don't put her to bed with a bottle, at night or at nap time [AAP Good Oral Health Starts Early: \"Do not put your baby to bed with a bottle at night or at naptime.\"]",
+      "10. No sweet drink in her bottle [AAP Good Oral Health Starts Early: \"It is also not a good idea to let your baby use a bottle filled with a sweet drink.\"]",
+      "11. First dentist visit by her first birthday or within six months of the first tooth [AAP Good Oral Health Starts Early: \"See your child's dentist by their first birthday or within six months of their first tooth.\"; CDC: \"Visit the dentist by your baby's first birthday\"; NHS: \"when their first milk teeth appear, or before they are 12 months old\"]",
+      "12. White spots on the teeth are a sign the tooth is losing minerals; tan, brown or black spots or pits are a sign of decay; talk to the pedia or dentist [AAP Good Oral Health Starts Early: \"There are white spots on the child's teeth. These spots are a sign that the tooth is losing calcium and minerals that keep it strong.\"; \"There are tan, brown or black spots or you see cavities (pits) on the teeth. This is a sign that the tooth is decaying.\"; AAP: from 6 months the pediatrician does oral health checkups; CDC: \"Visit the dentist ... to spot signs of problems early.\"]",
+      "13. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2027-01-01",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate reviewer subagent that did not write the episode fetched all 4 sources live on 2026-12-31 UTC (AAP HealthyChildren.org Good Oral Health Starts Early and Toothbrushing Tips for Young Children; CDC Oral Health Tips for Children; NHS Children's teeth) and confirmed all 13 claims: wipe gums twice a day with a soft clean cloth, morning after the first feeding and right before bed (CDC); start brushing at the first tooth (AAP, NHS), usually around six months, earlier or later (NHS); soft bristles, small head, thick handle (AAP, CDC); under two, consult the doctor or dentist first about fluoride toothpaste (CDC); with fluoride toothpaste a rice-grain smear until three (AAP; NHS: smear); twice a day, after breakfast and before bedtime (AAP, NHS); easiest lying down (AAP); no bottle at night or naptime and no sweet drink in the bottle (AAP); first dentist visit by the first birthday or within six months of the first tooth (AAP, CDC, NHS); white spots = losing minerals, tan/brown/black spots or pits = decay (AAP), 'kausapin si pedia o dentist' a fair gentle step (AAP pediatrician oral health checkups from six months; CDC dentist visit to spot problems early). The CDC vs AAP/NHS fluoride difference is handled cautiously: the episode leads with CDC's ask-first for under twos. Required fixes applied: (1) 'gabi' spoken as /ɡaˈbi/ (night, not taro); (2) the rice-grain size now credited to AAP only (NHS says smear without the rice grain), claim 6 reworded; (3) review filled. Suggestions applied: the ask pill now reads 'Under 2? Tanungin si pedia/dentist'; the red-flag band reads 'PEDIA O DENTIST'. Not applied: a topic-specific comment ask (the Dad Lessons CTA card is fixed by the run prompt). Script: ~50/50 Taglish, numbers as English words, no spoken web address, she/her, no medicines, doses, fever numbers, treatments, diagnosing, fear-bait or tease; the first two scenes give no answer; disclaimer once; comment ask then 'Follow the diary.'"
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["ding", "kyra.c1", 0.3],
+    ["pop", "kyra.c3", 0.4],
+    ["whoosh", "gums-0.15", 0.3],
+    ["scribble", "gums.c0+0.32", 0.35],
+    ["pop", "gums.c0+0.6", 0.4],
+    ["pop", "gums.c2", 0.4],
+    ["pop", "gums.c2+1.8", 0.4],
+    ["whoosh", "start-0.15", 0.3],
+    ["scribble", "start.c0+0.22", 0.35],
+    ["pop", "start.c0+0.6", 0.4],
+    ["pop", "start.c3", 0.4],
+    ["pop", "start.c3+1.5", 0.4],
+    ["whoosh", "paste-0.15", 0.3],
+    ["ding", "paste.c0+0.3", 0.3],
+    ["pop", "paste.c3", 0.4],
+    ["pop", "paste.c4", 0.4],
+    ["whoosh", "routine-0.15", 0.3],
+    ["pop", "routine.c0+0.5", 0.4],
+    ["bubble", "routine.c0+0.62", 0.2],
+    ["pop", "routine.c0+1.8", 0.4],
+    ["bubble", "routine.c0+3.02", 0.2],
+    ["bubble", "routine.c0+4.22", 0.2],
+    ["pop", "routine.c1", 0.4],
+    ["bubble", "routine.c1+1.06", 0.2],
+    ["bubble", "routine.c1+2.26", 0.2],
+    ["bubble", "routine.c1+3.46", 0.2],
+    ["whoosh", "protect-0.15", 0.3],
+    ["pop", "protect.c0+0.5", 0.4],
+    ["pop", "protect.c2", 0.4],
+    ["pop", "protect.c3", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.4", 0.4],
+    ["pop", "sources.c1+0.8", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ]
+}

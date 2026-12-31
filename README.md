@@ -643,6 +643,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
 | ep246 (Dad Lesson #46, car seat rules / kandong lang sa taxi?) | `kstq`, `kstpov`, `kstarms`, `kstrear`, `kstfit`, `kstride`, `ksttier`, `kstrefs`, `kstcard` |
+| ep250 (Dad Lesson #50, brushing baby's first teeth / unang ngipin) | `ngpq`, `ngppov`, `ngpgum`, `ngpstart`, `ngpsmear`, `ngpday`, `ngpbote`, `ngptier`, `ngprefs`, `ngpcard` |
 | ep249 (Dad Lesson #49, asleep in a duyan, swing or car seat / ilipat ba?) | `duaq`, `duapov`, `duawhy`, `duaflat`, `duanot`, `duamove`, `duatier`, `duarefs`, `duacard` |
 | ep247 (Dad Lesson #47, falls from the bed / nahulog sa kama) | `hlgq`, `hlgpov`, `hlgwhy`, `hlgnever`, `hlgdo`, `hlgafter`, `hlgtier`, `hlgrefs`, `hlgcard` |
 | ep244 (Dad Lesson #44, diaper rash / namumula ang pwet) | `dprq`, `dprpov`, `dprwhy`, `dprsteps`, `dprskip`, `dprtier`, `dprrefs`, `dprcard` |
@@ -7245,6 +7246,142 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep236 components -->
+
+<!-- ep250 components -->
+#### `ngpq`: question hook: a tag, a big coral line, a line under it; the whole baby girl (bow) smiling with one little bottom tooth that sparkles, a baby toothbrush and a toothpaste tube with a "?" bob beside her; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `big` | Up to 12. |
+| `ask` | Up to 26. |
+| `chip` | Up to 30. |
+
+```json
+{"id": "hook", "type": "ngpq", "tag": "TANONG", "big": "Ngipin na!", "ask": "kailan *sisipilyuhin?*", "chip": "Toothpaste na ba?", "chipAt": "c1", "captions": ["Lumabas na ang unang ngipin ni baby!", "Kailan mo ba siya sisimulang i-toothbrush, at puwede na ba ang toothpaste?"]}
+```
+
+#### `ngppov`: the dad moment: a grocery aisle; the dad (man) holds a baby toothbrush under a bobbing thought bubble; Kyra (bow, no teeth yet) lies smiling in her pram, face clear; a name tag; a chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` | Up to 30. |
+| `stop` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "ngppov", "name": "Kyra", "chip": "Kailan ba magsisimula?", "chipAt": "c1", "stop": "Research muna", "stopAt": "c3", "captions": ["Si Kyra, wala pang ngipin.", "Pero sa grocery, napahinto ako sa mga baby toothbrush.", "Kailan ba talaga nagsisimula?", "Kaya nag-research ako."]}
+```
+
+#### `ngpgum`: before teeth: a round inset of the baby girl's (bow) gummy smile beside a folded soft cloth with water drops that wipes side to side; rows with icons (cloth, sun, moon) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | Between 1 and 3 entries. |
+| `text` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "gums", "type": "ngpgum", "title": "Wala pang *ngipin?*", "rows": [{"icon": "cloth", "text": "Soft cloth sa gilagid", "at": "c0+0.6"}, {"icon": "sun", "text": "Umaga, after first feeding", "at": "c2"}, {"icon": "moon", "text": "Before bedtime", "at": "c2+1.8"}], "src": "CDC", "captions": ["Kahit wala pang ngipin, sabi ng CDC,", "punasan ang gilagid niya ng malinis at malambot na cloth.", "Twice a day: sa umaga after the first feeding, at before bedtime."]}
+```
+
+#### `ngpstart`: first tooth, start brushing: a pink gum where a little tooth rises up and sparkles, beside a big baby toothbrush (soft bristles, small head, thick handle); rows with icons (tooth, brush, handle) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | Between 1 and 3 entries. |
+| `text` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "start", "type": "ngpstart", "title": "Unang ngipin? *Start na*", "rows": [{"icon": "tooth", "text": "Unang ngipin = toothbrush na", "at": "c0+0.6"}, {"icon": "brush", "text": "Soft bristles, small head", "at": "c3"}, {"icon": "handle", "text": "Makapal na handle", "at": "c3+1.5"}], "src": "AAP · NHS", "captions": ["Pagkalabas ng unang ngipin, start na ang toothbrush, sabi ng AAP at NHS.", "Kadalasan, around six months 'yan, pero puwedeng mas maaga o mas late.", "Gamitin ang toothbrush for babies:", "soft bristles, small head, at makapal na handle."]}
+```
+
+#### `ngpsmear`: toothpaste: an ask pill at askAt; a toothbrush head with a tiny smear and a magnifier that shows the smear next to one grain of rice; a size pill at sizeAt; an age pill at ageAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `ask` | Up to 34. |
+| `size` | Up to 30. |
+| `age` | Up to 26. |
+| `src` | Up to 40. |
+
+```json
+{"id": "paste", "type": "ngpsmear", "title": "Gaano *karami?*", "ask": "Under 2? Tanungin si pedia/dentist", "askAt": "c0+0.3", "size": "Kasing-laki ng butil ng bigas", "sizeAt": "c3", "age": "Hanggang three years old", "ageAt": "c4", "src": "CDC · AAP", "captions": ["Toothpaste? Para sa under two years old,", "sabi ng CDC, tanungin muna si pedia o dentist.", "Kapag fluoride toothpaste ang gamit, smear lang,", "kasing-laki ng butil ng bigas,", "hanggang three years old, sabi ng AAP."]}
+```
+
+#### `ngpday`: twice a day: one or two time cards (sun, moon) flip in at their beats; under them the whole baby girl (bow) lies on a mat smiling while a small toothbrush wiggles beside her cheek; a tip pill at tipAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `slots` | Between 1 and 2 entries. |
+| `text` | Up to 16. |
+| `tip` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "routine", "type": "ngpday", "title": "Twice a *day*", "slots": [{"icon": "sun", "text": "After breakfast", "at": "c0+0.5"}, {"icon": "moon", "text": "Before bedtime", "at": "c0+1.8"}], "tip": "Mas madali kapag nakahiga", "tipAt": "c1", "src": "AAP", "captions": ["Brush twice a day: after breakfast at before bedtime, sabi ng AAP.", "Mas madali raw kapag nakahiga si baby habang sinisipilyo."]}
+```
+
+#### `ngpbote`: protect her teeth: rows with a drawn icon (bed: a bottle on a pillow; sweet: a bottle with a candy; dentist: a tooth on a calendar) and a mark (tone no: red X, ok: teal check) that stamps after the row lands; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `items` | Between 1 and 3 entries. |
+| `text` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "protect", "type": "ngpbote", "title": "Protektahan ang *ngipin*", "items": [{"icon": "bed", "text": "Walang bote sa tulog o nap", "tone": "no", "at": "c0+0.5"}, {"icon": "sweet", "text": "Walang matamis sa bote", "tone": "no", "at": "c2"}, {"icon": "dentist", "text": "Dentist by first birthday", "tone": "ok", "at": "c3"}], "src": "AAP · CDC · NHS", "captions": ["Para protektado ang ngipin niya, sabi ng AAP:", {"say": "huwag siyang patulugin nang may bote, sa /ɡaˈbi/ man o sa nap.", "show": "huwag siyang patulugin nang may bote, sa gabi man o sa nap."}, "At huwag lagyan ng matamis na inumin ang bote niya.", "Unang dentist visit: by her first birthday, o within six months ng unang ngipin."]}
+```
+
+#### `ngptier`: red flags: one or two cards with a band (er red, now amber, talk teal) carrying a little tooth; rows with a round icon badge (white, brown, ask) that bobs; a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | Between 1 and 2 entries. |
+| `label` | Up to 22. |
+| `rows` | Between 1 and 4 entries. |
+| `text` | Up to 30. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "ngptier", "title": "Ano'ng *bantayan?*", "groups": [{"label": "PEDIA O DENTIST", "tone": "talk", "at": "c0", "rows": [{"icon": "white", "text": "May white spots sa ngipin", "at": "c0+0.4"}, {"icon": "brown", "text": "Brown o black spots, o butas", "at": "c2"}]}], "src": "AAP", "captions": ["Kausapin si pedia o dentist kung may white spots sa ngipin niya.", "Sabi ng AAP, sign 'yan na nawawalan ng minerals ang ngipin.", "Pati kung may tan, brown o black spots, o may butas: sign 'yan ng tooth decay."]}
+```
+
+#### `ngprefs`: the sources: a headline, a checked tag, cards that slide in at their beats with a tooth badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `refs` | Between 1 and 4 entries. |
+| `name` | Up to 18. |
+| `sub` | Up to 20. |
+| `chip` | Up to 28. |
+
+```json
+{"id": "sources", "type": "ngprefs", "headline": "Hindi hula. *Research* 'to.", "checked": "01/2027", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "CDC", "sub": "cdc.gov", "at": "c1+0.4"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, CDC, at NHS.", "Links nasa description."]}
+```
+
+#### `ngpcard`: the closing teal card; under it a bathroom: mom (a woman) and dad (a man) beside a little sink with a cup of toothbrushes; the whole baby girl (bow) smiles with her one tooth in a bassinet between them; hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | Between 1 and 3 entries. |
+| `line` | Up to 52. |
+
+```json
+{"id": "pedia", "type": "ngpcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep250 components -->
 
 <!-- ep249 components -->
 #### `duaq`: question hook: a tag, a big coral line, a line under it; a cloth duyan swings from a ceiling spring with the whole baby girl (bow) asleep in it, z's float up; an infant car seat with her asleep on the floor; a chip at chipAt (Dad Lessons)
