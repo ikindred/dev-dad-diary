@@ -645,6 +645,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
 | ep246 (Dad Lesson #46, car seat rules / kandong lang sa taxi?) | `kstq`, `kstpov`, `kstarms`, `kstrear`, `kstfit`, `kstride`, `ksttier`, `kstrefs`, `kstcard` |
+| ep253 (Dad Lesson #53, mouthing and small objects / lahat sinusubo ni baby) | `subq`, `subpov`, `subwhy`, `subbawal`, `subrules`, `subbatt`, `subtier`, `subrefs`, `subcard` |
 | ep252 (Dad Lesson #52, gagging vs choking / naduduwal o nabubulunan) | `blnq`, `blnpov`, `blnvs`, `blnwhy`, `blnseat`, `blncut`, `blnready`, `blntier`, `blnrefs`, `blncard` |
 | ep250 (Dad Lesson #50, brushing baby's first teeth / unang ngipin) | `ngpq`, `ngppov`, `ngpgum`, `ngpstart`, `ngpsmear`, `ngpday`, `ngpbote`, `ngptier`, `ngprefs`, `ngpcard` |
 | ep249 (Dad Lesson #49, asleep in a duyan, swing or car seat / ilipat ba?) | `duaq`, `duapov`, `duawhy`, `duaflat`, `duanot`, `duamove`, `duatier`, `duarefs`, `duacard` |
@@ -7460,6 +7461,127 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 <!-- /ep250 components -->
 
 <!-- ep252 components -->
+#### `subq`: question hook: a tag, a big coral line, a line under it; the whole baby girl (bow) sitting on a play mat with a toy block at her cheek, toys and a remote around her, a coin that glints and a "?" bubble; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `big` | Up to 12. |
+| `ask` | Up to 26. |
+| `chip` | Up to 30. |
+
+```json
+{"id": "hook", "type": "subq", "tag": "TANONG", "big": "Subo lahat!", "ask": "normal o *delikado?*", "chip": "Ano'ng bawal abutin?", "chipAt": "c1", "captions": ["Laruan, kamay, pati remote: lahat, isinusubo ni baby!", "Normal ba 'yan, o dapat na tayong kabahan?"]}
+```
+
+#### `subpov`: the dad moment: a living room; Kyra (bow) lies smiling on a play mat, fist near her mouth, face clear; a TV remote on the floor beside her with a pulsing glint; the dad (man) sits on the floor under a bobbing thought bubble; a name tag; a chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` | Up to 30. |
+| `stop` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "subpov", "name": "Kyra", "chip": "Paano kung maabot niya?", "chipAt": "c2", "stop": "Research muna", "stopAt": "c2+2", "captions": ["Si Kyra, one month old pa lang, pero sinusubo na niya ang kamao niya.", "Tapos napansin ko, nasa sahig ang remote, katabi niya.", "Paano kung maabot na niya 'yan? Kaya nag-research ako."]}
+```
+
+#### `subwhy`: why babies mouth things: a round inset of the baby girl's (bow) smiling face with a teether beside her cheek, and a marble that rolls to a narrow straw and stops; rows with icons (explore, airway) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 3 entries. |
+| `text` | Up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "subwhy", "title": "Bakit *subo?*", "rows": [{"icon": "explore", "text": "Paraan niya ng pag-explore", "at": "c1"}, {"icon": "airway", "text": "Pero maliit pa ang airways niya", "at": "c2"}], "src": "CDC · AAP", "captions": ["Normal 'yan, sabi ng CDC at AAP:", "by six months, ganyan niya ine-explore ang mundo.", "Pero maliit pa ang airways niya,", "kaya puwedeng bumara doon ang maliit na bagay."]}
+```
+
+#### `subbawal`: keep away: a grid of tiles (coin, marble, ball, balloon, cap, button) that pop in at their beats, each with a label, and a red X that stamps on it; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `items` | 2 to 6 entries. |
+| `text` | Up to 14. |
+| `src` | Up to 40. |
+
+```json
+{"id": "bawal", "type": "subbawal", "title": "Ilayo kay *baby*", "items": [{"icon": "coin", "text": "Barya", "at": "c1"}, {"icon": "marble", "text": "Holen", "at": "c1+1.2"}, {"icon": "ball", "text": "Maliit na bola", "at": "c1+2.4"}, {"icon": "balloon", "text": "Balloons", "at": "c2"}, {"icon": "cap", "text": "Takip ng pen", "at": "c2+1.4"}, {"icon": "button", "text": "Butones", "at": "c3"}], "src": "AAP · NHS", "captions": ["Sabi ng AAP, ilayo sa abot niya ang mga puwede niyang ikabulunan:", "barya, holen o marbles, small balls,", "balloons, at takip ng ballpen.", "Dagdag ng NHS: pati butones."]}
+```
+
+#### `subrules`: house rules: rows with a drawn icon (label, sibling, sofa, magnet) and a mark (tone no: red X, ok: teal check) that stamps after the row lands; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `items` | 1 to 4 entries. |
+| `text` | Up to 34. |
+| `src` | Up to 40. |
+
+```json
+{"id": "rules", "type": "subrules", "title": "Bantay-*bahay*", "items": [{"icon": "label", "text": "Sundin ang age label ng toys", "tone": "ok", "at": "c0+0.5"}, {"icon": "sibling", "text": "Toys ni kuya at ate, ilayo", "tone": "no", "at": "c2"}, {"icon": "sofa", "text": "Silipin ilalim ng sofa at cushions", "tone": "ok", "at": "c3"}, {"icon": "magnet", "text": "Maliit na magnets, ilayo", "tone": "no", "at": "c5"}], "src": "AAP · NHS", "captions": ["Sundin ang age label ng laruan, sabi ng AAP:", "kasama sa basehan niyan ang choking risk.", "Ilayo ang toys ni kuya at ate, baka may maliliit na piyesa.", "Silipin ang ilalim ng furniture at ng cushions,", "baka may barya o battery.", "Sabi ng NHS, ilayo ang magnetic toys na may maliliit na piyesa:", "kapag nalunok, puwedeng magdikit-dikit ang magnets sa loob ng bituka."]}
+```
+
+#### `subbatt`: button batteries: a silver coin battery beside a clock whose hand sweeps round, with a clock pill; a strip of devices (remote, key, thermo, card, toy) with labels that pop in from devAt; a tape pill at tapeAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `clock` | Up to 24. |
+| `devices` | 1 to 5 entries. |
+| `text` | Up to 10. |
+| `tape` | Up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "battery", "type": "subbatt", "title": "Button *battery*", "devices": [{"icon": "remote", "text": "Remote"}, {"icon": "key", "text": "Car key"}, {"icon": "thermo", "text": "Thermo"}, {"icon": "toy", "text": "Toys"}, {"icon": "card", "text": "Card"}], "devAt": "c1", "clock": "Pinsala within 2 hours", "clockAt": "c2+1", "tape": "Sarado at naka-tape ang takip", "tapeAt": "c4", "src": "AAP · NHS", "captions": ["Extra delikado ang button battery: 'yung maliit, bilog at silver.", "Nasa remote 'yan, car key, thermometer, toys, at musical greeting cards.", "Kapag nalunok, puwede nitong sunugin ang esophagus,", "ang daanan ng pagkain, within two hours, sabi ng AAP.", "Kaya siguraduhing sarado ang battery cover, i-tape pa,", "at itago sa hindi niya abot."]}
+```
+
+#### `subtier`: red flags: one or two cards with a band (er red, now amber, talk teal) carrying a little coin battery; rows with a round icon badge (batt, air, blue, mute) that bobs; a tip pill at tipAt; a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1 to 2 entries. |
+| `label` | Up to 22. |
+| `rows` | 1 to 4 entries. |
+| `text` | Up to 30. |
+| `tip` | Up to 40. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "subtier", "title": "Kailan *emergency?*", "groups": [{"label": "EMERGENCY AGAD", "tone": "er", "at": "c0", "rows": [{"icon": "batt", "text": "Nakalunok ng button battery", "at": "c1"}, {"icon": "air", "text": "Hindi makahinga", "at": "c3"}, {"icon": "mute", "text": "Walang iyak o tunog", "at": "c3+1.4"}, {"icon": "blue", "text": "Nagiging asul ang kulay", "at": "c4"}]}], "tip": "Sabihin: baka battery. Huwag pasukahin.", "tipAt": "c2", "src": "AAP", "captions": ["Emergency agad, sabi ng AAP:", "nakalunok ng button battery? ER agad, o tumawag sa nine-one-one.", "Sa ER, sabihin na baka button battery 'yon, at huwag siyang pasukahin.", "At kapag hindi siya makahinga, walang iyak o tunog,", "o nagiging asul ang kulay niya, kailangan niya ng tulong agad."]}
+```
+
+#### `subrefs`: the sources: a headline, a checked tag, cards that slide in at their beats with a toy-block badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `refs` | 1 to 4 entries. |
+| `name` | Up to 18. |
+| `sub` | Up to 20. |
+| `chip` | Up to 28. |
+
+```json
+{"id": "sources", "type": "subrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "01/2027", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "CDC", "sub": "cdc.gov", "at": "c1+0.4"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, CDC, at NHS.", "Links nasa description."]}
+```
+
+#### `subcard`: the closing teal card; under it a play corner: mom (a woman) and dad (a man) sit on a mat beside the whole baby girl (bow) lying smiling, under a high shelf with a lidded toy box; hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 entries. |
+| `line` | Up to 52. |
+
+```json
+{"id": "pedia", "type": "subcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
 #### `blnq`: question hook: a tag, a big coral line, a line under it; the whole baby girl (bow) in a high chair gagging on her first spoonful (eyes squeezed, tongue forward, a tear) with loud sound arcs, a bowl and a "?" bubble; a chip at chipAt (Dad Lessons)
 
 | Field | Meaning |

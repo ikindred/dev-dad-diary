@@ -1,0 +1,593 @@
+{
+  "number": 253,
+  "title": "Dad Lesson #53: Lahat isinusubo ni baby: normal ba, at ano ang bawal abutin?",
+  "series": "dl",
+  "seriesNumber": 53,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Subo *lahat?*",
+    "note": "Dad research · AAP, CDC, NHS"
+  },
+  "caption": "Isang buwan pa lang si Kyra pero subo na nang subo sa kamao niya, tapos nakita ko ang remote sa sahig sa tabi niya. Hinanap ko ang sinasabi ng AAP, CDC at NHS: bakit isinusubo ni baby ang lahat, ano ang ilalayo, at bakit extra delikado ang button battery. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, What Parents Need to Know about Button and Lithium Coin Batteries: https://www.healthychildren.org/English/safety-prevention/at-home/Pages/What-Parents-Need-to-Know-about-Button-and-Lithium-Coin-Batteries.aspx\n- AAP HealthyChildren.org, Choking Prevention: https://www.healthychildren.org/English/health-issues/injuries-emergencies/pages/Choking-Prevention.aspx\n- NHS, Baby and toddler safety: https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/\n- CDC, Milestones by 6 Months: https://www.cdc.gov/act-early/milestones/6-months.html",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "subq",
+      "tag": "TANONG",
+      "big": "Subo lahat!",
+      "ask": "normal o *delikado?*",
+      "chip": "Ano'ng bawal abutin?",
+      "chipAt": "c1",
+      "captions": [
+        "Laruan, kamay, pati remote: lahat, isinusubo ni baby!",
+        "Normal ba 'yan, o dapat na tayong kabahan?"
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "subpov",
+      "name": "Kyra",
+      "chip": "Paano kung maabot niya?",
+      "chipAt": "c2",
+      "stop": "Research muna",
+      "stopAt": "c2+2",
+      "captions": [
+        "Si Kyra, one month old pa lang, pero sinusubo na niya ang kamao niya.",
+        "Tapos napansin ko, nasa sahig ang remote, katabi niya.",
+        "Paano kung maabot na niya 'yan? Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "why",
+      "type": "subwhy",
+      "title": "Bakit *subo?*",
+      "rows": [
+        {
+          "icon": "explore",
+          "text": "Paraan niya ng pag-explore",
+          "at": "c1"
+        },
+        {
+          "icon": "airway",
+          "text": "Pero maliit pa ang airways niya",
+          "at": "c2"
+        }
+      ],
+      "src": "CDC · AAP",
+      "captions": [
+        "Normal 'yan, sabi ng CDC at AAP:",
+        "by six months, ganyan niya ine-explore ang mundo.",
+        "Pero maliit pa ang airways niya,",
+        "kaya puwedeng bumara doon ang maliit na bagay."
+      ]
+    },
+    {
+      "id": "bawal",
+      "type": "subbawal",
+      "title": "Ilayo kay *baby*",
+      "items": [
+        {
+          "icon": "coin",
+          "text": "Barya",
+          "at": "c1"
+        },
+        {
+          "icon": "marble",
+          "text": "Holen",
+          "at": "c1+1.2"
+        },
+        {
+          "icon": "ball",
+          "text": "Maliit na bola",
+          "at": "c1+2.4"
+        },
+        {
+          "icon": "balloon",
+          "text": "Balloons",
+          "at": "c2"
+        },
+        {
+          "icon": "cap",
+          "text": "Takip ng pen",
+          "at": "c2+1.4"
+        },
+        {
+          "icon": "button",
+          "text": "Butones",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "Sabi ng AAP, ilayo sa abot niya ang mga puwede niyang ikabulunan:",
+        "barya, holen o marbles, small balls,",
+        "balloons, at takip ng ballpen.",
+        "Dagdag ng NHS: pati butones."
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "subrules",
+      "title": "Bantay-*bahay*",
+      "items": [
+        {
+          "icon": "label",
+          "text": "Sundin ang age label ng toys",
+          "tone": "ok",
+          "at": "c0+0.5"
+        },
+        {
+          "icon": "sibling",
+          "text": "Toys ni kuya at ate, ilayo",
+          "tone": "no",
+          "at": "c2"
+        },
+        {
+          "icon": "sofa",
+          "text": "Silipin ilalim ng sofa at cushions",
+          "tone": "ok",
+          "at": "c3"
+        },
+        {
+          "icon": "magnet",
+          "text": "Maliit na magnets, ilayo",
+          "tone": "no",
+          "at": "c5"
+        }
+      ],
+      "src": "AAP · NHS",
+      "captions": [
+        "Sundin ang age label ng laruan, sabi ng AAP:",
+        "kasama sa basehan niyan ang choking risk.",
+        "Ilayo ang toys ni kuya at ate, baka may maliliit na piyesa.",
+        "Silipin ang ilalim ng furniture at ng cushions,",
+        "baka may barya o battery.",
+        "Sabi ng NHS, ilayo ang magnetic toys na may maliliit na piyesa:",
+        "kapag nalunok, puwedeng magdikit-dikit ang magnets sa loob ng bituka."
+      ]
+    },
+    {
+      "id": "battery",
+      "type": "subbatt",
+      "title": "Button *battery*",
+      "devices": [
+        {
+          "icon": "remote",
+          "text": "Remote"
+        },
+        {
+          "icon": "key",
+          "text": "Car key"
+        },
+        {
+          "icon": "thermo",
+          "text": "Thermo"
+        },
+        {
+          "icon": "toy",
+          "text": "Toys"
+        },
+        {
+          "icon": "card",
+          "text": "Card"
+        }
+      ],
+      "devAt": "c1",
+      "clock": "Pinsala within 2 hours",
+      "clockAt": "c2+1",
+      "tape": "Sarado at naka-tape ang takip",
+      "tapeAt": "c4",
+      "src": "AAP · NHS",
+      "captions": [
+        "Extra delikado ang button battery: 'yung maliit, bilog at silver.",
+        "Nasa remote 'yan, car key, thermometer, toys, at musical greeting cards.",
+        "Kapag nalunok, puwede nitong sunugin ang esophagus,",
+        "ang daanan ng pagkain, within two hours, sabi ng AAP.",
+        "Kaya siguraduhing sarado ang battery cover, i-tape pa,",
+        "at itago sa hindi niya abot."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "subtier",
+      "title": "Kailan *emergency?*",
+      "groups": [
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "batt",
+              "text": "Nakalunok ng button battery",
+              "at": "c1"
+            },
+            {
+              "icon": "air",
+              "text": "Hindi makahinga",
+              "at": "c3"
+            },
+            {
+              "icon": "mute",
+              "text": "Walang iyak o tunog",
+              "at": "c3+1.4"
+            },
+            {
+              "icon": "blue",
+              "text": "Nagiging asul ang kulay",
+              "at": "c4"
+            }
+          ]
+        }
+      ],
+      "tip": "Sabihin: baka battery. Huwag pasukahin.",
+      "tipAt": "c2",
+      "src": "AAP",
+      "captions": [
+        "Emergency agad, sabi ng AAP:",
+        "nakalunok ng button battery? ER agad, o tumawag sa nine-one-one.",
+        "Sa ER, sabihin na baka button battery 'yon, at huwag siyang pasukahin.",
+        "At kapag hindi siya makahinga, walang iyak o tunog,",
+        "o nagiging asul ang kulay niya, kailangan niya ng tulong agad."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "subrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "01/2027",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "CDC",
+          "sub": "cdc.gov",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.8"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, CDC, at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "subcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2027-01-02",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: What Parents Need to Know about Button and Lithium Coin Batteries",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/What-Parents-Need-to-Know-about-Button-and-Lithium-Coin-Batteries.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Choking Prevention",
+        "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/pages/Choking-Prevention.aspx"
+      },
+      {
+        "title": "NHS: Baby and toddler safety",
+        "url": "https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/"
+      },
+      {
+        "title": "CDC: Milestones by 6 Months (Learn the Signs. Act Early.)",
+        "url": "https://www.cdc.gov/act-early/milestones/6-months.html"
+      }
+    ],
+    "claims": [
+      "1. By six months, babies put things in their mouths to explore them (normal) [CDC Milestones by 6 Months: \"Puts things in her mouth to explore them\"]",
+      "2. Babies explore the world by putting things in their mouths, which can get stuck in their small airways [AAP Choking Prevention: \"they love to explore the world by putting things in their mouths, which can then get stuck in their small airways.\"]",
+      "3. Keep away from infants: coins, marbles, small balls, balloons, pen or marker caps [AAP Choking Prevention: \"Keep the following household items away from infants and children: Balloons, Coins, Marbles, Toys with small parts, ... Small balls, Pen or marker caps, Small button-type batteries or lithium coin batteries\"]",
+      "4. Keep buttons out of baby's reach [NHS Baby and toddler safety: \"Keep small objects, such as buttons, coins and small toy parts, out of your baby's reach.\"]",
+      "5. Follow the age label on toys; choking risk is part of its basis [AAP Choking Prevention: \"Follow the age recommendations on toy packages.\" \"They are based on any possible choking hazard, as well as a child's physical and mental abilities at various ages.\"]",
+      "6. Keep older siblings' toys away; they may have small parts [NHS: \"Keep toys designed for older children away from babies and toddlers, as they may have small parts.\"; AAP: \"Many choking incidents happen when older brothers or sisters give dangerous foods, toys or small objects\"]",
+      "7. Check under furniture and between cushions for coins and batteries [AAP Choking Prevention: \"Check under furniture and between cushions for small items such as coins, small toys, batteries and other small objects\"]",
+      "8. Keep magnetic toys with small pieces away; swallowed magnets can stick together in the intestines [NHS: \"Keep magnetic toys with small pieces away from young children. If swallowed, they can be harmful as they can stick together in a child's intestines.\"]",
+      "9. Button batteries are small, round and silver; said as \"extra delikado\", not \"the most dangerous thing\" [NHS: \"Keep small, silver button batteries well away from small children.\"; AAP batteries: button cells \"look like small round buttons\"]",
+      "10. They are in remotes, key fobs (car key), thermometers, toys and musical greeting cards [AAP batteries: \"in remotes, key fobs, thermometers, and many other devices\"; list includes \"games and toys\" and \"musical greeting cards\"]",
+      "11. If swallowed they can burn through the esophagus within two hours [AAP batteries: \"These batteries can cause a chemical reaction that damages or burns through the esophagus within 2 hours.\"; NHS: \"They can cause severe internal burns if swallowed.\"]",
+      "12. Make sure battery compartments are secure, tape them, store out of reach [AAP batteries: \"Make sure battery compartments are secure\" \"Consider taping them shut for an additional layer of security.\" \"Store items that use these batteries out of reach\"]",
+      "13. Swallowed button battery: emergency room right away or call 911 (also the Philippine emergency number); tell staff it might be a button battery; do not induce vomiting [AAP batteries: \"Take your child to the emergency room or call 911.\" \"Let doctors and nurses know it might be a lithium coin battery.\" \"Do not induce vomiting.\"]",
+      "14. Needs help right away if she can't breathe, can't cry or make noise, or turns bluish (choking signs; said as \"kailangan niya ng tulong agad\", not paired with the ER) [AAP Choking Prevention: \"A child may be choking and need help right away if they: can't breathe, ... can't talk, cry or make noise, turn a bluish color\"]",
+      "15. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2027-01-02",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate reviewer subagent that did not write the episode fetched all 4 sources live on 2027-01-02 Manila (2027-01-01 about 21:47 UTC): AAP HealthyChildren.org Button and Lithium Coin Batteries, AAP HealthyChildren.org Choking Prevention, NHS Baby and toddler safety, CDC Milestones by 6 Months. It confirmed claims 1-7 and 10-13 and the light-delivery item, and flagged: (1) choking signs were paired with 'dalhin agad sa ER' but AAP Choking Prevention says only 'need help right away': split into a battery line (ER agad or call nine-one-one, AAP batteries) and a choking line ('kailangan niya ng tulong agad'), claim 14 reworded; (2) magnets: NHS says 'magnetic toys with small pieces' that 'stick together' in the intestines: narration and card now say that ('Maliit na magnets, ilayo', 'magdikit-dikit ang magnets sa loob ng bituka'); (3) 'ikabulon' replaced by 'ikabulunan'. Optional suggestions taken: 'pinaka-delikado' softened to 'extra delikado' (AAP only calls coin cells the most dangerous batteries), age label 'kasama sa basehan niyan ang choking risk' (AAP also cites abilities), why lines merged, 'kaya na niyang abutin' reworded to 'maabot na niya' (kayá vs káya stress), spoken 'maliliit na bola' changed to 'small balls' (bóla vs bolá). Not taken: a different comment question (the Dad Lessons CTA is fixed by the run prompt); 'give nothing else to eat or drink' (kept out for length). Stress words checked: kaya, baka, bola, hula, salita, subo, abot, tapos, sarado, bituka, takip, butones, holen."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "ding",
+      "hook.c1",
+      0.3
+    ],
+    [
+      "whoosh",
+      "kyra-0.15",
+      0.3
+    ],
+    [
+      "ding",
+      "kyra.c2",
+      0.3
+    ],
+    [
+      "pop",
+      "kyra.c2+2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "why-0.15",
+      0.3
+    ],
+    [
+      "scribble",
+      "why.c0+0.32",
+      0.35
+    ],
+    [
+      "pop",
+      "why.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "bawal-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "bawal.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "bawal.c1+1.2",
+      0.4
+    ],
+    [
+      "pop",
+      "bawal.c1+2.4",
+      0.4
+    ],
+    [
+      "pop",
+      "bawal.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "bawal.c2+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "bawal.c3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "rules-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "rules.c0+0.5",
+      0.4
+    ],
+    [
+      "pop",
+      "rules.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "rules.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "rules.c5",
+      0.4
+    ],
+    [
+      "whoosh",
+      "battery-0.15",
+      0.3
+    ],
+    [
+      "tick",
+      "battery.c0+0.32",
+      0.35
+    ],
+    [
+      "tock",
+      "battery.c0+1.12",
+      0.35
+    ],
+    [
+      "pop",
+      "battery.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "battery.c2+1",
+      0.4
+    ],
+    [
+      "pop",
+      "battery.c4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "flags-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "flags.c0",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c3+1.4",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c4",
+      0.4
+    ],
+    [
+      "whoosh",
+      "sources-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "sources.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+0.8",
+      0.4
+    ],
+    [
+      "ding",
+      "sources.c2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "pedia-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "pedia.c0",
+      0.4
+    ],
+    [
+      "pop",
+      "pedia.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "pedia.c1+1.2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ],
+    [
+      "scribble",
+      "cta.c0+1.22",
+      0.35
+    ]
+  ]
+}

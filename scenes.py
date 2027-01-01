@@ -66,6 +66,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "dprq", "dprpov", "dprwhy", "dprsteps", "dprskip", "dprtier", "dprrefs", "dprcard",
                "kstq", "kstpov", "kstarms", "kstrear", "kstfit", "kstride", "ksttier", "kstrefs", "kstcard",
                "blnq", "blnpov", "blnvs", "blnwhy", "blnseat", "blncut", "blnready", "blntier", "blnrefs", "blncard",
+               "subq", "subpov", "subwhy", "subbawal", "subrules", "subbatt", "subtier", "subrefs", "subcard",
                "ngpq", "ngppov", "ngpgum", "ngpstart", "ngpsmear", "ngpday", "ngpbote", "ngptier", "ngprefs", "ngpcard",
                "duaq", "duapov", "duawhy", "duaflat", "duanot", "duamove", "duatier", "duarefs", "duacard",
                "hlgq", "hlgpov", "hlgwhy", "hlgnever", "hlgdo", "hlgafter", "hlgtier", "hlgrefs", "hlgcard",
@@ -496,6 +497,15 @@ REQUIRED = {
     "sldtier": ["groups"],
     "sldrefs": ["refs", "checked"],
     "sldcard": ["tag", "lines"],
+    "subq": ["big", "ask"],
+    "subpov": ["name"],
+    "subwhy": ["rows"],
+    "subbawal": ["items"],
+    "subrules": ["items"],
+    "subbatt": ["devices"],
+    "subtier": ["groups"],
+    "subrefs": ["refs", "checked"],
+    "subcard": ["tag", "lines"],
     "blnq": ["big", "ask"],
     "blnpov": ["name"],
     "blnvs": ["slots"],
@@ -1399,6 +1409,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sldtier.title": 30, "sldtier.groups": (1, 3), "sldtier.label": 22, "sldtier.rows": (1, 3), "sldtier.text": 30, "sldtier.src": 46,
     "sldrefs.headline": 30, "sldrefs.refs": (1, 4), "sldrefs.name": 18, "sldrefs.sub": 20, "sldrefs.chip": 28,
     "sldcard.tag": 20, "sldcard.lines": (1, 3), "sldcard.line": 52,
+    "subq.tag": 16, "subq.big": 12, "subq.ask": 26, "subq.chip": 30,
+    "subpov.name": 12, "subpov.chip": 30, "subpov.stop": 28,
+    "subwhy.title": 26, "subwhy.rows": (1, 3), "subwhy.text": 32, "subwhy.src": 40,
+    "subbawal.title": 26, "subbawal.items": (2, 6), "subbawal.text": 14, "subbawal.src": 40,
+    "subrules.title": 26, "subrules.items": (1, 4), "subrules.text": 34, "subrules.src": 40,
+    "subbatt.title": 26, "subbatt.clock": 24, "subbatt.devices": (1, 5), "subbatt.text": 10, "subbatt.tape": 32, "subbatt.src": 40,
+    "subtier.title": 30, "subtier.groups": (1, 2), "subtier.label": 22, "subtier.rows": (1, 4), "subtier.text": 30, "subtier.tip": 40, "subtier.src": 46,
+    "subrefs.headline": 30, "subrefs.refs": (1, 4), "subrefs.name": 18, "subrefs.sub": 20, "subrefs.chip": 28,
+    "subcard.tag": 20, "subcard.lines": (1, 3), "subcard.line": 52,
     "blnq.tag": 16, "blnq.big": 12, "blnq.ask": 26, "blnq.chip": 30,
     "blnpov.name": 12, "blnpov.chip": 30, "blnpov.stop": 28,
     "blnvs.title": 26, "blnvs.slots": (2, 2), "blnvs.label": 16, "blnvs.lines": (1, 3), "blnvs.line": 16, "blnvs.tip": 32, "blnvs.src": 40,
@@ -8194,6 +8213,99 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #53 (ep253, mouthing and small objects / lahat sinusubo ni baby): subq, subpov, subwhy, subbawal, subrules, subbatt, subtier, subrefs, subcard ----------
+SUBWHY_ICONS = ("explore", "airway")
+SUBBAWAL_ICONS = ("coin", "marble", "ball", "balloon", "cap", "button")
+SUBRULES_ICONS = ("label", "sibling", "sofa", "magnet")
+SUBBATT_ICONS = ("remote", "key", "thermo", "card", "toy")
+SUBTIER_ICONS = ("batt", "air", "blue", "mute")
+
+
+def check_subq(scene, c):
+    """Question hook: a tag, a big coral line, a line under it; the whole baby girl (bow) sitting on a play mat with a toy block at her cheek, toys and a remote around her, a coin that glints and a "?" bubble; a chip at chipAt."""
+    _ka_texts(scene, c, "subq", ("tag", "chip"))
+    c.text(scene, "big", "", LIMITS["subq.big"])
+    c.text(scene, "ask", "", LIMITS["subq.ask"])
+
+
+def check_subpov(scene, c):
+    """The dad moment: a living room; Kyra (bow) lies smiling on a play mat, fist near her mouth, face clear; a TV remote on the floor beside her with a pulsing glint; the dad (man) sits on the floor under a bobbing thought bubble; a name tag; a chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["subpov.name"])
+    _ka_texts(scene, c, "subpov", ("chip", "stop"))
+
+
+def check_subwhy(scene, c):
+    """Why babies mouth things: a round inset of the baby girl's (bow) smiling face with a teether beside her cheek, and a marble that rolls to a narrow straw and stops; rows with icons (explore, airway) at their beats; a source line."""
+    _ka_texts(scene, c, "subwhy", ("title", "src"))
+    _tq_rows(scene, c, "rows", "subwhy", icons=SUBWHY_ICONS)
+
+
+def check_subbawal(scene, c):
+    """Keep away: a grid of tiles (coin, marble, ball, balloon, cap, button) that pop in at their beats, each with a label, and a red X that stamps on it; a source line."""
+    _ka_texts(scene, c, "subbawal", ("title", "src"))
+    for i, it in enumerate(c.entries(scene, "items", "", LIMITS["subbawal.items"])):
+        if not isinstance(it, dict) or it.get("icon") not in SUBBAWAL_ICONS:
+            c.error(f"items[{i}]", f"must be an object with an icon from {', '.join(SUBBAWAL_ICONS)}")
+            continue
+        c.text(it, "text", f"items[{i}].", LIMITS["subbawal.text"])
+
+
+def check_subrules(scene, c):
+    """House rules: rows with a drawn icon (label, sibling, sofa, magnet) and a mark (tone no: red X, ok: teal check) that stamps after the row lands; a source line."""
+    _ka_texts(scene, c, "subrules", ("title", "src"))
+    for i, it in enumerate(c.entries(scene, "items", "", LIMITS["subrules.items"])):
+        if not isinstance(it, dict) or it.get("icon") not in SUBRULES_ICONS or it.get("tone") not in ("no", "ok"):
+            c.error(f"items[{i}]", f"must be an object with an icon from {', '.join(SUBRULES_ICONS)} and a tone of no or ok")
+            continue
+        c.text(it, "text", f"items[{i}].", LIMITS["subrules.text"])
+
+
+def check_subbatt(scene, c):
+    """Button batteries: a silver coin battery beside a clock whose hand sweeps round, with a clock pill; a strip of devices (remote, key, thermo, card, toy) with labels that pop in from devAt; a tape pill at tapeAt; a source line."""
+    _ka_texts(scene, c, "subbatt", ("title", "clock", "tape", "src"))
+    for i, it in enumerate(c.entries(scene, "devices", "", LIMITS["subbatt.devices"])):
+        if not isinstance(it, dict) or it.get("icon") not in SUBBATT_ICONS:
+            c.error(f"devices[{i}]", f"must be an object with an icon from {', '.join(SUBBATT_ICONS)}")
+            continue
+        c.text(it, "text", f"devices[{i}].", LIMITS["subbatt.text"])
+
+
+def check_subtier(scene, c):
+    """Red flags: one or two cards with a band (er red, now amber, talk teal) carrying a little coin battery; rows with a round icon badge (batt, air, blue, mute) that bobs; a tip pill at tipAt; a source line under the title."""
+    _ka_texts(scene, c, "subtier", ("title", "tip", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["subtier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "er", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["subtier.label"])
+        if g.get("tone") not in ("er", "now", "talk"):
+            c.error(f"groups[{i}].tone", "must be er, now or talk")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["subtier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in SUBTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(SUBTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["subtier.text"])
+
+
+def check_subrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a toy-block badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "subrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["subrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["subrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["subrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_subcard(scene, c):
+    """The closing teal card; under it a play corner: mom (a woman) and dad (a man) sit on a mat beside the whole baby girl (bow) lying smiling, under a high shelf with a lidded toy box; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["subcard.tag"])
+    _items(scene, c, "lines", LIMITS["subcard.lines"], LIMITS["subcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #52 (ep252, gagging vs choking / naduduwal o nabubulunan): blnq, blnpov, blnvs, blnwhy, blnseat, blncut, blnready, blntier, blnrefs, blncard ----------
 BLNVS_ICONS = ("gag", "choke")
 BLNWHY_ICONS = ("guard", "slow", "smooth")
@@ -9801,6 +9913,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "subq": check_subq, "subpov": check_subpov, "subwhy": check_subwhy, "subbawal": check_subbawal, "subrules": check_subrules, "subbatt": check_subbatt, "subtier": check_subtier, "subrefs": check_subrefs, "subcard": check_subcard,
           "blnq": check_blnq, "blnpov": check_blnpov, "blnvs": check_blnvs, "blnwhy": check_blnwhy, "blnseat": check_blnseat, "blncut": check_blncut, "blnready": check_blnready, "blntier": check_blntier, "blnrefs": check_blnrefs, "blncard": check_blncard,
           "ngpq": check_ngpq, "ngppov": check_ngppov, "ngpgum": check_ngpgum, "ngpstart": check_ngpstart, "ngpsmear": check_ngpsmear, "ngpday": check_ngpday, "ngpbote": check_ngpbote, "ngptier": check_ngptier, "ngprefs": check_ngprefs, "ngpcard": check_ngpcard,
           "duaq": check_duaq, "duapov": check_duapov, "duawhy": check_duawhy, "duaflat": check_duaflat, "duanot": check_duanot, "duamove": check_duamove, "duatier": check_duatier, "duarefs": check_duarefs, "duacard": check_duacard,

@@ -1724,6 +1724,25 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #53 (ep253, mouthing and small objects): subq, subpov, subwhy, subbawal, subrules, subbatt, subtier, subrefs, subcard ----
+    # subq: the coin glints and the "?" bubble twinkles, the block bobs: idle loops (no sound)
+    "subq": [],
+    # subpov: the thought bubble bobs and the remote glints: idle loops
+    "subpov": [],
+    # subwhy: the marble rolls to the straw from 0.5 s to 1.5 s and stops (BUILD.subwhy)
+    "subwhy": [M("draw", "arrow", lambda s, L: (0.5, min(L, 1.5)))],
+    # subbawal: the tiles and their X marks land on the item beats (beats carry the sound)
+    "subbawal": [],
+    # subrules: the rows and their marks land on the item beats (beats carry the sound)
+    "subrules": [],
+    # subbatt: the clock hand sweeps round from 0.5 s to 2.1 s (BUILD.subbatt); devices pop on beats
+    "subbatt": [M("clock", "hand", lambda s, L: (0.5, min(L, 2.1)))],
+    # subtier: the rows land on beats; their icons bob as an idle loop
+    "subtier": [],
+    # subrefs: the cards land on beats; the badges bob as an idle loop
+    "subrefs": [],
+    # subcard: the parents bob and hearts float up: idle loops
+    "subcard": [],
     # ---- Dad Lesson #52 (ep252, gagging vs choking): blnq, blnpov, blnvs, blnwhy, blnseat, blncut, blnready, blntier, blnrefs, blncard ----
     # blnq: the sound arcs and the "?" bubble twinkle and the spoon bobs: idle loops (no sound)
     "blnq": [],
