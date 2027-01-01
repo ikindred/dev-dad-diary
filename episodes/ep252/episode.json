@@ -1,0 +1,682 @@
+{
+  "number": 252,
+  "title": "Dad Lesson #52: Naduwal si baby sa unang kain: gagging ba o choking?",
+  "series": "dl",
+  "seriesNumber": 52,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Gag o *choke?*",
+    "note": "Dad research · NHS, CDC, AAP"
+  },
+  "caption": "Malayo pa sa solids si Kyra, pero naisip ko na: paano kung maduwal siya sa unang subo? Hinanap ko ang sinasabi ng NHS, CDC, AAP at Seattle Children's: paano malalaman kung gagging o choking, paano iwas-bulunan, at kailan emergency. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- NHS Start for Life, Choking and gagging on food: https://www.nhs.uk/start-for-life/baby/weaning/safe-weaning/choking-and-gagging-on-food/\n- NHS, Your baby's first solid foods: https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/\n- CDC, Choking Hazards: https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html\n- AAP HealthyChildren.org, Choking Prevention: https://www.healthychildren.org/English/health-issues/injuries-emergencies/pages/Choking-Prevention.aspx\n- Seattle Children's, Solid Foods (Baby Foods): https://www.seattlechildrens.org/conditions/a-z/solid-foods-baby-foods/",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "blnq",
+      "tag": "TANONG",
+      "big": "Naduwal!",
+      "ask": "o *nabulunan?*",
+      "chip": "Alin ang delikado?",
+      "chipAt": "c1",
+      "captions": [
+        "First bite ni baby, biglang naduwal!",
+        "Nabulunan na ba siya, o normal lang 'yan?"
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "blnpov",
+      "name": "Kyra",
+      "chip": "Paano malalaman?",
+      "chipAt": "c2",
+      "stop": "Research muna",
+      "stopAt": "c3",
+      "captions": [
+        "Si Kyra, months away pa from solids.",
+        "Pero at a family party, naisip ko:",
+        "paano kung maduwal siya sa first bite niya? Dangerous na ba 'yon?",
+        "Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "vs",
+      "type": "blnvs",
+      "title": "Gag o *choke?*",
+      "slots": [
+        {
+          "icon": "gag",
+          "label": "GAG: NORMAL",
+          "at": "c0+0.4",
+          "lines": [
+            {
+              "text": "Maingay",
+              "at": "c2"
+            },
+            {
+              "text": "Namumula",
+              "at": "c2+1"
+            },
+            {
+              "text": "Naluluha",
+              "at": "c2+2"
+            }
+          ]
+        },
+        {
+          "icon": "choke",
+          "label": "CHOKE: DELIKADO",
+          "at": "c3",
+          "lines": [
+            {
+              "text": "Tahimik",
+              "at": "c3+0.4"
+            },
+            {
+              "text": "Hirap huminga",
+              "at": "c4"
+            },
+            {
+              "text": "Nagiging asul",
+              "at": "c4+1.6"
+            }
+          ]
+        }
+      ],
+      "tip": "Brown skin? Gilagid, labi, kuko",
+      "tipAt": "c5",
+      "src": "NHS",
+      "captions": [
+        "Sabi ng NHS, normal na reflex ang gagging, o pagduwal,",
+        "habang nag-le-learn si baby to chew and swallow.",
+        "Gagging is loud: puwedeng mamula ang face niya at maluha ang eyes.",
+        "Choking is quiet.",
+        "Hirap siyang huminga, at puwedeng mag-blue ang skin niya.",
+        {
+          "say": "Sa brown skin, tingnan ang gilagid, ang loob ng /ˈlabiʔ/, at ang kuko.",
+          "show": "Sa brown skin, tingnan ang gilagid, ang loob ng labi, at ang kuko."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "blnwhy",
+      "title": "Bakit may *gag?*",
+      "rows": [
+        {
+          "icon": "guard",
+          "text": "Bantay ng daanan ng hangin",
+          "at": "c1"
+        },
+        {
+          "icon": "slow",
+          "text": "Dahan-dahan, mas maliit na subo",
+          "at": "c3"
+        },
+        {
+          "icon": "smooth",
+          "text": "Mas smooth na pagkain",
+          "at": "c3+1.6"
+        }
+      ],
+      "src": "Seattle Children's",
+      "captions": [
+        "Good reflex pa nga ang gagging, sabi ng Seattle Children's:",
+        "pinipigilan nitong pumasok ang pagkain sa daanan ng hangin.",
+        "Kapag naduduwal siya, dahan-dahan lang:",
+        "mas maliit na subo, o mas smooth na pagkain."
+      ]
+    },
+    {
+      "id": "seat",
+      "type": "blnseat",
+      "title": "Iwas-*bulunan*",
+      "items": [
+        {
+          "icon": "chair",
+          "text": "Nakaupo nang tuwid, high chair",
+          "tone": "ok",
+          "at": "c0+0.5"
+        },
+        {
+          "icon": "watch",
+          "text": "Laging bantayan habang kumakain",
+          "tone": "ok",
+          "at": "c1"
+        },
+        {
+          "icon": "car",
+          "text": "Walang kain sa kotse o stroller",
+          "tone": "no",
+          "at": "c2"
+        },
+        {
+          "icon": "walk",
+          "text": "Hindi habang lakad o nakahiga",
+          "tone": "no",
+          "at": "c3"
+        }
+      ],
+      "src": "NHS · CDC",
+      "captions": [
+        "Para iwas-bulunan, paupuin siya nang tuwid sa high chair, sabi ng NHS at CDC.",
+        "Always bantayan siya habang kumakain.",
+        "Huwag siyang pakainin sa kotse o sa stroller,",
+        "o habang naglalakad o nakahiga."
+      ]
+    },
+    {
+      "id": "cut",
+      "type": "blncut",
+      "title": "Hiwain, *iwasan*",
+      "cut": "Bilog at maliit? Hiwain into 4",
+      "cutAt": "c1",
+      "avoid": [
+        {
+          "icon": "nut",
+          "text": "Nuts"
+        },
+        {
+          "icon": "carrot",
+          "text": "Raw carrot"
+        },
+        {
+          "icon": "apple",
+          "text": "Raw apple"
+        },
+        {
+          "icon": "popcorn",
+          "text": "Popcorn"
+        }
+      ],
+      "avoidAt": "c2",
+      "avoidText": "Iwasan ang matitigas",
+      "src": "NHS · CDC · AAP",
+      "captions": [
+        "Small, round foods, tulad ng grapes at cherry tomatoes,",
+        "hiwain into four, sabi ng NHS.",
+        "Iwasan ang matitigas: nuts, buo man o chopped, raw na carrots at apples,",
+        "at popcorn, sabi ng CDC at AAP."
+      ]
+    },
+    {
+      "id": "ready",
+      "type": "blnready",
+      "title": "Maging *handa*",
+      "rows": [
+        {
+          "icon": "class",
+          "text": "CPR at first aid class",
+          "at": "c1"
+        },
+        {
+          "icon": "ask",
+          "text": "Tanungin si pedia: ano'ng gagawin?",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · CDC",
+      "captions": [
+        "Ngayon pa lang, be ready.",
+        "Sabi ng AAP, mag-enroll sa certified CPR at first aid class.",
+        "At sabi ng CDC, tanungin si pedia kung ano'ng gagawin kapag nabulunan siya."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "blntier",
+      "title": "Kailan *emergency?*",
+      "groups": [
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "er",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "air",
+              "text": "Hindi makahinga, habol-hininga",
+              "at": "c1"
+            },
+            {
+              "icon": "mute",
+              "text": "Walang iyak o tunog",
+              "at": "c2"
+            },
+            {
+              "icon": "blue",
+              "text": "Nagiging asul ang kulay",
+              "at": "c3"
+            },
+            {
+              "icon": "limp",
+              "text": "Nanlalambot o walang malay",
+              "at": "c3+1.8"
+            }
+          ]
+        }
+      ],
+      "src": "AAP",
+      "captions": [
+        "Emergency agad, sabi ng AAP,",
+        "kung hindi siya makahinga o habol ang hininga,",
+        "kung hindi siya makaiyak o makagawa ng tunog,",
+        "kung nagiging asul ang kulay niya, o nanlalambot o nawalan ng malay."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "blnrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "01/2027",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "CDC",
+          "sub": "cdc.gov",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.8"
+        },
+        {
+          "name": "Seattle Children's",
+          "sub": "seattlechildrens.org",
+          "at": "c1+1.2"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, CDC, NHS, at Seattle Children's.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "blncard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2027-01-01",
+    "sources": [
+      {
+        "title": "NHS Start for Life: Choking and gagging on food",
+        "url": "https://www.nhs.uk/start-for-life/baby/weaning/safe-weaning/choking-and-gagging-on-food/"
+      },
+      {
+        "title": "NHS: Your baby's first solid foods",
+        "url": "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/"
+      },
+      {
+        "title": "CDC: Choking Hazards (Infant and Toddler Nutrition)",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Choking Prevention",
+        "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/pages/Choking-Prevention.aspx"
+      },
+      {
+        "title": "Seattle Children's: Solid Foods (Baby Foods) (cross-check)",
+        "url": "https://www.seattlechildrens.org/conditions/a-z/solid-foods-baby-foods/"
+      }
+    ],
+    "claims": [
+      "1. Gagging is a normal reflex as a baby learns to chew and swallow solid food [NHS Start for Life: \"Gagging is a normal reflex as your baby learns to chew and swallow solid foods.\"; NHS first solid foods: \"Choking is different from gagging. Your baby may gag when you introduce solid foods.\"]",
+      "2. Gagging is loud; her face may look red and her eyes may water [NHS Start for Life: \"Gagging is loud.\" \"Your child's skin may also look red when they're gagging, but redness can be harder to see on brown and black skin.\" \"your baby's eyes may water\"]",
+      "3. Choking is quiet; she may struggle to breathe and her skin may look blue; on brown skin look at the gums, inside the lips and the fingernails [NHS Start for Life: \"Choking is quiet.\" skin \"may begin to look blue\"; \"If they have brown or black skin, their gums, inside their lips, or their fingernails may begin to look blue.\"; \"cannot breathe properly\"; AAP Choking Prevention: \"can't breathe\"]",
+      "4. Gagging is a good reflex that keeps food from getting into the airway [Seattle Children's: \"Gagging is a good body reflex.\" \"It keeps food from getting into the airway.\"]",
+      "5. When she gags, slow down: smaller amounts or smoother food [Seattle Children's: \"Gagging means you need to slow down.\" \"Give smoother foods or smaller amounts.\"]",
+      "6. She sits upright, in a high chair, while eating [NHS first solid foods: \"Your baby needs to be sitting safely in an upright position (so they can swallow properly).\"; CDC: \"Have your child sit up while eating\" \"Have your child sit in a high chair or other safe place.\"]",
+      "7. Always watch her while she eats [NHS first solid foods: \"Always stay with your baby when they're eating in case they start to choke.\"; CDC: \"Watch your child at all times while they are eating.\"; AAP: \"Supervise mealtimes for infants and young children.\"]",
+      "8. Not in the car or stroller, and not while walking or lying down [CDC: \"Avoid letting your child eat in the car or stroller.\" \"(no lying down, crawling, or walking)\"; AAP: \"Never let them run, walk, play or lie down with food in their mouths.\"]",
+      "9. Small round foods like grapes and cherry tomatoes: cut into quarters, said as \"into four\" [NHS first solid foods: \"cut small, round foods, like grapes and cherry tomatoes, into quarters (4 small pieces)\"]",
+      "10. Avoid hard foods: nuts (whole or chopped), raw carrots and apples; and popcorn [NHS first solid foods: \"Avoid hard food, such as whole nuts or raw carrots and apples, to reduce the risk of choking.\"; CDC: \"Whole or chopped nuts and seeds.\" \"Pieces of hard raw vegetables or fruit, such as raw carrots or apples.\" \"popcorn\"; AAP: \"Nuts and seeds (especially sunflower seeds)\", \"Popcorn\" among foods to avoid or modify; the more cautious CDC/AAP wording is used for nuts]",
+      "11. Take a certified CPR and first aid class [AAP Choking Prevention: \"Take a certified CPR and first aid course.\"]",
+      "12. Ask the pedia what to do if she chokes [CDC: \"Talk to your child's doctor or nurse to learn what to do if your child chokes.\"]",
+      "13. Emergency right away if she can't breathe or is gasping, can't cry or make noise, turns bluish, or goes limp or unconscious [AAP Choking Prevention: \"A child may be choking and need help right away if they: can't breathe, are gasping or wheezing, can't talk, cry or make noise, turn a bluish color, become limp or unconscious\"]",
+      "14. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2027-01-01",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate reviewer subagent that did not write the episode fetched all 5 sources live on 2027-01-01 (06:08-06:15 UTC): NHS Start for Life Choking and gagging on food, NHS Your baby's first solid foods, CDC Choking Hazards, AAP HealthyChildren.org Choking Prevention, Seattle Children's Solid Foods. It confirmed all 14 claims: gagging is a normal reflex while learning to chew and swallow (NHS); gagging loud, red face, watery eyes; choking quiet, can't breathe, blue skin, on brown skin gums, inside the lips, fingernails (NHS, AAP); gagging a good reflex that keeps food out of the airway, slow down with smaller amounts or smoother food (Seattle Children's); sit upright in a high chair, always watch, not in the car or stroller, not walking or lying down (NHS, CDC, AAP); quarter grapes and cherry tomatoes (NHS); avoid hard foods and popcorn (NHS, CDC, AAP); certified CPR and first aid course (AAP); ask the doctor what to do if she chokes (CDC); emergency agad for can't breathe or gasping, can't cry or make noise, bluish color, limp or unconscious (AAP: 'need help right away'), confirmed as the right level. Required fixes applied: nuts widened to 'buo man o chopped' (CDC, AAP are more cautious than NHS 'whole nuts'); 'sa apat' spoken as 'into four'; Taglish rebalanced toward ~50/50 in nine lines. Optional suggestions not taken: 'loob ng labi' on the tip pill (the narration says it; the pill stays short), the Seattle 'may mean delay starting solids' caveat (kept out to stay within length)."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    [
+      "whoosh",
+      0.05,
+      0.3
+    ],
+    [
+      "ding",
+      "hook.c1",
+      0.3
+    ],
+    [
+      "whoosh",
+      "kyra-0.15",
+      0.3
+    ],
+    [
+      "ding",
+      "kyra.c2",
+      0.3
+    ],
+    [
+      "pop",
+      "kyra.c3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "vs-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "vs.c0+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "vs.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "vs.c2+1",
+      0.4
+    ],
+    [
+      "pop",
+      "vs.c2+2",
+      0.4
+    ],
+    [
+      "pop",
+      "vs.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "vs.c3+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "vs.c4",
+      0.4
+    ],
+    [
+      "pop",
+      "vs.c4+1.6",
+      0.4
+    ],
+    [
+      "pop",
+      "vs.c5",
+      0.4
+    ],
+    [
+      "whoosh",
+      "why-0.15",
+      0.3
+    ],
+    [
+      "scribble",
+      "why.c0+0.32",
+      0.35
+    ],
+    [
+      "pop",
+      "why.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "why.c3+1.6",
+      0.4
+    ],
+    [
+      "whoosh",
+      "seat-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "seat.c0+0.5",
+      0.4
+    ],
+    [
+      "pop",
+      "seat.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "seat.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "seat.c3",
+      0.4
+    ],
+    [
+      "whoosh",
+      "cut-0.15",
+      0.3
+    ],
+    [
+      "scribble",
+      "cut.c0+0.32",
+      0.35
+    ],
+    [
+      "pop",
+      "cut.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "cut.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "ready-0.15",
+      0.3
+    ],
+    [
+      "scribble-short",
+      "ready.c0+0.22",
+      0.3
+    ],
+    [
+      "pop",
+      "ready.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "ready.c2",
+      0.4
+    ],
+    [
+      "whoosh",
+      "flags-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "flags.c0",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c2",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c3",
+      0.4
+    ],
+    [
+      "pop",
+      "flags.c3+1.8",
+      0.4
+    ],
+    [
+      "whoosh",
+      "sources-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "sources.c1",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+0.4",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+0.8",
+      0.4
+    ],
+    [
+      "pop",
+      "sources.c1+1.2",
+      0.4
+    ],
+    [
+      "ding",
+      "sources.c2",
+      0.3
+    ],
+    [
+      "whoosh",
+      "pedia-0.15",
+      0.3
+    ],
+    [
+      "pop",
+      "pedia.c0",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c0+1.02",
+      0.2
+    ],
+    [
+      "bubble",
+      "pedia.c0+2.62",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+0.9",
+      0.2
+    ],
+    [
+      "pop",
+      "pedia.c1+1.2",
+      0.4
+    ],
+    [
+      "bubble",
+      "pedia.c1+2.5",
+      0.2
+    ],
+    [
+      "whoosh",
+      "cta-0.15",
+      0.3
+    ],
+    [
+      "success",
+      "cta.c0+0.3",
+      0.35
+    ],
+    [
+      "scribble",
+      "cta.c0+1.22",
+      0.35
+    ]
+  ]
+}

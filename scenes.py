@@ -65,6 +65,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "sldq", "sldpov", "sldage", "sldsigns", "sldvs", "sldfirst", "sldtier", "sldrefs", "sldcard",
                "dprq", "dprpov", "dprwhy", "dprsteps", "dprskip", "dprtier", "dprrefs", "dprcard",
                "kstq", "kstpov", "kstarms", "kstrear", "kstfit", "kstride", "ksttier", "kstrefs", "kstcard",
+               "blnq", "blnpov", "blnvs", "blnwhy", "blnseat", "blncut", "blnready", "blntier", "blnrefs", "blncard",
                "ngpq", "ngppov", "ngpgum", "ngpstart", "ngpsmear", "ngpday", "ngpbote", "ngptier", "ngprefs", "ngpcard",
                "duaq", "duapov", "duawhy", "duaflat", "duanot", "duamove", "duatier", "duarefs", "duacard",
                "hlgq", "hlgpov", "hlgwhy", "hlgnever", "hlgdo", "hlgafter", "hlgtier", "hlgrefs", "hlgcard",
@@ -494,6 +495,16 @@ REQUIRED = {
     "sldtier": ["groups"],
     "sldrefs": ["refs", "checked"],
     "sldcard": ["tag", "lines"],
+    "blnq": ["big", "ask"],
+    "blnpov": ["name"],
+    "blnvs": ["slots"],
+    "blnwhy": ["rows"],
+    "blnseat": ["items"],
+    "blncut": ["cut"],
+    "blnready": ["rows"],
+    "blntier": ["groups"],
+    "blnrefs": ["refs", "checked"],
+    "blncard": ["tag", "lines"],
     "ngpq": ["big", "ask"],
     "ngppov": ["name"],
     "ngpgum": ["rows"],
@@ -1377,6 +1388,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sldtier.title": 30, "sldtier.groups": (1, 3), "sldtier.label": 22, "sldtier.rows": (1, 3), "sldtier.text": 30, "sldtier.src": 46,
     "sldrefs.headline": 30, "sldrefs.refs": (1, 4), "sldrefs.name": 18, "sldrefs.sub": 20, "sldrefs.chip": 28,
     "sldcard.tag": 20, "sldcard.lines": (1, 3), "sldcard.line": 52,
+    "blnq.tag": 16, "blnq.big": 12, "blnq.ask": 26, "blnq.chip": 30,
+    "blnpov.name": 12, "blnpov.chip": 30, "blnpov.stop": 28,
+    "blnvs.title": 26, "blnvs.slots": (2, 2), "blnvs.label": 16, "blnvs.lines": (1, 3), "blnvs.line": 16, "blnvs.tip": 32, "blnvs.src": 40,
+    "blnwhy.title": 26, "blnwhy.rows": (1, 3), "blnwhy.text": 32, "blnwhy.src": 40,
+    "blnseat.title": 26, "blnseat.items": (1, 4), "blnseat.text": 32, "blnseat.src": 40,
+    "blncut.title": 26, "blncut.cut": 32, "blncut.avoid": (1, 4), "blncut.text": 11, "blncut.avoidText": 30, "blncut.src": 40,
+    "blnready.title": 26, "blnready.rows": (1, 3), "blnready.text": 34, "blnready.src": 40,
+    "blntier.title": 30, "blntier.groups": (1, 2), "blntier.label": 22, "blntier.rows": (1, 4), "blntier.text": 30, "blntier.src": 46,
+    "blnrefs.headline": 30, "blnrefs.refs": (1, 4), "blnrefs.name": 18, "blnrefs.sub": 20, "blnrefs.chip": 28,
+    "blncard.tag": 20, "blncard.lines": (1, 3), "blncard.line": 52,
     "ngpq.tag": 16, "ngpq.big": 12, "ngpq.ask": 26, "ngpq.chip": 30,
     "ngppov.name": 12, "ngppov.chip": 30, "ngppov.stop": 28,
     "ngpgum.title": 26, "ngpgum.rows": (1, 3), "ngpgum.text": 30, "ngpgum.src": 40,
@@ -8091,6 +8112,111 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #52 (ep252, gagging vs choking / naduduwal o nabubulunan): blnq, blnpov, blnvs, blnwhy, blnseat, blncut, blnready, blntier, blnrefs, blncard ----------
+BLNVS_ICONS = ("gag", "choke")
+BLNWHY_ICONS = ("guard", "slow", "smooth")
+BLNSEAT_ICONS = ("chair", "watch", "car", "walk")
+BLNCUT_ICONS = ("nut", "carrot", "apple", "popcorn")
+BLNREADY_ICONS = ("class", "ask")
+BLNTIER_ICONS = ("air", "mute", "blue", "limp")
+
+
+def check_blnq(scene, c):
+    """Question hook: a tag, a big coral line, a line under it; the whole baby girl (bow) in a high chair gagging on her first spoonful (eyes squeezed, tongue forward, a tear) with loud sound arcs, a bowl and a "?" bubble; a chip at chipAt."""
+    _ka_texts(scene, c, "blnq", ("tag", "chip"))
+    c.text(scene, "big", "", LIMITS["blnq.big"])
+    c.text(scene, "ask", "", LIMITS["blnq.ask"])
+
+
+def check_blnpov(scene, c):
+    """The dad moment: a handaan under banderitas; the dad (man) holds a small spoon under a bobbing thought bubble; Kyra (bow) lies smiling in her pram, face clear; a name tag; a chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["blnpov.name"])
+    _ka_texts(scene, c, "blnpov", ("chip", "stop"))
+
+
+def check_blnvs(scene, c):
+    """Gag vs choke: two cards flip in at their beats, each with a band label (gag teal, choke red), the baby girl's face (gag: loud, with pulsing sound arcs; choke: quiet, bluish lips, a mute sign) and short lines at their beats; a tip pill at tipAt; a source line."""
+    _ka_texts(scene, c, "blnvs", ("title", "tip", "src"))
+    for i, it in enumerate(c.entries(scene, "slots", "", LIMITS["blnvs.slots"])):
+        if not isinstance(it, dict) or it.get("icon") not in BLNVS_ICONS:
+            c.error(f"slots[{i}]", f"must be an object with an icon from {', '.join(BLNVS_ICONS)}")
+            continue
+        c.text(it, "label", f"slots[{i}].", LIMITS["blnvs.label"])
+        for j, ln in enumerate(c.entries(it, "lines", f"slots[{i}].", LIMITS["blnvs.lines"])):
+            if not isinstance(ln, dict):
+                c.error(f"slots[{i}].lines[{j}]", 'must be an object like {"text": "Maingay", "at": "c1"}')
+                continue
+            c.text(ln, "text", f"slots[{i}].lines[{j}].", LIMITS["blnvs.line"])
+
+
+def check_blnwhy(scene, c):
+    """Why gagging helps: a round inset of the baby girl's (bow) smiling face beside a teal shield where a food blob bounces back; rows with icons (guard, slow, smooth) at their beats; a source line."""
+    _ka_texts(scene, c, "blnwhy", ("title", "src"))
+    _tq_rows(scene, c, "rows", "blnwhy", icons=BLNWHY_ICONS)
+
+
+def check_blnseat(scene, c):
+    """How to feed safely: rows with a drawn icon (chair, watch, car, walk) and a mark (tone no: red X, ok: teal check) that stamps after the row lands; a source line."""
+    _ka_texts(scene, c, "blnseat", ("title", "src"))
+    for i, it in enumerate(c.entries(scene, "items", "", LIMITS["blnseat.items"])):
+        if not isinstance(it, dict) or it.get("icon") not in BLNSEAT_ICONS or it.get("tone") not in ("no", "ok"):
+            c.error(f"items[{i}]", f"must be an object with an icon from {', '.join(BLNSEAT_ICONS)} and a tone of no or ok")
+            continue
+        c.text(it, "text", f"items[{i}].", LIMITS["blnseat.text"])
+
+
+def check_blncut(scene, c):
+    """Cut and avoid: a grape that a knife splits into four quarters beside a quartered cherry tomato; the cut pill at cutAt; an avoid strip of crossed-out foods (nut, carrot, apple, popcorn) with labels at avoidAt; an avoid pill; a source line."""
+    _ka_texts(scene, c, "blncut", ("title", "cut", "avoidText", "src"))
+    for i, it in enumerate(c.entries(scene, "avoid", "", LIMITS["blncut.avoid"])):
+        if not isinstance(it, dict) or it.get("icon") not in BLNCUT_ICONS:
+            c.error(f"avoid[{i}]", f"must be an object with an icon from {', '.join(BLNCUT_ICONS)}")
+            continue
+        c.text(it, "text", f"avoid[{i}].", LIMITS["blncut.text"])
+
+
+def check_blnready(scene, c):
+    """Be ready: a first-aid kit whose lid pops up beside a class certificate; rows with icons (class, ask) at their beats; a source line."""
+    _ka_texts(scene, c, "blnready", ("title", "src"))
+    _tq_rows(scene, c, "rows", "blnready", icons=BLNREADY_ICONS)
+
+
+def check_blntier(scene, c):
+    """Red flags: one or two cards with a band (er red, now amber, talk teal) carrying a little spoon; rows with a round icon badge (air, mute, blue, limp) that bobs; a source line under the title."""
+    _ka_texts(scene, c, "blntier", ("title", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["blntier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "er", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["blntier.label"])
+        if g.get("tone") not in ("er", "now", "talk"):
+            c.error(f"groups[{i}].tone", "must be er, now or talk")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["blntier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in BLNTIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(BLNTIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["blntier.text"])
+
+
+def check_blnrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a spoon badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "blnrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["blnrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["blnrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["blnrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_blncard(scene, c):
+    """The closing teal card; under it a room: mom (a woman) and dad (a man) beside the bassinet where the whole baby girl (bow) lies smiling, under a shelf with a bowl, a spoon and a little first-aid kit; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["blncard.tag"])
+    _items(scene, c, "lines", LIMITS["blncard.lines"], LIMITS["blncard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #50 (ep250, brushing baby's first teeth / unang ngipin): ngpq, ngppov, ngpgum, ngpstart, ngpsmear, ngpday, ngpbote, ngptier, ngprefs, ngpcard ----------
 NGPGUM_ICONS = ("cloth", "sun", "moon")
 NGPSTART_ICONS = ("tooth", "brush", "handle")
@@ -9592,6 +9718,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "blnq": check_blnq, "blnpov": check_blnpov, "blnvs": check_blnvs, "blnwhy": check_blnwhy, "blnseat": check_blnseat, "blncut": check_blncut, "blnready": check_blnready, "blntier": check_blntier, "blnrefs": check_blnrefs, "blncard": check_blncard,
           "ngpq": check_ngpq, "ngppov": check_ngppov, "ngpgum": check_ngpgum, "ngpstart": check_ngpstart, "ngpsmear": check_ngpsmear, "ngpday": check_ngpday, "ngpbote": check_ngpbote, "ngptier": check_ngptier, "ngprefs": check_ngprefs, "ngpcard": check_ngpcard,
           "duaq": check_duaq, "duapov": check_duapov, "duawhy": check_duawhy, "duaflat": check_duaflat, "duanot": check_duanot, "duamove": check_duamove, "duatier": check_duatier, "duarefs": check_duarefs, "duacard": check_duacard,
           "hlgq": check_hlgq, "hlgpov": check_hlgpov, "hlgwhy": check_hlgwhy, "hlgnever": check_hlgnever, "hlgdo": check_hlgdo, "hlgafter": check_hlgafter, "hlgtier": check_hlgtier, "hlgrefs": check_hlgrefs, "hlgcard": check_hlgcard,

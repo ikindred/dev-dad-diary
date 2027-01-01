@@ -644,6 +644,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
 | ep246 (Dad Lesson #46, car seat rules / kandong lang sa taxi?) | `kstq`, `kstpov`, `kstarms`, `kstrear`, `kstfit`, `kstride`, `ksttier`, `kstrefs`, `kstcard` |
+| ep252 (Dad Lesson #52, gagging vs choking / naduduwal o nabubulunan) | `blnq`, `blnpov`, `blnvs`, `blnwhy`, `blnseat`, `blncut`, `blnready`, `blntier`, `blnrefs`, `blncard` |
 | ep250 (Dad Lesson #50, brushing baby's first teeth / unang ngipin) | `ngpq`, `ngppov`, `ngpgum`, `ngpstart`, `ngpsmear`, `ngpday`, `ngpbote`, `ngptier`, `ngprefs`, `ngpcard` |
 | ep249 (Dad Lesson #49, asleep in a duyan, swing or car seat / ilipat ba?) | `duaq`, `duapov`, `duawhy`, `duaflat`, `duanot`, `duamove`, `duatier`, `duarefs`, `duacard` |
 | ep247 (Dad Lesson #47, falls from the bed / nahulog sa kama) | `hlgq`, `hlgpov`, `hlgwhy`, `hlgnever`, `hlgdo`, `hlgafter`, `hlgtier`, `hlgrefs`, `hlgcard` |
@@ -7383,6 +7384,145 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep250 components -->
+
+<!-- ep252 components -->
+#### `blnq`: question hook: a tag, a big coral line, a line under it; the whole baby girl (bow) in a high chair gagging on her first spoonful (eyes squeezed, tongue forward, a tear) with loud sound arcs, a bowl and a "?" bubble; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `big` | Up to 12. |
+| `ask` | Up to 26. |
+| `chip` | Up to 30. |
+
+```json
+{"id": "hook", "type": "blnq", "tag": "TANONG", "big": "Naduwal!", "ask": "o *nabulunan?*", "chip": "Alin ang delikado?", "chipAt": "c1", "captions": ["First bite ni baby, biglang naduwal!", "Nabulunan na ba siya, o normal lang 'yan?"]}
+```
+
+#### `blnpov`: the dad moment: a handaan under banderitas; the dad (man) holds a small spoon under a bobbing thought bubble; Kyra (bow) lies smiling in her pram, face clear; a name tag; a chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` | Up to 30. |
+| `stop` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "blnpov", "name": "Kyra", "chip": "Paano malalaman?", "chipAt": "c2", "stop": "Research muna", "stopAt": "c3", "captions": ["Si Kyra, months away pa from solids.", "Pero at a family party, naisip ko:", "paano kung maduwal siya sa first bite niya? Dangerous na ba 'yon?", "Kaya nag-research ako."]}
+```
+
+#### `blnvs`: gag vs choke: two cards flip in at their beats, each with a band label (gag teal, choke red), the baby girl's face (gag: loud, with pulsing sound arcs; choke: quiet, bluish lips, a mute sign) and short lines at their beats; a tip pill at tipAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `slots` | Between 2 and 2 entries. |
+| `label` | Up to 16. |
+| `lines` | Between 1 and 3 entries. |
+| `line` | Up to 16. |
+| `tip` | Up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "vs", "type": "blnvs", "title": "Gag o *choke?*", "slots": [{"icon": "gag", "label": "GAG: NORMAL", "at": "c0+0.4", "lines": [{"text": "Maingay", "at": "c2"}, {"text": "Namumula", "at": "c2+1"}, {"text": "Naluluha", "at": "c2+2"}]}, {"icon": "choke", "label": "CHOKE: DELIKADO", "at": "c3", "lines": [{"text": "Tahimik", "at": "c3+0.4"}, {"text": "Hirap huminga", "at": "c4"}, {"text": "Nagiging asul", "at": "c4+1.6"}]}], "tip": "Brown skin? Gilagid, labi, kuko", "tipAt": "c5", "src": "NHS", "captions": ["Sabi ng NHS, normal na reflex ang gagging, o pagduwal,", "habang nag-le-learn si baby to chew and swallow.", "Gagging is loud: puwedeng mamula ang face niya at maluha ang eyes.", "Choking is quiet.", "Hirap siyang huminga, at puwedeng mag-blue ang skin niya.", {"say": "Sa brown skin, tingnan ang gilagid, ang loob ng /ˈlabiʔ/, at ang kuko.", "show": "Sa brown skin, tingnan ang gilagid, ang loob ng labi, at ang kuko."}]}
+```
+
+#### `blnwhy`: why gagging helps: a round inset of the baby girl's (bow) smiling face beside a teal shield where a food blob bounces back; rows with icons (guard, slow, smooth) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | Between 1 and 3 entries. |
+| `text` | Up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "why", "type": "blnwhy", "title": "Bakit may *gag?*", "rows": [{"icon": "guard", "text": "Bantay ng daanan ng hangin", "at": "c1"}, {"icon": "slow", "text": "Dahan-dahan, mas maliit na subo", "at": "c3"}, {"icon": "smooth", "text": "Mas smooth na pagkain", "at": "c3+1.6"}], "src": "Seattle Children's", "captions": ["Good reflex pa nga ang gagging, sabi ng Seattle Children's:", "pinipigilan nitong pumasok ang pagkain sa daanan ng hangin.", "Kapag naduduwal siya, dahan-dahan lang:", "mas maliit na subo, o mas smooth na pagkain."]}
+```
+
+#### `blnseat`: how to feed safely: rows with a drawn icon (chair, watch, car, walk) and a mark (tone no: red X, ok: teal check) that stamps after the row lands; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `items` | Between 1 and 4 entries. |
+| `text` | Up to 32. |
+| `src` | Up to 40. |
+
+```json
+{"id": "seat", "type": "blnseat", "title": "Iwas-*bulunan*", "items": [{"icon": "chair", "text": "Nakaupo nang tuwid, high chair", "tone": "ok", "at": "c0+0.5"}, {"icon": "watch", "text": "Laging bantayan habang kumakain", "tone": "ok", "at": "c1"}, {"icon": "car", "text": "Walang kain sa kotse o stroller", "tone": "no", "at": "c2"}, {"icon": "walk", "text": "Hindi habang lakad o nakahiga", "tone": "no", "at": "c3"}], "src": "NHS · CDC", "captions": ["Para iwas-bulunan, paupuin siya nang tuwid sa high chair, sabi ng NHS at CDC.", "Always bantayan siya habang kumakain.", "Huwag siyang pakainin sa kotse o sa stroller,", "o habang naglalakad o nakahiga."]}
+```
+
+#### `blncut`: cut and avoid: a grape that a knife splits into four quarters beside a quartered cherry tomato; the cut pill at cutAt; an avoid strip of crossed-out foods (nut, carrot, apple, popcorn) with labels at avoidAt; an avoid pill; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `cut` | Up to 32. |
+| `avoid` | Between 1 and 4 entries. |
+| `text` | Up to 11. |
+| `avoidText` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "cut", "type": "blncut", "title": "Hiwain, *iwasan*", "cut": "Bilog at maliit? Hiwain into 4", "cutAt": "c1", "avoid": [{"icon": "nut", "text": "Nuts"}, {"icon": "carrot", "text": "Raw carrot"}, {"icon": "apple", "text": "Raw apple"}, {"icon": "popcorn", "text": "Popcorn"}], "avoidAt": "c2", "avoidText": "Iwasan ang matitigas", "src": "NHS · CDC · AAP", "captions": ["Small, round foods, tulad ng grapes at cherry tomatoes,", "hiwain into four, sabi ng NHS.", "Iwasan ang matitigas: nuts, buo man o chopped, raw na carrots at apples,", "at popcorn, sabi ng CDC at AAP."]}
+```
+
+#### `blnready`: be ready: a first-aid kit whose lid pops up beside a class certificate; rows with icons (class, ask) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | Between 1 and 3 entries. |
+| `text` | Up to 34. |
+| `src` | Up to 40. |
+
+```json
+{"id": "ready", "type": "blnready", "title": "Maging *handa*", "rows": [{"icon": "class", "text": "CPR at first aid class", "at": "c1"}, {"icon": "ask", "text": "Tanungin si pedia: ano'ng gagawin?", "at": "c2"}], "src": "AAP · CDC", "captions": ["Ngayon pa lang, be ready.", "Sabi ng AAP, mag-enroll sa certified CPR at first aid class.", "At sabi ng CDC, tanungin si pedia kung ano'ng gagawin kapag nabulunan siya."]}
+```
+
+#### `blntier`: red flags: one or two cards with a band (er red, now amber, talk teal) carrying a little spoon; rows with a round icon badge (air, mute, blue, limp) that bobs; a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | Between 1 and 2 entries. |
+| `label` | Up to 22. |
+| `rows` | Between 1 and 4 entries. |
+| `text` | Up to 30. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "blntier", "title": "Kailan *emergency?*", "groups": [{"label": "EMERGENCY AGAD", "tone": "er", "at": "c0", "rows": [{"icon": "air", "text": "Hindi makahinga, habol-hininga", "at": "c1"}, {"icon": "mute", "text": "Walang iyak o tunog", "at": "c2"}, {"icon": "blue", "text": "Nagiging asul ang kulay", "at": "c3"}, {"icon": "limp", "text": "Nanlalambot o walang malay", "at": "c3+1.8"}]}], "src": "AAP", "captions": ["Emergency agad, sabi ng AAP,", "kung hindi siya makahinga o habol ang hininga,", "kung hindi siya makaiyak o makagawa ng tunog,", "kung nagiging asul ang kulay niya, o nanlalambot o nawalan ng malay."]}
+```
+
+#### `blnrefs`: the sources: a headline, a checked tag, cards that slide in at their beats with a spoon badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `refs` | Between 1 and 4 entries. |
+| `name` | Up to 18. |
+| `sub` | Up to 20. |
+| `chip` | Up to 28. |
+
+```json
+{"id": "sources", "type": "blnrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "01/2027", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "CDC", "sub": "cdc.gov", "at": "c1+0.4"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.8"}, {"name": "Seattle Children's", "sub": "seattlechildrens.org", "at": "c1+1.2"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, CDC, NHS, at Seattle Children's.", "Links nasa description."]}
+```
+
+#### `blncard`: the closing teal card; under it a room: mom (a woman) and dad (a man) beside the bassinet where the whole baby girl (bow) lies smiling, under a shelf with a bowl, a spoon and a little first-aid kit; hearts float up (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | Between 1 and 3 entries. |
+| `line` | Up to 52. |
+
+```json
+{"id": "pedia", "type": "blncard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep252 components -->
 
 <!-- ep249 components -->
 #### `duaq`: question hook: a tag, a big coral line, a line under it; a cloth duyan swings from a ceiling spring with the whole baby girl (bow) asleep in it, z's float up; an infant car seat with her asleep on the floor; a chip at chipAt (Dad Lessons)

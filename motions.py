@@ -1686,6 +1686,25 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #52 (ep252, gagging vs choking): blnq, blnpov, blnvs, blnwhy, blnseat, blncut, blnready, blntier, blnrefs, blncard ----
+    # blnq: the sound arcs and the "?" bubble twinkle and the spoon bobs: idle loops (no sound)
+    "blnq": [],
+    # blnpov: the thought bubble bobs: an idle loop
+    "blnpov": [],
+    # blnvs: the cards and their lines land on beats; the gag card's sound arcs pulse as an idle loop (no sound)
+    "blnvs": [],
+    # blnwhy: the food blob bounces off the shield from 0.5 s to 1.7 s (BUILD.blnwhy)
+    "blnwhy": [M("draw", "arrow", lambda s, L: (0.5, min(L, 1.7)))],
+    # blnseat: the rows and their marks land on the item beats (beats carry the sound)
+    "blnseat": [],
+    # blncut: the knife slides across the grape from 0.5 s to 1.1 s, then the quarters spring apart (BUILD.blncut); X marks on beats
+    "blncut": [M("draw", "arrow", lambda s, L: (0.5, min(L, 1.45)))],
+    # blnready: the first-aid kit's lid pops up from 0.4 s to 1.2 s (BUILD.blnready); the sparkle is an idle loop
+    "blnready": [M("draw", "arrow", lambda s, L: (0.4, min(L, 1.2)))],
+    "blntier": [],
+    "blnrefs": [],
+    # blncard: hearts float up from 1.2 s, every 1.6 s (BUILD.blncard)
+    "blncard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #50 (ep250, brushing baby's first teeth): ngpq, ngppov, ngpgum, ngpstart, ngpsmear, ngpday, ngpbote, ngptier, ngprefs, ngpcard ----
     # ngpq: the tooth sparkles and the brush and tube bob: idle loops (no sound)
     "ngpq": [],
