@@ -1892,6 +1892,23 @@ SOUND_MOTIONS = {
     "layorefs": [],
     # layocard: hearts float up from 1.2 s, every 1.6 s (BUILD.layocard)
     "layocard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #51 (ep251, Myth or fact? huwag ilabas si baby sa tanghaling tapat): tgtq, tgtwhy, tgtcheck, tgthours, tgtstamp, tgtdo, tgttier, tgtrefs, tgtcard ----
+    # tgtq: the sun's four ray groups pop in at 0.5 s, 0.35 s apart (BUILD.tgtq); the clock ring pulses and the labels sway: idle loops
+    "tgtq": [M("drop", "rays", lambda s, L: [(0.5 + k * 0.35,) * 2 for k in range(4)])],
+    # tgtwhy: panel 2: four heat waves drop in over the stroller, 0.35 s apart, from the row's beat (BUILD.tgtwhy); the fan and sweat drop: idle loops
+    "tgtwhy": [M("drop", "waves", lambda s, L: [(a + k * 0.35,) * 2 for a in _item_ats(s, L, "rows", 0.8, 0.6)[1:2] for k in range(4)])],
+    # tgtcheck: ray dashes fall from the sun and the baby swatch glows: idle loops (no sound)
+    "tgtcheck": [],
+    # tgthours: each strip's time boxes pop in 0.12 s apart from 0.2 s after the strip's beat (BUILD.tgthours)
+    "tgthours": [M("drop", "slots", lambda s, L: [(a + 0.2 + k * 0.12,) * 2 for a, st in zip(_item_ats(s, L, "strips", 0.6, 0.6), s["strips"]) for k in range(len(st["slots"]))])],
+    # tgtstamp: the MYTH / FACT parasols flap in turn every 0.5 s until the stamp (BUILD.tgtstamp)
+    "tgtstamp": [M("timer", "tags", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # tgtdo: the "UV lusot!" tag and rays pop and the sun shakes at boomAt (BUILD.tgtdo); the row icons bob, the red cross pulses: idle loops
+    "tgtdo": [M("drop", "uv", lambda s, L: [(num(s, "boomAt", L * 0.85),) * 2])],
+    "tgttier": [],
+    "tgtrefs": [],
+    # tgtcard: hearts float up from 1.2 s, every 1.6 s (BUILD.tgtcard)
+    "tgtcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #48 (ep248, Myth or fact? ilang araw nang hindi dumudumi si baby, tibi na 'yan): tbiq, tbiwhy, tbicheck, tbivs, tbistamp, tbido, tbitier, tbirefs, tbicard ----
     # tbiq: four clean diapers drop into the day boxes at 0.5 s, 0.35 s apart (BUILD.tbiq); the ring pulses and the labels sway: idle loops
     "tbiq": [M("drop", "diapers", lambda s, L: [(0.5 + k * 0.35,) * 2 for k in range(4)])],

@@ -54,6 +54,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "tihayaq", "cribnight", "posecards", "pipeslide", "barecrib", "roomnear", "rollboth", "sleeptiers", "moonrefs", "tihayacard",
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
                "tbiq", "tbiwhy", "tbicheck", "tbivs", "tbistamp", "tbido", "tbitier", "tbirefs", "tbicard",
+               "tgtq", "tgtwhy", "tgtcheck", "tgthours", "tgtstamp", "tgtdo", "tgttier", "tgtrefs", "tgtcard",
                "lmgq", "lmgwhy", "lmgcheck", "lmgfeel", "lmgstamp", "lmgdo", "lmgtier", "lmgrefs", "lmgcard",
                "skgq", "skgwhy", "skgcheck", "skgage", "skgstamp", "skgdo", "skgtier", "skgrefs", "skgcard",
                "sakq", "sakwhy", "sakcheck", "sakshield", "sakstamp", "sakdo", "saktier", "sakrefs", "sakcard",
@@ -421,6 +422,15 @@ REQUIRED = {
     "tbitier": ["groups"],
     "tbirefs": ["refs", "checked"],
     "tbicard": ["tag", "lines"],
+    "tgtq": ["ask"],
+    "tgtwhy": ["rows"],
+    "tgtcheck": ["rows"],
+    "tgthours": ["strips", "times"],
+    "tgtstamp": ["ask", "verdict"],
+    "tgtdo": ["rows"],
+    "tgttier": ["groups"],
+    "tgtrefs": ["refs", "checked"],
+    "tgtcard": ["tag", "lines"],
     "lmgq": ["ask"],
     "lmgwhy": ["rows"],
     "lmgcheck": ["rows"],
@@ -1295,6 +1305,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tbitier.title": 22, "tbitier.groups": (1, 2), "tbitier.label": 22, "tbitier.rows": (1, 3), "tbitier.text": 40, "tbitier.src": 40,
     "tbirefs.headline": 30, "tbirefs.refs": (1, 4), "tbirefs.name": 18, "tbirefs.sub": 22, "tbirefs.chip": 28,
     "tbicard.tag": 20, "tbicard.lines": (1, 3), "tbicard.line": 52,
+    "tgtq.tag": 22, "tgtq.ask": 30,
+    "tgtwhy.title": 24, "tgtwhy.rows": (2, 2), "tgtwhy.text": 22, "tgtwhy.note": 30,
+    "tgtcheck.title": 24, "tgtcheck.rows": (1, 3), "tgtcheck.text": 32, "tgtcheck.src": 12, "tgtcheck.blank": 20,
+    "tgthours.title": 24, "tgthours.strips": (2, 2), "tgthours.label": 16, "tgthours.note": 24, "tgthours.tag": 22, "tgthours.closing": 40,
+    "tgtstamp.ask": 30, "tgtstamp.label": 44, "tgtstamp.src": 40,
+    "tgtdo.title": 22, "tgtdo.rows": (1, 3), "tgtdo.text": 34, "tgtdo.src": 40,
+    "tgttier.title": 22, "tgttier.groups": (1, 2), "tgttier.label": 22, "tgttier.rows": (1, 3), "tgttier.text": 40, "tgttier.src": 40,
+    "tgtrefs.headline": 30, "tgtrefs.refs": (1, 4), "tgtrefs.name": 18, "tgtrefs.sub": 22, "tgtrefs.chip": 28,
+    "tgtcard.tag": 20, "tgtcard.lines": (1, 3), "tgtcard.line": 52,
     "lmgq.tag": 22, "lmgq.ask": 28,
     "lmgwhy.title": 24, "lmgwhy.rows": (2, 2), "lmgwhy.text": 22, "lmgwhy.note": 30,
     "lmgcheck.title": 24, "lmgcheck.rows": (1, 3), "lmgcheck.text": 30, "lmgcheck.src": 12, "lmgcheck.blank": 20,
@@ -7394,6 +7413,95 @@ def check_dilacard(scene, c):
     _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #51 (ep251, Myth or fact? huwag ilabas si baby sa tanghaling tapat): tgtq, tgtwhy, tgtcheck, tgthours, tgtstamp, tgtdo, tgttier, tgtrefs, tgtcard ----------
+TGTDO_ICONS = ("shade", "hat", "noblanket")
+TGTTIER_ICONS = ("cream", "burn", "severe", "faint")
+
+
+def check_tgtq(scene, c):
+    """The belief hook: a tag, the belief as a question; a noon scene: a window with a sun whose four ray groups light up one by one and a wall clock at twelve with a pulsing ring; dad (man) holds the whole baby girl (bow); Lola (a woman, grey bun, glasses) beside them, her "tirik ang araw!" bubble pops at lolaAt; two parasol-topped MYTH / FACT labels drop in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "tgtq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["tgtq.ask"])
+
+
+def check_tgtwhy(scene, c):
+    """Why people say it: two panels at their beats (Lola (woman) fanning herself under a blazing sun with a pulsing sweat drop; the whole baby girl (bow) in a hooded stroller while four heat waves drop in over her and a question mark bobs); a note at noteAt."""
+    _ka_texts(scene, c, "tgtwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "tgtwhy")
+
+
+def check_tgtcheck(scene, c):
+    """What the sources say: a sun sends ray dashes down onto a thick "adult" and a thin "baby" skin swatch whose top glows pink; labels with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "tgtcheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "tgtcheck", src=True)
+
+
+def check_tgthours(scene, c):
+    """Times of day: a key tag; `times` (4 to 8 short time labels); two strips, each a card with a label, one box per time (`slots`, 1 = shade time: a parasol on a warm box, 0 = a faded sun) that pop in one by one from the strip's beat, and a note; a closing note at noteAt."""
+    _ka_texts(scene, c, "tgthours", ("title", "tag"))
+    c.text(scene, "note", "", LIMITS["tgthours.closing"], required=False)
+    times = scene.get("times")
+    if not (isinstance(times, list) and 4 <= len(times) <= 8 and all(isinstance(x, str) and 0 < len(x) <= 6 for x in times)):
+        c.error("times", 'must be 4 to 8 short time labels (up to 6 characters), like ["6AM", "8AM", "10AM", "12NN", "2PM", "4PM"]')
+        times = None
+    for i, it in enumerate(c.entries(scene, "strips", "", LIMITS["tgthours.strips"])):
+        if not isinstance(it, dict):
+            c.error(f"strips[{i}]", 'must be an object like {"label": "Under 6 months", "slots": [1, 1, 1, 1, 1, 1], "note": "...", "at": "c0"}')
+            continue
+        c.text(it, "label", f"strips[{i}].", LIMITS["tgthours.label"])
+        c.text(it, "note", f"strips[{i}].", LIMITS["tgthours.note"], required=False)
+        d = it.get("slots")
+        if not (isinstance(d, list) and all(x in (0, 1) for x in d) and times and len(d) == len(times)):
+            c.error(f"strips[{i}].slots", "must be one 0 / 1 per time label (1 = a shade time)")
+
+
+def check_tgtstamp(scene, c):
+    """The verdict: two parasols labelled MYTH and FACT hang from a clothesline with clothespins and flap in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["tgtstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "tgtstamp", ("label", "src"))
+
+
+def check_tgtdo(scene, c):
+    """What to do: dad (man) holds the whole baby girl (bow) beside a little sun half behind a cloud; at boomAt a "UV lusot!" tag pops as rays dash through the cloud and the sun shakes; rows with moving icons (shade: a parasol, hat: a wide-brim sun hat, noblanket: a stroller covered by a blanket with a pulsing red cross) and a source line."""
+    _ka_texts(scene, c, "tgtdo", ("title", "src"))
+    _tq_rows(scene, c, "rows", "tgtdo", icons=TGTDO_ICONS)
+
+
+def check_tgttier(scene, c):
+    """When to get help: one or two cards (a teal striped band for talking to the pedia, a red one for pedia right away), each with a mono label and rows at their beats with a round badge whose icon moves (cream, burn, severe, faint) and a source line per card."""
+    _ka_texts(scene, c, "tgttier", ("title",))
+    for g, grp in enumerate(c.entries(scene, "groups", "", LIMITS["tgttier.groups"])):
+        if not isinstance(grp, dict):
+            c.error(f"groups[{g}]", 'must be an object like {"label": "PEDIA AGAD", "tone": "red", "rows": [...]}')
+            continue
+        c.text(grp, "label", f"groups[{g}].", LIMITS["tgttier.label"])
+        c.text(grp, "src", f"groups[{g}].", LIMITS["tgttier.src"], required=False)
+        if grp.get("tone") not in (None, "red", "teal"):
+            c.error(f"groups[{g}].tone", "must be red or teal")
+        _tq_rows(grp, c, "rows", "tgttier", icons=TGTTIER_ICONS)
+
+
+def check_tgtrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide up at their beats with a round sun badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "tgtrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["tgtrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["tgtrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["tgtrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_tgtcard(scene, c):
+    """The closing teal card; under it dad (man) holds the whole baby girl (bow) beside a hooded stroller and a parasol; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["tgtcard.tag"])
+    _items(scene, c, "lines", LIMITS["tgtcard.lines"], LIMITS["tgtcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #48 (ep248, Myth or fact? ilang araw nang hindi dumudumi si baby, tibi na 'yan): tbiq, tbiwhy, tbicheck, tbivs, tbistamp, tbido, tbitier, tbirefs, tbicard ----------
 TBIDO_ICONS = ("soft", "feed", "weigh")
 TBITIER_ICONS = ("young", "hard", "week", "blood", "pain", "sick")
@@ -9504,6 +9612,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "tearq": check_tearq, "mutamorn": check_mutamorn, "ductmap": check_ductmap, "cottonsteps": check_cottonsteps, "swabmaybe": check_swabmaybe, "ductyear": check_ductyear, "eyetiers": check_eyetiers, "tissuerefs": check_tissuerefs, "eyecard": check_eyecard,
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
           "tbiq": check_tbiq, "tbiwhy": check_tbiwhy, "tbicheck": check_tbicheck, "tbivs": check_tbivs, "tbistamp": check_tbistamp, "tbido": check_tbido, "tbitier": check_tbitier, "tbirefs": check_tbirefs, "tbicard": check_tbicard,
+          "tgtq": check_tgtq, "tgtwhy": check_tgtwhy, "tgtcheck": check_tgtcheck, "tgthours": check_tgthours, "tgtstamp": check_tgtstamp, "tgtdo": check_tgtdo, "tgttier": check_tgttier, "tgtrefs": check_tgtrefs, "tgtcard": check_tgtcard,
           "lmgq": check_lmgq, "lmgwhy": check_lmgwhy, "lmgcheck": check_lmgcheck, "lmgfeel": check_lmgfeel, "lmgstamp": check_lmgstamp, "lmgdo": check_lmgdo, "lmgtier": check_lmgtier, "lmgrefs": check_lmgrefs, "lmgcard": check_lmgcard,
           "skgq": check_skgq, "skgwhy": check_skgwhy, "skgcheck": check_skgcheck, "skgage": check_skgage, "skgstamp": check_skgstamp, "skgdo": check_skgdo, "skgtier": check_skgtier, "skgrefs": check_skgrefs, "skgcard": check_skgcard,
           "sakq": check_sakq, "sakwhy": check_sakwhy, "sakcheck": check_sakcheck, "sakshield": check_sakshield, "sakstamp": check_sakstamp, "sakdo": check_sakdo, "saktier": check_saktier, "sakrefs": check_sakrefs, "sakcard": check_sakcard,

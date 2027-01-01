@@ -639,6 +639,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep251 (Dad Lesson #51, Myth or fact? huwag ilabas si baby sa tanghaling tapat) | `tgtq`, `tgtwhy`, `tgtcheck`, `tgthours`, `tgtstamp`, `tgtdo`, `tgttier`, `tgtrefs`, `tgtcard` |
 | ep248 (Dad Lesson #48, Myth or fact? ilang araw nang hindi dumudumi si baby, tibi na 'yan) | `tbiq`, `tbiwhy`, `tbicheck`, `tbivs`, `tbistamp`, `tbido`, `tbitier`, `tbirefs`, `tbicard` |
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
@@ -7941,6 +7942,122 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 <!-- /ep243 components -->
 
 <!-- ep245 components -->
+<!-- ep251 components -->
+#### `tgtq`: the belief hook: a tag, the belief as a question; a noon scene: a window with a sun whose four ray groups light up one by one and a wall clock at twelve with a pulsing ring; dad (man) holds the whole baby girl (bow); Lola (a woman, grey bun, glasses) beside them, her "tirik ang araw!" bubble pops at lolaAt; two parasol-topped MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22. |
+| `ask` | Up to 30, `*teal*` markup. |
+| `lolaAt` | When Lola's bubble pops. |
+| `optsAt` | When the two labels drop in. |
+
+```json
+{"id": "hook", "type": "tgtq", "tag": "SABI NG MATATANDA", "ask": "Bawal sa *tanghaling tapat?*", "lolaAt": "c1", "optsAt": "c2", "captions": ["Twelve noon, palabas na sana kami ni Kyra.", "Sabi ni Lola, \"Huwag! Tirik ang araw!\"", "Huwag daw ilabas si baby sa tanghaling tapat. Myth or fact?"]}
+```
+
+#### `tgtwhy`: why people say it: two panels at their beats (Lola (woman) fanning herself under a blazing sun with a pulsing sweat drop; the whole baby girl (bow) in a hooded stroller while four heat waves drop in over her and a question mark bobs); a note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | Exactly 2 of `{"text": up to 22, "at"}`. |
+| `note` / `noteAt` | Up to 30. |
+
+```json
+{"id": "why", "type": "tgtwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Tanghali: pinakamainit", "at": "c0+0.4"}, {"text": "Kaya iniiwas si baby", "at": "c1"}], "note": "Pero tama ba?", "noteAt": "c2", "captions": ["Gets ko si Lola. Sa tanghali, ramdam natin ang pinakamatinding init.", "Kaya gusto niyang protektahan si baby.", "Pero may basehan ba talaga?"]}
+```
+
+#### `tgtcheck`: what the sources say: a sun sends ray dashes down onto a thick "adult" and a thin "baby" skin swatch whose top glows pink; labels with leader lines; rows with a source chip; an empty verdict box at blankAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | 1 to 3 of `{"src": up to 12, "text": up to 32, "at"}`. |
+| `blank` / `blankAt` | Up to 20. |
+
+```json
+{"id": "check", "type": "tgtcheck", "title": "Sabi ng *research*", "rows": [{"src": "AAP", "text": "10AM-4PM: pinakamatindi ang UV", "at": "c1"}, {"src": "AAP", "text": "Mas manipis ang skin ni baby", "at": "c2"}, {"src": "AAP · NHS", "text": "Under 6 months: iwas sa araw", "at": "c3"}], "blank": "Verdict: ?", "blankAt": "c4", "captions": ["So I looked it up. Sabi ng AAP, pinakamalakas ang UV rays", "from ten in the morning to four in the afternoon.", "Mas manipis pa ang skin ni baby, kaya mas mabilis masunog.", "At sabi ng AAP at NHS, under six months,", "iwas talaga sa direct sunlight."]}
+```
+
+#### `tgthours`: times of day: a key tag; `times` (4 to 8 short time labels); two strips, each a card with a label, one box per time (`slots`, 1 = shade time: a parasol on a warm box, 0 = a faded sun) that pop in one by one from the strip's beat, and a note; a closing note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `tag` | Up to 22. |
+| `times` | 4 to 8 time labels, up to 6 each. |
+| `strips` | Exactly 2 of `{"label": up to 16, "slots": one 0/1 per time (1 = shade time), "note": up to 24, "at"}`. |
+| `note` / `noteAt` | Up to 40. |
+
+```json
+{"id": "hours", "type": "tgthours", "title": "Anong *oras?*", "tag": "☂️ = sa lilim lang", "times": ["6AM", "8AM", "10AM", "12NN", "2PM", "4PM"], "strips": [{"label": "6 months pataas", "slots": [0, 0, 1, 1, 1, 0], "note": "lalo na sa 10AM-4PM", "at": "c0"}, {"label": "Under 6 months", "slots": [1, 1, 1, 1, 1, 1], "note": "lilim, kahit anong oras", "at": "c2"}], "note": "Hindi lang tanghali ang dapat iwasan.", "noteAt": "c3", "captions": ["Lampas six months? Iwas pa rin sa araw hangga't kaya,", "lalo na from ten to four.", "Pero kung under six months, sa lilim siya kahit anong oras.", "Kaya hindi lang tanghali ang dapat iwasan."]}
+```
+
+#### `tgtstamp`: the verdict: two parasols labelled MYTH and FACT hang from a clothesline with clothespins and flap in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 30, `*teal*` markup. |
+| `verdict` | `MYTH` or `FACT`. |
+| `stampAt` | When the stamp lands. |
+| `label` / `labelAt` | Up to 44, `*teal*` markup. |
+| `src` | Up to 40. |
+
+```json
+{"id": "verdict", "type": "tgtstamp", "ask": "Bawal sa *tanghaling tapat?*", "verdict": "FACT", "stampAt": "c1", "label": "Under 6 months: *lilim, kahit anong oras*", "labelAt": "c2", "src": "AAP · NHS", "captions": [{"say": "So, huwag ilabas si baby sa tanghaling tapat. /ˈtama/ ba si Lola?", "show": "So, huwag ilabas si baby sa tanghaling tapat. Tama ba si Lola?"}, "Fact!", "At mas strict pa ang research: under six months,", "iwas sa direct sun kahit anong oras."]}
+```
+
+#### `tgtdo`: what to do: dad (man) holds the whole baby girl (bow) beside a little sun half behind a cloud; at boomAt a "UV lusot!" tag pops as rays dash through the cloud and the sun shakes; rows with moving icons (shade: a parasol, hat: a wide-brim sun hat, noblanket: a stroller covered by a blanket with a pulsing red cross) and a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 22, `*teal*` markup. |
+| `rows` | 1 to 3 of `{"icon": shade, hat or noblanket, "text": up to 34, "at"}`. |
+| `boomAt` | When the "UV lusot!" tag pops. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "tgtdo", "title": "Paano *protektahan?*", "rows": [{"icon": "shade", "text": "Lilim: payong o stroller hood", "at": "c0+0.6"}, {"icon": "hat", "text": "Light na long sleeves + sumbrero", "at": "c1"}, {"icon": "noblanket", "text": "Stroller: huwag takpan ng kumot", "at": "c2"}], "src": "AAP · NHS", "boomAt": "c4", "captions": [{"say": "So what do we do? Una, lilim: payong o sunshade ng stroller.", "show": "So what do we do? Una, lilim: payong o sunshade ng stroller."}, "Light na long sleeves, pants, at sumbrerong malapad ang gilid.", "Pero huwag takpan ng kumot ang stroller, sabi ng NHS.", "Puwede siyang mag-overheat.", "And kahit maulap o hazy, may UV pa rin. Presko sa pakiramdam, kaya mas tumatagal tayo sa labas, sabi ng AAP."]}
+```
+
+#### `tgttier`: when to get help: one or two cards (a teal striped band for talking to the pedia, a red one for pedia right away), each with a mono label and rows at their beats with a round badge whose icon moves (cream, burn, severe, faint) and a source line per card. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 22, `*teal*` markup. |
+| `groups` | 1 or 2 of `{"label": up to 22, "tone": red or teal, "src": up to 40, "rows": 1 to 3 of {"icon": cream, burn, severe or faint, "text": up to 40, "at"}}`. |
+
+```json
+{"id": "flags", "type": "tgttier", "title": "Kailan *si pedia?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "teal", "src": "AAP · NHS", "rows": [{"icon": "cream", "text": "Sunscreen, under 6 months?", "at": "c0+0.4"}]}, {"label": "PEDIA AGAD", "tone": "red", "src": "AAP", "rows": [{"icon": "burn", "text": "Nasunog + paltos o lagnat", "at": "c2"}, {"icon": "severe", "text": "Grabe ang sunburn: emergency", "at": "c4"}, {"icon": "faint", "text": "Nahimatay: emergency agad", "at": "c4+1.2"}]}], "captions": ["Under six months at gusto mo ng sunscreen? Kausapin muna si pedia.", "Magkaiba kasi ang sabi ng AAP at NHS dito.", "Pedia agad kung nasunog si baby at may paltos,", "lagnat, o mukhang masama ang pakiramdam niya, sabi ng AAP.", "Emergency agad kung grabe ang sunburn o nahimatay siya."]}
+```
+
+#### `tgtrefs`: the sources: a headline, a checked tag, cards that slide up at their beats with a round sun badge carrying the number; a chip at chipAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 4 of `{"name": up to 18, "sub": up to 22, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "tgtrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "01/2027", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "Safety in the sun", "at": "c1+0.6"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP at NHS.", "Links nasa description."]}
+```
+
+#### `tgtcard`: the closing teal card; under it dad (man) holds the whole baby girl (bow) beside a hooded stroller and a parasol; hearts float up. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "tgtcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep251 components -->
+
 #### `tbiq`: the belief hook: a tag, the belief as a question; a wall "pupu log" where a clean diaper drops into each of four day boxes and day 4 gets a pulsing ring; dad (man) holds the whole baby girl (bow); Lola (a woman, grey bun, glasses) beside them, her "tibi na 'yan!" bubble pops at lolaAt; two diaper-shaped MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)
 
 | Field | Meaning |

@@ -1,0 +1,422 @@
+{
+  "number": 251,
+  "title": "Dad Lesson #51: Myth or fact? Huwag ilabas si baby sa tanghaling tapat",
+  "series": "dl",
+  "seriesNumber": 51,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Bawal sa *tanghaling tapat?*",
+    "note": "Myth or fact? · AAP, NHS"
+  },
+  "caption": "\"Huwag ilabas si baby sa tanghaling tapat!\" Myth or fact? Hinanap ko ang sinasabi ng AAP at NHS: anong oras pinakamatindi ang araw, bakit mas sensitive ang skin ni baby, paano siya protektahan, at kailan kakausapin si pedia. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Baby Sunburn Prevention Tips: https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Baby-Sunburn-Prevention.aspx\n- AAP HealthyChildren.org, Sunburn: Treatment & Prevention: https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Sunburn-Treatment-and-Prevention.aspx\n- NHS, Keeping your baby safe in the sun: https://www.nhs.uk/baby/first-aid-and-safety/safety/safety-in-the-sun/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["plop", "hook.c0+0.35", 0.35],
+    ["plop", "hook.c0+0.7", 0.35],
+    ["plop", "hook.c0+1.05", 0.35],
+    ["plop", "hook.c0+1.4", 0.35],
+    ["pop", "hook.c1", 0.4],
+    ["pop", "hook.c2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.4", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["plop", "why.c1+0.35", 0.35],
+    ["plop", "why.c1+0.7", 0.35],
+    ["plop", "why.c1+1.05", 0.35],
+    ["ding", "why.c2", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["pop", "check.c1", 0.4],
+    ["pop", "check.c2", 0.4],
+    ["pop", "check.c3", 0.4],
+    ["pop", "check.c4", 0.4],
+    ["whoosh", "hours-0.15", 0.3],
+    ["pop", "hours.c0", 0.4],
+    ["plop", "hours.c0+0.2", 0.35],
+    ["plop", "hours.c0+0.32", 0.35],
+    ["plop", "hours.c0+0.44", 0.35],
+    ["plop", "hours.c0+0.56", 0.35],
+    ["plop", "hours.c0+0.68", 0.35],
+    ["plop", "hours.c0+0.8", 0.35],
+    ["pop", "hours.c2", 0.4],
+    ["plop", "hours.c2+0.2", 0.35],
+    ["plop", "hours.c2+0.32", 0.35],
+    ["plop", "hours.c2+0.44", 0.35],
+    ["plop", "hours.c2+0.56", 0.35],
+    ["plop", "hours.c2+0.68", 0.35],
+    ["plop", "hours.c2+0.8", 0.35],
+    ["ding", "hours.c3", 0.3],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["tick", "verdict.c0+2.32", 0.2],
+    ["tick", "verdict.c0+2.82", 0.2],
+    ["tick", "verdict.c0+3.32", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.6", 0.4],
+    ["pop", "do.c1", 0.4],
+    ["pop", "do.c2", 0.4],
+    ["pop", "do.c4", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c2", 0.4],
+    ["pop", "flags.c4", 0.4],
+    ["pop", "flags.c4+1.2", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2027-01-01",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Baby Sunburn Prevention Tips",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Baby-Sunburn-Prevention.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Sunburn: Treatment & Prevention",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Sunburn-Treatment-and-Prevention.aspx"
+      },
+      {
+        "title": "NHS: Keeping your baby safe in the sun",
+        "url": "https://www.nhs.uk/baby/first-aid-and-safety/safety/safety-in-the-sun/"
+      }
+    ],
+    "claims": [
+      "1. Belief framed fairly: elders say not to take a baby out at high noon because the sun is at its hottest; Lola is respected, not mocked [framing only]",
+      "2. The sun's rays are strongest from ten in the morning to four in the afternoon [AAP Baby Sunburn Prevention: 'Avoid having a baby outside between 10 a.m. and 4 p.m., when the sun's rays are strongest.'; AAP Sunburn Treatment: 'Try to keep your child out of the sun when the peak ultraviolet rays occur (between 10 a.m. and 4 p.m.).'; NHS uses 11am to 3pm, the narrower window, so the wider AAP window is the cautious one]",
+      "3. A baby's skin is thinner and burns more quickly [AAP Baby Sunburn Prevention: 'Infant skin is thinner and more delicate than adult skin. It can burn more quickly, sometimes after just a short period outside.']",
+      "4. Babies under six months: out of direct sunlight, in the shade [NHS: 'Babies under 6 months old should be kept out of direct sunlight.'; AAP Sunburn Treatment: 'Babies under 6 months of age should be kept out of direct sunlight.'; AAP Baby Sunburn Prevention: 'Babies younger than 6 months should be kept out of direct and indirect sunlight' ... 'because of the risk of heat stroke.']",
+      "5. Older babies: out of the sun as much as possible, especially ten to four [NHS: 'Older babies should also be kept out of the sun as much as possible' ... 'between 11am and 3pm, when the sun is at its strongest.'; AAP Baby Sunburn Prevention: 'Avoid having a baby outside between 10 a.m. and 4 p.m.']",
+      "6. Verdict FACT, and the sources go further: under six months, shade at any time of day [claims 2, 4, 5]",
+      "7. Shade: a parasol or the stroller's sunshade or shade cover [NHS: 'attach a parasol or sunshade to your baby's pushchair to keep them out of direct sunlight.'; AAP Baby Sunburn Prevention: 'Use shade covered strollers and sunshades with UV protection.' 'It is best to keep babies out of direct sunlight and in the shade as much as possible.']",
+      "8. Lightweight long sleeves, long pants and a wide-brimmed hat [AAP Baby Sunburn Prevention: 'Dress babies in lightweight long sleeve clothing, long pants and wide brimmed hats to protect the skin.']",
+      "9. Don't cover the stroller/pram with a blanket, it could lead to overheating [NHS: 'Do not cover your baby's pushchair or pram with a blanket because it could lead to overheating.']",
+      "10. Even on cloudy or hazy days there is still UV, and it feels cooler so we stay out longer [AAP Sunburn Treatment: 'Your child actually may be exposed to more ultraviolet rays on foggy or hazy days' ... 'because they'll feel cooler and therefore stay outside longer.' 'Many parents incorrectly assume that the sun is dangerous only when it's shining brightly.']",
+      "11. Sunscreen under six months = talk to the pedia first, because AAP and NHS differ [AAP Sunburn Treatment: 'If adequate clothing and shade are not available, sunscreen may be used on small areas of the body' ... 'such as the face and the backs of the hands.'; NHS: 'sunscreen is not recommended for babies under 6 months'; the episode gives no sunscreen advice, only the pedia line]",
+      "12. Sunburn with blisters, fever or looking unwell = pedia right away [AAP Sunburn Treatment: 'If the sunburn causes blisters, fever, chills, headache or a general feeling of illness, call your pediatrician.'; no fever number given]",
+      "13. A severe sunburn, or fainting after sun, = emergency right away [AAP Baby Sunburn Prevention: 'A severe sunburn in a baby is a medical emergency and needs care right away.'; AAP Sunburn Treatment: 'Sometimes extensive or severe sunburn also can lead to dehydration and, in some cases, fainting (heatstroke).' 'If your child has these symptoms, contact your pediatrician right away or take them to the nearest emergency facility.']",
+      "14. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2027-01-01",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode read the sources on 2027-01-01: AAP HealthyChildren.org \"Baby Sunburn Prevention Tips\" (last updated 4/13/2026), \"Sunburn: Treatment & Prevention\" (last updated 8/9/2024) and NHS \"Keeping your baby safe in the sun\" (last reviewed 27 Sep 2024). FACT verdict fair; the sources go further for babies under six months (out of direct sun at any time). AAP's wider 10 a.m.-4 p.m. window used over NHS's 11-3 as the cautious choice. AAP \"Sun Safety\" could not be loaded by the reviewer (fetch permission), so everything resting only on it was dropped: 'puno' (tree) removed from the shade line (now payong o sunshade ng stroller, NHS and AAP); the 'up to 80% through clouds' line replaced by AAP's foggy or hazy days line; the under-one-year sunburn rule replaced by AAP's blisters, fever or feeling unwell = call the pediatrician (no fever number); claims 2, 4, 11 re-pointed to verified pages and the Sun Safety page removed from sources and caption. Optional applied: inline IPA /ˈtama/ (correct, not hit). Severe sunburn or fainting = emergency agad matches AAP. Sunscreen: no advice, only 'kausapin muna si pedia' because AAP and NHS differ. Script check: balanced Taglish; numbers spoken as English words, digits only on cards; no URLs spoken; siya/niya for Kyra; disclaimer said once; ends with a comment question then 'Follow the diary.'; verdict not in the title, thumbnail, hook, why scene or caption first line; no medicines, doses, fever numbers, treatments or diagnosis; Lola respected; no fear-bait."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "tgtq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Bawal sa *tanghaling tapat?*",
+      "lolaAt": "c1",
+      "optsAt": "c2",
+      "captions": [
+        "Twelve noon, palabas na sana kami ni Kyra.",
+        "Sabi ni Lola, \"Huwag! Tirik ang araw!\"",
+        "Huwag daw ilabas si baby sa tanghaling tapat. Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "tgtwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Tanghali: pinakamainit",
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Kaya iniiwas si baby",
+          "at": "c1"
+        }
+      ],
+      "note": "Pero tama ba?",
+      "noteAt": "c2",
+      "captions": [
+        "Gets ko si Lola. Sa tanghali, ramdam natin ang pinakamatinding init.",
+        "Kaya gusto niyang protektahan si baby.",
+        "Pero may basehan ba talaga?"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "tgtcheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "AAP",
+          "text": "10AM-4PM: pinakamatindi ang UV",
+          "at": "c1"
+        },
+        {
+          "src": "AAP",
+          "text": "Mas manipis ang skin ni baby",
+          "at": "c2"
+        },
+        {
+          "src": "AAP · NHS",
+          "text": "Under 6 months: iwas sa araw",
+          "at": "c3"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c4",
+      "captions": [
+        "So I looked it up. Sabi ng AAP, pinakamalakas ang UV rays",
+        "from ten in the morning to four in the afternoon.",
+        "Mas manipis pa ang skin ni baby, kaya mas mabilis masunog.",
+        "At sabi ng AAP at NHS, under six months,",
+        "iwas talaga sa direct sunlight."
+      ]
+    },
+    {
+      "id": "hours",
+      "type": "tgthours",
+      "title": "Anong *oras?*",
+      "tag": "☂️ = sa lilim lang",
+      "times": [
+        "6AM",
+        "8AM",
+        "10AM",
+        "12NN",
+        "2PM",
+        "4PM"
+      ],
+      "strips": [
+        {
+          "label": "6 months pataas",
+          "slots": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "note": "lalo na sa 10AM-4PM",
+          "at": "c0"
+        },
+        {
+          "label": "Under 6 months",
+          "slots": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "note": "lilim, kahit anong oras",
+          "at": "c2"
+        }
+      ],
+      "note": "Hindi lang tanghali ang dapat iwasan.",
+      "noteAt": "c3",
+      "captions": [
+        "Lampas six months? Iwas pa rin sa araw hangga't kaya,",
+        "lalo na from ten to four.",
+        "Pero kung under six months, sa lilim siya kahit anong oras.",
+        "Kaya hindi lang tanghali ang dapat iwasan."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "tgtstamp",
+      "ask": "Bawal sa *tanghaling tapat?*",
+      "verdict": "FACT",
+      "stampAt": "c1",
+      "label": "Under 6 months: *lilim, kahit anong oras*",
+      "labelAt": "c2",
+      "src": "AAP · NHS",
+      "captions": [
+        {
+          "say": "So, huwag ilabas si baby sa tanghaling tapat. /ˈtama/ ba si Lola?",
+          "show": "So, huwag ilabas si baby sa tanghaling tapat. Tama ba si Lola?"
+        },
+        "Fact!",
+        "At mas strict pa ang research: under six months,",
+        "iwas sa direct sun kahit anong oras."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "tgtdo",
+      "title": "Paano *protektahan?*",
+      "rows": [
+        {
+          "icon": "shade",
+          "text": "Lilim: payong o stroller hood",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "hat",
+          "text": "Light na long sleeves + sumbrero",
+          "at": "c1"
+        },
+        {
+          "icon": "noblanket",
+          "text": "Stroller: huwag takpan ng kumot",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · NHS",
+      "boomAt": "c4",
+      "captions": [
+        {
+          "say": "So what do we do? Una, lilim: payong o sunshade ng stroller.",
+          "show": "So what do we do? Una, lilim: payong o sunshade ng stroller."
+        },
+        "Light na long sleeves, pants, at sumbrerong malapad ang gilid.",
+        "Pero huwag takpan ng kumot ang stroller, sabi ng NHS.",
+        "Puwede siyang mag-overheat.",
+        "And kahit maulap o hazy, may UV pa rin.",
+        "Presko kasi sa pakiramdam,",
+        "kaya mas tumatagal tayo sa labas, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "tgttier",
+      "title": "Kailan *si pedia?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "teal",
+          "src": "AAP · NHS",
+          "rows": [
+            {
+              "icon": "cream",
+              "text": "Sunscreen, under 6 months?",
+              "at": "c0+0.4"
+            }
+          ]
+        },
+        {
+          "label": "PEDIA AGAD",
+          "tone": "red",
+          "src": "AAP",
+          "rows": [
+            {
+              "icon": "burn",
+              "text": "Nasunog + paltos o lagnat",
+              "at": "c2"
+            },
+            {
+              "icon": "severe",
+              "text": "Grabe ang sunburn: emergency",
+              "at": "c4"
+            },
+            {
+              "icon": "faint",
+              "text": "Nahimatay: emergency agad",
+              "at": "c4+1.2"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        "Under six months at gusto mo ng sunscreen? Kausapin muna si pedia.",
+        "Magkaiba kasi ang sabi ng AAP at NHS dito.",
+        "Pedia agad kung nasunog si baby at may paltos,",
+        "lagnat, o mukhang masama ang pakiramdam niya, sabi ng AAP.",
+        "Emergency agad kung grabe ang sunburn o nahimatay siya."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "tgtrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "01/2027",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "Safety in the sun",
+          "at": "c1+0.6"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "tgtcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong oras kayo naglalakad?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Anong oras kayo naglalakad ni baby sa labas?",
+          "show": "*Comment:* anong oras kayo naglalakad ni baby sa labas?"
+        },
+        "Comment n'yo!",
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}
