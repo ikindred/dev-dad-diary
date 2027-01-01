@@ -607,6 +607,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep142 (#42, back-to-work Monday: the Google Calendar connector splits Kyra duty around both parents' meetings, plan first, then the events with misis as guest) | `gcdq`, `gcdlink`, `gcdask`, `gcdadd`, `gcdtips` |
 | ep143 (#43, Lola's stories for Kyra: voice mode in Tagalog interviews Lola, then a Claude Doc with a tab per story) | `lskq`, `lskset`, `lsktalk`, `lskdoc`, `lsktips` |
 | ep144 (#44, year-end client inbox: the Gmail connector finds unreplied client emails, replies sent only after Allow once) | `inbq`, `inblink`, `inbask`, `inbsend`, `inbtips` |
+| ep145 (#45, a free night class: the Claude Academy plugin teaches one lesson a part at a time in the Claude app) | `acdq`, `acdadd`, `acdask`, `acdstep`, `acdtips` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3215,7 +3216,7 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 | `def`, `defAt` | The amber definition banner, up to 40 characters (0.5 s). |
 
 ```json
-{"id": "plug", "type": "kpplug", "name": "Engineering", "by": "by Anthropic · Verified", "skills": ["/architecture", "/code-review", "/debug"],
+{"id": "plug", "type": "kpplug", "name": "Engineering", "by": "Anthropic · Verified", "skills": ["/architecture", "/code-review", "/debug"],
  "def": "Plugin = bundle ng skills (+ connectors)", "captions": ["The plugin.", "Its skills."]}
 ```
 
@@ -3545,6 +3546,79 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "tips", "type": "bshtips", "head": "Para *sulit*", "tips": [{"icon": "📂", "big": "Artifacts", "sub": "nandoon ang sheet"}, {"icon": "🔗", "big": "Share link", "sub": "view only"},
  {"icon": "⬇️", "big": ".xlsx / CSV", "sub": "i-export sa web o desktop"}], "warn": "Sample amounts lang", "captions": ["Where.", "Export."]}
+```
+
+#### `acdq`: the question hook with the result on screen; a night-class card whose lesson rows slide in, then each round check fills teal while a progress bar fills, a timer chip, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Up to 30 characters (`*teal*`). |
+| `box`, `tag` | The card's moon header, up to 26 (default "Claude Academy"); an optional tag, up to 10. |
+| `rows` | 2 to 3 lesson rows up to 24 (itemAt 0.5, 0.3). |
+| `markAt` | The checks fill one after another, 0.4 s apart, from `markAt` (L × 0.45) while the bar fills (fill). |
+| `chip` | Optional timer chip, up to 14, 0.3 s after the last row. |
+| `stamp`, `stampAt` | Optional stamp, up to 18 (L × 0.8). |
+
+```json
+{"id": "hook", "type": "acdq", "head": "Matuto ng AI, *10 min* lang?", "box": "10 PM · Claude Academy", "tag": "Sample",
+ "rows": ["Part 1 · basahin", "Isang tanong ✍️", "Part 2 · next"], "chip": "10 min a night", "stamp": "FREE CLASS ✓",
+ "captions": ["The question.", "The fix."]}
+```
+
+#### `acdadd`: the one-time add; a browser card whose search box types the query, a plugin tile pops, the finger taps Add and it turns into Added ✓, chips pop
+
+| Field | Meaning |
+| --- | --- |
+| `url` | The browser bar, up to 26 (default "claude.ai › Plugins"). |
+| `query`, `queryAt` | The search text, up to 20, typed at `queryAt` (0.5; keys). |
+| `name`, `by`, `tileAt` | The plugin tile's name, up to 18, and maker line, up to 22, popping at `tileAt` (query end + 0.5). |
+| `btn`, `done`, `addAt` | The button, up to 8 (default "Add"), tapped at `addAt` (L × 0.5), becomes `done`, up to 12 (default "Added ✓"). |
+| `chips` | 0 to 3 chips up to 16 (add + 0.6, 0.5 s apart, or their own `at`). |
+
+```json
+{"id": "add", "type": "acdadd", "query": "Claude Academy", "name": "Claude Academy", "by": "Anthropic · Verified",
+ "chips": ["Free plan ✓", "Walang sign-in"], "captions": ["Add it once.", "Free."]}
+```
+
+#### `acdask`: the prompt, then the course; a composer types and sends, a course card's lessons land, the finger taps the link chip
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 6 prompt lines up to 30 (itemAt 0.5, 0.45; keys); send pops 0.3 s after the last. |
+| `listAt`, `title`, `tag` | The course card replaces the composer at `listAt` (send + 0.8); its title, up to 24 (default "Beginner course"); an optional tag, up to 10. |
+| `lessons` | 2 to 3 lesson rows up to 24 (listAt + 0.4, 0.5 s apart). |
+| `link`, `linkAt` | The link chip, up to 26 (default "academy.claude.com"), tapped at `linkAt` (L × 0.85). |
+
+```json
+{"id": "ask", "type": "acdask", "lines": ["Find a beginner course", "in Claude Academy."], "lessons": ["Lesson 1", "Lesson 2"],
+ "captions": ["The prompt.", "The course."]}
+```
+
+#### `acdstep`: one part at a time; a lesson chat whose turns pop in (yours type), a progress pill that flips to the next part, a link card
+
+| Field | Meaning |
+| --- | --- |
+| `turns` | 3 to 5 `{"who": "claude" or "me", "text": up to 34, "at"}` (itemAt 0.4, 0.75); "me" turns type 0.25 s after they pop (keys). |
+| `prog`, `progAt`, `tag` | 1 to 2 pill labels up to 14; the pill flips to the second at `progAt` (L × 0.85); an optional tag, up to 10. |
+| `link`, `linkSub`, `linkAt` | Optional link card, up to 26, with a line up to 30, at `linkAt` (L × 0.6). |
+
+```json
+{"id": "step", "type": "acdstep", "prog": ["Part 1 of 3", "Part 2 of 3"],
+ "turns": [{"who": "claude", "text": "Part 1: give Claude context."}, {"who": "claude", "text": "Question: why?"}, {"who": "me", "text": "So it knows!"}],
+ "captions": ["One part.", "The link."]}
+```
+
+#### `acdtips`: three binder cards that slide in from the left on a ring binder, each with a colored index tab, an amber warning strip
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Up to 24 characters (`*teal*`). |
+| `tips` | Exactly 3 `{"icon": up to 4, "big": up to 12, "sub": up to 28, "at"}` (itemAt 0.5, 0.6). |
+| `warn`, `warnAt` | Optional amber strip, up to 44 (L × 0.8). |
+
+```json
+{"id": "tips", "type": "acdtips", "head": "Tatlong *paalala*", "tips": [{"icon": "🔤", "big": "English", "sub": "ang content"},
+ {"icon": "📊", "big": "Usage", "sub": "counted ang tanong"}, {"icon": "🎓", "big": "Certificate", "sub": "sa site"}], "captions": ["Tips.", "More."]}
 ```
 
 #### `inbq`: the question hook with the result on screen; an inbox card whose client rows slide in with unread dots, then each gets a green reply mark, a stamp

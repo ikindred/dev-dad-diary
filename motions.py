@@ -172,6 +172,33 @@ def _lskdoc_typing(s, L):
     return out + _lsk_seq(last + 0.3, items(s, "lines"), L - 1)
 
 
+def _acdq_fill(s, L):
+    """acdq: the progress bar fills from markAt (L * 0.45, at most L - 0.4 - 0.4 * rows) for 0.4 s per row."""
+    n = len(items(s, "rows"))
+    m = min(L - 0.4 - 0.4 * n, num(s, "markAt", L * 0.45))
+    return (m, m + 0.4 * n) if n else []
+
+
+def _acdadd_typing(s, L):
+    """acdadd: the query types at queryAt (0.5) for min(1.6, 0.06 * length) s."""
+    q = str(s.get("query") or ""); a = num(s, "queryAt", 0.5)
+    return (a, a + min(1.6, 0.06 * len(q)), len(q))
+
+
+def _acdask_typing(s, L):
+    """acdask: each prompt line types at its beat (itemAt 0.5, 0.45; min(1.6, 0.045 * length) s)."""
+    return [(a, a + min(1.6, 0.045 * len(text_of(x))), len(text_of(x))) for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.45), items(s, "lines"))]
+
+
+def _acdstep_typing(s, L):
+    """acdstep: each "me" turn pops at its beat (itemAt 0.4, 0.75) and types 0.25 s later for min(1.2, 0.05 * length) s."""
+    out = []
+    for a, x in zip(_item_ats(s, L, "turns", 0.4, 0.75), items(s, "turns")):
+        if isinstance(x, dict) and x.get("who") == "me":
+            n = len(text_of(x)); out.append((a + 0.25, a + 0.25 + min(1.2, 0.05 * n), n))
+    return out
+
+
 def _inbask_typing(s, L):
     """inbask: each prompt line types at its beat (itemAt 0.5, 0.45; min(1.6, 0.045 * length) s)."""
     return [(a, a + min(1.6, 0.045 * len(text_of(x))), len(text_of(x))) for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.45), items(s, "lines"))]
@@ -1349,6 +1376,17 @@ SOUND_MOTIONS = {
     # listAt + 0.8, at most L - 0.9; 0.5 s)
     "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
                                                 max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
+    # ---- ep145 (a free night class: the Claude Academy plugin teaches one lesson a part at a time in the Claude app): acdq, acdadd, acdask, acdstep, acdtips ----
+    # acdq: the rows slide in and the checks fill at beats; the progress bar under them fills from markAt
+    "acdq": [M("fill", "bar", _acdq_fill)],
+    # acdadd: the search query types; the tile, the Add tap and the chips are beats
+    "acdadd": [M("typing", "query", _acdadd_typing)],
+    # acdask: each prompt line types at its beat (itemAt 0.5, 0.45); the course card, lessons and link tap are beats
+    "acdask": [M("typing", "lines", _acdask_typing)],
+    # acdstep: your answers type; Claude's turns, the progress flip and the link card are beats
+    "acdstep": [M("typing", "turns", _acdstep_typing)],
+    # acdtips: the binder cards, their ticks and the warning strip are beats (entrances)
+    "acdtips": [],
     # ---- ep144 (year-end client inbox: the Gmail connector finds unreplied client emails, replies sent only after Allow once): inbq, inblink, inbask, inbsend, inbtips ----
     # inbq: the rows slide in and the reply marks pop at beats; the stamp is a beat (no continuous motion)
     "inbq": [],

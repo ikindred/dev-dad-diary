@@ -107,6 +107,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "gcdq", "gcdlink", "gcdask", "gcdadd", "gcdtips",
                "lskq", "lskset", "lsktalk", "lskdoc", "lsktips",
                "inbq", "inblink", "inbask", "inbsend", "inbtips",
+               "acdq", "acdadd", "acdask", "acdstep", "acdtips",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -801,6 +802,11 @@ REQUIRED = {
     "inbask": ["lines", "rows"],
     "inbsend": ["ask", "draft", "send"],
     "inbtips": ["head", "tips"],
+    "acdq": ["head", "rows"],
+    "acdadd": ["query", "name"],
+    "acdask": ["lines", "lessons"],
+    "acdstep": ["turns"],
+    "acdtips": ["head", "tips"],
     "gcdlink": ["steps", "app"],
     "gcdask": ["lines", "plan"],
     "gcdadd": ["ask", "events"],
@@ -980,6 +986,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "inbask.lines": (1, 4), "inbask.line": 42, "inbask.tag": 10, "inbask.rows": (2, 3), "inbask.who": 8, "inbask.what": 20, "inbask.level": 10, "inbask.link": 24,
     "inbsend.ask": 32, "inbsend.ask2": 32, "inbsend.to": 18, "inbsend.draft": (1, 3), "inbsend.line": 28, "inbsend.send": 32, "inbsend.tool": 18, "inbsend.sent": 18,
     "inbtips.head": 24, "inbtips.tips": (3, 3), "inbtips.icon": 4, "inbtips.big": 12, "inbtips.sub": 30, "inbtips.warn": 44,
+    "acdq.head": 30, "acdq.box": 26, "acdq.tag": 10, "acdq.rows": (2, 3), "acdq.row": 24, "acdq.chip": 14, "acdq.stamp": 18,
+    "acdadd.url": 26, "acdadd.query": 20, "acdadd.name": 18, "acdadd.by": 22, "acdadd.btn": 8, "acdadd.done": 12, "acdadd.chips": (0, 3), "acdadd.chip": 16,
+    "acdask.lines": (1, 6), "acdask.line": 30, "acdask.title": 24, "acdask.tag": 10, "acdask.lessons": (2, 3), "acdask.lesson": 24, "acdask.link": 26,
+    "acdstep.prog": (1, 2), "acdstep.progItem": 14, "acdstep.turns": (3, 5), "acdstep.text": 34, "acdstep.tag": 10, "acdstep.link": 26, "acdstep.linkSub": 30,
+    "acdtips.head": 24, "acdtips.tips": (3, 3), "acdtips.icon": 4, "acdtips.big": 12, "acdtips.sub": 28, "acdtips.warn": 44,
     "gcdq.head": 30, "gcdq.day": 16, "gcdq.tag": 16, "gcdq.people": (2, 2), "gcdq.person": 8, "gcdq.meets": (0, 3), "gcdq.meet": 14, "gcdq.blocks": (2, 6), "gcdq.stamp": 18,
     "gcdlink.url": 26, "gcdlink.steps": (3, 3), "gcdlink.step": 30, "gcdlink.app": 20, "gcdlink.chips": (0, 3), "gcdlink.chip": 26,
     "gcdask.lines": (1, 5), "gcdask.line": 44, "gcdask.planHead": 24, "gcdask.plan": (2, 5), "gcdask.time": 12, "gcdask.note": 22, "gcdask.people": (2, 2), "gcdask.person": 8,
@@ -5694,6 +5705,77 @@ def check_bshtips(scene, c):
     c.text(scene, "warn", "", LIMITS["bshtips.warn"], required=False)
 
 
+# ---------- AI Dad Hack #45 (ep145, a free night class: the Claude Academy plugin teaches one lesson a part at a time in the Claude app): acdq, acdadd, acdask, acdstep, acdtips ----------
+ACD_WHO = ("claude", "me")
+
+
+def check_acdq(scene, c):
+    """The question hook with the result on screen: the head question; a night-class card (box, tag) with a moon
+    header whose lesson rows (rows) slide in; from markAt each row's round check fills teal in turn while the progress
+    bar under the rows fills; a timer chip (chip); an optional stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["acdq.head"])
+    c.text(scene, "box", "", LIMITS["acdq.box"], required=False)
+    c.text(scene, "tag", "", LIMITS["acdq.tag"], required=False)
+    _line_items(c, scene, "rows", LIMITS["acdq.rows"], LIMITS["acdq.row"])
+    c.text(scene, "chip", "", LIMITS["acdq.chip"], required=False)
+    c.text(scene, "stamp", "", LIMITS["acdq.stamp"], required=False)
+
+
+def check_acdadd(scene, c):
+    """The one-time add: a browser card (url) whose search box types the query; a plugin tile (name, by) pops at
+    tileAt; the finger taps its button (btn) at addAt and it turns into the done label (done); chips pop after it."""
+    c.text(scene, "url", "", LIMITS["acdadd.url"], required=False)
+    c.text(scene, "query", "", LIMITS["acdadd.query"])
+    c.text(scene, "name", "", LIMITS["acdadd.name"])
+    c.text(scene, "by", "", LIMITS["acdadd.by"], required=False)
+    c.text(scene, "btn", "", LIMITS["acdadd.btn"], required=False)
+    c.text(scene, "done", "", LIMITS["acdadd.done"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["acdadd.chips"], LIMITS["acdadd.chip"])
+
+
+def check_acdask(scene, c):
+    """The prompt and the course: a phone composer whose prompt lines (lines) type in turn and send; at listAt a
+    course card (title, tag) whose lesson rows (lessons) land one by one; at linkAt the finger taps the link chip (link)."""
+    _line_items(c, scene, "lines", LIMITS["acdask.lines"], LIMITS["acdask.line"])
+    c.text(scene, "title", "", LIMITS["acdask.title"], required=False)
+    c.text(scene, "tag", "", LIMITS["acdask.tag"], required=False)
+    _line_items(c, scene, "lessons", LIMITS["acdask.lessons"], LIMITS["acdask.lesson"])
+    c.text(scene, "link", "", LIMITS["acdask.link"], required=False)
+
+
+def check_acdstep(scene, c):
+    """One part at a time: a lesson chat whose turns (turns: {"who": "claude" or "me", "text", "at"}) pop in; your
+    turns type; a progress pill (prog, 1 to 2 labels) flips to its second label at progAt; an optional link card
+    (link, linkSub) slides up at linkAt."""
+    for i, t in enumerate(c.entries(scene, "turns", "", LIMITS["acdstep.turns"])):
+        if not isinstance(t, dict):
+            c.error(f"turns[{i}]", 'must be an object like {"who": "claude", "text": "Part 1: ...", "at": "c0+1"}')
+            continue
+        if t.get("who") not in ACD_WHO:
+            c.error(f"turns[{i}].who", f"must be one of {', '.join(ACD_WHO)}")
+        c.text(t, "text", f"turns[{i}].", LIMITS["acdstep.text"])
+    if "prog" in scene:
+        _line_items(c, scene, "prog", LIMITS["acdstep.prog"], LIMITS["acdstep.progItem"])
+    c.text(scene, "tag", "", LIMITS["acdstep.tag"], required=False)
+    c.text(scene, "link", "", LIMITS["acdstep.link"], required=False)
+    c.text(scene, "linkSub", "", LIMITS["acdstep.linkSub"], required=False)
+
+
+def check_acdtips(scene, c):
+    """Three reminders: the head; exactly three binder cards (tips: {"icon", "big", "sub", "at"}) that slide in from
+    the left on a ring binder, each with a colored index tab; an optional amber warning strip (warn, warnAt)."""
+    c.text(scene, "head", "", LIMITS["acdtips.head"])
+    for i, item in enumerate(c.entries(scene, "tips", "", LIMITS["acdtips.tips"])):
+        if not isinstance(item, dict):
+            c.error(f"tips[{i}]", 'must be an object like {"icon": "🔤", "big": "English", "sub": "..."}')
+            continue
+        c.text(item, "icon", f"tips[{i}].", LIMITS["acdtips.icon"])
+        c.text(item, "big", f"tips[{i}].", LIMITS["acdtips.big"])
+        c.text(item, "sub", f"tips[{i}].", LIMITS["acdtips.sub"], required=False)
+    c.text(scene, "warn", "", LIMITS["acdtips.warn"], required=False)
+
+
 # ---------- AI Dad Hack #44 (ep144, year-end client inbox: the Gmail connector finds unreplied client emails, replies sent only after Allow once): inbq, inblink, inbask, inbsend, inbtips ----------
 def _inb_rows(c, scene, typ, keys):
     for i, r in enumerate(c.entries(scene, "rows", "", LIMITS[f"{typ}.rows"])):
@@ -9702,6 +9784,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "wbdq": check_wbdq, "wbdask": check_wbdask, "wbdsort": check_wbdsort, "wbdtime": check_wbdtime, "wbdtips": check_wbdtips,
           "lskq": check_lskq, "lskset": check_lskset, "lsktalk": check_lsktalk, "lskdoc": check_lskdoc, "lsktips": check_lsktips,
           "inbq": check_inbq, "inblink": check_inblink, "inbask": check_inbask, "inbsend": check_inbsend, "inbtips": check_inbtips,
+          "acdq": check_acdq, "acdadd": check_acdadd, "acdask": check_acdask, "acdstep": check_acdstep, "acdtips": check_acdtips,
           "gcdq": check_gcdq, "gcdlink": check_gcdlink, "gcdask": check_gcdask, "gcdadd": check_gcdadd, "gcdtips": check_gcdtips,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,

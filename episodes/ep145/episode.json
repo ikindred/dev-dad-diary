@@ -1,0 +1,586 @@
+{
+  "number": 145,
+  "title": "AI Dad Hack #45: Gusto mong matuto ng AI pero walang oras? Free night class sa Claude Academy",
+  "series": "adh",
+  "seriesNumber": 45,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Matuto ng AI, *10 min* lang?",
+    "note": "Claude Academy plugin, Free plan"
+  },
+  "caption": "Gusto mong matuto ng AI para sa trabaho, pero wala ka nang oras mag-enroll? Habang tulog si Kyra, ten minutes a night: i-add ang free Claude Academy plugin sa claude.ai, then sa Claude app, tuturuan ka ni Claude ng isang lesson, part by part, may tanong pa. Free plan.\n\nPrompt:\n\"Find a beginner course in Claude Academy. Teach me the first lesson one part at a time, and ask me one question after each part.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook+0.5", 0.4],
+    ["pop", "hook+0.8", 0.4],
+    ["pop", "hook+1.1", 0.4],
+    ["pop", "hook+1.6", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c1+2.6", 0.5],
+    ["pop", "hook.c1+2.6", 0.4],
+    ["whoosh", "add-0.15", 0.3],
+    ["pop", "add+0.2", 0.4],
+    ["key", "add.c0+1.67", 0.45],
+    ["key", "add.c0+1.78", 0.45],
+    ["key", "add.c0+1.89", 0.45],
+    ["key", "add.c0+2.02", 0.45],
+    ["key", "add.c0+2.14", 0.45],
+    ["key", "add.c0+2.25", 0.45],
+    ["key", "add.c0+2.38", 0.45],
+    ["pop", "add.c0+5", 0.4],
+    ["pop", "add.c1+0.3", 0.4],
+    ["pop", "add.c1+1.6", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["pop", "ask.c0+1.6", 0.4],
+    ["key", "ask.c0+1.72", 0.45],
+    ["key", "ask.c0+1.82", 0.45],
+    ["key", "ask.c0+1.92", 0.45],
+    ["key", "ask.c0+2.09", 0.45],
+    ["key", "ask.c0+2.19", 0.45],
+    ["key", "ask.c0+2.27", 0.45],
+    ["key", "ask.c0+2.45", 0.45],
+    ["key", "ask.c0+2.54", 0.45],
+    ["pop", "ask.c0+2.9", 0.4],
+    ["key", "ask.c0+3.02", 0.45],
+    ["key", "ask.c0+3.12", 0.45],
+    ["key", "ask.c0+3.22", 0.45],
+    ["key", "ask.c0+3.4", 0.45],
+    ["key", "ask.c0+3.48", 0.45],
+    ["key", "ask.c0+3.58", 0.45],
+    ["pop", "ask.c0+4", 0.4],
+    ["key", "ask.c0+4.13", 0.45],
+    ["key", "ask.c0+4.23", 0.45],
+    ["key", "ask.c0+4.34", 0.45],
+    ["key", "ask.c0+4.52", 0.45],
+    ["key", "ask.c0+4.6", 0.45],
+    ["key", "ask.c0+4.71", 0.45],
+    ["key", "ask.c0+4.9", 0.45],
+    ["key", "ask.c0+5", 0.45],
+    ["key", "ask.c0+5.09", 0.45],
+    ["key", "ask.c0+5.73", 0.45],
+    ["key", "ask.c0+5.83", 0.45],
+    ["key", "ask.c0+5.91", 0.45],
+    ["key", "ask.c0+6.09", 0.45],
+    ["key", "ask.c0+6.18", 0.45],
+    ["key", "ask.c0+6.27", 0.45],
+    ["key", "ask.c0+6.46", 0.45],
+    ["key", "ask.c0+6.55", 0.45],
+    ["key", "ask.c0+6.63", 0.45],
+    ["key", "ask.c0+6.82", 0.45],
+    ["key", "ask.c0+6.91", 0.45],
+    ["pop", "ask.c0+7.2", 0.4],
+    ["key", "ask.c0+7.34", 0.45],
+    ["key", "ask.c0+7.44", 0.45],
+    ["key", "ask.c0+7.54", 0.45],
+    ["key", "ask.c0+7.71", 0.45],
+    ["key", "ask.c0+7.81", 0.45],
+    ["key", "ask.c0+7.9", 0.45],
+    ["key", "ask.c0+8.08", 0.45],
+    ["key", "ask.c0+8.18", 0.45],
+    ["key", "ask.c0+8.26", 0.45],
+    ["key", "ask.c0+8.45", 0.45],
+    ["pop", "ask.c1", 0.4],
+    ["pop", "ask.c1+0.6", 0.4],
+    ["pop", "ask.c1+1.2", 0.4],
+    ["pop", "ask.c1+1.8", 0.4],
+    ["pop", "ask.c1+3.6", 0.4],
+    ["whoosh", "step-0.15", 0.3],
+    ["pop", "step+0.2", 0.4],
+    ["pop", "step.c0+0.3", 0.4],
+    ["pop", "step.c0+1.6", 0.4],
+    ["pop", "step.c0+3", 0.4],
+    ["key", "step.c0+3.3", 0.45],
+    ["key", "step.c0+3.41", 0.45],
+    ["key", "step.c0+3.51", 0.45],
+    ["key", "step.c0+3.61", 0.45],
+    ["key", "step.c0+3.79", 0.45],
+    ["key", "step.c0+3.89", 0.45],
+    ["key", "step.c0+4.01", 0.45],
+    ["key", "step.c0+4.1", 0.45],
+    ["key", "step.c0+4.2", 0.45],
+    ["key", "step.c0+4.39", 0.45],
+    ["pop", "step.c0+4.6", 0.4],
+    ["pop", "step.c0+5.6", 0.4],
+    ["key", "step.c0+5.89", 0.45],
+    ["key", "step.c0+5.99", 0.45],
+    ["pop", "step.c0+6.2", 0.4],
+    ["pop", "step.c1+0.4", 0.4],
+    ["whoosh", "tips-0.15", 0.3],
+    ["pop", "tips+0.2", 0.4],
+    ["pop", "tips.c0+1.2", 0.4],
+    ["pop", "tips.c0+3.8", 0.4],
+    ["pop", "tips.c1+0.4", 0.4],
+    ["pop", "tips.c1+3.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "acdq",
+      "head": "Matuto ng AI, *10 min* lang?",
+      "box": "10 PM · Claude Academy",
+      "tag": "Sample",
+      "rows": [
+        {
+          "text": "Part 1 · basahin",
+          "at": 0.5
+        },
+        {
+          "text": "Isang tanong ✍️",
+          "at": 0.8
+        },
+        {
+          "text": "Part 2 · next",
+          "at": 1.1
+        }
+      ],
+      "markAt": 1.6,
+      "chip": "10 min a night",
+      "stamp": "FREE CLASS ✓",
+      "stampAt": "c1+2.6",
+      "captions": [
+        {
+          "say": "[curious] Gusto mong matuto ng AI para sa trabaho, pero wala ka nang oras mag-enroll?",
+          "show": "Walang oras? *Matuto ng AI gabi-gabi*"
+        },
+        {
+          "say": "Tulog na si Kyra? Ten minutes lang every night: free class galing sa Claude Academy, sa phone mo.",
+          "show": "*Free class* sa Claude Academy, sa phone"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "type": "acdadd",
+      "transition": "fade",
+      "url": "claude.ai › Plugins",
+      "query": "Claude Academy",
+      "queryAt": "c0+1.6",
+      "name": "Claude Academy",
+      "by": "Anthropic · Verified",
+      "btn": "Add",
+      "done": "Added ✓",
+      "addAt": "c0+5.0",
+      "chips": [
+        {
+          "text": "Free plan ✓",
+          "at": "c1+0.3"
+        },
+        {
+          "text": "Walang sign-in",
+          "at": "c1+1.6"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Setup, once lang: sa claude dot ai, buksan ang Plugins, hanapin ang Claude Academy, at i-tap ang Add.",
+          "show": "claude.ai › Plugins › *Claude Academy › Add*"
+        },
+        {
+          "say": "Okay sa Free plan, walang sign-in, gawa ng Anthropic. Sa app, i-check sa plus na naka-on ito.",
+          "show": "Free plan · walang sign-in · *sa app: + › naka-on*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+5.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+5.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.3"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+0.3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "acdask",
+      "transition": "fade",
+      "lines": [
+        {
+          "text": "Find a beginner course",
+          "at": "c0+1.6"
+        },
+        {
+          "text": "in Claude Academy.",
+          "at": "c0+2.9"
+        },
+        {
+          "text": "Teach me the first lesson",
+          "at": "c0+4.0"
+        },
+        {
+          "text": "one part at a time, and ask me",
+          "at": "c0+5.6"
+        },
+        {
+          "text": "one question after each part.",
+          "at": "c0+7.2"
+        }
+      ],
+      "listAt": "c1",
+      "title": "Beginner course",
+      "tag": "Sample",
+      "lessons": [
+        {
+          "text": "Lesson 1 · start dito",
+          "at": "c1+0.6"
+        },
+        {
+          "text": "Lesson 2",
+          "at": "c1+1.2"
+        },
+        {
+          "text": "Lesson 3",
+          "at": "c1+1.8"
+        }
+      ],
+      "link": "academy.claude.com",
+      "linkAt": "c1+3.6",
+      "captions": [
+        {
+          "say": "Sa Claude app, i-type: find a beginner course in Claude Academy. Teach me the first lesson one part at a time, and ask me one question after each part.",
+          "show": "Sa Claude app: *isang prompt*"
+        },
+        {
+          "say": "Hahanapin ni Claude ang course sa Academy, then ibibigay niya ang lesson at ang link.",
+          "show": "Course, lesson at *ang link*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+5.6"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+5.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.8"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "step",
+      "type": "acdstep",
+      "transition": "fade",
+      "prog": [
+        "Part 1 of 3",
+        "Part 2 of 3"
+      ],
+      "tag": "Sample",
+      "turns": [
+        {
+          "who": "claude",
+          "text": "Part 1: give Claude context.",
+          "at": "c0+0.3"
+        },
+        {
+          "who": "claude",
+          "text": "Question: why does context help?",
+          "at": "c0+1.6"
+        },
+        {
+          "who": "me",
+          "text": "So it knows what I need!",
+          "at": "c0+3.0"
+        },
+        {
+          "who": "claude",
+          "text": "Yes! ✓ Type next for Part 2.",
+          "at": "c0+4.6"
+        },
+        {
+          "who": "me",
+          "text": "next",
+          "at": "c0+5.6"
+        }
+      ],
+      "progAt": "c0+6.2",
+      "link": "academy.claude.com",
+      "linkSub": "▶ Video · ✎ Quiz: sa site",
+      "linkAt": "c1+0.4",
+      "captions": [
+        {
+          "say": "Pagkatapos ng bawat part, isang tanong. Sagutin mo, then i-type ang next para tumuloy sa susunod.",
+          "show": "Sagutin ang tanong · *type next*"
+        },
+        {
+          "say": "Ang mga video at quiz, buksan mo sa link, sa Academy site mismo.",
+          "show": "Video at quiz? *Sa link, sa site*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.0"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+3.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+6.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+6.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "type": "acdtips",
+      "transition": "fade",
+      "head": "Tatlong *paalala*",
+      "tips": [
+        {
+          "icon": "🔤",
+          "big": "English",
+          "sub": "ang content ng Academy",
+          "at": "c0+1.2"
+        },
+        {
+          "icon": "📊",
+          "big": "Usage",
+          "sub": "counted ang bawat tanong",
+          "at": "c0+3.8"
+        },
+        {
+          "icon": "🎓",
+          "big": "Certificate",
+          "sub": "free, may certificate pa",
+          "at": "c1+0.4"
+        }
+      ],
+      "warn": "Team/Enterprise: baka Owner muna",
+      "warnAt": "c1+3.2",
+      "captions": [
+        {
+          "say": "[thoughtful] Tatlong paalala: English ang content ng Academy, at counted sa usage limit mo ang bawat tanong.",
+          "show": "English ang content · *counted sa usage*"
+        },
+        {
+          "say": "At free ang guided courses ng Academy, may certificate of completion pa.",
+          "show": "Free courses, *may certificate pa*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+3.8"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c0+3.8",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+0.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt sa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: anong gusto mo?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang prompt.",
+          "show": "Nasa caption ang prompt."
+        },
+        {
+          "say": "Comment: anong gusto mong matutunan habang tulog si baby?",
+          "show": "*Comment: anong gusto mong matutunan?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2027-01-01",
+    "worksIn": "Claude on every plan including Free. The Claude Academy plugin (made by Anthropic, Verified, listed August 2026; no account or sign-in needed) is added once from the plugins page on claude.ai (Plugins, or Customize › Plugins, or Settings › Plugins › Find and add more plugins; select Claude Academy, then Add). The directory's plugins appear on Free, Pro, Max, Ultra, Team and Enterprise (on Team/Enterprise only if an Owner keeps the directory). Plugins added on claude.ai are saved to the account and their connectors are available in chat on the web, desktop and mobile (Claude for iOS and Android). The plugin's connector should show Connected on its page (tap Connect if not); in each conversation you choose whether Claude can use it: in the Claude app, + › Connectors (or Plugins) › Claude Academy on, and tap Allow once or Always allow if Claude asks. Then ask for a Claude Academy course; Claude uses four read-only tools (search_academy, get_content, list_content, show_content). In apps without the interactive card, Claude gets the item's text and link. Videos, quizzes, quick checks and members-only lessons open outside the card; quizzes and members-only lessons don't return their full text. Content is in English. Requests count toward the plan's usage limits. No coding.",
+    "sources": [
+      {
+        "title": "Claude Marketplace: Claude Academy plugin (made by Anthropic, Verified; sign-in not required; Anthropic's free learning site for Claude; find a course, list what's available, walk you through a tutorial; interactive card in apps that support it, other apps get the item's text and link; videos, quizzes, quick checks and members-only lessons open outside the card; quizzes and members-only lessons don't return full text; 4 read-only tools; content in English; no account needed)",
+        "url": "https://claude.com/marketplace/plugins/claude-academy"
+      },
+      {
+        "title": "Claude docs: Plugins overview (find and add a plugin on the plugins page: select one, then Add; the directory's plugins appear on Free, Pro, Max, Ultra, Team and Enterprise; after install, skills, commands and connectors are available in chat on the web, desktop and mobile)",
+        "url": "https://claude.com/docs/plugins/overview"
+      },
+      {
+        "title": "Claude docs: Connectors, skills, and plugins (added in claude.ai or the desktop app, saved to your account, available in chat on web, desktop and mobile)",
+        "url": "https://claude.com/docs/extend/overview"
+      },
+      {
+        "title": "Claude docs: Welcome (Claude Academy: free guided courses with certificates of completion)",
+        "url": "https://claude.com/docs"
+      },
+      {
+        "title": "Claude help: Use connectors (web connectors for all users on Claude, Desktop and Claude Mobile iOS/Android)",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors"
+      },
+      {
+        "title": "Claude docs: Connectors, getting started (a connected connector is available on web, desktop and mobile; you choose in each conversation: + › Connectors or Plugins, turn it on if off; Allow once or Always allow)",
+        "url": "https://claude.com/docs/connectors/getting-started"
+      },
+      {
+        "title": "Claude docs: Plugin feature support across platforms (browse the directory in chat on Free, Pro, Max, Ultra, Team and Enterprise; a plugin's remote MCP works in Chat once added or connected)",
+        "url": "https://claude.com/docs/plugins/platform-support"
+      },
+      {
+        "title": "Claude help: Understanding usage and length limits (usage limits control how many messages you can send; all Claude surfaces count toward the same usage limit)",
+        "url": "https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits"
+      }
+    ],
+    "claims": [
+      "The Claude Academy plugin is made by Anthropic, free, needs no sign-in, and works on the Free plan (said and on screen)",
+      "Setup is once on claude.ai: open Plugins, find Claude Academy, tap Add (on screen: claude.ai › Plugins; the tile is a stylized sample)",
+      "A plugin added on claude.ai is on your account and available in chat in the Claude app on the phone; in each chat you check under + that it is on (said: 'Sa app, i-check sa plus na naka-on ito')",
+      "With the plugin, Claude can find a course in Claude Academy and walk you through a lesson, giving the lesson and its link; one part at a time and one question after each part are instructions in the user's prompt; the course and chat shown are labeled samples",
+      "Videos and quizzes open at the link, on the Academy site (they open outside the card and quiz text isn't returned)",
+      "Academy content is in English",
+      "Each request counts toward the plan's usage limit",
+      "Claude Academy has free guided courses with certificates of completion (said: 'free ang guided courses ng Academy, may certificate of completion pa'; no claim about where it is issued)",
+      "Team/Enterprise: an Owner may need to keep the directory (on screen: 'baka Owner muna')",
+      "Not claimed: specific course titles or lesson content, that the interactive card shows in the mobile app, speed or accuracy, ChatGPT"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2027-01-01",
+      "result": "CONFIRMED WITH FIXES (applied). A separate subagent that did not write the episode fetched claude.com/marketplace/plugins/claude-academy (Anthropic, Verified, sign-in not required, free learning site, find a course or walk through a tutorial, other apps get text and link, videos/quizzes/members-only open outside, quiz text not returned, content in English), claude.com/docs/plugins/overview and platform-support (directory plugins on Free through Enterprise; add from Plugins or Customize › Plugins, select, Add; available in chat on web, desktop and mobile; Free may connect the plugin's connector on add), claude.com/docs/extend/overview, claude.com/docs (Academy: free guided courses with certificates of completion), support 11176164 and claude.com/docs/connectors/getting-started (connectors on mobile; choose per conversation under +, turn on if off; Allow once/Always allow) and support 11647753 (usage limits, all surfaces count). Fixes applied: (1) the app step now says to check under + that it is on; (2) certificate line reworded to the docs' wording, 'sa site mismo' and 'free courses' contrast dropped; (3) 'gabi-gabi' in speech replaced by 'every night' (stress risk); (4) usage source added. Suggestion taken: warn strip no longer says 'Sample'. Script check: claims match, three actionable takeaways, ~50/50 Taglish, English-word numbers and 'claude dot ai', Taglish question opener, comment ask then 'And follow the diary.', no tease, caption story 268 characters then the exact prompt."
+    }
+  }
+}
