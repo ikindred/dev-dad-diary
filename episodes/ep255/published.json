@@ -1,0 +1,42 @@
+{
+  "posts": {
+    "facebook": {
+      "id": "4d4232bc2b77448fb83f12d26cf21076",
+      "dueAt": "2027-01-02T07:08:22Z",
+      "via": "upload-post"
+    },
+    "instagram": {
+      "id": "6e9cdaac631e496ba0b8867ae24a5d55",
+      "dueAt": "2027-01-02T07:08:39Z",
+      "via": "upload-post"
+    },
+    "tiktok": {
+      "id": "6a1d275253124470915043815a80ea2a",
+      "dueAt": "2027-01-02T07:11:57Z",
+      "via": "upload-post"
+    },
+    "youtube": {
+      "id": "19fdfca093fd4351b1c9c4b7fb01f586",
+      "dueAt": "2027-01-02T10:00:00Z",
+      "via": "upload-post"
+    }
+  },
+  "storage_path": "ep255/ep255.mp4",
+  "uploaded_at": "2027-01-02T07:08:20+00:00",
+  "deleted_at": null,
+  "delete_after": "2027-01-05T10:00:00Z",
+  "thumbnail_path": "ep255/ep255-thumbnail.jpg",
+  "story_path": "ep255/ep255-story.mp4",
+  "stories": {
+    "instagram": {
+      "id": "e7684fe4f2c84ede94eade0d370bcbe0",
+      "dueAt": "2027-01-02T07:13:21Z",
+      "via": "upload-post"
+    },
+    "facebook": {
+      "id": "18c9fc3a28814b6c8a80debc163d6112",
+      "dueAt": "2027-01-02T07:16:39Z",
+      "via": "upload-post"
+    }
+  }
+}
