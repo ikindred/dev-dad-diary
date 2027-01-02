@@ -1,0 +1,418 @@
+{
+  "number": 254,
+  "title": "Dad Lesson #54: Myth or fact? Huwag munang bigyan ng itlog at mani si baby",
+  "series": "dl",
+  "seriesNumber": 54,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Itlog at mani: *bawal muna?*",
+    "note": "Myth or fact? · AAP, NHS"
+  },
+  "caption": "\"Huwag munang bigyan ng itlog at mani si baby, baka magka-allergy!\" Myth or fact? Hinanap ko ang sinasabi ng AAP at NHS: kailan puwede, paano simulan nang paisa-isa, paano ihanda, at kailan kakausapin si pedia. Kung may eczema o allergy si baby o sa family, kausapin muna si pedia bago magsimula. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, When to Introduce Egg, Peanut Butter and Other Common Food Allergens to Your Baby: https://www.healthychildren.org/English/healthy-living/nutrition/Pages/When-to-Introduce-Egg-Peanut-Butter-and-Other-Common-Food-Allergens-to-Your-Baby-Food-Allergy-Prevention-Tips.aspx\n- NHS, Food allergies in babies and young children: https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/\n- NHS Best Start in Life, Introducing foods that could trigger an allergic reaction: https://www.nhs.uk/best-start-in-life/baby/weaning/safe-weaning/food-allergies/\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["plop", "hook.c0+0.45", 0.35],
+    ["plop", "hook.c0+0.95", 0.35],
+    ["pop", "hook.c1", 0.4],
+    ["pop", "hook.c2", 0.4],
+    ["whoosh", "why-0.15", 0.3],
+    ["pop", "why.c0+0.4", 0.4],
+    ["pop", "why.c1", 0.4],
+    ["plop", "why.c1+0.35", 0.35],
+    ["plop", "why.c1+0.7", 0.35],
+    ["plop", "why.c1+1.05", 0.35],
+    ["ding", "why.c2", 0.3],
+    ["whoosh", "check-0.15", 0.3],
+    ["scribble", "check.c0+0.42", 0.35],
+    ["plop", "check.c0+1.42", 0.35],
+    ["pop", "check.c1", 0.4],
+    ["pop", "check.c2", 0.4],
+    ["pop", "check.c4", 0.4],
+    ["pop", "check.c5", 0.4],
+    ["whoosh", "verdict-0.15", 0.3],
+    ["tick", "verdict.c0+0.32", 0.2],
+    ["tick", "verdict.c0+0.82", 0.2],
+    ["tick", "verdict.c0+1.32", 0.2],
+    ["tick", "verdict.c0+1.82", 0.2],
+    ["tick", "verdict.c0+2.32", 0.2],
+    ["tick", "verdict.c0+2.82", 0.2],
+    ["stamp", "verdict.c1", 0.5],
+    ["pop", "verdict.c2", 0.4],
+    ["whoosh", "day-0.15", 0.3],
+    ["pop", "day.c0", 0.4],
+    ["plop", "day.c0+0.2", 0.35],
+    ["plop", "day.c0+0.32", 0.35],
+    ["plop", "day.c0+0.44", 0.35],
+    ["plop", "day.c0+0.56", 0.35],
+    ["pop", "day.c2", 0.4],
+    ["plop", "day.c2+0.2", 0.35],
+    ["plop", "day.c2+0.32", 0.35],
+    ["plop", "day.c2+0.44", 0.35],
+    ["plop", "day.c2+0.56", 0.35],
+    ["ding", "day.c3", 0.3],
+    ["whoosh", "do-0.15", 0.3],
+    ["pop", "do.c0+0.6", 0.4],
+    ["pop", "do.c1", 0.4],
+    ["pop", "do.c3", 0.4],
+    ["plop", "do.c3+2.3", 0.35],
+    ["pop", "do.c4", 0.4],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0+0.4", 0.4],
+    ["pop", "flags.c3", 0.4],
+    ["pop", "flags.c5", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.6", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["bubble", "pedia.c0+1.02", 0.2],
+    ["bubble", "pedia.c0+2.62", 0.2],
+    ["pop", "pedia.c1", 0.4],
+    ["bubble", "pedia.c1+0.9", 0.2],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["bubble", "pedia.c1+2.5", 0.2],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ],
+  "verified": {
+    "checked": "2027-01-02",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: When to Introduce Egg, Peanut Butter and Other Common Food Allergens to Your Baby",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/When-to-Introduce-Egg-Peanut-Butter-and-Other-Common-Food-Allergens-to-Your-Baby-Food-Allergy-Prevention-Tips.aspx"
+      },
+      {
+        "title": "NHS: Food allergies in babies and young children",
+        "url": "https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/"
+      },
+      {
+        "title": "NHS Best Start in Life: Introducing foods that could trigger an allergic reaction",
+        "url": "https://www.nhs.uk/best-start-in-life/baby/weaning/safe-weaning/food-allergies/"
+      }
+    ],
+    "claims": [
+      "1. Belief framed fairly: elders say not to give a baby egg or peanut yet so she won't get an allergy; Lola is respected, not mocked [framing only]",
+      "2. For many years experts thought avoiding egg and peanut early prevented allergy [AAP: 'For many years, experts thought that the best way to fight peanut allergy was to avoid peanut products in the first years of life.']",
+      "3. There is no benefit to delaying egg and peanut [AAP: 'newer research found no benefit to delaying the introduction of allergenic foods.'; 'there is no evidence that delayed introduction of allergenic foods like egg, peanut, dairy and sesame prevents allergies.']",
+      "4. Delaying past six to twelve months may raise the risk [NHS: 'Evidence has shown that delaying the introduction of peanut and hen's eggs beyond 6 to 12 months may increase the risk'; NHS Best Start in Life: 'delaying introducing peanuts and hens' eggs after 6 to 12 months may increase the risk'; AAP: 'Studies suggest that waiting longer can increase the chance of developing an allergy.']",
+      "5. They can be introduced around six months, with other solids [NHS and NHS Best Start in Life: 'These foods can be introduced from around 6 months as part of your baby's diet, just like any other foods.'; AAP: around 6 months is when babies are usually ready for their first bites of solid food]",
+      "6. Kyra is under six months, so the family waits [framing only; consistent with claim 5]",
+      "7. Verdict MYTH: no need to delay; around six months, one at a time [claims 3, 4, 5, 8]",
+      "8. One new allergy food at a time, small amounts [NHS Best Start in Life: 'introduce the foods that can trigger allergic reactions 1 at a time and in very small amounts'; AAP: 'begin offering small amounts of foods that are more likely to cause allergies.']",
+      "9. Wait at least a day before the next new food [AAP: 'Give your baby one new food at a time, and wait at least a day before starting another.']",
+      "10. Once tolerated, keep giving them as part of the usual diet [NHS: 'these foods should become part of your baby's usual diet to minimise the risk of allergy.'; AAP: keep them in the diet routinely in developmentally appropriate portions]",
+      "11. One at a time so you can see which food caused a reaction [NHS: 'one at a time so that you can spot any reaction.']",
+      "12. Egg well-cooked, like scrambled or hard-boiled [AAP: 'a well-cooked egg (like scrambles or hard-boiled)']",
+      "13. Peanut butter: a small amount, thinned in cereal, yogurt or pureed fruit [AAP: 'mixing and thinning out a small amount of peanut butter in cereal, pureed fruit or yogurt'; NHS: nuts and peanuts 'finely ground or as nut butters']",
+      "14. No whole peanuts, a choking hazard [AAP: 'Do not feed whole peanuts or tree nuts to babies or young children—they are choking hazards.']",
+      "15. Eczema or an existing food allergy in baby, or a family history of food allergy, eczema, asthma or hay fever = talk to the pedia first (NHS scope, the more cautious one) [NHS: 'a diagnosed food allergy or eczema … or if you have a family history of food allergies, eczema, asthma or hay fever … Talk to your GP or health visitor first.'; AAP: 'severe, persistent eczema or an immediate allergic reaction to any food … talk with your child's pediatrician first']",
+      "16. Rash, vomiting or swollen lips = stop the food and see the pedia right away [AAP: reactions such as 'diarrhea, rash or vomiting' ... 'stop using the new food and consult with your child's pediatrician.'; NHS mild signs: 'swollen lips or face', 'a red, itchy rash', 'feeling or being sick']",
+      "17. Trouble breathing or a swollen tongue or throat = emergency, go to the ER [NHS: anaphylaxis 'can cause breathing problems, a swollen throat or tongue' ... 'Anaphylaxis is a medical emergency and needs urgent treatment.'; NHS Best Start in Life: 'Call 999 and get medical help immediately.']",
+      "18. Caption and closing card: dad research, not medical advice; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2027-01-02",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate agent that did not write the episode read the full sources on 2027-01-02: AAP HealthyChildren.org \"When to Introduce Egg, Peanut Butter and Other Common Food Allergens to Your Baby\" (last updated 6/12/2025), NHS \"Food allergies in babies and young children\" (last reviewed 22 Oct 2024, next due 22 Oct 2027) and NHS Best Start in Life \"Introducing foods that could trigger an allergic reaction\" (modified 4 Dec 2026). MYTH verdict well supported: AAP finds no benefit in delaying allergenic foods and no evidence it prevents allergy; NHS says delaying peanut and hen's egg beyond 6 to 12 months may increase the risk and that these foods can be introduced from around 6 months like any other food. One at a time, small amounts, wait at least a day (AAP), keep tolerated foods in the usual diet, well-cooked egg (AAP, stricter than NHS), thinned peanut butter, no whole peanuts, and the red flags match the source wording. Required fixes applied: (1) the talk-to-the-pedia-first group widened to the more cautious NHS scope (eczema or a food allergy in baby, or a family history of food allergy, eczema, asthma or hay fever) instead of AAP's severe eczema, also added to the post caption; (2) breathing trouble or a swollen tongue or throat moved to its own EMERGENCY AGAD card (stop + pedia agad is now an amber card), row text includes the throat; (3) inline IPA for nagsuka /nɐɡˈsuka/ (vomit, not vinegar) and labi /ˈlabiʔ/ (lips). Optional applied: 'advice ng experts' and 'Payo noon' (no verdict hint before the stamp), 'dalhin sa ER' on the emergency line, 'bago mag-try ng susunod', 'ihalo at palabnawin' for peanut butter. Script check: balanced Taglish; numbers spoken as English words, digits only on cards; no URLs spoken; siya/niya for Kyra; disclaimer said once; ends with a comment question then 'Follow the diary.'; verdict hidden from the title, thumbnail, hook, why scene and caption first line; no medicines, doses, fever numbers, treatments or diagnosis; Lola respected; no fear-bait."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "algq",
+      "tag": "SABI NG MATATANDA",
+      "ask": "Itlog at mani: *bawal muna?*",
+      "lolaAt": "c1",
+      "optsAt": "c2",
+      "captions": [
+        "Pinag-uusapan na namin ang first foods ni Kyra.",
+        "Sabi ni Lola, \"Huwag munang itlog at mani, baka magka-allergy!\"",
+        "Myth or fact?"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "algwhy",
+      "title": "Bakit *sinasabi?*",
+      "rows": [
+        {
+          "text": "Payo noon: iwasan muna",
+          "at": "c0+0.4"
+        },
+        {
+          "text": "Para iwas allergy",
+          "at": "c1"
+        }
+      ],
+      "note": "Pero tama pa ba?",
+      "noteAt": "c2",
+      "captions": [
+        "Gets ko si Lola. For many years, ganyan talaga ang advice ng experts:",
+        "iwasan muna ang egg at peanut para hindi magka-allergy.",
+        "Pero ano na ang sabi ng research ngayon?"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "algcheck",
+      "title": "Sabi ng *research*",
+      "rows": [
+        {
+          "src": "AAP",
+          "text": "Walang benefit ang pag-delay",
+          "at": "c1"
+        },
+        {
+          "src": "AAP · NHS",
+          "text": "Late na simula: baka mas risky",
+          "at": "c2"
+        },
+        {
+          "src": "AAP · NHS",
+          "text": "Around 6 months: puwede na",
+          "at": "c4"
+        }
+      ],
+      "blank": "Verdict: ?",
+      "blankAt": "c5",
+      "captions": [
+        "So I looked it up. Sabi ng AAP, walang benefit",
+        "ang pag-delay sa egg at peanut.",
+        "Sabi pa ng NHS, 'pag na-delay lampas six to twelve months,",
+        "baka tumaas pa ang risk.",
+        "Puwede na sila around six months, kasama ng ibang solids.",
+        "Sa amin, wala pang six months si Kyra, kaya hintay muna."
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "algstamp",
+      "ask": "Itlog at mani: *bawal muna?*",
+      "verdict": "MYTH",
+      "stampAt": "c1",
+      "label": "Around 6 months: *puwede na, paisa-isa*",
+      "labelAt": "c2",
+      "src": "AAP · NHS",
+      "captions": [
+        {
+          "say": "So, bawal ba muna ang itlog at mani? /ˈtama/ ba si Lola?",
+          "show": "So, bawal ba muna ang itlog at mani? Tama ba si Lola?"
+        },
+        "Myth!",
+        "Hindi kailangang i-delay. Around six months, puwede na,",
+        "basta paisa-isa."
+      ]
+    },
+    {
+      "id": "day",
+      "type": "algday",
+      "title": "Paano *simulan?*",
+      "tag": "Isang bagong food lang",
+      "times": [
+        "Day 1",
+        "Day 2",
+        "Day 3",
+        "Day 4"
+      ],
+      "strips": [
+        {
+          "label": "Isa-isa muna",
+          "slots": [
+            "egg",
+            0,
+            "nut",
+            0
+          ],
+          "note": "konti lang, tapos hintay",
+          "at": "c0"
+        },
+        {
+          "label": "Kapag okay na",
+          "slots": [
+            "egg",
+            "nut",
+            "egg",
+            "nut"
+          ],
+          "note": "ituloy, gawing regular",
+          "at": "c2"
+        }
+      ],
+      "note": "Para alam mo kung alin ang nag-react.",
+      "noteAt": "c3",
+      "captions": [
+        "Paano simulan? Isang bagong allergy food lang, at konti muna.",
+        "Maghintay ng at least isang araw bago mag-try ng susunod, sabi ng AAP.",
+        "Kapag okay siya, ituloy lang, gawing regular sa diet niya.",
+        "Kasi kung may mag-react, alam mo kung alin."
+      ]
+    },
+    {
+      "id": "do",
+      "type": "algdo",
+      "title": "Paano *ihanda?*",
+      "rows": [
+        {
+          "icon": "egg",
+          "text": "Itlog: lutong-luto",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "pb",
+          "text": "Peanut butter: konti, palabnawin",
+          "at": "c1"
+        },
+        {
+          "icon": "nowhole",
+          "text": "Bawal ang buong mani",
+          "at": "c3"
+        }
+      ],
+      "src": "AAP · NHS",
+      "boomAt": "c4",
+      "captions": [
+        "Paano ihanda? Ang itlog, lutong-luto, like scrambled o hard-boiled.",
+        "Ang peanut butter, konti lang.",
+        "Ihalo at palabnawin sa cereal, yogurt o dinurog na prutas.",
+        "Pero huwag ang buong mani, sabi ng AAP.",
+        "Choking hazard 'yan sa baby."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "algtier",
+      "title": "Kailan *si pedia?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN MUNA SI PEDIA",
+          "tone": "teal",
+          "src": "AAP · NHS",
+          "rows": [
+            {
+              "icon": "eczema",
+              "text": "Eczema o allergy: si baby o ang family",
+              "at": "c0+0.4"
+            }
+          ]
+        },
+        {
+          "label": "STOP + PEDIA AGAD",
+          "tone": "amber",
+          "src": "AAP · NHS",
+          "rows": [
+            {
+              "icon": "hives",
+              "text": "Pantal, pagsusuka, namagang labi",
+              "at": "c3"
+            }
+          ]
+        },
+        {
+          "label": "EMERGENCY AGAD",
+          "tone": "red",
+          "src": "NHS",
+          "rows": [
+            {
+              "icon": "breath",
+              "text": "Hirap huminga, namagang dila o lalamunan",
+              "at": "c5"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        "Kung may eczema o food allergy si baby,",
+        "o may allergy, eczema, asthma o hay fever sa family,",
+        "kausapin muna si pedia bago simulan.",
+        {
+          "say": "Kapag nagkapantal, /nɐɡˈsuka/, o namaga ang /ˈlabiʔ/ niya,",
+          "show": "Kapag nagkapantal, nagsuka, o namaga ang labi niya,"
+        },
+        "itigil ang food at pedia agad.",
+        "Hirap huminga o namaga ang dila o lalamunan?",
+        "Emergency agad, dalhin sa ER."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "algrefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "01/2027",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "Food allergies",
+          "at": "c1+0.6"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP at NHS.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "algcard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong first food ni baby?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Ano ang first food ni baby n'yo?",
+          "show": "*Comment:* ano ang first food ni baby n'yo?"
+        },
+        "Comment n'yo!",
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ]
+}

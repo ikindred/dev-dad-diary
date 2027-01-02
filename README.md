@@ -640,6 +640,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep229 (Dad Lesson #29, paligo / how often and how to bathe a baby) | `paligoq`, `pawisdad`, `tubweek`, `toptail`, `elbowdip`, `handstay`, `tubtiers`, `bubblerefs`, `towelcard` |
 | ep231 (Dad Lesson #31, puti sa dila / milk tongue vs oral thrush) | `dilaq`, `dilapov`, `dilavs`, `dilawipe`, `dilawhy`, `dilamom`, `dilatiers`, `dilarefs`, `dilacard` |
 | ep232 (Dad Lesson #32, sapat ba ang dede / is baby getting enough milk) | `sapatq`, `sapatpov`, `sapatcue`, `sapatfeed`, `sapatdiaper`, `sapatweigh`, `sapattiers`, `sapatrefs`, `sapatcard` |
+| ep254 (Dad Lesson #54, Myth or fact? huwag munang bigyan ng itlog at mani) | `algq`, `algwhy`, `algcheck`, `algday`, `algstamp`, `algdo`, `algtier`, `algrefs`, `algcard` |
 | ep251 (Dad Lesson #51, Myth or fact? huwag ilabas si baby sa tanghaling tapat) | `tgtq`, `tgtwhy`, `tgtcheck`, `tgthours`, `tgtstamp`, `tgtdo`, `tgttier`, `tgtrefs`, `tgtcard` |
 | ep248 (Dad Lesson #48, Myth or fact? ilang araw nang hindi dumudumi si baby, tibi na 'yan) | `tbiq`, `tbiwhy`, `tbicheck`, `tbivs`, `tbistamp`, `tbido`, `tbitier`, `tbirefs`, `tbicard` |
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
@@ -8278,6 +8279,122 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 <!-- /ep243 components -->
 
 <!-- ep245 components -->
+<!-- ep254 components -->
+#### `algq`: the belief hook: a tag, the belief as a question; a kitchen scene: the whole baby girl (bow) in a high chair, an egg and a peanut jar pop onto her tray one by one under a pulsing question ring; dad (man) stands by; Lola (a woman, grey bun, glasses) beside them, her "baka ma-allergy!" bubble pops at lolaAt; two bib-shaped MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 22. |
+| `ask` | Up to 30, `*teal*` markup. |
+| `lolaAt` | When Lola's "baka ma-allergy!" bubble pops. |
+| `optsAt` | When the two labels drop in. |
+
+```json
+{"id": "hook", "type": "algq", "tag": "SABI NG MATATANDA", "ask": "Itlog at mani: *bawal muna?*", "lolaAt": "c1", "optsAt": "c2", "captions": ["Pinag-uusapan na namin ang first foods ni Kyra.", "Sabi ni Lola, \"Huwag munang itlog at mani, baka magka-allergy!\"", "Myth or fact?"]}
+```
+
+#### `algwhy`: why people say it: two panels at their beats (Lola (woman) holding an old "payo noon" notebook whose page flips as an idle loop; an egg and a peanut jar behind a pulsing shield while a wall calendar sheds pages one by one); a note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | Exactly 2 of `{"text": up to 22, "at"}`. |
+| `note` / `noteAt` | Up to 30. |
+
+```json
+{"id": "why", "type": "algwhy", "title": "Bakit *sinasabi?*", "rows": [{"text": "Payo noon: iwasan muna", "at": "c0+0.4"}, {"text": "Para iwas allergy", "at": "c1"}], "note": "Pero tama pa ba?", "noteAt": "c2", "captions": ["Gets ko si Lola. For many years, ganyan talaga ang advice ng experts:", "iwasan muna ang egg at peanut para hindi magka-allergy.", "Pero ano na ang sabi ng research ngayon?"]}
+```
+
+#### `algcheck`: what the sources say: a month timeline (0, 6, 12 months) where a baby spoon slides to 6 and a green check pops, a dashed amber "late" zone past 12 with a pulsing warning sign; labels with leader lines; rows with a source chip; an empty verdict box at blankAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `rows` | 1 to 3 of `{"src": up to 12, "text": up to 32, "at"}`. |
+| `blank` / `blankAt` | Up to 20. |
+
+```json
+{"id": "check", "type": "algcheck", "title": "Sabi ng *research*", "rows": [{"src": "AAP", "text": "Walang benefit ang pag-delay", "at": "c1"}, {"src": "AAP · NHS", "text": "Late na simula: baka mas risky", "at": "c2"}, {"src": "AAP · NHS", "text": "Around 6 months: puwede na", "at": "c4"}], "blank": "Verdict: ?", "blankAt": "c5", "captions": ["So I looked it up. Sabi ng AAP, walang benefit", "ang pag-delay sa egg at peanut.", "Sabi pa ng NHS, 'pag na-delay lampas six to twelve months,", "baka tumaas pa ang risk.", "Puwede na sila around six months, kasama ng ibang solids.", "Sa amin, wala pang six months si Kyra, kaya hintay muna."]}
+```
+
+#### `algday`: how to start: a key tag; `times` (4 to 8 short day labels); two strips, each a card with a label, one box per day (`slots`: a food icon (egg, nut, fish, milk, wheat) for a new-food day, or 0 for a wait day with a little hourglass) that pop in one by one from the strip's beat, and a note; a closing note at noteAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 24, `*teal*` markup. |
+| `tag` | Up to 22. |
+| `times` | 4 to 8 day labels, up to 6 each. |
+| `strips` | Exactly 2 of `{"label": up to 16, "slots": one per day, a food (egg, nut, fish, milk, wheat) or 0 (a wait day), "note": up to 24, "at"}`. |
+| `note` / `noteAt` | Up to 40. |
+
+```json
+{"id": "day", "type": "algday", "title": "Paano *simulan?*", "tag": "Isang bagong food lang", "times": ["Day 1", "Day 2", "Day 3", "Day 4"], "strips": [{"label": "Isa-isa muna", "slots": ["egg", 0, "nut", 0], "note": "konti lang, tapos hintay", "at": "c0"}, {"label": "Kapag okay na", "slots": ["egg", "nut", "egg", "nut"], "note": "ituloy, gawing regular", "at": "c2"}], "note": "Para alam mo kung alin ang nag-react.", "noteAt": "c3", "captions": ["Paano simulan? Isang bagong allergy food lang, at konti muna.", "Maghintay ng at least isang araw bago mag-try ng susunod, sabi ng AAP.", "Kapag okay siya, ituloy lang, gawing regular sa diet niya.", "Kasi kung may mag-react, alam mo kung alin."]}
+```
+
+#### `algstamp`: the verdict: two bibs labelled MYTH and FACT hang from a clothesline with clothespins and flap in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `ask` | Up to 30, `*teal*` markup. |
+| `verdict` | `MYTH` or `FACT`. |
+| `stampAt` | When the stamp lands. |
+| `label` / `labelAt` | Up to 44, `*teal*` markup. |
+| `src` | Up to 40. |
+
+```json
+{"id": "verdict", "type": "algstamp", "ask": "Itlog at mani: *bawal muna?*", "verdict": "MYTH", "stampAt": "c1", "label": "Around 6 months: *puwede na, paisa-isa*", "labelAt": "c2", "src": "AAP · NHS", "captions": [{"say": "So, bawal ba muna ang itlog at mani? /ˈtama/ ba si Lola?", "show": "So, bawal ba muna ang itlog at mani? Tama ba si Lola?"}, "Myth!", "Hindi kailangang i-delay. Around six months, puwede na,", "basta paisa-isa."]}
+```
+
+#### `algdo`: how to prepare: dad (man) holds the whole baby girl (bow) beside a little table with a bowl; at boomAt a whole peanut drops beside the bowl, a red "choking!" tag pops and the peanut shakes; rows with moving icons (egg: a cooked egg half, pb: a peanut butter jar with a spoon, nowhole: a whole peanut with a pulsing red cross) and a source line. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 22, `*teal*` markup. |
+| `rows` | 1 to 3 of `{"icon": egg, pb or nowhole, "text": up to 34, "at"}`. |
+| `boomAt` | When the whole peanut has dropped and the "choking!" tag pops. |
+| `src` | Up to 40. |
+
+```json
+{"id": "do", "type": "algdo", "title": "Paano *ihanda?*", "rows": [{"icon": "egg", "text": "Itlog: lutong-luto", "at": "c0+0.6"}, {"icon": "pb", "text": "Peanut butter: konti, palabnawin", "at": "c1"}, {"icon": "nowhole", "text": "Bawal ang buong mani", "at": "c3"}], "src": "AAP · NHS", "boomAt": "c4", "captions": ["Paano ihanda? Ang itlog, lutong-luto, like scrambled o hard-boiled.", "Ang peanut butter, konti lang.", "Ihalo at palabnawin sa cereal, yogurt o dinurog na prutas.", "Pero huwag ang buong mani, sabi ng AAP.", "Choking hazard 'yan sa baby."]}
+```
+
+#### `algtier`: when to get help: one to three cards (a teal striped band for talking to the pedia first, an amber one for stop and pedia right away, a red one for emergency), each with a mono label and rows at their beats with a round badge whose icon moves (eczema: a baby face with dry patches, hives: a baby face with red bumps, breath: a baby face with a red throat ring) and a source line per card. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 22, `*teal*` markup. |
+| `groups` | 1 to 3 of `{"label": up to 22, "tone": red, amber or teal, "src": up to 40, "rows": 1 to 3 of {"icon": eczema, hives or breath, "text": up to 40, "at"}}`. |
+
+```json
+{"id": "flags", "type": "algtier", "title": "Kailan *si pedia?*", "groups": [{"label": "KAUSAPIN MUNA SI PEDIA", "tone": "teal", "src": "AAP · NHS", "rows": [{"icon": "eczema", "text": "Eczema o allergy: si baby o ang family", "at": "c0+0.4"}]}, {"label": "STOP + PEDIA AGAD", "tone": "amber", "src": "AAP · NHS", "rows": [{"icon": "hives", "text": "Pantal, pagsusuka, namagang labi", "at": "c3"}]}, {"label": "EMERGENCY AGAD", "tone": "red", "src": "NHS", "rows": [{"icon": "breath", "text": "Hirap huminga, namagang dila o lalamunan", "at": "c5"}]}], "captions": ["Kung may eczema o food allergy si baby,", "o may allergy, eczema, asthma o hay fever sa family,", "kausapin muna si pedia bago simulan.", {"say": "Kapag nagkapantal, /nɐɡˈsuka/, o namaga ang /ˈlabiʔ/ niya,", "show": "Kapag nagkapantal, nagsuka, o namaga ang labi niya,"}, "itigil ang food at pedia agad.", "Hirap huminga o namaga ang dila o lalamunan?", "Emergency agad, dalhin sa ER."]}
+```
+
+#### `algrefs`: the sources: a headline, a checked tag, cards that slide up at their beats with a round egg badge carrying the number; a chip at chipAt. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30, `*teal*` markup. |
+| `checked` | `MM/YYYY`. |
+| `refs` | 1 to 4 of `{"name": up to 18, "sub": up to 22, "at"}`. |
+| `chip` / `chipAt` | Up to 28. |
+
+```json
+{"id": "sources", "type": "algrefs", "headline": "Hindi hula. *Research* 'to.", "checked": "01/2027", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "Food allergies", "at": "c1+0.6"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP at NHS.", "Links nasa description."]}
+```
+
+#### `algcard`: the closing teal card; under it dad (man) holds the whole baby girl (bow) beside a high chair with a little bowl on its tray; hearts float up. (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 of `{"text": up to 52, "at"}`, `*amber*` markup. |
+
+```json
+{"id": "pedia", "type": "algcard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep254 components -->
+
 <!-- ep251 components -->
 #### `tgtq`: the belief hook: a tag, the belief as a question; a noon scene: a window with a sun whose four ray groups light up one by one and a wall clock at twelve with a pulsing ring; dad (man) holds the whole baby girl (bow); Lola (a woman, grey bun, glasses) beside them, her "tirik ang araw!" bubble pops at lolaAt; two parasol-topped MYTH / FACT labels drop in at optsAt. Never shows the verdict. (Dad Lessons)
 

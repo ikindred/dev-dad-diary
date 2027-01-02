@@ -1968,6 +1968,23 @@ SOUND_MOTIONS = {
     "layorefs": [],
     # layocard: hearts float up from 1.2 s, every 1.6 s (BUILD.layocard)
     "layocard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #54 (ep254, Myth or fact? huwag munang bigyan ng itlog at mani, baka magka-allergy): algq, algwhy, algcheck, algday, algstamp, algdo, algtier, algrefs, algcard ----
+    # algq: the egg and the peanut butter jar drop onto the tray at 0.6 s and 1.1 s (BUILD.algq); the ring pulses and the labels sway: idle loops
+    "algq": [M("drop", "food", lambda s, L: [(0.6 + k * 0.5,) * 2 for k in range(2)])],
+    # algwhy: panel 2: four calendar months get crossed off, 0.35 s apart, from the row's beat (BUILD.algwhy); the page flip, shield and "?": idle loops
+    "algwhy": [M("drop", "cross", lambda s, L: [(a + k * 0.35,) * 2 for a in _item_ats(s, L, "rows", 0.8, 0.6)[1:2] for k in range(4)])],
+    # algcheck: the spoon slides along the timeline from 0.6 s to 1.6 s and the check pops at 1.6 s (BUILD.algcheck); the warning sign pulses: idle loop
+    "algcheck": [M("draw", "spoon", lambda s, L: (0.6, min(L, 1.6))), M("drop", "check", lambda s, L: [(1.6, 1.6)])],
+    # algday: each strip's day boxes pop in 0.12 s apart from 0.2 s after the strip's beat (BUILD.algday)
+    "algday": [M("drop", "slots", lambda s, L: [(a + 0.2 + k * 0.12,) * 2 for a, st in zip(_item_ats(s, L, "strips", 0.6, 0.6), s["strips"]) for k in range(len(st["slots"]))])],
+    # algstamp: the MYTH / FACT bibs flap in turn every 0.5 s until the stamp (BUILD.algstamp)
+    "algstamp": [M("timer", "tags", lambda s, L: _loop(0.5, num(s, "stampAt", L * 0.5) - 0.3, 0.5))],
+    # algdo: the whole peanut drops at boomAt - 0.3 s and the "choking!" tag pops at boomAt (BUILD.algdo); the row icons bob, the red cross pulses: idle loops
+    "algdo": [M("drop", "peanut", lambda s, L: [(num(s, "boomAt", L * 0.85) - 0.3,) * 2, (num(s, "boomAt", L * 0.85),) * 2])],
+    "algtier": [],
+    "algrefs": [],
+    # algcard: hearts float up from 1.2 s, every 1.6 s (BUILD.algcard)
+    "algcard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
     # ---- Dad Lesson #51 (ep251, Myth or fact? huwag ilabas si baby sa tanghaling tapat): tgtq, tgtwhy, tgtcheck, tgthours, tgtstamp, tgtdo, tgttier, tgtrefs, tgtcard ----
     # tgtq: the sun's four ray groups pop in at 0.5 s, 0.35 s apart (BUILD.tgtq); the clock ring pulses and the labels sway: idle loops
     "tgtq": [M("drop", "rays", lambda s, L: [(0.5 + k * 0.35,) * 2 for k in range(4)])],

@@ -55,6 +55,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "dilaq", "dilapov", "dilavs", "dilawipe", "dilawhy", "dilamom", "dilatiers", "dilarefs", "dilacard",
                "tbiq", "tbiwhy", "tbicheck", "tbivs", "tbistamp", "tbido", "tbitier", "tbirefs", "tbicard",
                "tgtq", "tgtwhy", "tgtcheck", "tgthours", "tgtstamp", "tgtdo", "tgttier", "tgtrefs", "tgtcard",
+               "algq", "algwhy", "algcheck", "algday", "algstamp", "algdo", "algtier", "algrefs", "algcard",
                "lmgq", "lmgwhy", "lmgcheck", "lmgfeel", "lmgstamp", "lmgdo", "lmgtier", "lmgrefs", "lmgcard",
                "skgq", "skgwhy", "skgcheck", "skgage", "skgstamp", "skgdo", "skgtier", "skgrefs", "skgcard",
                "sakq", "sakwhy", "sakcheck", "sakshield", "sakstamp", "sakdo", "saktier", "sakrefs", "sakcard",
@@ -434,6 +435,15 @@ REQUIRED = {
     "tgttier": ["groups"],
     "tgtrefs": ["refs", "checked"],
     "tgtcard": ["tag", "lines"],
+    "algq": ["ask"],
+    "algwhy": ["rows"],
+    "algcheck": ["rows"],
+    "algday": ["strips", "times"],
+    "algstamp": ["ask", "verdict"],
+    "algdo": ["rows"],
+    "algtier": ["groups"],
+    "algrefs": ["refs", "checked"],
+    "algcard": ["tag", "lines"],
     "lmgq": ["ask"],
     "lmgwhy": ["rows"],
     "lmgcheck": ["rows"],
@@ -1346,6 +1356,15 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "tgttier.title": 22, "tgttier.groups": (1, 2), "tgttier.label": 22, "tgttier.rows": (1, 3), "tgttier.text": 40, "tgttier.src": 40,
     "tgtrefs.headline": 30, "tgtrefs.refs": (1, 4), "tgtrefs.name": 18, "tgtrefs.sub": 22, "tgtrefs.chip": 28,
     "tgtcard.tag": 20, "tgtcard.lines": (1, 3), "tgtcard.line": 52,
+    "algq.tag": 22, "algq.ask": 30,
+    "algwhy.title": 24, "algwhy.rows": (2, 2), "algwhy.text": 22, "algwhy.note": 30,
+    "algcheck.title": 24, "algcheck.rows": (1, 3), "algcheck.text": 32, "algcheck.src": 12, "algcheck.blank": 20,
+    "algday.title": 24, "algday.strips": (2, 2), "algday.label": 16, "algday.note": 24, "algday.tag": 22, "algday.closing": 40,
+    "algstamp.ask": 30, "algstamp.label": 44, "algstamp.src": 40,
+    "algdo.title": 22, "algdo.rows": (1, 3), "algdo.text": 34, "algdo.src": 40,
+    "algtier.title": 22, "algtier.groups": (1, 3), "algtier.label": 22, "algtier.rows": (1, 3), "algtier.text": 40, "algtier.src": 40,
+    "algrefs.headline": 30, "algrefs.refs": (1, 4), "algrefs.name": 18, "algrefs.sub": 22, "algrefs.chip": 28,
+    "algcard.tag": 20, "algcard.lines": (1, 3), "algcard.line": 52,
     "lmgq.tag": 22, "lmgq.ask": 28,
     "lmgwhy.title": 24, "lmgwhy.rows": (2, 2), "lmgwhy.text": 22, "lmgwhy.note": 30,
     "lmgcheck.title": 24, "lmgcheck.rows": (1, 3), "lmgcheck.text": 30, "lmgcheck.src": 12, "lmgcheck.blank": 20,
@@ -7535,6 +7554,96 @@ def check_dilacard(scene, c):
     _items(scene, c, "lines", LIMITS["dilacard.lines"], LIMITS["dilacard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #54 (ep254, Myth or fact? huwag munang bigyan ng itlog at mani, baka magka-allergy): algq, algwhy, algcheck, algday, algstamp, algdo, algtier, algrefs, algcard ----------
+ALGDO_ICONS = ("egg", "pb", "nowhole")
+ALGDAY_FOODS = ("egg", "nut", "fish", "milk", "wheat")
+ALGTIER_ICONS = ("eczema", "hives", "breath")
+
+
+def check_algq(scene, c):
+    """The belief hook: a tag, the belief as a question; a kitchen scene: the whole baby girl (bow) in a high chair, an egg and a peanut jar pop onto her tray one by one under a pulsing question ring; dad (man) stands by; Lola (a woman, grey bun, glasses) beside them, her "baka ma-allergy!" bubble pops at lolaAt; two bib-shaped MYTH / FACT labels drop in at optsAt. Never shows the verdict."""
+    _ka_texts(scene, c, "algq", ("tag",))
+    c.text(scene, "ask", "", LIMITS["algq.ask"])
+
+
+def check_algwhy(scene, c):
+    """Why people say it: two panels at their beats (Lola (woman) holding an old "payo noon" notebook whose page flips as an idle loop; an egg and a peanut jar behind a pulsing shield while a wall calendar sheds pages one by one); a note at noteAt."""
+    _ka_texts(scene, c, "algwhy", ("title", "note"))
+    _tq_rows(scene, c, "rows", "algwhy")
+
+
+def check_algcheck(scene, c):
+    """What the sources say: a month timeline (0, 6, 12 months) where a baby spoon slides to 6 and a green check pops, a dashed amber "late" zone past 12 with a pulsing warning sign; labels with leader lines; rows with a source chip; an empty verdict box at blankAt."""
+    _ka_texts(scene, c, "algcheck", ("title", "blank"))
+    _tq_rows(scene, c, "rows", "algcheck", src=True)
+
+
+def check_algday(scene, c):
+    """How to start: a key tag; `times` (4 to 8 short day labels); two strips, each a card with a label, one box per day (`slots`: a food icon (egg, nut, fish, milk, wheat) for a new-food day, or 0 for a wait day with a little hourglass) that pop in one by one from the strip's beat, and a note; a closing note at noteAt."""
+    _ka_texts(scene, c, "algday", ("title", "tag"))
+    c.text(scene, "note", "", LIMITS["algday.closing"], required=False)
+    times = scene.get("times")
+    if not (isinstance(times, list) and 4 <= len(times) <= 8 and all(isinstance(x, str) and 0 < len(x) <= 6 for x in times)):
+        c.error("times", 'must be 4 to 8 short day labels (up to 6 characters), like ["Day 1", "Day 2", "Day 3", "Day 4"]')
+        times = None
+    for i, it in enumerate(c.entries(scene, "strips", "", LIMITS["algday.strips"])):
+        if not isinstance(it, dict):
+            c.error(f"strips[{i}]", 'must be an object like {"label": "Isa-isa muna", "slots": ["egg", 0, "nut", 0], "note": "...", "at": "c0"}')
+            continue
+        c.text(it, "label", f"strips[{i}].", LIMITS["algday.label"])
+        c.text(it, "note", f"strips[{i}].", LIMITS["algday.note"], required=False)
+        d = it.get("slots")
+        if not (isinstance(d, list) and all(x == 0 or x in ALGDAY_FOODS for x in d) and times and len(d) == len(times)):
+            c.error(f"strips[{i}].slots", f"must be one entry per day label: a food ({', '.join(ALGDAY_FOODS)}) or 0 (a wait day)")
+
+
+def check_algstamp(scene, c):
+    """The verdict: two bibs labelled MYTH and FACT hang from a clothesline with clothespins and flap in turn every 0.5 s until stampAt, then drop away and a round stamp lands; a label at labelAt and a source line."""
+    c.text(scene, "ask", "", LIMITS["algstamp.ask"])
+    if scene["verdict"] not in ("MYTH", "FACT"):
+        c.error("verdict", 'must be "MYTH" or "FACT"')
+    _ka_texts(scene, c, "algstamp", ("label", "src"))
+
+
+def check_algdo(scene, c):
+    """How to prepare: dad (man) holds the whole baby girl (bow) beside a little table with a bowl; at boomAt a whole peanut drops beside the bowl, a red "choking!" tag pops and the peanut shakes; rows with moving icons (egg: a cooked egg half, pb: a peanut butter jar with a spoon, nowhole: a whole peanut with a pulsing red cross) and a source line."""
+    _ka_texts(scene, c, "algdo", ("title", "src"))
+    _tq_rows(scene, c, "rows", "algdo", icons=ALGDO_ICONS)
+
+
+def check_algtier(scene, c):
+    """When to get help: one to three cards (a teal striped band for talking to the pedia first, an amber one for stop and pedia right away, a red one for emergency), each with a mono label and rows at their beats with a round badge whose icon moves (eczema: a baby face with dry patches, hives: a baby face with red bumps, breath: a baby face with a red throat ring) and a source line per card."""
+    _ka_texts(scene, c, "algtier", ("title",))
+    for g, grp in enumerate(c.entries(scene, "groups", "", LIMITS["algtier.groups"])):
+        if not isinstance(grp, dict):
+            c.error(f"groups[{g}]", 'must be an object like {"label": "PEDIA AGAD", "tone": "red", "rows": [...]}')
+            continue
+        c.text(grp, "label", f"groups[{g}].", LIMITS["algtier.label"])
+        c.text(grp, "src", f"groups[{g}].", LIMITS["algtier.src"], required=False)
+        if grp.get("tone") not in (None, "red", "teal", "amber"):
+            c.error(f"groups[{g}].tone", "must be red, amber or teal")
+        _tq_rows(grp, c, "rows", "algtier", icons=ALGTIER_ICONS)
+
+
+def check_algrefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide up at their beats with a round egg badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "algrefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["algrefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["algrefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["algrefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_algcard(scene, c):
+    """The closing teal card; under it dad (man) holds the whole baby girl (bow) beside a high chair with a little bowl on its tray; hearts float up."""
+    c.text(scene, "tag", "", LIMITS["algcard.tag"])
+    _items(scene, c, "lines", LIMITS["algcard.lines"], LIMITS["algcard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #51 (ep251, Myth or fact? huwag ilabas si baby sa tanghaling tapat): tgtq, tgtwhy, tgtcheck, tgthours, tgtstamp, tgtdo, tgttier, tgtrefs, tgtcard ----------
 TGTDO_ICONS = ("shade", "hat", "noblanket")
 TGTTIER_ICONS = ("cream", "burn", "severe", "faint")
@@ -9936,6 +10045,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "andq": check_andq, "walkwhy": check_walkwhy, "walkcheck": check_walkcheck, "walkhazard": check_walkhazard, "walkstamp": check_walkstamp, "walkswap": check_walkswap, "walktier": check_walktier, "wheelrefs": check_wheelrefs, "walkcard": check_walkcard,
           "tbiq": check_tbiq, "tbiwhy": check_tbiwhy, "tbicheck": check_tbicheck, "tbivs": check_tbivs, "tbistamp": check_tbistamp, "tbido": check_tbido, "tbitier": check_tbitier, "tbirefs": check_tbirefs, "tbicard": check_tbicard,
           "tgtq": check_tgtq, "tgtwhy": check_tgtwhy, "tgtcheck": check_tgtcheck, "tgthours": check_tgthours, "tgtstamp": check_tgtstamp, "tgtdo": check_tgtdo, "tgttier": check_tgttier, "tgtrefs": check_tgtrefs, "tgtcard": check_tgtcard,
+          "algq": check_algq, "algwhy": check_algwhy, "algcheck": check_algcheck, "algday": check_algday, "algstamp": check_algstamp, "algdo": check_algdo, "algtier": check_algtier, "algrefs": check_algrefs, "algcard": check_algcard,
           "lmgq": check_lmgq, "lmgwhy": check_lmgwhy, "lmgcheck": check_lmgcheck, "lmgfeel": check_lmgfeel, "lmgstamp": check_lmgstamp, "lmgdo": check_lmgdo, "lmgtier": check_lmgtier, "lmgrefs": check_lmgrefs, "lmgcard": check_lmgcard,
           "skgq": check_skgq, "skgwhy": check_skgwhy, "skgcheck": check_skgcheck, "skgage": check_skgage, "skgstamp": check_skgstamp, "skgdo": check_skgdo, "skgtier": check_skgtier, "skgrefs": check_skgrefs, "skgcard": check_skgcard,
           "sakq": check_sakq, "sakwhy": check_sakwhy, "sakcheck": check_sakcheck, "sakshield": check_sakshield, "sakstamp": check_sakstamp, "sakdo": check_sakdo, "saktier": check_saktier, "sakrefs": check_sakrefs, "sakcard": check_sakcard,
