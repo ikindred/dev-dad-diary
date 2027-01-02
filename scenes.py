@@ -111,6 +111,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "lskq", "lskset", "lsktalk", "lskdoc", "lsktips",
                "inbq", "inblink", "inbask", "inbsend", "inbtips",
                "acdq", "acdadd", "acdask", "acdstep", "acdtips",
+               "ulmq", "ulmset", "ulmask", "ulmtool", "ulmtips",
                "soloclick", "talkwave", "sheetsnap", "calslide", "circlehint", "holdup", "usagejar",
                "triblame", "tapgrid", "triphone"]
 MAX_SCENES = 16  # the progress bar has one segment per scene; 16 still reads at 1080 wide
@@ -838,6 +839,11 @@ REQUIRED = {
     "acdask": ["lines", "lessons"],
     "acdstep": ["turns"],
     "acdtips": ["head", "tips"],
+    "ulmq": ["head", "rows", "result"],
+    "ulmset": ["name"],
+    "ulmask": ["lines", "rows"],
+    "ulmtool": ["items", "ok"],
+    "ulmtips": ["head", "tips"],
     "gcdlink": ["steps", "app"],
     "gcdask": ["lines", "plan"],
     "gcdadd": ["ask", "events"],
@@ -1022,6 +1028,11 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "acdask.lines": (1, 6), "acdask.line": 30, "acdask.title": 24, "acdask.tag": 10, "acdask.lessons": (2, 3), "acdask.lesson": 24, "acdask.link": 26,
     "acdstep.prog": (1, 2), "acdstep.progItem": 14, "acdstep.turns": (3, 5), "acdstep.text": 34, "acdstep.tag": 10, "acdstep.link": 26, "acdstep.linkSub": 30,
     "acdtips.head": 24, "acdtips.tips": (3, 3), "acdtips.icon": 4, "acdtips.big": 12, "acdtips.sub": 28, "acdtips.warn": 44,
+    "ulmq.head": 30, "ulmq.box": 22, "ulmq.tag": 10, "ulmq.rows": (2, 3), "ulmq.row": 20, "ulmq.result": 24, "ulmq.chip": 16, "ulmq.stamp": 18,
+    "ulmset.url": 28, "ulmset.sect": 20, "ulmset.name": 22, "ulmset.sub": 30, "ulmset.chips": (0, 3), "ulmset.chip": 18,
+    "ulmask.lines": (1, 6), "ulmask.line": 30, "ulmask.title": 20, "ulmask.tag": 10, "ulmask.rows": (2, 4), "ulmask.row": 12, "ulmask.note": 30,
+    "ulmtool.title": 20, "ulmtool.tag": 10, "ulmtool.items": (3, 6), "ulmtool.item": 10, "ulmtool.okHead": 16, "ulmtool.ok": (1, 3), "ulmtool.okItem": 22, "ulmtool.buyHead": 16, "ulmtool.buy": (0, 2), "ulmtool.buyItem": 22,
+    "ulmtips.head": 24, "ulmtips.tips": (3, 3), "ulmtips.icon": 4, "ulmtips.big": 12, "ulmtips.sub": 24, "ulmtips.warn": 44,
     "gcdq.head": 30, "gcdq.day": 16, "gcdq.tag": 16, "gcdq.people": (2, 2), "gcdq.person": 8, "gcdq.meets": (0, 3), "gcdq.meet": 14, "gcdq.blocks": (2, 6), "gcdq.stamp": 18,
     "gcdlink.url": 26, "gcdlink.steps": (3, 3), "gcdlink.step": 30, "gcdlink.app": 20, "gcdlink.chips": (0, 3), "gcdlink.chip": 26,
     "gcdask.lines": (1, 5), "gcdask.line": 44, "gcdask.planHead": 24, "gcdask.plan": (2, 5), "gcdask.time": 12, "gcdask.note": 22, "gcdask.people": (2, 2), "gcdask.person": 8,
@@ -5764,6 +5775,69 @@ def check_bshtips(scene, c):
     c.text(scene, "warn", "", LIMITS["bshtips.warn"], required=False)
 
 
+# ---------- AI Dad Hack #46 (ep146, "Ano'ng ulam bukas?": Claude makes a small ref-check ulam tool as an artifact on the Free plan): ulmq, ulmset, ulmask, ulmtool, ulmtips ----------
+def check_ulmq(scene, c):
+    """The question hook with the result on screen: the head question; a phone-app card (box, tag) with a pan header
+    whose ingredient buttons (rows) slide in; from markAt each button fills teal and gets its check in turn, 0.3 s
+    apart; the result banner (result) pops 0.2 s after the last; an optional chip (chip) and stamp (stamp, stampAt)."""
+    c.text(scene, "head", "", LIMITS["ulmq.head"])
+    c.text(scene, "box", "", LIMITS["ulmq.box"], required=False)
+    c.text(scene, "tag", "", LIMITS["ulmq.tag"], required=False)
+    _line_items(c, scene, "rows", LIMITS["ulmq.rows"], LIMITS["ulmq.row"])
+    c.text(scene, "result", "", LIMITS["ulmq.result"])
+    c.text(scene, "chip", "", LIMITS["ulmq.chip"], required=False)
+    c.text(scene, "stamp", "", LIMITS["ulmq.stamp"], required=False)
+
+
+def check_ulmset(scene, c):
+    """The one setting: a settings card (url) with a section title (sect) and one setting row (name, sub) whose switch
+    the finger flips on at onAt; chips pop after it (chips)."""
+    c.text(scene, "url", "", LIMITS["ulmset.url"], required=False)
+    c.text(scene, "sect", "", LIMITS["ulmset.sect"], required=False)
+    c.text(scene, "name", "", LIMITS["ulmset.name"])
+    c.text(scene, "sub", "", LIMITS["ulmset.sub"], required=False)
+    if "chips" in scene:
+        _line_items(c, scene, "chips", LIMITS["ulmset.chips"], LIMITS["ulmset.chip"])
+
+
+def check_ulmask(scene, c):
+    """The prompt and the artifact: a composer whose prompt lines (lines) type in turn and send; at artAt an artifact
+    panel (title, tag) slides in from the right with a mini app whose buttons (rows) pop in a grid; an optional note
+    strip (note) at noteAt."""
+    _line_items(c, scene, "lines", LIMITS["ulmask.lines"], LIMITS["ulmask.line"])
+    c.text(scene, "title", "", LIMITS["ulmask.title"], required=False)
+    c.text(scene, "tag", "", LIMITS["ulmask.tag"], required=False)
+    _line_items(c, scene, "rows", LIMITS["ulmask.rows"], LIMITS["ulmask.row"])
+    c.text(scene, "note", "", LIMITS["ulmask.note"], required=False)
+
+
+def check_ulmtool(scene, c):
+    """Using the tool: a phone frame (title, tag) with a grid of ingredient buttons (items) the finger taps in turn;
+    at resAt the result panel lists what you can cook (okHead, ok) and what to buy (buyHead, buy)."""
+    c.text(scene, "title", "", LIMITS["ulmtool.title"], required=False)
+    c.text(scene, "tag", "", LIMITS["ulmtool.tag"], required=False)
+    _line_items(c, scene, "items", LIMITS["ulmtool.items"], LIMITS["ulmtool.item"])
+    c.text(scene, "okHead", "", LIMITS["ulmtool.okHead"], required=False)
+    _line_items(c, scene, "ok", LIMITS["ulmtool.ok"], LIMITS["ulmtool.okItem"])
+    c.text(scene, "buyHead", "", LIMITS["ulmtool.buyHead"], required=False)
+    if "buy" in scene:
+        _line_items(c, scene, "buy", LIMITS["ulmtool.buy"], LIMITS["ulmtool.buyItem"])
+
+
+def check_ulmtips(scene, c):
+    """Three reminders on a fridge door: the head; exactly three notes (tips: {"icon", "big", "sub", "at"}) that drop
+    onto the door, each pinned by a round magnet; an optional amber warning strip (warn, warnAt)."""
+    c.text(scene, "head", "", LIMITS["ulmtips.head"])
+    for i, item in enumerate(c.entries(scene, "tips", "", LIMITS["ulmtips.tips"])):
+        if not isinstance(item, dict):
+            c.error(f"tips[{i}]", 'must be an object like {"icon": "🧊", "big": "Thaw sa ref", "sub": "..."}')
+            continue
+        c.text(item, "icon", f"tips[{i}].", LIMITS["ulmtips.icon"])
+        c.text(item, "big", f"tips[{i}].", LIMITS["ulmtips.big"])
+        c.text(item, "sub", f"tips[{i}].", LIMITS["ulmtips.sub"], required=False)
+    c.text(scene, "warn", "", LIMITS["ulmtips.warn"], required=False)
+
+
 # ---------- AI Dad Hack #45 (ep145, a free night class: the Claude Academy plugin teaches one lesson a part at a time in the Claude app): acdq, acdadd, acdask, acdstep, acdtips ----------
 ACD_WHO = ("claude", "me")
 
@@ -10117,6 +10191,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "lskq": check_lskq, "lskset": check_lskset, "lsktalk": check_lsktalk, "lskdoc": check_lskdoc, "lsktips": check_lsktips,
           "inbq": check_inbq, "inblink": check_inblink, "inbask": check_inbask, "inbsend": check_inbsend, "inbtips": check_inbtips,
           "acdq": check_acdq, "acdadd": check_acdadd, "acdask": check_acdask, "acdstep": check_acdstep, "acdtips": check_acdtips,
+          "ulmq": check_ulmq, "ulmset": check_ulmset, "ulmask": check_ulmask, "ulmtool": check_ulmtool, "ulmtips": check_ulmtips,
           "gcdq": check_gcdq, "gcdlink": check_gcdlink, "gcdask": check_gcdask, "gcdadd": check_gcdadd, "gcdtips": check_gcdtips,
           "askloop": check_askloop, "nlinkset": check_nlinkset, "famprompt": check_famprompt, "pagebuild": check_pagebuild, "shareedit": check_shareedit,
           "soloclick": check_soloclick, "talkwave": check_talkwave, "sheetsnap": check_sheetsnap, "calslide": check_calslide,

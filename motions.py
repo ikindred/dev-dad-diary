@@ -172,6 +172,11 @@ def _lskdoc_typing(s, L):
     return out + _lsk_seq(last + 0.3, items(s, "lines"), L - 1)
 
 
+def _ulmask_typing(s, L):
+    """ulmask: each prompt line types at its beat (itemAt 0.5, 0.45; min(1.6, 0.045 * length) s)."""
+    return [(a, a + min(1.6, 0.045 * len(text_of(x))), len(text_of(x))) for a, x in zip(_item_ats(s, L, "lines", 0.5, 0.45), items(s, "lines"))]
+
+
 def _acdq_fill(s, L):
     """acdq: the progress bar fills from markAt (L * 0.45, at most L - 0.4 - 0.4 * rows) for 0.4 s per row."""
     n = len(items(s, "rows"))
@@ -1376,6 +1381,17 @@ SOUND_MOTIONS = {
     # listAt + 0.8, at most L - 0.9; 0.5 s)
     "pjcarry": [M("drop", "page", lambda s, L: (max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))),
                                                 max(num(s, "listAt", L * 0.4) + 0.8, min(L - 0.9, num(s, "dropAt", L * 0.65))) + 0.5))],
+    # ---- ep146 ("Ano'ng ulam bukas?": a ref-check ulam tool as an artifact on the Free plan): ulmq, ulmset, ulmask, ulmtool, ulmtips ----
+    # ulmq: the buttons slide in, fill and check at beats; the result banner and stamp are beats (no continuous motion)
+    "ulmq": [],
+    # ulmset: the switch flip and the chips are beats (no continuous motion)
+    "ulmset": [],
+    # ulmask: each prompt line types at its beat (itemAt 0.5, 0.45); the artifact panel, its buttons and the note are beats
+    "ulmask": [M("typing", "lines", _ulmask_typing)],
+    # ulmtool: the taps and the result rows are beats (no continuous motion)
+    "ulmtool": [],
+    # ulmtips: the notes, their magnets and the warning strip are beats (entrances)
+    "ulmtips": [],
     # ---- ep145 (a free night class: the Claude Academy plugin teaches one lesson a part at a time in the Claude app): acdq, acdadd, acdask, acdstep, acdtips ----
     # acdq: the rows slide in and the checks fill at beats; the progress bar under them fills from markAt
     "acdq": [M("fill", "bar", _acdq_fill)],

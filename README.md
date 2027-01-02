@@ -608,6 +608,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep143 (#43, Lola's stories for Kyra: voice mode in Tagalog interviews Lola, then a Claude Doc with a tab per story) | `lskq`, `lskset`, `lsktalk`, `lskdoc`, `lsktips` |
 | ep144 (#44, year-end client inbox: the Gmail connector finds unreplied client emails, replies sent only after Allow once) | `inbq`, `inblink`, `inbask`, `inbsend`, `inbtips` |
 | ep145 (#45, a free night class: the Claude Academy plugin teaches one lesson a part at a time in the Claude app) | `acdq`, `acdadd`, `acdask`, `acdstep`, `acdtips` |
+| ep146 (#46, "Ano'ng ulam bukas?": Claude makes a small ref-check ulam tool as an artifact on claude.ai, Free plan) | `ulmq`, `ulmset`, `ulmask`, `ulmtool`, `ulmtips` |
 | (unused: ep117's held first draft, calm the 11 PM text) | `hotdraft`, `sinkstack`, `pastecalm`, `tonedial` |
 | ep201 (Dad Lesson #1, lungad vs suka) | `askcard`, `shirtspot`, `splitflow`, `facegrid`, `flagstack`, `refcard`, `pediacard` |
 | ep202 (Dad Lesson #2, colic) | `checkcry`, `duskroom`, `ruleof3`, `cuebaby`, `monthpath`, `soothekit`, `breakcard`, `alertladder`, `shelfrefs`, `heartnote` |
@@ -3622,6 +3623,80 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```json
 {"id": "tips", "type": "acdtips", "head": "Tatlong *paalala*", "tips": [{"icon": "🔤", "big": "English", "sub": "ang content"},
  {"icon": "📊", "big": "Usage", "sub": "counted ang tanong"}, {"icon": "🎓", "big": "Certificate", "sub": "sa site"}], "captions": ["Tips.", "More."]}
+```
+
+#### `ulmq`: the question hook with the result on screen; a phone-app card whose ingredient buttons slide in, then each fills teal and gets its check, a result banner, a chip, a stamp
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Up to 30 characters (`*teal*`). |
+| `box`, `tag` | The card's pan header, up to 22 (default "Ulam bukas?"); an optional tag, up to 10. |
+| `rows` | 2 to 3 ingredient buttons up to 20 (itemAt 0.4, 0.2). |
+| `markAt` | The buttons fill and check one after another, 0.3 s apart, from `markAt` (1.2). |
+| `result` | The result banner, up to 24, 0.2 s after the last check. |
+| `chip` | Optional chip, up to 16, 0.3 s after the banner. |
+| `stamp`, `stampAt` | Optional stamp, up to 18 (L × 0.8). |
+
+```json
+{"id": "hook", "type": "ulmq", "head": "Ano'ng *ulam bukas?*", "rows": ["🍗 Manok", "🫛 Sitaw", "🥚 Itlog"],
+ "result": "🍳 Kaya: Adobong manok", "stamp": "FREE PLAN ✓", "captions": ["The question.", "The fix."]}
+```
+
+#### `ulmset`: the one setting; a settings card with one row whose switch the finger flips on, chips pop
+
+| Field | Meaning |
+| --- | --- |
+| `url` | The browser bar, up to 28 (default "claude.ai › Settings"). |
+| `sect` | The section title, up to 20 (default "Capabilities"). |
+| `name`, `sub` | The setting's name, up to 22, and its line, up to 30. |
+| `onAt` | The finger flips the switch at `onAt` (L × 0.5, at least 0.8). |
+| `chips` | 0 to 3 chips up to 18 (on + 0.6, 0.5 s apart, or their own `at`). |
+
+```json
+{"id": "set", "type": "ulmset", "name": "Create and edit files", "sub": "para makagawa ng artifact",
+ "chips": ["Free plan ✓", "Phone browser ✓"], "captions": ["Open settings.", "Turn it on."]}
+```
+
+#### `ulmask`: the prompt, then the artifact; a composer types and sends, an artifact panel slides in with a mini app whose buttons pop in a grid, a note strip
+
+| Field | Meaning |
+| --- | --- |
+| `lines` | 1 to 6 prompt lines up to 30 (itemAt 0.5, 0.45; keys); send pops 0.3 s after the last. |
+| `artAt`, `title`, `tag` | The artifact panel replaces the composer at `artAt` (send + 0.8); its title, up to 20 (default "Ulam bukas?"); an optional tag, up to 10. |
+| `rows` | 2 to 4 app buttons up to 12 (artAt + 0.5, 0.35 s apart), two columns. |
+| `note`, `noteAt` | Optional note strip, up to 30 (after the last button + 0.5). |
+
+```json
+{"id": "ask", "type": "ulmask", "lines": ["Make me a small tool:", "I tap what's in our ref."], "rows": ["🍗 Manok", "🫛 Sitaw"],
+ "note": "Bumubukas sa tabi ng chat", "captions": ["The prompt.", "The artifact."]}
+```
+
+#### `ulmtool`: using the tool; a phone frame whose ingredient buttons the finger taps in turn, then a result panel with what you can cook and what to buy
+
+| Field | Meaning |
+| --- | --- |
+| `title`, `tag` | The app header, up to 20 (default "Ulam bukas?"); an optional tag, up to 10. |
+| `items` | 3 to 6 ingredient buttons up to 10, three columns, each tapped at its beat (itemAt 0.6, 0.35). |
+| `resAt` | The result panel rises at `resAt` (after the last tap + 0.6). |
+| `okHead`, `ok` | The "can cook" head, up to 16 (default "Kaya bukas"), and 1 to 3 rows up to 22, 0.35 s apart. |
+| `buyHead`, `buy` | The "to buy" head, up to 16 (default "Bibilhin"), and 0 to 2 rows up to 22. |
+
+```json
+{"id": "tool", "type": "ulmtool", "items": ["🍗 Manok", "🫛 Sitaw", "🥚 Itlog"], "ok": ["Adobong manok"], "buy": ["Bawang"],
+ "captions": ["Tap.", "Result."]}
+```
+
+#### `ulmtips`: three notes that drop onto a fridge door, each pinned by a round magnet, an amber warning strip
+
+| Field | Meaning |
+| --- | --- |
+| `head` | Up to 24 characters (`*teal*`). |
+| `tips` | Exactly 3 `{"icon": up to 4, "big": up to 12, "sub": up to 24, "at"}` (itemAt 0.5, 0.6). |
+| `warn`, `warnAt` | Optional amber strip, up to 44 (L × 0.8). |
+
+```json
+{"id": "tips", "type": "ulmtips", "head": "Tatlong *paalala*", "tips": [{"icon": "🧊", "big": "Thaw sa ref", "sub": "hindi sa counter"},
+ {"icon": "🔁", "big": "Balikan", "sub": "claude.ai/artifacts"}, {"icon": "🆓", "big": "Free plan", "sub": "walang save"}], "captions": ["Tips.", "More."]}
 ```
 
 #### `inbq`: the question hook with the result on screen; an inbox card whose client rows slide in with unread dots, then each gets a green reply mark, a stamp

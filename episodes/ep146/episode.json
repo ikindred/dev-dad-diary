@@ -1,0 +1,549 @@
+{
+  "number": 146,
+  "title": "AI Dad Hack #46: Ano'ng ulam bukas? Pinagawa ko kay Claude ng sariling ulam tool, Free plan",
+  "series": "adh",
+  "seriesNumber": 46,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Ano'ng *ulam bukas?*",
+    "note": "Claude artifact, Free plan"
+  },
+  "caption": "Pagod ka na, tanong pa ni misis: ano'ng ulam bukas? Pinagawa ko kay Claude ng maliit na ulam tool sa claude.ai: i-tap ang nasa ref, lalabas ang kayang lutuin at ang bibilhin. Free plan, pwede sa phone browser.\n\nPrompt:\n\"Make a tool: I tap what's in our ref, it shows which of our ulam I can cook tomorrow and what to buy. Our ulam: adobo, tinola, sinigang, tortang talong. Big buttons.\"\n\n#devdaddiaryph",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["pop", "hook+0.2", 0.4],
+    ["pop", "hook+0.4", 0.4],
+    ["pop", "hook+0.6", 0.4],
+    ["pop", "hook+0.8", 0.4],
+    ["pop", "hook+1.2", 0.4],
+    ["pop", "hook.c1", 0.4],
+    ["stamp", "hook.c1+2.4", 0.5],
+    ["pop", "hook.c1+2.4", 0.4],
+    ["whoosh", "set-0.15", 0.3],
+    ["pop", "set+0.2", 0.4],
+    ["pop", "set.c1+0.6", 0.4],
+    ["pop", "set.c1+2.2", 0.4],
+    ["pop", "set.c1+2.8", 0.4],
+    ["whoosh", "ask-0.15", 0.3],
+    ["pop", "ask+0.2", 0.4],
+    ["pop", "ask.c0+1", 0.4],
+    ["key", "ask.c0+1.14", 0.45],
+    ["key", "ask.c0+1.23", 0.45],
+    ["key", "ask.c0+1.32", 0.45],
+    ["key", "ask.c0+1.49", 0.45],
+    ["key", "ask.c0+1.59", 0.45],
+    ["key", "ask.c0+1.67", 0.45],
+    ["key", "ask.c0+1.86", 0.45],
+    ["key", "ask.c0+1.95", 0.45],
+    ["key", "ask.c0+2.03", 0.45],
+    ["key", "ask.c0+2.21", 0.45],
+    ["key", "ask.c0+2.31", 0.45],
+    ["key", "ask.c0+2.42", 0.45],
+    ["key", "ask.c0+2.59", 0.45],
+    ["key", "ask.c0+2.69", 0.45],
+    ["key", "ask.c0+2.79", 0.45],
+    ["key", "ask.c0+2.95", 0.45],
+    ["key", "ask.c0+3.05", 0.45],
+    ["pop", "ask.c0+3.2", 0.4],
+    ["key", "ask.c0+3.34", 0.45],
+    ["key", "ask.c0+3.44", 0.45],
+    ["key", "ask.c0+3.53", 0.45],
+    ["key", "ask.c0+3.7", 0.45],
+    ["key", "ask.c0+3.79", 0.45],
+    ["key", "ask.c0+3.87", 0.45],
+    ["key", "ask.c0+4.05", 0.45],
+    ["key", "ask.c0+4.14", 0.45],
+    ["key", "ask.c0+4.24", 0.45],
+    ["key", "ask.c0+4.41", 0.45],
+    ["key", "ask.c0+4.63", 0.45],
+    ["key", "ask.c0+4.7", 0.45],
+    ["key", "ask.c0+4.81", 0.45],
+    ["key", "ask.c0+4.99", 0.45],
+    ["key", "ask.c0+5.06", 0.45],
+    ["key", "ask.c0+5.16", 0.45],
+    ["key", "ask.c0+5.32", 0.45],
+    ["key", "ask.c0+5.53", 0.45],
+    ["key", "ask.c0+5.62", 0.45],
+    ["key", "ask.c0+5.7", 0.45],
+    ["key", "ask.c0+5.9", 0.45],
+    ["key", "ask.c0+5.98", 0.45],
+    ["key", "ask.c0+6.06", 0.45],
+    ["key", "ask.c0+6.26", 0.45],
+    ["key", "ask.c0+6.34", 0.45],
+    ["key", "ask.c0+6.44", 0.45],
+    ["key", "ask.c0+6.65", 0.45],
+    ["key", "ask.c0+6.73", 0.45],
+    ["key", "ask.c0+6.82", 0.45],
+    ["key", "ask.c0+6.99", 0.45],
+    ["key", "ask.c0+7.08", 0.45],
+    ["key", "ask.c0+7.17", 0.45],
+    ["key", "ask.c0+7.35", 0.45],
+    ["key", "ask.c0+7.44", 0.45],
+    ["key", "ask.c0+7.52", 0.45],
+    ["key", "ask.c0+7.71", 0.45],
+    ["pop", "ask.c1", 0.4],
+    ["pop", "ask.c1+1", 0.4],
+    ["ding", "ask.c1+2.4", 0.3],
+    ["whoosh", "tool-0.15", 0.3],
+    ["pop", "tool+0.2", 0.4],
+    ["pop", "tool.c0+1.6", 0.4],
+    ["pop", "tool.c0+2.2", 0.4],
+    ["pop", "tool.c0+2.8", 0.4],
+    ["pop", "tool.c0+3.4", 0.4],
+    ["pop", "tool.c0+3.9", 0.4],
+    ["pop", "tool.c0+4.4", 0.4],
+    ["pop", "tool.c0+5.2", 0.4],
+    ["pop", "tool.c1", 0.4],
+    ["whoosh", "tips-0.15", 0.3],
+    ["pop", "tips+0.2", 0.4],
+    ["pop", "tips.c0+1.6", 0.4],
+    ["pop", "tips.c1+0.3", 0.4],
+    ["pop", "tips.c1+2.6", 0.4],
+    ["pop", "tips.c1+5", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["pop", "cta+0.2", 0.4],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35],
+    ["pop", "cta.c1", 0.4]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "ulmq",
+      "head": "Ano'ng *ulam bukas?*",
+      "box": "Ulam bukas?",
+      "tag": "Sample",
+      "rows": [
+        {
+          "text": "🍗 Manok",
+          "at": 0.4
+        },
+        {
+          "text": "🍆 Talong",
+          "at": 0.6
+        },
+        {
+          "text": "🥚 Itlog",
+          "at": 0.8
+        }
+      ],
+      "markAt": 1.2,
+      "result": "🍳 Kaya: Tortang talong",
+      "stamp": "FREE PLAN ✓",
+      "stampAt": "c1+2.4",
+      "captions": [
+        {
+          "say": "[curious] Pagod ka na, then tanong pa ni misis: ano'ng ulam /ˈbukas/?",
+          "show": "Pagod na, *ano'ng ulam bukas?*"
+        },
+        {
+          "say": "Ito ang sagot ko: isang maliit na ulam tool na ginawa ni Claude. I-tap lang kung ano'ng nasa ref.",
+          "show": "*Ulam tool* na gawa ni Claude"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.4"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.4",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "type": "ulmset",
+      "transition": "fade",
+      "url": "claude.ai › Settings",
+      "sect": "Capabilities",
+      "name": "Create and edit files",
+      "sub": "para makagawa ng artifact",
+      "onAt": "c1+0.6",
+      "chips": [
+        {
+          "text": "Free plan ✓",
+          "at": "c1+2.2"
+        },
+        {
+          "text": "Web, kahit phone ✓",
+          "at": "c1+2.8"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Free plan lang. Sa claude dot ai, pwede sa phone browser, buksan ang Settings, then Capabilities.",
+          "show": "claude.ai › Settings › *Capabilities*"
+        },
+        {
+          "say": "I-on ang Create and edit files. Kailangan 'yan para makagawa si Claude ng artifact.",
+          "show": "I-on: *Create and edit files*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+0.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.2"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1+2.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "ulmask",
+      "transition": "fade",
+      "lines": [
+        {
+          "text": "Make a tool: I tap what's in",
+          "at": "c0+1.0"
+        },
+        {
+          "text": "our ref, it shows which of",
+          "at": "c0+2.1"
+        },
+        {
+          "text": "our ulam I can cook tomorrow",
+          "at": "c0+3.2"
+        },
+        {
+          "text": "and what to buy. Our ulam:",
+          "at": "c0+4.3"
+        },
+        {
+          "text": "adobo, tinola, sinigang,",
+          "at": "c0+5.4"
+        },
+        {
+          "text": "tortang talong. Big buttons.",
+          "at": "c0+6.5"
+        }
+      ],
+      "artAt": "c1",
+      "title": "Ulam bukas?",
+      "tag": "Sample",
+      "rows": [
+        "🍗 Manok",
+        "🍆 Talong",
+        "🥚 Itlog",
+        "🧄 Bawang"
+      ],
+      "note": "Artifact: sa tabi ng chat",
+      "noteAt": "c1+2.4",
+      "captions": [
+        {
+          "say": "Sa bagong chat, i-type ang prompt: tap what's in our ref, show which ulam I can cook tomorrow and what to buy, plus ang mga ulam n'yo.",
+          "show": "Isang prompt + *listahan ng ulam n'yo*"
+        },
+        {
+          "say": "Gagawa si Claude ng artifact: isang maliit na app na bumubukas sa tabi ng chat.",
+          "show": "Artifact: *maliit na app*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+4.5"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c0+4.5",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+1.0"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+1.0",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "tool",
+      "type": "ulmtool",
+      "transition": "fade",
+      "title": "Ulam bukas?",
+      "tag": "Sample",
+      "items": [
+        {
+          "text": "🍗 Manok",
+          "at": "c0+1.6"
+        },
+        {
+          "text": "🍆 Talong",
+          "at": "c0+2.2"
+        },
+        {
+          "text": "🥚 Itlog",
+          "at": "c0+2.8"
+        },
+        {
+          "text": "🧄 Bawang",
+          "at": "c0+3.4"
+        },
+        {
+          "text": "🫙 Toyo",
+          "at": "c0+3.9"
+        },
+        {
+          "text": "🍶 Suka",
+          "at": "c0+4.4"
+        }
+      ],
+      "resAt": "c0+5.2",
+      "ok": [
+        "Adobong manok",
+        "Tortang talong"
+      ],
+      "buy": [
+        "Luya, sayote → tinola",
+        "Sampalok → sinigang"
+      ],
+      "captions": [
+        {
+          "say": "Every night, i-tap mo lang ang nasa ref: manok, talong, itlog. Lalabas ang kayang lutuin, at ang kulang na bibilhin.",
+          "show": "I-tap ang nasa ref → *kaya + bibilhin*"
+        },
+        {
+          "say": "Mali ang sangkap? Sabihin lang kay Claude sa parehong chat: add sampalok sa sinigang. Aayusin niya.",
+          "show": "Mali? *Sabihin kay Claude*, aayusin"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-read.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c0+5.2"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c0+5.2",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-think.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "type": "ulmtips",
+      "transition": "fade",
+      "head": "Tatlong *paalala*",
+      "tips": [
+        {
+          "icon": "🧊",
+          "big": "Thaw sa ref",
+          "sub": "CDC: hindi sa counter",
+          "at": "c0+1.6"
+        },
+        {
+          "icon": "🔁",
+          "big": "Balikan",
+          "sub": "claude.ai/artifacts",
+          "at": "c1+0.3"
+        },
+        {
+          "icon": "🆓",
+          "big": "Free plan",
+          "sub": "walang save, walang link",
+          "at": "c1+2.6"
+        }
+      ],
+      "warn": "I-check ang sangkap bago mamalengke",
+      "warnAt": "c1+5.0",
+      "captions": [
+        {
+          "say": "[thoughtful] Tatlong paalala. Frozen ang manok? Ilipat na sa ref tonight. Sabi ng CDC, huwag i-thaw sa counter.",
+          "show": "Thaw sa ref, *hindi sa counter* (CDC)"
+        },
+        {
+          "say": "Balikan ang app sa claude dot ai slash artifacts. Sa Free, hindi nito maaalala ang taps at walang share link, so screenshot para kay misis.",
+          "show": "Free: *walang save, walang link* → screenshot"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-think.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+0.3"
+        },
+        {
+          "file": "clawd-read.webm",
+          "at": "c1+0.3",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200,
+          "endAt": "c1+2.6"
+        },
+        {
+          "file": "clawd-cheer.webm",
+          "at": "c1+2.6",
+          "place": "char-r",
+          "x": 820,
+          "y": 1215,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "transition": "fade",
+      "cards": [
+        {
+          "tag": "SAVE THIS",
+          "text": "Prompt sa caption 📌"
+        },
+        {
+          "tag": "YOUR TURN",
+          "text": "Comment: ulam n'yo bukas?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Nasa caption ang prompt.",
+          "show": "Nasa caption ang prompt."
+        },
+        {
+          "say": "Comment: ano'ng ulam n'yo /ˈbukas/?",
+          "show": "*Comment: ano'ng ulam n'yo bukas?*"
+        },
+        {
+          "say": "And follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ],
+      "clips": [
+        {
+          "file": "clawd-cheer.webm",
+          "at": 0.2,
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230,
+          "endAt": "c1"
+        },
+        {
+          "file": "clawd-wave.webm",
+          "at": "c1",
+          "place": "char-r",
+          "x": 790,
+          "y": 1250,
+          "w": 230
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2027-01-02",
+    "worksIn": "Claude on the web (claude.ai; a phone's browser works too, the help page names mobile browsers alongside the web and Desktop), Free plan and up. Once: Settings › Capabilities › turn on \"Create and edit files\" (called \"Cloud code execution and file creation\" in the older layout); Claude needs it to create or edit artifacts in chat. Then in a new chat, one prompt asks for a small interactive tool; Claude makes it as an artifact that opens beside the conversation. Change it by asking Claude in the same chat; if it shows an error, tap \"Try fixing with Claude\". Find it again at claude.ai/artifacts (on Free on the web the page is called \"Your library\"; select Artifacts if it has tabs). On Free the artifact can't store data between visits (storing data is Pro and up) and can't be shared by link (Free link sharing is for docs, slides and sheets only), so a screenshot goes to the partner. No coding. Food safety: thaw frozen food in the refrigerator, cold water or microwave, never on the counter (CDC).",
+    "sources": [
+      {
+        "title": "Claude help: What are artifacts and how do I use them? (artifacts on Free, Pro, Max, Ultra, Team, Enterprise; create artifacts in a chat on Free; small interactive tools; Create and edit files in Settings › Capabilities needed to create or edit artifacts in chat; opens beside the conversation; ask Claude to change it; Try fixing with Claude; saved to claude.ai/artifacts, called Your library on Free web; Store data in an artifact: Pro, Max, Ultra, Team, Enterprise only; names mobile browsers alongside Claude on the web and Claude Desktop)",
+        "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+      },
+      {
+        "title": "Claude help: Share artifacts (artifacts start private; Free link sharing only for docs, slides and sheets, account 30+ days; sharing settings only on web or desktop)",
+        "url": "https://support.claude.com/en/articles/9547008-share-artifacts"
+      },
+      {
+        "title": "CDC: Four Steps to Food Safety (thaw frozen food safely in the refrigerator, in cold water, or in the microwave; never thaw food on the counter)",
+        "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+      },
+      {
+        "title": "Claude help: Create and edit files with Claude (code execution and file creation for all users incl. Free; Settings › Capabilities, called Create and edit files in the updated layout)",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "claims": [
+      "Artifacts, including small interactive tools, can be created in a chat on the Free plan.",
+      "Claude needs Create and edit files (Settings › Capabilities) turned on to create or edit artifacts in chat.",
+      "claude.ai (Claude on the web) can be opened in a phone's browser; the artifacts help page names mobile browsers alongside Claude on the web and Claude Desktop.",
+      "The artifact opens beside the chat; you change it by asking Claude in the same chat.",
+      "Artifacts are saved and can be found again at claude.ai/artifacts (Your library › Artifacts on Free web).",
+      "On Free, an artifact can't store data between visits (Pro and up), and can't be shared by link (Free link sharing is for docs, slides and sheets), so a screenshot is the way to show misis.",
+      "CDC: thaw frozen food in the refrigerator, cold water or microwave, never on the counter.",
+      "The tool's buttons, the ulam matched and the items to buy are a labeled Sample, not a claim of accuracy."
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2027-01-02",
+      "result": "CONFIRMED WITH FIXES. A separate agent fetched support 9487310 (artifacts), 9547008 (share artifacts), 12111783 (create and edit files) and the CDC Four Steps page and checked every claim: Free can create artifacts and small interactive tools in chat; Create and edit files in Settings › Capabilities is needed; opens beside the chat, change it by asking; claude.ai/artifacts (Your library on Free web); storing data is Pro and up; Free link sharing only for docs, slides and sheets; CDC thaw rule word for word. Fix applied: the phone-browser claim now rests on the help page's mention of mobile browsers (chip 'Web, kahit phone ✓', narration 'pwede sa phone browser', 'no app or computer needed' removed). Suggestions taken: the 'mali ang sangkap' example is now 'add sampalok sa sinigang' with a sinigang buy row; 'kaya screenshot' is now 'so screenshot' (stress). Script check passed: Taglish question opener, three actionable takeaways, no digits in speech, claude dot ai, /ˈbukas/ correct, comment ask then follow the diary, caption 209 characters plus the exact prompt."
+    }
+  }
+}
