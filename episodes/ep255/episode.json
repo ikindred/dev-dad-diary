@@ -1,0 +1,386 @@
+{
+  "number": 255,
+  "title": "Dad Lesson #55: Tulog sa braso, gising sa crib: paano ang bedtime routine?",
+  "series": "dl",
+  "seriesNumber": 55,
+  "autoPublish": true,
+  "thumbnail": {
+    "headline": "Gising *agad?*",
+    "note": "Dad research · AAP, NHS"
+  },
+  "caption": "Gabi-gabi, sa braso ko lang nakakatulog si Kyra, tapos pagkalapag sa crib, dilat agad ang mata niya. Hinanap ko ang sinasabi ng AAP at NHS tungkol sa bedtime routine, at kung bakit, pag mga four months na siya, mas okay ilapag si baby habang inaantok pa. 💛\n\nDad research 'to, hindi medical advice. Iba-iba ang bawat baby, kaya para sigurado, si pedia ni baby ang tanungin. 💛\n\nSources:\n- AAP HealthyChildren.org, Getting Your Baby to Sleep: https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Getting-Your-Baby-to-Sleep.aspx\n- AAP HealthyChildren.org, Brush, Book, Bed: https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Brush-Book-Bed.aspx\n- NHS, Helping your baby to sleep: https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/\n- Cleveland Clinic, bedtime routine for babies (cross-check): https://health.clevelandclinic.org/bedtime-routine-for-babies",
+  "music": {
+    "file": "music/lofi-bed.mp3",
+    "volume": 0.13,
+    "fadeIn": 0.6,
+    "fadeOut": 1.5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "heleq",
+      "tag": "TANONG",
+      "big": "Gising agad!",
+      "ask": "pagkalapag sa *crib?*",
+      "chip": "May paraan ba?",
+      "chipAt": "c1",
+      "captions": [
+        "Tulog na sa braso mo, pero pagkalapag sa crib, gising agad?",
+        "May paraan ba para mas madali ang bedtime?"
+      ]
+    },
+    {
+      "id": "kyra",
+      "type": "helepov",
+      "name": "Kyra",
+      "twoAt": "c1",
+      "chip": "Dilat agad!",
+      "chipAt": "c1+1",
+      "stop": "Research muna",
+      "stopAt": "c2",
+      "captions": [
+        {
+          "say": "Si Kyra, /ɡaˈbi ɡaˈbi/, sa braso ko lang nakakatulog.",
+          "show": "Si Kyra, gabi-gabi, sa braso ko lang nakakatulog."
+        },
+        "Pagkalapag ko sa crib, dilat agad ang mata niya.",
+        "Kaya nag-research ako."
+      ]
+    },
+    {
+      "id": "normal",
+      "type": "helenorm",
+      "title": "Normal *'yan*",
+      "rows": [
+        {
+          "icon": "arms",
+          "text": "Early weeks: sa braso lang nakakatulog",
+          "at": "c0+0.6"
+        },
+        {
+          "icon": "wave",
+          "text": "Regular sleep cycles: mga 4 months",
+          "at": "c2"
+        }
+      ],
+      "src": "NHS · AAP",
+      "captions": [
+        "Una, normal 'yan. Sabi ng NHS, lalo na sa early weeks,",
+        "puwedeng sa braso lang ni Mommy o Daddy nakakatulog si baby.",
+        "At sabi ng AAP, wala pang regular sleep cycles ang babies",
+        "hanggang mga four months."
+      ]
+    },
+    {
+      "id": "steps",
+      "type": "helesteps",
+      "title": "Simpleng *routine*",
+      "steps": [
+        {
+          "icon": "bath",
+          "text": "Paligo",
+          "at": "c2"
+        },
+        {
+          "icon": "pajama",
+          "text": "Pajama at bagong diaper",
+          "at": "c2+1"
+        },
+        {
+          "icon": "story",
+          "text": "Kuwento o hele",
+          "at": "c3"
+        },
+        {
+          "icon": "dim",
+          "text": "Dim lights",
+          "at": "c3+1"
+        },
+        {
+          "icon": "kiss",
+          "text": "Kiss at yakap",
+          "at": "c3+1.8"
+        }
+      ],
+      "src": "NHS",
+      "captions": [
+        "Pangalawa: isang simple at kalmadong bedtime routine.",
+        "Sabi ng NHS, puwede itong makatulong para ma-settle siya.",
+        "Halimbawa: paligo, pajama at bagong diaper,",
+        "kuwento o hele, dim lights, tapos kiss at yakap."
+      ]
+    },
+    {
+      "id": "same",
+      "type": "helesame",
+      "title": "Pareho *gabi-gabi*",
+      "items": [
+        {
+          "text": "Parehong oras ng tulog",
+          "at": "c0+1"
+        },
+        {
+          "text": "Parehong pagkakasunod",
+          "at": "c1"
+        },
+        {
+          "text": "Karaniwan, 30-45 minutes",
+          "at": "c2"
+        }
+      ],
+      "src": "AAP · Cleveland Clinic",
+      "captions": [
+        "Ang susi, sabi ng AAP: regular na bedtime at predictable na steps.",
+        {
+          "say": "Parehong oras, parehong pagkakasunod-sunod, /ɡaˈbi ɡaˈbi/.",
+          "show": "Parehong oras, parehong pagkakasunod-sunod, gabi-gabi."
+        },
+        "Sabi ng Cleveland Clinic, karaniwan, mga thirty to forty-five minutes 'yan."
+      ]
+    },
+    {
+      "id": "drowsy",
+      "type": "heledrowsy",
+      "title": "Antok, *hindi tulog*",
+      "pill": "4+ months: ilapag, antok pa",
+      "pillAt": "c1",
+      "why": "Tulong para matutong matulog on her own",
+      "whyAt": "c3",
+      "src": "AAP · 4+ months",
+      "captions": [
+        "Pangatlo, pag mga four months na siya:",
+        "ilapag siya habang inaantok, hindi pa tulog.",
+        "Sabi ng AAP, huwag nang hintaying makatulog siya.",
+        "Nakakatulong daw ito para matuto siyang makatulog on her own,",
+        "sa sarili niyang higaan."
+      ]
+    },
+    {
+      "id": "safe",
+      "type": "helesafe",
+      "title": "Pagkalapag *sa crib*",
+      "items": [
+        {
+          "icon": "back",
+          "text": "Nakatihaya, every sleep, hanggang 1 year",
+          "tone": "ok",
+          "at": "c0+0.5"
+        },
+        {
+          "icon": "bottle",
+          "text": "Walang bote sa higaan",
+          "tone": "no",
+          "at": "c1"
+        }
+      ],
+      "src": "AAP",
+      "captions": [
+        "Pagkalapag: nakatihaya, every sleep, hanggang one year old.",
+        "At huwag siyang ilapag sa crib na may bote, sabi ng AAP."
+      ]
+    },
+    {
+      "id": "flags",
+      "type": "heletier",
+      "title": "Kailan *magtatanong?*",
+      "groups": [
+        {
+          "label": "KAUSAPIN SI PEDIA",
+          "tone": "talk",
+          "at": "c0",
+          "rows": [
+            {
+              "icon": "crib",
+              "text": "Hirap pa rin sa pagtulog",
+              "at": "c0+0.6"
+            },
+            {
+              "icon": "chat",
+              "text": "Kailangan ng routine advice",
+              "at": "c0+1.8"
+            }
+          ]
+        }
+      ],
+      "tip": "Iba-iba ang bawat baby",
+      "tipAt": "c1+0.6",
+      "src": "NHS",
+      "captions": [
+        "Kung hirap pa rin siya sa pagtulog, o kailangan mo ng routine advice,",
+        "kausapin si pedia, sabi ng NHS."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "helerefs",
+      "headline": "Hindi hula. *Research* 'to.",
+      "checked": "01/2027",
+      "refs": [
+        {
+          "name": "AAP",
+          "sub": "HealthyChildren.org",
+          "at": "c1"
+        },
+        {
+          "name": "NHS",
+          "sub": "nhs.uk",
+          "at": "c1+0.4"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "sub": "cross-check",
+          "at": "c1+0.8"
+        }
+      ],
+      "chip": "📌 Links nasa description",
+      "chipAt": "c2",
+      "captions": [
+        "Hindi hula. Research 'to.",
+        "AAP, NHS, at Cleveland Clinic.",
+        "Links nasa description."
+      ]
+    },
+    {
+      "id": "pedia",
+      "type": "helecard",
+      "tag": "PARA SIGURADO 💛",
+      "lines": [
+        {
+          "text": "Si pedia pa rin ang *best na kausap.*",
+          "at": "c0"
+        },
+        {
+          "text": "Iba-iba ang bawat baby.",
+          "at": "c1"
+        },
+        {
+          "text": "Research ang gabay, *pedia ang may huling salita.*",
+          "at": "c1+1.2"
+        }
+      ],
+      "captions": [
+        "Para sigurado, si pedia pa rin ang best na kausap.",
+        {
+          "say": "Dad research lang 'to, hindi kapalit ng pedia.",
+          "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "outro",
+      "cards": [
+        {
+          "tag": "YOUR TURN",
+          "text": "Anong baby thing ang gusto mong ma-explain next?"
+        }
+      ],
+      "captions": [
+        {
+          "say": "Comment mo: anong baby thing ang gusto mong ma-explain next?",
+          "show": "*Comment mo:* anong baby thing ang gusto mong ma-explain next?"
+        },
+        {
+          "say": "Follow the diary.",
+          "show": "*Follow the diary.*"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "checked": "2027-01-02",
+    "sources": [
+      {
+        "title": "AAP HealthyChildren.org: Getting Your Baby to Sleep",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Getting-Your-Baby-to-Sleep.aspx"
+      },
+      {
+        "title": "AAP HealthyChildren.org: Brush, Book, Bed",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Brush-Book-Bed.aspx"
+      },
+      {
+        "title": "NHS: Helping your baby to sleep",
+        "url": "https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/"
+      },
+      {
+        "title": "Cleveland Clinic: bedtime routine for babies (cross-check)",
+        "url": "https://health.clevelandclinic.org/bedtime-routine-for-babies"
+      }
+    ],
+    "claims": [
+      "1. In the early weeks a baby may only fall asleep in a parent's arms (normal) [NHS Helping your baby to sleep: \"Particularly in the early weeks, you may find your baby only falls asleep in your or your partner's arms, or when you're standing by the cot.\"]",
+      "2. Babies do not have regular sleep cycles until about four months [AAP Getting Your Baby to Sleep: \"Babies do not have regular sleep cycles until about 4 months of age.\"]",
+      "3. A simple, soothing bedtime routine may help baby settle [NHS: \"Getting your baby into a simple, soothing bedtime routine may help them settle\"]",
+      "4. Routine examples: bath, night clothes and a fresh nappy, a bedtime story or lullaby, dimmed lights, a goodnight kiss and cuddle [NHS: \"The routine could consist of: having a bath; changing into night clothes and a fresh nappy; putting them to bed; reading a bedtime story; dimming the lights in the room to create a calm atmosphere; giving a goodnight kiss and cuddle; singing a lullaby...\"]",
+      "5. Regular bedtime and a predictable series of steps [AAP Brush, Book, Bed: \"Get to bed at a regular time each night.\" \"Set regular bedtimes (and, if appropriate, nap times) and stick to them.\" \"the key is to have a predictable series of steps that help them wind down from the day.\"]",
+      "6. Same time, same order each night; about 30 to 45 minutes (cross-check) [Cleveland Clinic: \"An ideal baby bedtime routine typically lasts about 30 to 45 minutes.\" \"Consistency really is the key.\" start at the same time each night, same order]",
+      "7. From about four months (AAP heading \"Babies 4 months and older\"), put baby down drowsy, not yet asleep; don't wait until she is asleep [AAP Getting Your Baby to Sleep: \"Put babies to bed when they are drowsy. Do not wait until babies are asleep.\"]",
+      "8. Why (babies 4 months and older, same AAP heading): it helps babies learn to fall asleep on their own, in their own bed [AAP Getting Your Baby to Sleep: this \"helps babies learn to fall asleep on their own, in their own bed.\"]",
+      "9. On her back for every sleep until one year [AAP Getting Your Baby to Sleep: \"place babies on their back to sleep for every sleep until they are 1 year of age.\"]",
+      "10. Don't put baby down in the crib with a bottle [AAP Brush, Book, Bed: \"Remember not to put babies to bed with a bottle filled with breast milk, formula, milk, juice or any other sugary beverage.\"]",
+      "11. If she has problems sleeping or you need routine advice, talk to the pedia (NHS says health visitor; in the Philippines the pedia fills that role) [NHS: \"If your baby is having problems sleeping or you need more advice about getting into a routine, speak to your health visitor.\"]",
+      "12. Caption and closing card: dad research, not medical advice; every baby is different; the pedia has the final word [light-delivery rule]"
+    ],
+    "review": {
+      "by": "subagent",
+      "on": "2027-01-02",
+      "result": "PASS WITH FIXES, all required fixes applied. A separate reviewer subagent that did not write the episode fetched all 4 sources live on 2027-01-02 about 06:05 UTC (AAP HealthyChildren.org Getting Your Baby to Sleep, AAP HealthyChildren.org Brush, Book, Bed, NHS Helping your baby to sleep, Cleveland Clinic bedtime routine for babies as a cross-check). It confirmed claims 1-6 and 9-12 and flagged: (1) AAP gives 'put babies to bed when they are drowsy' under 'Babies 4 months and older': the narration, on-screen pill, source line, post caption and claims 7-8 now say 'pag mga four months na siya' / '4+ months'; (2) 'natututo' softened to 'nakakatulong daw ito para matuto' (AAP: 'helps babies learn'); (3) the bottle line now matches AAP ('huwag siyang ilapag sa crib na may bote', not 'patulugin'); (4) gabi-gabi (gabí night vs gábi taro) spoken with IPA in say. Optional suggestions taken: 'madalas' -> 'puwedeng' (NHS 'may find'), 'karaniwan, mga thirty to forty-five minutes' (Cleveland Clinic 'typically'). Judged fair: Brush, Book, Bed applied to babies (page says good sleep habits start from birth, bottle line names babies); NHS 'health visitor' shown as 'kausapin si pedia' for a Philippine audience. Story share about 17% with the hook; Taglish about 55/45 Tagalog/English. Stress words checked: gabi-gabi (fixed), tulog, antok, higaan, lapag, bote, paraan, susi, oras, hele, gising, mata, dilat, braso, pareho, hula, salita, sarili, kuwento, tanong."
+    },
+    "pediaReview": "none (light-delivery disclaimer rule applies)"
+  },
+  "sfx": [
+    ["whoosh", 0.05, 0.3],
+    ["ding", "hook.c1", 0.3],
+    ["whoosh", "kyra-0.15", 0.3],
+    ["pop", "kyra.c1", 0.4],
+    ["ding", "kyra.c1+1", 0.3],
+    ["pop", "kyra.c2", 0.4],
+    ["whoosh", "normal-0.15", 0.3],
+    ["scribble", "normal.c0+0.32", 0.35],
+    ["pop", "normal.c0+0.6", 0.4],
+    ["pop", "normal.c2", 0.4],
+    ["whoosh", "steps-0.15", 0.3],
+    ["pop", "steps.c2", 0.4],
+    ["pop", "steps.c2+1", 0.4],
+    ["pop", "steps.c3", 0.4],
+    ["pop", "steps.c3+1", 0.4],
+    ["pop", "steps.c3+1.8", 0.4],
+    ["whoosh", "same-0.15", 0.3],
+    ["plop", "same.c0+0.12", 0.35],
+    ["plop", "same.c0+0.37", 0.35],
+    ["fill-long", "same.c0+0.62", 0.3],
+    ["plop", "same.c0+0.62", 0.35],
+    ["pop", "same.c0+1", 0.4],
+    ["pop", "same.c1", 0.4],
+    ["pop", "same.c2", 0.4],
+    ["whoosh", "drowsy-0.15", 0.3],
+    ["fill-long", "drowsy.c0+0.32", 0.3],
+    ["pop", "drowsy.c1", 0.4],
+    ["pop", "drowsy.c3", 0.4],
+    ["whoosh", "safe-0.15", 0.3],
+    ["pop", "safe.c0+0.5", 0.4],
+    ["bubble", "safe.c0+0.62", 0.2],
+    ["bubble", "safe.c0+2.22", 0.2],
+    ["bubble", "safe.c0+3.82", 0.2],
+    ["pop", "safe.c1", 0.4],
+    ["bubble", "safe.c1+1.52", 0.2],
+    ["bubble", "safe.c1+3.12", 0.2],
+    ["whoosh", "flags-0.15", 0.3],
+    ["pop", "flags.c0", 0.4],
+    ["pop", "flags.c0+0.6", 0.4],
+    ["pop", "flags.c0+1.8", 0.4],
+    ["pop", "flags.c1+0.6", 0.4],
+    ["whoosh", "sources-0.15", 0.3],
+    ["pop", "sources.c1", 0.4],
+    ["pop", "sources.c1+0.4", 0.4],
+    ["pop", "sources.c1+0.8", 0.4],
+    ["ding", "sources.c2", 0.3],
+    ["whoosh", "pedia-0.15", 0.3],
+    ["pop", "pedia.c0", 0.4],
+    ["pop", "pedia.c1", 0.4],
+    ["pop", "pedia.c1+1.2", 0.4],
+    ["whoosh", "cta-0.15", 0.3],
+    ["success", "cta.c0+0.3", 0.35],
+    ["scribble", "cta.c0+1.22", 0.35]
+  ]
+}

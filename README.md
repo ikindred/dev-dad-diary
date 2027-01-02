@@ -646,6 +646,7 @@ wait for their own animation, so borrowing one hides the text for good (ep101's 
 | ep245 (Dad Lesson #45, Myth or fact? malamig ang kamay ni baby, nilalamig siya) | `lmgq`, `lmgwhy`, `lmgcheck`, `lmgfeel`, `lmgstamp`, `lmgdo`, `lmgtier`, `lmgrefs`, `lmgcard` |
 | ep242 (Dad Lesson #42, Myth or fact? huwag patayuin si baby, magiging sakang) | `skgq`, `skgwhy`, `skgcheck`, `skgage`, `skgstamp`, `skgdo`, `skgtier`, `skgrefs`, `skgcard` |
 | ep246 (Dad Lesson #46, car seat rules / kandong lang sa taxi?) | `kstq`, `kstpov`, `kstarms`, `kstrear`, `kstfit`, `kstride`, `ksttier`, `kstrefs`, `kstcard` |
+| ep255 (Dad Lesson #55, bedtime routine and drowsy-not-asleep / nilapag, gising agad) | `heleq`, `helepov`, `helenorm`, `helesteps`, `helesame`, `heledrowsy`, `helesafe`, `heletier`, `helerefs`, `helecard` |
 | ep253 (Dad Lesson #53, mouthing and small objects / lahat sinusubo ni baby) | `subq`, `subpov`, `subwhy`, `subbawal`, `subrules`, `subbatt`, `subtier`, `subrefs`, `subcard` |
 | ep252 (Dad Lesson #52, gagging vs choking / naduduwal o nabubulunan) | `blnq`, `blnpov`, `blnvs`, `blnwhy`, `blnseat`, `blncut`, `blnready`, `blntier`, `blnrefs`, `blncard` |
 | ep250 (Dad Lesson #50, brushing baby's first teeth / unang ngipin) | `ngpq`, `ngppov`, `ngpgum`, `ngpstart`, `ngpsmear`, `ngpday`, `ngpbote`, `ngptier`, `ngprefs`, `ngpcard` |
@@ -7460,6 +7461,141 @@ The sheets riffle from 0.5 s to 1.4 s (a swish).
 ```
 
 <!-- /ep250 components -->
+
+<!-- ep255 components -->
+#### `heleq`: question hook: a tag, a big coral line, a line under it; a night nursery with a moon window and the whole baby girl (bow) wide awake on her back in her crib, two bobbing "!" marks; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 16. |
+| `big` | Up to 13. |
+| `ask` | Up to 26. |
+| `chip` | Up to 30. |
+
+```json
+{"id": "hook", "type": "heleq", "tag": "TANONG", "big": "Gising agad!", "ask": "pagkalapag sa *crib?*", "chip": "May paraan ba?", "chipAt": "c1", "captions": ["Tulog na sa braso mo, pero pagkalapag sa crib, gising agad?", "May paraan ba para mas madali ang bedtime?"]}
+```
+
+#### `helepov`: the dad moment: two night panels; the dad (man) sways Kyra (bow) asleep in a blanket on his forearm, face clear; at twoAt the same baby wide awake in her crib with bobbing "!" marks; a name tag; a chip at chipAt; the stop chip at stopAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Up to 12. |
+| `chip` | Up to 30. |
+| `stop` | Up to 28. |
+
+```json
+{"id": "kyra", "type": "helepov", "name": "Kyra", "twoAt": "c1", "chip": "Dilat agad!", "chipAt": "c1+1", "stop": "Research muna", "stopAt": "c2", "captions": [{"say": "Si Kyra, /ɡaˈbi ɡaˈbi/, sa braso ko lang nakakatulog.", "show": "Si Kyra, gabi-gabi, sa braso ko lang nakakatulog."}, "Pagkalapag ko sa crib, dilat agad ang mata niya.", "Kaya nag-research ako."]}
+```
+
+#### `helenorm`: why it's normal: a round inset with the baby girl (bow) asleep, a sleep line that draws itself, wobbly before a "4 mo" flag and even after; rows with icons (arms, wave) at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `rows` | 1 to 3 entries. |
+| `text` | Up to 40. |
+| `src` | Up to 40. |
+
+```json
+{"id": "normal", "type": "helenorm", "title": "Normal *'yan*", "rows": [{"icon": "arms", "text": "Early weeks: sa braso lang nakakatulog", "at": "c0+0.6"}, {"icon": "wave", "text": "Regular sleep cycles: mga 4 months", "at": "c2"}], "src": "NHS · AAP", "captions": ["Una, normal 'yan. Sabi ng NHS, lalo na sa early weeks,", "puwedeng sa braso lang ni Mommy o Daddy nakakatulog si baby.", "At sabi ng AAP, wala pang regular sleep cycles ang babies", "hanggang mga four months."]}
+```
+
+#### `helesteps`: routine steps: a zigzag path of numbered step cards with drawn icons (bath, pajama, story, dim, kiss) that pop in at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `steps` | 2 to 5 entries. |
+| `text` | Up to 26. |
+| `src` | Up to 40. |
+
+```json
+{"id": "steps", "type": "helesteps", "title": "Simpleng *routine*", "steps": [{"icon": "bath", "text": "Paligo", "at": "c2"}, {"icon": "pajama", "text": "Pajama at bagong diaper", "at": "c2+1"}, {"icon": "story", "text": "Kuwento o hele", "at": "c3"}, {"icon": "dim", "text": "Dim lights", "at": "c3+1"}, {"icon": "kiss", "text": "Kiss at yakap", "at": "c3+1.8"}], "src": "NHS", "captions": ["Pangalawa: isang simple at kalmadong bedtime routine.", "Sabi ng NHS, puwede itong makatulong para ma-settle siya.", "Halimbawa: paligo, pajama at bagong diaper,", "kuwento o hele, dim lights, tapos kiss at yakap."]}
+```
+
+#### `helesame`: same every night: three night cards with the same clock time and the same step dots, a timer ring that fills under a 30-45 min label; pills at their beats; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `items` | 1 to 3 entries. |
+| `text` | Up to 30. |
+| `src` | Up to 40. |
+
+```json
+{"id": "same", "type": "helesame", "title": "Pareho *gabi-gabi*", "items": [{"text": "Parehong oras ng tulog", "at": "c0+1"}, {"text": "Parehong pagkakasunod", "at": "c1"}, {"text": "Karaniwan, 30-45 minutes", "at": "c2"}], "src": "AAP · Cleveland Clinic", "captions": ["Ang susi, sabi ng AAP: regular na bedtime at predictable na steps.", {"say": "Parehong oras, parehong pagkakasunod-sunod, /ɡaˈbi ɡaˈbi/.", "show": "Parehong oras, parehong pagkakasunod-sunod, gabi-gabi."}, "Sabi ng Cleveland Clinic, karaniwan, mga thirty to forty-five minutes 'yan."]}
+```
+
+#### `heledrowsy`: drowsy, not asleep: a sleepy meter (gising, antok, tulog) with baby-girl face badges; the needle swings to antok over a crib with a bobbing arrow; the put-down pill at pillAt, the why pill at whyAt; a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `pill` | Up to 36. |
+| `why` | Up to 40. |
+| `src` | Up to 40. |
+
+```json
+{"id": "drowsy", "type": "heledrowsy", "title": "Antok, *hindi tulog*", "pill": "4+ months: ilapag, antok pa", "pillAt": "c1", "why": "Tulong para matutong matulog on her own", "whyAt": "c3", "src": "AAP · 4+ months", "captions": ["Pangatlo, pag mga four months na siya:", "ilapag siya habang inaantok, hindi pa tulog.", "Sabi ng AAP, huwag nang hintaying makatulog siya.", "Nakakatulong daw ito para matuto siyang makatulog on her own,", "sa sarili niyang higaan."]}
+```
+
+#### `helesafe`: in the crib: a night crib with the whole baby girl (bow) asleep on her back and z's floating up; rows with a drawn icon (back, bottle, crib) and a mark (tone ok: teal check, no: red X); a source line (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 26. |
+| `items` | 1 to 3 entries. |
+| `text` | Up to 40. |
+| `src` | Up to 40. |
+
+```json
+{"id": "safe", "type": "helesafe", "title": "Pagkalapag *sa crib*", "items": [{"icon": "back", "text": "Nakatihaya, every sleep, hanggang 1 year", "tone": "ok", "at": "c0+0.5"}, {"icon": "bottle", "text": "Walang bote sa higaan", "tone": "no", "at": "c1"}], "src": "AAP", "captions": ["Pagkalapag: nakatihaya, every sleep, hanggang one year old.", "At huwag siyang ilapag sa crib na may bote, sabi ng AAP."]}
+```
+
+#### `heletier`: red flags: one or two cards with a band (er red, now amber, talk teal) carrying a moon; rows with a round icon badge (crib, chat, worry) that bobs; a tip pill at tipAt with a small crib and a pulsing heart under it; a source line under the title (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Up to 30. |
+| `groups` | 1 to 2 entries. |
+| `label` | Up to 22. |
+| `rows` | 1 to 3 entries. |
+| `text` | Up to 30. |
+| `tip` | Up to 40. |
+| `src` | Up to 46. |
+
+```json
+{"id": "flags", "type": "heletier", "title": "Kailan *magtatanong?*", "groups": [{"label": "KAUSAPIN SI PEDIA", "tone": "talk", "at": "c0", "rows": [{"icon": "crib", "text": "Hirap pa rin sa pagtulog", "at": "c0+0.6"}, {"icon": "chat", "text": "Kailangan ng routine advice", "at": "c0+1.8"}]}], "tip": "Iba-iba ang bawat baby", "tipAt": "c1+0.6", "src": "NHS", "captions": ["Kung hirap pa rin siya sa pagtulog, o kailangan mo ng routine advice,", "kausapin si pedia, sabi ng NHS."]}
+```
+
+#### `helerefs`: the sources: a headline, a checked tag, cards that slide in at their beats with a navy moon badge carrying the number; a chip at chipAt (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | Up to 30. |
+| `refs` | 1 to 4 entries. |
+| `name` | Up to 18. |
+| `sub` | Up to 20. |
+| `chip` | Up to 28. |
+
+```json
+{"id": "sources", "type": "helerefs", "headline": "Hindi hula. *Research* 'to.", "checked": "01/2027", "refs": [{"name": "AAP", "sub": "HealthyChildren.org", "at": "c1"}, {"name": "NHS", "sub": "nhs.uk", "at": "c1+0.4"}, {"name": "Cleveland Clinic", "sub": "cross-check", "at": "c1+0.8"}], "chip": "📌 Links nasa description", "chipAt": "c2", "captions": ["Hindi hula. Research 'to.", "AAP, NHS, at Cleveland Clinic.", "Links nasa description."]}
+```
+
+#### `helecard`: the closing teal card; under it a night nursery: mom (a woman) reads a book beside dad (a man) next to the crib where the whole baby girl (bow) sleeps on her back; a lamp glows, stars twinkle (Dad Lessons)
+
+| Field | Meaning |
+| --- | --- |
+| `tag` | Up to 20. |
+| `lines` | 1 to 3 entries. |
+| `line` | Up to 52. |
+
+```json
+{"id": "pedia", "type": "helecard", "tag": "PARA SIGURADO 💛", "lines": [{"text": "Si pedia pa rin ang *best na kausap.*", "at": "c0"}, {"text": "Iba-iba ang bawat baby.", "at": "c1"}, {"text": "Research ang gabay, *pedia ang may huling salita.*", "at": "c1+1.2"}], "captions": ["Para sigurado, si pedia pa rin ang best na kausap.", {"say": "Dad research lang 'to, hindi kapalit ng pedia.", "show": "Dad research lang 'to, *hindi kapalit ng pedia.*"}]}
+```
+
+<!-- /ep255 components -->
 
 <!-- ep252 components -->
 #### `subq`: question hook: a tag, a big coral line, a line under it; the whole baby girl (bow) sitting on a play mat with a toy block at her cheek, toys and a remote around her, a coin that glints and a "?" bubble; a chip at chipAt (Dad Lessons)

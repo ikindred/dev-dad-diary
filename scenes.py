@@ -67,6 +67,7 @@ SCENE_TYPES = ["hook", "day", "app", "cta", "list", "quote", "compare", "stat", 
                "dprq", "dprpov", "dprwhy", "dprsteps", "dprskip", "dprtier", "dprrefs", "dprcard",
                "kstq", "kstpov", "kstarms", "kstrear", "kstfit", "kstride", "ksttier", "kstrefs", "kstcard",
                "blnq", "blnpov", "blnvs", "blnwhy", "blnseat", "blncut", "blnready", "blntier", "blnrefs", "blncard",
+               "heleq", "helepov", "helenorm", "helesteps", "helesame", "heledrowsy", "helesafe", "heletier", "helerefs", "helecard",
                "subq", "subpov", "subwhy", "subbawal", "subrules", "subbatt", "subtier", "subrefs", "subcard",
                "ngpq", "ngppov", "ngpgum", "ngpstart", "ngpsmear", "ngpday", "ngpbote", "ngptier", "ngprefs", "ngpcard",
                "duaq", "duapov", "duawhy", "duaflat", "duanot", "duamove", "duatier", "duarefs", "duacard",
@@ -507,6 +508,16 @@ REQUIRED = {
     "sldtier": ["groups"],
     "sldrefs": ["refs", "checked"],
     "sldcard": ["tag", "lines"],
+    "heleq": ["big", "ask"],
+    "helepov": ["name"],
+    "helenorm": ["rows"],
+    "helesteps": ["steps"],
+    "helesame": ["items"],
+    "heledrowsy": ["pill"],
+    "helesafe": ["items"],
+    "heletier": ["groups"],
+    "helerefs": ["refs", "checked"],
+    "helecard": ["tag", "lines"],
     "subq": ["big", "ask"],
     "subpov": ["name"],
     "subwhy": ["rows"],
@@ -1428,6 +1439,16 @@ LIMITS = {  # max characters, so text stays on its line(s); (low, high) = allowe
     "sldtier.title": 30, "sldtier.groups": (1, 3), "sldtier.label": 22, "sldtier.rows": (1, 3), "sldtier.text": 30, "sldtier.src": 46,
     "sldrefs.headline": 30, "sldrefs.refs": (1, 4), "sldrefs.name": 18, "sldrefs.sub": 20, "sldrefs.chip": 28,
     "sldcard.tag": 20, "sldcard.lines": (1, 3), "sldcard.line": 52,
+    "heleq.tag": 16, "heleq.big": 13, "heleq.ask": 26, "heleq.chip": 30,
+    "helepov.name": 12, "helepov.chip": 30, "helepov.stop": 28,
+    "helenorm.title": 26, "helenorm.rows": (1, 3), "helenorm.text": 40, "helenorm.src": 40,
+    "helesteps.title": 26, "helesteps.steps": (2, 5), "helesteps.text": 26, "helesteps.src": 40,
+    "helesame.title": 26, "helesame.items": (1, 3), "helesame.text": 30, "helesame.src": 40,
+    "heledrowsy.title": 26, "heledrowsy.pill": 36, "heledrowsy.why": 40, "heledrowsy.src": 40,
+    "helesafe.title": 26, "helesafe.items": (1, 3), "helesafe.text": 40, "helesafe.src": 40,
+    "heletier.title": 30, "heletier.groups": (1, 2), "heletier.label": 22, "heletier.rows": (1, 3), "heletier.text": 30, "heletier.tip": 40, "heletier.src": 46,
+    "helerefs.headline": 30, "helerefs.refs": (1, 4), "helerefs.name": 18, "helerefs.sub": 20, "helerefs.chip": 28,
+    "helecard.tag": 20, "helecard.lines": (1, 3), "helecard.line": 52,
     "subq.tag": 16, "subq.big": 12, "subq.ask": 26, "subq.chip": 30,
     "subpov.name": 12, "subpov.chip": 30, "subpov.stop": 28,
     "subwhy.title": 26, "subwhy.rows": (1, 3), "subwhy.text": 32, "subwhy.src": 40,
@@ -8322,6 +8343,96 @@ def check_sapatcard(scene, c):
     _items(scene, c, "lines", LIMITS["sapatcard.lines"], LIMITS["sapatcard.line"], "*amber* markup")
 
 
+# ---------- Dad Lesson #55 (ep255, bedtime routine and drowsy-not-asleep / nilapag, gising agad): heleq, helepov, helenorm, helesteps, helesame, heledrowsy, helesafe, heletier, helerefs, helecard ----------
+HELENORM_ICONS = ("arms", "wave")
+HELESTEPS_ICONS = ("bath", "pajama", "story", "dim", "kiss")
+HELESAFE_ICONS = ("back", "bottle", "crib")
+HELETIER_ICONS = ("crib", "chat", "worry")
+
+
+def check_heleq(scene, c):
+    """Question hook: a tag, a big coral line, a line under it; a night nursery with a moon window and the whole baby girl (bow) wide awake on her back in her crib, two bobbing "!" marks; a chip at chipAt."""
+    _ka_texts(scene, c, "heleq", ("tag", "chip"))
+    c.text(scene, "big", "", LIMITS["heleq.big"])
+    c.text(scene, "ask", "", LIMITS["heleq.ask"])
+
+
+def check_helepov(scene, c):
+    """The dad moment: two night panels; the dad (man) sways Kyra (bow) asleep in a blanket on his forearm, face clear; at twoAt the same baby wide awake in her crib with bobbing "!" marks; a name tag; a chip at chipAt; the stop chip at stopAt."""
+    c.text(scene, "name", "", LIMITS["helepov.name"])
+    _ka_texts(scene, c, "helepov", ("chip", "stop"))
+
+
+def check_helenorm(scene, c):
+    """Why it's normal: a round inset with the baby girl (bow) asleep, a sleep line that draws itself, wobbly before a "4 mo" flag and even after; rows with icons (arms, wave) at their beats; a source line."""
+    _ka_texts(scene, c, "helenorm", ("title", "src"))
+    _tq_rows(scene, c, "rows", "helenorm", icons=HELENORM_ICONS)
+
+
+def check_helesteps(scene, c):
+    """Routine steps: a zigzag path of numbered step cards with drawn icons (bath, pajama, story, dim, kiss) that pop in at their beats; a source line."""
+    _ka_texts(scene, c, "helesteps", ("title", "src"))
+    _tq_rows(scene, c, "steps", "helesteps", icons=HELESTEPS_ICONS)
+
+
+def check_helesame(scene, c):
+    """Same every night: three night cards with the same clock time and the same step dots, a timer ring that fills under a 30-45 min label; pills at their beats; a source line."""
+    _ka_texts(scene, c, "helesame", ("title", "src"))
+    _tq_rows(scene, c, "items", "helesame")
+
+
+def check_heledrowsy(scene, c):
+    """Drowsy, not asleep: a sleepy meter (gising, antok, tulog) with baby-girl face badges; the needle swings to antok over a crib with a bobbing arrow; the put-down pill at pillAt, the why pill at whyAt; a source line."""
+    _ka_texts(scene, c, "heledrowsy", ("title", "why", "src"))
+    c.text(scene, "pill", "", LIMITS["heledrowsy.pill"])
+
+
+def check_helesafe(scene, c):
+    """In the crib: a night crib with the whole baby girl (bow) asleep on her back and z's floating up; rows with a drawn icon (back, bottle, crib) and a mark (tone ok: teal check, no: red X); a source line."""
+    _ka_texts(scene, c, "helesafe", ("title", "src"))
+    for i, it in enumerate(c.entries(scene, "items", "", LIMITS["helesafe.items"])):
+        if not isinstance(it, dict) or it.get("icon") not in HELESAFE_ICONS or it.get("tone") not in ("no", "ok"):
+            c.error(f"items[{i}]", f"must be an object with an icon from {', '.join(HELESAFE_ICONS)} and a tone of no or ok")
+            continue
+        c.text(it, "text", f"items[{i}].", LIMITS["helesafe.text"])
+
+
+def check_heletier(scene, c):
+    """Red flags: one or two cards with a band (er red, now amber, talk teal) carrying a moon; rows with a round icon badge (crib, chat, worry) that bobs; a tip pill at tipAt with a small crib and a pulsing heart under it; a source line under the title."""
+    _ka_texts(scene, c, "heletier", ("title", "tip", "src"))
+    for i, g in enumerate(c.entries(scene, "groups", "", LIMITS["heletier.groups"])):
+        if not isinstance(g, dict):
+            c.error(f"groups[{i}]", 'must be an object like {"label": "...", "tone": "talk", "at": "c0", "rows": [...]}')
+            continue
+        c.text(g, "label", f"groups[{i}].", LIMITS["heletier.label"])
+        if g.get("tone") not in ("er", "now", "talk"):
+            c.error(f"groups[{i}].tone", "must be er, now or talk")
+        for j, r in enumerate(c.entries(g, "rows", f"groups[{i}].", LIMITS["heletier.rows"])):
+            if not isinstance(r, dict) or r.get("icon") not in HELETIER_ICONS:
+                c.error(f"groups[{i}].rows[{j}]", f"must be an object with an icon from {', '.join(HELETIER_ICONS)}")
+                continue
+            c.text(r, "text", f"groups[{i}].rows[{j}].", LIMITS["heletier.text"])
+
+
+def check_helerefs(scene, c):
+    """The sources: a headline, a checked tag, cards that slide in at their beats with a navy moon badge carrying the number; a chip at chipAt."""
+    _ka_texts(scene, c, "helerefs", ("headline", "chip"))
+    for i, r in enumerate(c.entries(scene, "refs", "", LIMITS["helerefs.refs"])):
+        if not isinstance(r, dict):
+            c.error(f"refs[{i}]", 'must be an object like {"name": "NHS", "sub": "nhs.uk", "at": "c1"}')
+            continue
+        c.text(r, "name", f"refs[{i}].", LIMITS["helerefs.name"])
+        c.text(r, "sub", f"refs[{i}].", LIMITS["helerefs.sub"], required=False)
+    if not (isinstance(scene["checked"], str) and re.fullmatch(r"\d{2}/\d{4}", scene["checked"])):
+        c.error("checked", 'must be the month the sources were checked, like "12/2026"')
+
+
+def check_helecard(scene, c):
+    """The closing teal card; under it a night nursery: mom (a woman) reads a book beside dad (a man) next to the crib where the whole baby girl (bow) sleeps on her back; a lamp glows, stars twinkle."""
+    c.text(scene, "tag", "", LIMITS["helecard.tag"])
+    _items(scene, c, "lines", LIMITS["helecard.lines"], LIMITS["helecard.line"], "*amber* markup")
+
+
 # ---------- Dad Lesson #53 (ep253, mouthing and small objects / lahat sinusubo ni baby): subq, subpov, subwhy, subbawal, subrules, subbatt, subtier, subrefs, subcard ----------
 SUBWHY_ICONS = ("explore", "airway")
 SUBBAWAL_ICONS = ("coin", "marble", "ball", "balloon", "cap", "button")
@@ -10022,6 +10133,7 @@ CHECKS = {"app": check_app, "cta": check_cta, "list": check_list, "quote": check
           "flakepov": check_flakepov, "towelhair": check_towelhair, "capnamed": check_capnamed, "softbrush": check_softbrush, "nopickx": check_nopickx, "hairgrow": check_hairgrow, "capflags": check_capflags, "combrefs": check_combrefs, "brushcard": check_brushcard,
           "tintq": check_tintq, "lolawindow": check_lolawindow, "bilidown": check_bilidown, "lightlook": check_lightlook, "sunnope": check_sunnope, "feedclock": check_feedclock, "tintflags": check_tintflags, "lamprefs": check_lamprefs, "glowcard": check_glowcard,
           "dilaq": check_dilaq, "dilapov": check_dilapov, "dilavs": check_dilavs, "dilawipe": check_dilawipe, "dilawhy": check_dilawhy, "dilamom": check_dilamom, "dilatiers": check_dilatiers, "dilarefs": check_dilarefs, "dilacard": check_dilacard,
+          "heleq": check_heleq, "helepov": check_helepov, "helenorm": check_helenorm, "helesteps": check_helesteps, "helesame": check_helesame, "heledrowsy": check_heledrowsy, "helesafe": check_helesafe, "heletier": check_heletier, "helerefs": check_helerefs, "helecard": check_helecard,
           "subq": check_subq, "subpov": check_subpov, "subwhy": check_subwhy, "subbawal": check_subbawal, "subrules": check_subrules, "subbatt": check_subbatt, "subtier": check_subtier, "subrefs": check_subrefs, "subcard": check_subcard,
           "blnq": check_blnq, "blnpov": check_blnpov, "blnvs": check_blnvs, "blnwhy": check_blnwhy, "blnseat": check_blnseat, "blncut": check_blncut, "blnready": check_blnready, "blntier": check_blntier, "blnrefs": check_blnrefs, "blncard": check_blncard,
           "ngpq": check_ngpq, "ngppov": check_ngppov, "ngpgum": check_ngpgum, "ngpstart": check_ngpstart, "ngpsmear": check_ngpsmear, "ngpday": check_ngpday, "ngpbote": check_ngpbote, "ngptier": check_ngptier, "ngprefs": check_ngprefs, "ngpcard": check_ngpcard,

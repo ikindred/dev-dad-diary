@@ -1724,6 +1724,27 @@ SOUND_MOTIONS = {
     "dilarefs": [],
     # dilacard: hearts float up from 1.2 s, every 1.6 s (BUILD.dilacard); the sway is an idle loop
     "dilacard": [M("float", "heart", lambda s, L: _loop(1.2, L, 1.6))],
+    # ---- Dad Lesson #55 (ep255, bedtime routine and drowsy-not-asleep): heleq, helepov, helenorm, helesteps, helesame, heledrowsy, helesafe, heletier, helerefs, helecard ----
+    # heleq: the stars twinkle and the "!" marks bob: idle loops (no sound)
+    "heleq": [],
+    # helepov: the dad sways (idle) and the second panel lands at twoAt (a beat carries the sound)
+    "helepov": [],
+    # helenorm: the sleep line draws itself from 0.5 s to 2.3 s (BUILD.helenorm); the z floats as an idle loop
+    "helenorm": [M("draw", "line", lambda s, L: (0.5, min(L, 2.3)))],
+    # helesteps: the step cards land on their beats (beats carry the sound)
+    "helesteps": [],
+    # helesame: the timer ring fills from 0.8 s to 2.6 s (BUILD.helesame); the night cards flip in at 0.3, 0.55, 0.8 s
+    "helesame": [M("fill", "ring", lambda s, L: (0.8, min(L, 2.6))), M("drop", "cards", lambda s, L: [(0.3 + k * 0.25, 0.3 + k * 0.25) for k in range(3)])],
+    # heledrowsy: the needle swings from gising to antok from 0.5 s to 1.7 s (BUILD.heledrowsy)
+    "heledrowsy": [M("fill", "needle", lambda s, L: (0.5, min(L, 1.7)))],
+    # helesafe: z's float up from 0.8 s, every 1.6 s (BUILD.helesafe); rows land on beats
+    "helesafe": [M("float", "z", lambda s, L: _loop(0.8, L, 1.6))],
+    # heletier: the rows land on beats; their icons bob and the heart pulses as idle loops
+    "heletier": [],
+    # helerefs: the cards land on beats; the badges bob as an idle loop
+    "helerefs": [],
+    # helecard: the stars twinkle and the lamp glows: idle loops
+    "helecard": [],
     # ---- Dad Lesson #53 (ep253, mouthing and small objects): subq, subpov, subwhy, subbawal, subrules, subbatt, subtier, subrefs, subcard ----
     # subq: the coin glints and the "?" bubble twinkles, the block bobs: idle loops (no sound)
     "subq": [],
